@@ -3,6 +3,9 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname === '/login' && request.nextUrl.searchParams.get('mode') === 'recovery') {
+    return NextResponse.next({ headers: { 'Cache-Control': 'private, no-store' } });
+  }
   const isNavigation = request.method === 'GET' || request.method === 'HEAD';
   const isEntry = pathname === '/' || pathname === '/login';
   const isInternal = pathname === '/game' || pathname.startsWith('/game/');

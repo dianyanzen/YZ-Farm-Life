@@ -29,4 +29,8 @@ Jalankan pemeriksaan dari mesin atau runner yang bisa mengakses kedua target dan
 
 Saat menjalankan Docker di balik port mapping atau reverse proxy, set `YZ_GAME_PUBLIC_ORIGIN` ke origin yang persis dibuka pemain, termasuk protokol dan port, tanpa path atau slash terakhir. Save dan reset memeriksa origin tersebut sebelum memproses perubahan.
 
+## Pemulihan kata sandi
+
+Tambahkan `https://yanzen-e-farmer-staging.vercel.app/login?mode=recovery` ke Redirect URLs di Supabase Auth. Tambahkan URL Server 7 setelah alamat HTTPS final bisa diakses pemain. Template Reset Password harus memakai tautan konfirmasi Supabase yang meneruskan redirect tersebut. Untuk penggunaan pemain umum, siapkan pengiriman email melalui SMTP dan uji dengan akun QA. Pemain membuka tautan di browser yang dipakai untuk memintanya karena alur PKCE memerlukan verifier yang tersimpan di browser itu.
+
 Sebelum mengaktifkan otomasi, identifikasi service game, URL, dan mekanisme rollback Server 7. Workflow GitHub yang ada menjalankan QA. Jalankan langkah aktivasi untuk kedua target dari satu workflow rilis setelah integrasi Server 7 tervalidasi.
