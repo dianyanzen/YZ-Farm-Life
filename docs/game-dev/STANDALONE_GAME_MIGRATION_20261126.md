@@ -60,3 +60,31 @@ npm run build
 ```
 
 Report exact command and first error, if any. Run on Node 24 as in CI. No database migration or production credential export. UI fixture tests are not live save verification. Do not promote main or relink Vercel before applicable QA succeeds.
+
+## Source cleanup after SERVER-7 audit
+
+User-provided terminal log for branch migration/game-only-20261126: npm ci installed 395 packages; audit reported 14 route entries, zero unexpected routes, and 20 REVIEW_FOR_REMOVAL source files with no direct references. tsc --noEmit returned to shell with no diagnostics. npm reported seven moderate vulnerabilities and install-script warnings for esbuild and unrs-resolver. These are pre-cleanup results, not regression results for this commit.
+
+Remove exactly the 20 audited source files from this migration branch:
+- `src/app/actions.ts`
+- `src/app/anggaran/loading.tsx`
+- `src/app/anggaran/[projectId]/duplicate-project.tsx`
+- `src/app/dashboard/budget-editor.tsx`
+- `src/app/home/loading.tsx`
+- `src/app/keuangan/bon/baru/new-receipt-form.tsx`
+- `src/app/keuangan/bon/[id]/print-bon-button.tsx`
+- `src/app/keuangan/expense-manager.tsx`
+- `src/app/keuangan/loading.tsx`
+- `src/app/pertanian/loading.tsx`
+- `src/app/wawasan/loading.tsx`
+- `src/components/farm/workspace.tsx`
+- `src/components/farm-account-bar.tsx`
+- `src/components/farm-bottom-nav.tsx`
+- `src/components/farm-template.tsx`
+- `src/components/farm-ui.tsx`
+- `src/lib/farm/additional.ts`
+- `src/lib/farm/model.ts`
+- `src/lib/timun-budget.ts`
+- `src/lib/xlsx-export.ts`
+
+Shared CSS, login, auth helpers, assets, game data, old SQL/migrations and historical test files remain. The old repository and historical branches preserve these source files. No database action. Do not execute archived farm tests as game QA. Next: repeat dependency audit/typecheck; validate asset indexes, canonical roster, game model/save, Canvas/Phaser browser and build. Audit npm advisories separately; do not use forced dependency upgrades. No live deploy until tested.
