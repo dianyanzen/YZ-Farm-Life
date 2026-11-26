@@ -12,3 +12,21 @@ Target tunggal: team dianyanzens-projects, project yanzen-e-farmer-staging, ID p
 5. Jangan membuat preview rutin; docs-only [skip vercel]. Pertahankan satu live + dua rollback sebagai target; tidak menghapus tanpa audit alias dan izin. Jangan mengklaim deploy jika belum diverifikasi.
 
 Dokumen historis satu-repo pada riwayat lama bukan kebijakan aktif. Pemisahan kode tidak memisahkan database secara fisik. 
+
+## Rilis game bersama Server 7
+
+Gunakan SHA penuh dari commit kandidat yang sama untuk kedua target. Siapkan build di project Vercel staging yang sudah ada dan paket game di Server 7. Simpan deployment serta paket yang sedang aktif untuk rollback. Vercel Git menyediakan `VERCEL_GIT_COMMIT_SHA` saat system environment variables aktif. Untuk Server 7, simpan SHA hasil checkout pada paket rilis dan teruskan sebagai `YZ_RELEASE_SHA` saat service game dijalankan.
+
+Uji roster, login dan save pada kedua kandidat sebelum mengalihkan trafik. Setelah aktivasi, jalankan pemeriksaan di kedua URL:
+
+```sh
+node scripts/deploy/verify-mirrored-release.mjs <sha-penuh> https://yanzen-e-farmer-staging.vercel.app/game https://10.32.73.7:3002/game
+```
+
+Pemeriksaan gagal jika salah satu target tidak melaporkan SHA yang diminta atau roster 248 belum siap. Jika hanya satu target berhasil beralih, gunakan paket atau deployment sebelumnya pada target tersebut. Verifikasi login dan save secara terpisah dengan akun QA.
+
+Jalankan pemeriksaan dari mesin atau runner yang bisa mengakses kedua target dan mempercayai CA Server 7. Jika URL memakai alamat IP, sertifikat TLS harus mencantumkan IP tersebut sebagai Subject Alternative Name.
+
+Saat menjalankan Docker di balik port mapping atau reverse proxy, set `YZ_GAME_PUBLIC_ORIGIN` ke origin yang persis dibuka pemain, termasuk protokol dan port, tanpa path atau slash terakhir. Save dan reset memeriksa origin tersebut sebelum memproses perubahan.
+
+Sebelum mengaktifkan otomasi, identifikasi service game, URL, dan mekanisme rollback Server 7. Workflow GitHub yang ada menjalankan QA. Jalankan langkah aktivasi untuk kedua target dari satu workflow rilis setelah integrasi Server 7 tervalidasi.

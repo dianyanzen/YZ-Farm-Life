@@ -17,8 +17,8 @@ export default function Login(){
  const [busy,setBusy]=useState(false);
  async function submit(e:FormEvent){
   e.preventDefault();if(busy)return;setBusy(true);setMessage('');setFailed(false);
-  const supabase=createClient();
   try{
+   const supabase=createClient();
    if(mode==='signup'){
     const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+'/login'}});
     if(error)throw error;
@@ -28,7 +28,14 @@ export default function Login(){
     if(error)throw error;
    }
    router.replace('/game');router.refresh();
-  }catch{setFailed(true);setMessage(mode==='signup'?'Pendaftaran gagal. Periksa email dan kata sandi, atau coba masuk jika sudah terdaftar.':'Gagal masuk. Periksa email, kata sandi, dan konfirmasi akun.');}
+  }catch(error){
+   setFailed(true);
+   if(error instanceof Error && ['AuthRetryableFetchError','TimeoutError','AbortError'].includes(error.name)){
+    setMessage('Layanan akun belum merespons. Periksa koneksi lalu coba lagi.');
+   }else{
+    setMessage(mode==='signup'?'Pendaftaran gagal. Periksa email dan kata sandi, atau coba masuk jika sudah terdaftar.':'Gagal masuk. Periksa email, kata sandi, dan konfirmasi akun.');
+   }
+  }
   finally{setBusy(false);}
  }
  return <main className="min-h-dvh grid lg:grid-cols-2">

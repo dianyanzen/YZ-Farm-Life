@@ -34,9 +34,10 @@ function value(v){
  return String(v);
 }
 const ignored=new Set(['name','fullName','canonicalId','occupation','portraitKey','conceptPortrait']);
+const normalizeLineEndings=text=>text.replace(/\r\n/g,'\n');
 const compareOrWrite=(path,text)=>{
  const abs=join(cwd,path);
- if(check){assert.ok(existsSync(abs),'wiki missing '+path);assert.equal(readFileSync(abs,'utf8'),text,'wiki drift '+path);}
+ if(check){assert.ok(existsSync(abs),'wiki missing '+path);assert.equal(normalizeLineEndings(readFileSync(abs,'utf8')),normalizeLineEndings(text),'wiki drift '+path);}
  else writeFileSync(abs,text,'utf8');
 };
 let count=0;

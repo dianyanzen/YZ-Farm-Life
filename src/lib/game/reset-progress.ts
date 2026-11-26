@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { newGame } from "@/lib/game/model";
 import { nextSaveRevision } from "@/lib/game/save-revision";
+import { hasGameRequestOrigin } from "@/lib/game/request-origin";
 
 const noStore = { "Cache-Control": "private, no-store" };
 
@@ -9,8 +10,7 @@ const noStore = { "Cache-Control": "private, no-store" };
  * Only invoked after the player confirms the destructive action in YZ Phone.
  */
 export async function resetPlayerProgress(request: Request) {
-  const origin = request.headers.get("origin");
-  if (!origin || origin !== new URL(request.url).origin) {
+  if (!hasGameRequestOrigin(request)) {
     return NextResponse.json({ error: "Permintaan tidak valid." }, { status: 403, headers: noStore });
   }
 

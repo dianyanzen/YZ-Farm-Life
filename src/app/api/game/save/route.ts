@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { safeLoad } from "@/lib/game/model";
 import { nextSaveRevision } from "@/lib/game/save-revision";
+import { hasGameRequestOrigin } from "@/lib/game/request-origin";
 // Dedicated staging keeps eight routes; POST shares the protected reset handler.
 export { resetPlayerProgress as POST } from "@/lib/game/reset-progress";
 
@@ -24,8 +25,7 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
-  const origin = request.headers.get("origin");
-  if (!origin || origin !== new URL(request.url).origin) {
+  if (!hasGameRequestOrigin(request)) {
     return NextResponse.json({ error: "Permintaan tidak valid." }, { status: 403, headers: noStore });
   }
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {

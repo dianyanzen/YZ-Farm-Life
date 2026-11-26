@@ -5,6 +5,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 const read=path=>JSON.parse(readFileSync(path,'utf8'));
+const portablePath=path=>path.replaceAll('\\','/');
 const index=read('public/game/data/npc/index.json');
 const imageLedger=read('docs/game-dev/characters/PORTRAIT_ASSET_AUDIT.json');
 const shaById=new Map(imageLedger.portraits.map(x=>[x.id,x]));
@@ -42,7 +43,7 @@ for(const entry of index.characters){
  const img=join('public',entry.portraitUrl);
  assert.ok(existsSync(img),'Missing linked portrait: '+img);
  const match=shaById.get(entry.id);
- assert.ok(match&&match.assetPath===img&&match.portrait===entry.portrait,'observed portrait/source mismatch: '+entry.id);
+ assert.ok(match&&match.assetPath===portablePath(img)&&match.portrait===entry.portrait,'observed portrait/source mismatch: '+entry.id);
  const raw=readFileSync(img);
  const gitSha=createHash('sha1').update(Buffer.from('blob '+raw.length+'\0')).update(raw).digest('hex');
  assert.equal(gitSha,match.gitBlobSha,'portrait changed since visual description was written: '+entry.id);
