@@ -1,10 +1,10 @@
-# Pedoman agen — YZ Farm Life / Yanzen E-Farmer
+# Pedoman agen — YZ Farm Life
 
-**Berlaku untuk pekerjaan game, diperbarui 26 November 2026.** Repository juga berisi aplikasi pertanian E-Farmer. Jangan mengubah data, autentikasi, anggaran, atau operasi pertanian karena permintaan revisi narasi/game. Baca dokumen yang relevan, bukan seluruh arsip tanpa memeriksa statusnya.
+**Migrasi repository 26 November 2026 — kandidat belum dirilis.** Repository ini khusus game `dianyanzen/YZ-Farm-Life`. Repository pertanian `dianyanzen/Yanzen-E-Farmer` berada dalam hibernasi; jangan mengubahnya.
 
-## KEBIJAKAN DEPLOYMENT AKTIF — 25 NOVEMBER 2026 (WAJIB)
+## KEBIJAKAN DEPLOYMENT AKTIF (WAJIB)
 
-Baca `docs/DEPLOYMENT_POLICY.md` dan `.agents/skills/yz-farm-deployment/SKILL.md` sebelum perubahan GitHub/Vercel, build, rilis, rollback atau cleanup. Satu repo, dua project permanen: E-Farmer web-only pada `yanzen-e-farmer.vercel.app` dari main; YZ Farm Life game-only pada `yanzen-e-farmer-staging.vercel.app/game` dari branch game aktif yang tercatat di policy. **Semua perubahan game hanya ke project game, tanpa preview rutin atau merge game ke main.** Pemain online bukan blocker rilis selama save kompatibel; game belum dirilis publik. Testing lokal/CI tetap wajib. Dokumentasi-only tidak memerlukan deploy. Verifikasi project/SHA/READY/alias, jangan klaim selesai bila build gagal. Retensi target satu live + maksimal dua rollback; jangan hapus alias aktif, source, data atau save. Policy ini mengalahkan instruksi deployment/preview historis di bawah dan dokumen lainnya, tanpa mengubah aturan atomic assets dan canonical NPC.
+Baca `docs/DEPLOYMENT_POLICY.md` dan `.agents/skills/yz-farm-deployment/SKILL.md`. Seluruh pengembangan game baru hanya di repository ini. Branch migrasi belum menjadi rilis; `main` belum boleh ditimpa sebelum QA. Satu-satunya target game adalah project Vercel yang sudah ada `yanzen-e-farmer-staging`, domain tetap, setelah reconnect repository baru, CI dan isolasi alias tervalidasi. Jangan membuat project baru, mengubah database, save, atau project pertanian. Tidak ada deploy otomatis dari kandidat belum teruji. Dokumen lama satu-repo dan larangan merge main mengacu repository gabungan lama, bukan persetujuan otomatis untuk merge di sini.
 
 ## Prioritas sumber (wajib)
 

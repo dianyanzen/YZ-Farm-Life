@@ -2,10 +2,9 @@
 /**
  * Build-time route isolation for the dedicated Vercel *staging/playtest* project.
  *
- * The main E-Farmer production build is untouched. In an ephemeral Vercel
- * checkout only, remove Next.js route entrypoints that are unrelated to the
- * game. Shared components, models, assets, tests, CSS, layouts, and Supabase
- * helpers remain untouched. The source repository is never pruned.
+ * The standalone game source already excludes farm entrypoints. In an
+ * ephemeral Vercel checkout only, remove explicit debug/game auxiliary routes
+ * to preserve the existing Hobby limit. Shared game code remains untouched.
  *
  * Usage:
  *   node scripts/deploy/vercel-game-playtest.mjs --check
@@ -48,7 +47,9 @@ visit(APP);
 const missing=[...ROUTES].filter(p=>!candidates.includes(p));
 if(missing.length)throw new Error("Required playable route missing: "+missing.join(", "));
 const discarded=candidates.filter(p=>!ROUTES.has(p));
-if(discarded.length<12)throw new Error("Playtest route count unexpectedly low; inspect routes first");
+const DEBUG_ROUTES=new Set(["src/app/game/canvas/page.tsx","src/app/game/phaser/page.tsx","src/app/game/encyclopedia/page.tsx","src/app/api/game/character-bible/[id]/route.ts","src/app/api/game/health/route.ts","src/app/api/game/reset/route.ts"]);
+const unexpected=discarded.filter(p=>!DEBUG_ROUTES.has(p));
+if(unexpected.length)throw new Error("Unexpected non-game route entries: "+unexpected.join(", "));
 if(ROUTES.size>8)throw new Error("Playtest route set is too large for Hobby quota");
 if(mode==="--check"){
  console.log("PASS: game-only Vercel route selection: keep "+ROUTES.size+", skip "+discarded.length+" unrelated route entrypoints.");
@@ -61,7 +62,7 @@ if(process.env.VERCEL_PROJECT_ID&&process.env.VERCEL_PROJECT_ID!==EXPECTED_PROJE
 for(const p of discarded)rmSync(resolve(ROOT,p));
 const landing=resolve(ROOT,"src/app/page.tsx");
 const initial=readFileSync(landing,"utf8");
-if(!initial.includes("export default function Landing"))
+if(!initial.includes('redirect("/game")'))
  throw new Error("Unrecognized landing page; refusing override");
 writeFileSync(landing,'import {redirect} from "next/navigation";\nexport default function Landing(){redirect("/game");}\n');
 const after=[];

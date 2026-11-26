@@ -2,9 +2,8 @@ name: YZ Farm Life Stage 1 — Quality
 on:
   push:
     branches:
-      - feat/yz-farm-life-stage1
-      - feat/yz-pasirluyu-chapter1
-      - feat/yanzen-spatial-irrigation-20261125
+      - main
+      - migration/game-only-20261126
   pull_request:
     paths:
       - ".agents/**"
@@ -53,5 +52,9 @@ jobs:
         run: npm run test:game
       - name: Test core browser flows
         run: npm run test:game:ui && npm run test:game:life:ui && npm run test:portraits:ui && npm run test:game:starter:ui
+      - name: Phaser starter browser flows
+        run: npm run test:game:starter:ui:phaser
+      - name: Check save security and canonical roster
+        run: npm run test && npm run chars:public:check
       - name: Lint
         run: npm run lint
