@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {readFileSync,mkdtempSync,rmSync} from "node:fs";
+import {existsSync,globSync,readFileSync,mkdtempSync,rmSync} from "node:fs";
 import {resolve,join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {build} from "esbuild";
@@ -58,9 +58,15 @@ try{
  assert.ok(client.includes("visualByLegacyId.get(dialogue.npcId)"),"Dialogue portrait must use conservative canonical image matching");
  assert.ok(client.includes("conservativeDisplayMatch(npc,residents)"),"Only name and occupation corroboration may update active nameplates");
  assert.ok(client.includes("approvedByLegacyId"),"Explicit approval must stay separate from display-only mapping");
- const ignore=file(".gitignore");
- assert.ok(ignore.includes("deploy/private/"));
- assert.ok(ignore.includes("**/*_PRIVATE.json"),"Private exported JSON must be ignored outside Docker");
+ if(existsSync(".git") || existsSync(".gitignore")){
+  const ignore=file(".gitignore");
+  assert.ok(ignore.includes("deploy/private/"));
+  assert.ok(ignore.includes("**/*_PRIVATE.json"),"Private exported JSON must be ignored outside Docker");
+ }else{
+  assert.ok(!existsSync("deploy/private"),"Deployment archive must exclude private source");
+  const privateExports=globSync("**/*_PRIVATE.json",{exclude:["node_modules",".next"]});
+  assert.equal(privateExports.length,0,"Deployment archive must exclude private exports");
+ }
  const draftRoute=file("src/app/api/game/resident-bible/[id]/route.ts");
  assert.ok(draftRoute.includes("GAME_BIBLE_EDITOR_USER_IDS"),"Draft route requires editor allowlist");
  assert.ok(draftRoute.includes("status:403"),"Draft route must reject unauthorized users");

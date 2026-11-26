@@ -8,14 +8,14 @@ Target tunggal: team dianyanzens-projects, project yanzen-e-farmer-staging, ID p
 1. Kandidat game-only tidak memiliki entrypoint farm/admin; debug route hanya dihapus dari checkout Vercel. Komponen bersama, riwayat SQL dan aset dipertahankan sampai audit dependensi.
 2. npm ci, typecheck, test:game, chars:public:check, assets:index:check, assets:categories:check, test:game:starter:ui dan :phaser, build. Simpan hasil CI aktual, screenshot dan regresi save. Tidak boleh mengganti main jika QA gagal.
 3. Pertahankan akun, RLS, tabel yz_game_saves, env, private roster 248 dan deployment rollback. Tidak ada migration/reset database live sebagai bagian pemisahan repo.
-4. Setelah QA, jadikan branch game yang teruji sebagai source produksi repository baru; reconnect **project staging yang sudah ada**, bukan membuat project. Pastikan Git source, branch dan alias; jangan mengubah project pertanian. Build npm run build:vercel:game-playtest dengan NEXT_PUBLIC_YZ_GAME_PLAYTEST=1. Satu rilis teruji, status READY dan alias tepat.
+4. Setelah QA, rilis commit game teruji dari Server 7 ke **project staging yang sudah ada** melalui Vercel CLI. GitHub menyimpan source dan hasil QA Server 7 menjadi bukti rilis untuk jalur ini. Pastikan project ID, commit dan alias. Build npm run build:vercel:game-playtest dengan NEXT_PUBLIC_YZ_GAME_PLAYTEST=1. Siapkan deployment produksi tanpa mengalihkan domain sebelum pengujian.
 5. Jangan membuat preview rutin; docs-only [skip vercel]. Pertahankan satu live + dua rollback sebagai target; tidak menghapus tanpa audit alias dan izin. Jangan mengklaim deploy jika belum diverifikasi.
 
 Dokumen historis satu-repo pada riwayat lama bukan kebijakan aktif. Pemisahan kode tidak memisahkan database secara fisik. 
 
 ## Rilis game bersama Server 7
 
-Gunakan SHA penuh dari commit kandidat yang sama untuk kedua target. Siapkan build di project Vercel staging yang sudah ada dan paket game di Server 7. Simpan deployment serta paket yang sedang aktif untuk rollback. Vercel Git menyediakan `VERCEL_GIT_COMMIT_SHA` saat system environment variables aktif. Untuk Server 7, simpan SHA hasil checkout pada paket rilis dan teruskan sebagai `YZ_RELEASE_SHA` saat service game dijalankan.
+Gunakan SHA penuh dari checkout bersih yang sama untuk kedua target. Jalankan gate QA di Server 7 dan simpan hasilnya untuk SHA itu. Siapkan paket game di Server 7 dan buat deployment di project Vercel staging dengan `vercel deploy --prod --skip-domain --project prj_NShhHPImzY1zNXHRksrYAOHGYkJ5 --scope dianyanzens-projects`. Teruskan SHA yang sudah diuji sebagai `YZ_RELEASE_SHA` ke runtime kedua target. Simpan deployment serta paket yang sedang aktif untuk rollback.
 
 Uji roster, login dan save pada kedua kandidat sebelum mengalihkan trafik. Setelah aktivasi, jalankan pemeriksaan di kedua URL:
 
@@ -33,4 +33,4 @@ Saat menjalankan Docker di balik port mapping atau reverse proxy, set `YZ_GAME_P
 
 Tambahkan `https://yanzen-e-farmer-staging.vercel.app/login?mode=recovery` ke Redirect URLs di Supabase Auth. Tambahkan URL Server 7 setelah alamat HTTPS final bisa diakses pemain. Template Reset Password harus memakai tautan konfirmasi Supabase yang meneruskan redirect tersebut. Untuk penggunaan pemain umum, siapkan pengiriman email melalui SMTP dan uji dengan akun QA. Pemain membuka tautan di browser yang dipakai untuk memintanya karena alur PKCE memerlukan verifier yang tersimpan di browser itu.
 
-Sebelum mengaktifkan otomasi, identifikasi service game, URL, dan mekanisme rollback Server 7. Workflow GitHub yang ada menjalankan QA. Jalankan langkah aktivasi untuk kedua target dari satu workflow rilis setelah integrasi Server 7 tervalidasi.
+Sebelum promosi, pastikan domain pertanian tidak terpasang pada deployment staging dan cegah integrasi Git lama mengambil alih domain staging pada push berikutnya. Promosikan kandidat Vercel yang sudah diuji, aktifkan paket yang sama di Server 7, lalu cocokkan SHA keduanya.
