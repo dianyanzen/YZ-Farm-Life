@@ -53,7 +53,8 @@
     "assets:atomic:strict": "node scripts/game-assets/audit-atomic-assets.mjs --strict",
     "test:game:starter": "node tests/game-starter-access.mjs && node tests/game-starter-irrigation.mjs",
     "test:game:starter:ui": "node tests/game-starter-room-ui.mjs",
-    "test:game:starter:ui:phaser": "node -e \"const r=require('node:child_process').spawnSync(process.execPath,['tests/game-starter-room-ui.mjs'],{stdio:'inherit',env:{...process.env,FARM_TEST_ENGINE:'phaser'}});process.exit(r.status ?? 1)\""
+    "test:game:starter:ui:phaser": "node -e \"const r=require('node:child_process').spawnSync(process.execPath,['tests/game-starter-room-ui.mjs'],{stdio:'inherit',env:{...process.env,FARM_TEST_ENGINE:'phaser'}});process.exit(r.status ?? 1)\"",
+    "migration:audit": "node scripts/migration/audit-game-boundary.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.7.0",

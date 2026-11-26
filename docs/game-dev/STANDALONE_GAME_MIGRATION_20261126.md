@@ -35,3 +35,28 @@ Baseline: 982fb5d7fdab61a488128731c340504536bb7b0a (aturan di atas deployment ak
 
 ## Status
 Belum ada hasil typecheck/build/CI/browser. Main, project pertanian, domain staging dan save tidak diubah. QA dahulu, kemudian penetapan branch rilis dan relink Vercel oleh pemilik. Audit docs historis/skill lain pada fase berikutnya.
+
+## Follow-up: local QA when GitHub Actions cannot start
+
+Observed GitHub Actions runs 45783778128 and 45783721587 both completed with startup_failure; the first has zero jobs. Root cause unknown. Do not label a migration test as failed or passed when no test executed. Check Actions settings/billing/runner availability on the account; do not repeatedly rerun blindly.
+
+The read-only audit is `npm run migration:audit`. It scans retained TypeScript imports, literal dynamic imports, and game test/script references to candidate farm-only files. It checks route isolation and marks candidates for review, not automatic deletion. Shared authentication, CSS, assets, SQL history and save remain protected.
+
+Run from a normal checkout (not the bare mirror):
+
+```bash
+git clone -b migration/game-only-20261126 https://github.com/dianyanzen/YZ-Farm-Life.git YZ-Farm-Life-work
+cd YZ-Farm-Life-work
+npm ci
+npm run migration:audit
+npm run typecheck
+npm run assets:index:check
+npm run assets:categories:check
+npm run chars:public:check
+npm run test:game
+npm run test:game:starter:ui
+npm run test:game:starter:ui:phaser
+npm run build
+```
+
+Report exact command and first error, if any. Run on Node 24 as in CI. No database migration or production credential export. UI fixture tests are not live save verification. Do not promote main or relink Vercel before applicable QA succeeds.
