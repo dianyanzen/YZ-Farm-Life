@@ -2,11 +2,16 @@
 
 import Image from 'next/image';
 import {useEffect,useMemo,useState} from 'react';
+import {IYAN_MARKET} from '@/lib/game/model';
 import {WARGAPEDIA_CATEGORIES,wargaDisplayName,wargaPlayerView,type WargaDossier} from '@/lib/game/public-wargapedia';
 
 type CatalogEntry={id:string;name:string;occupation:string;portraitUrl:string};
 type Catalog={characterCount:number;characters:CatalogEntry[]};
 type Profile=WargaDossier&{approval:string;characterClass:string};
+
+function residentPortrait(profile: Pick<CatalogEntry, 'id' | 'portraitUrl'>) {
+ return profile.id === IYAN_MARKET.id ? IYAN_MARKET.portrait : profile.portraitUrl;
+}
 
 /** Public reader, not the developer's 12-dimension dossier inspector. */
 export default function EncyclopediaClient(){
@@ -65,7 +70,7 @@ export default function EncyclopediaClient(){
     <p className="yz-encyclopedia-count">{catalog?`${results.length} nama ditemukan`:'Membuka daftar…'}</p>
     <div className="yz-encyclopedia-people">
      {results.map(x=><button type="button" key={x.id} onClick={()=>open(x.id)} aria-current={selected===x.id?'true':undefined}>
-      <Image src={x.portraitUrl} alt="" width={48} height={48} sizes="48px" unoptimized/>
+      <Image src={residentPortrait(x)} alt="" width={48} height={48} sizes="48px" unoptimized/>
       <span><strong>{wargaDisplayName(x.name)}</strong><small>{x.occupation}</small></span>
      </button>)}
     </div>
@@ -78,7 +83,7 @@ export default function EncyclopediaClient(){
     {selected&&!view&&!error&&<p>Membuka catatan…</p>}
     {view&&profile&&<article data-character-detail={selected??undefined}>
      <div className="yz-encyclopedia-person">
-      <Image src={profile.portraitUrl} alt={`Potret ${view.displayName}`} width={152} height={152} sizes="152px" unoptimized/>
+      <Image src={residentPortrait(profile)} alt={`Potret ${view.displayName}`} width={152} height={152} sizes="152px" unoptimized/>
       <div><h2>{view.displayName}</h2><p>{profile.occupation}</p></div>
      </div>
      <div className="yz-encyclopedia-chapters">

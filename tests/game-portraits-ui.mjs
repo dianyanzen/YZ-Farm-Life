@@ -107,7 +107,7 @@ try {
  const iyan=page.locator('[data-character-detail="W026"]');
  await iyan.getByText("Spesialis peternakan dan hewan",{exact:true}).waitFor();
  await iyan.getByText(/Jual pakan ayam di Pasar Warga/).waitFor();
- assert.equal(await iyan.locator("img").first().getAttribute("src"),"/game/assets/portraits/iyan-market.png");
+ assert.match(await iyan.locator("img").first().getAttribute("src"),/^\/game\/assets\/portraits\/iyan-market\.png\?v=[a-f0-9]{8}$/);
  await iyan.getByRole("button",{name:"Daftar warga"}).click();
 
  for(const cameoId of ['P01','P02']){

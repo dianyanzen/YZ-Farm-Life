@@ -114,7 +114,9 @@ export function wargaPlayerView(doc:WargaDossier):WargaPlayerView{
   addSection(sections,"Cerita asal",[
     area?"Ada bagian dari kisahnya yang bermula di "+area+".":undefined
   ]);
-  const clothing=naturalSentence(fashion.signatureClothing);
+  const clothing=doc.id==="W026"
+   ? "Rambut hitam tersisir ke belakang, kemeja kerja hijau zaitun, dan celemek kanvas cokelat."
+   : naturalSentence(fashion.signatureClothing);
   addSection(sections,"Ciri khas",[
     clothing&&!/\b(?:generik|tanpa mengklaim|pixel|gambar|ilustrasi)\b/i.test(clothing)?clothing:undefined
   ]);
