@@ -54,6 +54,16 @@ for(const id of activeIds){
 }
 assert.equal(ownerSelectedCount,1,"Owner-selected Widi portrait count differs");
 
+const iyanFrames = emotions.map(emotion => emotion === "neutral"
+ ? "public/game/assets/portraits/iyan-market.png"
+ : `public/game/assets/portraits/iyan/${emotion}.png`);
+for (const frame of iyanFrames) {
+ assert.deepEqual(pngSize(frame).slice(0,2),[192,256],frame+" must match the Widi dialogue frame");
+ assert.equal(readFileSync(frame)[25],6,frame+" must retain RGBA transparency");
+}
+assert.equal(new Set(iyanFrames.map(frame=>readFileSync(frame).toString("base64"))).size,8,
+ "Iyan's expressions must be distinct assets");
+
 const dialogue=read("src/app/game/dialogue-panel.tsx");
 assert.ok(dialogue.includes("dialogue.emotions?.[page] ?? dialogue.emotion"),"Per-page expression should override the default");
 assert.ok(dialogue.includes("<Portrait npcId={npc.id}"),"Live dialogues must render expression strips");

@@ -17,7 +17,9 @@ export function legacyPortraitTransform(id: string, column: number) {
 }
 export type PortraitEmotion = (typeof PORTRAIT_EMOTIONS)[number];
 export function iyanPortraitFor(emotion: PortraitEmotion, neutral: string) {
-  return emotion === "neutral" ? neutral : `/game/assets/portraits/iyan/${emotion}.png`;
+  if (emotion === "neutral") return neutral;
+  const version = neutral.split("?")[1];
+  return `/game/assets/portraits/iyan/${emotion}.png${version ? "?" + version : ""}`;
 }
 export const EMOTION_LABELS: Record<PortraitEmotion, string> = {
   neutral: "Netral", happy: "Senang", sad: "Sedih", worried: "Khawatir",

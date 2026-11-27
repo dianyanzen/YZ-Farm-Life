@@ -319,7 +319,7 @@ export function buyWarungItem(s:GameState,item:WarungItem){
     message:product.kind==="drink"?"Yanzen menikmati "+product.name.toLowerCase()+".":"Yanzen makan "+product.name.toLowerCase()+"."};
 }
 export const IYAN_MARKET = {
-  id: "W026", name: "Iyan Rustiana", portrait: "/game/assets/portraits/iyan-market.png?v=b33cbeb9",
+  id: "W026", name: "Iyan Rustiana", portrait: "/game/assets/portraits/iyan-market.png?v=5a8b58af",
   x: 17, y: 9, stallY: 8, opensAt: 9 * 60, closesAt: 17 * 60,
 } as const;
 
