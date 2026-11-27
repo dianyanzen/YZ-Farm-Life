@@ -2,6 +2,10 @@
 
 **Migrasi repository 26 November 2026 — kandidat belum dirilis.** Repository ini khusus game `dianyanzen/YZ-Farm-Life`. Repository pertanian `dianyanzen/Yanzen-E-Farmer` berada dalam hibernasi; jangan mengubahnya.
 
+## Workflow AI Game Studio
+
+Gunakan `docs/game-dev/AI_GAME_STUDIO.md` untuk routing skill dan peran reviewer. Untuk review perubahan gameplay, aset, keamanan, UI atau kesiapan rilis, gunakan `.agents/skills/yz-farm-quality-review/SKILL.md`. Subagent opsional; kebijakan wajib di dokumen ini tetap berlaku.
+
 ## KEBIJAKAN DEPLOYMENT AKTIF (WAJIB)
 
 Baca `docs/DEPLOYMENT_POLICY.md` dan `.agents/skills/yz-farm-deployment/SKILL.md`. Seluruh pengembangan game baru hanya di repository ini. Branch migrasi belum menjadi rilis; `main` belum boleh ditimpa sebelum QA. Satu-satunya target game adalah project Vercel yang sudah ada `yanzen-e-farmer-staging`, domain tetap, setelah reconnect repository baru, CI dan isolasi alias tervalidasi. Jangan membuat project baru, mengubah database, save, atau project pertanian. Tidak ada deploy otomatis dari kandidat belum teruji. Dokumen lama satu-repo dan larangan merge main mengacu repository gabungan lama, bukan persetujuan otomatis untuk merge di sini.
