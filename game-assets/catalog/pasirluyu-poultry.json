@@ -5,15 +5,15 @@
       "assetId": "iyan-avatar",
       "ownerId": "W026",
       "runtimeFile": "public/game/assets/portraits/iyan-market.png",
-      "runtimeSHA256": "5ecce5c875ecc2bfb820b2caf912c69aa7794607fe8a63e5c6849a7bad17351e",
+      "runtimeSHA256": "b33cbeb9ff148b7877b67667875ff09a1c50ab9cf53b1bbc0506f4ffdabe8180",
       "canvasSize": [
-        256,
+        192,
         256
       ],
       "visibleAlphaBounds": [
-        0,
-        0,
-        256,
+        4,
+        1,
+        183,
         256
       ],
       "provenance": "ImageGen portrait using the canonical W026 likeness and an active NPC portrait for style.",
@@ -25,7 +25,7 @@
       "assetId": "iyan-market",
       "ownerId": "W026",
       "runtimeFile": "public/game/assets/characters/iyan-market.png",
-      "runtimeSHA256": "d49581fad9d1e8cdb0d9b1593b3304264875eb541f9489b76b3ee4e68640bd54",
+      "runtimeSHA256": "2703767f7ed0d856f97630806107ac97c4ba3ecf3dbdde38624dfb755c8f9bf5",
       "canvasSize": [
         24,
         32
@@ -33,14 +33,34 @@
       "visibleAlphaBounds": [
         6,
         1,
-        18,
+        17,
         30
       ],
-      "provenance": "Original individual pixel art, facing the market aisle.",
+      "provenance": "Individual ImageGen sprite with W026 poultry merchant workwear, facing the market aisle.",
       "consumers": [
         "Canvas",
         "Phaser"
       ]
+    },
+    {
+      "assetId": "iyan-egg-product",
+      "ownerId": "iyan-feed-stall",
+      "runtimeFile": "public/game/assets/market/iyan/telur-ayam.png",
+      "runtimeSHA256": "42514b5a21b455b94ef5df9ff2713b12697559c8bc1186f9becfd1da22fdef7f",
+      "canvasSize": [128, 128],
+      "visibleAlphaBounds": [18, 9, 124, 127],
+      "provenance": "Individual ImageGen woven egg carrier for Iyan's catalog.",
+      "consumers": ["Katalog lapak Iyan"]
+    },
+    {
+      "assetId": "iyan-feed-product",
+      "ownerId": "iyan-feed-stall",
+      "runtimeFile": "public/game/assets/market/iyan/pakan-ayam.png",
+      "runtimeSHA256": "73bfcf85cd5ba5d60052d209578a5e9bbbdd3e8b0b63f24a7bc87cf9a917a34a",
+      "canvasSize": [56, 56],
+      "visibleAlphaBounds": [5, 3, 51, 56],
+      "provenance": "Individual ImageGen poultry feed sack icon.",
+      "consumers": ["Katalog lapak Iyan"]
     },
     {
       "assetId": "iyan-feed-sack",

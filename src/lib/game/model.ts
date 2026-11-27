@@ -355,6 +355,11 @@ export function poultryStock(s: GameState): Readonly<PoultryStock> {
   return s.poultry ?? EMPTY_POULTRY;
 }
 
+export function eggsAvailableForIyan(s: GameState) {
+  const stock = poultryStock(s);
+  return Math.max(0, stock.eggs - (stock.quest === "sell" ? 1 : 0));
+}
+
 export function iyanDialogue(s: GameState): Omit<Dialogue, "state"> {
   const quest=poultryStock(s).quest;
   let lines: string[];
@@ -363,15 +368,15 @@ export function iyanDialogue(s: GameState): Omit<Dialogue, "state"> {
     "Inggit tadi cari telur buat warung. Coba isi palung ayammu, ambil telurnya besok, terus jual ke beliau. Nanti kabari aku, ya.",
   ];
   else if(quest==="report") lines=["Sudah sampai ke Inggit? Bagus. Besok-besok kalau ada lebih, bawa lagi ke warung. Ini upah yang kujanjikan."];
-  else if(quest==="done") lines=["Eh, Yanzen. Gimana ayamnya? Kalau sudah mulai berebut di palung, ratakan saja pakannya."];
+  else if(quest==="done") lines=["Eh, Yanzen. Mau isi stok pakan? Kalau ada telur lebih, aku juga bisa beli di sini."];
   else lines=[s.minutes<720?"Pagi, Yanzen. Gimana kabar ayam di kebun?":"Eh, Yanzen. Lagi cari pakan?", iyanQuestObjective(quest)];
   return {title:IYAN_MARKET.name,poultryShop:true,lines};
 }
 
-export function interactPoultry(s: GameState, command: "buy-feed" | "feed" | "collect" | "sell-eggs" | "accept-quest" | "report-quest"): {state: GameState; message: string} {
+export function interactPoultry(s: GameState, command: "buy-feed" | "feed" | "collect" | "sell-eggs" | "sell-eggs-to-iyan" | "accept-quest" | "report-quest"): {state: GameState; message: string} {
   const stock = poultryStock(s);
   const target = facingInteraction(s)?.id;
-  if ((command==="buy-feed" || command==="accept-quest" || command==="report-quest") &&
+  if ((command==="buy-feed" || command==="sell-eggs-to-iyan" || command==="accept-quest" || command==="report-quest") &&
       (target!=="iyan-feed" || !iyanMarketOpen(s.minutes))) {
     return {state:s,message:"Temui Iyan di lapaknya pukul 09.00–17.00."};
   }
@@ -399,6 +404,16 @@ export function interactPoultry(s: GameState, command: "buy-feed" | "feed" | "co
       const collected=Math.min(stock.nest,POULTRY_LIMIT-stock.eggs);
       if (!collected) return {state:s,message:"Tas telurmu sudah penuh."};
       return {state:{...s,poultry:{...stock,eggs:stock.eggs+collected,nest:stock.nest-collected,...(stock.quest==="collect"?{quest:"sell" as const}:{})}},message:`Kamu mengambil ${collected} telur.`};
+    case "sell-eggs-to-iyan": {
+      const count = eggsAvailableForIyan(s);
+      if (!count) return {state:s,message:stock.eggs ? "Simpan satu telur buat pesanan Inggit, ya." : "Belum ada telur di tasmu."};
+      const amount = count * POULTRY.eggPrice;
+      if (s.coins > 99999999 - amount) return {state:s,message:"Saldo sudah mencapai batas."};
+      return {
+        state:{...s,coins:s.coins+amount,poultry:{...stock,eggs:stock.eggs-count}},
+        message:`${count} telur dibeli Iyan seharga ${formatGameRupiah(amount)}.`,
+      };
+    }
     case "sell-eggs":
       if (!atWarungCounter(s)) return {state:s,message:"Jual telur langsung ke Inggit saat warung buka."};
       if (!stock.eggs) return {state:s,message:"Belum ada telur di tasmu."};

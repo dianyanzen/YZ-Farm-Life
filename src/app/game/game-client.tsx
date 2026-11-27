@@ -1,6 +1,6 @@
 "use client";
 
-import { IYAN_QUEST_TITLE, POULTRY, interactPoultry, iyanDialogue, poultryStock } from "@/lib/game/model";
+import { IYAN_QUEST_TITLE, POULTRY, eggsAvailableForIyan, interactPoultry, iyanDialogue, poultryStock } from "@/lib/game/model";
 import { WARUNG_PRODUCT_ICONS } from "@/lib/game/merchant-product-assets";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import NextImage from "next/image";
@@ -951,7 +951,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
               setDialogue({...dialogue,lines:[result.message]});
             }}>{poultryStock(game).quest==="report"?"Kabari Iyan soal telur":"Ambil misi · "+IYAN_QUEST_TITLE}</button>}
           {dialogue.poultryShop && <details className="yzg-market" open>
-            <summary><strong>Lapak pakan Iyan</strong><small>Pakan dan kebutuhan ternak</small></summary>
+            <summary><strong>Lapak pakan Iyan</strong><small>Beli pakan unggas atau jual telur ayam</small></summary>
             <div className="yzg-market-grid">
               <button className="yzg-market-item" type="button" disabled={unavailable} onClick={()=>{
                 const result=interactPoultry(game,"buy-feed");
@@ -959,6 +959,17 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
                 setDialogue({...dialogue,lines:[result.message]});
               }}><img className="yzg-market-product-icon" src="/game/assets/market/iyan/pakan-ayam.png" alt="" aria-hidden="true"/><span className="yzg-market-item-text"><strong>Beli {POULTRY.feedPack} porsi pakan · {formatGameRupiah(POULTRY.feedPrice)}</strong>
                 <small>Stok di tas: {poultryStock(game).feed} porsi</small></span>
+              </button>
+              <button className="yzg-market-item" type="button" disabled={unavailable || !eggsAvailableForIyan(game)} onClick={()=>{
+                const result=interactPoultry(game,"sell-eggs-to-iyan");
+                if(result.state!==game){setGame(result.state);void persist(result.state);}
+                setDialogue({...dialogue,lines:[result.message]});
+              }}>
+                <img className="yzg-market-product-icon" src="/game/assets/market/iyan/telur-ayam.png" alt="" aria-hidden="true"/>
+                <span className="yzg-market-item-text">
+                  <strong>Jual telur ke Iyan · {formatGameRupiah(POULTRY.eggPrice)}/butir</strong>
+                  <small>{eggsAvailableForIyan(game)} siap dijual{poultryStock(game).quest==="sell" && poultryStock(game).eggs>0 ? " · 1 untuk Inggit" : ""}</small>
+                </span>
               </button>
             </div>
           </details>}
