@@ -18,13 +18,21 @@ function loadTs(path, overrides = {}) {
   return mod.exports;
 }
 const model = loadTs("src/lib/game/model.ts");
-const { outdoorObjects } = loadTs("src/lib/game/modular-outdoor.ts", {
+const { outdoorObjects, iyanFacing } = loadTs("src/lib/game/modular-outdoor.ts", {
   "./connected-edges": { connectsAt: () => false, sharedBorderProps: () => [] },
   "./model": model,
   "./pasirluyu-master-map": {},
   "./signposts": {},
   "./quest-props": { QUEST_PROPS: [] },
 });
+const { x: iyanX, y: iyanY } = model.IYAN_MARKET;
+for (const [dx,dy,direction] of [[-1,0,"left"],[1,0,"right"],[0,-1,"up"],[0,1,"down"]]) {
+  assert.equal(iyanFacing({x:iyanX+dx,y:iyanY+dy}),direction);
+  const iyan=outdoorObjects("pasar",600,false,false,direction).find(prop=>prop.asset.startsWith("iyan-market-"));
+  assert.equal(iyan.asset,direction==="down"?"iyan-market-sprite":`iyan-market-${direction}`);
+  assert.equal(iyan.groundY,(iyanY+1)*model.WORLD.tile);
+  assert.equal(iyan.visible,true);
+}
 const fieldObjects = outdoorObjects("field", 12 * 60);
 const homeRoof = fieldObjects.find(prop => prop.asset === "yanzen-home-roof");
 const shedRoof = fieldObjects.find(prop => prop.asset === "yanzen-shed-roof");

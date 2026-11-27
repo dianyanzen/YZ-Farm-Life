@@ -235,8 +235,11 @@ try {
  await tapExteriorDoor(poultry,IYAN_MARKET.x*20+10,142,true,{x:IYAN_MARKET.x*20+10,y:(IYAN_MARKET.y+2)*20+10});
  const shop=poultry.getByRole('dialog',{name:/Iyan Rustiana/});
  await shop.getByRole('img',{name:'Iyan Rustiana',exact:true}).waitFor();
+ await shop.locator('[data-character="W026"][data-emotion="neutral"]').waitFor();
  await shop.getByRole('button',{name:'Lanjut ›',exact:true}).click();
+ await shop.locator('[data-character="W026"][data-emotion="worried"] img').evaluate(img=>img.decode());
  await shop.getByRole('button',{name:/Ambil misi · Telur buat Warung/}).click();
+ await shop.locator('[data-character="W026"][data-emotion="happy"] img').evaluate(img=>img.decode());
  await poultry.waitForFunction(()=>JSON.parse(localStorage.getItem('yz-test-save'))?.data?.poultry?.quest==='feed');
  await shop.getByText('Lapak pakan Iyan',{exact:true}).waitFor();
  await shop.getByRole('button',{name:/Beli 5 porsi pakan/}).click();

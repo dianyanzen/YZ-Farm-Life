@@ -948,7 +948,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
             <button type="button" disabled={unavailable} onClick={()=>{
               const result=interactPoultry(game,poultryStock(game).quest==="report"?"report-quest":"accept-quest");
               if(result.state!==game){setGame(result.state);void persist(result.state);}
-              setDialogue({...dialogue,lines:[result.message]});
+              setDialogue({...dialogue,lines:[result.message],emotions:undefined,emotion:result.state===game?"worried":"happy"});
             }}>{poultryStock(game).quest==="report"?"Kabari Iyan soal telur":"Ambil misi · "+IYAN_QUEST_TITLE}</button>}
           {dialogue.poultryShop && <details className="yzg-market" open>
             <summary><strong>Lapak pakan Iyan</strong><small>Beli pakan unggas atau jual telur ayam</small></summary>
@@ -956,14 +956,14 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
               <button className="yzg-market-item" type="button" disabled={unavailable} onClick={()=>{
                 const result=interactPoultry(game,"buy-feed");
                 if(result.state!==game){setGame(result.state);void persist(result.state);}
-                setDialogue({...dialogue,lines:[result.message]});
+                setDialogue({...dialogue,lines:[result.message],emotions:undefined,emotion:result.state===game?"worried":"happy"});
               }}><img className="yzg-market-product-icon" src="/game/assets/market/iyan/pakan-ayam.png" alt="" aria-hidden="true"/><span className="yzg-market-item-text"><strong>Beli {POULTRY.feedPack} porsi pakan · {formatGameRupiah(POULTRY.feedPrice)}</strong>
                 <small>Stok di tas: {poultryStock(game).feed} porsi</small></span>
               </button>
               <button className="yzg-market-item" type="button" disabled={unavailable || !eggsAvailableForIyan(game)} onClick={()=>{
                 const result=interactPoultry(game,"sell-eggs-to-iyan");
                 if(result.state!==game){setGame(result.state);void persist(result.state);}
-                setDialogue({...dialogue,lines:[result.message]});
+                setDialogue({...dialogue,lines:[result.message],emotions:undefined,emotion:result.state===game?"worried":"happy"});
               }}>
                 <img className="yzg-market-product-icon" src="/game/assets/market/iyan/telur-ayam.png" alt="" aria-hidden="true"/>
                 <span className="yzg-market-item-text">

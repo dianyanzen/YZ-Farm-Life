@@ -1,5 +1,5 @@
 import { connectsAt, drawConnectedEdges, sharedBorderProps } from "./connected-edges";
-import { IYAN_MARKET, POULTRY, iyanMarketOpen, marketCounterOpen, ROAD_PATHS, roadSegments, warungCoffee, fieldCanalBank, HOME, INGGIT_WARUNG, NURSERY_BENCH, SHED, riverBanks, RIVER_RICE_BEDS, WORLD, type OutdoorLocation } from "./model";
+import { IYAN_MARKET, POULTRY, iyanMarketOpen, marketCounterOpen, ROAD_PATHS, roadSegments, warungCoffee, fieldCanalBank, HOME, INGGIT_WARUNG, NURSERY_BENCH, SHED, riverBanks, RIVER_RICE_BEDS, WORLD, type Direction, type OutdoorLocation } from "./model";
 import { drawRouteClosures } from "./pasirluyu-master-map";
 import { drawSignposts } from "./signposts";
 import { QUEST_PROPS } from "./quest-props";
@@ -17,6 +17,9 @@ const yanzenExteriorFolder = "locations/yanzen/exterior/";
 export const outdoorSources: Record<string,string> = {
   "chicken-nest-eggs":"locations/poultry/nest-eggs.png",
   "iyan-market-sprite":"characters/iyan-market.png",
+  "iyan-market-left":"characters/iyan/idle-left.png",
+  "iyan-market-right":"characters/iyan/idle-right.png",
+  "iyan-market-up":"characters/iyan/idle-up.png",
   "iyan-feed-sack":"locations/iyan/feed-sack.png",
   "iyan-bran-sack":"locations/iyan/bran-sack.png",
   "iyan-weighing-scale":"locations/iyan/weighing-scale.png",
@@ -279,7 +282,14 @@ export function plotTextureFrame(x:number,y:number,watered:boolean,stage:number)
   return (watered?12:0)+(stage===0?6:3)+((x+2*y)%3);
 }
 
-export function outdoorObjects(location:OutdoorLocation,minutes:number,sluiceOpen=false,eggsReady=false): Placement[] {
+export function iyanFacing(player: {x:number; y:number}): Direction {
+  const dx = player.x - IYAN_MARKET.x, dy = player.y - IYAN_MARKET.y;
+  if (Math.abs(dx) + Math.abs(dy) > 2) return "down";
+  if (Math.abs(dx) > Math.abs(dy)) return dx < 0 ? "left" : "right";
+  return dy < 0 ? "up" : "down";
+}
+
+export function outdoorObjects(location:OutdoorLocation,minutes:number,sluiceOpen=false,eggsReady=false,iyanDirection:Direction="down"): Placement[] {
   const scenery = props[location].map(p => p.asset==="inggit-sign" &&
     (minutes<INGGIT_WARUNG.opensAt || minutes>=INGGIT_WARUNG.closesAt) ? {...p,asset:"inggit-closed-sign"} : p.asset==="bendung-dua-pintu-tutup" && sluiceOpen ? {...p,asset:"bendung-dua-pintu-buka"} : p);
   if(location==="pasar")return [...scenery.map(prop=>{
@@ -288,7 +298,7 @@ export function outdoorObjects(location:OutdoorLocation,minutes:number,sluiceOpe
     if(prop.closedAsset && !marketCounterOpen(minutes,"A04"))return {...prop,asset:prop.closedAsset};
     return prop;
   }), {
-    asset:"iyan-market-sprite",x:(IYAN_MARKET.x+.5)*WORLD.tile,
+    asset:iyanDirection==="down"?"iyan-market-sprite":`iyan-market-${iyanDirection}`,x:(IYAN_MARKET.x+.5)*WORLD.tile,
     y:(IYAN_MARKET.y+1)*WORLD.tile-2,displayW:24,displayH:32,
     visible:iyanMarketOpen(minutes),groundY:(IYAN_MARKET.y+1)*WORLD.tile,
   }];

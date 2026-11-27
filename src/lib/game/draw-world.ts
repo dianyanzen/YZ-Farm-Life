@@ -2,10 +2,11 @@ import { yanzenSprite } from "./yanzen-sprite";
 import type { WeightPose } from "./footwork";
 import type { ActivityFrame } from "./character-activities";
 import type { ToolUse } from "./field-engine";
+import type { NpcStep } from "./npc-motion";
 import {fishingGeometry,fishingPopupLabel,fishingPopupPosition,type FishingVisual} from "./fishing-visuals";
 import { Direction, GameState, isOutdoorLocation, isResidentHome, type ResidentHomeLocation, WORLD, facing, isFarm, HOME, SHED, npcHere, poultryStock, activeQuestProps, weatherForDay, type NpcPlacement } from "./model";
 import { waterRipples } from "./pasirluyu-areas";
-import {drawModularGround, drawIrrigationChannel, outdoorObjects, plotTextureFrame} from "./modular-outdoor";
+import {drawModularGround, drawIrrigationChannel, iyanFacing, outdoorObjects, plotTextureFrame} from "./modular-outdoor";
 import { YANZEN_MODULAR_INTERIORS_ENABLED, interiorOpacity, yanzenInteriorLayout } from "./yanzen-interior-art";
 
 const { height: H, tile: T } = WORLD;
@@ -40,7 +41,7 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
                           position: { x: number; y: number; dir: Direction }, pose: number | null, running: boolean, action: FarmAnimation | undefined, camera: {x:number;y:number},
                           ambient: number, plots: GameState["plots"], weight?: WeightPose,
                           dust?: {x:number;y:number;dir:Direction;phase:number},
-                          fishing?:FishingVisual, activity?:ActivityFrame) {
+                          fishing?:FishingVisual, activity?:ActivityFrame, npcSteps?: ReadonlyMap<string, NpcStep>) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const W = isOutdoorLocation(state.location) ? WORLD.width : 24;
@@ -95,9 +96,9 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
         (prop.y+1)*T-artProp.height,artProp.width,artProp.height);
     }
     const residents=npcHere(state);
-    for(const npc of residents)if(npc.y<=position.y)drawNpc(npc);
+    for(const npc of residents)if((npcSteps?.get(npc.id)?.y ?? npc.y)<=position.y)drawNpc(npc);
     drawPlayer();
-    for(const npc of residents)if(npc.y>position.y)drawNpc(npc);
+    for(const npc of residents)if((npcSteps?.get(npc.id)?.y ?? npc.y)>position.y)drawNpc(npc);
     return;
   }
   // Modular rooms: architecture/floor, then furniture interleaved by feet, then foreground.
@@ -227,19 +228,21 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
     }
   }
   function drawNpc(npc: NpcPlacement) {
-    const dx=position.x-npc.x,dy=position.y-npc.y;
+    const step = npcSteps?.get(npc.id);
+    const { x, y } = step ?? npc;
+    const dx=position.x-x,dy=position.y-y;
     const near=Math.abs(dx)+Math.abs(dy)<=2;
     let dir: Direction=npc.idleFacing??"down";
     if (near) dir=Math.abs(dx)>Math.abs(dy)?(dx<0?"left":"right"):(dy<0?"up":"down");
-    actor(npc.id,npc.x,npc.y,dir,1,npc.color);
-    if (near) label(ctx!,npc.name,npc.x*T-2,npc.y*T-15);
+    actor(npc.id,x,y,step?.dir ?? dir,step?.frame ?? 1,npc.color);
+    if (near) label(ctx!,npc.name,x*T-2,y*T-15);
   }
   for (const [x,y,width] of waterRipples(state.location,ambient,state.sluiceOpen)) {
     box(ctx,x,y,width,1,"#83bdb1");
   }
-  const ordered = npcHere(state).map(npc => ({y:npc.y,draw:() => drawNpc(npc)}));
+  const ordered = npcHere(state).map(npc => ({y:npcSteps?.get(npc.id)?.y ?? npc.y,draw:() => drawNpc(npc)}));
   const physicalProps=[
-    ...outdoorObjects(state.location,state.minutes,state.sluiceOpen,poultryStock(state).nest>0),
+    ...outdoorObjects(state.location,state.minutes,state.sluiceOpen,poultryStock(state).nest>0,iyanFacing(state.player)),
     ...activeQuestProps(state).map(p=>({asset:p.asset,x:(p.x+.5)*T,y:(p.y+1)*T,scale:1,displayW:undefined,displayH:undefined,groundY:undefined,visible:undefined}))
   ];
   for (const prop of physicalProps) {

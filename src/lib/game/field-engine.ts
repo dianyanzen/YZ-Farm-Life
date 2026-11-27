@@ -4,6 +4,7 @@ import { Footwork } from "./footwork";
 import { FieldAudio } from "./field-audio";
 import { type Direction, type FarmTool, type GameState } from "./model";
 import { WalkPath, STEP_MS, RUN_STEP_MS } from "./walking";
+import { NpcMotion } from "./npc-motion";
 import { activityFrame, type ActivityFrame, type CharacterActivity } from "./character-activities";
 import type {FishingVisual} from "./fishing-visuals";
 import type {FishingPhase} from "./fishing-session";
@@ -59,6 +60,7 @@ export class FieldEngine {
   private active = false;
   private camera?: {x:number;y:number};
   private renderer: FieldRendererAdapter | null = null;
+  private npcMotion = new NpcMotion();
 
   setRenderer(renderer: FieldRendererAdapter | null) {
     this.renderer = renderer;
@@ -144,7 +146,8 @@ export class FieldEngine {
         elapsed:now-scene.fishingNotice.startedAt}:undefined
     }:undefined;
     const activity=scene.activity ? activityFrame(scene.activity,now,reduced,game.player.dir) : undefined;
-    const active=!!activity || wasMoving || walk.moving || travelled > 0 || !!action || !!weight || !!dust || pan || !!fishing;
+    const npcSteps = this.renderer ? undefined : this.npcMotion.update(game, now, reduced);
+    const active=!!activity || wasMoving || walk.moving || travelled > 0 || !!action || !!weight || !!dust || pan || !!fishing || !!npcSteps?.size;
     const position = { x: walk.x, y: walk.y, dir: walk.dir };
     if (active || this.active || scene!==this.lastScene || ambient!==this.lastAmbient) {
       const plots = swing && age<impact && !reduced ? swing.before : game.plots;
@@ -154,7 +157,7 @@ export class FieldEngine {
           pose, running, action, camera: { ...camera }, reducedMotion: reduced, ambient, route, plots, weight, dust, fishing, activity
         });
       } else {
-        drawWorld(canvas,game,scene.art,position,pose,running,action,camera,ambient,plots,weight,dust,fishing,activity);
+        drawWorld(canvas,game,scene.art,position,pose,running,action,camera,ambient,plots,weight,dust,fishing,activity,npcSteps);
       }
       if (ambient!==this.lastAmbient || scene!==this.lastScene) this.audio.mix(walk.x,walk.y,game);
     }

@@ -44,6 +44,23 @@ console.log('PASS: faucet toggle, channel access, crops, day transition and save
 
 const { IYAN_MARKET, POULTRY, INGGIT_WARUNG, MARKET_COUNTERS, interactPoultry, poultryStock, areaBlocked, movePlayer, npcWhere }=mod.exports;
 const dayOne=newGame();
+const motionModule={exports:{}};
+const motionCode=buildSync({entryPoints:['src/lib/game/npc-motion.ts'],bundle:true,platform:'node',format:'cjs',write:false}).outputFiles[0].text;
+vm.runInNewContext(motionCode,{module:motionModule,exports:motionModule.exports},{timeout:1500});
+const motion=new motionModule.exports.NpcMotion();
+let witnessedStep=false;
+for(let minute=6*60;minute<20*60 && !witnessedStep;minute++){
+ const state={...dayOne,location:'field',minutes:minute};
+ const steps=motion.update(state,minute*200,false);
+ if(!steps.size)continue;
+ witnessedStep=true;
+ const [id,first]=steps.entries().next().value;
+ const middle=motion.update(state,minute*200+80,false).get(id);
+ assert.equal(Math.abs(middle.x-first.x)+Math.abs(middle.y-first.y),0.5);
+ assert.equal(middle.frame,2);
+ assert.equal(motion.update(state,minute*200+100,true).size,0);
+}
+assert.ok(witnessedStep,"Canvas uses a walking frame for an adjacent scheduled NPC move");
 const visit={...dayOne,location:'pasar',minutes:9*60,player:{x:IYAN_MARKET.x,y:IYAN_MARKET.y+1,dir:'up'}};
 assert.equal(getActionContext(visit).kind,'poultry-shop');
 assert.equal(areaBlocked(visit.location,visit.player.x,visit.player.y,visit),false);

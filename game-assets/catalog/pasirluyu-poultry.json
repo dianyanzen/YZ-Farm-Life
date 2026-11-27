@@ -2,6 +2,209 @@
   "schemaVersion": 1,
   "assets": [
     {
+      "assetId": "iyan-portrait-annoyed",
+      "ownerId": "W026",
+      "runtimeFile": "public/game/assets/portraits/iyan/annoyed.png",
+      "runtimeSHA256": "353279ac1d5b461df6983ee7e6bffbde118661d1ef57b71f7ec6463c4bb85206",
+      "canvasSize": [
+        192,
+        256
+      ],
+      "visibleAlphaBounds": [
+        4,
+        1,
+        183,
+        256
+      ],
+      "provenance": "Individual ImageGen variant based on the W026 portrait or market sprite.",
+      "consumers": [
+        "DialoguePanel"
+      ]
+    },
+    {
+      "assetId": "iyan-portrait-happy",
+      "ownerId": "W026",
+      "runtimeFile": "public/game/assets/portraits/iyan/happy.png",
+      "runtimeSHA256": "613f0a0c4789550bd02cf77a803ea842f131748b487fec683ffdf0dd7816836d",
+      "canvasSize": [
+        192,
+        256
+      ],
+      "visibleAlphaBounds": [
+        4,
+        1,
+        183,
+        256
+      ],
+      "provenance": "Individual ImageGen variant based on the W026 portrait or market sprite.",
+      "consumers": [
+        "DialoguePanel"
+      ]
+    },
+    {
+      "assetId": "iyan-portrait-laughing",
+      "ownerId": "W026",
+      "runtimeFile": "public/game/assets/portraits/iyan/laughing.png",
+      "runtimeSHA256": "982526ecc19acb10fb7911acb5dad2427dd22628d6edd8234e31576b242ecd76",
+      "canvasSize": [
+        192,
+        256
+      ],
+      "visibleAlphaBounds": [
+        4,
+        0,
+        185,
+        256
+      ],
+      "provenance": "Individual ImageGen variant based on the W026 portrait or market sprite.",
+      "consumers": [
+        "DialoguePanel"
+      ]
+    },
+    {
+      "assetId": "iyan-portrait-sad",
+      "ownerId": "W026",
+      "runtimeFile": "public/game/assets/portraits/iyan/sad.png",
+      "runtimeSHA256": "94d21ffa4f7c614436c931bf9fe5b77efeca66fc516ecceac908f5db3df66887",
+      "canvasSize": [
+        192,
+        256
+      ],
+      "visibleAlphaBounds": [
+        4,
+        0,
+        184,
+        256
+      ],
+      "provenance": "Individual ImageGen variant based on the W026 portrait or market sprite.",
+      "consumers": [
+        "DialoguePanel"
+      ]
+    },
+    {
+      "assetId": "iyan-portrait-shy",
+      "ownerId": "W026",
+      "runtimeFile": "public/game/assets/portraits/iyan/shy.png",
+      "runtimeSHA256": "8fe5808558ded59aa1e12961b05d90a08e7a367c39b115363842c96500a5fba7",
+      "canvasSize": [
+        192,
+        256
+      ],
+      "visibleAlphaBounds": [
+        4,
+        0,
+        183,
+        256
+      ],
+      "provenance": "Individual ImageGen variant based on the W026 portrait or market sprite.",
+      "consumers": [
+        "DialoguePanel"
+      ]
+    },
+    {
+      "assetId": "iyan-portrait-surprised",
+      "ownerId": "W026",
+      "runtimeFile": "public/game/assets/portraits/iyan/surprised.png",
+      "runtimeSHA256": "8c396fecb39a6d99c06b5e589c76eb7196dfed17032c36702e0841f078a1b3f2",
+      "canvasSize": [
+        192,
+        256
+      ],
+      "visibleAlphaBounds": [
+        4,
+        0,
+        183,
+        256
+      ],
+      "provenance": "Individual ImageGen variant based on the W026 portrait or market sprite.",
+      "consumers": [
+        "DialoguePanel"
+      ]
+    },
+    {
+      "assetId": "iyan-portrait-worried",
+      "ownerId": "W026",
+      "runtimeFile": "public/game/assets/portraits/iyan/worried.png",
+      "runtimeSHA256": "3cbe604c2a26dc5a9dce59ca36f52691fa57f8dec0ad7bde7f2022c3f095c2c6",
+      "canvasSize": [
+        192,
+        256
+      ],
+      "visibleAlphaBounds": [
+        4,
+        1,
+        189,
+        256
+      ],
+      "provenance": "Individual ImageGen variant based on the W026 portrait or market sprite.",
+      "consumers": [
+        "DialoguePanel"
+      ]
+    },
+    {
+      "assetId": "iyan-world-idle-left",
+      "ownerId": "W026",
+      "runtimeFile": "public/game/assets/characters/iyan/idle-left.png",
+      "runtimeSHA256": "5a205e68e48e67fe6dbea58ebb790ae1ae65da94d2b710c1a611173d8b357238",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "visibleAlphaBounds": [
+        7,
+        1,
+        17,
+        30
+      ],
+      "provenance": "Individual ImageGen variant based on the W026 portrait or market sprite.",
+      "consumers": [
+        "Canvas",
+        "Phaser"
+      ]
+    },
+    {
+      "assetId": "iyan-world-idle-right",
+      "ownerId": "W026",
+      "runtimeFile": "public/game/assets/characters/iyan/idle-right.png",
+      "runtimeSHA256": "09b1d5301fbeeb28f3a1e1688f2bf227bc516464dfdef0ec5ae1cf89026ddf97",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "visibleAlphaBounds": [
+        7,
+        1,
+        16,
+        30
+      ],
+      "provenance": "Individual ImageGen variant based on the W026 portrait or market sprite.",
+      "consumers": [
+        "Canvas",
+        "Phaser"
+      ]
+    },
+    {
+      "assetId": "iyan-world-idle-up",
+      "ownerId": "W026",
+      "runtimeFile": "public/game/assets/characters/iyan/idle-up.png",
+      "runtimeSHA256": "10568e4597f881e031f2252244acc7fd8e66fd7c2dc86d023d898095aae31a3c",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "visibleAlphaBounds": [
+        6,
+        1,
+        17,
+        30
+      ],
+      "provenance": "Individual ImageGen variant based on the W026 portrait or market sprite.",
+      "consumers": [
+        "Canvas",
+        "Phaser"
+      ]
+    },
+    {
       "assetId": "iyan-avatar",
       "ownerId": "W026",
       "runtimeFile": "public/game/assets/portraits/iyan-market.png",

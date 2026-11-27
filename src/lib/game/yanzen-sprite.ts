@@ -4,6 +4,16 @@ import type { fishingGeometry } from "./fishing-visuals";
 import { WORLD } from "./model";
 
 const rows = { down: 0, left: 1, right: 2, up: 3 } as const;
+// Last opaque body row per legacy frame (alpha >= 128). Both engines use the
+// idle stance's foot baseline of tile Y + 17, before intentional weight shifts.
+const GAIT_FEET = [
+  [35,33,34,35,33,34], [35,35,35,35,35,35], [35,35,35,35,35,35], [35,33,34,35,33,34],
+  [37,32,33,37,32,35], [36,35,34,36,35,35], [36,35,34,36,35,35], [37,32,33,37,32,35],
+] as const;
+const TURN_FEET: readonly (readonly number[])[] = [
+  [37,37,38], [37,37,37], [36,36,36], [35,37,37],
+  [35,37,37], [35,37,37], [36,36,36], [37,37,37],
+];
 
 type PlayerMotion = Pick<FieldFrame, "state" | "position" | "pose" | "running" | "weight" | "action">;
 type HeldProp = { key: string; x: number; y: number; angle?: number };
@@ -47,11 +57,12 @@ export function yanzenSprite(
   }
   if (weight) {
     return { source: "turns", row: weight.row, column: weight.column, width: 32, height: 40,
-      x: x - 6 + weight.shiftX, y: y - 20 + weight.shiftY };
+      x: x - 6 + weight.shiftX, y: y + 17 - TURN_FEET[weight.row][weight.column] + weight.shiftY };
   }
   if (pose !== null) {
-    return { source: "gaits", row: rows[position.dir] + (running ? 4 : 0), column: pose,
-      width: 32, height: 40, x: x - 6, y: y - 18 };
+    const row = rows[position.dir] + (running ? 4 : 0);
+    return { source: "gaits", row, column: pose,
+      width: 32, height: 40, x: x - 6, y: y + 17 - GAIT_FEET[row][pose] };
   }
   return { source: "people", row: rows[position.dir], column: 1, width: 24, height: 32, x: atom.x, y: atom.y };
 }

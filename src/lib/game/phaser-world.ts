@@ -15,7 +15,7 @@ import { RESIDENT_HOMES, isResidentHome, WORLD, facing, isOutdoorLocation, npcHe
 import type { FieldFrame, WorldPick } from "./field-engine";
 import { waterRipples } from "./pasirluyu-areas";
 import {fishingGeometry,fishingPopupPosition,fishingPopupLabel} from "./fishing-visuals";
-import { drawModularGround, drawIrrigationChannel, outdoorObjects, outdoorSources, plotTextureFrame } from "./modular-outdoor";
+import { drawModularGround, drawIrrigationChannel, iyanFacing, outdoorObjects, outdoorSources, plotTextureFrame } from "./modular-outdoor";
 import { YANZEN_MODULAR_INTERIORS_ENABLED, yanzenInteriorAssets, yanzenInteriorLayout, interiorDepth, interiorOpacity } from "./yanzen-interior-art";
 
 const WIDTH = WORLD.width * WORLD.tile;
@@ -396,8 +396,9 @@ class YZWorldScene extends Phaser.Scene {
       }
     } else this.irrigation.setVisible(false);
     const eggsReady=poultryStock(frame.state).nest>0;
-    const propState=location+":"+frame.state.minutes+":"+Number(!!frame.state.sluiceOpen)+":"+Number(eggsReady);
-    if (isOutdoorLocation(location) && propState!==this.propState) outdoorObjects(location,frame.state.minutes,frame.state.sluiceOpen,eggsReady).forEach((prop,index) => {
+    const iyanDirection=location==="pasar" ? iyanFacing(frame.state.player) : "down";
+    const propState=location+":"+frame.state.minutes+":"+Number(!!frame.state.sluiceOpen)+":"+Number(eggsReady)+":"+iyanDirection;
+    if (isOutdoorLocation(location) && propState!==this.propState) outdoorObjects(location,frame.state.minutes,frame.state.sluiceOpen,eggsReady,iyanDirection).forEach((prop,index) => {
       const sprite = this.mapProps[index];
 
       if (!sprite) return;

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "source": "game-assets/catalog/asset-database.json",
-  "totalMedia": 4958,
-  "uniqueContents": 1512,
-  "totalBytes": 328853224,
+  "totalMedia": 4968,
+  "uniqueContents": 1522,
+  "totalBytes": 329390936,
   "categories": [
     {
       "id": "characters",
       "label": "Karakter dan sprite gerak",
       "description": "Aktor, avatar, karakter dan konsep profesi",
-      "mediaCount": 808,
-      "bytes": 155110277,
+      "mediaCount": 811,
+      "bytes": 155112473,
       "sections": [
         {
           "id": "aset/avatar",
@@ -47,6 +47,10 @@
         {
           "id": "characters/activities",
           "count": 127
+        },
+        {
+          "id": "characters/iyan",
+          "count": 3
         },
         {
           "id": "explore-bandung/avatar",
@@ -130,8 +134,8 @@
       "id": "portraits",
       "label": "Potret dan ekspresi",
       "description": "Ekspresi dialog dan ilustrasi konsep Bandung",
-      "mediaCount": 469,
-      "bytes": 54149489,
+      "mediaCount": 476,
+      "bytes": 54685005,
       "sections": [
         {
           "id": "atlas-bandung/potret-baru",
@@ -180,6 +184,10 @@
         {
           "id": "portraits/bandung/specialists",
           "count": 6
+        },
+        {
+          "id": "portraits/iyan",
+          "count": 7
         },
         {
           "id": "YZ_Farm_Life_Atlas_Bandung/potret-baru",

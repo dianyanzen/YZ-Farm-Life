@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { bandungConceptPortraitPath } from "@/lib/game/bandung-concept-portrait";
 import type { ResidentProfile } from "@/lib/game/resident-profile";
 import NextImage from "next/image";
-import { portraitCharacter, portraitColumn, EMOTION_LABELS, PORTRAIT_EMOTIONS } from "@/lib/game/portraits";
+import { iyanPortraitFor, legacyPortraitTransform, portraitCharacter, portraitColumn, EMOTION_LABELS, PORTRAIT_EMOTIONS } from "@/lib/game/portraits";
 import { NPCS, type Dialogue, type Emotion, type GameState } from "@/lib/game/model";
 import {wargaDisplayName} from "@/lib/game/public-wargapedia";
 
@@ -19,10 +19,12 @@ export function Portrait({ npcId, emotion = "neutral", name }: { npcId: string; 
     backgroundImage: `url("${person.sheet}")`,
     backgroundSize: "800% 100%",
     backgroundPosition: `${(column / 7) * 100}% center`,
+    transform: legacyPortraitTransform(npcId, column),
   } : undefined;
   return <span role="img" aria-label={label} className="yzg-portrait"
-    data-character={npcId} data-emotion={PORTRAIT_EMOTIONS[column]} style={style}>
-    {!person && <span className="yzg-portrait-fallback" aria-hidden="true">{name?.slice(0,1) || "?"}</span>}
+    data-character={npcId} data-emotion={PORTRAIT_EMOTIONS[column]}>
+    {person ? <span className="yzg-legacy-portrait-frame" aria-hidden="true" style={style}/> :
+      <span className="yzg-portrait-fallback" aria-hidden="true">{name?.slice(0,1) || "?"}</span>}
   </span>;
 }
 
@@ -66,11 +68,14 @@ function DialogueLine({ line, onNext, last }: { line: string; onNext: () => void
 export default function DialoguePanel({ dialogue, resident, children }: { dialogue: Dialogue; game: GameState; resident?: ResidentProfile; children: ReactNode }) {
   const [page, setPage] = useState(0);
   const npc = NPCS.find(n => n.id === dialogue.npcId);
+  const emotion = dialogue.emotions?.[page] ?? dialogue.emotion ?? "neutral";
   const last = page >= dialogue.lines.length - 1;
   return <>
     <div className="yzg-dialog-head"><b>{resident?.name?wargaDisplayName(resident.name):(npc?.name || dialogue.title)}</b><span className="yzg-sr-only">Bagian {page + 1} dari {dialogue.lines.length}</span></div>
     <div className="yzg-dialog-scene">
-      {dialogue.poultryShop && <NextImage src={IYAN_MARKET.portrait} width={112} height={150} className="yzg-portrait yzg-portrait--individual" alt={IYAN_MARKET.name} unoptimized/>}
+      {dialogue.poultryShop && <span className="yzg-portrait yzg-portrait--individual" data-character={IYAN_MARKET.id} data-emotion={emotion}>
+        <NextImage src={iyanPortraitFor(emotion,IYAN_MARKET.portrait)} width={112} height={150} alt={IYAN_MARKET.name} unoptimized/>
+      </span>}
       {npc && <Portrait npcId={npc.id} emotion={dialogue.emotions?.[page] ?? dialogue.emotion}
         name={resident?.name ? wargaDisplayName(resident.name) : npc.name}/>}
       <div className="yzg-dialog-copy">

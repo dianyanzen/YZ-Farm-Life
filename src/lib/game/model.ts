@@ -370,7 +370,8 @@ export function iyanDialogue(s: GameState): Omit<Dialogue, "state"> {
   else if(quest==="report") lines=["Sudah sampai ke Inggit? Bagus. Besok-besok kalau ada lebih, bawa lagi ke warung. Ini upah yang kujanjikan."];
   else if(quest==="done") lines=["Eh, Yanzen. Mau isi stok pakan? Kalau ada telur lebih, aku juga bisa beli di sini."];
   else lines=[s.minutes<720?"Pagi, Yanzen. Gimana kabar ayam di kebun?":"Eh, Yanzen. Lagi cari pakan?", iyanQuestObjective(quest)];
-  return {title:IYAN_MARKET.name,poultryShop:true,lines};
+  const emotions: Emotion[] = !quest ? ["neutral", "worried"] : quest==="report" ? ["happy"] : lines.map(()=> "neutral");
+  return {title:IYAN_MARKET.name,poultryShop:true,lines,emotions};
 }
 
 export function interactPoultry(s: GameState, command: "buy-feed" | "feed" | "collect" | "sell-eggs" | "sell-eggs-to-iyan" | "accept-quest" | "report-quest"): {state: GameState; message: string} {
