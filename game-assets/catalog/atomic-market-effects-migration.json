@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "status": "integrated-candidate-pending-runtime-qa",
+  "baseCommit": "809c24cd096e0ed4c13c022f733ae53f6114d44d",
+  "provenance": "Original hand-authored vector geometry, not cropped from any legacy sheet. SVG source is also runtime file.",
+  "assets": [
+    {
+      "assetId": "effects.farm.harvest-0",
+      "ownerId": "farm-tool-effect:harvest",
+      "objectId": "harvest-0",
+      "sourceFile": "public/game/assets/effects/farm/harvest-0.svg",
+      "runtimeFile": "public/game/assets/effects/farm/harvest-0.svg",
+      "gitBlobSha": "200d1a6ffc8b40a54d5a232b2935748e8adb731d",
+      "bytes": 229,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.harvest-1",
+      "ownerId": "farm-tool-effect:harvest",
+      "objectId": "harvest-1",
+      "sourceFile": "public/game/assets/effects/farm/harvest-1.svg",
+      "runtimeFile": "public/game/assets/effects/farm/harvest-1.svg",
+      "gitBlobSha": "aa7ca012c0b5bee46f87f009d4e6cd6102f9237e",
+      "bytes": 450,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.harvest-2",
+      "ownerId": "farm-tool-effect:harvest",
+      "objectId": "harvest-2",
+      "sourceFile": "public/game/assets/effects/farm/harvest-2.svg",
+      "runtimeFile": "public/game/assets/effects/farm/harvest-2.svg",
+      "gitBlobSha": "1afa627856a6e3286f1bbaae88c310d50c77c23b",
+      "bytes": 564,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.harvest-3",
+      "ownerId": "farm-tool-effect:harvest",
+      "objectId": "harvest-3",
+      "sourceFile": "public/game/assets/effects/farm/harvest-3.svg",
+      "runtimeFile": "public/game/assets/effects/farm/harvest-3.svg",
+      "gitBlobSha": "8923cfcb20663ad6443afc95c7565e3b368087e3",
+      "bytes": 563,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.hoe-0",
+      "ownerId": "farm-tool-effect:hoe",
+      "objectId": "hoe-0",
+      "sourceFile": "public/game/assets/effects/farm/hoe-0.svg",
+      "runtimeFile": "public/game/assets/effects/farm/hoe-0.svg",
+      "gitBlobSha": "d0c0e0f6aea3d7863f1be633670db7feef870593",
+      "bytes": 457,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.hoe-1",
+      "ownerId": "farm-tool-effect:hoe",
+      "objectId": "hoe-1",
+      "sourceFile": "public/game/assets/effects/farm/hoe-1.svg",
+      "runtimeFile": "public/game/assets/effects/farm/hoe-1.svg",
+      "gitBlobSha": "f54a9f2c075124519938de9670b658b7e949f731",
+      "bytes": 567,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.hoe-2",
+      "ownerId": "farm-tool-effect:hoe",
+      "objectId": "hoe-2",
+      "sourceFile": "public/game/assets/effects/farm/hoe-2.svg",
+      "runtimeFile": "public/game/assets/effects/farm/hoe-2.svg",
+      "gitBlobSha": "6d59122c910159e3d628e3d9aa3cd61d680e41b6",
+      "bytes": 565,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.hoe-3",
+      "ownerId": "farm-tool-effect:hoe",
+      "objectId": "hoe-3",
+      "sourceFile": "public/game/assets/effects/farm/hoe-3.svg",
+      "runtimeFile": "public/game/assets/effects/farm/hoe-3.svg",
+      "gitBlobSha": "df3a05971f986eeadaab2d730351e0a9f20f15f8",
+      "bytes": 569,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.seed-0",
+      "ownerId": "farm-tool-effect:seed",
+      "objectId": "seed-0",
+      "sourceFile": "public/game/assets/effects/farm/seed-0.svg",
+      "runtimeFile": "public/game/assets/effects/farm/seed-0.svg",
+      "gitBlobSha": "f194624ee8d4e0a66ae8e2652a5bfc6d2da7e3ab",
+      "bytes": 229,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.seed-1",
+      "ownerId": "farm-tool-effect:seed",
+      "objectId": "seed-1",
+      "sourceFile": "public/game/assets/effects/farm/seed-1.svg",
+      "runtimeFile": "public/game/assets/effects/farm/seed-1.svg",
+      "gitBlobSha": "a8aac75553a339a3776f5ed187029d18fa94374b",
+      "bytes": 339,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.seed-2",
+      "ownerId": "farm-tool-effect:seed",
+      "objectId": "seed-2",
+      "sourceFile": "public/game/assets/effects/farm/seed-2.svg",
+      "runtimeFile": "public/game/assets/effects/farm/seed-2.svg",
+      "gitBlobSha": "650dd5ba3d1fda779db59d9d14b04e253b02ac7f",
+      "bytes": 457,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.seed-3",
+      "ownerId": "farm-tool-effect:seed",
+      "objectId": "seed-3",
+      "sourceFile": "public/game/assets/effects/farm/seed-3.svg",
+      "runtimeFile": "public/game/assets/effects/farm/seed-3.svg",
+      "gitBlobSha": "5dfe67770d34ec4f63f1d119dd06b6fea9545852",
+      "bytes": 457,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.water-0",
+      "ownerId": "farm-tool-effect:water",
+      "objectId": "water-0",
+      "sourceFile": "public/game/assets/effects/farm/water-0.svg",
+      "runtimeFile": "public/game/assets/effects/farm/water-0.svg",
+      "gitBlobSha": "421e436aa97c908f429c47024abc2e536ef7abdd",
+      "bytes": 341,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.water-1",
+      "ownerId": "farm-tool-effect:water",
+      "objectId": "water-1",
+      "sourceFile": "public/game/assets/effects/farm/water-1.svg",
+      "runtimeFile": "public/game/assets/effects/farm/water-1.svg",
+      "gitBlobSha": "11abda0cfb12728401e77d2b468530550e073b6c",
+      "bytes": 451,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.water-2",
+      "ownerId": "farm-tool-effect:water",
+      "objectId": "water-2",
+      "sourceFile": "public/game/assets/effects/farm/water-2.svg",
+      "runtimeFile": "public/game/assets/effects/farm/water-2.svg",
+      "gitBlobSha": "8c048440ecb86109a455cbbca60e05f26620cbc2",
+      "bytes": 566,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "effects.farm.water-3",
+      "ownerId": "farm-tool-effect:water",
+      "objectId": "water-3",
+      "sourceFile": "public/game/assets/effects/farm/water-3.svg",
+      "runtimeFile": "public/game/assets/effects/farm/water-3.svg",
+      "gitBlobSha": "e3327baaa7800a33458951675c114a9eb4d1c42e",
+      "bytes": 571,
+      "displaySize": [
+        16,
+        16
+      ],
+      "consumers": [
+        "farmEffectAssets",
+        "Canvas",
+        "Phaser"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "market.ayu.cucumber",
+      "ownerId": "A04",
+      "objectId": "cucumber",
+      "sourceFile": "public/game/assets/market/ayu/cucumber.svg",
+      "runtimeFile": "public/game/assets/market/ayu/cucumber.svg",
+      "gitBlobSha": "38c6d8c75cd34898887e839b93968b7fd8162712",
+      "bytes": 475,
+      "displaySize": [
+        56,
+        56
+      ],
+      "consumers": [
+        "marketItemAssets",
+        "GameClient"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "market.ayu.seeds",
+      "ownerId": "A04",
+      "objectId": "seeds",
+      "sourceFile": "public/game/assets/market/ayu/seeds.svg",
+      "runtimeFile": "public/game/assets/market/ayu/seeds.svg",
+      "gitBlobSha": "11b0042eda33ad73f51ad0a81888e3fa315d5e5f",
+      "bytes": 464,
+      "displaySize": [
+        56,
+        56
+      ],
+      "consumers": [
+        "marketItemAssets",
+        "GameClient"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "market.widi.bait",
+      "ownerId": "C07",
+      "objectId": "bait",
+      "sourceFile": "public/game/assets/market/widi/bait.svg",
+      "runtimeFile": "public/game/assets/market/widi/bait.svg",
+      "gitBlobSha": "8b4e06c6faacc10eaed9513ae208f620089013d2",
+      "bytes": 496,
+      "displaySize": [
+        56,
+        56
+      ],
+      "consumers": [
+        "marketItemAssets",
+        "GameClient"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "market.widi.bandeng",
+      "ownerId": "C07",
+      "objectId": "bandeng",
+      "sourceFile": "public/game/assets/market/widi/bandeng.svg",
+      "runtimeFile": "public/game/assets/market/widi/bandeng.svg",
+      "gitBlobSha": "bcf97e8980ebb7356707c19168be7c6eff82c96c",
+      "bytes": 463,
+      "displaySize": [
+        56,
+        56
+      ],
+      "consumers": [
+        "marketItemAssets",
+        "GameClient"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "market.widi.belanak",
+      "ownerId": "C07",
+      "objectId": "belanak",
+      "sourceFile": "public/game/assets/market/widi/belanak.svg",
+      "runtimeFile": "public/game/assets/market/widi/belanak.svg",
+      "gitBlobSha": "f6195e2d951ba27c9a17289369b649a84a0ebe8b",
+      "bytes": 449,
+      "displaySize": [
+        56,
+        56
+      ],
+      "consumers": [
+        "marketItemAssets",
+        "GameClient"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "market.widi.kakap_putih",
+      "ownerId": "C07",
+      "objectId": "kakap_putih",
+      "sourceFile": "public/game/assets/market/widi/kakap_putih.svg",
+      "runtimeFile": "public/game/assets/market/widi/kakap_putih.svg",
+      "gitBlobSha": "63737b3744d0f9f2f3aa63c376512c655387fd9a",
+      "bytes": 493,
+      "displaySize": [
+        56,
+        56
+      ],
+      "consumers": [
+        "marketItemAssets",
+        "GameClient"
+      ],
+      "qaStatus": "STATIC_VERIFIED_RUNTIME_NOT_RUN"
+    }
+  ]
+}

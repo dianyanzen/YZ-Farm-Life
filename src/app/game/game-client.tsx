@@ -10,6 +10,8 @@ import { acceptOrder, facing, GameState, FarmTool, meetNpc, movePlayer,
   choosePhoto, getActionContext, interactionHitboxAt, irrigateGarden, farmOverview, sellableCucumbers, equipFarmTool, cycleFarmTool, transferTool, upgradeToolBag, bagCapacity, TOOL_CATALOG, toolName, formatGameRupiah, type ToolId, type PhotoChoice, type SocialChoice, type Dialogue } from "@/lib/game/model";
 import { activityAssets, activityDuration, type ActivityAnchor, type CharacterActivity, type CharacterActivityId } from "@/lib/game/character-activities";
 import { outdoorSources } from "@/lib/game/modular-outdoor";
+import { marketItemAssets } from "@/lib/game/market-art";
+import { farmEffectAssets } from "@/lib/game/farm-effect-art";
 import { type WorldArt } from "@/lib/game/draw-world";
 import { YANZEN_MODULAR_INTERIORS_ENABLED, yanzenInteriorAssets } from "@/lib/game/yanzen-interior-art";
 import { START_LOCATION } from "@/lib/game/bandung-locations";
@@ -122,7 +124,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
   const [swing, setSwing] = useState<ToolUse | null>(null);
   useEffect(() => {
     let active = true;
-    const sources = { ...Object.fromEntries(RESIDENT_HOMES.map(home=>[home.location,"residences/"+home.location+".png"])), people: "characters/stage1.png", gaits: "characters/yanzen-gaits.png", turns: "characters/yanzen-turns.png", effects: "tiles/field-effects.png",
+    const sources = { ...Object.fromEntries(RESIDENT_HOMES.map(home=>[home.location,"residences/"+home.location+".png"])), people: "characters/stage1.png", gaits: "characters/yanzen-gaits.png", turns: "characters/yanzen-turns.png",
       rumahDay: "pasirluyu/rumah-yanzen-interior-day.svg", rumahEvening: "pasirluyu/rumah-yanzen-interior-evening.svg",
       gudangInterior: "pasirluyu/gudang-interior.svg" };
     for (const [key, path] of Object.entries(sources)) {
@@ -136,6 +138,11 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
         if (active) setArt(previous => ({...previous,roomAssets:{...previous.roomAssets,[key]:image}}));
       };
       image.src = "/game/assets/" + path;
+    }
+    for (const [key,path] of Object.entries(farmEffectAssets)) {
+      const image = new Image();
+      image.onload = () => { if(active)setArt(previous=>({...previous,effects:{...previous.effects,[key]:image}})); };
+      image.src = "/game/assets/"+path;
     }
     for (const [key,path] of Object.entries(activityAssets)) {
       const image = new Image();
@@ -997,12 +1004,8 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
                     if(result.state!==game){setGame(result.state);void persist(result.state);}
                     setDialogue({...dialogue,title:"Lapak pasar",lines:[result.message],choices:undefined,emotions:undefined});
                   }}>
-                    {fish && (item==="lele"||item==="nila") ?
-                      <img className="yzg-market-freshwater" src={"/game/assets/fish/"+item+".png"} alt="" aria-hidden="true"/> :
-                     fish ? <span className="yzg-market-sprite yzg-market-sprite--widi" aria-hidden="true"
-                      style={{backgroundPosition:fish.frame===0?"100% 0%":fish.frame===1?"0% 100%":"50% 100%"}}/> :
-                      <span className={dialogue.npcId==="C07"?"yzg-market-sprite yzg-market-sprite--widi":"yzg-market-sprite yzg-market-sprite--ayu"}
-                        style={{backgroundPosition:item==="bait"?"50% 0%":item==="seeds"?"0% 0%":"0% 100%"}} aria-hidden="true"/>}
+                    <NextImage className="yzg-market-sprite" src={"/game/assets/"+marketItemAssets[item]}
+                      width={56} height={56} unoptimized alt="" aria-hidden="true"/>
                     <span className="yzg-market-item-text"><strong>{itemName}</strong><small>{detail}</small></span>
                   </button>;
                 })}

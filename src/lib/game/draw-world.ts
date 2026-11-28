@@ -1,4 +1,5 @@
 import { yanzenSprite } from "./yanzen-sprite";
+import { farmEffectKey } from "./farm-effect-art";
 import type { WeightPose } from "./footwork";
 import type { ActivityFrame } from "./character-activities";
 import type { ToolUse } from "./field-engine";
@@ -26,7 +27,7 @@ function drawPerson(ctx: CanvasRenderingContext2D, tx: number, ty: number,
   box(ctx,x+5,y+3,11,3,hair);
   box(ctx,x+6,y+6,1,1,"#283c35");box(ctx,x+12,y+6,1,1,"#283c35");
 }
-export type WorldArt = Partial<Record<ResidentHomeLocation,HTMLImageElement>> & { people?: HTMLImageElement; gaits?: HTMLImageElement; turns?: HTMLImageElement; effects?: HTMLImageElement;
+export type WorldArt = Partial<Record<ResidentHomeLocation,HTMLImageElement>> & { people?: HTMLImageElement; gaits?: HTMLImageElement; turns?: HTMLImageElement; effects?: Record<string,HTMLImageElement>;
   outdoor?: Record<string,HTMLImageElement>;
   activityAssets?: Record<string,HTMLImageElement>;
   roomAssets?: Record<string, HTMLImageElement>;
@@ -273,10 +274,11 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
     }
   }
   drawPlayer();
-  if (action && art.effects && action.effect>=0) {
-    const row={hoe:0,seed:1,water:2,harvest:3}[action.use.tool];
+  if (action) {
+    const key=farmEffectKey(action.use.tool,action.effect);
+    const effect=key?art.effects?.[key]:undefined;
     const {x,y}=action.use.target;
-    ctx.drawImage(art.effects,action.effect*16,row*16,16,16,x*T+2,y*T+1,16,16);
+    if(effect)ctx.drawImage(effect,x*T+2,y*T+1,16,16);
   }
   for (const item of ordered) if (item.y>actorPoint.y) item.draw();
   // Held rod, hand swing, line and small water bobber use the very same

@@ -11,6 +11,8 @@ const { outputFiles } = buildSync({
     contents: `
       export { outdoorSources } from "./src/lib/game/modular-outdoor";
       export { activityAssets } from "./src/lib/game/character-activities";
+      export { marketItemAssets } from "./src/lib/game/market-art";
+      export { farmEffectAssets, farmEffectKey } from "./src/lib/game/farm-effect-art";
       export { yanzenInteriorAssets } from "./src/lib/game/yanzen-interior-art";
       export { RESIDENT_HOMES, RIVER_FISH_IDS } from "./src/lib/game/model";
     `,
@@ -23,17 +25,26 @@ const { outputFiles } = buildSync({
 const runtime = { exports: {} };
 runInNewContext(outputFiles[0].text, { module: runtime, exports: runtime.exports });
 const {
-  outdoorSources, activityAssets, yanzenInteriorAssets, RESIDENT_HOMES, RIVER_FISH_IDS,
+  outdoorSources, activityAssets, marketItemAssets, farmEffectAssets, farmEffectKey, yanzenInteriorAssets, RESIDENT_HOMES, RIVER_FISH_IDS,
 } = runtime.exports;
 const prefix = "/game/assets/";
 const urls = new Set([
   ...Object.values(outdoorSources).map(path => prefix + path),
   ...Object.values(activityAssets).map(path => prefix + path),
+  ...Object.values(marketItemAssets).map(path => prefix + path),
+  ...Object.values(farmEffectAssets).map(path => prefix + path),
   ...Object.values(yanzenInteriorAssets).map(path => prefix + path),
   ...RESIDENT_HOMES.map(home => prefix + "residences/" + home.location + ".png"),
   ...RIVER_FISH_IDS.map(id => prefix + "fish/" + id + ".png"),
 ]);
 
+assert.equal(new Set(Object.values(marketItemAssets)).size,8);
+assert.equal(new Set(Object.values(farmEffectAssets)).size,16);
+for(const tool of ["hoe","seed","water","harvest"]){
+  assert.equal(farmEffectKey(tool,-1),null);
+  assert.equal(farmEffectKey(tool,4),null);
+  for(let i=0;i<4;i++)assert.equal(farmEffectKey(tool,i),tool+"-"+i);
+}
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));
 for (const character of readJson("public/game/data/npc/index.json").characters) {
   urls.add(character.portraitUrl);

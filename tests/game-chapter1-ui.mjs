@@ -241,7 +241,7 @@ try {
     window.__fieldTrace = [];
     const draw = CanvasRenderingContext2D.prototype.drawImage;
     CanvasRenderingContext2D.prototype.drawImage = function (im,...args) {
-      if (im.src?.endsWith('/field-effects.png') || im.src?.includes('/activities/hoe-left-'))
+      if (im.src?.includes('/effects/farm/hoe-') || im.src?.includes('/activities/hoe-left-'))
         window.__fieldTrace.push([im.src.split('/').pop(),args[0],performance.now()]);
       return draw.call(this,im,...args);
     };
@@ -250,9 +250,9 @@ try {
   await go(field,'ArrowLeft'); // (11,10) faces the first plot.
   await field.waitForTimeout(300);
   await go(field,'e');
-  await field.waitForFunction(()=>window.__fieldTrace.some(e=>e[0]==='field-effects.png'));
+  await field.waitForFunction(()=>window.__fieldTrace.some(e=>/^hoe-[0-3]\.svg$/.test(e[0])));
   const trace=await field.evaluate(()=>window.__fieldTrace);
-  assert.ok(trace.find(e=>e[0]==='field-effects.png')[2] > trace.find(e=>e[0]==='hoe-left-1.png')[2],
+  assert.ok(trace.find(e=>/^hoe-[0-3]\.svg$/.test(e[0]))[2] > trace.find(e=>e[0]==='hoe-left-1.png')[2],
     'tool wind-up precedes contact at the target');
   const mute=field.getByRole('button',{name:'Suara aktif'});
   await mute.click();

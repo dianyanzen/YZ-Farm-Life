@@ -108,7 +108,9 @@ export const PUBLIC_SECTIONS = {
   "audio": "audio",
   "story": "stories",
   "cutscenes": "stories",
-  "quests": "props"
+  "quests": "props",
+  "market": "commerce",
+  "effects": "environment"
 };
 export function categorizeMedia(path){
  const p=path.split("/");

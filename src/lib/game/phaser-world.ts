@@ -11,6 +11,7 @@ import { poultryStock } from "./model";
 import * as Phaser from "phaser";
 import { yanzenSprite } from "./yanzen-sprite";
 import { activityAssets } from "./character-activities";
+import { farmEffectAssets, farmEffectKey } from "./farm-effect-art";
 import { RESIDENT_HOMES, isResidentHome, WORLD, facing, isOutdoorLocation, npcHere, activeQuestProps, weatherForDay, type GameLocation, type GameState } from "./model";
 import type { FieldFrame, WorldPick } from "./field-engine";
 import { waterRipples } from "./pasirluyu-areas";
@@ -97,7 +98,7 @@ class YZWorldScene extends Phaser.Scene {
     this.load.spritesheet("yz-people", "/game/assets/characters/stage1.png", { frameWidth: 24, frameHeight: 32 });
     this.load.spritesheet("yz-gaits", "/game/assets/characters/yanzen-gaits.png", { frameWidth: 32, frameHeight: 40 });
     this.load.spritesheet("yz-turns", "/game/assets/characters/yanzen-turns.png", { frameWidth: 32, frameHeight: 40 });
-    this.load.spritesheet("yz-effects", "/game/assets/tiles/field-effects.png", { frameWidth: 16, frameHeight: 16 });
+    for(const [key,path] of Object.entries(farmEffectAssets))this.load.svg("yz-effect-"+key,"/game/assets/"+path,{width:16,height:16});
     for(const [key,path] of Object.entries(activityAssets))this.load.image("yz-activity-"+key,"/game/assets/"+path);
     for(const home of RESIDENT_HOMES)this.load.image(home.location,"/game/assets/residences/"+home.location+".png");
     this.load.svg("yz-home-day", "/game/assets/pasirluyu/rumah-yanzen-interior-day.svg", { width: 480, height: HEIGHT });
@@ -120,7 +121,7 @@ class YZWorldScene extends Phaser.Scene {
       this.irrigation=this.add.image(0,0,"yz-irrigation-closed").setOrigin(0).setDepth(8).setVisible(false);
       this.farm = this.add.graphics().setDepth(10);
       this.highlight = this.add.graphics().setDepth(11);
-      this.effect = this.add.sprite(0, 0, "yz-effects", 0).setOrigin(0).setDepth(1700).setVisible(false);
+      this.effect = this.add.sprite(0, 0, "yz-effect-hoe-0").setOrigin(0).setDepth(1700).setVisible(false);
       this.fishingInk = this.add.graphics().setDepth(2650);
       this.fishingText = this.add.text(0,0,"",{fontFamily:"monospace",
         fontSize:"7px",color:"#fff1d0",fontStyle:"bold",align:"center"})
@@ -513,10 +514,12 @@ class YZWorldScene extends Phaser.Scene {
           .setPosition(x,y-9).setAlpha(position.alpha).setVisible(true);
       }
     }
-    if (frame.action && frame.action.effect >= 0) {
-      const effectRow={hoe:0,seed:1,water:2,harvest:3}[frame.action.use.tool];
-      this.effect.setPosition(frame.action.use.target.x*TILE+2,frame.action.use.target.y*TILE+1)
-        .setFrame(effectRow*4+frame.action.effect).setVisible(true);
+    if (frame.action) {
+      const key=farmEffectKey(frame.action.use.tool,frame.action.effect);
+      const texture=key?"yz-effect-"+key:null;
+      if(texture&&this.textures.exists(texture)){
+        this.effect.setTexture(texture).setPosition(frame.action.use.target.x*TILE+2,frame.action.use.target.y*TILE+1).setVisible(true);
+      }else this.effect.setVisible(false);
     } else this.effect.setVisible(false);
     const waterKey = location + ":" + frame.ambient + ":" + !!frame.state.sluiceOpen;
     if (waterKey !== this.waterKey) {

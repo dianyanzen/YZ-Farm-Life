@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "game-assets/catalog/asset-database.json",
-  "totalMedia": 2808,
-  "uniqueContents": 1513,
-  "totalBytes": 166352166,
+  "totalMedia": 2830,
+  "uniqueContents": 1535,
+  "totalBytes": 166362381,
   "categories": [
     {
       "id": "characters",
@@ -499,8 +499,8 @@
       "id": "environment",
       "label": "Cuaca dan efek",
       "description": "Cuaca, partikel dan efek visual",
-      "mediaCount": 32,
-      "bytes": 8156,
+      "mediaCount": 48,
+      "bytes": 15531,
       "sections": [
         {
           "id": "aset/cuaca",
@@ -525,6 +525,10 @@
         {
           "id": "bandung-151/efek",
           "count": 4
+        },
+        {
+          "id": "effects/farm",
+          "count": 16
         },
         {
           "id": "explore-bandung/cuaca",
@@ -577,8 +581,8 @@
       "id": "commerce",
       "label": "Pasar dan perdagangan",
       "description": "Aset pasar, barang dan ikon toko",
-      "mediaCount": 6,
-      "bytes": 128176,
+      "mediaCount": 12,
+      "bytes": 131016,
       "sections": [
         {
           "id": "aset/pasar",
@@ -595,6 +599,14 @@
         {
           "id": "explore-bandung/pasar",
           "count": 1
+        },
+        {
+          "id": "market/ayu",
+          "count": 2
+        },
+        {
+          "id": "market/widi",
+          "count": 4
         },
         {
           "id": "tiles/shop-icons",
