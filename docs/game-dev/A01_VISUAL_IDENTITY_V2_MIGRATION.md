@@ -22,3 +22,7 @@ Verified GitHub source manifests, A01 profile, portrait resolver, motion resolve
 
 ## Batch 001 — generated local, import pending
 Six individual original PNGs are available locally: face, four body directions, happy expression. Exact hashes/dimensions are listed in `game-assets/catalog/yanzen-identity-v2-batch-001.json`. GitHub connector cannot directly read the generated file bytes in this session. The importer verifies exact bytes, PNG dimensions/RGBA and refuses differing overwrites. Run from the QA checkout with the extracted batch folder, then stage candidate masters, regenerate `assets:index` and `assets:categories`, review the diff, and commit/push. Do not mark as imported until actual blobs exist. Combined boards were rejected; no cropping. Full-body references still require bag orientation and alpha review; no runtime activation.
+
+## Batch 001 — four body masters admitted
+
+Owner uploaded exact individual PNGs to tmp. Their Git blob hashes match locally verified original bytes (1024×1536 RGBA; SHA-256 in manifest). Four full-body files are stored as candidate masters under `game-assets/masters/characters/A01/identity-v2/`. Max alpha 254 on all four; edge and outfit continuity QA pending. Portrait-front and happy remain pending binary import. No runtime replacement or deployment. Asset database and character/category summary updated using the deterministic catalog rules for the four unique new blobs. Full checkout QA not run.

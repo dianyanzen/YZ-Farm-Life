@@ -37,3 +37,7 @@ Status awal: menunggu upload binary oleh pemilik. Tidak ada klaim aset telah dii
 - Konektor dapat memeriksa metadata ZIP tetapi tidak dapat mengekstrak binary ZIP di server GitHub atau mengirim byte PNG dari lingkungan lokal. Fetch blob gagal UTF-8 dan fetch contents base64 untuk ZIP mengembalikan isi kosong. Master individual belum diimpor; runtimeApproved tetap false.
 - Untuk integrasi sepenuhnya melalui konektor, unggah **empat PNG terpisah hasil ekstrak**, bukan ZIP, langsung ke `tmp/`: body-front.png, body-left.png, body-right.png, body-back.png. Setelah itu integrator dapat menggunakan blob SHA yang sudah berada di repository untuk membuat tree master tanpa upload ulang binary. Verifikasi checksum terhadap manifest atau blob lokal identik; regenerasi indeks dan QA masih wajib.
 - Pertahankan ZIP sampai seluruh file master individual terverifikasi; jangan hapus upload asli sebelum itu. Tidak ada aktivasi runtime atau deployment dari checkpoint ini.
+
+## Intake processing
+
+Four separate PNG uploads verified against original ZIP and manifest. Master tree and catalog updated as candidates; no runtime activation. Archive and intake files retained until post-commit master verification. Continue uploading original individual PNG files here.
