@@ -15,3 +15,6 @@ Gunakan assets:ownership:audit untuk memetakan grup blob. DECLARED_MASTER_RUNTIM
 
 ## A01
 Foto yang diberikan pemilik untuk evaluasi wajah adalah referensi privat. Usulan wajah/rambut baru hanya kandidat terpisah, belum persetujuan canonical. Jangan menyimpan foto asli di GitHub/public, mengubah roster, cerita, outfit canonical atau mengaktifkan desain baru tanpa persetujuan. Pertahankan artwork lama dan kandidat QA; jangan produksi massal turunan A01 dengan identitas baru sebelum persetujuan.
+
+## Gate executable
+`npm run assets:fidelity:audit` audits the currently registered master artwork; `npm run assets:fidelity:strict` fails if any registered artwork lacks a current original comparison. Both candidate and original file hashes are checked against local bytes. The strict gate is required for release, not a substitute for atomic coverage or human visual/runtime QA. At introduction, 21 registered candidates have no structured fidelity comparison; do not backfill PASS without evidence. Tests use synthetic records; full checkout QA remains required.

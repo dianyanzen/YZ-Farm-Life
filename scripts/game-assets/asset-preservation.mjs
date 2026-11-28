@@ -28,12 +28,15 @@ export function summarizeGroups(groups) {
   return {groups:groups.length,duplicateCopies:groups.reduce((n,g)=>n+g.members.length-1,0),byStatus};
 }
 
-export function fidelityState(asset, review, actualHash) {
-  if(!review) return "REVIEW_MISSING";
-  if(review.sha256!==actualHash) return "REVIEW_STALE";
+export function fidelityState(asset,review,actualHash,originalHash) {
+  if(!review)return "REVIEW_MISSING";
+  if(!/^[a-f0-9]{64}$/.test(actualHash??"")||review.sha256!==actualHash)return "REVIEW_STALE";
   const f=review.fidelity;
-  if(!f) return "ORIGINAL_COMPARISON_MISSING";
-  if(f.decision==="REJECT") return "REJECTED";
-  if(f.decision!=="PASS"||!f.originalPath||!f.originalSHA256||!Array.isArray(f.preservedDetails)||!f.preservedDetails.length||!Array.isArray(f.changedDetails)||!Array.isArray(f.missingDetails)||f.missingDetails.length||f.changedDetails.some(d=>!d?.detail||!d?.reason||d.ownerApprovalRequired&&!d.ownerApproval)||!f.evidence) return "FIDELITY_UNVERIFIED";
+  if(!f)return "ORIGINAL_COMPARISON_MISSING";
+  if(f.decision==="REJECT")return "REJECTED";
+  const nonempty=s=>typeof s==="string"&&s.trim().length>0;
+  if(f.decision!=="PASS"||!nonempty(f.originalPath)||!(/^[a-f0-9]{64}$/.test(f.originalSHA256??""))||!Array.isArray(f.preservedDetails)||!f.preservedDetails.length||!f.preservedDetails.every(nonempty)||!Array.isArray(f.changedDetails)||!Array.isArray(f.missingDetails)||f.missingDetails.length||f.changedDetails.some(d=>!nonempty(d?.detail)||!nonempty(d?.reason)||typeof d.ownerApprovalRequired!=="boolean"||d.ownerApprovalRequired&&!nonempty(d.ownerApproval))||!nonempty(f.evidence))return "FIDELITY_UNVERIFIED";
+  if(originalHash!==f.originalSHA256)return "ORIGINAL_REFERENCE_STALE_OR_MISSING";
+  if(asset?.sourceSHA256&&asset.sourceSHA256!==actualHash)return "CANDIDATE_MANIFEST_MISMATCH";
   return "FIDELITY_RECORDED";
 }

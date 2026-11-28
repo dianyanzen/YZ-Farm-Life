@@ -3,7 +3,7 @@ import { createReadStream, existsSync, readFileSync, realpathSync } from "node:f
 import { execFileSync } from "node:child_process";
 import { join, relative, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createHash } from "node:crypto";
+import { assetHash } from "./asset-hash.mjs";
 import { classifyDuplicates, summarizeGroups, fidelityState } from "./asset-preservation.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -33,12 +33,11 @@ const graph = inventory.rows.map(row => {
       : record.path.startsWith("public/game/atlas/") ? "reference gallery" : "gameplay"
     : "dependency unverified";
   const review = reviews.get(record.path);
-  const local = join(root, record.path);
-  const actualHash = review && existsSync(local) ? createHash("sha256").update(readFileSync(local)).digest("hex") : null;
+  const actualHash = review ? assetHash(root, record.path) : null;
   const current = review && actualHash === review.sha256;
   return { ...record, ...asset, usage,
     visual: review ? current ? review.visual : "review outdated" : "review evidence not linked",
-    review, fidelity: fidelityState(asset, review, actualHash),
+    review, fidelity: fidelityState(record.path === asset?.sourceFile ? asset : undefined, review, actualHash, assetHash(root, review?.fidelity?.originalPath)),
     duplicateOwnership: duplicateByPath.get(record.path) ?? "NO_EXACT_DUPLICATE_GROUP",
     atomic: asset ? "registered candidate" : "unverified", retention: current ? review.retention : "pending",
     references: [{ type: "generated catalog", path: "game-assets/catalog/asset-database.json" },
