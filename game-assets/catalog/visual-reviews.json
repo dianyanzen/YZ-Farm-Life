@@ -18,7 +18,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/down/frame-00.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/down/frame-00.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan down",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/down/frame-01",
@@ -37,7 +59,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/down/frame-01.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/down/frame-01.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan down",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/down/frame-02",
@@ -56,7 +100,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/down/frame-02.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/down/frame-02.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan down",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/left/frame-00",
@@ -75,7 +141,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/left/frame-00.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/left/frame-00.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan left",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/left/frame-01",
@@ -94,7 +182,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/left/frame-01.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/left/frame-01.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan left",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/left/frame-02",
@@ -113,7 +223,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/left/frame-02.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/left/frame-02.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan left",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/right/frame-00",
@@ -132,7 +264,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/right/frame-00.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/right/frame-00.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan right",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/right/frame-01",
@@ -151,7 +305,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/right/frame-01.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/right/frame-01.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan right",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/right/frame-02",
@@ -170,7 +346,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/right/frame-02.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/right/frame-02.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan right",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/up/frame-00",
@@ -189,7 +387,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/up/frame-00.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/up/frame-00.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan up",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/up/frame-01",
@@ -208,7 +428,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/up/frame-01.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/up/frame-01.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan up",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "motion:A01/basic/up/frame-02",
@@ -227,7 +469,29 @@
         "Transisi gameplay dan konsistensi stride belum tersertifikasi"
       ],
       "evidence": "public/game/assets/characters/motion/A01/basic/up/frame-02.png",
-      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi."
+      "recommendation": "Uji langkah dan transisi di Canvas dan Phaser sebelum aktivasi.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/characters/stage1.png",
+        "originalGitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/characters/stage1.png vs public/game/assets/characters/motion/A01/basic/up/frame-02.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run. Portrait referensi A01 menggunakan kemeja krem dan rompi navy; keselarasan portrait dengan sprite dunia harus diputuskan, bukan diubah otomatis.",
+        "preservedDetails": [
+          "Siluet rambut gelap",
+          "Pakaian dunia bernuansa gelap dengan aksen hangat",
+          "Arah badan up",
+          "Ukuran canvas dan anchor mengikuti manifest kandidat"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Konstruksi piksel rambut, lengan dan kaki",
+            "reason": "Reproduksi programatik tampak lebih ringkas pada pratinjau; kecocokan motif pakaian, tekstur, pose dan profil terhadap sumber harus diuji pixel-perfect serta playback.",
+            "ownerApprovalRequired": false
+          }
+        ],
+        "missingDetails": []
+      }
     },
     {
       "assetId": "phase7-padi-stage-0",
@@ -244,7 +508,29 @@
       "reason": "Siluet pertumbuhan terbaca, transparansi bersih dan identitas spesies berbeda.",
       "issues": [],
       "evidence": "Prior Phase 7 pilot PNG inspection; PHASE_7G_ATOMIC_PILOT_INTEGRATION_20261128.md",
-      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan."
+      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "game-assets/yz-farm-life/aset/tanaman/padi.png",
+        "originalGitBlobSha": "544586c2932523f326861ab55ec98b69b914cf82",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: game-assets/yz-farm-life/aset/tanaman/padi.png vs public/game/atlas/plants/padi/stage-0.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run.",
+        "preservedDetails": [
+          "Urutan perkembangan ukuran tanaman",
+          "Siluet tanaman berwarna hijau pada latar transparan"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Siluet daun dan karakter spesies",
+            "reason": "Artwork sumber padi/jagung tampak identik; kandidat membedakan bentuk spesies, perlu keputusan pemilik atas perubahan desain.",
+            "ownerApprovalRequired": true
+          }
+        ],
+        "missingDetails": [
+          "Bidang tanah cokelat di bawah tanaman pada artwork lama"
+        ]
+      }
     },
     {
       "assetId": "phase7-padi-stage-1",
@@ -261,7 +547,29 @@
       "reason": "Siluet pertumbuhan terbaca, transparansi bersih dan identitas spesies berbeda.",
       "issues": [],
       "evidence": "Prior Phase 7 pilot PNG inspection; PHASE_7G_ATOMIC_PILOT_INTEGRATION_20261128.md",
-      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan."
+      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "game-assets/yz-farm-life/aset/tanaman/padi.png",
+        "originalGitBlobSha": "544586c2932523f326861ab55ec98b69b914cf82",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: game-assets/yz-farm-life/aset/tanaman/padi.png vs public/game/atlas/plants/padi/stage-1.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run.",
+        "preservedDetails": [
+          "Urutan perkembangan ukuran tanaman",
+          "Siluet tanaman berwarna hijau pada latar transparan"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Siluet daun dan karakter spesies",
+            "reason": "Artwork sumber padi/jagung tampak identik; kandidat membedakan bentuk spesies, perlu keputusan pemilik atas perubahan desain.",
+            "ownerApprovalRequired": true
+          }
+        ],
+        "missingDetails": [
+          "Bidang tanah cokelat di bawah tanaman pada artwork lama"
+        ]
+      }
     },
     {
       "assetId": "phase7-padi-stage-2",
@@ -278,7 +586,29 @@
       "reason": "Siluet pertumbuhan terbaca, transparansi bersih dan identitas spesies berbeda.",
       "issues": [],
       "evidence": "Prior Phase 7 pilot PNG inspection; PHASE_7G_ATOMIC_PILOT_INTEGRATION_20261128.md",
-      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan."
+      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "game-assets/yz-farm-life/aset/tanaman/padi.png",
+        "originalGitBlobSha": "544586c2932523f326861ab55ec98b69b914cf82",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: game-assets/yz-farm-life/aset/tanaman/padi.png vs public/game/atlas/plants/padi/stage-2.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run.",
+        "preservedDetails": [
+          "Urutan perkembangan ukuran tanaman",
+          "Siluet tanaman berwarna hijau pada latar transparan"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Siluet daun dan karakter spesies",
+            "reason": "Artwork sumber padi/jagung tampak identik; kandidat membedakan bentuk spesies, perlu keputusan pemilik atas perubahan desain.",
+            "ownerApprovalRequired": true
+          }
+        ],
+        "missingDetails": [
+          "Bidang tanah cokelat di bawah tanaman pada artwork lama"
+        ]
+      }
     },
     {
       "assetId": "phase7-padi-stage-3",
@@ -295,7 +625,29 @@
       "reason": "Siluet pertumbuhan terbaca, transparansi bersih dan identitas spesies berbeda.",
       "issues": [],
       "evidence": "Prior Phase 7 pilot PNG inspection; PHASE_7G_ATOMIC_PILOT_INTEGRATION_20261128.md",
-      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan."
+      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "game-assets/yz-farm-life/aset/tanaman/padi.png",
+        "originalGitBlobSha": "544586c2932523f326861ab55ec98b69b914cf82",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: game-assets/yz-farm-life/aset/tanaman/padi.png vs public/game/atlas/plants/padi/stage-3.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run.",
+        "preservedDetails": [
+          "Urutan perkembangan ukuran tanaman",
+          "Siluet tanaman berwarna hijau pada latar transparan"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Siluet daun dan karakter spesies",
+            "reason": "Artwork sumber padi/jagung tampak identik; kandidat membedakan bentuk spesies, perlu keputusan pemilik atas perubahan desain.",
+            "ownerApprovalRequired": true
+          }
+        ],
+        "missingDetails": [
+          "Bidang tanah cokelat di bawah tanaman pada artwork lama"
+        ]
+      }
     },
     {
       "assetId": "phase7-jagung-stage-0",
@@ -312,7 +664,29 @@
       "reason": "Siluet pertumbuhan terbaca, transparansi bersih dan identitas spesies berbeda.",
       "issues": [],
       "evidence": "Prior Phase 7 pilot PNG inspection; PHASE_7G_ATOMIC_PILOT_INTEGRATION_20261128.md",
-      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan."
+      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
+        "originalGitBlobSha": "544586c2932523f326861ab55ec98b69b914cf82",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: game-assets/yz-farm-life/aset/tanaman/jagung.png vs public/game/atlas/plants/jagung/stage-0.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run.",
+        "preservedDetails": [
+          "Urutan perkembangan ukuran tanaman",
+          "Siluet tanaman berwarna hijau pada latar transparan"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Siluet daun dan karakter spesies",
+            "reason": "Artwork sumber padi/jagung tampak identik; kandidat membedakan bentuk spesies, perlu keputusan pemilik atas perubahan desain.",
+            "ownerApprovalRequired": true
+          }
+        ],
+        "missingDetails": [
+          "Bidang tanah cokelat di bawah tanaman pada artwork lama"
+        ]
+      }
     },
     {
       "assetId": "phase7-jagung-stage-1",
@@ -329,7 +703,29 @@
       "reason": "Siluet pertumbuhan terbaca, transparansi bersih dan identitas spesies berbeda.",
       "issues": [],
       "evidence": "Prior Phase 7 pilot PNG inspection; PHASE_7G_ATOMIC_PILOT_INTEGRATION_20261128.md",
-      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan."
+      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
+        "originalGitBlobSha": "544586c2932523f326861ab55ec98b69b914cf82",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: game-assets/yz-farm-life/aset/tanaman/jagung.png vs public/game/atlas/plants/jagung/stage-1.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run.",
+        "preservedDetails": [
+          "Urutan perkembangan ukuran tanaman",
+          "Siluet tanaman berwarna hijau pada latar transparan"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Siluet daun dan karakter spesies",
+            "reason": "Artwork sumber padi/jagung tampak identik; kandidat membedakan bentuk spesies, perlu keputusan pemilik atas perubahan desain.",
+            "ownerApprovalRequired": true
+          }
+        ],
+        "missingDetails": [
+          "Bidang tanah cokelat di bawah tanaman pada artwork lama"
+        ]
+      }
     },
     {
       "assetId": "phase7-jagung-stage-2",
@@ -346,7 +742,29 @@
       "reason": "Siluet pertumbuhan terbaca, transparansi bersih dan identitas spesies berbeda.",
       "issues": [],
       "evidence": "Prior Phase 7 pilot PNG inspection; PHASE_7G_ATOMIC_PILOT_INTEGRATION_20261128.md",
-      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan."
+      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
+        "originalGitBlobSha": "544586c2932523f326861ab55ec98b69b914cf82",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: game-assets/yz-farm-life/aset/tanaman/jagung.png vs public/game/atlas/plants/jagung/stage-2.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run.",
+        "preservedDetails": [
+          "Urutan perkembangan ukuran tanaman",
+          "Siluet tanaman berwarna hijau pada latar transparan"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Siluet daun dan karakter spesies",
+            "reason": "Artwork sumber padi/jagung tampak identik; kandidat membedakan bentuk spesies, perlu keputusan pemilik atas perubahan desain.",
+            "ownerApprovalRequired": true
+          }
+        ],
+        "missingDetails": [
+          "Bidang tanah cokelat di bawah tanaman pada artwork lama"
+        ]
+      }
     },
     {
       "assetId": "phase7-jagung-stage-3",
@@ -363,7 +781,29 @@
       "reason": "Siluet pertumbuhan terbaca, transparansi bersih dan identitas spesies berbeda.",
       "issues": [],
       "evidence": "Prior Phase 7 pilot PNG inspection; PHASE_7G_ATOMIC_PILOT_INTEGRATION_20261128.md",
-      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan."
+      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
+        "originalGitBlobSha": "544586c2932523f326861ab55ec98b69b914cf82",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: game-assets/yz-farm-life/aset/tanaman/jagung.png vs public/game/atlas/plants/jagung/stage-3.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run.",
+        "preservedDetails": [
+          "Urutan perkembangan ukuran tanaman",
+          "Siluet tanaman berwarna hijau pada latar transparan"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Siluet daun dan karakter spesies",
+            "reason": "Artwork sumber padi/jagung tampak identik; kandidat membedakan bentuk spesies, perlu keputusan pemilik atas perubahan desain.",
+            "ownerApprovalRequired": true
+          }
+        ],
+        "missingDetails": [
+          "Bidang tanah cokelat di bawah tanaman pada artwork lama"
+        ]
+      }
     },
     {
       "assetId": "phase7-shed-front-trim",
@@ -380,7 +820,30 @@
       "reason": "Bentuk trim tunggal dengan palet kayu dan ambang tengah terbaca.",
       "issues": [],
       "evidence": "Prior Phase 7 pilot PNG inspection; PHASE_7G_ATOMIC_PILOT_INTEGRATION_20261128.md",
-      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan."
+      "recommendation": "Pertahankan artwork dan verifikasi penggunaan runtime sesuai cakupan.",
+      "fidelity": {
+        "decision": "PENDING",
+        "originalPath": "public/game/assets/locations/yanzen/v7/shed-front-trim.png",
+        "originalGitBlobSha": "3549a2c7ac39219cab4433ad939f7f96f7bc84dc",
+        "reviewer": "ChatGPT",
+        "date": "2026-11-28",
+        "evidence": "GitHub visual comparison at 02c0ec8474e89711e83b05976696ad97fab63df7: public/game/assets/locations/yanzen/v7/shed-front-trim.png vs public/game/assets/locations/yanzen/v9/shed-front-trim.png; original viewed whole, no crop/export. Source/runtime pair declared in manifest; local original SHA256 and in-game QA not run.",
+        "preservedDetails": [
+          "Bentuk trim horizontal",
+          "Bagian ambang pintu di tengah",
+          "Palet kayu cokelat secara umum"
+        ],
+        "changedDetails": [
+          {
+            "detail": "Pola panel kayu",
+            "reason": "Kandidat mengganti motif diagonal/chevron asli dengan panel dan garis vertikal.",
+            "ownerApprovalRequired": true
+          }
+        ],
+        "missingDetails": [
+          "Motif diagonal berulang di sisi kiri dan kanan trim lama"
+        ]
+      }
     },
     {
       "assetId": "terrain-ground-field",

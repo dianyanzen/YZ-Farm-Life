@@ -4,6 +4,10 @@
 
 Base `5d79359`. Individual detail preservation documented; no artwork changed. Ownership audit classifies 602 groups / 1497 extra paths from current catalog: {"OWNERSHIP_UNVERIFIED":581,"DECLARED_MASTER_RUNTIME_PAIR":21}. Only manifest-declared relationships were inspected; dynamic consumers and visual fidelity still open. Studio exposes fidelity and duplicate ownership per record. Pure classification fixtures and catalog count reconciliation executed in isolated JavaScript; full Node tests, browser, Docker, save and strict gates NOT RUN for this change. A01 redesign remains an unapproved candidate; original photos not stored. No deployment or deletion.
 
+## ChatGPT continuation — actual artwork comparison
+
+Viewed original padi/jagung sheets (visually identical), original and v9 shed trim, 8 plant stage PNGs and all 12 A01 basic candidate PNGs against the legacy stage1 sheet and phone portrait. Added 21 individual PENDING fidelity comparisons to existing ledger. Plant candidates omit the brown soil base; shed v9 changes the original diagonal trim pattern; motion has provisional visual continuity but needs detailed comparison/playback, and portrait/world clothing differs. No approval inferred. Original Git blob identifiers retained, original SHA256/local file verification and in-game QA NOT RUN. No asset changed. Fidelity strict is wired into release and should remain failing until actual evidence and required approvals exist. A01 new face remains separate and unapproved.
+
 ## Batch A checkpoint
 
 ### Terrain visual checkpoint
