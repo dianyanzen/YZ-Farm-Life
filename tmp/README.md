@@ -30,3 +30,10 @@ Keempat file diharapkan PNG RGBA 1024×1536. Manifest batch 001 terbaru sebelumn
 - Jika katalog atau build memasukkan tmp, kecualikan folder ini dari proses tersebut sebelum promosi. Gate release tetap berlaku.
 
 Status awal: menunggu upload binary oleh pemilik. Tidak ada klaim aset telah diimpor.
+
+## Checkpoint penerimaan ZIP — 28 November 2026
+
+- Paket `tmp/A01-v2-four-body-import.zip` (6.118.677 byte) diterima pada main. Git blob SHA-1 `55ba98cee4b513423639d98d593d4b8a2f17cca4` identik dengan paket lokal ChatGPT; integritas ZIP/CRC dan SHA-256 keempat PNG di dalam salinan identik tersebut lulus. Dimensi masing-masing 1024×1536 RGBA.
+- Konektor dapat memeriksa metadata ZIP tetapi tidak dapat mengekstrak binary ZIP di server GitHub atau mengirim byte PNG dari lingkungan lokal. Fetch blob gagal UTF-8 dan fetch contents base64 untuk ZIP mengembalikan isi kosong. Master individual belum diimpor; runtimeApproved tetap false.
+- Untuk integrasi sepenuhnya melalui konektor, unggah **empat PNG terpisah hasil ekstrak**, bukan ZIP, langsung ke `tmp/`: body-front.png, body-left.png, body-right.png, body-back.png. Setelah itu integrator dapat menggunakan blob SHA yang sudah berada di repository untuk membuat tree master tanpa upload ulang binary. Verifikasi checksum terhadap manifest atau blob lokal identik; regenerasi indeks dan QA masih wajib.
+- Pertahankan ZIP sampai seluruh file master individual terverifikasi; jangan hapus upload asli sebelum itu. Tidak ada aktivasi runtime atau deployment dari checkpoint ini.
