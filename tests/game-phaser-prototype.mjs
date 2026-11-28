@@ -18,12 +18,14 @@ function loadTs(path, overrides = {}) {
   return mod.exports;
 }
 const model = loadTs("src/lib/game/model.ts");
+const terrainArt = loadTs("src/lib/game/terrain-art.ts", { "./model": model });
 const { outdoorObjects, iyanFacing, outdoorSources, plotArtKeys } = loadTs("src/lib/game/modular-outdoor.ts", {
   "./connected-edges": { connectsAt: () => false, sharedBorderProps: () => [] },
   "./model": model,
   "./pasirluyu-master-map": {},
   "./signposts": {},
   "./quest-props": { QUEST_PROPS: [] },
+  "./terrain-art": terrainArt,
 });
 const { x: iyanX, y: iyanY } = model.IYAN_MARKET;
 for (const [dx,dy,direction] of [[-1,0,"left"],[1,0,"right"],[0,-1,"up"],[0,1,"down"]]) {
