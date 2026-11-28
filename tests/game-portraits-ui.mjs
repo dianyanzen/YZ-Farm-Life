@@ -49,10 +49,14 @@ async function go(page, key, count = 1) {
 }
 async function start(page) {
   page.on('pageerror', e => errors.push(e.message));
-  await page.goto(url);
-  await page.getByRole('button', { name: 'Mengerti' }).click();
-  await page.getByRole('button', { name: 'Buka jurnal' }).waitFor({ state: 'visible' });
-  await page.waitForFunction(() => document.querySelector('.yzg-headsup').textContent.includes('Siap') || document.querySelector('.yzg-headsup').textContent.includes('Tersimpan'));
+  try {
+    await page.goto(url);
+    await page.getByRole('button', { name: 'Mengerti' }).click({ timeout: 15000 });
+    await page.getByRole('button', { name: 'Buka jurnal' }).waitFor({ state: 'visible', timeout: 15000 });
+    await page.waitForFunction(() => /Siap|Tersimpan/.test(document.querySelector('.yzg-headsup')?.textContent ?? ''), null, { timeout: 15000 });
+  } catch (cause) {
+    throw new Error('Game fixture failed to initialize' + (errors.length ? ': ' + errors.join('; ') : ''), { cause });
+  }
 }
 
 

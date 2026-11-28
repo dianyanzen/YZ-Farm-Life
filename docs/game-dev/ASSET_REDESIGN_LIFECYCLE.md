@@ -7,6 +7,8 @@
 
 **Baca dulu:** \`docs/game-dev/YZ_VISUAL_IDENTITY_BIBLE.md\`, \`AGENTS.md\`, katalog aset terindeks, dan file runtime renderer/model terkait.
 
+**Detail lock terbaru:** baca [Asset Fidelity Standard](./ASSET_FIDELITY_STANDARD.md). Perubahan desain fundamental membutuhkan persetujuan pemilik.
+
 ## 1. Tujuan dan batasan
 - Buat identitas estetika game yang khas dan konsisten; aset jelas, tidak terlalu ramai, berfungsi, dan mempunyai alasan berada di lokasi.
 - Perlakukan **seluruh aset** sebagai koleksi yang harus dievaluasi, bukan sekadar folder yang perlu dikosongkan.
@@ -57,9 +59,9 @@ Satu hard fail keselamatan data/gameplay, lisensi, atau ketidakmampuan memuat fi
 
 ### Tindakan yang benar
 - **Keep**: bagus dan cocok → jangan diutak-atik.
-- **Polish**: gambar cocok tapi kurang sejajar → perbaiki layout, shadow, anchor, sprite cropping tanpa men-generate ulang.
+- **Polish**: gambar cocok tapi kurang sejajar → perbaiki layout, shadow, anchor, perbaikan teknis tanpa pemisahan artwork atau perubahan detail.
 - **Redesign**: silhouette/style/fungsi salah → rancang blueprint, buat alternatif minimal satu, bandingkan pada zoom runtime.
-- **Consolidate**: duplikat identik → pindahkan referensi ke satu sumber dengan tes.
+- **Consolidate**: duplikat identik → klasifikasi ownership dan dependensi; jangan menyatukan referensi lintas entitas/instance.
 - **Archive**: punya sejarah/rollback/master → dipertahankan, status eksplisit.
 - **Remove**: hanya setelah review dependensi, gameplay QA, backup/rollback, dan persetujuan pemilik.
 
@@ -89,7 +91,7 @@ Katalog awal ada di \`game-assets/catalog/asset-database.json\`, indeks kategori
 
 Khusus penambahan/penggantian:
 - Hindari nama file generik seperti \`final2.png\`, \`better-house.png\`; gunakan ID bangunan, versi dan role.
-- Sediakan katalog pasangan \`master → exported runtime → atlas frame → buildingId → world placement\`.
+- Sediakan katalog pasangan \`master → exported runtime individual → buildingId → world placement\`.
 - Jangan menghapus file yang dilisensikan pihak ketiga; aturan atribusi tetap berlaku.
 - Tidak menghapus aset ekspansi berkualitas hanya karena belum ada di map Pasirluyu.
 - Jangan bulk-rewrite 248 NPC atau cerita agar referensi gambar baru cocok dengan nama lama.

@@ -75,7 +75,21 @@ const manifestPath="game-assets/catalog/atomic-assets.json",manifestErrors=[],se
 let registered=0;
 if(existsSync(join(root,manifestPath))){
   const manifest=JSON.parse(readFileSync(join(root,manifestPath),"utf8"));
-  const rows=Array.isArray(manifest.assets)?manifest.assets:[];registered=rows.length;
+  const rows=Array.isArray(manifest.assets)?[...manifest.assets]:[];
+  for(const filename of manifest.imports??[]){
+    if(typeof filename!=="string"||!/^[a-z0-9-]+\.json$/.test(filename)||filename==="atomic-assets.json"){
+      manifestErrors.push({reason:"invalid catalog import"});
+      continue;
+    }
+    try{
+      const catalog=JSON.parse(readFileSync(join(root,"game-assets/catalog",filename),"utf8"));
+      if(!Array.isArray(catalog.assets))throw new Error("missing assets array");
+      rows.push(...catalog.assets);
+    }catch(error){
+      manifestErrors.push({reason:"cannot load "+filename+": "+error.message});
+    }
+  }
+  registered=rows.length;
   if(!registered)manifestErrors.push({reason:"global manifest is empty"});
   for(const [i,a] of rows.entries()){
     const issue=reason=>manifestErrors.push({row:i,reason});
@@ -89,6 +103,7 @@ if(existsSync(join(root,manifestPath))){
     const absolute=resolve(root,local);
     if(!local.startsWith("public/game/")||!absolute.startsWith(root+sep)||!existsSync(absolute)){issue("invalid or missing runtime path: "+url);continue;}
     const sha=createHash("sha256").update(readFileSync(absolute)).digest("hex");
+    if(a.runtimeSHA256&&a.runtimeSHA256!==sha)issue("runtime SHA256 mismatch: "+url);
     if(seenHashes.has(sha)&&seenHashes.get(sha)!==owner)issue("byte-identical artwork across owner/variant/frame: "+url);else seenHashes.set(sha,owner);
   }
 }

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YZ Asset Studio</title>
+<style>
+body{font:16px system-ui;max-width:75rem;margin:2rem auto;padding:0 1rem;color:#21352b}
+label,button,select,input{margin:.25rem} img{image-rendering:pixelated;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px}
+article{display:flex;gap:1rem;flex-wrap:wrap;align-items:start} pre{white-space:pre-wrap;overflow-wrap:anywhere}
+figure{margin:.4rem;max-width:100%;overflow:auto} canvas{image-rendering:pixelated;max-width:100%}
+</style>
+<h1>YZ Asset Studio</h1>
+<label>Cari <input id="search" type="search"></label>
+<label>Kategori <select id="category"></select></label>
+<label>Owner <select id="owner"></select></label>
+<label>Penggunaan <select id="usage"></select></label>
+<label><input type="checkbox" id="duplicates"> Duplikat</label>
+<label>Zoom <select id="zoom"><option>1</option><option>2</option><option>4</option><option>8</option></select></label>
+<p id="count"></p><button id="prev">Sebelumnya</button><button id="next">Berikutnya</button>
+<article id="gallery"></article>
+<section id="inspect"></section>
+<h2>Motion Laboratory</h2>
+<label>Rangkaian <select id="sequence"></select></label>
+<label>FPS <input id="fps" type="number" min="1" max="24" value="6"></label>
+<button id="step">Frame berikutnya</button><button id="play">Putar / jeda</button>
+<p id="motion"></p><canvas id="frame" width="160" height="160"></canvas>
+<h3>Skala Yanzen dan ambang gudang</h3>
+<label><input id="scaleComparison" type="checkbox"> Bandingkan pada grid dunia</label>
+<p id="scaleInfo"></p>
+<canvas id="scaleCanvas" width="440" height="140" hidden></canvas>
+<details><summary>Antrean temuan legacy</summary><pre id="legacy"></pre></details>
+<script type="module">
+const byId = id => document.getElementById(id);
+const {graph, slots, legacy} = await fetch('/data').then(response => response.json());
+const png = graph.filter(asset => asset.path.endsWith('.png'));
+const groups = new Map();
+for (const asset of png) {
+  const group = groups.get(asset.gitBlobSha) ?? [];
+  group.push(asset.path);
+  groups.set(asset.gitBlobSha, group);
+}
+function options(id, values, all = true) {
+  if (all) byId(id).add(new Option('Semua', ''));
+  for (const value of [...new Set(values.filter(Boolean))].sort()) byId(id).add(new Option(value));
+}
+options('category', png.map(a => a.purpose));
+options('owner', png.map(a => a.ownerId));
+options('usage', png.map(a => a.usage));
+byId('legacy').textContent = JSON.stringify(legacy, null, 2);
+let page = 0, selected;
+function picture(url, label) {
+  const figure = document.createElement('figure');
+  const caption = document.createElement('figcaption');
+  caption.textContent = label;
+  if (url) {
+    const image = new Image();
+    image.onload = () => { image.width = image.naturalWidth * Number(byId('zoom').value); };
+    image.src = url;
+    image.alt = label;
+    figure.append(image);
+  }
+  figure.append(caption);
+  return figure;
+}
+function inspect(asset) {
+  selected = asset;
+  const comparison = document.createElement('article');
+  comparison.append(picture(asset.preview, 'File terpilih'));
+  for (const [url, label] of [[asset.masterPreview,'Master'],[asset.runtimePreview,'Runtime'],[asset.beforePreview,'Referensi lama']]) {
+    if (url) comparison.append(picture(url, label));
+  }
+  const metadata = document.createElement('pre');
+  metadata.textContent = JSON.stringify({ ...asset, exactDuplicates: groups.get(asset.gitBlobSha) }, null, 2);
+  byId('inspect').replaceChildren(comparison, metadata);
+}
+function render() {
+  const query = byId('search').value.toLowerCase();
+  const filtered = png.filter(a => (a.path + ' ' + (a.assetId ?? '')).toLowerCase().includes(query)
+    && (!byId('category').value || a.purpose === byId('category').value)
+    && (!byId('owner').value || a.ownerId === byId('owner').value)
+    && (!byId('usage').value || a.usage === byId('usage').value)
+    && (!byId('duplicates').checked || groups.get(a.gitBlobSha).length > 1));
+  const size = 24;
+  byId('count').textContent = filtered.length + ' PNG · halaman ' + (page + 1);
+  byId('prev').disabled = page === 0;
+  byId('next').disabled = (page + 1) * size >= filtered.length;
+  byId('gallery').replaceChildren(...filtered.slice(page * size, (page + 1) * size).map(asset => {
+    const button = document.createElement('button');
+    const image = new Image(48, 48);
+    image.style.objectFit = 'contain';
+    image.loading = 'lazy';
+    if (asset.preview) image.src = asset.preview;
+    image.alt = asset.path.split('/').at(-1);
+    button.title = asset.path;
+    button.append(image);
+    button.onclick = () => inspect(asset);
+    return button;
+  }));
+}
+for (const id of ['search','category','owner','usage','duplicates']) byId(id).oninput = () => { page = 0; render(); };
+byId('prev').onclick = () => { page--; render(); };
+byId('next').onclick = () => { page++; render(); };
+byId('zoom').onchange = () => { if (selected) inspect(selected); };
+render();
+const key = slot => [slot.ownerId, slot.action, slot.direction].join(' / ');
+options('sequence', slots.map(key), false);
+let index = 0, timer, revision = 0;
+const trim = graph.find(asset => asset.assetId === 'phase7-shed-front-trim' && asset.preview === asset.runtimePreview);
+async function compareScale(slot, version) {
+  const canvas = byId('scaleCanvas');
+  canvas.hidden = !byId('scaleComparison').checked;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (canvas.hidden || !trim?.preview || !slot.preview || !slot.validation) {
+    byId('scaleInfo').textContent = canvas.hidden ? '' : 'Pilih frame dengan hasil admission.';
+    return;
+  }
+  const load = async url => {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return image;
+  };
+  const [actor, threshold] = await Promise.all([load(slot.preview), load(trim.preview)]);
+  if (revision !== version || canvas.hidden) return;
+  ctx.imageSmoothingEnabled = false;
+  ctx.strokeStyle = '#c0cbc1';
+  for (let x = 0; x < canvas.width; x += 40) ctx.strokeRect(x, 0, 40, canvas.height);
+  for (let y = 0; y < canvas.height; y += 40) ctx.strokeRect(0, y, canvas.width, 40);
+  ctx.drawImage(threshold, 20, 100, 400, 24);
+  const [fx, fy] = slot.footAnchor;
+  const left = 220 - fx * 2, top = 100 - fy * 2;
+  ctx.drawImage(actor, left, top, actor.width * 2, actor.height * 2);
+  const [x0,y0,x1,y1] = slot.validation.visibleAlphaBounds;
+  ctx.strokeStyle = '#335caa';
+  ctx.strokeRect(left+x0*2, top+y0*2, (x1-x0)*2, (y1-y0)*2);
+  ctx.fillStyle = '#a63128';
+  ctx.fillRect(216, 99, 9, 2);
+  byId('scaleInfo').textContent = 'Grid 20 px · skala 2× · trim 200×12 · tinggi tampak '
+    + slot.validation.visibleHeight + ' px · referensi netral 29–30 px. Footprint dan hotspot scene belum dipetakan.';
+}
+function draw(advance = false) {
+  const sequence = slots.filter(slot => key(slot) === byId('sequence').value);
+  if (advance) index = (index + 1) % sequence.length;
+  const slot = sequence[index];
+  const version = ++revision;
+  compareScale(slot, version).catch(error => { byId('scaleInfo').textContent = error.message; });
+  const ctx = byId('frame').getContext('2d');
+  ctx.clearRect(0, 0, 160, 160);
+  ctx.imageSmoothingEnabled = false;
+  ctx.strokeStyle = '#96a49b';
+  ctx.strokeRect(0, 0, 80, 80);
+  ctx.strokeRect(80, 0, 80, 80);
+  byId('motion').textContent = slot.assetId + (slot.preview ? '' : ' · File belum tersedia')
+    + (slot.duplicateOf ? ' · Duplikat ' + slot.duplicateOf : '') + ' · grid 20 px';
+  const [x,y] = slot.footAnchor.map(value => value * 4);
+  function anchor() {
+    ctx.fillStyle = '#a63128';
+    ctx.fillRect(x - 5, y, 11, 2);
+  }
+  anchor();
+  if (slot.preview) {
+    const image = new Image();
+    image.onload = () => {
+      if (version !== revision) return;
+      ctx.drawImage(image, 0, 0, slot.canvasSize[0] * 4, slot.canvasSize[1] * 4);
+      anchor();
+    };
+    image.src = slot.preview;
+  }
+}
+byId('sequence').onchange = () => { index = 0; draw(); };
+byId('step').onclick = () => draw(true);
+byId('scaleComparison').onchange = () => draw();
+byId('play').onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; }
+  else timer = setInterval(() => draw(true), 1000 / Math.max(1, Math.min(24, Number(byId('fps').value) || 6)));
+};
+draw();
+</script>
+</html>

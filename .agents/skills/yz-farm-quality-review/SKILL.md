@@ -5,7 +5,7 @@ description: Review changes to YZ Farm Life gameplay, UI, assets, save/auth, or 
 
 # Review kualitas YZ Farm Life
 1. Baca AGENTS.md dan diff terhadap base yang tepat; pastikan repository game, bukan pertanian. Pilih skill domain yang berlaku dan telusuri jalur runtime, bukan hanya dokumen desain.
-2. Periksa invariant yang tersentuh: identitas NPC canonical, atomic assets dan scale/pivot, collision/interaksi Canvas dan Phaser, mobile/keyboard, quest reward idempotency, save lama, ownership/RLS, secret dan pemisahan konten pemain/developer.
+2. Untuk aset, periksa bukti original-versus-candidate sesuai `docs/game-dev/ASSET_FIDELITY_STANDARD.md`; standalone review dan technical admission bukan fidelity atau runtime approval. Periksa invariant yang tersentuh: identitas NPC canonical, atomic assets dan scale/pivot, collision/interaksi Canvas dan Phaser, mobile/keyboard, quest reward idempotency, save lama, ownership/RLS, secret dan pemisahan konten pemain/developer.
 3. Gunakan subagent reviewer bila tersedia dan manfaatnya jelas. Minta temuan dengan severity, file/simbol, dampak, reproduksi atau bukti, serta tes yang kurang. Reviewer tidak mengedit atau deploy.
 4. Jalankan tes yang sesuai dari package.json dan AGENTS.md; untuk rilis ikuti docs/DEPLOYMENT_POLICY.md tanpa pengecualian. Jika akses runtime/Server 7 tidak tersedia, tandai NOT RUN. Jangan mengarang hasil atau mengubah tes untuk menyembunyikan bug.
 5. Laporkan PASS/FAIL/NOT RUN per gate, SHA, blocker, keputusan tanpa arahan pemilik, dan risiko residual. Perbaikan oleh parent agent; ulangi tes terkait. Jangan merge atau deploy jika gate wajib belum lulus.

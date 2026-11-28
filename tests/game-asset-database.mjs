@@ -76,7 +76,9 @@ for(const species of ["padi","jagung"]){
  assert.deepEqual(stages,["growth-stage-0","growth-stage-1","growth-stage-2","growth-stage-3"]);
 }
 const gallerySource=readFileSync("public/game/atlas/index.html","utf8");
-const atlasEntries=JSON.parse(gallerySource.match(/const entries=(.*?);\n/s)[1]);
+const entriesMatch=gallerySource.match(/const entries=(.*?);\r?\n/s);
+assert.ok(entriesMatch,"Atlas gallery entries must be embedded as JSON");
+const atlasEntries=JSON.parse(entriesMatch[1]);
 assert.equal(atlasEntries.length,377);
 assert.equal(atlasEntries.filter(e=>Array.isArray(e[2])).length,2);
 for(const asset of pilot.assets.filter(a=>a.footAnchor)){

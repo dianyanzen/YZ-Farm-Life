@@ -1,5 +1,31 @@
 # Phase 7G — integrate individual pilot art (28 November 2026)
 
+## ChatGPT continuation — ownership and fidelity
+
+Base `5d79359`. Individual detail preservation documented; no artwork changed. Ownership audit classifies 602 groups / 1497 extra paths from current catalog: {"OWNERSHIP_UNVERIFIED":581,"DECLARED_MASTER_RUNTIME_PAIR":21}. Only manifest-declared relationships were inspected; dynamic consumers and visual fidelity still open. Studio exposes fidelity and duplicate ownership per record. Pure classification fixtures and catalog count reconciliation executed in isolated JavaScript; full Node tests, browser, Docker, save and strict gates NOT RUN for this change. A01 redesign remains an unapproved candidate; original photos not stored. No deployment or deletion.
+
+## ChatGPT continuation — actual artwork comparison
+
+Viewed original padi/jagung sheets (visually identical), original and v9 shed trim, 8 plant stage PNGs and all 12 A01 basic candidate PNGs against the legacy stage1 sheet and phone portrait. Added 21 individual PENDING fidelity comparisons to existing ledger. Plant candidates omit the brown soil base; shed v9 changes the original diagonal trim pattern; motion has provisional visual continuity but needs detailed comparison/playback, and portrait/world clothing differs. No approval inferred. Original Git blob identifiers retained, original SHA256/local file verification and in-game QA NOT RUN. No asset changed. Fidelity strict is wired into release and should remain failing until actual evidence and required approvals exist. A01 new face remains separate and unapproved.
+
+## Batch A checkpoint
+
+### Terrain visual checkpoint
+
+The opt-in gameplay fixture (`FARM_TERRAIN_ONLY=1`, `NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE=1`) passed in Canvas and Phaser at 1280 and 393 px. It verifies successful responses for 29 terrain SVGs and four neutral motion PNGs, then records single-tile movement and a fixture save in field, gang, pasar and sungai. Screenshots were captured for all 16 combinations. Sampled road joins, shore and actor grounding were visually inspected. Full fence interaction, occlusion, authenticated server gameplay and production saves require separate QA.
+
+Reviewed 29 individual terrain SVGs in Chromium using `node scripts/game-assets/terrain-review-sheet.mjs`. The review covers four grass surfaces, 22 roads, one soil surface and two fences. All 29 received KEEP for standalone artwork. Water is outside this registry. The existing isolated Docker image returned all 29 files with matching SHA-256. In-game seams, scale, collision and dual-renderer gameplay QA remain open. No artwork changed. The versioned visual ledger retains nine previous PNG reviews and adds 29 SVG reviews. Asset Studio checks the artwork hash independently of its dependency classification. The Studio browser test is wired into the release command.
+
+### Batch B/C checkpoint
+
+Run `node scripts/game-assets/asset-studio.mjs` and open the printed loopback URL. Add `--json` to export the catalog-derived dependency inventory and queues. The Studio has no public game route. `node tests/game-asset-studio-ui.mjs` verifies pagination, search, image decode, missing motion and rejection of traversal and writes. The inventory covers 3,088 records and 2,895 PNG previews. Eighteen master/runtime records inherit consumer declarations from nine pilot entries. Other dependency classifications remain unverified. There are 590 exact blob duplicate groups, twelve static legacy findings and 144 missing motion frames. The motion preview uses the existing frame plan and pixel audit. Full scale comparison, dynamic dependency mapping, persistent reviews, terrain visual QA and new artwork remain open.
+
+GitHub main was `b29ca29` and the live Docker image was `ec5a7ab` at the start of this checkpoint. The atomic registry imports the existing Phase 7 pilot catalog as its canonical source. The audit resolved nine entries with zero manifest errors and twelve source findings requiring migration or classification. The eight plant stages belong to the Atlas reference gallery. Only the shed trim participates in the playable world. Registration does not mark all active assets as covered or runtime-approved.
+
+The Docker build context now retains the Atlas HTML consumed by the asset tests. The release command requires both strict asset gates before running full QA and building. Motion strict still reports 144 missing slots. The existing nine visual reviews are retained. No artwork was produced in this batch.
+
+QA evidence for the Batch A working tree: the isolated Linux Docker image built successfully, including typecheck, game tests and Next.js production build. A separate loopback container served login, the final padi stage PNG and the shed trim PNG with HTTP 200. The Atlas request followed the unauthenticated redirect to login. Authenticated Docker gameplay and Supabase save were not verified. The Windows Phaser browser fixture exited successfully and reported PASS for desktop/mobile room asset decoding, sleep, shed tool transfer, exterior doors, fixture saves and layout. The 393 px shed capture was inspected directly.
+
 Base f991b5fa3d4e55aa527faeef13c4a5602dc92900. Phase 7E originals (8 plant stage PNGs and one 200x12 shed trim) are connected in candidate source. No new crop/sheet export, no new artwork produced in this commit. Same-owner master and runtime pairs are intentional. Plant reference gallery now offers independent stage selector for Padi and Jagung, preserving 377 labels (30 districts, 151 subdistricts, 196 plants); other 194 plants retain legacy fallback, not compliant. No gameplay species introduced. Shed front trim v9 distinct from home; existing 200x12 placement, depth and collision layout unchanged. Old v7 remains rollback-only for shed, not deleted.
 
 Verified: exact Git master blobs, 9 new runtime paths, 8 unique plant stage choices and full-image rendering (5-argument drawImage) in isolated JS DOM/Image double, legacy path retained, canonical labels unchanged. Deterministic catalog and category generators evaluated with Git tree + additions, 3069 media, 1584 unique blobs, 1485 extra paths, 169132077 bytes. Full checkout npm tests, browser, visual, collision, owner QA, deployment NOT RUN. Added source/runtime SHA assertions to existing tests.

@@ -1,0 +1,4581 @@
+{
+  "schemaVersion": 1,
+  "characterId": "A01",
+  "baseCommit": "5740f9225c814c4b5fe0cd47ddcdf5411e90aa83",
+  "status": "DESIGN_DIRECTION_ACCEPTED_QA_PENDING",
+  "reference": {
+    "description": "Generated frontal portrait selected by owner as visual reference for A01 replacement",
+    "proposedMasterPath": "game-assets/masters/characters/A01/identity-v2/portrait-front.png",
+    "sha256": "3125e93b6a8ec3c445a827b2041de5e5a80f7ce654afde484b6f0fe29d7af10a",
+    "canvasSize": [
+      1254,
+      1254
+    ],
+    "format": "RGBA PNG",
+    "storageStatus": "LOCAL_EXACT_BYTES_AVAILABLE_IMPORT_PENDING",
+    "containsOriginalPrivatePhoto": false
+  },
+  "scope": {
+    "motion": 84,
+    "activityBody": 111,
+    "activityProp": 16,
+    "expressions": 8,
+    "portrait": 2,
+    "avatarCandidate": 1,
+    "entries": 222
+  },
+  "entries": [
+    {
+      "assetId": "motion:A01/basic/down/frame-00",
+      "category": "motion",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/down/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/down/frame-00.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/down/frame-01",
+      "category": "motion",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/down/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/down/frame-01.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/down/frame-02",
+      "category": "motion",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/down/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/down/frame-02.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-00",
+      "category": "motion",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/left/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/left/frame-00.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-01",
+      "category": "motion",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/left/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/left/frame-01.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-02",
+      "category": "motion",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/left/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/left/frame-02.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-00",
+      "category": "motion",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/right/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/right/frame-00.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-01",
+      "category": "motion",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/right/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/right/frame-01.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-02",
+      "category": "motion",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/right/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/right/frame-02.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-00",
+      "category": "motion",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/up/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/up/frame-00.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-01",
+      "category": "motion",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/up/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/up/frame-01.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-02",
+      "category": "motion",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/basic/up/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/basic/up/frame-02.png",
+      "originalReference": "public/game/assets/characters/stage1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-00",
+      "category": "motion",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-01",
+      "category": "motion",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-02",
+      "category": "motion",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-03",
+      "category": "motion",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-03.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-03.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-04",
+      "category": "motion",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-04.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-04.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-05",
+      "category": "motion",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-05.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-05.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-00",
+      "category": "motion",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-01",
+      "category": "motion",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-02",
+      "category": "motion",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-03",
+      "category": "motion",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-03.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-03.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-04",
+      "category": "motion",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-04.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-04.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-05",
+      "category": "motion",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-05.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-05.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-00",
+      "category": "motion",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-01",
+      "category": "motion",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-02",
+      "category": "motion",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-03",
+      "category": "motion",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-03.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-03.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-04",
+      "category": "motion",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-04.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-04.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-05",
+      "category": "motion",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-05.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-05.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-00",
+      "category": "motion",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-01",
+      "category": "motion",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-02",
+      "category": "motion",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-03",
+      "category": "motion",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-03.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-03.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-04",
+      "category": "motion",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-04.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-04.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-05",
+      "category": "motion",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-05.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-05.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-00",
+      "category": "motion",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/down/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-01",
+      "category": "motion",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/down/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-02",
+      "category": "motion",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/down/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-03",
+      "category": "motion",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-03.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/down/frame-03.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-04",
+      "category": "motion",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-04.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/down/frame-04.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-05",
+      "category": "motion",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-05.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/down/frame-05.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-00",
+      "category": "motion",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/left/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-01",
+      "category": "motion",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/left/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-02",
+      "category": "motion",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/left/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-03",
+      "category": "motion",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-03.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/left/frame-03.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-04",
+      "category": "motion",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-04.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/left/frame-04.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-05",
+      "category": "motion",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-05.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/left/frame-05.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-00",
+      "category": "motion",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/right/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-01",
+      "category": "motion",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/right/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-02",
+      "category": "motion",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/right/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-03",
+      "category": "motion",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-03.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/right/frame-03.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-04",
+      "category": "motion",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-04.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/right/frame-04.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-05",
+      "category": "motion",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-05.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/right/frame-05.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-00",
+      "category": "motion",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/up/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-01",
+      "category": "motion",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/up/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-02",
+      "category": "motion",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/up/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-03",
+      "category": "motion",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-03.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/up/frame-03.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-04",
+      "category": "motion",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-04.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/up/frame-04.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-05",
+      "category": "motion",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-05.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/run/up/frame-05.png",
+      "originalReference": "public/game/assets/characters/yanzen-gaits.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-00",
+      "category": "motion",
+      "action": "weight",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/down/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/down/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-01",
+      "category": "motion",
+      "action": "weight",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/down/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/down/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-02",
+      "category": "motion",
+      "action": "weight",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/down/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/down/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-00",
+      "category": "motion",
+      "action": "weight",
+      "direction": "down-left",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/down-left/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/down-left/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-01",
+      "category": "motion",
+      "action": "weight",
+      "direction": "down-left",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/down-left/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/down-left/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-02",
+      "category": "motion",
+      "action": "weight",
+      "direction": "down-left",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/down-left/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/down-left/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-00",
+      "category": "motion",
+      "action": "weight",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/left/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/left/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-01",
+      "category": "motion",
+      "action": "weight",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/left/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/left/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-02",
+      "category": "motion",
+      "action": "weight",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/left/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/left/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-00",
+      "category": "motion",
+      "action": "weight",
+      "direction": "up-left",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/up-left/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/up-left/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-01",
+      "category": "motion",
+      "action": "weight",
+      "direction": "up-left",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/up-left/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/up-left/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-02",
+      "category": "motion",
+      "action": "weight",
+      "direction": "up-left",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/up-left/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/up-left/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-00",
+      "category": "motion",
+      "action": "weight",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/up/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/up/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-01",
+      "category": "motion",
+      "action": "weight",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/up/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/up/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-02",
+      "category": "motion",
+      "action": "weight",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/up/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/up/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-00",
+      "category": "motion",
+      "action": "weight",
+      "direction": "up-right",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/up-right/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/up-right/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-01",
+      "category": "motion",
+      "action": "weight",
+      "direction": "up-right",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/up-right/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/up-right/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-02",
+      "category": "motion",
+      "action": "weight",
+      "direction": "up-right",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/up-right/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/up-right/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-00",
+      "category": "motion",
+      "action": "weight",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/right/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/right/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-01",
+      "category": "motion",
+      "action": "weight",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/right/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/right/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-02",
+      "category": "motion",
+      "action": "weight",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/right/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/right/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-00",
+      "category": "motion",
+      "action": "weight",
+      "direction": "down-right",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/down-right/frame-00.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/down-right/frame-00.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-01",
+      "category": "motion",
+      "action": "weight",
+      "direction": "down-right",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/down-right/frame-01.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/down-right/frame-01.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-02",
+      "category": "motion",
+      "action": "weight",
+      "direction": "down-right",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "existingSourceFile": "game-assets/masters/characters/motion/A01/weight/down-right/frame-02.png",
+      "existingRuntimeFile": "public/game/assets/characters/motion/A01/weight/down-right/frame-02.png",
+      "originalReference": "public/game/assets/characters/yanzen-turns.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-bala-bala-1",
+      "category": "activity-body",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-1.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-bala-bala-2-prop",
+      "category": "activity-prop",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-2-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-2-prop.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-2-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-bala-bala-2",
+      "category": "activity-body",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-2.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-bala-bala-3-prop",
+      "category": "activity-prop",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-3-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-3-prop.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-3-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-bala-bala-3",
+      "category": "activity-body",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-3.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-bala-bala-4-prop",
+      "category": "activity-prop",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-4-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-4-prop.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-4-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-bala-bala-4",
+      "category": "activity-body",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-4.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-4.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-4.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-bala-bala-5",
+      "category": "activity-body",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 5,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-5.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-5.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-5.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-1",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-1.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-2",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-2.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-3",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-3.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-left-1",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "left",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-left-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-left-1.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-left-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-left-2",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "left",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-left-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-left-2.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-left-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-left-3",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "left",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-left-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-left-3.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-left-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-right-1",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "right",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-right-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-right-1.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-right-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-right-2",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "right",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-right-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-right-2.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-right-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-right-3",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "right",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-right-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-right-3.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-right-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-up-1",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "up",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-up-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-up-1.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-up-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-up-2",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "up",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-up-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-up-2.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-up-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-faucet-up-3",
+      "category": "activity-body",
+      "action": "faucet",
+      "direction": "up",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/faucet-up-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/faucet-up-3.png",
+      "originalReference": "public/game/assets/characters/activities/faucet-up-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-down-1",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-down-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-down-1.png",
+      "originalReference": "public/game/assets/characters/activities/fish-down-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-down-2",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-down-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-down-2.png",
+      "originalReference": "public/game/assets/characters/activities/fish-down-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-down-3",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-down-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-down-3.png",
+      "originalReference": "public/game/assets/characters/activities/fish-down-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-left-1",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "left",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-left-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-left-1.png",
+      "originalReference": "public/game/assets/characters/activities/fish-left-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-left-2",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "left",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-left-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-left-2.png",
+      "originalReference": "public/game/assets/characters/activities/fish-left-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-left-3",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "left",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-left-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-left-3.png",
+      "originalReference": "public/game/assets/characters/activities/fish-left-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-right-1",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "right",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-right-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-right-1.png",
+      "originalReference": "public/game/assets/characters/activities/fish-right-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-right-2",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "right",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-right-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-right-2.png",
+      "originalReference": "public/game/assets/characters/activities/fish-right-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-right-3",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "right",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-right-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-right-3.png",
+      "originalReference": "public/game/assets/characters/activities/fish-right-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-up-1",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "up",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-up-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-up-1.png",
+      "originalReference": "public/game/assets/characters/activities/fish-up-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-up-2",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "up",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-up-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-up-2.png",
+      "originalReference": "public/game/assets/characters/activities/fish-up-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-fish-up-3",
+      "category": "activity-body",
+      "action": "fish",
+      "direction": "up",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/fish-up-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/fish-up-3.png",
+      "originalReference": "public/game/assets/characters/activities/fish-up-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-down-1",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-down-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-down-1.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-down-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-down-2",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-down-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-down-2.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-down-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-down-3",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-down-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-down-3.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-down-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-left-1",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "left",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-left-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-left-1.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-left-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-left-2",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "left",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-left-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-left-2.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-left-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-left-3",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "left",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-left-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-left-3.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-left-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-right-1",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "right",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-right-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-right-1.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-right-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-right-2",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "right",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-right-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-right-2.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-right-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-right-3",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "right",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-right-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-right-3.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-right-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-up-1",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "up",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-up-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-up-1.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-up-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-up-2",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "up",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-up-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-up-2.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-up-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-harvest-up-3",
+      "category": "activity-body",
+      "action": "harvest",
+      "direction": "up",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/harvest-up-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/harvest-up-3.png",
+      "originalReference": "public/game/assets/characters/activities/harvest-up-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-held-harvest",
+      "category": "activity-prop",
+      "action": "harvest",
+      "direction": "any",
+      "frameIndex": 1,
+      "canvasSize": [
+        15,
+        15
+      ],
+      "footAnchor": null,
+      "existingSourceFile": "public/game/assets/characters/activities/held-harvest.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/held-harvest.png",
+      "originalReference": "public/game/assets/characters/activities/held-harvest.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-held-hoe",
+      "category": "activity-prop",
+      "action": "hoe",
+      "direction": "any",
+      "frameIndex": 1,
+      "canvasSize": [
+        15,
+        15
+      ],
+      "footAnchor": null,
+      "existingSourceFile": "public/game/assets/characters/activities/held-hoe.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/held-hoe.png",
+      "originalReference": "public/game/assets/characters/activities/held-hoe.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-held-seed",
+      "category": "activity-prop",
+      "action": "seed",
+      "direction": "any",
+      "frameIndex": 1,
+      "canvasSize": [
+        15,
+        15
+      ],
+      "footAnchor": null,
+      "existingSourceFile": "public/game/assets/characters/activities/held-seed.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/held-seed.png",
+      "originalReference": "public/game/assets/characters/activities/held-seed.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-held-water",
+      "category": "activity-prop",
+      "action": "water",
+      "direction": "any",
+      "frameIndex": 1,
+      "canvasSize": [
+        15,
+        15
+      ],
+      "footAnchor": null,
+      "existingSourceFile": "public/game/assets/characters/activities/held-water.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/held-water.png",
+      "originalReference": "public/game/assets/characters/activities/held-water.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-down-1",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-down-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-down-1.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-down-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-down-2",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-down-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-down-2.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-down-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-down-3",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-down-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-down-3.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-down-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-left-1",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "left",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-left-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-left-1.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-left-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-left-2",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "left",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-left-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-left-2.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-left-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-left-3",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "left",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-left-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-left-3.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-left-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-right-1",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "right",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-right-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-right-1.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-right-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-right-2",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "right",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-right-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-right-2.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-right-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-right-3",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "right",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-right-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-right-3.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-right-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-up-1",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "up",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-up-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-up-1.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-up-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-up-2",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "up",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-up-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-up-2.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-up-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-hoe-up-3",
+      "category": "activity-body",
+      "action": "hoe",
+      "direction": "up",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/hoe-up-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/hoe-up-3.png",
+      "originalReference": "public/game/assets/characters/activities/hoe-up-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-kopi-hitam-1",
+      "category": "activity-body",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-1.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-kopi-hitam-2-prop",
+      "category": "activity-prop",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-2-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-2-prop.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-2-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-kopi-hitam-2",
+      "category": "activity-body",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-2.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-kopi-hitam-3-prop",
+      "category": "activity-prop",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-3-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-3-prop.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-3-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-kopi-hitam-3",
+      "category": "activity-body",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-3.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-kopi-hitam-4-prop",
+      "category": "activity-prop",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-4-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-4-prop.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-4-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-kopi-hitam-4",
+      "category": "activity-body",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-4.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-4.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-4.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-kopi-hitam-5",
+      "category": "activity-body",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 5,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-5.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-5.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-5.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-nasi-tutug-1",
+      "category": "activity-body",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-1.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-nasi-tutug-2-prop",
+      "category": "activity-prop",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-2-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-2-prop.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-2-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-nasi-tutug-2",
+      "category": "activity-body",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-2.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-nasi-tutug-3-prop",
+      "category": "activity-prop",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-3-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-3-prop.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-3-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-nasi-tutug-3",
+      "category": "activity-body",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-3.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-nasi-tutug-4-prop",
+      "category": "activity-prop",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-4-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-4-prop.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-4-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-nasi-tutug-4",
+      "category": "activity-body",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-4.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-4.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-4.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-nasi-tutug-5",
+      "category": "activity-body",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 5,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-5.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-5.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-5.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-down-1",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-down-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-down-1.png",
+      "originalReference": "public/game/assets/characters/activities/seed-down-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-down-2",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-down-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-down-2.png",
+      "originalReference": "public/game/assets/characters/activities/seed-down-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-down-3",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-down-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-down-3.png",
+      "originalReference": "public/game/assets/characters/activities/seed-down-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-left-1",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "left",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-left-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-left-1.png",
+      "originalReference": "public/game/assets/characters/activities/seed-left-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-left-2",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "left",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-left-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-left-2.png",
+      "originalReference": "public/game/assets/characters/activities/seed-left-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-left-3",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "left",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-left-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-left-3.png",
+      "originalReference": "public/game/assets/characters/activities/seed-left-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-right-1",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "right",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-right-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-right-1.png",
+      "originalReference": "public/game/assets/characters/activities/seed-right-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-right-2",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "right",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-right-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-right-2.png",
+      "originalReference": "public/game/assets/characters/activities/seed-right-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-right-3",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "right",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-right-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-right-3.png",
+      "originalReference": "public/game/assets/characters/activities/seed-right-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-up-1",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "up",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-up-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-up-1.png",
+      "originalReference": "public/game/assets/characters/activities/seed-up-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-up-2",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "up",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-up-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-up-2.png",
+      "originalReference": "public/game/assets/characters/activities/seed-up-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-seed-up-3",
+      "category": "activity-body",
+      "action": "seed",
+      "direction": "up",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/seed-up-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/seed-up-3.png",
+      "originalReference": "public/game/assets/characters/activities/seed-up-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-sit-1",
+      "category": "activity-body",
+      "action": "sit",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/sit-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/sit-1.png",
+      "originalReference": "public/game/assets/characters/activities/sit-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-sit-2",
+      "category": "activity-body",
+      "action": "sit",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/sit-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/sit-2.png",
+      "originalReference": "public/game/assets/characters/activities/sit-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-sit-3",
+      "category": "activity-body",
+      "action": "sit",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/sit-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/sit-3.png",
+      "originalReference": "public/game/assets/characters/activities/sit-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-sit-4",
+      "category": "activity-body",
+      "action": "sit",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/sit-4.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/sit-4.png",
+      "originalReference": "public/game/assets/characters/activities/sit-4.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-sleep-1",
+      "category": "activity-body",
+      "action": "sleep",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/sleep-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/sleep-1.png",
+      "originalReference": "public/game/assets/characters/activities/sleep-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-sleep-2",
+      "category": "activity-body",
+      "action": "sleep",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/sleep-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/sleep-2.png",
+      "originalReference": "public/game/assets/characters/activities/sleep-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-sleep-3",
+      "category": "activity-body",
+      "action": "sleep",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/sleep-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/sleep-3.png",
+      "originalReference": "public/game/assets/characters/activities/sleep-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-1",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-1.png",
+      "originalReference": "public/game/assets/characters/activities/take-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-2",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-2.png",
+      "originalReference": "public/game/assets/characters/activities/take-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-3",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-3.png",
+      "originalReference": "public/game/assets/characters/activities/take-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-left-1",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "left",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-left-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-left-1.png",
+      "originalReference": "public/game/assets/characters/activities/take-left-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-left-2",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "left",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-left-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-left-2.png",
+      "originalReference": "public/game/assets/characters/activities/take-left-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-left-3",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "left",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-left-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-left-3.png",
+      "originalReference": "public/game/assets/characters/activities/take-left-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-right-1",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "right",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-right-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-right-1.png",
+      "originalReference": "public/game/assets/characters/activities/take-right-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-right-2",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "right",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-right-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-right-2.png",
+      "originalReference": "public/game/assets/characters/activities/take-right-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-right-3",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "right",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-right-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-right-3.png",
+      "originalReference": "public/game/assets/characters/activities/take-right-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-up-1",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "up",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-up-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-up-1.png",
+      "originalReference": "public/game/assets/characters/activities/take-up-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-up-2",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "up",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-up-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-up-2.png",
+      "originalReference": "public/game/assets/characters/activities/take-up-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-take-up-3",
+      "category": "activity-body",
+      "action": "take",
+      "direction": "up",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/take-up-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/take-up-3.png",
+      "originalReference": "public/game/assets/characters/activities/take-up-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-teh-hangat-1",
+      "category": "activity-body",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-1.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-teh-hangat-2-prop",
+      "category": "activity-prop",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-2-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-2-prop.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-2-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-teh-hangat-2",
+      "category": "activity-body",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-2.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-teh-hangat-3-prop",
+      "category": "activity-prop",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-3-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-3-prop.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-3-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-teh-hangat-3",
+      "category": "activity-body",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-3.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-teh-hangat-4-prop",
+      "category": "activity-prop",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-4-prop.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-4-prop.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-4-prop.png",
+      "decision": "KEEP_REVIEW_ATTACHMENT",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-teh-hangat-4",
+      "category": "activity-body",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-4.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-4.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-4.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-teh-hangat-5",
+      "category": "activity-body",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 5,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-5.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-5.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-5.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-down-1",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-down-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-down-1.png",
+      "originalReference": "public/game/assets/characters/activities/water-down-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-down-2",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-down-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-down-2.png",
+      "originalReference": "public/game/assets/characters/activities/water-down-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-down-3",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-down-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-down-3.png",
+      "originalReference": "public/game/assets/characters/activities/water-down-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-left-1",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "left",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-left-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-left-1.png",
+      "originalReference": "public/game/assets/characters/activities/water-left-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-left-2",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "left",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-left-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-left-2.png",
+      "originalReference": "public/game/assets/characters/activities/water-left-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-left-3",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "left",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-left-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-left-3.png",
+      "originalReference": "public/game/assets/characters/activities/water-left-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-right-1",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "right",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-right-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-right-1.png",
+      "originalReference": "public/game/assets/characters/activities/water-right-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-right-2",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "right",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-right-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-right-2.png",
+      "originalReference": "public/game/assets/characters/activities/water-right-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-right-3",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "right",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-right-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-right-3.png",
+      "originalReference": "public/game/assets/characters/activities/water-right-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-up-1",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "up",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-up-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-up-1.png",
+      "originalReference": "public/game/assets/characters/activities/water-up-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-up-2",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "up",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-up-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-up-2.png",
+      "originalReference": "public/game/assets/characters/activities/water-up-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-water-up-3",
+      "category": "activity-body",
+      "action": "water",
+      "direction": "up",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/water-up-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/water-up-3.png",
+      "originalReference": "public/game/assets/characters/activities/water-up-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-v2-expression-neutral",
+      "category": "expression",
+      "emotion": "neutral",
+      "legacyColumn": 0,
+      "originalReference": "public/game/assets/portraits/A01.png",
+      "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/expressions/neutral.png",
+      "proposedRuntimeFile": "public/game/assets/portraits/A01/identity-v2/neutral.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-v2-expression-happy",
+      "category": "expression",
+      "emotion": "happy",
+      "legacyColumn": 1,
+      "originalReference": "public/game/assets/portraits/A01.png",
+      "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/expressions/happy.png",
+      "proposedRuntimeFile": "public/game/assets/portraits/A01/identity-v2/happy.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "GENERATED_LOCAL_IMPORT_PENDING"
+    },
+    {
+      "assetId": "A01-v2-expression-sad",
+      "category": "expression",
+      "emotion": "sad",
+      "legacyColumn": 2,
+      "originalReference": "public/game/assets/portraits/A01.png",
+      "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/expressions/sad.png",
+      "proposedRuntimeFile": "public/game/assets/portraits/A01/identity-v2/sad.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-v2-expression-worried",
+      "category": "expression",
+      "emotion": "worried",
+      "legacyColumn": 3,
+      "originalReference": "public/game/assets/portraits/A01.png",
+      "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/expressions/worried.png",
+      "proposedRuntimeFile": "public/game/assets/portraits/A01/identity-v2/worried.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-v2-expression-surprised",
+      "category": "expression",
+      "emotion": "surprised",
+      "legacyColumn": 4,
+      "originalReference": "public/game/assets/portraits/A01.png",
+      "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/expressions/surprised.png",
+      "proposedRuntimeFile": "public/game/assets/portraits/A01/identity-v2/surprised.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-v2-expression-annoyed",
+      "category": "expression",
+      "emotion": "annoyed",
+      "legacyColumn": 5,
+      "originalReference": "public/game/assets/portraits/A01.png",
+      "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/expressions/annoyed.png",
+      "proposedRuntimeFile": "public/game/assets/portraits/A01/identity-v2/annoyed.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-v2-expression-shy",
+      "category": "expression",
+      "emotion": "shy",
+      "legacyColumn": 6,
+      "originalReference": "public/game/assets/portraits/A01.png",
+      "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/expressions/shy.png",
+      "proposedRuntimeFile": "public/game/assets/portraits/A01/identity-v2/shy.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-v2-expression-laughing",
+      "category": "expression",
+      "emotion": "laughing",
+      "legacyColumn": 7,
+      "originalReference": "public/game/assets/portraits/A01.png",
+      "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/expressions/laughing.png",
+      "proposedRuntimeFile": "public/game/assets/portraits/A01/identity-v2/laughing.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-v2-phone",
+      "category": "portrait",
+      "variant": "phone",
+      "originalReference": "public/game/assets/portraits/bandung/phone/phone-A01.png",
+      "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/phone.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-v2-profession",
+      "category": "portrait",
+      "variant": "profession",
+      "originalReference": "public/game/assets/portraits/bandung/professions/work-A01.png",
+      "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/profession.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "NOT_STARTED"
+    },
+    {
+      "assetId": "A01-v2-avatar",
+      "category": "avatar",
+      "originalReference": "game-assets/yz-farm-life/aset/avatar/A01.png",
+      "decision": "REAUTHOR_IF_CONSUMER_VERIFIED",
+      "status": "NOT_STARTED"
+    }
+  ],
+  "legacyReferences": [
+    {
+      "path": "game-assets/characters/gba-v2/sheets/A01.png",
+      "gitBlobSha": "9debba47da47549a8564726335c023875319efb1",
+      "storageStage": "character-source",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/aset/avatar/A01.png",
+      "gitBlobSha": "886f6f1b1c9bfac2b3688f78f8190c53e6c2572e",
+      "storageStage": "vault-core",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/aset/karakter/A01.png",
+      "gitBlobSha": "eec4177afbd6b2d081b178a75c011ea3b02c7dda",
+      "storageStage": "vault-core",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/aset/runtime-asli/characters/stage1.png",
+      "gitBlobSha": "3bc9c2d45d14a4504ee2a819c0092d3296ac7c44",
+      "storageStage": "vault-core",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/atlas-bandung/avatar/A01.png",
+      "gitBlobSha": "886f6f1b1c9bfac2b3688f78f8190c53e6c2572e",
+      "storageStage": "vault-expansion",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/atlas-bandung/karakter/A01.png",
+      "gitBlobSha": "eec4177afbd6b2d081b178a75c011ea3b02c7dda",
+      "storageStage": "vault-expansion",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/atlas-bandung/runtime-asli/characters/stage1.png",
+      "gitBlobSha": "3bc9c2d45d14a4504ee2a819c0092d3296ac7c44",
+      "storageStage": "vault-expansion",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/bandung-151/avatar/A01.png",
+      "gitBlobSha": "886f6f1b1c9bfac2b3688f78f8190c53e6c2572e",
+      "storageStage": "vault-expansion",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/bandung-151/karakter/A01.png",
+      "gitBlobSha": "eec4177afbd6b2d081b178a75c011ea3b02c7dda",
+      "storageStage": "vault-expansion",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/bandung-151/runtime-asli/characters/stage1.png",
+      "gitBlobSha": "3bc9c2d45d14a4504ee2a819c0092d3296ac7c44",
+      "storageStage": "vault-expansion",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/explore-bandung/avatar/A01.png",
+      "gitBlobSha": "886f6f1b1c9bfac2b3688f78f8190c53e6c2572e",
+      "storageStage": "vault-expansion",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/explore-bandung/karakter/A01.png",
+      "gitBlobSha": "eec4177afbd6b2d081b178a75c011ea3b02c7dda",
+      "storageStage": "vault-expansion",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "game-assets/yz-farm-life/explore-bandung/runtime-asli/characters/stage1.png",
+      "gitBlobSha": "3bc9c2d45d14a4504ee2a819c0092d3296ac7c44",
+      "storageStage": "vault-expansion",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "public/game/assets/characters/portraits.png",
+      "gitBlobSha": "c674500e1b26c0d4108537127c5b3fa0d920cb79",
+      "storageStage": "public-candidate",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "public/game/assets/characters/stage1.png",
+      "gitBlobSha": "7a493e5ed21c096cb12e7d6068184e078f86257f",
+      "storageStage": "public-candidate",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "public/game/assets/characters/yanzen-gaits.png",
+      "gitBlobSha": "813ed5d510da6585b96aadfeab6883d32a78f8ae",
+      "storageStage": "public-candidate",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "public/game/assets/characters/yanzen-turns.png",
+      "gitBlobSha": "21f299a647736ac6bac10e3b0d848f985380a8f0",
+      "storageStage": "public-candidate",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "public/game/assets/cutscenes/frames/sluice-end.jpg",
+      "gitBlobSha": "77b213013e47c80fff8943ecfa97eb1c2e4169ae",
+      "storageStage": "public-candidate",
+      "decision": "REVIEW_CONTINUITY_SEPARATELY"
+    },
+    {
+      "path": "public/game/assets/cutscenes/frames/sluice-start.jpg",
+      "gitBlobSha": "bfec78293332642e3bbad1a30998bb4e9c5838f9",
+      "storageStage": "public-candidate",
+      "decision": "REVIEW_CONTINUITY_SEPARATELY"
+    },
+    {
+      "path": "public/game/assets/cutscenes/sluice-poster.jpg",
+      "gitBlobSha": "bfea186a4415b4746c9c5eeffad58467ecb04f57",
+      "storageStage": "public-candidate",
+      "decision": "REVIEW_CONTINUITY_SEPARATELY"
+    },
+    {
+      "path": "public/game/assets/cutscenes/sluice-poster.mp4",
+      "gitBlobSha": "02366abd7b97346fabc55e8f66ad6f00999ec8c9",
+      "storageStage": "public-candidate",
+      "decision": "REVIEW_CONTINUITY_SEPARATELY"
+    },
+    {
+      "path": "public/game/assets/portraits/A01.png",
+      "gitBlobSha": "51f1a8cd6369cf132b47013deaa9d365846a9368",
+      "storageStage": "public-candidate",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "public/game/assets/portraits/bandung/phone/phone-A01.png",
+      "gitBlobSha": "8837ffa146bc221ad89551d70f4907fc499ebb61",
+      "storageStage": "public-candidate",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    },
+    {
+      "path": "public/game/assets/portraits/bandung/professions/work-A01.png",
+      "gitBlobSha": "1c59956aa615d07d1e9eb5aabd943e8c480f1c35",
+      "storageStage": "public-candidate",
+      "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
+    }
+  ],
+  "candidateMasterBatch": "game-assets/catalog/yanzen-identity-v2-batch-001.json"
+}

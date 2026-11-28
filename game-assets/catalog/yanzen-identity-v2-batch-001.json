@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "characterId": "A01",
+  "batch": "001",
+  "status": "BINARY_IMPORT_PENDING",
+  "files": [
+    {
+      "filename": "portrait-front.png",
+      "path": "game-assets/masters/characters/A01/identity-v2/portrait-front.png",
+      "sha256": "3125e93b6a8ec3c445a827b2041de5e5a80f7ce654afde484b6f0fe29d7af10a",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1131578,
+      "role": "face-master",
+      "status": "GENERATED_LOCAL_IMPORT_PENDING",
+      "runtimeApproved": false
+    },
+    {
+      "filename": "body-front.png",
+      "path": "game-assets/masters/characters/A01/identity-v2/body-front.png",
+      "sha256": "4e602b543e9a1d6a15e611e4cdbc6e14798c2f70729e50ae171dcb93d05d0615",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1691705,
+      "role": "body-reference",
+      "status": "GENERATED_LOCAL_IMPORT_PENDING",
+      "runtimeApproved": false
+    },
+    {
+      "filename": "body-left.png",
+      "path": "game-assets/masters/characters/A01/identity-v2/body-left.png",
+      "sha256": "cf956cc204ebb77c01ecc37d1661bda59b438a257d873b84b83d2aff7f8e0284",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1409174,
+      "role": "body-reference",
+      "status": "GENERATED_LOCAL_IMPORT_PENDING",
+      "runtimeApproved": false
+    },
+    {
+      "filename": "body-right.png",
+      "path": "game-assets/masters/characters/A01/identity-v2/body-right.png",
+      "sha256": "b4813920d7b4e03acf620a1af237ec92bc4474666d3fcefc686bf82e38e2966b",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1309691,
+      "role": "body-reference",
+      "status": "GENERATED_LOCAL_IMPORT_PENDING",
+      "runtimeApproved": false
+    },
+    {
+      "filename": "body-back.png",
+      "path": "game-assets/masters/characters/A01/identity-v2/body-back.png",
+      "sha256": "ec564a7e1304184139b0d412319aefb33c00216f6587d09763928c4063b09cc0",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1755368,
+      "role": "body-reference",
+      "status": "GENERATED_LOCAL_IMPORT_PENDING",
+      "runtimeApproved": false
+    },
+    {
+      "filename": "happy.png",
+      "path": "game-assets/masters/characters/A01/identity-v2/expressions/happy.png",
+      "sha256": "0e7f767ec21d44349323cfe5daf75ca1c2c210d933b8f9ce892b67837851a5fc",
+      "width": 1085,
+      "height": 1449,
+      "bytes": 1419875,
+      "role": "dialogue-expression",
+      "status": "GENERATED_LOCAL_IMPORT_PENDING",
+      "runtimeApproved": false
+    }
+  ],
+  "notes": [
+    "Original portrait bytes preserved; no original personal photo included.",
+    "Four full-body references require bag orientation and alpha review before use.",
+    "Happy expression requires framing and fidelity review; no runtime export yet.",
+    "Combined generated boards rejected; no cutting.",
+    "2026-11-28: Owner selected latest four individual body candidates to replace earlier pending body references. Front and left profile are latest revisions; right and rear are the previous satchel-position corrections. Original binary PNGs verified locally (1024x1536 RGBA, SHA-256). Alpha edge artifacts and outfit detail continuity remain QA pending; no runtime approval. Combined turnaround outputs rejected. All four candidate paths returned 404 before this manifest-only update; no binary import is implied. Face and happy entries unchanged."
+  ]
+}

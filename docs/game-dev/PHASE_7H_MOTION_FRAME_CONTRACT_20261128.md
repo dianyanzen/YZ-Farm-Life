@@ -1,5 +1,23 @@
 # Phase 7H — individual motion admission contract (28 November 2026)
 
+## Yanzen basic production checkpoint
+
+### QA runtime bridge
+
+Build the isolated image with `docker build --build-arg NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE=1 -t yz-farm-life:phase7-idle-qa .`. Both renderers preload four neutral PNGs and share the same resolver. Missing textures use the existing idle path. The four neutral positions retain the shared 24×32 origin and match the candidate [12,30] anchor to tile-local [10,18]. Basic step poses remain available for laboratory review. Current walking and running use six-frame gait sequences and turns use their existing weight sequence. Activity and fishing frame precedence is unchanged. Production builds omit the QA flag.
+
+The isolated image built and started successfully. All four neutral PNGs returned HTTP 200 with matching manifest SHA-256. Canvas and Phaser browser fixtures both passed with the flag enabled and disabled at 1280 and 393 px. These checks exercised neutral-frame loading and a short movement in four outdoor scenes. The fixture uses local persistence and does not exercise authenticated Docker sessions. Full sequence sign-off remains open.
+
+Profile revision: inspected all twelve candidate PNGs, then repainted six left/right frames with connected knee silhouettes and articulated forearm counter-swing. The browser regression renders all three poses in each of the four directions and checks distinct canvas output. The standalone review ledger records twelve inspected master hashes. This review does not approve the sequence as a golden reference. Gameplay timing, transitions and dual-renderer QA remain open, so the registry still marks the frames as inactive candidates.
+
+Authored twelve individual A01 PNGs across down, left, right and up with left-step, neutral and right-step poses. The production script paints each transparent 24×32 canvas independently. The old stage1 PNG was inspected as a visual reference. The twelve candidate PNGs were inspected individually and the browser Scale Laboratory rendered the candidate beside the shed trim at 2× world scale with a 20 px grid, visible bounds and foot anchor.
+
+Admission passed for all twelve master/runtime pairs with zero invalid or pixel-duplicate frames. The twelve same-owner master/runtime blob pairs are intentional. Missing slots fell from 144 to 132. The candidate manifest records ownership, path, hash and bounds. Runtime activation, animation visual sign-off, transition parity, footprint and hotspot overlays remain pending. In particular, profile steps need a dedicated playback review for stride and arm swing before switching either renderer. The legacy actor sheet remains the runtime consumer.
+
+For follow-up production, use each existing slot in `motion-frame-plan.json` as the output contract. Use the corresponding A01 candidate direction for dark swept hair, warm skin, charcoal shirt and trousers, ochre accents and brown footwear. For walk and run, author the contact, passing and recovery poses with opposite arm and leg motion. For weight, prioritize readable lean on launch, planted pivot on turn and forward weight transfer on brake. Preserve the slot canvas, [16,36] anchor and torso/head proportions. Do not export from the reference sheet. Admit the full sequence and check it against the legacy world actor before activating it in Canvas and Phaser.
+
+Verification passed for the Studio browser test, typecheck, asset tests and motion contract tests. Both strict gates remain failing with 132 motion slots and 12 legacy findings. This checkpoint introduces no terrain artwork change and provides no new terrain gameplay sign-off.
+
 Base 3964d623489843f8589e42f7e40282d81382982c. No replacement artwork activated. GitHub fetch_file and fetch_blob failed to return binary PNG (UTF-8 decoding error), so the visual source could not be inspected in this session. Preserve the six legacy actor identities and existing three sheets until independent artwork is available and QA passes.
 
 The actual 144 legacy slots are 72 basic (six legacy actors × four directions × three poses: 12 each), 24 walk + 24 run (Yanzen, four directions × six), 24 launch/turn/brake (Yanzen eight headings × three). Yanzen has 84 slots, other five actors 60. These are production slots, not new assets. Existing individual activities/fishing/farm frames are not substitutes for neutral or gait art; no crop or recolor from old sheets allowed. Direction order for weight follows footwork.ts: down, down-left, left, up-left, up, up-right, right, down-right. Basic/gait cardinal order matches both renderers.

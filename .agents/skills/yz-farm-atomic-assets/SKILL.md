@@ -10,6 +10,8 @@ description: Aturan wajib 100% individual file per aset dan per frame animasi un
 
 **Keputusan pemilik: 24 November 2026.** Tingkat aturan: HARD REQUIREMENT untuk seluruh aset baru, revisi, migrasi, dan semua output runtime final. Baca `AGENTS.md`, `docs/game-dev/ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md`, `docs/game-dev/YANZEN_ANIMATION_SCALE_AUDIT_20261124.md`, `docs/game-dev/YZ_VISUAL_IDENTITY_BIBLE.md`, dan `WORLD_SCALE_AND_PROPORTION_STANDARD.md`. Dokumen lama yang menyarankan atlas untuk optimasi bukan pengecualian.
 
+**Original Detail Lock (28 November 2026):** wajib mengikuti `docs/game-dev/ASSET_FIDELITY_STANDARD.md` sebelum reproduksi atau revisi; jangan mengurangi detail artwork asli.
+
 ## 1. Kebijakan absolut: satu entitas visual / varian / frame = satu file independen
 1. **DILARANG** memproduksi, menyimpan sebagai keluaran final, memuat, atau merakit: spritesheet, texture atlas, contact sheet sebagai asset game, grid beberapa barang, potongan `drawImage(sx,sy,sw,sh,...)` untuk mengambil satu benda dari gambar lain, `background-position` untuk memotong ekspresi, atau komposit furnitur-interior sebagai sprite tunggal.
 2. **DILARANG SHARED ASSET**: dua objek/karakter/skin/gerak/ekspresi/varian/instance yang berbeda tidak boleh mengacu ke satu file gambar. Setiap identitas aset memiliki file unik dan metadata pemiliknya sendiri. Jangan menyalin byte identik hanya untuk menyiasati aturan; produk visual harus benar-benar disengaja untuk instance itu. Penggunaan berulang objek dalam peta harus diinventarisasi dan dimigrasikan per instance, bukan diasumsikan sudah patuh.
