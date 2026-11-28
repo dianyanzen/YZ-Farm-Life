@@ -2,6 +2,10 @@
 
 ## Batch A checkpoint
 
+### Batch B/C checkpoint
+
+Run `node scripts/game-assets/asset-studio.mjs` and open the printed loopback URL. Add `--json` to export the catalog-derived dependency inventory and queues. The Studio has no public game route. `node tests/game-asset-studio-ui.mjs` verifies pagination, search, image decode, missing motion and rejection of traversal and writes. The inventory covers 3,088 records and 2,895 PNG previews. Eighteen master/runtime records inherit consumer declarations from nine pilot entries. Other dependency classifications remain unverified. There are 590 exact blob duplicate groups, twelve static legacy findings and 144 missing motion frames. The motion preview uses the existing frame plan and pixel audit. Full scale comparison, dynamic dependency mapping, persistent reviews, terrain visual QA and new artwork remain open.
+
 GitHub main was `b29ca29` and the live Docker image was `ec5a7ab` at the start of this checkpoint. The atomic registry imports the existing Phase 7 pilot catalog as its canonical source. The audit resolved nine entries with zero manifest errors and twelve source findings requiring migration or classification. The eight plant stages belong to the Atlas reference gallery. Only the shed trim participates in the playable world. Registration does not mark all active assets as covered or runtime-approved.
 
 The Docker build context now retains the Atlas HTML consumed by the asset tests. The release command requires both strict asset gates before running full QA and building. Motion strict still reports 144 missing slots. The existing nine visual reviews are retained. No artwork was produced in this batch.
