@@ -114,6 +114,7 @@ export const PUBLIC_SECTIONS = {
 };
 export function categorizeMedia(path){
  const p=path.split("/");
+ if(path.startsWith("public/game/atlas/plants/"))return {category:"plants",section:"atlas/plants/"+p[4]};
  if(path.startsWith("public/game/atlas/maps/"))return {category:"world",section:"atlas/maps/"+p[4]};
  if(/^public\/game\/atlas\/tanaman-\d+\.webp$/.test(path))return {category:"plants",section:"atlas/legacy-plant-sheets"};
  if(/^public\/game\/atlas\/(?:peta|kelurahan)-\d+\.webp$/.test(path))return {category:"world",section:"atlas/legacy-map-sheets"};
