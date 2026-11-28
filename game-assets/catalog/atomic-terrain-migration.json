@@ -1,0 +1,703 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "88099e9187e40111824e8a3b0db1bd03ec28c03e",
+  "assets": [
+    {
+      "assetId": "terrain:field:fence-east",
+      "ownerId": "location:field:fence-east",
+      "objectId": "fence-east",
+      "sourceFile": "public/game/assets/terrain/field/fence-east.svg",
+      "runtimeFile": "public/game/assets/terrain/field/fence-east.svg",
+      "gitBlobSha": "faf216e1f4bf5d7890c1a16521828d34413579cd",
+      "bytes": 1713,
+      "canvasSize": [
+        240,
+        20
+      ],
+      "displaySize": [
+        240,
+        20
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:field:fence-west",
+      "ownerId": "location:field:fence-west",
+      "objectId": "fence-west",
+      "sourceFile": "public/game/assets/terrain/field/fence-west.svg",
+      "runtimeFile": "public/game/assets/terrain/field/fence-west.svg",
+      "gitBlobSha": "287aaab0bdc0d0415afcd8cde365f4e213c5d921",
+      "bytes": 2463,
+      "canvasSize": [
+        360,
+        20
+      ],
+      "displaySize": [
+        360,
+        20
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:field:garden-soil-surface",
+      "ownerId": "location:field:garden-soil-surface",
+      "objectId": "garden-soil-surface",
+      "sourceFile": "public/game/assets/terrain/field/garden-soil-surface.svg",
+      "runtimeFile": "public/game/assets/terrain/field/garden-soil-surface.svg",
+      "gitBlobSha": "d6966cc079e4115ea3b60f78f07adfcbdc6e2536",
+      "bytes": 7156,
+      "canvasSize": [
+        160,
+        120
+      ],
+      "displaySize": [
+        160,
+        120
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:field:grass-surface",
+      "ownerId": "location:field:grass-surface",
+      "objectId": "grass-surface",
+      "sourceFile": "public/game/assets/terrain/field/grass-surface.svg",
+      "runtimeFile": "public/game/assets/terrain/field/grass-surface.svg",
+      "gitBlobSha": "cda065820721296c7d24af6775515a8378d302ba",
+      "bytes": 37447,
+      "canvasSize": [
+        640,
+        320
+      ],
+      "displaySize": [
+        640,
+        320
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:field:road-0",
+      "ownerId": "location:field:road-0",
+      "objectId": "road-0",
+      "sourceFile": "public/game/assets/terrain/field/road-0.svg",
+      "runtimeFile": "public/game/assets/terrain/field/road-0.svg",
+      "gitBlobSha": "c4cba118ecd8f99080560c04c77c9562c835ada1",
+      "bytes": 6895,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:field:road-1",
+      "ownerId": "location:field:road-1",
+      "objectId": "road-1",
+      "sourceFile": "public/game/assets/terrain/field/road-1.svg",
+      "runtimeFile": "public/game/assets/terrain/field/road-1.svg",
+      "gitBlobSha": "f6bce7f9930c498a2635d21b10e866e3a3a8f7c0",
+      "bytes": 6885,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:field:road-2",
+      "ownerId": "location:field:road-2",
+      "objectId": "road-2",
+      "sourceFile": "public/game/assets/terrain/field/road-2.svg",
+      "runtimeFile": "public/game/assets/terrain/field/road-2.svg",
+      "gitBlobSha": "9a91f0cd1d6baeaa8a3a54f3d969c1af45bbd0c3",
+      "bytes": 6899,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:field:road-3",
+      "ownerId": "location:field:road-3",
+      "objectId": "road-3",
+      "sourceFile": "public/game/assets/terrain/field/road-3.svg",
+      "runtimeFile": "public/game/assets/terrain/field/road-3.svg",
+      "gitBlobSha": "19584d1c2895f20794b6252a83a787221358bdd2",
+      "bytes": 6897,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:field:road-4",
+      "ownerId": "location:field:road-4",
+      "objectId": "road-4",
+      "sourceFile": "public/game/assets/terrain/field/road-4.svg",
+      "runtimeFile": "public/game/assets/terrain/field/road-4.svg",
+      "gitBlobSha": "b592e42379127704b62aec829b2e30490fca725b",
+      "bytes": 6883,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:gang:grass-surface",
+      "ownerId": "location:gang:grass-surface",
+      "objectId": "grass-surface",
+      "sourceFile": "public/game/assets/terrain/gang/grass-surface.svg",
+      "runtimeFile": "public/game/assets/terrain/gang/grass-surface.svg",
+      "gitBlobSha": "f1ac30674db6c8bd660b0e890ffc913ebbcb47ff",
+      "bytes": 37438,
+      "canvasSize": [
+        640,
+        320
+      ],
+      "displaySize": [
+        640,
+        320
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:gang:road-0",
+      "ownerId": "location:gang:road-0",
+      "objectId": "road-0",
+      "sourceFile": "public/game/assets/terrain/gang/road-0.svg",
+      "runtimeFile": "public/game/assets/terrain/gang/road-0.svg",
+      "gitBlobSha": "e766a14a6f464b8f2bf54f5f1d15198e310cc576",
+      "bytes": 6901,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:gang:road-1",
+      "ownerId": "location:gang:road-1",
+      "objectId": "road-1",
+      "sourceFile": "public/game/assets/terrain/gang/road-1.svg",
+      "runtimeFile": "public/game/assets/terrain/gang/road-1.svg",
+      "gitBlobSha": "c628abd010b9bbdf43cf74989d8195df20f4b87a",
+      "bytes": 6873,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:gang:road-2",
+      "ownerId": "location:gang:road-2",
+      "objectId": "road-2",
+      "sourceFile": "public/game/assets/terrain/gang/road-2.svg",
+      "runtimeFile": "public/game/assets/terrain/gang/road-2.svg",
+      "gitBlobSha": "ce72c656aea1515145b9988a24b23676bb5fa646",
+      "bytes": 6907,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:gang:road-3",
+      "ownerId": "location:gang:road-3",
+      "objectId": "road-3",
+      "sourceFile": "public/game/assets/terrain/gang/road-3.svg",
+      "runtimeFile": "public/game/assets/terrain/gang/road-3.svg",
+      "gitBlobSha": "f0173871ea401ac52c6629bfacc32f327ac27a2d",
+      "bytes": 6891,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:gang:road-4",
+      "ownerId": "location:gang:road-4",
+      "objectId": "road-4",
+      "sourceFile": "public/game/assets/terrain/gang/road-4.svg",
+      "runtimeFile": "public/game/assets/terrain/gang/road-4.svg",
+      "gitBlobSha": "f2ed00e9245f3de3d0074a902d52cee6550ece20",
+      "bytes": 6893,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:gang:road-5",
+      "ownerId": "location:gang:road-5",
+      "objectId": "road-5",
+      "sourceFile": "public/game/assets/terrain/gang/road-5.svg",
+      "runtimeFile": "public/game/assets/terrain/gang/road-5.svg",
+      "gitBlobSha": "8f676440596f9a75dae3a81da77c5b8840d70152",
+      "bytes": 6880,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:gang:road-6",
+      "ownerId": "location:gang:road-6",
+      "objectId": "road-6",
+      "sourceFile": "public/game/assets/terrain/gang/road-6.svg",
+      "runtimeFile": "public/game/assets/terrain/gang/road-6.svg",
+      "gitBlobSha": "cb857e0c9f3c03db413a829dddea99f681682a85",
+      "bytes": 6885,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:gang:road-7",
+      "ownerId": "location:gang:road-7",
+      "objectId": "road-7",
+      "sourceFile": "public/game/assets/terrain/gang/road-7.svg",
+      "runtimeFile": "public/game/assets/terrain/gang/road-7.svg",
+      "gitBlobSha": "96cf035898170b3a43294d3598d00742e0320302",
+      "bytes": 6897,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:pasar:grass-surface",
+      "ownerId": "location:pasar:grass-surface",
+      "objectId": "grass-surface",
+      "sourceFile": "public/game/assets/terrain/pasar/grass-surface.svg",
+      "runtimeFile": "public/game/assets/terrain/pasar/grass-surface.svg",
+      "gitBlobSha": "26061f44a7883c3550660733f6a4f4abd3a53559",
+      "bytes": 37413,
+      "canvasSize": [
+        640,
+        320
+      ],
+      "displaySize": [
+        640,
+        320
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:pasar:road-0",
+      "ownerId": "location:pasar:road-0",
+      "objectId": "road-0",
+      "sourceFile": "public/game/assets/terrain/pasar/road-0.svg",
+      "runtimeFile": "public/game/assets/terrain/pasar/road-0.svg",
+      "gitBlobSha": "d01a9cee0dcc4df8f8509f8e2b6e0b358361bbf2",
+      "bytes": 6880,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:pasar:road-1",
+      "ownerId": "location:pasar:road-1",
+      "objectId": "road-1",
+      "sourceFile": "public/game/assets/terrain/pasar/road-1.svg",
+      "runtimeFile": "public/game/assets/terrain/pasar/road-1.svg",
+      "gitBlobSha": "2484df97e4ceb10794f3c4b40fdcfdd0799b114a",
+      "bytes": 6891,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:pasar:road-2",
+      "ownerId": "location:pasar:road-2",
+      "objectId": "road-2",
+      "sourceFile": "public/game/assets/terrain/pasar/road-2.svg",
+      "runtimeFile": "public/game/assets/terrain/pasar/road-2.svg",
+      "gitBlobSha": "1f3bf801403f27c0c38099e39421aaed9cc005ba",
+      "bytes": 6899,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:sungai:grass-surface",
+      "ownerId": "location:sungai:grass-surface",
+      "objectId": "grass-surface",
+      "sourceFile": "public/game/assets/terrain/sungai/grass-surface.svg",
+      "runtimeFile": "public/game/assets/terrain/sungai/grass-surface.svg",
+      "gitBlobSha": "283cf171e830f4200faabd786ff26ac6a34ba597",
+      "bytes": 37449,
+      "canvasSize": [
+        640,
+        320
+      ],
+      "displaySize": [
+        640,
+        320
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:sungai:road-0",
+      "ownerId": "location:sungai:road-0",
+      "objectId": "road-0",
+      "sourceFile": "public/game/assets/terrain/sungai/road-0.svg",
+      "runtimeFile": "public/game/assets/terrain/sungai/road-0.svg",
+      "gitBlobSha": "16002e416299bd9f13f16c722f2e83b41e53289e",
+      "bytes": 6890,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:sungai:road-1",
+      "ownerId": "location:sungai:road-1",
+      "objectId": "road-1",
+      "sourceFile": "public/game/assets/terrain/sungai/road-1.svg",
+      "runtimeFile": "public/game/assets/terrain/sungai/road-1.svg",
+      "gitBlobSha": "6a46ce8741a9b5d7622c8d83021cede3dad859ba",
+      "bytes": 6898,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:sungai:road-2",
+      "ownerId": "location:sungai:road-2",
+      "objectId": "road-2",
+      "sourceFile": "public/game/assets/terrain/sungai/road-2.svg",
+      "runtimeFile": "public/game/assets/terrain/sungai/road-2.svg",
+      "gitBlobSha": "e315ce6ef00ad8adfa0fa8717d18672f53f6a6ef",
+      "bytes": 6874,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:sungai:road-3",
+      "ownerId": "location:sungai:road-3",
+      "objectId": "road-3",
+      "sourceFile": "public/game/assets/terrain/sungai/road-3.svg",
+      "runtimeFile": "public/game/assets/terrain/sungai/road-3.svg",
+      "gitBlobSha": "ccf3aced43cf2d6cfe42124011feaf28e36a1b09",
+      "bytes": 6894,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:sungai:road-4",
+      "ownerId": "location:sungai:road-4",
+      "objectId": "road-4",
+      "sourceFile": "public/game/assets/terrain/sungai/road-4.svg",
+      "runtimeFile": "public/game/assets/terrain/sungai/road-4.svg",
+      "gitBlobSha": "3d16bb8ac22360476db9b17acd3191acfed144b3",
+      "bytes": 6881,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    },
+    {
+      "assetId": "terrain:sungai:road-5",
+      "ownerId": "location:sungai:road-5",
+      "objectId": "road-5",
+      "sourceFile": "public/game/assets/terrain/sungai/road-5.svg",
+      "runtimeFile": "public/game/assets/terrain/sungai/road-5.svg",
+      "gitBlobSha": "a5412e0b87ac7310f9462ac0d0bb36d6fa3445d7",
+      "bytes": 6896,
+      "canvasSize": [
+        96,
+        96
+      ],
+      "displaySize": [
+        96,
+        96
+      ],
+      "consumers": [
+        "drawModularGround",
+        "Canvas",
+        "Phaser"
+      ],
+      "provenance": "Original pixel-aligned vector material, independently drawn; no source rectangle or packed artwork.",
+      "qaStatus": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+    }
+  ],
+  "notes": "Four continuous grass surfaces, 22 individually authored road materials, one garden soil surface, two continuous fence sections. Road paths, collision, map coordinates unchanged. A physical surface uses its own material only; repeated props and farm plot instances are separate open work."
+}

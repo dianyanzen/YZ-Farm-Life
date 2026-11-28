@@ -6,12 +6,12 @@
 ## Creative brief
 **Familiar GBA-era warmth; an original Bandung identity.** The player begins on a fictional farm in **Kelurahan Pasirluyu, Kecamatan Regol, Kota Bandung**. Visual motifs: shallow irrigation channels, cucumber trellises, wet/dry paddy plots, compact kampung gang, modest rooftops, fruit crates, market food stalls and urban building silhouettes. Never duplicate Harvest Moon's copyrighted characters, map layouts, sprites or UI.
 
-**Potret dan ekspresi NPC yang sudah aktif:** gunakan [ACTIVE_NPC_PORTRAIT_STANDARD.md](./ACTIVE_NPC_PORTRAIT_STANDARD.md) sebagai quality gate identitas dan tampilan, khususnya pasangan potret profesi, strip dialog delapan emosi, dan sprite dunia. Jangan merilis ulang wajah Widi dari PR #43 sebelum diselaraskan dengan ekspresi aslinya.
+**Potret aktif:** ikuti [ACTIVE_NPC_PORTRAIT_STANDARD.md](ACTIVE_NPC_PORTRAIT_STANDARD.md) dan pilihan pemilik untuk Widi; delapan ekspresi individual adalah target wajib, bukan strip baru.
 
 ## Mandatory art rules
 - **Portrait mobile target:** internal viewport **288 × 512** (target, not yet implemented); keep current 480 × 320 Canvas prototype unchanged until renderer/movement redesign is reviewed.
-- **Tiles:** **16 × 16 pixels**. Maps use a consistent 3/4 top-down angle for structures and orthogonal movement.
-- **People:** proposed 16×24 or 24×32 sprites, 4 cardinal directions; final size chosen after real visual tests against doors/trees and collision grid.
+- **Tiles:** world 20 × 20 px (verify runtime); see [World Scale](WORLD_SCALE_AND_PROPORTION_STANDARD.md). Maintain 3/4 top-down structures and orthogonal movement.
+- **People:** idle frame baseline 24×32 px, four cardinal directions; body height and foot pivot locked across frame sizes.
 - **Animation baseline:** idle 1–2 frames; walk 4–6 per direction; interact 2–4; hoe/plant/water/harvest 3–6 each; flexible frame counts if visually coherent.
 - **Portrait dialogs:** author high-quality emotion portraits from the **private reference sheets**, then optimize for runtime only. Avoid uploading full 1122×1402 reference sheets to public web.
 - **Palette:** warm leaf green, wet-soil umber, beige stone, muted terracotta, rain-blue; urban-neutral buildings. High contrast for dialogue and UI, distinguish wet/dry soil by shape/pattern as well as color.
@@ -23,16 +23,16 @@
 
 ## Asset harmonization
 Source packs may vary in hue, perspective, shadow and line weight. Do not simply combine all packages:
-1. Choose **one primary terrain pack** and **one compatible city pack**.
+1. Select a coherent terrain and city art direction; do not share a file across entities.
 2. Compare character proportions, roof projection, stroke outlines, shadows and palette.
-3. Redraw inconsistent doors, market props and irrigation art into a unified sprite atlas.
-4. Normalize to 16px grid; crop transparent margins without shifting pivots; register world-position offsets.
-5. Export PNG with alpha, atlas JSON, thumbnails and source attribution IDs.
+3. Redraw inconsistent doors, market props and irrigation art as independent individual assets.
+4. Normalize logical world scale to the verified 20px grid; author individual source images and register world offsets without cutting sheets or shifting pivots.
+5. Export individual PNG with alpha, manifests and source attribution IDs; no atlas.
 
 ## Performance budgets (targets, to measure)
 - Main entry initial network asset transfer: target 5–15 MB or less; portrait area-specific assets lazy-loaded.
-- World tile sheets ideally <256 KB each after optimization, subject to readability.
-- 30 districts should load as separate scenes/atlas collections: avoid shipping the entire city on first load.
+- Optimize individual runtime files subject to readability; keep masters outside public and measure transfer.
+- 30 districts should load as separate scenes and individual asset collections: avoid shipping the entire city on first load.
 - Critical 4-direction character controls, interaction targets and phone affordance must be reachable one-handed on mobile.
 
 ## Pixel quality acceptance

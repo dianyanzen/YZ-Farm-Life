@@ -40,7 +40,7 @@ export const yanzenInteriorAssets: Record<string,string> = {
   "homeLampLight": "locations/yanzen/v7/home-lamp-light.png",
   "shedLeftWall": "locations/yanzen/v7/shed-left-trim.png",
   "shedRightWall": "locations/yanzen/v7/shed-right-trim.png",
-  "shedFrontWall": "locations/yanzen/v7/shed-front-trim.png",
+  "shedFrontWall": "locations/yanzen/v9/shed-front-trim.png",
   "shedVent": "locations/yanzen/v7/shed-vent.png",
   "shedWindowLight": "locations/yanzen/v7/shed-vent-light.png",
   "shedLampLight": "locations/yanzen/v7/shed-lantern-light.png",

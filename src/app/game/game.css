@@ -106,7 +106,7 @@
 .yzg-chapter-dialog{inset:auto 0 max(16px,env(safe-area-inset-bottom));margin:0 auto;width:min(96vw,800px);max-height:82dvh;border:5px double #967442;background:#fff1bd;box-shadow:0 6px 0 #4e4434,0 15px 45px #172d2966;border-radius:7px;padding:14px 18px}
 .yzg-chapter-dialog::backdrop{background:#10271c38}
 .yzg-dialog-scene{display:flex;gap:18px;align-items:flex-start;padding-top:12px}
-.yzg-portrait{display:block;flex:0 0 112px;width:112px;aspect-ratio:1;background-image:url("/game/assets/characters/portraits.png");background-size:600% 300%;background-repeat:no-repeat;image-rendering:pixelated;border-radius:8px;background-color:#e7dca6}
+.yzg-portrait{display:block;flex:0 0 112px;width:112px;aspect-ratio:1;background-repeat:no-repeat;image-rendering:pixelated;border-radius:8px;background-color:#e7dca6}
 .yzg-dialog-copy{min-width:0;flex:1}.yzg-dialog-copy>small{display:block;font-size:12px;color:#6f6044}
 .yzg-chapter-dialog .yzg-spoken{font:16px/1.65 ui-monospace,monospace;min-height:4.95em;color:#343a29}
 .yzg-dialog-options{border-top:1px solid #c8ae72;padding-top:10px;margin-top:12px}
@@ -531,9 +531,6 @@ button.yzg-world-village:hover{background:#eef2df;border-color:#9eae8e}
 .yzg-chapter-dialog .yzg-market-item{display:flex;align-items:center;gap:9px;width:100%;margin:0;min-height:64px;
  padding:8px 10px;text-align:left;background:#f3eed9;color:#294d38;border:1px solid #b6bd91;border-radius:7px}
 .yzg-market-item:hover:not(:disabled){background:#e3ebd0;border-color:#77916b}
-.yzg-market-fish{display:block;flex:0 0 62px;width:62px;height:48px;background-color:#fafaf1;
- background-image:url("/game/assets/tiles/fish-market.png");background-repeat:no-repeat;
- background-size:300% 100%;image-rendering:pixelated;border-radius:5px}
 .yzg-market-supply{flex:0 0 62px;width:62px;height:48px;display:grid;place-items:center;
  font:900 24px/1 ui-monospace,monospace;border-radius:5px;background:#e1e4c9;color:#697246}
 .yzg-market-item-text{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -558,11 +555,9 @@ button.yzg-world-village:hover{background:#eef2df;border-color:#9eae8e}
 .yzg-tool-switch{align-items:center}
 .yzg-tool-switch button{display:grid;place-items:center;line-height:1;padding:0}
 
-/* Generated, license-owned pixel atlases: each trade action receives its own sprite. */
-.yzg-market-sprite{display:block;flex:0 0 56px;width:56px;height:56px;image-rendering:pixelated;
- background-repeat:no-repeat;background-color:#f3ecd5;border-radius:6px}
-.yzg-market-sprite--ayu{background-image:url("/game/assets/tiles/ayu-shop-atlas.png");background-size:200% 200%}
-.yzg-market-sprite--widi{background-image:url("/game/assets/tiles/widi-shop-atlas.png");background-size:300% 200%}
+/* Independently authored commodity icons, one file per item. */
+.yzg-market-sprite{display:block;flex:0 0 56px;width:56px;height:56px;object-fit:contain;image-rendering:pixelated;
+ background-color:#f3ecd5;border-radius:6px}
 .yzg-market-item .yzg-market-item-text{flex:1}
 
 /* The cinematic stays inside the playable world viewport, not the browser screen.

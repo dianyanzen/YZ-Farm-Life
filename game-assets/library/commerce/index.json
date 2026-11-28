@@ -3,8 +3,8 @@
   "category": "commerce",
   "label": "Pasar dan perdagangan",
   "description": "Aset pasar, barang dan ikon toko",
-  "mediaCount": 17,
-  "bytes": 342390,
+  "mediaCount": 19,
+  "bytes": 223886,
   "source": "game-assets/catalog/asset-database.json",
   "sections": [
     {
@@ -32,6 +32,13 @@
       ]
     },
     {
+      "id": "market/ayu",
+      "files": [
+        "public/game/assets/market/ayu/cucumber.svg",
+        "public/game/assets/market/ayu/seeds.svg"
+      ]
+    },
+    {
       "id": "market/inggit",
       "files": [
         "public/game/assets/market/inggit/bala-bala.png",
@@ -49,34 +56,19 @@
       ]
     },
     {
+      "id": "market/widi",
+      "files": [
+        "public/game/assets/market/widi/bait.svg",
+        "public/game/assets/market/widi/bandeng.svg",
+        "public/game/assets/market/widi/belanak.svg",
+        "public/game/assets/market/widi/kakap_putih.svg"
+      ]
+    },
+    {
       "id": "tiles/shop-icons",
       "files": [
         "public/game/assets/tiles/ayu-shop-atlas.png",
         "public/game/assets/tiles/widi-shop-atlas.png"
-      ]
-    },
-    {
-      "id": "YZ_Farm_Life_Aset/pasar",
-      "files": [
-        "game-assets/imported/YZ_Farm_Life_Aset/pasar/atlas.png"
-      ]
-    },
-    {
-      "id": "YZ_Farm_Life_Atlas_Bandung/pasar",
-      "files": [
-        "game-assets/imported/YZ_Farm_Life_Atlas_Bandung/pasar/atlas.png"
-      ]
-    },
-    {
-      "id": "YZ_Farm_Life_Bandung_151/pasar",
-      "files": [
-        "game-assets/imported/YZ_Farm_Life_Bandung_151/pasar/atlas.png"
-      ]
-    },
-    {
-      "id": "YZ_Farm_Life_Explore_Bandung/pasar",
-      "files": [
-        "game-assets/imported/YZ_Farm_Life_Explore_Bandung/pasar/atlas.png"
       ]
     }
   ]

@@ -1,0 +1,2361 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "d1c0dd0f796fca708af1becd3965b0515ee6f1a8",
+  "status": "integrated-map-reference-candidate",
+  "notes": "181 existing individual map illustrations copied byte-exact from same-owner historical source. Not runtime tile assets or playable maps; no cutting for map previews. 196 plant entries remain legacy until 784 approved individual stage files exist.",
+  "assets": [
+    {
+      "kind": "Kecamatan",
+      "name": "Andir",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-andir.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-andir.png",
+      "gitBlobSha": "c10ebb1dc3115e19e20c4113c2073b65ed1127e0",
+      "bytes": 9080,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Antapani",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-antapani.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-antapani.png",
+      "gitBlobSha": "708f81fa02580033dfa60a7a22a658a9ca9bd9a6",
+      "bytes": 10285,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Arcamanik",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-arcamanik.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-arcamanik.png",
+      "gitBlobSha": "994822c194eab8ec6bd5df2e35c9ef14b23c4e75",
+      "bytes": 8986,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Astanaanyar",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-astanaanyar.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-astanaanyar.png",
+      "gitBlobSha": "ad6a4bd4e53c9ae18e4df7714d6f40d239247975",
+      "bytes": 10185,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Babakan Ciparay",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-babakan-ciparay.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-babakan-ciparay.png",
+      "gitBlobSha": "6ccf246ff6cbbec0fd384884d8bbd22bd7e5f0b1",
+      "bytes": 8039,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Bandung Kidul",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-bandung-kidul.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-bandung-kidul.png",
+      "gitBlobSha": "d42b0a88d4855774dba4db41d8f0f858d9cfc3eb",
+      "bytes": 11276,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Bandung Kulon",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-bandung-kulon.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-bandung-kulon.png",
+      "gitBlobSha": "400225f87bb02affa55888962bce6534f995c5eb",
+      "bytes": 8167,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Bandung Wetan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-bandung-wetan.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-bandung-wetan.png",
+      "gitBlobSha": "87f6b6aecbaa79b0e47e426c97b591a06f65e765",
+      "bytes": 8556,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Batununggal",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-batununggal.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-batununggal.png",
+      "gitBlobSha": "78c7f867e3ac1e84a465a431b086d0c0791b8d19",
+      "bytes": 8768,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Bojongloa Kaler",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-bojongloa-kaler.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-bojongloa-kaler.png",
+      "gitBlobSha": "457d8129b4a244019046aa7604fe27b718346101",
+      "bytes": 8314,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Bojongloa Kidul",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-bojongloa-kidul.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-bojongloa-kidul.png",
+      "gitBlobSha": "81d68373f4dc63e50d7de9964fd0d750afe77192",
+      "bytes": 10927,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Buahbatu",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-buahbatu.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-buahbatu.png",
+      "gitBlobSha": "6753bee66fa3a12953459cbceddf6db50065af6c",
+      "bytes": 11219,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Cibeunying Kaler",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-cibeunying-kaler.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-cibeunying-kaler.png",
+      "gitBlobSha": "04c52047e1a656554b89f31daf9faeab3e70a96c",
+      "bytes": 10591,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Cibeunying Kidul",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-cibeunying-kidul.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-cibeunying-kidul.png",
+      "gitBlobSha": "8cb5b830c6206051213cf980415ca18cf8dd9598",
+      "bytes": 8629,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Cibiru",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-cibiru.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-cibiru.png",
+      "gitBlobSha": "2c8c38209e2d02cb530c7eef354a10c0580c2052",
+      "bytes": 11110,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Cicendo",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-cicendo.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-cicendo.png",
+      "gitBlobSha": "90d4caa9df57b63848f74831395ca0a5a9a1582b",
+      "bytes": 8409,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Cidadap",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-cidadap.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-cidadap.png",
+      "gitBlobSha": "b6f14ae00e354d6acc9bb56f9c3418a7774c88e7",
+      "bytes": 8696,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Cinambo",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-cinambo.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-cinambo.png",
+      "gitBlobSha": "16ad66fae67c0b2cb284cf9109017d3269ad69b4",
+      "bytes": 9401,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Coblong",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-coblong.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-coblong.png",
+      "gitBlobSha": "22b2d727edcfa8a56842741a1349cee0107c2b68",
+      "bytes": 9905,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Gedebage",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-gedebage.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-gedebage.png",
+      "gitBlobSha": "b3fb6bd66a5994e036dd467956d72b159cac569d",
+      "bytes": 10949,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Kiaracondong",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-kiaracondong.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-kiaracondong.png",
+      "gitBlobSha": "ecacee1fec3a685a902ed4ab3a620e63d276d258",
+      "bytes": 9658,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Lengkong",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-lengkong.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-lengkong.png",
+      "gitBlobSha": "2bc0e2572bc6e6a968fd34dad87e69c38e40e3ab",
+      "bytes": 9368,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Mandalajati",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-mandalajati.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-mandalajati.png",
+      "gitBlobSha": "52e55b374038e065ba710949b99ffcbe9e024081",
+      "bytes": 9210,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Panyileukan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-panyileukan.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-panyileukan.png",
+      "gitBlobSha": "6985785a0b0ce2e159b957501896b2861a20e4b8",
+      "bytes": 9168,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Rancasari",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-rancasari.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-rancasari.png",
+      "gitBlobSha": "4d501853bb66ff63825202667afcb10a1f7ea679",
+      "bytes": 10732,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Regol",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-regol.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-regol.png",
+      "gitBlobSha": "6d9aa2512bfdd613745cdb40c40c23ca7dd810c7",
+      "bytes": 10315,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Sukajadi",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-sukajadi.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-sukajadi.png",
+      "gitBlobSha": "a7ebc6d9563d8cba60d99319e0ddca936b6df19a",
+      "bytes": 9298,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Sukasari",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-sukasari.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-sukasari.png",
+      "gitBlobSha": "70d5f4c25607416c4b4349f1430d694aba01be74",
+      "bytes": 9319,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Sumur Bandung",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-sumur-bandung.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-sumur-bandung.png",
+      "gitBlobSha": "1759d817bd6ab77d7e6392b9b5f785c0b18f818c",
+      "bytes": 9446,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kecamatan",
+      "name": "Ujungberung",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/peta/kec-ujungberung.png",
+      "runtimeFile": "public/game/atlas/maps/kecamatan/kec-ujungberung.png",
+      "gitBlobSha": "5409b0bf832eab7c0badc8140910b4696a154b05",
+      "bytes": 9832,
+      "displaySize": [
+        384,
+        256
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Ancol",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-ancol.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-ancol.png",
+      "gitBlobSha": "82ebdcf8801a14a791b52ad2ba7f897c18d11518",
+      "bytes": 8705,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Antapani Kidul",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-antapani-kidul.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-antapani-kidul.png",
+      "gitBlobSha": "2f89d97ee22d12114259a7bf4b4f364a61f36500",
+      "bytes": 11128,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Antapani Kulon",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-antapani-kulon.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-antapani-kulon.png",
+      "gitBlobSha": "e660c4795eb26da3891291068692fbb0fdf4c64b",
+      "bytes": 10142,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Antapani Tengah",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-antapani-tengah.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-antapani-tengah.png",
+      "gitBlobSha": "d3cadfd7a8ab5f2de71613599f82f2e443dcc3fd",
+      "bytes": 10185,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Antapani Wetan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-antapani-wetan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-antapani-wetan.png",
+      "gitBlobSha": "81081a6de997463708c218b03376383ab9359ee1",
+      "bytes": 10958,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Arjuna",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-arjuna.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-arjuna.png",
+      "gitBlobSha": "6a2facde2e25d0de1c4da1cf68bd4b01ffcbd52d",
+      "bytes": 8703,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Babakan Asih",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-babakan-asih.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-babakan-asih.png",
+      "gitBlobSha": "bda55e0be274f09cfec734893c5ba127c641730b",
+      "bytes": 10205,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Babakan Ciamis",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-babakan-ciamis.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-babakan-ciamis.png",
+      "gitBlobSha": "2a6fec6c3396e31ed66b287179fa43fb5f0b6feb",
+      "bytes": 9060,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Babakan Ciparay",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-babakan-ciparay.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-babakan-ciparay.png",
+      "gitBlobSha": "a16d4f02b6f5a3cd9a153593d6aa0200a4b38bb1",
+      "bytes": 7686,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Babakan Penghulu",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-babakan-penghulu.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-babakan-penghulu.png",
+      "gitBlobSha": "5ade3328ef97c9303f8e00646238337409bca867",
+      "bytes": 9616,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Babakan Sari",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-babakan-sari.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-babakan-sari.png",
+      "gitBlobSha": "d231c58f0a26f834232a29f57dc69c1fcaddecee",
+      "bytes": 9975,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Babakan Surabaya",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-babakan-surabaya.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-babakan-surabaya.png",
+      "gitBlobSha": "dd1dfcb901f5694e34d3fa0e77b65e4f7dff4862",
+      "bytes": 9995,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Babakan Tarogong",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-babakan-tarogong.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-babakan-tarogong.png",
+      "gitBlobSha": "21d833b55686bed6f9745c8e76eadd43230497e9",
+      "bytes": 9708,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Babakan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-babakan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-babakan.png",
+      "gitBlobSha": "5d31f98cb66c35ad9b3a27731836a51effc9ff7f",
+      "bytes": 6720,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Balonggede",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-balonggede.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-balonggede.png",
+      "gitBlobSha": "f1f1eafcc8c87ebd782ab3f76c60dadaa7f2a44c",
+      "bytes": 9346,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Batununggal",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-batununggal.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-batununggal.png",
+      "gitBlobSha": "1dc4a22fb8bab5cb09e6152ab67a27e410e5da3a",
+      "bytes": 10724,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Binong",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-binong.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-binong.png",
+      "gitBlobSha": "2969d240892b1983b86b29476a35773aa124b4a1",
+      "bytes": 9450,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Braga",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-braga.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-braga.png",
+      "gitBlobSha": "5d828d1d9bc9de3080cad09f7e904af4b7ada80c",
+      "bytes": 9094,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Burangrang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-burangrang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-burangrang.png",
+      "gitBlobSha": "19bbc257381106a1a7c4da626528991ff29d37e8",
+      "bytes": 9882,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Campaka",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-campaka.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-campaka.png",
+      "gitBlobSha": "ac02e203827ae05999f8679bb3af451a558fa34f",
+      "bytes": 7908,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Caringin",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-caringin.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-caringin.png",
+      "gitBlobSha": "c5cae85d1a6b79e896ff1fc14e1da8d8379b6518",
+      "bytes": 10001,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Ciateul",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-ciateul.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-ciateul.png",
+      "gitBlobSha": "0ac32f924d59ca4bf042acc09f5e63dc80123dd7",
+      "bytes": 8672,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cibadak",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cibadak.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cibadak.png",
+      "gitBlobSha": "d8e005cd5b779d3fa16319209ffb642cc50fd65b",
+      "bytes": 9032,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cibaduyut Kidul",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cibaduyut-kidul.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cibaduyut-kidul.png",
+      "gitBlobSha": "6489ba86354ce2bcc095081f85c7806620806080",
+      "bytes": 9924,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cibaduyut Wetan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cibaduyut-wetan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cibaduyut-wetan.png",
+      "gitBlobSha": "cae056ec7a316ec52c5b4e2a552b1c9864831c39",
+      "bytes": 9917,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cibaduyut",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cibaduyut.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cibaduyut.png",
+      "gitBlobSha": "6d20525f8b3fbb3137e7f6f941f68ecf60b76bfc",
+      "bytes": 10694,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cibangkong",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cibangkong.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cibangkong.png",
+      "gitBlobSha": "74bd2e753c8974fa646c2409115585be2b62ef42",
+      "bytes": 10147,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cibuntu",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cibuntu.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cibuntu.png",
+      "gitBlobSha": "30d0239b8c5cb75ca8abf8e19692d1ba31a19e27",
+      "bytes": 9117,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cicadas",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cicadas.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cicadas.png",
+      "gitBlobSha": "d91476d1cb2f4ea9338a283e66264029841af585",
+      "bytes": 8468,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cicaheum",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cicaheum.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cicaheum.png",
+      "gitBlobSha": "6a2be779bb1df10b9275f489b7be141393263df2",
+      "bytes": 10787,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cigadung",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cigadung.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cigadung.png",
+      "gitBlobSha": "cbbc9faa8cd8bd903cae5f724f0006cbadb79d1c",
+      "bytes": 9159,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cigending",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cigending.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cigending.png",
+      "gitBlobSha": "f0899ac92325d2e751c96d122af90c3ec41bfee3",
+      "bytes": 8987,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cigereleng",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cigereleng.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cigereleng.png",
+      "gitBlobSha": "08a1bf4a6bfe1b5b3b146858ac9ffa31cd0f4897",
+      "bytes": 10205,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cigondewah Kaler",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cigondewah-kaler.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cigondewah-kaler.png",
+      "gitBlobSha": "62d39d5bfb50dc3231cb9da6b27baef44f6437a8",
+      "bytes": 9718,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cigondewah Kidul",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cigondewah-kidul.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cigondewah-kidul.png",
+      "gitBlobSha": "f9e6fe077fa2e71f02b5948893704eeb381b2e62",
+      "bytes": 9334,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cigondewah Rahayu",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cigondewah-rahayu.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cigondewah-rahayu.png",
+      "gitBlobSha": "0a48f41c76c6b98a3b844682ba4aae8d60730785",
+      "bytes": 10341,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cihapit",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cihapit.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cihapit.png",
+      "gitBlobSha": "af970a79f0be127d64805a78a4c4ad9c7ae740a7",
+      "bytes": 10307,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cihargeulis",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cihargeulis.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cihargeulis.png",
+      "gitBlobSha": "6d6f36063f006ed83c86875858528d41f6a05661",
+      "bytes": 13694,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cijagra",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cijagra.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cijagra.png",
+      "gitBlobSha": "6d91a7c21fcd4f1c148b6e4cf1417a62bfbd00d7",
+      "bytes": 11189,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cijawura",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cijawura.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cijawura.png",
+      "gitBlobSha": "f064e872f07e715ec11d6fdef59d8cb43121aa4b",
+      "bytes": 11396,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cijerah",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cijerah.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cijerah.png",
+      "gitBlobSha": "b373fb87dd56351dc646fd2b922c6471b2a599a3",
+      "bytes": 9466,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cikawao",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cikawao.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cikawao.png",
+      "gitBlobSha": "bff92938f1e3dba93229a38374b138a31b9ee832",
+      "bytes": 8795,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cikutra",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cikutra.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cikutra.png",
+      "gitBlobSha": "269231e73c96420251faa09c90f3e79cee7d5059",
+      "bytes": 10427,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cimincrang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cimincrang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cimincrang.png",
+      "gitBlobSha": "4a10f67be156caa12f22674292c3f5c36ebb41ec",
+      "bytes": 11814,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cipadung Kidul",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cipadung-kidul.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cipadung-kidul.png",
+      "gitBlobSha": "1840240efc2e7373389c5a0b27581c6162d26baf",
+      "bytes": 8683,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cipadung Kulon",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cipadung-kulon.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cipadung-kulon.png",
+      "gitBlobSha": "2c33d7898d24636cbc560f6ce6eafc8ac55a8f43",
+      "bytes": 9206,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cipadung Wetan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cipadung-wetan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cipadung-wetan.png",
+      "gitBlobSha": "9cc9f089503394e5ba4b4fce769e76005d6cd50b",
+      "bytes": 9883,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cipadung",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cipadung.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cipadung.png",
+      "gitBlobSha": "1daaf8608f581744d9cc11252a036b1da1fef7dd",
+      "bytes": 10673,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cipaganti",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cipaganti.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cipaganti.png",
+      "gitBlobSha": "1f4710964ed7bd0eafcbeedd00401135d4060d00",
+      "bytes": 9889,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cipamokolan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cipamokolan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cipamokolan.png",
+      "gitBlobSha": "446e523cf1abef6dcfd47654795e1c31a3a14905",
+      "bytes": 10053,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cipedes",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cipedes.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cipedes.png",
+      "gitBlobSha": "6d982b2c11d579fa334102f93cbcb772abfdacbb",
+      "bytes": 9939,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cirangrang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cirangrang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cirangrang.png",
+      "gitBlobSha": "8860ab9b7ef86e8624c38ce15bb745ccfb3557f5",
+      "bytes": 9395,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Ciroyom",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-ciroyom.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-ciroyom.png",
+      "gitBlobSha": "93e0db1baecd78f9dc73997b70092a7b57ab844e",
+      "bytes": 12261,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cisaranten Bina Harapan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cisaranten-bina-harapan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cisaranten-bina-harapan.png",
+      "gitBlobSha": "a9d951b90426eb2767ec954d313f0a1a3f4b5e42",
+      "bytes": 9854,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cisaranten Endah",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cisaranten-endah.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cisaranten-endah.png",
+      "gitBlobSha": "0bbea7c4506a57b3bc8e0f2bc09a94d010408f8c",
+      "bytes": 10517,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cisaranten Kidul",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cisaranten-kidul.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cisaranten-kidul.png",
+      "gitBlobSha": "d035eeb969d3376c7fb5f9d0e8bcb8b70e834d7f",
+      "bytes": 11261,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cisaranten Kulon",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cisaranten-kulon.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cisaranten-kulon.png",
+      "gitBlobSha": "a38c51f4f6dbd8e3b1db63a82b9141951daa809c",
+      "bytes": 8788,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cisaranten Wetan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cisaranten-wetan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cisaranten-wetan.png",
+      "gitBlobSha": "b221b689dce92e0e6e330a3b95625bea5b1c96f9",
+      "bytes": 9639,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Ciseureuh",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-ciseureuh.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-ciseureuh.png",
+      "gitBlobSha": "be4d8a4cab0778420ded345944f5a88c412aa00f",
+      "bytes": 11581,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Cisurupan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-cisurupan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-cisurupan.png",
+      "gitBlobSha": "920cd743ccadc63c13ac5dbcd1efdcd62befe811",
+      "bytes": 11445,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Citarum",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-citarum.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-citarum.png",
+      "gitBlobSha": "260b509f2a80f99f03fe906ed0814a15555e6bf0",
+      "bytes": 9840,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Ciumbuleuit",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-ciumbuleuit.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-ciumbuleuit.png",
+      "gitBlobSha": "293b78bb44faa3c5fde19532aa6274384e6e6ca9",
+      "bytes": 9673,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Dago",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-dago.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-dago.png",
+      "gitBlobSha": "df19fb2bddb34c2529f0ffdae73fb46f46eca8d4",
+      "bytes": 8709,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Derwati",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-derwati.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-derwati.png",
+      "gitBlobSha": "92f783f579abac82d6b9019c76a0f44c300b00c7",
+      "bytes": 11225,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Dunguscariang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-dunguscariang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-dunguscariang.png",
+      "gitBlobSha": "89ea38efd12aa81dab725ddb27b96ca4f6ee2571",
+      "bytes": 9061,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Garuda",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-garuda.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-garuda.png",
+      "gitBlobSha": "2bb0225d022510219b24df6e13d6e24bccc83e53",
+      "bytes": 9414,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Gegerkalong",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-gegerkalong.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-gegerkalong.png",
+      "gitBlobSha": "0962fbb7713f0a4e9e558697057a76747b98ebe9",
+      "bytes": 9093,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Gempolsari",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-gempolsari.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-gempolsari.png",
+      "gitBlobSha": "487568f6fcf2bb5ac16dac6ddf297b610f291726",
+      "bytes": 12360,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Gumuruh",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-gumuruh.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-gumuruh.png",
+      "gitBlobSha": "19b078f5a585833f75b544cca2511809d1a3eb5e",
+      "bytes": 9272,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Hegarmanah",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-hegarmanah.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-hegarmanah.png",
+      "gitBlobSha": "ee7cc0f08e4766627fc8c0dd058f9b727404096e",
+      "bytes": 10502,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Husein Sastranegara",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-husein-sastranegara.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-husein-sastranegara.png",
+      "gitBlobSha": "12f562f6688f9e6f05c68343d31142b38e9fc0cc",
+      "bytes": 10138,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Isola",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-isola.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-isola.png",
+      "gitBlobSha": "1d97fd56f9516a28b090cd331ccf50de207339e7",
+      "bytes": 11230,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Jamika",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-jamika.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-jamika.png",
+      "gitBlobSha": "d1d78d9ffe45f14f963c9ee9d0d329faa480cf47",
+      "bytes": 8333,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Jatihandap",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-jatihandap.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-jatihandap.png",
+      "gitBlobSha": "304e42055533591102da48c1e6fc1f25fc55563d",
+      "bytes": 10282,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Jatisari",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-jatisari.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-jatisari.png",
+      "gitBlobSha": "9bb2374dd536ec5ffaddc90d0297e03edb250fb0",
+      "bytes": 10177,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Kacapiring",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-kacapiring.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-kacapiring.png",
+      "gitBlobSha": "c28206df7f1e42517dcd36cd4fbb21aba2a74a23",
+      "bytes": 9925,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Karang Pamulang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-karang-pamulang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-karang-pamulang.png",
+      "gitBlobSha": "9c7f0fd0f962d641e615164bdba2243ba6a2af46",
+      "bytes": 9793,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Karanganyar",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-karanganyar.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-karanganyar.png",
+      "gitBlobSha": "4d8093a2947bf4829ee2c348316447dc0b960999",
+      "bytes": 10370,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Karasak",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-karasak.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-karasak.png",
+      "gitBlobSha": "4d0bb9c2a8b4670ea295e49b89a982131039c274",
+      "bytes": 10269,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Kebon Gedang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-kebon-gedang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-kebon-gedang.png",
+      "gitBlobSha": "9082be7d174af75f6e475bd18ddfe1c3266b6392",
+      "bytes": 9977,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Kebon Jayanti",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-kebon-jayanti.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-kebon-jayanti.png",
+      "gitBlobSha": "a332ad55948016a910af3feb8fd68f9fe96db83e",
+      "bytes": 11952,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Kebon Jeruk",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-kebon-jeruk.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-kebon-jeruk.png",
+      "gitBlobSha": "6c77eb27e90f001f34030f95e08d590d25b90b63",
+      "bytes": 9050,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Kebon Kangkung",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-kebon-kangkung.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-kebon-kangkung.png",
+      "gitBlobSha": "d4ee5eb3dda1ecea662765c0354232b0f68b7118",
+      "bytes": 10086,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Kebon Lega",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-kebon-lega.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-kebon-lega.png",
+      "gitBlobSha": "16abc889020b21a7ce5233c20874c690633055da",
+      "bytes": 10226,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Kebon Pisang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-kebon-pisang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-kebon-pisang.png",
+      "gitBlobSha": "12a36e325defb2cf5c051b525d7f76893e370710",
+      "bytes": 8341,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Kebonwaru",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-kebonwaru.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-kebonwaru.png",
+      "gitBlobSha": "5248a9f098d722aaa0b156fe862cf414c0f8cf17",
+      "bytes": 9801,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Kopo",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-kopo.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-kopo.png",
+      "gitBlobSha": "205f39b463b3765355adef7d9ab952f57e15dbdd",
+      "bytes": 9308,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Kujangsari",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-kujangsari.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-kujangsari.png",
+      "gitBlobSha": "a0a86707887cbd93335ab7798f438310ad9bf3e4",
+      "bytes": 11321,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Lebak Siliwangi",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-lebak-siliwangi.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-lebak-siliwangi.png",
+      "gitBlobSha": "6a5171ce7868fa2f49353a207b55d71c08d51de4",
+      "bytes": 10980,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Lebakgede",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-lebakgede.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-lebakgede.png",
+      "gitBlobSha": "de52073e06bb4ea3fe278d7aa5ea14ab7568bbc4",
+      "bytes": 8609,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Ledeng",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-ledeng.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-ledeng.png",
+      "gitBlobSha": "f1244df70cecca74f8db69afc386664a9e6702cd",
+      "bytes": 10493,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Lingkar Selatan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-lingkar-selatan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-lingkar-selatan.png",
+      "gitBlobSha": "17ca8298680071a18c8315476f59e4bffdfe23ce",
+      "bytes": 9413,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Malabar",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-malabar.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-malabar.png",
+      "gitBlobSha": "fb27a5f80f61dea70035730879bb7fcec05628fe",
+      "bytes": 9346,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Maleber",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-maleber.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-maleber.png",
+      "gitBlobSha": "aad2dae824fc5c85d8b246122ec136d6e2153aec",
+      "bytes": 9788,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Maleer",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-maleer.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-maleer.png",
+      "gitBlobSha": "0056a0adaf2d0a1152ee6f0c73d2045853538e9e",
+      "bytes": 10334,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Manjahlega",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-manjahlega.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-manjahlega.png",
+      "gitBlobSha": "9acd8f094dcb52d4cb99394b3fa782d1ffd3dbf8",
+      "bytes": 9366,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Margahayu Utara",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-margahayu-utara.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-margahayu-utara.png",
+      "gitBlobSha": "8987716a6eab505ab155e8e98b3c6e741b4a29c6",
+      "bytes": 12193,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Margasari",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-margasari.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-margasari.png",
+      "gitBlobSha": "69ffdac9e43a52b11d9c2d88239afa6d89ebaf28",
+      "bytes": 10748,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Margasuka",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-margasuka.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-margasuka.png",
+      "gitBlobSha": "e902825e0ade93f400977fa62fd1a766f7b0d18c",
+      "bytes": 9290,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Mekarjaya",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-mekarjaya.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-mekarjaya.png",
+      "gitBlobSha": "5075d79add80b6079f4ad464d9eba232b6be26f9",
+      "bytes": 10116,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Mekarmulya",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-mekarmulya.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-mekarmulya.png",
+      "gitBlobSha": "1eebef348364f1fbe9ac93c2203ec7ecc911ae77",
+      "bytes": 8745,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Mekarwangi",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-mekarwangi.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-mekarwangi.png",
+      "gitBlobSha": "8f04bb835a0ada798aee043d90e850127a7f7bad",
+      "bytes": 9650,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Mengger",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-mengger.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-mengger.png",
+      "gitBlobSha": "8f4d55f8edc5d60277e0a57163e1f998a09f7215",
+      "bytes": 11802,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Merdeka",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-merdeka.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-merdeka.png",
+      "gitBlobSha": "da6864c6bff216d0091387cfb21b1fc178e7a3cb",
+      "bytes": 8590,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Neglasari",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-neglasari.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-neglasari.png",
+      "gitBlobSha": "b5255049c8e313bcf1285b6c6fd17baa6d8aeb61",
+      "bytes": 10122,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Nyengseret",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-nyengseret.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-nyengseret.png",
+      "gitBlobSha": "b6eab501f364d06722780b485a467b6920468720",
+      "bytes": 10515,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Padasuka",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-padasuka.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-padasuka.png",
+      "gitBlobSha": "2dc5087c1fb86f43803cd12e9ac3ed8aee89f54d",
+      "bytes": 10902,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pajajaran",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pajajaran.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pajajaran.png",
+      "gitBlobSha": "37f8c873f277c340a5641d38170831aee223d866",
+      "bytes": 11801,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pakemitan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pakemitan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pakemitan.png",
+      "gitBlobSha": "846d4cb360fef633fc9131a0435f9ba6ffe75041",
+      "bytes": 9590,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Palasari",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-palasari.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-palasari.png",
+      "gitBlobSha": "4b50fcfa1668d00394f7f5a45fea56d58222488d",
+      "bytes": 9629,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Paledang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-paledang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-paledang.png",
+      "gitBlobSha": "ad7abb3b65ee66c88c00185576f3eb42737ad9ba",
+      "bytes": 10315,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pamoyanan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pamoyanan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pamoyanan.png",
+      "gitBlobSha": "0119cce800bd8f2ee49a680b20a39c8b70387fa8",
+      "bytes": 9238,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Panjunan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-panjunan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-panjunan.png",
+      "gitBlobSha": "49318239ebcae9fb7f5da12c729456169ec9e6b7",
+      "bytes": 8653,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pasanggrahan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pasanggrahan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pasanggrahan.png",
+      "gitBlobSha": "52cfa0d94ba99ba669a7a01d22e361bbb2225811",
+      "bytes": 9802,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pasir Endah",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pasir-endah.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pasir-endah.png",
+      "gitBlobSha": "8fd3f5fdae3ae5cbb549ff342b4a2d62e53cca10",
+      "bytes": 12711,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pasir Impun",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pasir-impun.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pasir-impun.png",
+      "gitBlobSha": "22c6baab0efcdd312626a02c98a42bcf7782bbed",
+      "bytes": 8778,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pasir Wangi",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pasir-wangi.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pasir-wangi.png",
+      "gitBlobSha": "2233147e47fe389010d729afc42c591238dac307",
+      "bytes": 9768,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pasirbiru",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pasirbiru.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pasirbiru.png",
+      "gitBlobSha": "d234c1a98d535b670d9fa24baab34d3f3088e79b",
+      "bytes": 8547,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pasirjati",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pasirjati.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pasirjati.png",
+      "gitBlobSha": "b4651da6ed96ddfac38c3dea187edce0dceca77d",
+      "bytes": 10593,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pasirkaliki",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pasirkaliki.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pasirkaliki.png",
+      "gitBlobSha": "32eb6dda5b5bdcd026e5559ddeccac0fa1e9586a",
+      "bytes": 8818,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pasirlayung",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pasirlayung.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pasirlayung.png",
+      "gitBlobSha": "74f941954f7cf01b64ad3aaef8eb87bf4b1ee48b",
+      "bytes": 8472,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pasirluyu",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pasirluyu.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pasirluyu.png",
+      "gitBlobSha": "fe4e50e9e42f77ff900bbd8dc6544ccc7e33235d",
+      "bytes": 10775,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pasteur",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pasteur.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pasteur.png",
+      "gitBlobSha": "9514146f11e7c60247cd63c514b1ab493bcc145e",
+      "bytes": 9119,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pelindung Hewan",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pelindung-hewan.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pelindung-hewan.png",
+      "gitBlobSha": "d67c49b34123a85f8c890be1af5cdd0f6686c891",
+      "bytes": 10359,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Pungkur",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-pungkur.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-pungkur.png",
+      "gitBlobSha": "694f7679b5b14a1b36a7416d6e432773debd7778",
+      "bytes": 8334,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Rancabolang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-rancabolang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-rancabolang.png",
+      "gitBlobSha": "506afa5c4c74a763f5291f00a316172495d5f176",
+      "bytes": 8948,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Rancanumpang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-rancanumpang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-rancanumpang.png",
+      "gitBlobSha": "2f6dba96bd0e10ea92c76d41c81956294e454913",
+      "bytes": 8792,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sadang Serang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sadang-serang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sadang-serang.png",
+      "gitBlobSha": "69cbe2b8ad36583b45a74d12c61fd707be019cad",
+      "bytes": 12424,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Samoja",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-samoja.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-samoja.png",
+      "gitBlobSha": "e77ef9893f971188308a6be458f7e683e6a1b1ef",
+      "bytes": 9116,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sarijadi",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sarijadi.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sarijadi.png",
+      "gitBlobSha": "bbc2a831fc6d34ac081a01649f9209130970c797",
+      "bytes": 9755,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sekejati",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sekejati.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sekejati.png",
+      "gitBlobSha": "894f03d1c0693aae10ece1c529d3b932c28da79c",
+      "bytes": 10545,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sekeloa",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sekeloa.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sekeloa.png",
+      "gitBlobSha": "2b3f4389795bcb40461e62652ac2130c36ab8767",
+      "bytes": 9908,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sindang Jaya",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sindang-jaya.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sindang-jaya.png",
+      "gitBlobSha": "45061f63dfee802f4239eb0ad01e6da874f0e1a4",
+      "bytes": 11179,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Situsaeur",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-situsaeur.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-situsaeur.png",
+      "gitBlobSha": "f6b05939fd9803c07a734ac5cf5c293ce16ce2a4",
+      "bytes": 9391,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Suka Asih",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-suka-asih.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-suka-asih.png",
+      "gitBlobSha": "c3458efd895517ca595899b13af99b1c31dd1982",
+      "bytes": 9743,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukabungah",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukabungah.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukabungah.png",
+      "gitBlobSha": "5b9aabdcc01ce59057ca4d9cd30f077d81e45f1a",
+      "bytes": 11065,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukagalih",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukagalih.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukagalih.png",
+      "gitBlobSha": "12e2e612a39331ed469613ed1c8b300338a250c1",
+      "bytes": 9856,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukahaji",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukahaji.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukahaji.png",
+      "gitBlobSha": "62ff842da375f3ed42b302fa8a1ddfc0f2805509",
+      "bytes": 10819,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukaluyu",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukaluyu.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukaluyu.png",
+      "gitBlobSha": "21da2264561549b86f422f6bf76f649188db9697",
+      "bytes": 8430,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukamaju",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukamaju.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukamaju.png",
+      "gitBlobSha": "4541c45dfac174ec9faf19e876e543a3b18ebfc1",
+      "bytes": 9371,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukamiskin",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukamiskin.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukamiskin.png",
+      "gitBlobSha": "424d60528d82c2f4307195a0a9e09de01731bb48",
+      "bytes": 8815,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukamulya",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukamulya.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukamulya.png",
+      "gitBlobSha": "f76074810218f46ab23cfa3677d67e4edde04283",
+      "bytes": 9338,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukapada",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukapada.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukapada.png",
+      "gitBlobSha": "4b7d0ceab2dbc0c861517f7b3c0fff3bf6109e28",
+      "bytes": 10075,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukapura",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukapura.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukapura.png",
+      "gitBlobSha": "ea8f96c972b16c5a5e60e66e1b8494eb19d4a7b0",
+      "bytes": 10036,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukaraja",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukaraja.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukaraja.png",
+      "gitBlobSha": "032372c8ade5b0d581ef450dc7b04559d6d163c9",
+      "bytes": 9374,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukarasa",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukarasa.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukarasa.png",
+      "gitBlobSha": "e64a6d974960e754f40556392bdd8717d0eb090a",
+      "bytes": 9845,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Sukawarna",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-sukawarna.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-sukawarna.png",
+      "gitBlobSha": "77f4c19a1a1a753bc5321cb34cf1c32596865d81",
+      "bytes": 9165,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Tamansari",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-tamansari.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-tamansari.png",
+      "gitBlobSha": "8e088fc0bcfe1b345c15f20bfce99708078a0806",
+      "bytes": 7665,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Turangga",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-turangga.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-turangga.png",
+      "gitBlobSha": "973d013b500e41200c083677652b7677ac71bd78",
+      "bytes": 9570,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Warung Muncang",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-warung-muncang.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-warung-muncang.png",
+      "gitBlobSha": "cf3a374af4a690200cb118a01ab21fa931f631f5",
+      "bytes": 9875,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    },
+    {
+      "kind": "Kelurahan",
+      "name": "Wates",
+      "sourceFile": "game-assets/yz-farm-life/atlas-bandung/kelurahan/kel-wates.png",
+      "runtimeFile": "public/game/atlas/maps/kelurahan/kel-wates.png",
+      "gitBlobSha": "215218491b17149c9fbe4b67c32e038a994ccb1c",
+      "bytes": 12468,
+      "displaySize": [
+        416,
+        272
+      ],
+      "status": "historical-map-reference-not-playable"
+    }
+  ]
+}

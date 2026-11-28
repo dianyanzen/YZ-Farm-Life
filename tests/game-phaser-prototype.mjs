@@ -18,7 +18,7 @@ function loadTs(path, overrides = {}) {
   return mod.exports;
 }
 const model = loadTs("src/lib/game/model.ts");
-const { outdoorObjects, iyanFacing } = loadTs("src/lib/game/modular-outdoor.ts", {
+const { outdoorObjects, iyanFacing, outdoorSources, plotArtKeys } = loadTs("src/lib/game/modular-outdoor.ts", {
   "./connected-edges": { connectsAt: () => false, sharedBorderProps: () => [] },
   "./model": model,
   "./pasirluyu-master-map": {},
@@ -32,6 +32,21 @@ for (const [dx,dy,direction] of [[-1,0,"left"],[1,0,"right"],[0,-1,"up"],[0,1,"d
   assert.equal(iyan.asset,direction==="down"?"iyan-market-sprite":`iyan-market-${direction}`);
   assert.equal(iyan.groundY,(iyanY+1)*model.WORLD.tile);
   assert.equal(iyan.visible,true);
+}
+// Farm plot rendering uses independent files in both renderers, including fallback.
+for(let y=8;y<=13;y++)for(let x=3;x<=10;x++)for(const watered of [false,true])for(let stage=-1;stage<=3;stage++){
+  const keys=plotArtKeys(x,y,watered,stage);
+  assert.equal(keys.soil,watered?"plot-wet":"plot-dry");
+  assert.ok(outdoorSources[keys.soil]);
+  assert.equal(keys.crops.length,stage<0?0:(x+2*y)%3===0?2:1);
+  if(stage>=0){
+    assert.equal(keys.crops.at(-1),"cucumber-stage-"+stage);
+    for(const key of keys.crops)assert.ok(outdoorSources[key]);
+  }
+}
+assert.ok(!("petak" in outdoorSources));
+for(const path of ["src/lib/game/phaser-world.ts","src/lib/game/draw-world.ts","src/app/game/game-client.tsx"]){
+  assert.doesNotMatch(readFileSync(path,"utf8"),/yz-petak|yz-cucumber|tiles\/cucumber\.png|plotTextureFrame|art\.cucumber|legacySoil/);
 }
 const fieldObjects = outdoorObjects("field", 12 * 60);
 const homeRoof = fieldObjects.find(prop => prop.asset === "yanzen-home-roof");

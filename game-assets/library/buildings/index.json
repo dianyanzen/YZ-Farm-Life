@@ -3,8 +3,8 @@
   "category": "buildings",
   "label": "Bangunan dan interior",
   "description": "Bangunan, rumah dan desain interior",
-  "mediaCount": 154,
-  "bytes": 16677024,
+  "mediaCount": 156,
+  "bytes": 16677662,
   "source": "game-assets/catalog/asset-database.json",
   "sections": [
     {
@@ -124,22 +124,16 @@
       "id": "locations/yanzen/v2",
       "files": [
         "public/game/assets/locations/yanzen/v2/home-bed-runtime.png",
-        "public/game/assets/locations/yanzen/v2/home-bed.png",
         "public/game/assets/locations/yanzen/v2/home-cabinet-runtime.png",
-        "public/game/assets/locations/yanzen/v2/home-cabinet.png",
         "public/game/assets/locations/yanzen/v2/home-floor.svg",
         "public/game/assets/locations/yanzen/v2/home-mat.png",
         "public/game/assets/locations/yanzen/v2/home-table-runtime.png",
-        "public/game/assets/locations/yanzen/v2/home-table.png",
         "public/game/assets/locations/yanzen/v2/home-wall.svg",
         "public/game/assets/locations/yanzen/v2/home-window-runtime.png",
-        "public/game/assets/locations/yanzen/v2/home-window.png",
         "public/game/assets/locations/yanzen/v2/shed-floor.svg",
         "public/game/assets/locations/yanzen/v2/shed-rack-runtime.png",
-        "public/game/assets/locations/yanzen/v2/shed-rack.png",
         "public/game/assets/locations/yanzen/v2/shed-wall.svg",
-        "public/game/assets/locations/yanzen/v2/shed-workbench-runtime.png",
-        "public/game/assets/locations/yanzen/v2/shed-workbench.png"
+        "public/game/assets/locations/yanzen/v2/shed-workbench-runtime.png"
       ]
     },
     {
@@ -148,11 +142,9 @@
         "public/game/assets/locations/yanzen/v3/faucet-closed.svg",
         "public/game/assets/locations/yanzen/v3/faucet-open.svg",
         "public/game/assets/locations/yanzen/v3/home-lamp-runtime.png",
-        "public/game/assets/locations/yanzen/v3/home-lamp.png",
         "public/game/assets/locations/yanzen/v3/home-plant.png",
         "public/game/assets/locations/yanzen/v3/shed-basket.png",
-        "public/game/assets/locations/yanzen/v3/shed-wall-shelf-runtime.png",
-        "public/game/assets/locations/yanzen/v3/shed-wall-shelf.png"
+        "public/game/assets/locations/yanzen/v3/shed-wall-shelf-runtime.png"
       ]
     },
     {
@@ -229,6 +221,36 @@
         "public/game/assets/locations/yanzen/v8/shed-fertilizer-top.png",
         "public/game/assets/locations/yanzen/v8/shed-rake.png",
         "public/game/assets/locations/yanzen/v8/shed-twine-bundle.png"
+      ]
+    },
+    {
+      "id": "locations/yanzen/v9",
+      "files": [
+        "public/game/assets/locations/yanzen/v9/shed-front-trim.png"
+      ]
+    },
+    {
+      "id": "masters/locations/yanzen/phase7",
+      "files": [
+        "game-assets/masters/locations/yanzen/phase7/shed-front-trim.png"
+      ]
+    },
+    {
+      "id": "masters/locations/yanzen/v2",
+      "files": [
+        "game-assets/masters/locations/yanzen/v2/home-bed.png",
+        "game-assets/masters/locations/yanzen/v2/home-cabinet.png",
+        "game-assets/masters/locations/yanzen/v2/home-table.png",
+        "game-assets/masters/locations/yanzen/v2/home-window.png",
+        "game-assets/masters/locations/yanzen/v2/shed-rack.png",
+        "game-assets/masters/locations/yanzen/v2/shed-workbench.png"
+      ]
+    },
+    {
+      "id": "masters/locations/yanzen/v3",
+      "files": [
+        "game-assets/masters/locations/yanzen/v3/home-lamp.png",
+        "game-assets/masters/locations/yanzen/v3/shed-wall-shelf.png"
       ]
     },
     {

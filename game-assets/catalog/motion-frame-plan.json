@@ -1,0 +1,2745 @@
+{
+  "schemaVersion": 1,
+  "status": "awaiting-individually-authored-art",
+  "baseCommit": "3964d623489843f8589e42f7e40282d81382982c",
+  "scope": "Legacy world actors only; do not infer canonical NPC associations",
+  "canvasContract": "RGBA8, original individual file, same-owner source and runtime; fixed foot anchor exclusive lower edge",
+  "slots": [
+    {
+      "assetId": "motion:A01/basic/down/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/down/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/down/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/basic/down/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/down/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/down/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/basic/down/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/down/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/down/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/left/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/left/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/left/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/right/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/right/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/right/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/up/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/up/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/up/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/up/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/up/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/basic/up/frame-02.png"
+    },
+    {
+      "assetId": "motion:A03/basic/down/frame-00",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/down/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/down/frame-00.png"
+    },
+    {
+      "assetId": "motion:A03/basic/down/frame-01",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/down/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/down/frame-01.png"
+    },
+    {
+      "assetId": "motion:A03/basic/down/frame-02",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/down/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/down/frame-02.png"
+    },
+    {
+      "assetId": "motion:A03/basic/left/frame-00",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/left/frame-00.png"
+    },
+    {
+      "assetId": "motion:A03/basic/left/frame-01",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/left/frame-01.png"
+    },
+    {
+      "assetId": "motion:A03/basic/left/frame-02",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/left/frame-02.png"
+    },
+    {
+      "assetId": "motion:A03/basic/right/frame-00",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/right/frame-00.png"
+    },
+    {
+      "assetId": "motion:A03/basic/right/frame-01",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/right/frame-01.png"
+    },
+    {
+      "assetId": "motion:A03/basic/right/frame-02",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/right/frame-02.png"
+    },
+    {
+      "assetId": "motion:A03/basic/up/frame-00",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/up/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/up/frame-00.png"
+    },
+    {
+      "assetId": "motion:A03/basic/up/frame-01",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/up/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/up/frame-01.png"
+    },
+    {
+      "assetId": "motion:A03/basic/up/frame-02",
+      "ownerId": "legacy:A03",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A03/basic/up/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A03/basic/up/frame-02.png"
+    },
+    {
+      "assetId": "motion:C01/basic/down/frame-00",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/down/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/down/frame-00.png"
+    },
+    {
+      "assetId": "motion:C01/basic/down/frame-01",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/down/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/down/frame-01.png"
+    },
+    {
+      "assetId": "motion:C01/basic/down/frame-02",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/down/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/down/frame-02.png"
+    },
+    {
+      "assetId": "motion:C01/basic/left/frame-00",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/left/frame-00.png"
+    },
+    {
+      "assetId": "motion:C01/basic/left/frame-01",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/left/frame-01.png"
+    },
+    {
+      "assetId": "motion:C01/basic/left/frame-02",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/left/frame-02.png"
+    },
+    {
+      "assetId": "motion:C01/basic/right/frame-00",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/right/frame-00.png"
+    },
+    {
+      "assetId": "motion:C01/basic/right/frame-01",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/right/frame-01.png"
+    },
+    {
+      "assetId": "motion:C01/basic/right/frame-02",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/right/frame-02.png"
+    },
+    {
+      "assetId": "motion:C01/basic/up/frame-00",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/up/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/up/frame-00.png"
+    },
+    {
+      "assetId": "motion:C01/basic/up/frame-01",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/up/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/up/frame-01.png"
+    },
+    {
+      "assetId": "motion:C01/basic/up/frame-02",
+      "ownerId": "legacy:C01",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C01/basic/up/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C01/basic/up/frame-02.png"
+    },
+    {
+      "assetId": "motion:C08/basic/down/frame-00",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/down/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/down/frame-00.png"
+    },
+    {
+      "assetId": "motion:C08/basic/down/frame-01",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/down/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/down/frame-01.png"
+    },
+    {
+      "assetId": "motion:C08/basic/down/frame-02",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/down/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/down/frame-02.png"
+    },
+    {
+      "assetId": "motion:C08/basic/left/frame-00",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/left/frame-00.png"
+    },
+    {
+      "assetId": "motion:C08/basic/left/frame-01",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/left/frame-01.png"
+    },
+    {
+      "assetId": "motion:C08/basic/left/frame-02",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/left/frame-02.png"
+    },
+    {
+      "assetId": "motion:C08/basic/right/frame-00",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/right/frame-00.png"
+    },
+    {
+      "assetId": "motion:C08/basic/right/frame-01",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/right/frame-01.png"
+    },
+    {
+      "assetId": "motion:C08/basic/right/frame-02",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/right/frame-02.png"
+    },
+    {
+      "assetId": "motion:C08/basic/up/frame-00",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/up/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/up/frame-00.png"
+    },
+    {
+      "assetId": "motion:C08/basic/up/frame-01",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/up/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/up/frame-01.png"
+    },
+    {
+      "assetId": "motion:C08/basic/up/frame-02",
+      "ownerId": "legacy:C08",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C08/basic/up/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C08/basic/up/frame-02.png"
+    },
+    {
+      "assetId": "motion:A04/basic/down/frame-00",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/down/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/down/frame-00.png"
+    },
+    {
+      "assetId": "motion:A04/basic/down/frame-01",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/down/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/down/frame-01.png"
+    },
+    {
+      "assetId": "motion:A04/basic/down/frame-02",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/down/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/down/frame-02.png"
+    },
+    {
+      "assetId": "motion:A04/basic/left/frame-00",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/left/frame-00.png"
+    },
+    {
+      "assetId": "motion:A04/basic/left/frame-01",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/left/frame-01.png"
+    },
+    {
+      "assetId": "motion:A04/basic/left/frame-02",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/left/frame-02.png"
+    },
+    {
+      "assetId": "motion:A04/basic/right/frame-00",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/right/frame-00.png"
+    },
+    {
+      "assetId": "motion:A04/basic/right/frame-01",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/right/frame-01.png"
+    },
+    {
+      "assetId": "motion:A04/basic/right/frame-02",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/right/frame-02.png"
+    },
+    {
+      "assetId": "motion:A04/basic/up/frame-00",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/up/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/up/frame-00.png"
+    },
+    {
+      "assetId": "motion:A04/basic/up/frame-01",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/up/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/up/frame-01.png"
+    },
+    {
+      "assetId": "motion:A04/basic/up/frame-02",
+      "ownerId": "legacy:A04",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A04/basic/up/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A04/basic/up/frame-02.png"
+    },
+    {
+      "assetId": "motion:C07/basic/down/frame-00",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/down/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/down/frame-00.png"
+    },
+    {
+      "assetId": "motion:C07/basic/down/frame-01",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/down/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/down/frame-01.png"
+    },
+    {
+      "assetId": "motion:C07/basic/down/frame-02",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/down/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/down/frame-02.png"
+    },
+    {
+      "assetId": "motion:C07/basic/left/frame-00",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/left/frame-00.png"
+    },
+    {
+      "assetId": "motion:C07/basic/left/frame-01",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/left/frame-01.png"
+    },
+    {
+      "assetId": "motion:C07/basic/left/frame-02",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/left/frame-02.png"
+    },
+    {
+      "assetId": "motion:C07/basic/right/frame-00",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/right/frame-00.png"
+    },
+    {
+      "assetId": "motion:C07/basic/right/frame-01",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/right/frame-01.png"
+    },
+    {
+      "assetId": "motion:C07/basic/right/frame-02",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/right/frame-02.png"
+    },
+    {
+      "assetId": "motion:C07/basic/up/frame-00",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/up/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/up/frame-00.png"
+    },
+    {
+      "assetId": "motion:C07/basic/up/frame-01",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/up/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/up/frame-01.png"
+    },
+    {
+      "assetId": "motion:C07/basic/up/frame-02",
+      "ownerId": "legacy:C07",
+      "objectId": "body",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/C07/basic/up/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/C07/basic/up/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-03",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-03.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-03.png"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-04",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-04.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-04.png"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-05",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/down/frame-05.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/down/frame-05.png"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-03",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-03.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-03.png"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-04",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-04.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-04.png"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-05",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/left/frame-05.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/left/frame-05.png"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-03",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-03.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-03.png"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-04",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-04.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-04.png"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-05",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/right/frame-05.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/right/frame-05.png"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-03",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-03.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-03.png"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-04",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-04.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-04.png"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-05",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/walk/up/frame-05.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/walk/up/frame-05.png"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/down/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/down/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/down/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-03",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/down/frame-03.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-03.png"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-04",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/down/frame-04.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-04.png"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-05",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/down/frame-05.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/down/frame-05.png"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-03",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/left/frame-03.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-03.png"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-04",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/left/frame-04.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-04.png"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-05",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/left/frame-05.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/left/frame-05.png"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-03",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/right/frame-03.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-03.png"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-04",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/right/frame-04.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-04.png"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-05",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/right/frame-05.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/right/frame-05.png"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/up/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/up/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/up/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-03",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/up/frame-03.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-03.png"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-04",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/up/frame-04.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-04.png"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-05",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/run/up/frame-05.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/run/up/frame-05.png"
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/down/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/down/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/down/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/down/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/down/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/down/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "down-left",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/down-left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/down-left/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "down-left",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/down-left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/down-left/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "down-left",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/down-left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/down-left/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/left/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/left/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/left/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "up-left",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/up-left/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/up-left/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "up-left",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/up-left/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/up-left/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "up-left",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/up-left/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/up-left/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/up/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/up/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/up/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/up/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/up/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/up/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "up-right",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/up-right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/up-right/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "up-right",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/up-right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/up-right/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "up-right",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/up-right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/up-right/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/right/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/right/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/right/frame-02.png"
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-00",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "down-right",
+      "frameIndex": 0,
+      "pose": "launch",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/down-right/frame-00.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/down-right/frame-00.png"
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-01",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "down-right",
+      "frameIndex": 1,
+      "pose": "turn",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/down-right/frame-01.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/down-right/frame-01.png"
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-02",
+      "ownerId": "legacy:A01",
+      "objectId": "body",
+      "action": "weight",
+      "direction": "down-right",
+      "frameIndex": 2,
+      "pose": "brake",
+      "canvasSize": [
+        32,
+        40
+      ],
+      "footAnchor": [
+        16,
+        36
+      ],
+      "runtimeFile": "public/game/assets/characters/motion/A01/weight/down-right/frame-02.png",
+      "sourceFile": "game-assets/masters/characters/motion/A01/weight/down-right/frame-02.png"
+    }
+  ]
+}

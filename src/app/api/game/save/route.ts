@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { safeLoad } from "@/lib/game/model";
 import { nextSaveRevision } from "@/lib/game/save-revision";
 import { hasGameRequestOrigin } from "@/lib/game/request-origin";
+import { readBoundedGameJson } from "@/lib/game/bounded-json";
 // Dedicated staging keeps eight routes; POST shares the protected reset handler.
 export { resetPlayerProgress as POST } from "@/lib/game/reset-progress";
 
@@ -28,7 +29,7 @@ export async function PUT(request: Request) {
   if (!hasGameRequestOrigin(request)) {
     return NextResponse.json({ error: "Permintaan tidak valid." }, { status: 403, headers: noStore });
   }
-  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+  if ((request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase() !== "application/json") {
     return NextResponse.json({ error: "Konten harus JSON." }, { status: 415, headers: noStore });
   }
   const db = await createClient();
@@ -36,20 +37,12 @@ export async function PUT(request: Request) {
   if (authError || !user) {
     return NextResponse.json({ error: "Sesi game tidak ditemukan." }, { status: 401, headers: noStore });
   }
-  const length = Number(request.headers.get("content-length") ?? 0);
-  if (!Number.isFinite(length) || length > 140000) {
-    return NextResponse.json({ error: "Ukuran save terlalu besar." }, { status: 413, headers: noStore });
+  const parsed = await readBoundedGameJson(request, 140000);
+  if (!parsed.ok) {
+    return NextResponse.json({ error: parsed.status === 413 ? "Ukuran save terlalu besar." : "Format JSON tidak valid." },
+      { status: parsed.status, headers: noStore });
   }
-  let input: unknown;
-  try {
-    const body = await request.text();
-    if (new TextEncoder().encode(body).byteLength > 140000) {
-      return NextResponse.json({ error: "Ukuran save terlalu besar." }, { status: 413, headers: noStore });
-    }
-    input = JSON.parse(body);
-  } catch {
-    return NextResponse.json({ error: "Format JSON tidak valid." }, { status: 400, headers: noStore });
-  }
+  const input = parsed.value;
   if (!input || typeof input !== "object" || !("data" in input) || !("expectedUpdatedAt" in input)) {
     return NextResponse.json({ error: "Data game kosong." }, { status: 400, headers: noStore });
   }

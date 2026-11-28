@@ -48,15 +48,7 @@ Run from a normal checkout (not the bare mirror):
 git clone -b migration/game-only-20261126 https://github.com/dianyanzen/YZ-Farm-Life.git YZ-Farm-Life-work
 cd YZ-Farm-Life-work
 npm ci
-npm run migration:audit
-npm run typecheck
-npm run assets:index:check
-npm run assets:categories:check
-npm run chars:public:check
-npm run test:game
-npm run test:game:starter:ui
-npm run test:game:starter:ui:phaser
-npm run build
+npm run qa:release
 ```
 
 Report exact command and first error, if any. Run on Node 24 as in CI. No database migration or production credential export. UI fixture tests are not live save verification. Do not promote main or relink Vercel before applicable QA succeeds.

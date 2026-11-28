@@ -3,7 +3,7 @@ name: yz-farm-encyclopedia
 description: Merancang dan mengaudit menu Warga/ensiklopedia YZ Farm Life yang terasa natural, memisahkan teks pemain dari Character Bible 12 kategori untuk developer, melindungi identitas canonical dan progres save.
 ---
 
-**Deployment aktif 25 November 2026:** baca `.agents/skills/yz-farm-deployment/SKILL.md` dan `docs/DEPLOYMENT_POLICY.md`. Perubahan game hanya ke project `yanzen-e-farmer-staging` pada domain tetap setelah QA lokal/CI; tanpa preview rutin, tanpa deploy web pertanian. Verifikasi READY dan alias live. Aturan ini mengalahkan petunjuk preview/promotion lama; pemain online bukan blocker, save tetap kompatibel.
+Untuk rilis, ikuti `docs/DEPLOYMENT_POLICY.md` dan skill deployment; jangan memakai aturan historis.
 
 
 # Warga dan Ensiklopedia YZ Farm Life

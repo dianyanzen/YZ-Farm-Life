@@ -28,7 +28,7 @@ CC0 VENDOR SOURCES (tracked, verified by source license)
 
 PUBLIC/SAFE OUTPUT FOR GAME (tracked only after review)
   └─ public/game/assets/
-      ├─ tiles/       trimmed and optimized terrain PNGs + atlas metadata
+      ├─ tiles/       individual optimized terrain PNGs + manifest
       ├─ characters/  approved game sprites (NOT visual reference sheets)
       ├─ portraits/   resized and approved expression portraits
       ├─ ui/          UI sprites
@@ -74,7 +74,7 @@ Jika unduhan gagal karena akses host, **catat hasilnya dan unduh manual dari hal
 ## Langkah kerja sprite nyata
 - **Characters:** buat animasi 4 arah dari 32 reference visuals: sebuah NPC minimal idle + 4-frame walk tiap arah. Gunakan nama fiktif/roles baru dan hindari simbol kelembagaan bawaan reference sheet.
 - **Farm tiles:** cocokkan layer tanah, tanah basah, aliran air, bedengan, ajir timun. Bandingkan crop animation (5 tahap) dengan state prototype (0–3); buat adapter yang terdokumentasi tanpa merusak game save.
-- **Atlas:** satu PNG/JSON per cluster scene, penggunaan nearest-neighbor di semua renderer.
+- **Individual assets:** satu PNG per entitas/varian/frame dan manifest path individual; nearest-neighbor di semua renderer. Atlas historis tidak boleh digunakan untuk aset baru.
 - **Audio:** audio pendek untuk tiap UI action; cek lisensi musik secara terpisah.
 - **Phone UI:** gunakan subset Kenney CC0 hanya bila bahasa bentuk selaras; interaction logic React tetap buatan proyek.
 

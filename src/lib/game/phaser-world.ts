@@ -11,11 +11,12 @@ import { poultryStock } from "./model";
 import * as Phaser from "phaser";
 import { yanzenSprite } from "./yanzen-sprite";
 import { activityAssets } from "./character-activities";
+import { farmEffectAssets, farmEffectKey } from "./farm-effect-art";
 import { RESIDENT_HOMES, isResidentHome, WORLD, facing, isOutdoorLocation, npcHere, activeQuestProps, weatherForDay, type GameLocation, type GameState } from "./model";
 import type { FieldFrame, WorldPick } from "./field-engine";
 import { waterRipples } from "./pasirluyu-areas";
 import {fishingGeometry,fishingPopupPosition,fishingPopupLabel} from "./fishing-visuals";
-import { drawModularGround, drawIrrigationChannel, iyanFacing, outdoorObjects, outdoorSources, plotTextureFrame } from "./modular-outdoor";
+import { drawModularGround, drawIrrigationChannel, iyanFacing, outdoorObjects, outdoorSources, plotArtKeys } from "./modular-outdoor";
 import { YANZEN_MODULAR_INTERIORS_ENABLED, yanzenInteriorAssets, yanzenInteriorLayout, interiorDepth, interiorOpacity } from "./yanzen-interior-art";
 
 const WIDTH = WORLD.width * WORLD.tile;
@@ -89,17 +90,16 @@ class YZWorldScene extends Phaser.Scene {
 
   preload() {
     this.load.on("loaderror", () => this.failed(new Error("Gagal memuat aset Phaser.")));
-    for (const [id,path] of Object.entries(outdoorSources)) if (id!=="petak") {
-      if (path.endsWith(".svg")) this.load.svg("yz-map-"+id,"/game/assets/"+path,
+    for (const [id,path] of Object.entries(outdoorSources)) {
+      if (id.startsWith("terrain-")) this.load.svg("yz-map-"+id,"/game/assets/"+path);
+      else if (path.endsWith(".svg")) this.load.svg("yz-map-"+id,"/game/assets/"+path,
         id.startsWith("plot-")||id.startsWith("faucet-")?{width:20,height:20}:{width:24,height:28});
       else this.load.image("yz-map-"+id,"/game/assets/"+path);
     }
-    this.load.spritesheet("yz-petak", "/game/assets/"+outdoorSources.petak, { frameWidth: 20, frameHeight: 20 });
     this.load.spritesheet("yz-people", "/game/assets/characters/stage1.png", { frameWidth: 24, frameHeight: 32 });
     this.load.spritesheet("yz-gaits", "/game/assets/characters/yanzen-gaits.png", { frameWidth: 32, frameHeight: 40 });
     this.load.spritesheet("yz-turns", "/game/assets/characters/yanzen-turns.png", { frameWidth: 32, frameHeight: 40 });
-    this.load.spritesheet("yz-effects", "/game/assets/tiles/field-effects.png", { frameWidth: 16, frameHeight: 16 });
-    this.load.spritesheet("yz-cucumber", "/game/assets/tiles/cucumber.png", { frameWidth: 16, frameHeight: 16 });
+    for(const [key,path] of Object.entries(farmEffectAssets))this.load.svg("yz-effect-"+key,"/game/assets/"+path,{width:16,height:16});
     for(const [key,path] of Object.entries(activityAssets))this.load.image("yz-activity-"+key,"/game/assets/"+path);
     for(const home of RESIDENT_HOMES)this.load.image(home.location,"/game/assets/residences/"+home.location+".png");
     this.load.svg("yz-home-day", "/game/assets/pasirluyu/rumah-yanzen-interior-day.svg", { width: 480, height: HEIGHT });
@@ -122,7 +122,7 @@ class YZWorldScene extends Phaser.Scene {
       this.irrigation=this.add.image(0,0,"yz-irrigation-closed").setOrigin(0).setDepth(8).setVisible(false);
       this.farm = this.add.graphics().setDepth(10);
       this.highlight = this.add.graphics().setDepth(11);
-      this.effect = this.add.sprite(0, 0, "yz-effects", 0).setOrigin(0).setDepth(1700).setVisible(false);
+      this.effect = this.add.sprite(0, 0, "yz-effect-hoe-0").setOrigin(0).setDepth(1700).setVisible(false);
       this.fishingInk = this.add.graphics().setDepth(2650);
       this.fishingText = this.add.text(0,0,"",{fontFamily:"monospace",
         fontSize:"7px",color:"#fff1d0",fontStyle:"bold",align:"center"})
@@ -230,7 +230,7 @@ class YZWorldScene extends Phaser.Scene {
     if (isOutdoorLocation(location)) {
       const key = "yz-zone-" + location;
       if (!this.textures.exists(key)) {
-        const art = Object.fromEntries(Object.keys(outdoorSources).filter(id=>id!=="petak").map(id =>
+        const art = Object.fromEntries(Object.keys(outdoorSources).map(id =>
           [id,this.textures.get("yz-map-"+id).getSourceImage() as HTMLImageElement]));
         this.textures.addCanvas(key,makeCanvas(ctx => drawModularGround(ctx,location,art)));
       }
@@ -288,26 +288,33 @@ class YZWorldScene extends Phaser.Scene {
       const px = x*TILE, py = y*TILE;
       const plot = lookup.get(x + "," + y);
       if (plot) {
-        const soilKey=plot.watered?"yz-map-plot-wet":"yz-map-plot-dry";
-        if (!this.soil[i]) {
-          this.soil[i]=this.add.sprite(px,py,this.textures.exists(soilKey)?soilKey:"yz-petak")
-            .setOrigin(0).setDisplaySize(TILE,TILE).setDepth(9);
+        const keys=plotArtKeys(x,y,plot.watered,plot.stage);
+        const soilKey="yz-map-"+keys.soil;
+        if(this.textures.exists(soilKey)){
+          if (!this.soil[i]) this.soil[i]=this.add.sprite(px,py,soilKey)
+            .setOrigin(0).setDepth(9);
+          this.soil[i].setTexture(soilKey).setDisplaySize(TILE,TILE).setVisible(true);
+        }else{
+          this.soil[i]?.setVisible(false);
+          fill(px,py,TILE,TILE,plot.watered?0x927256:0xb48b61);
         }
-        if(this.textures.exists(soilKey)) this.soil[i].setTexture(soilKey).setDisplaySize(TILE,TILE).setVisible(true);
-        else this.soil[i].setTexture("yz-petak").setFrame(plotTextureFrame(x,y,plot.watered,plot.stage)).setVisible(true);
         if (plot.stage >= 0) {
-          const stageId=Math.min(3,plot.stage);
-          const variant=(x+2*y)%3===0?"-alt":"";
-          const cropKey="yz-map-cucumber-stage-"+stageId+variant;
-          if (!this.crops[i]) {
-            this.crops[i]=this.add.sprite(0,0,this.textures.exists(cropKey)?cropKey:"yz-cucumber")
+          const cropKey=keys.crops.map(key=>"yz-map-"+key).find(key=>this.textures.exists(key));
+          if(cropKey){
+            if (!this.crops[i]) this.crops[i]=this.add.sprite(0,0,cropKey)
               .setOrigin(0).setDepth(12);
-          }
-          if(this.textures.exists(cropKey)){
             this.crops[i].setTexture(cropKey).setPosition(px+2,py+1).setDisplaySize(16,18).setVisible(true);
-          } else {
-            this.crops[i].setTexture("yz-cucumber").setPosition(px+2,py+2)
-              .setFrame(Math.min(3,plot.stage)).setVisible(true);
+          }else{
+            // Emergency primitive rendering, not a shared texture or sheet.
+            this.crops[i]?.setVisible(false);
+            const height=5+plot.stage*3;
+            fill(px+9,py+16-height,2,height,0x347346);
+            fill(px+4,py+12-plot.stage*2,7+plot.stage,3,0x4d994f);
+            fill(px+11,py+10-plot.stage*2,6,3,0x80ad5d);
+            if(plot.stage===3){
+              fill(px+6,py+10,4,6,0x9bcf52);
+              fill(px+13,py+12,3,5,0xc2d971);
+            }
           }
         }
         if (plot.watered && plot.stage >= 0) {
@@ -509,10 +516,12 @@ class YZWorldScene extends Phaser.Scene {
           .setPosition(x,y-9).setAlpha(position.alpha).setVisible(true);
       }
     }
-    if (frame.action && frame.action.effect >= 0) {
-      const effectRow={hoe:0,seed:1,water:2,harvest:3}[frame.action.use.tool];
-      this.effect.setPosition(frame.action.use.target.x*TILE+2,frame.action.use.target.y*TILE+1)
-        .setFrame(effectRow*4+frame.action.effect).setVisible(true);
+    if (frame.action) {
+      const key=farmEffectKey(frame.action.use.tool,frame.action.effect);
+      const texture=key?"yz-effect-"+key:null;
+      if(texture&&this.textures.exists(texture)){
+        this.effect.setTexture(texture).setPosition(frame.action.use.target.x*TILE+2,frame.action.use.target.y*TILE+1).setVisible(true);
+      }else this.effect.setVisible(false);
     } else this.effect.setVisible(false);
     const waterKey = location + ":" + frame.ambient + ":" + !!frame.state.sluiceOpen;
     if (waterKey !== this.waterKey) {
