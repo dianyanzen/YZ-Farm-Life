@@ -35,7 +35,44 @@
       "visualReview": {
         "reviewer": "Codex preliminary candidate check",
         "status": "reject-for-regeneration",
-        "reason": "Added waist belt/buckle and boot laces not present in A01 master; clothing/button/accessory detail must match the selected references. Source retained as rejected provenance only."
+        "reason": "Added extra vest buttons/pockets, changed cargo-trouser pattern and boot soles, and altered strap buckle relative to A01 masters. Retained as rejected provenance only."
+      }
+    },
+    {
+      "assetId": "motion:A01/basic/down/frame-01",
+      "category": "motion",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "attempt": 2,
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/5841c6fabbb03f0c1c96e7ed-v02.png",
+      "sha256": "2f46a43ca3c771dadf627141965d5f55347534d509de9e80b87dceca335dec94",
+      "gitBlobSha": "cd9cf1823bab05b459bd66eb38c3dd1e166e2480",
+      "sourceCanvasSize": [
+        1086,
+        1448
+      ],
+      "sourceAlphaBounds": [
+        306,
+        0,
+        778,
+        1448
+      ],
+      "targetCanvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "status": "VISUAL_QA_REJECTED",
+      "runtimeApproved": false,
+      "stagedAt": "2026-11-28T19:09:04.230Z",
+      "visualReview": {
+        "reviewer": "Codex preliminary candidate check",
+        "status": "reject-for-regeneration",
+        "reason": "Added extra vest buttons/pockets, changed cargo-trouser pattern and boot soles, and altered strap buckle relative to A01 masters. Retained as rejected provenance only."
       }
     }
   ]
