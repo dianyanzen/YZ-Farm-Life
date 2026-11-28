@@ -30,12 +30,21 @@ export async function resetPlayerProgress(request: Request) {
   }
 
   const initial = newGame();
-  const { data, error } = await db.from("yz_game_saves").upsert(
-    { user_id: user.id, version: 1, data: initial, updated_at: nextSaveRevision(previous?.updated_at ?? null) },
-    { onConflict: "user_id" }
-  ).select("updated_at").single();
-  if (error) {
-    console.error("YZ game reset error:", error.code);
+  const expected = previous?.updated_at ?? null;
+  const row = { user_id: user.id, version: 1, data: initial, updated_at: nextSaveRevision(expected) };
+  // A concurrent save or reset must not be overwritten using the same revision.
+  // Do not retry a destructive action automatically after a conflict.
+  const operation = expected === null
+    ? db.from("yz_game_saves").insert(row).select("updated_at").single()
+    : db.from("yz_game_saves").update(row).eq("user_id", user.id)
+        .eq("updated_at", expected).select("updated_at").maybeSingle();
+  const { data, error } = await operation;
+  if (error?.code === "23505" || (!error && !data)) {
+    return NextResponse.json({ error: "Progres permainan sudah berubah di perangkat lain. Muat ulang untuk melihat catatan terbaru." },
+      { status: 409, headers: noStore });
+  }
+  if (error || !data) {
+    console.error("YZ game reset error:", error?.code);
     return NextResponse.json({ error: "Reset gagal. Progres lama tidak diubah." }, { status: 503, headers: noStore });
   }
 

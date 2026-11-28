@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node tests/game-save.mjs",
-    "test:game": "node tests/game-canonical-roster-assets.mjs && node tests/game-active-portrait-standard.mjs && node tests/game-private-residents.mjs && node tests/game-npc-separation.mjs && node tests/game-stage1.mjs && node tests/game-life.mjs && node tests/game-followup-quests.mjs && node tests/game-fishing-v2.mjs && node tests/game-fishing-anchored.mjs && node tests/game-cutscene-fallback.mjs && node tests/game-quest-memories.mjs && node tests/game-dialogue-market-presentation.mjs && node tests/game-merchant-ownership.mjs && node tests/game-save.mjs && node tests/game-living-world.mjs && node tests/game-bandung-world.mjs && node tests/game-phaser-prototype.mjs && node tests/game-asset-database.mjs && node tests/game-asset-categories.mjs && node tests/game-runtime-assets.mjs && node tests/game-humanizer-skill.mjs && node tests/game-character-bible.mjs && node tests/game-phone-story.mjs && node scripts/game-narrative/audit-game-copy.mjs && node tests/game-public-catalog.mjs && node scripts/game-characters/check-portrait-enrichment.mjs && node scripts/deploy/vercel-game-playtest.mjs --check && npm run test:game:starter",
+    "test:game": "node tests/game-canonical-roster-assets.mjs && node tests/game-active-portrait-standard.mjs && node tests/game-private-residents.mjs && node tests/game-npc-separation.mjs && node tests/game-stage1.mjs && node tests/game-life.mjs && node tests/game-followup-quests.mjs && node tests/game-fishing-v2.mjs && node tests/game-fishing-anchored.mjs && node tests/game-cutscene-fallback.mjs && node tests/game-quest-memories.mjs && node tests/game-dialogue-market-presentation.mjs && node tests/game-merchant-ownership.mjs && node tests/game-save.mjs && npm run test:game:save-api && node tests/game-living-world.mjs && node tests/game-bandung-world.mjs && node tests/game-phaser-prototype.mjs && node tests/game-asset-database.mjs && node tests/game-asset-categories.mjs && node tests/game-runtime-assets.mjs && node tests/game-humanizer-skill.mjs && node tests/game-character-bible.mjs && node tests/game-phone-story.mjs && node scripts/game-narrative/audit-game-copy.mjs && node tests/game-public-catalog.mjs && node scripts/game-characters/check-portrait-enrichment.mjs && node scripts/deploy/vercel-game-playtest.mjs --check && npm run test:game:starter",
     "test:game:ui": "node tests/game-chapter1-ui.mjs",
     "assets:audit": "node scripts/game-assets/verify-catalog.mjs",
     "assets:fetch:crops": "node scripts/game-assets/fetch-cc0-crops.mjs",
@@ -56,7 +56,8 @@
     "test:game:starter:ui:phaser": "node -e \"const r=require('node:child_process').spawnSync(process.execPath,['tests/game-starter-room-ui.mjs'],{stdio:'inherit',env:{...process.env,FARM_TEST_ENGINE:'phaser'}});process.exit(r.status ?? 1)\"",
     "migration:audit": "node scripts/migration/audit-game-boundary.mjs",
     "qa:check": "npm run migration:audit && npm run typecheck && npm run assets:index:check && npm run assets:categories:check && npm run assets:quality && npm run test:game && npm run test:game:ui && npm run test:game:life:ui && npm run test:portraits:ui && npm run test:game:starter:ui && npm run test:game:starter:ui:phaser && npm run chars:public:check && npm run lint",
-    "qa:release": "npm run qa:check && next build"
+    "qa:release": "npm run qa:check && next build",
+    "test:game:save-api": "node tests/game-save-api-guards.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.7.0",
