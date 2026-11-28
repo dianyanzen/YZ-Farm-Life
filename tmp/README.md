@@ -1,43 +1,34 @@
 # TMP — Inbox aset manual YZ Farm Life
 
-Folder ini disediakan atas instruksi pemilik (28 November 2026) sebagai tempat transit upload artwork dari ChatGPT/Image Generation. Konektor ChatGPT dapat menulis dokumentasi GitHub, tetapi belum berhasil mentransfer byte PNG asli; pemilik dapat mengunggah file langsung melalui GitHub tanpa Codex.
+Tempat transit upload artwork dari ChatGPT/Image Generation. Pemilik dapat mengunggah PNG asli melalui GitHub tanpa Codex; integrator menggunakan Git blob yang sudah tersedia di repository untuk menempatkan aset ke master tanpa mengirim ulang atau mengubah byte.
 
-## Upload
+## Upload berikutnya
 
 1. Buka folder `tmp/` pada branch `main`, pilih **Add file → Upload files**.
-2. Ekstrak paket ZIP dari ChatGPT di perangkat. Unggah PNG individual asli, bukan preview JPEG atau screenshot. Untuk batch A01, gunakan subfolder `tmp/A01/identity-v2/` jika memungkinkan, atau upload ke root tmp dengan nama unik.
-3. Pertahankan nama file, resolusi, transparansi dan SHA-256. Jangan upload spritesheet, gambar gabungan, foto pribadi, kredensial, save atau data rahasia.
-4. Commit dengan pesan `chore(assets): upload A01 candidates to tmp [skip vercel]`. Upload bukan izin deployment.
+2. Ekstrak paket ZIP di perangkat. Unggah **file PNG individual asli**, bukan ZIP, screenshot, atau JPEG preview. Gunakan nama unik sesuai manifest; subfolder batch boleh digunakan.
+3. Pertahankan resolusi, transparansi, nama file dan SHA-256. Dilarang spritesheet, gambar gabungan, foto pribadi, save, kredensial, atau data rahasia.
+4. Commit dengan pesan `chore(assets): upload candidate artwork to tmp [skip vercel]`. Upload bukan izin deployment.
 
-## Batch pertama — A01 body masters
+## Prosedur integrasi
 
-| File | Tujuan master setelah QA | SHA-256 yang diharapkan |
-| --- | --- | --- |
-| body-front.png | game-assets/masters/characters/A01/identity-v2/body-front.png | 4e602b543e9a1d6a15e611e4cdbc6e14798c2f70729e50ae171dcb93d05d0615 |
-| body-left.png | game-assets/masters/characters/A01/identity-v2/body-left.png | cf956cc204ebb77c01ecc37d1661bda59b438a257d873b84b83d2aff7f8e0284 |
-| body-right.png | game-assets/masters/characters/A01/identity-v2/body-right.png | b4813920d7b4e03acf620a1af237ec92bc4474666d3fcefc686bf82e38e2966b |
-| body-back.png | game-assets/masters/characters/A01/identity-v2/body-back.png | ec564a7e1304184139b0d412319aefb33c00216f6587d09763928c4063b09cc0 |
+- Inbox bukan direktori runtime atau master dan tidak boleh digunakan loader.
+- Cocokkan Git blob dengan byte lokal terverifikasi atau baca byte untuk memeriksa SHA-256, PNG, dimensi dan alpha. Review fidelity, skala, serta kontinuitas.
+- Pindahkan blob yang sudah diverifikasi ke master yang tepat. Pertahankan aset lama, NPC lain, save dan database; jangan menimpa master berbeda tanpa audit dan persetujuan.
+- Perbarui manifest dan katalog, jalankan QA yang relevan. Status kandidat bukan persetujuan runtime.
+- Setelah path master dan SHA terverifikasi, bersihkan hanya salinan transit dari batch tersebut. Simpan README dan file lain yang belum diproses. Git history menyediakan pemulihan upload asli.
+- Jangan menjalankan deployment dari intake; ikuti kebijakan rilis repository.
 
-Keempat file diharapkan PNG RGBA 1024×1536. Manifest batch 001 terbaru sebelumnya tercatat pada commit 3058e1b2b6dd81de59a21518de8ed22ccd0e0827 di branch kandidat Phase 7. Cocokkan manifest terkini sebelum impor.
+## Checkpoint — A01 body masters, 28 November 2026
 
-## Workflow integrasi
+Empat PNG individual 1024×1536 RGBA berhasil diimpor sebagai kandidat master pada commit `5787a43644ad531be1edf3b79bb38bc04e61210a`, dengan Git blob SHA dan SHA-256 yang identik dengan paket asli. Alpha maksimum 254 pada seluruh file, dan review alpha edge, outfit serta runtime tetap pending. Katalog dan indeks karakter diperbarui; full checkout QA belum dijalankan.
 
-- Inbox bukan katalog master, bukan direktori public, dan bukan sumber runtime. Jangan referensikan tmp pada loader atau gameplay.
-- Setelah upload, verifikasi blob, signature PNG, dimensi, alpha, SHA-256, visual fidelity, orientasi tas dan konstruksi pakaian.
-- Impor byte asli ke path master yang tepat hanya setelah validasi; jangan menimpa master berbeda tanpa keputusan pemilik dan rollback. Perbarui manifest, ledger review dan indeks kategori/aset. Jangan menandai runtimeApproved sebelum QA.
-- Pertahankan aset lama dan NPC lainnya. Tidak ada perubahan save/database, deployment, atau runtime dari upload inbox saja.
-- Setelah master terverifikasi dan backup/riwayat aman, bersihkan salinan transit yang telah diintegrasikan; pertahankan README ini. Jangan hapus file yang belum diimpor.
-- Jika katalog atau build memasukkan tmp, kecualikan folder ini dari proses tersebut sebelum promosi. Gate release tetap berlaku.
+| File | Git blob SHA |
+| --- | --- |
+| body-back.png | 7687019906ef60f45fbe33ed2aa0f4e1e2ea2717 |
+| body-front.png | de21f06ae44096154d6145965c947cc79722ab38 |
+| body-left.png | 51bcae40939af1a51fa6c7e44462ad5df2b9cc50 |
+| body-right.png | 4542e2c65191eb80b7255aad408d3fa55127cdb3 |
 
-Status awal: menunggu upload binary oleh pemilik. Tidak ada klaim aset telah diimpor.
+Master: `game-assets/masters/characters/A01/identity-v2/`. Manifest: `game-assets/catalog/yanzen-identity-v2-batch-001.json`. Portrait-front, happy (batch 001), dan worried (batch 002) masih menunggu binary. Tidak ada aktivasi runtime.
 
-## Checkpoint penerimaan ZIP — 28 November 2026
-
-- Paket `tmp/A01-v2-four-body-import.zip` (6.118.677 byte) diterima pada main. Git blob SHA-1 `55ba98cee4b513423639d98d593d4b8a2f17cca4` identik dengan paket lokal ChatGPT; integritas ZIP/CRC dan SHA-256 keempat PNG di dalam salinan identik tersebut lulus. Dimensi masing-masing 1024×1536 RGBA.
-- Konektor dapat memeriksa metadata ZIP tetapi tidak dapat mengekstrak binary ZIP di server GitHub atau mengirim byte PNG dari lingkungan lokal. Fetch blob gagal UTF-8 dan fetch contents base64 untuk ZIP mengembalikan isi kosong. Master individual belum diimpor; runtimeApproved tetap false.
-- Untuk integrasi sepenuhnya melalui konektor, unggah **empat PNG terpisah hasil ekstrak**, bukan ZIP, langsung ke `tmp/`: body-front.png, body-left.png, body-right.png, body-back.png. Setelah itu integrator dapat menggunakan blob SHA yang sudah berada di repository untuk membuat tree master tanpa upload ulang binary. Verifikasi checksum terhadap manifest atau blob lokal identik; regenerasi indeks dan QA masih wajib.
-- Pertahankan ZIP sampai seluruh file master individual terverifikasi; jangan hapus upload asli sebelum itu. Tidak ada aktivasi runtime atau deployment dari checkpoint ini.
-
-## Intake processing
-
-Four separate PNG uploads verified against original ZIP and manifest. Master tree and catalog updated as candidates; no runtime activation. Archive and intake files retained until post-commit master verification. Continue uploading original individual PNG files here.
+ZIP dan tujuh file hasil ekstrak batch tubuh telah diproses dan salinan transit dibersihkan setelah verifikasi master. Seluruh upload awal dapat dipulihkan dari commit `5787a43644ad531be1edf3b79bb38bc04e61210a`. Folder siap menerima batch berikutnya.
