@@ -112,6 +112,7 @@ export const PUBLIC_SECTIONS = {
 };
 export function categorizeMedia(path){
  const p=path.split("/");
+ if(path.startsWith("game-assets/masters/"))return {category:PUBLIC_SECTIONS[p[2]],section:"masters/"+p.slice(2,Math.min(p.length-1,6)).join("/")};
  if(/^public\/game\/assets\/tiles\/(ayu|widi)-shop-atlas\.png$/.test(path))return {category:"commerce",section:"tiles/shop-icons"};
  if(path.startsWith("game-assets/characters/"))return {category:"characters",section:p.slice(2,4).join("/")};
  if(path.startsWith("game-assets/vendor/"))return {category:"vendors",section:p.slice(2,4).join("/")};

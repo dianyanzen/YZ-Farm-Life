@@ -63,7 +63,10 @@ for (const url of urls) {
 }
 for (const asset of readJson("game-assets/catalog/runtime-raster-exports.json").assets) {
   assert.ok(urls.has(asset.runtimeFile.slice("public".length)), asset.runtimeFile);
-  assert.ok(!urls.has(asset.sourceFile.slice("public".length)), asset.sourceFile);
+  assert.ok(asset.sourceFile.startsWith("game-assets/masters/"), "Master must be outside public: " + asset.sourceFile);
+  const oldPublicPath = asset.sourceFile.replace("game-assets/masters/", "public/game/assets/");
+  assert.ok(!urls.has(oldPublicPath.slice("public".length)), "Runtime must not use master: " + oldPublicPath);
+  assert.ok(!existsSync(oldPublicPath), "Master still published: " + oldPublicPath);
   const source = readFileSync(asset.sourceFile);
   const exported = readFileSync(asset.runtimeFile);
   assert.equal(createHash("sha256").update(source).digest("hex"), asset.sourceSHA256);
