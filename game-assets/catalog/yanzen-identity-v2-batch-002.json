@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "characterId": "A01",
+  "batch": "002",
+  "status": "BINARY_IMPORT_PENDING",
+  "files": [
+    {
+      "filename": "worried.png",
+      "path": "game-assets/masters/characters/A01/identity-v2/expressions/worried.png",
+      "sha256": "fdb6dc4d7e4999d9aa99b08957f1950f309fbdea3f3a8965c93a3b9d3d6da60c",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1258555,
+      "role": "dialogue-expression",
+      "status": "GENERATED_LOCAL_IMPORT_PENDING",
+      "runtimeApproved": false
+    }
+  ],
+  "notes": [
+    "Original generated PNG bytes preserved.",
+    "Visual fidelity and alpha-edge review pending; runtime QA not run.",
+    "Batch 001 unchanged; existing importer is hardcoded to batch 001."
+  ]
+}
