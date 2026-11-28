@@ -14,6 +14,7 @@ import { outdoorSources } from "@/lib/game/modular-outdoor";
 import { marketItemAssets } from "@/lib/game/market-art";
 import { farmEffectAssets } from "@/lib/game/farm-effect-art";
 import { type WorldArt } from "@/lib/game/draw-world";
+import { yanzenIdleCandidates } from "@/lib/game/yanzen-sprite";
 import { YANZEN_MODULAR_INTERIORS_ENABLED, yanzenInteriorAssets } from "@/lib/game/yanzen-interior-art";
 import { START_LOCATION } from "@/lib/game/bandung-locations";
 import WorldRegionDirectory from "./world-region-directory";
@@ -145,7 +146,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
       image.onload = () => { if(active)setArt(previous=>({...previous,effects:{...previous.effects,[key]:image}})); };
       image.src = "/game/assets/"+path;
     }
-    for (const [key,path] of Object.entries(activityAssets)) {
+    for (const [key,path] of Object.entries({...activityAssets,...yanzenIdleCandidates})) {
       const image = new Image();
       image.onload = () => { if(active)setArt(previous=>({...previous,activityAssets:{...previous.activityAssets,[key]:image}})); };
       image.src = "/game/assets/"+path;

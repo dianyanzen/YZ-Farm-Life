@@ -59,7 +59,8 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
   const fishPose=state.location==="sungai" && fishing?.session ?
     fishingGeometry(position,fishing.session.phase,fishing.session.elapsed) : undefined;
   function drawPlayer() {
-    const sprite = yanzenSprite({ state, position, pose, running, weight, action }, activity, fishPose);
+    const sprite = yanzenSprite({ state, position, pose, running, weight, action }, activity, fishPose,
+      key => !!art.activityAssets?.[key]);
     if (sprite.source === "asset") {
       const image = art.activityAssets?.[sprite.key];
       if (!image) {

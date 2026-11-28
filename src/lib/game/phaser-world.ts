@@ -9,7 +9,7 @@
  */
 import { poultryStock } from "./model";
 import * as Phaser from "phaser";
-import { yanzenSprite } from "./yanzen-sprite";
+import { yanzenIdleCandidates, yanzenSprite } from "./yanzen-sprite";
 import { activityAssets } from "./character-activities";
 import { farmEffectAssets, farmEffectKey } from "./farm-effect-art";
 import { RESIDENT_HOMES, isResidentHome, WORLD, facing, isOutdoorLocation, npcHere, activeQuestProps, weatherForDay, type GameLocation, type GameState } from "./model";
@@ -100,7 +100,7 @@ class YZWorldScene extends Phaser.Scene {
     this.load.spritesheet("yz-gaits", "/game/assets/characters/yanzen-gaits.png", { frameWidth: 32, frameHeight: 40 });
     this.load.spritesheet("yz-turns", "/game/assets/characters/yanzen-turns.png", { frameWidth: 32, frameHeight: 40 });
     for(const [key,path] of Object.entries(farmEffectAssets))this.load.svg("yz-effect-"+key,"/game/assets/"+path,{width:16,height:16});
-    for(const [key,path] of Object.entries(activityAssets))this.load.image("yz-activity-"+key,"/game/assets/"+path);
+    for(const [key,path] of Object.entries({...activityAssets,...yanzenIdleCandidates}))this.load.image("yz-activity-"+key,"/game/assets/"+path);
     for(const home of RESIDENT_HOMES)this.load.image(home.location,"/game/assets/residences/"+home.location+".png");
     this.load.svg("yz-home-day", "/game/assets/pasirluyu/rumah-yanzen-interior-day.svg", { width: 480, height: HEIGHT });
     this.load.svg("yz-home-evening", "/game/assets/pasirluyu/rumah-yanzen-interior-evening.svg", { width: 480, height: HEIGHT });
@@ -446,7 +446,7 @@ class YZWorldScene extends Phaser.Scene {
     const actorPoint=frame.activity?.anchor??frame.position;
     const fishPose = location==="sungai" && frame.fishing?.session ?
       fishingGeometry(frame.position,frame.fishing.session.phase,frame.fishing.session.elapsed) : undefined;
-    const sprite = yanzenSprite(frame, frame.activity, fishPose);
+    const sprite = yanzenSprite(frame, frame.activity, fishPose, key => this.textures.exists("yz-activity-"+key));
     const texture = sprite.source === "asset" ? "yz-activity-"+sprite.key : "yz-"+sprite.source;
     const sheetColumns = { people: 3, gaits: 6, turns: 3 };
     const spriteFrame = sprite.source === "asset" ? undefined :

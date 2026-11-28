@@ -4,6 +4,11 @@ import type { fishingGeometry } from "./fishing-visuals";
 import { WORLD } from "./model";
 
 const rows = { down: 0, left: 1, right: 2, up: 3 } as const;
+export const yanzenIdleCandidates = process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE === "1"
+  ? Object.fromEntries(Object.keys(rows).map(direction => [
+    `qa-idle-${direction}`, `characters/motion/A01/basic/${direction}/frame-01.png`
+  ]))
+  : {};
 // Last opaque body row per legacy frame (alpha >= 128). Both engines use the
 // idle stance's foot baseline of tile Y + 17, before intentional weight shifts.
 const GAIT_FEET = [
@@ -34,6 +39,7 @@ export function yanzenSprite(
   { state, position, pose, running, weight, action }: PlayerMotion,
   activity?: ActivityFrame,
   fish?: ReturnType<typeof fishingGeometry>,
+  hasIndividualFrame?: (key: string) => boolean,
 ): PlayerSprite {
   const point = activity?.anchor ?? position;
   const x = Math.round(point.x * WORLD.tile);
@@ -63,6 +69,12 @@ export function yanzenSprite(
     const row = rows[position.dir] + (running ? 4 : 0);
     return { source: "gaits", row, column: pose,
       width: 32, height: 40, x: x - 6, y: y + 17 - GAIT_FEET[row][pose] };
+  }
+  const idleKey = `qa-idle-${position.dir}`;
+  if (Object.hasOwn(yanzenIdleCandidates, idleKey) && hasIndividualFrame?.(idleKey)) {
+    // The candidate anchor (12,30) lands on world tile (10,18),
+    // preserving the existing sprite origin and actor depth.
+    return { ...atom, key: idleKey };
   }
   return { source: "people", row: rows[position.dir], column: 1, width: 24, height: 32, x: atom.x, y: atom.y };
 }

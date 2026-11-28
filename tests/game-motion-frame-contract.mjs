@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import ts from "typescript";
 import { expectedMotionSlots, inspectMotionPixels } from "../scripts/game-assets/motion-frame-contract.mjs";
 const slots=expectedMotionSlots();
 assert.equal(slots.length,144);
@@ -19,4 +22,26 @@ const shifted=body.slice();shifted[(30*24+12)*4+3]=255;
 assert.ok(inspectMotionPixels(neutral,24,32,shifted).errors.length);
 const short=body.slice();short.fill(0,24*4,3*24*4);
 assert.ok(inspectMotionPixels(neutral,24,32,short).errors.length);
+
+const resolverSource = ts.transpileModule(readFileSync("src/lib/game/yanzen-sprite.ts", "utf8"), {
+ compilerOptions: { module: ts.ModuleKind.CommonJS },
+}).outputText;
+for (const enabled of [false, true]) {
+ const exports = {};
+ runInNewContext(resolverSource, {
+  exports, process: { env: { NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE: enabled ? "1" : "" } },
+  require: () => ({ WORLD: { tile: 20 } }),
+ });
+ assert.equal(Object.keys(exports.yanzenIdleCandidates).length, enabled ? 4 : 0);
+ for (const dir of ["down", "left", "right", "up"]) {
+  const frame = { position: { x: 4, y: 3, dir }, state: {}, pose: null };
+  const legacy = exports.yanzenSprite(frame);
+  const exists = key => Object.hasOwn(exports.yanzenIdleCandidates, key);
+  const idle = exports.yanzenSprite(frame, undefined, undefined, exists);
+  assert.equal(idle.source, enabled ? "asset" : "people");
+  assert.equal(idle.x, legacy.x);
+  assert.equal(idle.y, legacy.y);
+  assert.equal(exports.yanzenSprite({ ...frame, pose: 2 }, undefined, undefined, exists).source, "gaits");
+ }
+}
 console.log("PASS: 144 motion slots, unique ownership, fixed bounds, RGBA normalization and rejection fixtures");
