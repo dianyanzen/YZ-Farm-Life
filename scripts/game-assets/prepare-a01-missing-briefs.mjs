@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+/** Rebuild exact per-slot artwork briefs for A01 candidates not yet staged. */
+import { readFileSync, writeFileSync } from "node:fs";
+
+const plan = JSON.parse(readFileSync("game-assets/catalog/yanzen-identity-v2-plan.json", "utf8"));
+const intake = JSON.parse(readFileSync("game-assets/catalog/yanzen-a01-production-intake.json", "utf8"));
+const staged = new Set(intake.candidates.filter(item => item.status === "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING")
+  .map(item => item.assetId));
+const actions = {
+  hoe: "swing a hoe to cultivate soil", seed: "plant seeds into a prepared furrow",
+  water: "water a crop with a watering can", harvest: "pick ripe crops carefully",
+  fish: "cast and reel a fishing rod", faucet: "turn and use a water faucet",
+  take: "reach to take an item", sit: "sit down and settle into a chair",
+  sleep: "lie down and sleep", "bala-bala": "eat bala-bala fritters",
+  "nasi-tutug": "eat nasi tutug", "kopi-hitam": "drink black coffee",
+  "teh-hangat": "drink warm tea",
+};
+const entries = plan.entries.filter(item => ["motion", "activity-body"].includes(item.category) && !staged.has(item.assetId));
+const briefs = entries.map(item => {
+  const direction = item.direction;
+  const body = direction === "down" ? "front" : direction === "up" ? "back" : direction?.endsWith("left") ? "left" : "right";
+  const relevantMaster = `game-assets/masters/characters/A01/identity-v2/body-${body}.png`;
+  const references = [relevantMaster, ...(item.originalReference ? [item.originalReference] : [])];
+  const siblings = plan.entries.filter(other => other.action === item.action && other.direction === direction && other.category === item.category);
+  const phase = siblings.findIndex(other => other.assetId === item.assetId) + 1;
+  const actionDescription = actions[item.action] ?? item.action;
+  const prompt = `Create exactly ONE original individual transparent PNG pixel-art sprite of Yanzen A01 v2 for ${item.assetId}. Direction: ${direction}. Animation phase ${phase} of ${siblings.length}; make this a distinct coherent pose while Yanzen ${actionDescription}. Match the attached Yanzen body master for face, swept black hair, skin, body and head proportions, cream rolled-sleeve shirt, navy pocket vest, brown cargo trousers, plain dark-brown boots, and anatomical right-shoulder-to-left-hip bag strap. Use the attached legacy frame, if supplied, only for pose and hand/tool placement; reauthor the artwork. GBA cozy farming RPG style with crisp deliberate pixel clusters. One complete character, one pose, one direction, one frame on a transparent tall 3:4 source canvas suitable for a faithful 24x32 export. No spritesheet, collage, mirroring, cutting, shared artwork, background, text, shadow, extra belt, new buttons, pockets or boot laces.`;
+  return { assetId: item.assetId, category: item.category, action: item.action, direction,
+    frameIndex: item.frameIndex, targetCanvasSize: item.canvasSize, footAnchor: item.footAnchor,
+    references, handoffPath: `tmp/A01-${item.action}-${direction}-${item.frameIndex}.png`, prompt,
+    status: "ARTWORK_GENERATION_PENDING", blocker: "image generation HTTP 429 usage_limit_reached" };
+});
+const output = { schemaVersion: 1, characterId: "A01", expectedTotal: 195,
+  stagedCount: staged.size, missingCount: briefs.length, briefs };
+writeFileSync("game-assets/catalog/yanzen-a01-pending-artwork-briefs.json", JSON.stringify(output, null, 2) + "\n");
+console.log(`Prepared ${briefs.length} exact A01 artwork briefs; ${staged.size}/195 individual candidates staged.`);
