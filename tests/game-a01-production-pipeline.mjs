@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+
+const run = spawnSync(process.execPath,["scripts/game-assets/reconcile-a01-queue.mjs"],{encoding:"utf8"});
+assert.equal(run.status,0,run.stderr || run.stdout);
+const queue=JSON.parse(run.stdout);
+assert.deepEqual(queue.productionRequired,{basic:12,walk:24,run:24,weight:24,activityBody:111,total:195});
+assert.deepEqual(queue.motion,{total:84,existingCandidates:12,missing:72});
+assert.deepEqual(queue.activityBody,{total:111,legacyPresent:111,missing:0});
+assert.deepEqual(queue.props,{total:16,present:16});
+assert.deepEqual(queue.errors,[]);
+const plan=JSON.parse(readFileSync("game-assets/catalog/yanzen-identity-v2-plan.json","utf8"));
+assert.equal(plan.entries.length,222);
+assert.equal(plan.entries.filter(x=>x.category==="motion"&&x.status==="EXISTING_CANDIDATE_QA_PENDING").length,12);
+assert.equal(plan.entries.filter(x=>x.category==="motion"&&x.status==="ARTWORK_NOT_AVAILABLE").length,72);
+assert.equal(plan.entries.filter(x=>x.category==="activity-body"&&x.status==="LEGACY_FRAME_ART_REVIEW_PENDING").length,111);
+assert.equal(plan.entries.filter(x=>x.category==="activity-prop"&&x.status==="EXISTING_PROP_VISUAL_AND_ATTACHMENT_REVIEW_PENDING").length,16);
+assert.ok(plan.entries.filter(x=>["expression","portrait"].includes(x.category)).every(x=>x.runtimeApproved===false));
+const outsideTmp=spawnSync(process.execPath,["scripts/game-assets/stage-a01-frame.mjs","motion:A01/basic/down/frame-00","public/game/assets/characters/stage1.png"],{encoding:"utf8"});
+assert.notEqual(outsideTmp.status,0,"stager rejects sources outside tmp/");
+assert.match(outsideTmp.stderr,/tmp\/ handoff folder/);
+console.log("A01 queue: 12 existing motion candidates, 72 missing motion frames, 111 legacy activity candidates, 16 props pending visual review; staging guard: PASS");

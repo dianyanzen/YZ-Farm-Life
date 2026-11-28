@@ -9,7 +9,7 @@ const compiled = ts.transpileModule(source, {
 }).outputText;
 let user = null, reads = 0;
 const env = {};
-const module = { exports: {} };
+const testModule = { exports: {} };
 const require = name => {
   if (name === "next/server") return { NextResponse: Response };
   if (name === "@/lib/supabase/server") return {
@@ -23,8 +23,8 @@ const require = name => {
   };
   throw Error("Unexpected import " + name);
 };
-vm.runInNewContext(compiled, { module, exports: module.exports, require, process: { env } });
-const get = id => module.exports.GET(new Request("https://game.example/api/game/character-bible/" + id),
+vm.runInNewContext(compiled, { module: testModule, exports: testModule.exports, require, process: { env } });
+const get = id => testModule.exports.GET(new Request("https://game.example/api/game/character-bible/" + id),
   { params: Promise.resolve({ id }) });
 assert.equal((await get("A03")).status, 401);
 user = { id: "ordinary" };

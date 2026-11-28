@@ -1,0 +1,62 @@
+#!/usr/bin/env node
+/** Reconcile A01 production plan statuses with current files without admitting art. */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { expectedMotionSlots } from "./motion-frame-contract.mjs";
+
+const planPath = "game-assets/catalog/yanzen-identity-v2-plan.json";
+const plan = JSON.parse(readFileSync(planPath, "utf8"));
+const sha = path => createHash("sha256").update(readFileSync(path)).digest("hex");
+const generated = new Set((existsSync("game-assets/catalog/yanzen-a01-production-intake.json")
+  ? JSON.parse(readFileSync("game-assets/catalog/yanzen-a01-production-intake.json", "utf8")).candidates : []).map(item => item.assetId));
+const pilotSlots = new Map(expectedMotionSlots().filter(slot => slot.ownerId === "legacy:A01").map(slot => [slot.assetId, slot]));
+const result = { productionRequired: { basic: 12, walk: 24, run: 24, weight: 24, activityBody: 111, total: 195 },
+  motion: { total: 0, existingCandidates: 0, missing: 0 }, activityBody: { total: 0, legacyPresent: 0, missing: 0 },
+  props: { total: 0, present: 0 }, staged: generated.size, errors: [] };
+for (const entry of plan.entries ?? []) {
+  if (entry.category === "motion") {
+    result.motion.total++;
+    const slot = pilotSlots.get(entry.assetId);
+    const sourceExists = !!slot && existsSync(slot.sourceFile), runtimeExists = !!slot && existsSync(slot.runtimeFile);
+    entry.existingSourceFile = slot?.sourceFile ?? entry.existingSourceFile;
+    entry.existingRuntimeFile = slot?.runtimeFile ?? entry.existingRuntimeFile;
+    entry.status = sourceExists && runtimeExists ? "EXISTING_CANDIDATE_QA_PENDING" : "ARTWORK_NOT_AVAILABLE";
+    if (sourceExists && runtimeExists) {
+      result.motion.existingCandidates++;
+      entry.sourceSHA256 = sha(slot.sourceFile); entry.runtimeSHA256 = sha(slot.runtimeFile);
+      if (entry.sourceSHA256 !== entry.runtimeSHA256) result.errors.push({ assetId: entry.assetId, issue: "master/runtime bytes differ" });
+      const image = readFileSync(slot.runtimeFile);
+      const w = image.readUInt32BE(16), h = image.readUInt32BE(20);
+      if (w !== slot.canvasSize[0] || h !== slot.canvasSize[1]) result.errors.push({ assetId: entry.assetId, issue: "runtime dimension mismatch" });
+    } else result.motion.missing++;
+    if (generated.has(entry.assetId)) entry.status = "STAGED_CANDIDATE_QA_PENDING";
+  } else if (entry.category === "activity-body") {
+    result.activityBody.total++;
+    const source = entry.existingSourceFile, runtime = entry.existingRuntimeFile;
+    const sourceExists = !!source && existsSync(source), runtimeExists = !!runtime && existsSync(runtime);
+    entry.status = sourceExists && runtimeExists ? "LEGACY_FRAME_ART_REVIEW_PENDING" : "ARTWORK_NOT_AVAILABLE";
+    if (sourceExists && runtimeExists) {
+      result.activityBody.legacyPresent++;
+      entry.sourceSHA256 = sha(source); entry.runtimeSHA256 = sha(runtime);
+      if (entry.sourceSHA256 !== entry.runtimeSHA256) result.errors.push({ assetId: entry.assetId, issue: "legacy source/runtime bytes differ" });
+    } else result.activityBody.missing++;
+    if (generated.has(entry.assetId)) entry.status = "STAGED_CANDIDATE_QA_PENDING";
+  } else if (entry.category === "activity-prop") {
+    result.props.total++;
+    const path = entry.existingRuntimeFile;
+    if (path && existsSync(path)) {
+      result.props.present++;
+      entry.status = "EXISTING_PROP_VISUAL_AND_ATTACHMENT_REVIEW_PENDING";
+      entry.runtimeSHA256 = sha(path);
+    } else entry.status = "PROP_BINARY_NOT_AVAILABLE";
+  } else if (entry.category === "avatar") {
+    entry.status = "NO_ACTIVE_CONSUMER_FOUND_BY_CODE_AUDIT";
+  }
+}
+if (process.argv.includes("--write")) {
+  plan.lastProductionQueueReconciliation = { at: new Date().toISOString(), ...result,
+    artisticallyApprovedFrames: 0, runtimePromotedFrames: 0 };
+  writeFileSync(planPath, JSON.stringify(plan, null, 2) + "\n", "utf8");
+}
+console.log(JSON.stringify(result, null, 2));
+if (result.errors.length) process.exitCode = 1;

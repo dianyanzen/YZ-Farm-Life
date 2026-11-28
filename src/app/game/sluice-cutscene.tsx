@@ -30,8 +30,8 @@ export default function SluiceCutscene({onDone}:{onDone:()=>void}){
   useEffect(()=>{
     const onKey=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();finish();}};
     document.addEventListener("keydown",onKey);
-    setCanExpandGame(Boolean(document.fullscreenEnabled));
-    return ()=>document.removeEventListener("keydown",onKey);
+    const frame=window.requestAnimationFrame(()=>setCanExpandGame(Boolean(document.fullscreenEnabled)));
+    return ()=>{window.cancelAnimationFrame(frame);document.removeEventListener("keydown",onKey);};
   },[finish]);
   useEffect(()=>{
     if(status!=="loading")return;
