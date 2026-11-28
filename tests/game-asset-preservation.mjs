@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { classifyDuplicates, summarizeGroups, fidelityState } from "../scripts/game-assets/asset-preservation.mjs";
+const inventory={"columns":["path","gitBlobSha"],"rows":[["m","a"],["r","a"],["x","b"],["y","b"],["u","c"],["v","c"]]};
+const assets=[{"assetId":"a","ownerId":"o","sourceFile":"m","runtimeFile":"r"},{"assetId":"b","ownerId":"o","sourceFile":"x"},{"assetId":"c","ownerId":"p","runtimeFile":"y"}];
+const groups=classifyDuplicates(inventory,assets);
+assert.deepEqual(groups.map(g=>g.status),["DECLARED_MASTER_RUNTIME_PAIR","REGISTERED_IDENTITY_CONFLICT","OWNERSHIP_UNVERIFIED"]);
+assert.equal(summarizeGroups(groups).duplicateCopies,3);
+assert.ok(groups.every(g=>g.retention==="NO_REMOVAL_AUTHORIZED"));
+assert.equal(fidelityState({},null,"a"),"REVIEW_MISSING");
+assert.equal(fidelityState({},{sha256:"a"},"b"),"REVIEW_STALE");
+assert.equal(fidelityState({},{sha256:"a"},"a"),"ORIGINAL_COMPARISON_MISSING");
+const review={sha256:"a",fidelity:{decision:"PASS",originalPath:"old.png",originalSHA256:"b",preservedDetails:["silhouette"],changedDetails:[],missingDetails:[],evidence:"comparison.png"}};
+assert.equal(fidelityState({},review,"a"),"FIDELITY_RECORDED");
+assert.equal(fidelityState({},{...review,fidelity:{...review.fidelity,missingDetails:["ornament"]}},"a"),"FIDELITY_UNVERIFIED");
+assert.equal(fidelityState({},{...review,fidelity:{...review.fidelity,changedDetails:[{detail:"hair",reason:"redesign",ownerApprovalRequired:true}]}},"a"),"FIDELITY_UNVERIFIED");
+console.log("asset preservation fixtures PASS");

@@ -1,5 +1,9 @@
 # Phase 7G — integrate individual pilot art (28 November 2026)
 
+## ChatGPT continuation — ownership and fidelity
+
+Base `5d79359`. Individual detail preservation documented; no artwork changed. Ownership audit classifies 602 groups / 1497 extra paths from current catalog: {"OWNERSHIP_UNVERIFIED":581,"DECLARED_MASTER_RUNTIME_PAIR":21}. Only manifest-declared relationships were inspected; dynamic consumers and visual fidelity still open. Studio exposes fidelity and duplicate ownership per record. Pure classification fixtures and catalog count reconciliation executed in isolated JavaScript; full Node tests, browser, Docker, save and strict gates NOT RUN for this change. A01 redesign remains an unapproved candidate; original photos not stored. No deployment or deletion.
+
 ## Batch A checkpoint
 
 ### Terrain visual checkpoint

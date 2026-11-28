@@ -22,7 +22,7 @@
     "assets:index:check": "node scripts/game-assets/build-asset-database.mjs --check",
     "assets:search": "node scripts/game-assets/query-asset-database.mjs",
     "assets:sqlite": "python3 scripts/game-assets/export-asset-sqlite.py",
-    "test:game:assets": "node tests/game-asset-database.mjs && node tests/game-asset-categories.mjs && node tests/game-runtime-assets.mjs",
+    "test:game:assets": "node tests/game-asset-database.mjs && node tests/game-asset-categories.mjs && node tests/game-runtime-assets.mjs && npm run test:game:asset-preservation",
     "assets:quality": "node scripts/game-assets/report-asset-quality.mjs",
     "assets:categories": "node scripts/game-assets/build-asset-categories.mjs",
     "assets:categories:check": "node scripts/game-assets/build-asset-categories.mjs --check",
@@ -58,12 +58,14 @@
     "qa:check": "npm run migration:audit && npm run typecheck && npm run assets:index:check && npm run assets:categories:check && npm run assets:quality && npm run test:game && npm run test:game:ui && npm run test:game:life:ui && npm run test:portraits:ui && npm run test:game:starter:ui && npm run test:game:starter:ui:phaser && npm run chars:public:check && npm run lint",
     "test:game:studio": "node tests/game-asset-studio-ui.mjs",
     "test:game:terrain": "node tests/game-terrain-navigation.mjs",
-    "qa:release": "npm run assets:atomic:strict && npm run assets:motion:strict && npm run test:game:studio && npm run test:game:terrain && npm run qa:check && next build",
+    "qa:release": "npm run assets:atomic:strict && npm run assets:motion:strict && npm run test:game:asset-preservation && npm run test:game:studio && npm run test:game:terrain && npm run qa:check && next build",
     "assets:motion:audit": "node scripts/game-assets/audit-motion-frames.mjs",
     "assets:motion:strict": "node scripts/game-assets/audit-motion-frames.mjs --strict",
     "test:game:motion": "node tests/game-motion-frame-contract.mjs",
     "test:game:save-api": "node tests/game-save-api-guards.mjs",
-    "test:game:editor-api": "node tests/game-editor-api-guards.mjs"
+    "test:game:editor-api": "node tests/game-editor-api-guards.mjs",
+    "assets:ownership:audit": "node scripts/game-assets/audit-asset-ownership.mjs",
+    "test:game:asset-preservation": "node tests/game-asset-preservation.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.7.0",

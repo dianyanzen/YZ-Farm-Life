@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { join, relative, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import { classifyDuplicates, summarizeGroups, fidelityState } from "./asset-preservation.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const json = name => JSON.parse(readFileSync(join(root, "game-assets/catalog", name)));
@@ -21,6 +22,8 @@ const audit = runAudit("audit-atomic-assets.mjs");
 const motion = runAudit("audit-motion-frames.mjs");
 const validated = new Map(motion.valid.map(frame => [frame.assetId, frame]));
 const duplicates = new Map(motion.pixelDuplicates.map(frame => [frame.assetId, frame.duplicateOf]));
+const duplicateGroups = classifyDuplicates(inventory, registered);
+const duplicateByPath = new Map(duplicateGroups.flatMap(group => group.members.map(member => [member.path, group.status])));
 const graph = inventory.rows.map(row => {
   const record = Object.fromEntries(inventory.columns.map((column, i) => [column, row[i]]));
   const asset = manifestByPath.get(record.path);
@@ -31,11 +34,12 @@ const graph = inventory.rows.map(row => {
     : "dependency unverified";
   const review = reviews.get(record.path);
   const local = join(root, record.path);
-  const current = review && existsSync(local) &&
-    createHash("sha256").update(readFileSync(local)).digest("hex") === review.sha256;
+  const actualHash = review && existsSync(local) ? createHash("sha256").update(readFileSync(local)).digest("hex") : null;
+  const current = review && actualHash === review.sha256;
   return { ...record, ...asset, usage,
     visual: review ? current ? review.visual : "review outdated" : "review evidence not linked",
-    review,
+    review, fidelity: fidelityState(asset, review, actualHash),
+    duplicateOwnership: duplicateByPath.get(record.path) ?? "NO_EXACT_DUPLICATE_GROUP",
     atomic: asset ? "registered candidate" : "unverified", retention: current ? review.retention : "pending",
     references: [{ type: "generated catalog", path: "game-assets/catalog/asset-database.json" },
       ...(asset?.consumers ?? []).map(name => ({ type: "declared consumer", name }))] };
@@ -60,7 +64,7 @@ for (const slot of slots) {
   slot.validation = validated.get(slot.assetId) ?? null;
   slot.duplicateOf = duplicates.get(slot.assetId) ?? null;
 }
-const payload = { graph, slots, legacy: audit.findings, stats: inventory.stats };
+const payload = { graph, slots, legacy: audit.findings, stats: inventory.stats, duplicateSummary: summarizeGroups(duplicateGroups) };
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(payload, null, 2));
 } else {
