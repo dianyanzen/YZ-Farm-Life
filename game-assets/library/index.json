@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "game-assets/catalog/asset-database.json",
-  "totalMedia": 2830,
-  "uniqueContents": 1535,
-  "totalBytes": 166362381,
+  "totalMedia": 3031,
+  "uniqueContents": 1555,
+  "totalBytes": 168816961,
   "categories": [
     {
       "id": "characters",
@@ -131,8 +131,8 @@
       "id": "plants",
       "label": "Tanaman dan komoditas",
       "description": "Sprite tahap tumbuh tanaman, tanaman prototipe",
-      "mediaCount": 792,
-      "bytes": 720259,
+      "mediaCount": 796,
+      "bytes": 772793,
       "sections": [
         {
           "id": "aset/tanaman",
@@ -141,6 +141,10 @@
         {
           "id": "atlas-bandung/tanaman",
           "count": 196
+        },
+        {
+          "id": "atlas/legacy-plant-sheets",
+          "count": 4
         },
         {
           "id": "bandung-151/tanaman",
@@ -181,8 +185,8 @@
       "id": "world",
       "label": "Peta, tile dan wilayah",
       "description": "Peta Pasirluyu, Kota Bandung, kelurahan, lingkungan",
-      "mediaCount": 723,
-      "bytes": 18549552,
+      "mediaCount": 920,
+      "bytes": 20951598,
       "sections": [
         {
           "id": "aset/peta",
@@ -203,6 +207,18 @@
         {
           "id": "atlas-bandung/runtime-asli",
           "count": 2
+        },
+        {
+          "id": "atlas/legacy-map-sheets",
+          "count": 16
+        },
+        {
+          "id": "atlas/maps/kecamatan",
+          "count": 30
+        },
+        {
+          "id": "atlas/maps/kelurahan",
+          "count": 151
         },
         {
           "id": "bandung-151/kelurahan",

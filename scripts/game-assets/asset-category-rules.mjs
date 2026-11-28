@@ -114,6 +114,9 @@ export const PUBLIC_SECTIONS = {
 };
 export function categorizeMedia(path){
  const p=path.split("/");
+ if(path.startsWith("public/game/atlas/maps/"))return {category:"world",section:"atlas/maps/"+p[4]};
+ if(/^public\/game\/atlas\/tanaman-\d+\.webp$/.test(path))return {category:"plants",section:"atlas/legacy-plant-sheets"};
+ if(/^public\/game\/atlas\/(?:peta|kelurahan)-\d+\.webp$/.test(path))return {category:"world",section:"atlas/legacy-map-sheets"};
  if(path.startsWith("game-assets/masters/"))return {category:p[2]==="plants"?"plants":PUBLIC_SECTIONS[p[2]],section:"masters/"+p.slice(2,Math.min(p.length-1,6)).join("/")};
  if(/^public\/game\/assets\/tiles\/(ayu|widi)-shop-atlas\.png$/.test(path))return {category:"commerce",section:"tiles/shop-icons"};
  if(path.startsWith("game-assets/characters/"))return {category:"characters",section:p.slice(2,4).join("/")};

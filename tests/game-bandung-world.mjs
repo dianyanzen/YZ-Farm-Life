@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync,existsSync} from "node:fs";
 import {createRequire} from "node:module";
 import vm from "node:vm";
 import ts from "typescript";
@@ -77,6 +77,21 @@ assert.ok(end>start,"atlas entries declaration terminates with a semicolon");
 const list=JSON.parse(originalAtlas.slice(start+needle.length,end));
 const atlasNames=list.filter(row=>row[0]==="Kelurahan").map(row=>row[1]).sort();
 assert.equal(atlasNames.length,151);
+const atlasMaps=list.filter(row=>row[0]!=="Tanaman");
+assert.equal(atlasMaps.length,181);
+assert.equal(new Set(atlasMaps.map(row=>row[2])).size,181);
+const ledger=JSON.parse(readFileSync(new URL("../game-assets/catalog/atomic-atlas-map-references.json",import.meta.url),"utf8"));
+assert.equal(ledger.assets.length,181);
+for(const [kind,name,url,x,y,w,h] of atlasMaps){
+ assert.match(url,/^maps\/(?:kecamatan|kelurahan)\/[a-z0-9-]+\.png$/);
+ assert.equal(x,null);assert.equal(y,null);
+ const entry=ledger.assets.find(a=>a.kind===kind&&a.name===name);
+ assert.ok(entry&&entry.runtimeFile==="public/game/atlas/"+url);
+ assert.deepEqual(entry.displaySize,[w,h]);
+ assert.ok(existsSync(entry.sourceFile)&&existsSync(entry.runtimeFile));
+ assert.deepEqual(readFileSync(entry.sourceFile),readFileSync(entry.runtimeFile),"Map preview must preserve its independent source");
+}
+assert.equal(list.filter(row=>row[0]==="Tanaman").length,196);
 assert.deepEqual(WORLD_VILLAGES.map(v=>v.atlas_label).sort(),atlasNames,
   "all 151 names exactly correspond to existing game assets");
 const worldData=raw.districts.flatMap(d=>d.villages);

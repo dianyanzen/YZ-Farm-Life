@@ -1,4 +1,4 @@
-"""Export compact sheets for the in-game phone from a rebuilt atlas ZIP."""
+"""Historical packed-preview exporter. BLOCKED for new use by the atomic asset policy."""
 import argparse
 import io
 import json
@@ -9,6 +9,7 @@ from PIL import Image
 
 
 def export(archive, dest):
+    raise RuntimeError("Legacy atlas packing is blocked. Use individual map references and provide four original stage PNGs per plant before rebuilding.")
     dest.mkdir(exist_ok=True,parents=True)
     records=[]
     with zipfile.ZipFile(archive) as z:
