@@ -53,7 +53,7 @@ async function start(page) {
   await page.goto(url);
   const help=page.getByRole('button', { name: 'Mengerti' });
   if(await help.isVisible())await help.click();
-  await page.waitForFunction(() => document.querySelector('.yzg-headsup').textContent.includes('Siap') || document.querySelector('.yzg-headsup').textContent.includes('Tersimpan'));
+ await page.waitForFunction(() => /Siap|Tersimpan/.test(document.querySelector('.yzg-headsup')?.textContent ?? ''), null, { timeout: 15000 });
 }
 
 // The exterior fixture starts at tile (8,6), the center of the path between
@@ -161,7 +161,7 @@ try {
     if (!localStorage.getItem('yz-test-save')) localStorage.setItem('yz-test-save', JSON.stringify({data}));
    }, state);
    await start(page);
-   if (engine === 'phaser') await page.waitForFunction(() => document.querySelector('.yzg-phaser-host')?.style.opacity === '1');
+   if (engine === 'phaser') await page.waitForFunction(() => document.querySelector('.yzg-phaser-host')?.style.opacity === '1', null, { timeout: 15000 });
    if (room === 'home') await page.screenshot({path:path.join(output,'exterior-'+width+'.png'),fullPage:true});
    const exitX = building.door.x;
    await tapExteriorDoor(page, (exitX+.5)*model.WORLD.tile, 83, touch);
