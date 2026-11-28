@@ -25,7 +25,9 @@ const graph = inventory.rows.map(row => {
   const record = Object.fromEntries(inventory.columns.map((column, i) => [column, row[i]]));
   const asset = manifestByPath.get(record.path);
   const usage = asset
-    ? record.path === asset.sourceFile ? "master" : record.path.startsWith("public/game/atlas/") ? "reference gallery" : "gameplay"
+    ? record.path === asset.sourceFile ? "master"
+      : asset.status === "candidate-runtime-inactive" ? "inactive runtime candidate"
+      : record.path.startsWith("public/game/atlas/") ? "reference gallery" : "gameplay"
     : "dependency unverified";
   const review = reviews.get(record.path);
   const local = join(root, record.path);

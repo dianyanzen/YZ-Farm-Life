@@ -1,5 +1,15 @@
 # Phase 7H — individual motion admission contract (28 November 2026)
 
+## Yanzen basic production checkpoint
+
+Authored twelve individual A01 PNGs across down, left, right and up with left-step, neutral and right-step poses. The production script paints each transparent 24×32 canvas independently. The old stage1 PNG was inspected as a visual reference. The twelve candidate PNGs were inspected individually and the browser Scale Laboratory rendered the candidate beside the shed trim at 2× world scale with a 20 px grid, visible bounds and foot anchor.
+
+Admission passed for all twelve master/runtime pairs with zero invalid or pixel-duplicate frames. The twelve same-owner master/runtime blob pairs are intentional. Missing slots fell from 144 to 132. The candidate manifest records ownership, path, hash and bounds. Runtime activation, animation visual sign-off, transition parity, footprint and hotspot overlays remain pending. In particular, profile steps need a dedicated playback review for stride and arm swing before switching either renderer. The legacy actor sheet remains the runtime consumer.
+
+For follow-up production, use each existing slot in `motion-frame-plan.json` as the output contract. Use the corresponding A01 candidate direction for dark swept hair, warm skin, charcoal shirt and trousers, ochre accents and brown footwear. For walk and run, author the contact, passing and recovery poses with opposite arm and leg motion. For weight, prioritize readable lean on launch, planted pivot on turn and forward weight transfer on brake. Preserve the slot canvas, [16,36] anchor and torso/head proportions. Do not export from the reference sheet. Admit the full sequence and check it against the legacy world actor before activating it in Canvas and Phaser.
+
+Verification passed for the Studio browser test, typecheck, asset tests and motion contract tests. Both strict gates remain failing with 132 motion slots and 12 legacy findings. This checkpoint introduces no terrain artwork change and provides no new terrain gameplay sign-off.
+
 Base 3964d623489843f8589e42f7e40282d81382982c. No replacement artwork activated. GitHub fetch_file and fetch_blob failed to return binary PNG (UTF-8 decoding error), so the visual source could not be inspected in this session. Preserve the six legacy actor identities and existing three sheets until independent artwork is available and QA passes.
 
 The actual 144 legacy slots are 72 basic (six legacy actors × four directions × three poses: 12 each), 24 walk + 24 run (Yanzen, four directions × six), 24 launch/turn/brake (Yanzen eight headings × three). Yanzen has 84 slots, other five actors 60. These are production slots, not new assets. Existing individual activities/fishing/farm frames are not substitutes for neutral or gait art; no crop or recolor from old sheets allowed. Direction order for weight follows footwork.ts: down, down-left, left, up-left, up, up-right, right, down-right. Basic/gait cardinal order matches both renderers.

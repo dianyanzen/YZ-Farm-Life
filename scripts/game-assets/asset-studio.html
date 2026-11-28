@@ -24,6 +24,10 @@ figure{margin:.4rem;max-width:100%;overflow:auto} canvas{image-rendering:pixelat
 <label>FPS <input id="fps" type="number" min="1" max="24" value="6"></label>
 <button id="step">Frame berikutnya</button><button id="play">Putar / jeda</button>
 <p id="motion"></p><canvas id="frame" width="160" height="160"></canvas>
+<h3>Skala Yanzen dan ambang gudang</h3>
+<label><input id="scaleComparison" type="checkbox"> Bandingkan pada grid dunia</label>
+<p id="scaleInfo"></p>
+<canvas id="scaleCanvas" width="440" height="140" hidden></canvas>
 <details><summary>Antrean temuan legacy</summary><pre id="legacy"></pre></details>
 <script type="module">
 const byId = id => document.getElementById(id);
@@ -101,11 +105,46 @@ render();
 const key = slot => [slot.ownerId, slot.action, slot.direction].join(' / ');
 options('sequence', slots.map(key), false);
 let index = 0, timer, revision = 0;
+const trim = graph.find(asset => asset.assetId === 'phase7-shed-front-trim' && asset.preview === asset.runtimePreview);
+async function compareScale(slot, version) {
+  const canvas = byId('scaleCanvas');
+  canvas.hidden = !byId('scaleComparison').checked;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (canvas.hidden || !trim?.preview || !slot.preview || !slot.validation) {
+    byId('scaleInfo').textContent = canvas.hidden ? '' : 'Pilih frame dengan hasil admission.';
+    return;
+  }
+  const load = async url => {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return image;
+  };
+  const [actor, threshold] = await Promise.all([load(slot.preview), load(trim.preview)]);
+  if (revision !== version || canvas.hidden) return;
+  ctx.imageSmoothingEnabled = false;
+  ctx.strokeStyle = '#c0cbc1';
+  for (let x = 0; x < canvas.width; x += 40) ctx.strokeRect(x, 0, 40, canvas.height);
+  for (let y = 0; y < canvas.height; y += 40) ctx.strokeRect(0, y, canvas.width, 40);
+  ctx.drawImage(threshold, 20, 100, 400, 24);
+  const [fx, fy] = slot.footAnchor;
+  const left = 220 - fx * 2, top = 100 - fy * 2;
+  ctx.drawImage(actor, left, top, actor.width * 2, actor.height * 2);
+  const [x0,y0,x1,y1] = slot.validation.visibleAlphaBounds;
+  ctx.strokeStyle = '#335caa';
+  ctx.strokeRect(left+x0*2, top+y0*2, (x1-x0)*2, (y1-y0)*2);
+  ctx.fillStyle = '#a63128';
+  ctx.fillRect(216, 99, 9, 2);
+  byId('scaleInfo').textContent = 'Grid 20 px · skala 2× · trim 200×12 · tinggi tampak '
+    + slot.validation.visibleHeight + ' px · referensi netral 29–30 px. Footprint dan hotspot scene belum dipetakan.';
+}
 function draw(advance = false) {
   const sequence = slots.filter(slot => key(slot) === byId('sequence').value);
   if (advance) index = (index + 1) % sequence.length;
   const slot = sequence[index];
   const version = ++revision;
+  compareScale(slot, version).catch(error => { byId('scaleInfo').textContent = error.message; });
   const ctx = byId('frame').getContext('2d');
   ctx.clearRect(0, 0, 160, 160);
   ctx.imageSmoothingEnabled = false;
@@ -132,6 +171,7 @@ function draw(advance = false) {
 }
 byId('sequence').onchange = () => { index = 0; draw(); };
 byId('step').onclick = () => draw(true);
+byId('scaleComparison').onchange = () => draw();
 byId('play').onclick = () => {
   if (timer) { clearInterval(timer); timer = null; }
   else timer = setInterval(() => draw(true), 1000 / Math.max(1, Math.min(24, Number(byId('fps').value) || 6)));

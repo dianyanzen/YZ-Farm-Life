@@ -22,10 +22,16 @@ try {
   assert.match(await page.locator("#inspect").innerText(), /exactDuplicates/);
   await page.waitForFunction(() => [...document.querySelectorAll("#inspect img")]
     .some(image => image.naturalWidth > 0), null, { timeout: 10000 });
+  await page.locator("#sequence").selectOption("legacy:A01 / basic / down");
+  await page.locator("#scaleComparison").check();
+  await page.waitForFunction(() => document.querySelector("#scaleInfo").textContent.includes("trim 200×12"));
+  if (process.env.FARM_STUDIO_SCREENSHOT) {
+    await page.locator("#scaleCanvas").screenshot({ path: process.env.FARM_STUDIO_SCREENSHOT });
+  }
+  await page.locator("#sequence").selectOption("legacy:A01 / walk / down");
   assert.match(await page.locator("#motion").innerText(), /File belum tersedia/);
   assert.equal((await page.request.get(base + "/png/%2e%2e%2fpackage.json")).status(), 404);
   assert.equal((await page.request.post(base + "/data")).status(), 404);
-  if (process.env.FARM_STUDIO_SCREENSHOT) await page.screenshot({ path: process.env.FARM_STUDIO_SCREENSHOT });
   const data = await (await fetch(base + "/data")).json();
   const terrain = data.graph.filter(asset => asset.review?.category === "terrain");
   assert.equal(terrain.length, 29);

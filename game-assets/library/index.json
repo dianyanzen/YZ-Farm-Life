@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "source": "game-assets/catalog/asset-database.json",
-  "totalMedia": 3088,
-  "uniqueContents": 1603,
-  "totalBytes": 169641513,
+  "totalMedia": 3112,
+  "uniqueContents": 1615,
+  "totalBytes": 169656447,
   "categories": [
     {
       "id": "characters",
       "label": "Karakter dan sprite gerak",
       "description": "Aktor, avatar, karakter dan konsep profesi",
-      "mediaCount": 425,
-      "bytes": 33855783,
+      "mediaCount": 449,
+      "bytes": 33870717,
       "sections": [
         {
           "id": "aset/avatar",
@@ -53,6 +53,10 @@
           "count": 3
         },
         {
+          "id": "characters/motion/A01/basic",
+          "count": 12
+        },
+        {
           "id": "explore-bandung/avatar",
           "count": 32
         },
@@ -71,6 +75,10 @@
         {
           "id": "gba-v2/sheets",
           "count": 16
+        },
+        {
+          "id": "masters/characters/motion/A01/basic",
+          "count": 12
         }
       ]
     },
