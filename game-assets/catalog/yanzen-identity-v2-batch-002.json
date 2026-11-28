@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "characterId": "A01",
   "batch": "002",
-  "status": "BINARY_IMPORT_PENDING",
+  "status": "SUPERSEDED_BY_OWNER_UPLOAD",
   "files": [
     {
       "filename": "worried.png",
@@ -12,13 +12,15 @@
       "height": 1254,
       "bytes": 1258555,
       "role": "dialogue-expression",
-      "status": "GENERATED_LOCAL_IMPORT_PENDING",
-      "runtimeApproved": false
+      "status": "SUPERSEDED_LOCAL_CANDIDATE",
+      "runtimeApproved": false,
+      "supersededBy": "game-assets/catalog/yanzen-identity-v2-batch-003.json"
     }
   ],
   "notes": [
     "Original generated PNG bytes preserved.",
     "Visual fidelity and alpha-edge review pending; runtime QA not run.",
-    "Batch 001 unchanged; existing importer is hardcoded to batch 001."
+    "Batch 001 unchanged; existing importer is hardcoded to batch 001.",
+    "Previous locally generated portrait hash retained for provenance only; owner-uploaded candidate is tracked in batch 003. Do not import historical superseded entries."
   ]
 }

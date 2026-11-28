@@ -10,7 +10,7 @@ const sha=b=>createHash("sha256").update(b).digest("hex");
 const prefix="game-assets/masters/characters/A01/identity-v2/";
 const inside=(base,path)=>{const r=relative(base,path);return !!r&&!r.startsWith("..")&&!isAbsolute(r);};
 const seen=new Set();
-const verified=manifest.files.map(f=>{
+const verified=manifest.files.filter(f=>f.status!=="SUPERSEDED_LOCAL_CANDIDATE").map(f=>{
  if(!/^[a-z-]+\.png$/.test(f.filename)||!f.path.startsWith(prefix)||!/^game-assets\/masters\/characters\/A01\/identity-v2\/(?:expressions\/)?[a-z-]+\.png$/.test(f.path)||seen.has(f.path))throw new Error("Invalid/duplicate manifest path");
  seen.add(f.path);
  const input=resolve(source,f.filename),target=resolve(root,f.path);

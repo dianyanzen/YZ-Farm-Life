@@ -32,3 +32,7 @@ Empat PNG individual 1024×1536 RGBA berhasil diimpor sebagai kandidat master pa
 Master: `game-assets/masters/characters/A01/identity-v2/`. Manifest: `game-assets/catalog/yanzen-identity-v2-batch-001.json`. Portrait-front, happy (batch 001), dan worried (batch 002) masih menunggu binary. Tidak ada aktivasi runtime.
 
 ZIP dan tujuh file hasil ekstrak batch tubuh telah diproses dan salinan transit dibersihkan setelah verifikasi master. Seluruh upload awal dapat dipulihkan dari commit `5787a43644ad531be1edf3b79bb38bc04e61210a`. Folder siap menerima batch berikutnya.
+
+## Checkpoint — A01 portrait upload
+
+11 portrait candidates stored under canonical master paths with original Git blob SHA preserved. Full binary SHA-256, PNG decode, dimensions, alpha and fidelity QA pending (connector cannot read >1 MB binary). This is candidate storage, not technical admission or runtime approval. Mapping and upload provenance: `game-assets/catalog/yanzen-identity-v2-batch-003.json`. Keep originals in Git history; only identical transit paths may be removed after destination verification. Do not use these masters as approved production references before QA.
