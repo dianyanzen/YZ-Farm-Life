@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate-not-runtime",
+  "baseCommit": "ef61b3939cc78f90d8649e396179d6ff1024a12f",
+  "worldGridPx": 20,
+  "provenance": "Original project procedural pixel illustrations; one object and stage per file, no atlas or crop.",
+  "qa": "Local PNG decoding, alpha bounds and distinct Git blob checks only; Canvas/Phaser, visual owner review, collision and gameplay QA NOT RUN.",
+  "assets": [
+    {
+      "assetId": "phase7-padi-stage-0",
+      "ownerId": "padi",
+      "objectId": "padi",
+      "variant": "growth-stage-0",
+      "sourceFile": "game-assets/masters/plants/phase7/padi-stage-0.png",
+      "sourceSHA256": "75c0af0ee3a85d0481544ad6d997a8e07a076fa58b0e5c247eedc45388028072",
+      "gitBlobSha": "fac66dee066887c730d33c70e02ae7caf14d4774",
+      "canvasSize": [
+        20,
+        24
+      ],
+      "visibleAlphaBoundsExclusive": [
+        6,
+        15,
+        14,
+        23
+      ],
+      "footAnchor": [
+        10,
+        22
+      ],
+      "candidateFor": "game-assets/yz-farm-life/aset/tanaman/padi.png",
+      "runtimeFile": null,
+      "consumers": [],
+      "status": "pending-visual-runtime-qa"
+    },
+    {
+      "assetId": "phase7-padi-stage-1",
+      "ownerId": "padi",
+      "objectId": "padi",
+      "variant": "growth-stage-1",
+      "sourceFile": "game-assets/masters/plants/phase7/padi-stage-1.png",
+      "sourceSHA256": "95779dd07cdc24a987f8e16d68c2cc277477217ecdee23d743a3a609022fa4b8",
+      "gitBlobSha": "25c8d543ad19dbc2928c642984d339b9aba00659",
+      "canvasSize": [
+        20,
+        24
+      ],
+      "visibleAlphaBoundsExclusive": [
+        3,
+        8,
+        18,
+        23
+      ],
+      "footAnchor": [
+        10,
+        22
+      ],
+      "candidateFor": "game-assets/yz-farm-life/aset/tanaman/padi.png",
+      "runtimeFile": null,
+      "consumers": [],
+      "status": "pending-visual-runtime-qa"
+    },
+    {
+      "assetId": "phase7-padi-stage-2",
+      "ownerId": "padi",
+      "objectId": "padi",
+      "variant": "growth-stage-2",
+      "sourceFile": "game-assets/masters/plants/phase7/padi-stage-2.png",
+      "sourceSHA256": "1465fe0471c1da861a87f456491c4a93ea61259a1007332aa5e88046dd5432c9",
+      "gitBlobSha": "5291942b38fffa365ccf09dd445a303dfd960fd2",
+      "canvasSize": [
+        20,
+        24
+      ],
+      "visibleAlphaBoundsExclusive": [
+        1,
+        4,
+        19,
+        23
+      ],
+      "footAnchor": [
+        10,
+        22
+      ],
+      "candidateFor": "game-assets/yz-farm-life/aset/tanaman/padi.png",
+      "runtimeFile": null,
+      "consumers": [],
+      "status": "pending-visual-runtime-qa"
+    },
+    {
+      "assetId": "phase7-padi-stage-3",
+      "ownerId": "padi",
+      "objectId": "padi",
+      "variant": "growth-stage-3",
+      "sourceFile": "game-assets/masters/plants/phase7/padi-stage-3.png",
+      "sourceSHA256": "47a0d3d0a35feaa2e795a7ceed2532d4b2760b091dd25191598fe8cb66f579c1",
+      "gitBlobSha": "aaff09231257d8fe3d32ba2d08d496e97f736a66",
+      "canvasSize": [
+        20,
+        24
+      ],
+      "visibleAlphaBoundsExclusive": [
+        1,
+        3,
+        19,
+        23
+      ],
+      "footAnchor": [
+        10,
+        22
+      ],
+      "candidateFor": "game-assets/yz-farm-life/aset/tanaman/padi.png",
+      "runtimeFile": null,
+      "consumers": [],
+      "status": "pending-visual-runtime-qa"
+    },
+    {
+      "assetId": "phase7-jagung-stage-0",
+      "ownerId": "jagung",
+      "objectId": "jagung",
+      "variant": "growth-stage-0",
+      "sourceFile": "game-assets/masters/plants/phase7/jagung-stage-0.png",
+      "sourceSHA256": "67d336dd4b186b9fec3c469aa6a40152680abf746040c25df0d774841bed6a10",
+      "gitBlobSha": "d5f60f558667938e603d83c2460945f9451ffd75",
+      "canvasSize": [
+        20,
+        24
+      ],
+      "visibleAlphaBoundsExclusive": [
+        5,
+        14,
+        15,
+        23
+      ],
+      "footAnchor": [
+        10,
+        22
+      ],
+      "candidateFor": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
+      "runtimeFile": null,
+      "consumers": [],
+      "status": "pending-visual-runtime-qa"
+    },
+    {
+      "assetId": "phase7-jagung-stage-1",
+      "ownerId": "jagung",
+      "objectId": "jagung",
+      "variant": "growth-stage-1",
+      "sourceFile": "game-assets/masters/plants/phase7/jagung-stage-1.png",
+      "sourceSHA256": "3dba0644eae9035386b96420811d59c66895a5820526bb6b1017ba7d176aabd7",
+      "gitBlobSha": "052374cb65fb42105e5ebeabc7d3bcc432dadb5c",
+      "canvasSize": [
+        20,
+        24
+      ],
+      "visibleAlphaBoundsExclusive": [
+        2,
+        11,
+        19,
+        23
+      ],
+      "footAnchor": [
+        10,
+        22
+      ],
+      "candidateFor": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
+      "runtimeFile": null,
+      "consumers": [],
+      "status": "pending-visual-runtime-qa"
+    },
+    {
+      "assetId": "phase7-jagung-stage-2",
+      "ownerId": "jagung",
+      "objectId": "jagung",
+      "variant": "growth-stage-2",
+      "sourceFile": "game-assets/masters/plants/phase7/jagung-stage-2.png",
+      "sourceSHA256": "6a8cff3fc4b7d0eb116755a2b57eec2b9eaa910790f20b2cbf8ea5f35b297e96",
+      "gitBlobSha": "c7f0339681f06f69e5683eed48a3f20a4c048e3e",
+      "canvasSize": [
+        20,
+        24
+      ],
+      "visibleAlphaBoundsExclusive": [
+        2,
+        5,
+        19,
+        23
+      ],
+      "footAnchor": [
+        10,
+        22
+      ],
+      "candidateFor": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
+      "runtimeFile": null,
+      "consumers": [],
+      "status": "pending-visual-runtime-qa"
+    },
+    {
+      "assetId": "phase7-jagung-stage-3",
+      "ownerId": "jagung",
+      "objectId": "jagung",
+      "variant": "growth-stage-3",
+      "sourceFile": "game-assets/masters/plants/phase7/jagung-stage-3.png",
+      "sourceSHA256": "dac340b2d7fd2e4d3e6e7f910980fe21e5634c826af18dc27a4abe7663e5ee86",
+      "gitBlobSha": "c2d8c40d3d7ad3bdbcbcf189aa53c35d6fc866ef",
+      "canvasSize": [
+        20,
+        24
+      ],
+      "visibleAlphaBoundsExclusive": [
+        2,
+        1,
+        19,
+        23
+      ],
+      "footAnchor": [
+        10,
+        22
+      ],
+      "candidateFor": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
+      "runtimeFile": null,
+      "consumers": [],
+      "status": "pending-visual-runtime-qa"
+    },
+    {
+      "assetId": "phase7-shed-front-trim",
+      "ownerId": "yanzen-shed",
+      "objectId": "shedFrontWall",
+      "variant": "weathered-timber",
+      "sourceFile": "game-assets/masters/locations/yanzen/phase7/shed-front-trim.png",
+      "sourceSHA256": "afb3f8de2e0e0d21ee27a39bd53103ef8232ac7dc47a0790740a35d0185db1b5",
+      "gitBlobSha": "1f9de5095bef1e12090eed9c37b71edf016b074a",
+      "canvasSize": [
+        200,
+        12
+      ],
+      "visibleAlphaBoundsExclusive": [
+        0,
+        0,
+        200,
+        12
+      ],
+      "footAnchor": null,
+      "candidateFor": "public/game/assets/locations/yanzen/v7/shed-front-trim.png",
+      "runtimeFile": null,
+      "consumers": [],
+      "status": "pending-visual-runtime-qa"
+    }
+  ]
+}

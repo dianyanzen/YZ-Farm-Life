@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "game-assets/catalog/asset-database.json",
-  "totalMedia": 2798,
-  "uniqueContents": 1503,
-  "totalBytes": 152548147,
+  "totalMedia": 2808,
+  "uniqueContents": 1513,
+  "totalBytes": 166352166,
   "categories": [
     {
       "id": "characters",
@@ -131,8 +131,8 @@
       "id": "plants",
       "label": "Tanaman dan komoditas",
       "description": "Sprite tahap tumbuh tanaman, tanaman prototipe",
-      "mediaCount": 784,
-      "bytes": 718130,
+      "mediaCount": 792,
+      "bytes": 720259,
       "sections": [
         {
           "id": "aset/tanaman",
@@ -149,6 +149,10 @@
         {
           "id": "explore-bandung/tanaman",
           "count": 196
+        },
+        {
+          "id": "masters/plants/phase7",
+          "count": 8
         }
       ]
     },
@@ -278,8 +282,8 @@
       "id": "buildings",
       "label": "Bangunan dan interior",
       "description": "Bangunan, rumah dan desain interior",
-      "mediaCount": 152,
-      "bytes": 16651688,
+      "mediaCount": 153,
+      "bytes": 16652007,
       "sections": [
         {
           "id": "locations/inggit/kebun",
@@ -340,6 +344,10 @@
         {
           "id": "locations/yanzen/v8",
           "count": 7
+        },
+        {
+          "id": "masters/locations/yanzen/phase7",
+          "count": 1
         },
         {
           "id": "masters/locations/yanzen/v2",
@@ -532,8 +540,8 @@
       "id": "stories",
       "label": "Cerita dan misi",
       "description": "Gambar jurnal dan adegan cerita",
-      "mediaCount": 12,
-      "bytes": 16395290,
+      "mediaCount": 13,
+      "bytes": 30196861,
       "sections": [
         {
           "id": "aset/cerita",
@@ -549,7 +557,7 @@
         },
         {
           "id": "cutscenes",
-          "count": 1
+          "count": 2
         },
         {
           "id": "cutscenes/frames",
