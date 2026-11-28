@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "characterId": "A01",
+  "candidates": [
+    {
+      "assetId": "motion:A01/basic/down/frame-01",
+      "category": "motion",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/5841c6fabbb03f0c1c96e7ed.png",
+      "sha256": "94c160ef19990a023dce06bfc881cb7a306840a0e3c22aaa1fd874d77de10c01",
+      "gitBlobSha": "f4601ab900c92d52d7c6fcfbb0c3e010d508b2d7",
+      "sourceCanvasSize": [
+        1086,
+        1448
+      ],
+      "sourceAlphaBounds": [
+        295,
+        42,
+        781,
+        1408
+      ],
+      "targetCanvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "status": "VISUAL_QA_REJECTED",
+      "runtimeApproved": false,
+      "stagedAt": "2026-11-28T19:05:47.747Z",
+      "visualReview": {
+        "reviewer": "Codex preliminary candidate check",
+        "status": "reject-for-regeneration",
+        "reason": "Added waist belt/buckle and boot laces not present in A01 master; clothing/button/accessory detail must match the selected references. Source retained as rejected provenance only."
+      }
+    }
+  ]
+}

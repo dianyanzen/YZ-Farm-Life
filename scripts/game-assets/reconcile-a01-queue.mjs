@@ -8,7 +8,8 @@ const planPath = "game-assets/catalog/yanzen-identity-v2-plan.json";
 const plan = JSON.parse(readFileSync(planPath, "utf8"));
 const sha = path => createHash("sha256").update(readFileSync(path)).digest("hex");
 const generated = new Set((existsSync("game-assets/catalog/yanzen-a01-production-intake.json")
-  ? JSON.parse(readFileSync("game-assets/catalog/yanzen-a01-production-intake.json", "utf8")).candidates : []).map(item => item.assetId));
+  ? JSON.parse(readFileSync("game-assets/catalog/yanzen-a01-production-intake.json", "utf8")).candidates : [])
+  .filter(item => item.status === "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING").map(item => item.assetId));
 const pilotSlots = new Map(expectedMotionSlots().filter(slot => slot.ownerId === "legacy:A01").map(slot => [slot.assetId, slot]));
 const result = { productionRequired: { basic: 12, walk: 24, run: 24, weight: 24, activityBody: 111, total: 195 },
   motion: { total: 0, existingCandidates: 0, missing: 0 }, activityBody: { total: 0, legacyPresent: 0, missing: 0 },

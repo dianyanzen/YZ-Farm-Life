@@ -23,7 +23,7 @@ function crc32(buffer) {
   for (const byte of buffer) { crc ^= byte; for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0); }
   return (crc ^ 0xffffffff) >>> 0;
 }
-if (bytes.length > 2 * 1024 * 1024 || bytes.subarray(0, 8).toString("hex") !== signature) throw new Error("Expected a PNG under 2 MiB");
+if (bytes.length > 16 * 1024 * 1024 || bytes.subarray(0, 8).toString("hex") !== signature) throw new Error("Expected an individual PNG under 16 MiB");
 let width, height, header = false, ended = false, idat = [];
 for (let offset = 8; offset + 12 <= bytes.length;) {
   const length = bytes.readUInt32BE(offset), end = offset + length + 12;
@@ -34,16 +34,18 @@ for (let offset = 8; offset + 12 <= bytes.length;) {
   if (type === "IHDR") {
     if (header || length !== 13) throw new Error("Invalid IHDR");
     header = true; width = data.readUInt32BE(0); height = data.readUInt32BE(4);
-    if (width !== entry.canvasSize[0] || height !== entry.canvasSize[1] || data[8] !== 8 || data[9] !== 6 || data[10] || data[11] || data[12]) throw new Error(`Expected exact ${entry.canvasSize.join("x")} RGBA8 canvas`);
+    if (!width || !height || width > 4096 || height > 4096 || data[8] !== 8 || data[9] !== 6 || data[10] || data[11] || data[12]) throw new Error("Expected noninterlaced RGBA8 PNG with dimensions at most 4096x4096");
   } else if (["acTL", "fcTL", "fdAT"].includes(type)) throw new Error("Animated PNG is not an individual static frame");
   else if (type === "IDAT") idat.push(data);
   else if (type === "IEND") { if (length || end !== bytes.length) throw new Error("Invalid IEND or trailing data"); ended = true; break; }
   offset = end;
 }
 if (!ended || !idat.length) throw new Error("Incomplete PNG");
+const targetRatio=entry.canvasSize[0]/entry.canvasSize[1], sourceRatio=width/height;
+if(Math.abs(sourceRatio-targetRatio)>0.06)throw new Error(`Source aspect ${sourceRatio.toFixed(4)} is too far from target ${targetRatio.toFixed(4)}; no crop or distortion is allowed`);
 const raw = inflateSync(Buffer.concat(idat), { maxOutputLength: (width * 4 + 1) * height });
 if (raw.length !== (width * 4 + 1) * height) throw new Error("Invalid PNG scanline length");
-let visible = false;
+let visible = false, transparentPixels = 0, minX=width, minY=height, maxX=-1, maxY=-1;
 const stride = width * 4, pixels = Buffer.alloc(stride * height);
 const paeth = (a, b, c) => { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); return pa <= pb && pa <= pc ? a : pb <= pc ? b : c; };
 for (let y = 0; y < height; y++) {
@@ -56,23 +58,30 @@ for (let y = 0; y < height; y++) {
     pixels[at] = (raw[y * (stride + 1) + 1 + x] + predictor) & 255;
   }
 }
-for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 0) { visible = true; break; }
+for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const alpha=pixels[(y*width+x)*4+3];
+  if(alpha===0)transparentPixels++;
+  if(alpha>1){visible=true;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);}
+}
 if (!visible) throw new Error("PNG is fully transparent");
-const idHash = sha256(Buffer.from(assetId));
-const candidatePath = `game-assets/candidates/characters/A01-v2/individual/${idHash.slice(0, 24)}.png`;
-if (existsSync(candidatePath)) throw new Error("Candidate already exists; do not overwrite generated work");
+if(transparentPixels/(width*height)<0.01)throw new Error("PNG must retain a transparent background around the character");
 const intakePath = "game-assets/catalog/yanzen-a01-production-intake.json";
 const intake = existsSync(intakePath) ? JSON.parse(readFileSync(intakePath, "utf8")) : { schemaVersion: 1, characterId: "A01", candidates: [] };
-if (intake.candidates.some(item => item.assetId === assetId)) throw new Error("Asset already has a staged candidate");
 if (intake.candidates.some(item => item.sha256 === sha256(bytes))) throw new Error("Identical artwork is already assigned to another A01 frame");
+const idHash = sha256(Buffer.from(assetId));
+const attempt = intake.candidates.filter(item => item.assetId === assetId).length + 1;
+const candidatePath = `game-assets/candidates/characters/A01-v2/individual/${idHash.slice(0, 24)}-v${String(attempt).padStart(2,"0")}.png`;
+if (existsSync(candidatePath)) throw new Error("Candidate destination already exists; generated work will not be overwritten");
 const absoluteTarget = resolve(candidatePath);
 if (!absoluteTarget.startsWith(resolve("game-assets/candidates") + sep)) throw new Error("Candidate destination escaped A01 candidate storage");
 mkdirSync(dirname(absoluteTarget), { recursive: true });
 writeFileSync(absoluteTarget, bytes, { flag: "wx" });
 intake.candidates.push({ assetId, category: entry.category, action: entry.action, direction: entry.direction,
-  frameIndex: entry.frameIndex, sourcePath: candidatePath, sha256: sha256(bytes), gitBlobSha: createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex"),
-  canvasSize: entry.canvasSize, footAnchor: entry.footAnchor, status: "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+  frameIndex: entry.frameIndex, attempt, sourcePath: candidatePath, sha256: sha256(bytes), gitBlobSha: createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex"),
+  sourceCanvasSize: [width,height], sourceAlphaBounds: [minX,minY,maxX+1,maxY+1],
+  targetCanvasSize: entry.canvasSize, footAnchor: entry.footAnchor, status: "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
   runtimeApproved: false, stagedAt: new Date().toISOString() });
 writeFileSync(intakePath, JSON.stringify(intake, null, 2) + "\n", "utf8");
 console.log(JSON.stringify({ assetId, path: candidatePath, sha256: sha256(bytes), canvasSize: entry.canvasSize,
+  sourceCanvasSize:[width,height],sourceAlphaBounds:[minX,minY,maxX+1,maxY+1],targetCanvasSize:entry.canvasSize,
   status: "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING", runtimeChanged: false }, null, 2));
