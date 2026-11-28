@@ -54,7 +54,9 @@
     "test:game:starter": "node tests/game-starter-access.mjs && node tests/game-starter-irrigation.mjs",
     "test:game:starter:ui": "node tests/game-starter-room-ui.mjs",
     "test:game:starter:ui:phaser": "node -e \"const r=require('node:child_process').spawnSync(process.execPath,['tests/game-starter-room-ui.mjs'],{stdio:'inherit',env:{...process.env,FARM_TEST_ENGINE:'phaser'}});process.exit(r.status ?? 1)\"",
-    "migration:audit": "node scripts/migration/audit-game-boundary.mjs"
+    "migration:audit": "node scripts/migration/audit-game-boundary.mjs",
+    "qa:check": "npm run migration:audit && npm run typecheck && npm run assets:index:check && npm run assets:categories:check && npm run assets:quality && npm run test:game && npm run test:game:ui && npm run test:game:life:ui && npm run test:portraits:ui && npm run test:game:starter:ui && npm run test:game:starter:ui:phaser && npm run chars:public:check && npm run lint",
+    "qa:release": "npm run qa:check && next build"
   },
   "dependencies": {
     "@supabase/ssr": "0.7.0",
