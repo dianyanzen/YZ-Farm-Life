@@ -10,13 +10,17 @@ import { browserPath } from './browser-path.mjs';
 import { apiFixture, loadCheckpoint } from './game-ui-api-fixture.mjs';
 
 const engine=process.env.FARM_TEST_ENGINE==='phaser'?'phaser':'canvas';
+const individualIdle = process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE === '1';
 const output = path.resolve(process.env.FARM_GAME_UI_OUTPUT || `../starter-room-ui-${engine}`);
 await mkdir(output, { recursive: true });
 await build({
   stdin: { contents: `import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client';createRoot(document.getElementById('root')).render(<Game engine="${engine}"/>);`, resolveDir: process.cwd(), loader: 'tsx' },
   external: ["/game/*"],
   bundle: true, outfile: path.join(output, 'app.js'), jsx: 'automatic',
-  define: { 'process.env.NODE_ENV': '"development"' },
+  define: {
+    'process.env.NODE_ENV': '"development"',
+    'process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE': JSON.stringify(individualIdle ? '1' : '0'),
+  },
   plugins: [{ name: 'game-test-only-adapters', setup(b) {
     b.onResolve({ filter: /^next\/(link|image|navigation)$/ }, a => ({ path: a.path, namespace: 'test-adapter' }));
     b.onLoad({ filter: /.*/, namespace: 'test-adapter' }, a => ({
@@ -93,6 +97,78 @@ const seed=JSON.parse(JSON.stringify(model.newGame()));
 const roomAssetPaths=(await readFile('src/lib/game/yanzen-interior-art.ts','utf8'))
   .match(/locations\/yanzen\/[^"]+\.(?:png|svg)/g);
 try {
+ if (process.env.FARM_TERRAIN_ONLY === '1') {
+  const registry = await readFile('src/lib/game/terrain-art.ts', 'utf8');
+  const terrain = [...registry.matchAll(/"terrain-[^"]+": "(terrain\/[^"]+\.svg)"/g)].map(match => match[1]);
+  assert.equal(terrain.length, Object.values(model.ROAD_PATHS).flat().length + 7);
+  for (const width of [1280, 393]) {
+   for (const location of ['field', 'gang', 'pasar', 'sungai']) {
+    const page = await browser.newPage({
+     viewport: { width, height: width === 393 ? 852 : 900 },
+     hasTouch: width === 393,
+    });
+    try {
+     const currentRoad = model.ROAD_PATHS[location][0][1];
+     const [roadX, roadY] = currentRoad[Math.floor(currentRoad.length / 2)];
+     const centerX = Math.floor(roadX / model.WORLD.tile);
+     const centerY = Math.floor(roadY / model.WORLD.tile);
+     const nearby = [-1, 0, 1].flatMap(dy => [-1, 0, 1].map(dx => ({x: centerX + dx, y: centerY + dy})));
+     const player = nearby.find(p => p.x > 0 && p.x < model.WORLD.width - 2
+      && p.y > 0 && p.y < model.WORLD.height - 1
+      && !model.areaBlocked(location, p.x, p.y) && !model.areaBlocked(location, p.x + 1, p.y));
+     assert.ok(player, location + ' fixture needs a walkable approach');
+     const state = {...seed, location, player: {...player, dir:'right'}, phoneRead:true};
+     await page.addInitScript(data => {
+      performance.setResourceTimingBufferSize(3000);
+      if (!localStorage.getItem('yz-test-save')) localStorage.setItem('yz-test-save', JSON.stringify({data}));
+     }, state);
+     const terrainRequests = new Set();
+     const idleRequests = new Set();
+     page.on('response', response => {
+      if (response.ok() && response.url().includes('/game/assets/terrain/')) {
+       terrainRequests.add(new URL(response.url()).pathname.slice('/game/assets/'.length));
+      }
+      if (response.ok() && response.url().includes('/characters/motion/A01/basic/')) {
+       idleRequests.add(new URL(response.url()).pathname);
+      }
+     });
+     await start(page);
+     if (engine === 'phaser') {
+      await page.waitForFunction(() => document.querySelector('.yzg-phaser-host')?.style.opacity === '1', null, {timeout:15000});
+     }
+     await page.waitForFunction(files => {
+      const loaded = new Set(performance.getEntriesByType('resource').map(entry => new URL(entry.name).pathname));
+      return files.every(file => loaded.has('/game/assets/' + file));
+     }, terrain, {timeout:15000});
+     assert.deepEqual([...terrainRequests].sort(), [...terrain].sort(), 'renderer requests every terrain surface');
+     if (individualIdle) {
+      const expected = ['down', 'left', 'right', 'up'].map(dir => '/game/assets/characters/motion/A01/basic/' + dir + '/frame-01.png');
+      await page.waitForFunction(files => {
+       const loaded = new Set(performance.getEntriesByType('resource').map(entry => new URL(entry.name).pathname));
+       return files.every(file => loaded.has(file));
+      }, expected, {timeout:10000});
+      assert.deepEqual([...idleRequests].sort(), expected);
+     } else {
+      assert.equal(idleRequests.size, 0);
+     }
+     const canvas = page.locator(engine === 'phaser' ? '.yzg-phaser-host canvas' : '.yzg-viewport > canvas');
+     await canvas.screenshot({path:path.join(output,`terrain-${location}-${width}.png`),timeout:10000});
+     await go(page, 'ArrowRight');
+     await page.waitForFunction(({location, player}) => {
+      const saved = JSON.parse(localStorage.getItem('yz-test-save'))?.data;
+      return saved?.location === location && saved.player.x === player.x + 1 && saved.player.y === player.y;
+     }, state, {timeout:10000});
+     } catch (error) {
+      console.error(location, width, errors, await page.locator('body').innerText({timeout:3000}).catch(() => 'unavailable'));
+      throw error;
+     } finally {
+     await page.close();
+    }
+   }
+  }
+  assert.deepEqual(errors, []);
+  console.log('PASS: all 29 terrain requests, four exterior scenes and short movement at desktop/mobile widths');
+ } else {
  for (const width of [1280,393]) for(const room of ['home','shed']) {
   const page=await browser.newPage({viewport:{width,height:width===393?852:900},reducedMotion:'reduce'});
   const state={...seed,location:room,player:room==='shed'?{...model.SHED.spawn,dir:'up'}:{x:9,y:8,dir:'up'}};
@@ -306,4 +382,5 @@ try {
  await conflict.close();
  assert.deepEqual(errors,[]);
  console.log('PASS: desktop/mobile room assets decode, bed sleep, shed tool transfer, exterior doors, save and layout');
+ }
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }

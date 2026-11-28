@@ -4,6 +4,8 @@
 
 ### Terrain visual checkpoint
 
+The opt-in gameplay fixture (`FARM_TERRAIN_ONLY=1`, `NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE=1`) passed in Canvas and Phaser at 1280 and 393 px. It verifies successful responses for 29 terrain SVGs and four neutral motion PNGs, then records single-tile movement and a fixture save in field, gang, pasar and sungai. Screenshots were captured for all 16 combinations. Sampled road joins, shore and actor grounding were visually inspected. Full fence interaction, occlusion, authenticated server gameplay and production saves require separate QA.
+
 Reviewed 29 individual terrain SVGs in Chromium using `node scripts/game-assets/terrain-review-sheet.mjs`. The review covers four grass surfaces, 22 roads, one soil surface and two fences. All 29 received KEEP for standalone artwork. Water is outside this registry. The existing isolated Docker image returned all 29 files with matching SHA-256. In-game seams, scale, collision and dual-renderer gameplay QA remain open. No artwork changed. The versioned visual ledger retains nine previous PNG reviews and adds 29 SVG reviews. Asset Studio checks the artwork hash independently of its dependency classification. The Studio browser test is wired into the release command.
 
 ### Batch B/C checkpoint
