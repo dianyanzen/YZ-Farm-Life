@@ -3,6 +3,7 @@ import { createReadStream, existsSync, readFileSync, realpathSync } from "node:f
 import { execFileSync } from "node:child_process";
 import { join, relative, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const json = name => JSON.parse(readFileSync(join(root, "game-assets/catalog", name)));
@@ -10,6 +11,7 @@ const inventory = json("asset-database.json");
 const registry = json("atomic-assets.json");
 const registered = [...registry.assets, ...registry.imports.flatMap(name => json(name).assets)];
 const slots = json("motion-frame-plan.json").slots;
+const reviews = new Map(json("visual-reviews.json").reviews.map(review => [review.path, review]));
 const manifestByPath = new Map(registered.flatMap(asset =>
   [asset.sourceFile, asset.runtimeFile].map(path => [path, asset])));
 const runAudit = name => JSON.parse(execFileSync(process.execPath, ["scripts/game-assets/" + name], {
@@ -25,8 +27,14 @@ const graph = inventory.rows.map(row => {
   const usage = asset
     ? record.path === asset.sourceFile ? "master" : record.path.startsWith("public/game/atlas/") ? "reference gallery" : "gameplay"
     : "dependency unverified";
-  return { ...record, ...asset, usage, visual: "review evidence not linked",
-    atomic: asset ? "registered candidate" : "unverified", retention: "pending",
+  const review = reviews.get(record.path);
+  const local = join(root, record.path);
+  const current = review && existsSync(local) &&
+    createHash("sha256").update(readFileSync(local)).digest("hex") === review.sha256;
+  return { ...record, ...asset, usage,
+    visual: review ? current ? review.visual : "review outdated" : "review evidence not linked",
+    review,
+    atomic: asset ? "registered candidate" : "unverified", retention: current ? review.retention : "pending",
     references: [{ type: "generated catalog", path: "game-assets/catalog/asset-database.json" },
       ...(asset?.consumers ?? []).map(name => ({ type: "declared consumer", name }))] };
 });

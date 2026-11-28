@@ -27,6 +27,9 @@ try {
   assert.equal((await page.request.post(base + "/data")).status(), 404);
   if (process.env.FARM_STUDIO_SCREENSHOT) await page.screenshot({ path: process.env.FARM_STUDIO_SCREENSHOT });
   const data = await (await fetch(base + "/data")).json();
+  const terrain = data.graph.filter(asset => asset.review?.category === "terrain");
+  assert.equal(terrain.length, 29);
+  assert.ok(terrain.every(asset => asset.visual === "reviewed" && asset.retention === "KEEP"));
   const groups = new Map();
   for (const asset of data.graph) groups.set(asset.gitBlobSha, (groups.get(asset.gitBlobSha) ?? 0) + 1);
   console.log({

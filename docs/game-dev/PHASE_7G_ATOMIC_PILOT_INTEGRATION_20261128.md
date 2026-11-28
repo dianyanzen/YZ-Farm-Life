@@ -2,6 +2,10 @@
 
 ## Batch A checkpoint
 
+### Terrain visual checkpoint
+
+Reviewed 29 individual terrain SVGs in Chromium using `node scripts/game-assets/terrain-review-sheet.mjs`. The review covers four grass surfaces, 22 roads, one soil surface and two fences. All 29 received KEEP for standalone artwork. Water is outside this registry. The existing isolated Docker image returned all 29 files with matching SHA-256. In-game seams, scale, collision and dual-renderer gameplay QA remain open. No artwork changed. The versioned visual ledger retains nine previous PNG reviews and adds 29 SVG reviews. Asset Studio checks the artwork hash independently of its dependency classification. The Studio browser test is wired into the release command.
+
 ### Batch B/C checkpoint
 
 Run `node scripts/game-assets/asset-studio.mjs` and open the printed loopback URL. Add `--json` to export the catalog-derived dependency inventory and queues. The Studio has no public game route. `node tests/game-asset-studio-ui.mjs` verifies pagination, search, image decode, missing motion and rejection of traversal and writes. The inventory covers 3,088 records and 2,895 PNG previews. Eighteen master/runtime records inherit consumer declarations from nine pilot entries. Other dependency classifications remain unverified. There are 590 exact blob duplicate groups, twelve static legacy findings and 144 missing motion frames. The motion preview uses the existing frame plan and pixel audit. Full scale comparison, dynamic dependency mapping, persistent reviews, terrain visual QA and new artwork remain open.
