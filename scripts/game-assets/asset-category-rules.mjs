@@ -110,7 +110,8 @@ export const PUBLIC_SECTIONS = {
   "cutscenes": "stories",
   "quests": "props",
   "market": "commerce",
-  "effects": "environment"
+  "effects": "environment",
+  "terrain": "world"
 };
 export function categorizeMedia(path){
  const p=path.split("/");

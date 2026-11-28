@@ -91,7 +91,8 @@ class YZWorldScene extends Phaser.Scene {
   preload() {
     this.load.on("loaderror", () => this.failed(new Error("Gagal memuat aset Phaser.")));
     for (const [id,path] of Object.entries(outdoorSources)) {
-      if (path.endsWith(".svg")) this.load.svg("yz-map-"+id,"/game/assets/"+path,
+      if (id.startsWith("terrain-")) this.load.svg("yz-map-"+id,"/game/assets/"+path);
+      else if (path.endsWith(".svg")) this.load.svg("yz-map-"+id,"/game/assets/"+path,
         id.startsWith("plot-")||id.startsWith("faucet-")?{width:20,height:20}:{width:24,height:28});
       else this.load.image("yz-map-"+id,"/game/assets/"+path);
     }

@@ -3,6 +3,7 @@ import { IYAN_MARKET, POULTRY, iyanMarketOpen, marketCounterOpen, ROAD_PATHS, ro
 import { drawRouteClosures } from "./pasirluyu-master-map";
 import { drawSignposts } from "./signposts";
 import { QUEST_PROPS } from "./quest-props";
+import { terrainAssets, groundArtKey, roadArtKey } from "./terrain-art";
 
 const kit = "tiles/farm-kit/";
 const everyday = ["kandang-ayam","kanopi-pohon",
@@ -44,10 +45,7 @@ export const outdoorSources: Record<string,string> = {
   "bendung-dua-pintu-buka":kit+"landmark/bendung-dua-pintu-buka.png",
   "bendung-dua-pintu-tutup":kit+"landmark/bendung-dua-pintu-tutup.png",
   ...Object.fromEntries(["field","gang","pasar","sungai"].map(zone=>["night-"+zone,kit+"night/"+zone+".png"])),
-  ground: "tiles/ground/ground-base.png",
-  surfaces: kit + "permukaan-empat-lokasi.png",
-  road: kit + "jalan-utama.png",
-  fence: kit + "pagar.png",
+  ...terrainAssets,
   ...Object.fromEntries([0,1,2].flatMap(stage => ["","-alt"].map(variant =>
     ["cucumber-stage-"+stage+variant,kit+"kebun/cucumber-stage-"+stage+variant+"-runtime.png"]))),
   "cucumber-stage-3":kit+"kebun/cucumber-ripe.png",
@@ -305,9 +303,6 @@ export function outdoorObjects(location:OutdoorLocation,minutes:number,sluiceOpe
   }];
 }
 
-function tile(ctx:CanvasRenderingContext2D, image:CanvasImageSource|undefined, id:number, x:number,y:number, size=20) {
-  if (image) ctx.drawImage(image,(id%8)*size,Math.floor(id/8)*size,size,size,x,y,size,size);
-}
 function trace(ctx:CanvasRenderingContext2D,points:readonly Point[]) {
   ctx.beginPath();
   ctx.moveTo(...points[0]);
@@ -437,11 +432,8 @@ function paintTerrain(ctx:CanvasRenderingContext2D,location:OutdoorLocation,art:
   ctx.imageSmoothingEnabled=false;
   ctx.fillStyle="#a4bc70";
   ctx.fillRect(0,0,WORLD.width*WORLD.tile,WORLD.height*WORLD.tile);
-  for(let y=0;y<WORLD.height;y++) for(let x=0;x<WORLD.width;x++){
-    const n=(x*53+y*73+x*y*17)%64;
-    const grass=n%5===0 ? (n<16?16+n:112+n-16) : (n<16?n:64+n-16);
-    tile(ctx,art.ground,grass,x*20,y*20);
-  }
+  const grass=art[groundArtKey(location)];
+  if(grass)ctx.drawImage(grass,0,0,WORLD.width*WORLD.tile,WORLD.height*WORLD.tile);
   meadow(ctx,location);
   ctx.lineCap="round";
   ctx.lineJoin="round";
@@ -452,9 +444,9 @@ function paintTerrain(ctx:CanvasRenderingContext2D,location:OutdoorLocation,art:
   for (const [width,points] of ROAD_PATHS[location]) {
     trace(ctx,points);ctx.lineWidth=width+2;ctx.strokeStyle="#baa276";ctx.stroke();
   }
-  const pattern=art.road ? ctx.createPattern(roadTexture(art.road),"repeat") : null;
-  ctx.strokeStyle=pattern ?? "#dbc28c";
-  for (const [width,points] of ROAD_PATHS[location]) {
+  for (const [index,[width,points]] of ROAD_PATHS[location].entries()) {
+    const road=art[roadArtKey(location,index)];
+    ctx.strokeStyle=(road?ctx.createPattern(road,"repeat"):null) ?? "#dbc28c";
     trace(ctx,points);
     ctx.lineWidth=width;ctx.stroke();
   }
@@ -478,13 +470,13 @@ function paintTerrain(ctx:CanvasRenderingContext2D,location:OutdoorLocation,art:
     ctx.fillStyle="#8d7545";ctx.beginPath();ctx.roundRect(55,155,169,130,6);ctx.fill();
     ctx.fillStyle="#a58253";ctx.beginPath();ctx.roundRect(57,157,165,126,4);ctx.fill();
     ctx.fillStyle="#b48b61";ctx.fillRect(60,160,160,120);
-    for(let y=8;y<=13;y++) for(let x=3;x<=10;x++) {
-      const n=(x*17+y*9)%64;
-      tile(ctx,art.ground,n<16?32+n:160+n-16,x*20,y*20);
-    }
-    for(let x=0;x<WORLD.width;x++) {
-      if(x!==18 && x!==19) tile(ctx,art.fence,10,x*20,300);
-    }
+    const soil=art["terrain-field-soil"];
+    if(soil)ctx.drawImage(soil,60,160,160,120);
+    const westFence=art["terrain-field-fence-west"],eastFence=art["terrain-field-fence-east"];
+    if(westFence)ctx.drawImage(westFence,0,300,360,20);
+    else {ctx.fillStyle="#957047";ctx.fillRect(0,305,360,3);ctx.fillRect(0,312,360,3);}
+    if(eastFence)ctx.drawImage(eastFence,400,300,240,20);
+    else {ctx.fillStyle="#957047";ctx.fillRect(400,305,240,3);ctx.fillRect(400,312,240,3);}
   }
   if (location==="field") {
     const counterApron=art["inggit-counter-apron"];
@@ -583,23 +575,4 @@ export function drawIrrigationChannel(ctx:CanvasRenderingContext2D,open:boolean,
   if(faucet)ctx.drawImage(faucet,40,152,20,20);
   else {ctx.fillStyle="#c4b89c";ctx.fillRect(46,157,3,8);ctx.fillRect(46,157,7,3);ctx.fillStyle=open?"#55b4bc":"#aa5139";ctx.fillRect(44,154,7,2);}
   ctx.restore();
-}
-
-const roadPatterns = new WeakMap<object,HTMLCanvasElement>();
-function roadTexture(image:CanvasImageSource) {
-  const cached=roadPatterns.get(image);
-  if(cached)return cached;
-  const canvas=document.createElement("canvas");
-  canvas.width=96;canvas.height=96;
-  const context=canvas.getContext("2d")!;
-  context.imageSmoothingEnabled=false;
-  for(let y=0;y<96;y+=32)for(let x=0;x<96;x+=32)context.drawImage(image,7*40+4,40+4,32,32,x,y,32,32);
-  const rand=randomFrom(6204);
-  for(let i=0;i<350;i++){
-    const x=Math.floor(rand()*96),y=Math.floor(rand()*96),size=1+Math.floor(rand()*3);
-    context.fillStyle=i%3?"rgba(147,107,65,.23)":"rgba(238,215,163,.55)";context.fillRect(x,y,size,1);
-    if(size===3){context.fillStyle="#dfc798";context.fillRect(x,y-1,2,1);}
-  }
-  roadPatterns.set(image,canvas);
-  return canvas;
 }

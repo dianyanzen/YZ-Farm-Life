@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "game-assets/catalog/asset-database.json",
-  "totalMedia": 3031,
-  "uniqueContents": 1555,
-  "totalBytes": 168816961,
+  "totalMedia": 3060,
+  "uniqueContents": 1584,
+  "totalBytes": 169129629,
   "categories": [
     {
       "id": "characters",
@@ -185,8 +185,8 @@
       "id": "world",
       "label": "Peta, tile dan wilayah",
       "description": "Peta Pasirluyu, Kota Bandung, kelurahan, lingkungan",
-      "mediaCount": 920,
-      "bytes": 20951598,
+      "mediaCount": 949,
+      "bytes": 21264266,
       "sections": [
         {
           "id": "aset/peta",
@@ -255,6 +255,22 @@
         {
           "id": "pasirluyu/worlds",
           "count": 9
+        },
+        {
+          "id": "terrain/field",
+          "count": 9
+        },
+        {
+          "id": "terrain/gang",
+          "count": 9
+        },
+        {
+          "id": "terrain/pasar",
+          "count": 4
+        },
+        {
+          "id": "terrain/sungai",
+          "count": 7
         },
         {
           "id": "tiles",

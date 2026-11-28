@@ -10,6 +10,8 @@ const { outputFiles } = buildSync({
     resolveDir: process.cwd(),
     contents: `
       export { outdoorSources } from "./src/lib/game/modular-outdoor";
+      export { terrainAssets, groundArtKey, roadArtKey } from "./src/lib/game/terrain-art";
+      export { ROAD_PATHS, WORLD } from "./src/lib/game/model";
       export { activityAssets } from "./src/lib/game/character-activities";
       export { marketItemAssets } from "./src/lib/game/market-art";
       export { farmEffectAssets, farmEffectKey } from "./src/lib/game/farm-effect-art";
@@ -25,7 +27,7 @@ const { outputFiles } = buildSync({
 const runtime = { exports: {} };
 runInNewContext(outputFiles[0].text, { module: runtime, exports: runtime.exports });
 const {
-  outdoorSources, activityAssets, marketItemAssets, farmEffectAssets, farmEffectKey, yanzenInteriorAssets, RESIDENT_HOMES, RIVER_FISH_IDS,
+  outdoorSources, terrainAssets, groundArtKey, roadArtKey, ROAD_PATHS, WORLD, activityAssets, marketItemAssets, farmEffectAssets, farmEffectKey, yanzenInteriorAssets, RESIDENT_HOMES, RIVER_FISH_IDS,
 } = runtime.exports;
 const prefix = "/game/assets/";
 const urls = new Set([
@@ -45,6 +47,15 @@ for(const tool of ["hoe","seed","water","harvest"]){
   assert.equal(farmEffectKey(tool,4),null);
   for(let i=0;i<4;i++)assert.equal(farmEffectKey(tool,i),tool+"-"+i);
 }
+assert.equal(Object.keys(terrainAssets).length,29);
+assert.equal(new Set(Object.values(terrainAssets)).size,29);
+for(const [location,roads] of Object.entries(ROAD_PATHS)){
+  assert.ok(terrainAssets[groundArtKey(location)]);
+  roads.forEach((_,index)=>assert.ok(terrainAssets[roadArtKey(location,index)]));
+}
+for(const key of ["ground","surfaces","road","fence"])assert.ok(!(key in outdoorSources));
+assert.deepEqual([WORLD.width,WORLD.height,WORLD.tile],[32,16,20]);
+assert.doesNotMatch(readFileSync("src/lib/game/modular-outdoor.ts","utf8"),/roadTexture\(|ground-base\.png|jalan-utama\.png|pagar\.png|permukaan-empat-lokasi\.png/);
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));
 for (const character of readJson("public/game/data/npc/index.json").characters) {
   urls.add(character.portraitUrl);
