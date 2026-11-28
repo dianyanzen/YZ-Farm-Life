@@ -168,7 +168,7 @@ try {
    await page.waitForFunction(expectedRoom => {
     const { location, player } = JSON.parse(localStorage.getItem('yz-test-save')).data;
     return location === expectedRoom && player.x === 12 && player.y === 12;
-   }, room);
+   }, room, { timeout: 15000 });
    await go(page, 'ArrowDown');
    await saved(page, () => {
     const { player } = JSON.parse(localStorage.getItem('yz-test-save')).data;
@@ -178,7 +178,7 @@ try {
    await page.waitForFunction(expectedX => {
     const { location, player } = JSON.parse(localStorage.getItem('yz-test-save')).data;
     return location === 'field' && player.x === expectedX && player.y === 5 && player.dir === 'down';
-   }, exitX);
+   }, exitX, { timeout: 15000 });
    await page.close();
   }
  }
