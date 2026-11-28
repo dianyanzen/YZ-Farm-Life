@@ -26,10 +26,12 @@ assert.ok(inspectMotionPixels(neutral,24,32,short).errors.length);
 const resolverSource = ts.transpileModule(readFileSync("src/lib/game/yanzen-sprite.ts", "utf8"), {
  compilerOptions: { module: ts.ModuleKind.CommonJS },
 }).outputText;
-for (const enabled of [false, true]) {
+for (const enabled of [undefined, false, true]) {
  const exports = {};
  runInNewContext(resolverSource, {
-  exports, process: { env: { NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE: enabled ? "1" : "" } },
+  exports, ...(enabled === undefined ? {} : {
+   process: { env: { NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE: enabled ? "1" : "" } },
+  }),
   require: () => ({ WORLD: { tile: 20 } }),
  });
  assert.equal(Object.keys(exports.yanzenIdleCandidates).length, enabled ? 4 : 0);

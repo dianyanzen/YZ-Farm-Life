@@ -2,6 +2,10 @@
 
 ## Yanzen basic production checkpoint
 
+### QA runtime bridge
+
+Build the isolated image with `docker build --build-arg NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE=1 -t yz-farm-life:phase7-idle-qa .`. Both renderers preload four neutral PNGs and share the same resolver. Missing textures use the existing idle path. The four neutral positions retain the shared 24×32 origin and match the candidate [12,30] anchor to tile-local [10,18]. Basic step poses remain available for laboratory review. Current walking and running use six-frame gait sequences and turns use their existing weight sequence. Activity and fishing frame precedence is unchanged. Production builds omit the QA flag.
+
 Profile revision: inspected all twelve candidate PNGs, then repainted six left/right frames with connected knee silhouettes and articulated forearm counter-swing. The browser regression renders all three poses in each of the four directions and checks distinct canvas output. The standalone review ledger records twelve inspected master hashes. This review does not approve the sequence as a golden reference. Gameplay timing, transitions and dual-renderer QA remain open, so the registry still marks the frames as inactive candidates.
 
 Authored twelve individual A01 PNGs across down, left, right and up with left-step, neutral and right-step poses. The production script paints each transparent 24×32 canvas independently. The old stage1 PNG was inspected as a visual reference. The twelve candidate PNGs were inspected individually and the browser Scale Laboratory rendered the candidate beside the shed trim at 2× world scale with a 20 px grid, visible bounds and foot anchor.

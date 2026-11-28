@@ -4,7 +4,16 @@ import type { fishingGeometry } from "./fishing-visuals";
 import { WORLD } from "./model";
 
 const rows = { down: 0, left: 1, right: 2, up: 3 } as const;
-export const yanzenIdleCandidates = process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE === "1"
+function individualIdleEnabled() {
+  try {
+    return process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE === "1";
+  } catch (error) {
+    // Standalone browser fixtures may run without a Node process shim.
+    if (error instanceof ReferenceError) return false;
+    throw error;
+  }
+}
+export const yanzenIdleCandidates = individualIdleEnabled()
   ? Object.fromEntries(Object.keys(rows).map(direction => [
     `qa-idle-${direction}`, `characters/motion/A01/basic/${direction}/frame-01.png`
   ]))

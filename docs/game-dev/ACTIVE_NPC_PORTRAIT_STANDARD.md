@@ -107,3 +107,21 @@ Lihat juga `PORTRAIT_CATALOG.md`, `ART_DIRECTION.md`, `PLAYER_DEVELOPER_CONTENT_
 
 ## Revisi setelah integrasi portrait Widi — 23 November 2026
 Strip ekspresi delapan frame Widi (`C07.png`, 8×1 sel 192×256) dari preview lama telah disatukan dengan game main tanpa mengubah potret profesi `work-C07.png`, nama canonical, pekerjaan, ikatan sosial, maupun save pemain. Bingkai dialog memakai crop CSS per ekspresi supaya tidak menampilkan karakter dari frame tetangga. Metadata `styleReview` Widi pada register mengikuti versi **`owner-requested-Widi-HQ-Ayu-parity-20261122-pending-Safari-review`**. Review manusia pada Safari iOS dan Android Chrome, termasuk ukuran 80 dan 112 piksel, tetap diperlukan; kelulusan tes otomatis belum mengesahkan QA visual perangkat fisik.
+
+## Antrean penggantian Phase 7
+
+Baseline `a419b5f`. Lima strip berikut dan lima potret profesi sudah dilihat langsung. Total 40 pengganti individual masih diperlukan. Dialog pasar Iyan sudah memiliki satu potret netral dan tujuh file ekspresi individual melalui `iyanPortraitFor`. Set Iyan mempunyai owner sendiri.
+
+| Owner legacy | Referensi visual | Arahan produksi dan temuan |
+|---|---|---|
+| A03 Ryan | `portraits/A03.png`, `portraits/bandung/professions/work-A03.png` | Rambut hitam berantakan, mata gelap, alis tegas, kemeja kerja ochre berkerah. Jaga ketinggian kepala yang terlihat berubah pada strip. Bersihkan warna tersisa di pinggir. |
+| A04 Ayu | `portraits/A04.png`, `portraits/bandung/professions/work-A04.png` | Hijab lavender abu-ungu berlapis dan muka oval lembut. Jaga lipatan dan lebar bahu. Bedakan wajah sedih yang menunduk dari wajah khawatir dengan alis bagian dalam terangkat. |
+| C01 Nani | `portraits/C01.png`, `portraits/bandung/professions/work-C01.png` | Hijab merah muda kusam, kerutan dahi dan pipi, blus krem berbunga merah. Pertahankan usia visual di pose senang dan tertawa. Ganti latar cokelat strip dengan alpha bersih pada artwork baru. |
+| C07 Widi | `portraits/C07.png`, `portraits/bandung/professions/work-C07.png` | Wajah muda bersih, rambut gelap berpusar dengan highlight cokelat, kemeja charcoal berkerah. Jaga bentuk wajah dan framing pilihan pemilik. Pindahkan pembeda emosi ke wajah dan hilangkan serpihan warna dari tepi ekspresi. |
+| C08 Inggit | `portraits/C08.png`, `portraits/bandung/professions/work-C08.png` | Sanggul cokelat, mata gelap, atasan gelap dan apron tan. Sisakan ruang aman di atas sanggul. Jaga garis apron dan ukuran kepala antarpose. |
+
+Semua jalur referensi di atas relatif terhadap `public/game/assets/`. Gunakan lima owner legacy sesuai consumer aktif. Jangan menambah atau menyimpulkan tautan ke profil canonical.
+
+Untuk setiap owner, hasilkan satu PNG RGBA 192×256 terpisah per key pada tabel ekspresi di bagian 5. Asset ID `portrait:<owner>:<emotion>`. Simpan master di `game-assets/masters/portraits/<owner>/<emotion>.png` dan runtime di `public/game/assets/portraits/expressions/<owner>/<emotion>.png`. Brief tiap file memakai identitas pada tabel owner dan pembeda emosi pada tabel bagian 5. Pertahankan komposisi dada ke atas, ukuran kepala, posisi mata, pakaian, arah cahaya dan ketebalan kontur. Gunakan referensi visual hanya untuk identitas dan pose. Setiap ekspresi harus digambar independen; strip digunakan sebagai referensi saja.
+
+Consumer bersama ada di `src/app/game/dialogue-panel.tsx` melalui `Portrait` dan `src/lib/game/portraits.ts`. Migrasikan satu owner dengan delapan file yang lengkap dan disetujui. Gunakan preview teks emosi dan uji pembacaan pada 80 dan 112 px, emosi per halaman, respons quest, serta fallback ketika file gagal dimuat. Selama pengganti belum lulus uji, tandai consumer strip aktif `LEGACY_BLOCKED_FOR_NEW_USE`.
