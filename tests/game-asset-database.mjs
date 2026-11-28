@@ -46,15 +46,19 @@ for(const row of db.rows){
 for(const row of db.rows.filter(r=>r[0].endsWith(".mp4"))){assert.equal(row[3],"video");}
 // Phase 7 pilots are independent original source files, not runtime replacements.
 const pilot=load("game-assets/catalog/phase7-redesign-candidates.json");
-assert.equal(pilot.status,"candidate-not-runtime");
+assert.equal(pilot.status,"integrated-candidate-visual-runtime-qa-pending");
 const pilotIds=new Set(),pilotOwners=new Set(),pilotHashes=new Set(),pilotFiles=new Set();
 for(const asset of pilot.assets){
  const owner=asset.ownerId+"/"+asset.objectId+"/"+asset.variant;
  assert.ok(!pilotIds.has(asset.assetId)&&!pilotOwners.has(owner)&&!pilotFiles.has(asset.sourceFile)&&!pilotHashes.has(asset.sourceSHA256),"Duplicate phase 7 candidate identity/file/content");
  pilotIds.add(asset.assetId);pilotOwners.add(owner);pilotFiles.add(asset.sourceFile);pilotHashes.add(asset.sourceSHA256);
  assert.ok(asset.sourceFile.startsWith("game-assets/masters/")&&!asset.sourceFile.includes(".."));
- assert.equal(asset.runtimeFile,null);
- assert.deepEqual(asset.consumers,[]);
+ assert.ok(asset.runtimeFile.startsWith("public/game/"));
+ assert.ok(asset.consumers.length>0);
+ assert.equal(asset.status,"integrated-candidate-visual-runtime-qa-pending");
+ assert.equal(createHash("sha256").update(readFileSync(asset.runtimeFile)).digest("hex"),asset.runtimeSHA256);
+ assert.equal(asset.runtimeSHA256,asset.sourceSHA256);
+ assert.equal(paths.get(asset.runtimeFile)?.[1],asset.gitBlobSha);
  assert.ok(existsSync(asset.candidateFor),"Missing legacy rollback/reference "+asset.candidateFor);
  const png=readFileSync(asset.sourceFile);
  assert.equal(png.subarray(0,8).toString("hex"),"89504e470d0a1a0a");
@@ -62,7 +66,7 @@ for(const asset of pilot.assets){
  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],asset.canvasSize);
  assert.equal(createHash("sha256").update(png).digest("hex"),asset.sourceSHA256);
  assert.equal(paths.get(asset.sourceFile)?.[1],asset.gitBlobSha);
- assert.equal(paths.get(asset.sourceFile)?.[9],"candidate-not-runtime");
+ assert.equal(paths.get(asset.sourceFile)?.[9],"integrated-candidate-qa-pending");
  const [x0,y0,x1,y1]=asset.visibleAlphaBoundsExclusive;
  assert.ok(x0>=0&&y0>=0&&x1>x0&&y1>y0&&x1<=asset.canvasSize[0]&&y1<=asset.canvasSize[1]);
  if(asset.footAnchor){assert.deepEqual(asset.footAnchor,[10,22]);assert.equal(y1,23);}
@@ -71,6 +75,16 @@ for(const species of ["padi","jagung"]){
  const stages=pilot.assets.filter(a=>a.ownerId===species).map(a=>a.variant).sort();
  assert.deepEqual(stages,["growth-stage-0","growth-stage-1","growth-stage-2","growth-stage-3"]);
 }
+const gallerySource=readFileSync("public/game/atlas/index.html","utf8");
+const atlasEntries=JSON.parse(gallerySource.match(/const entries=(.*?);\n/s)[1]);
+assert.equal(atlasEntries.length,377);
+assert.equal(atlasEntries.filter(e=>Array.isArray(e[2])).length,2);
+for(const asset of pilot.assets.filter(a=>a.footAnchor)){
+ const entry=atlasEntries.find(e=>e[0]==="Tanaman"&&e[1].toLowerCase()===asset.ownerId);
+ assert.equal(entry[2][Number(asset.variant.at(-1))],asset.runtimeFile.replace("public/game/atlas/",""));
+ assert.equal(entry[3],null);assert.equal(entry[4],null);
+}
+assert.ok(readFileSync("src/lib/game/yanzen-interior-art.ts","utf8").includes('locations/yanzen/v9/shed-front-trim.png'));
 const crops=db.rows.filter(r=>r[0].startsWith("game-assets/yz-farm-life/aset/tanaman/"));
 assert.equal(crops.length,196);
 assert.equal(new Set(crops.map(r=>r[1])).size,25,"shared plant sprites must be flagged, not falsely declared species-specific");

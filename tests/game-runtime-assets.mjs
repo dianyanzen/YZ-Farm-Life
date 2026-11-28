@@ -56,6 +56,9 @@ for(const [location,roads] of Object.entries(ROAD_PATHS)){
 for(const key of ["ground","surfaces","road","fence"])assert.ok(!(key in outdoorSources));
 assert.deepEqual([WORLD.width,WORLD.height,WORLD.tile],[32,16,20]);
 assert.doesNotMatch(readFileSync("src/lib/game/modular-outdoor.ts","utf8"),/roadTexture\(|ground-base\.png|jalan-utama\.png|pagar\.png|permukaan-empat-lokasi\.png/);
+assert.equal(yanzenInteriorAssets.shedFrontWall,"locations/yanzen/v9/shed-front-trim.png");
+assert.notEqual(createHash("sha256").update(readFileSync("public"+prefix+yanzenInteriorAssets.homeFrontWall)).digest("hex"),
+  createHash("sha256").update(readFileSync("public"+prefix+yanzenInteriorAssets.shedFrontWall)).digest("hex"));
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));
 for (const character of readJson("public/game/data/npc/index.json").characters) {
   urls.add(character.portraitUrl);

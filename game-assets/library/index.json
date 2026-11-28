@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "game-assets/catalog/asset-database.json",
-  "totalMedia": 3060,
+  "totalMedia": 3069,
   "uniqueContents": 1584,
-  "totalBytes": 169129629,
+  "totalBytes": 169132077,
   "categories": [
     {
       "id": "characters",
@@ -131,8 +131,8 @@
       "id": "plants",
       "label": "Tanaman dan komoditas",
       "description": "Sprite tahap tumbuh tanaman, tanaman prototipe",
-      "mediaCount": 796,
-      "bytes": 772793,
+      "mediaCount": 804,
+      "bytes": 774922,
       "sections": [
         {
           "id": "aset/tanaman",
@@ -144,6 +144,14 @@
         },
         {
           "id": "atlas/legacy-plant-sheets",
+          "count": 4
+        },
+        {
+          "id": "atlas/plants/jagung",
+          "count": 4
+        },
+        {
+          "id": "atlas/plants/padi",
           "count": 4
         },
         {
@@ -314,8 +322,8 @@
       "id": "buildings",
       "label": "Bangunan dan interior",
       "description": "Bangunan, rumah dan desain interior",
-      "mediaCount": 153,
-      "bytes": 16652007,
+      "mediaCount": 154,
+      "bytes": 16652326,
       "sections": [
         {
           "id": "locations/inggit/kebun",
@@ -376,6 +384,10 @@
         {
           "id": "locations/yanzen/v8",
           "count": 7
+        },
+        {
+          "id": "locations/yanzen/v9",
+          "count": 1
         },
         {
           "id": "masters/locations/yanzen/phase7",

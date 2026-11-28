@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "status": "candidate-not-runtime",
+  "status": "integrated-candidate-visual-runtime-qa-pending",
   "baseCommit": "ef61b3939cc78f90d8649e396179d6ff1024a12f",
   "worldGridPx": 20,
   "provenance": "Original project procedural pixel illustrations; one object and stage per file, no atlas or crop.",
-  "qa": "Local PNG decoding, alpha bounds and distinct Git blob checks only; Canvas/Phaser, visual owner review, collision and gameplay QA NOT RUN.",
+  "qa": "Existing individual RGBA master art, source and candidate runtime share identity and content. Candidate integration only; visual/gameplay QA pending.",
   "assets": [
     {
       "assetId": "phase7-padi-stage-0",
@@ -29,9 +29,12 @@
         22
       ],
       "candidateFor": "game-assets/yz-farm-life/aset/tanaman/padi.png",
-      "runtimeFile": null,
-      "consumers": [],
-      "status": "pending-visual-runtime-qa"
+      "runtimeFile": "public/game/atlas/plants/padi/stage-0.png",
+      "consumers": [
+        "Atlas Bandung reference gallery"
+      ],
+      "status": "integrated-candidate-visual-runtime-qa-pending",
+      "runtimeSHA256": "75c0af0ee3a85d0481544ad6d997a8e07a076fa58b0e5c247eedc45388028072"
     },
     {
       "assetId": "phase7-padi-stage-1",
@@ -56,9 +59,12 @@
         22
       ],
       "candidateFor": "game-assets/yz-farm-life/aset/tanaman/padi.png",
-      "runtimeFile": null,
-      "consumers": [],
-      "status": "pending-visual-runtime-qa"
+      "runtimeFile": "public/game/atlas/plants/padi/stage-1.png",
+      "consumers": [
+        "Atlas Bandung reference gallery"
+      ],
+      "status": "integrated-candidate-visual-runtime-qa-pending",
+      "runtimeSHA256": "95779dd07cdc24a987f8e16d68c2cc277477217ecdee23d743a3a609022fa4b8"
     },
     {
       "assetId": "phase7-padi-stage-2",
@@ -83,9 +89,12 @@
         22
       ],
       "candidateFor": "game-assets/yz-farm-life/aset/tanaman/padi.png",
-      "runtimeFile": null,
-      "consumers": [],
-      "status": "pending-visual-runtime-qa"
+      "runtimeFile": "public/game/atlas/plants/padi/stage-2.png",
+      "consumers": [
+        "Atlas Bandung reference gallery"
+      ],
+      "status": "integrated-candidate-visual-runtime-qa-pending",
+      "runtimeSHA256": "1465fe0471c1da861a87f456491c4a93ea61259a1007332aa5e88046dd5432c9"
     },
     {
       "assetId": "phase7-padi-stage-3",
@@ -110,9 +119,12 @@
         22
       ],
       "candidateFor": "game-assets/yz-farm-life/aset/tanaman/padi.png",
-      "runtimeFile": null,
-      "consumers": [],
-      "status": "pending-visual-runtime-qa"
+      "runtimeFile": "public/game/atlas/plants/padi/stage-3.png",
+      "consumers": [
+        "Atlas Bandung reference gallery"
+      ],
+      "status": "integrated-candidate-visual-runtime-qa-pending",
+      "runtimeSHA256": "47a0d3d0a35feaa2e795a7ceed2532d4b2760b091dd25191598fe8cb66f579c1"
     },
     {
       "assetId": "phase7-jagung-stage-0",
@@ -137,9 +149,12 @@
         22
       ],
       "candidateFor": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
-      "runtimeFile": null,
-      "consumers": [],
-      "status": "pending-visual-runtime-qa"
+      "runtimeFile": "public/game/atlas/plants/jagung/stage-0.png",
+      "consumers": [
+        "Atlas Bandung reference gallery"
+      ],
+      "status": "integrated-candidate-visual-runtime-qa-pending",
+      "runtimeSHA256": "67d336dd4b186b9fec3c469aa6a40152680abf746040c25df0d774841bed6a10"
     },
     {
       "assetId": "phase7-jagung-stage-1",
@@ -164,9 +179,12 @@
         22
       ],
       "candidateFor": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
-      "runtimeFile": null,
-      "consumers": [],
-      "status": "pending-visual-runtime-qa"
+      "runtimeFile": "public/game/atlas/plants/jagung/stage-1.png",
+      "consumers": [
+        "Atlas Bandung reference gallery"
+      ],
+      "status": "integrated-candidate-visual-runtime-qa-pending",
+      "runtimeSHA256": "3dba0644eae9035386b96420811d59c66895a5820526bb6b1017ba7d176aabd7"
     },
     {
       "assetId": "phase7-jagung-stage-2",
@@ -191,9 +209,12 @@
         22
       ],
       "candidateFor": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
-      "runtimeFile": null,
-      "consumers": [],
-      "status": "pending-visual-runtime-qa"
+      "runtimeFile": "public/game/atlas/plants/jagung/stage-2.png",
+      "consumers": [
+        "Atlas Bandung reference gallery"
+      ],
+      "status": "integrated-candidate-visual-runtime-qa-pending",
+      "runtimeSHA256": "6a8cff3fc4b7d0eb116755a2b57eec2b9eaa910790f20b2cbf8ea5f35b297e96"
     },
     {
       "assetId": "phase7-jagung-stage-3",
@@ -218,9 +239,12 @@
         22
       ],
       "candidateFor": "game-assets/yz-farm-life/aset/tanaman/jagung.png",
-      "runtimeFile": null,
-      "consumers": [],
-      "status": "pending-visual-runtime-qa"
+      "runtimeFile": "public/game/atlas/plants/jagung/stage-3.png",
+      "consumers": [
+        "Atlas Bandung reference gallery"
+      ],
+      "status": "integrated-candidate-visual-runtime-qa-pending",
+      "runtimeSHA256": "dac340b2d7fd2e4d3e6e7f910980fe21e5634c826af18dc27a4abe7663e5ee86"
     },
     {
       "assetId": "phase7-shed-front-trim",
@@ -242,9 +266,13 @@
       ],
       "footAnchor": null,
       "candidateFor": "public/game/assets/locations/yanzen/v7/shed-front-trim.png",
-      "runtimeFile": null,
-      "consumers": [],
-      "status": "pending-visual-runtime-qa"
+      "runtimeFile": "public/game/assets/locations/yanzen/v9/shed-front-trim.png",
+      "consumers": [
+        "Canvas modular shed interior",
+        "Phaser modular shed interior"
+      ],
+      "status": "integrated-candidate-visual-runtime-qa-pending",
+      "runtimeSHA256": "afb3f8de2e0e0d21ee27a39bd53103ef8232ac7dc47a0790740a35d0185db1b5"
     }
   ]
 }
