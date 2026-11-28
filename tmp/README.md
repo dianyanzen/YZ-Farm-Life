@@ -36,3 +36,5 @@ ZIP dan tujuh file hasil ekstrak batch tubuh telah diproses dan salinan transit 
 ## Checkpoint — A01 portrait upload
 
 11 portrait candidates stored under canonical master paths with original Git blob SHA preserved. Full binary SHA-256, PNG decode, dimensions, alpha and fidelity QA pending (connector cannot read >1 MB binary). This is candidate storage, not technical admission or runtime approval. Mapping and upload provenance: `game-assets/catalog/yanzen-identity-v2-batch-003.json`. Keep originals in Git history; only identical transit paths may be removed after destination verification. Do not use these masters as approved production references before QA.
+
+Destination metadata verification: all 11 source and destination blob SHAs and sizes matched at commit `c317c54703c51fe1f086c727c9a339a0ad471666`. Identical TMP transit copies removed, originals recoverable from upload commit `a04f405bf832e3729ba442e83a60973c54a5fec6`. Binary/visual QA remains pending. Inbox ready for next approved batch.
