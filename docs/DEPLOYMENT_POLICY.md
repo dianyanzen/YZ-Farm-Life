@@ -23,12 +23,12 @@ test -z "$(git status --porcelain)"
 sha="$(git rev-parse HEAD)"
 log="$(mktemp "${TMPDIR:-/tmp}/yz-qa-${sha:0:12}-XXXXXX.log")"
 {
-  printf 'QA SHA: %s\\n' "$sha"
+  printf 'QA SHA: %s\n' "$sha"
   node --version
   npm --version
   npm ci && npm run qa:release
 } 2>&1 | tee "$log"
-printf 'QA PASS: %s; log: %s\\n' "$sha" "$log"
+printf 'QA PASS: %s; log: %s\n' "$sha" "$log"
 ```
 
 Log disimpan di luar repository. Tinjau dan redaksi data sensitif sebelum membagikan bukti. Exit nonzero menghentikan gate; jangan mengulang tanpa diagnosis. `qa:check` tidak melakukan deploy, mutasi database live atau build produksi; `qa:release` menambahkan `next build` setelah typecheck dan test:game sudah berhasil, setara dengan bagian build pada `npm run build` tanpa mengulang keduanya. Jangan gunakan Vercel route pruning pada checkout kerja QA. Build Vercel khusus tetap mengikuti perintah dan guard rilis yang ada. Browser fixture bukan bukti login/save live. Jika Actions startup_failure dengan nol job, catat NOT RUN untuk hosted QA; gunakan bukti QA Server 7 yang lengkap untuk SHA sama, bukan mengabaikan gate. Periksa aturan branch protection/required checks sebelum integrasi; jangan menonaktifkan kontrol tersebut otomatis. Jangan pasang self-hosted runner berakses LAN/secret pada workflow PR tidak tepercaya.
