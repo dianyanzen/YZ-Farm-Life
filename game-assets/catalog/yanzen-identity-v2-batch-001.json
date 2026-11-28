@@ -18,10 +18,10 @@
     {
       "filename": "body-front.png",
       "path": "game-assets/masters/characters/A01/identity-v2/body-front.png",
-      "sha256": "096121da10b94de42a8872ff55bded5f78ec125404fe913be54ad6b1346c0cdc",
+      "sha256": "4e602b543e9a1d6a15e611e4cdbc6e14798c2f70729e50ae171dcb93d05d0615",
       "width": 1024,
       "height": 1536,
-      "bytes": 1681391,
+      "bytes": 1691705,
       "role": "body-reference",
       "status": "GENERATED_LOCAL_IMPORT_PENDING",
       "runtimeApproved": false
@@ -29,10 +29,10 @@
     {
       "filename": "body-left.png",
       "path": "game-assets/masters/characters/A01/identity-v2/body-left.png",
-      "sha256": "4893c96082fe035d2767d8031adebc5a62ae625d4014d0cb13dab03072aac1c1",
+      "sha256": "cf956cc204ebb77c01ecc37d1661bda59b438a257d873b84b83d2aff7f8e0284",
       "width": 1024,
       "height": 1536,
-      "bytes": 1384794,
+      "bytes": 1409174,
       "role": "body-reference",
       "status": "GENERATED_LOCAL_IMPORT_PENDING",
       "runtimeApproved": false
@@ -40,10 +40,10 @@
     {
       "filename": "body-right.png",
       "path": "game-assets/masters/characters/A01/identity-v2/body-right.png",
-      "sha256": "17d5cc161cf0cb19e1336f9339b2bb66ee4932c22a18eee7d3644ff35e749586",
+      "sha256": "b4813920d7b4e03acf620a1af237ec92bc4474666d3fcefc686bf82e38e2966b",
       "width": 1024,
       "height": 1536,
-      "bytes": 1346572,
+      "bytes": 1309691,
       "role": "body-reference",
       "status": "GENERATED_LOCAL_IMPORT_PENDING",
       "runtimeApproved": false
@@ -51,10 +51,10 @@
     {
       "filename": "body-back.png",
       "path": "game-assets/masters/characters/A01/identity-v2/body-back.png",
-      "sha256": "907b0da51a84e35575d4ffba35ea3487aafa19ba7f7c37dad32cce687b12cb53",
+      "sha256": "ec564a7e1304184139b0d412319aefb33c00216f6587d09763928c4063b09cc0",
       "width": 1024,
       "height": 1536,
-      "bytes": 1710640,
+      "bytes": 1755368,
       "role": "body-reference",
       "status": "GENERATED_LOCAL_IMPORT_PENDING",
       "runtimeApproved": false
@@ -75,6 +75,7 @@
     "Original portrait bytes preserved; no original personal photo included.",
     "Four full-body references require bag orientation and alpha review before use.",
     "Happy expression requires framing and fidelity review; no runtime export yet.",
-    "Combined generated boards rejected; no cutting."
+    "Combined generated boards rejected; no cutting.",
+    "2026-11-28: Owner selected latest four individual body candidates to replace earlier pending body references. Front and left profile are latest revisions; right and rear are the previous satchel-position corrections. Original binary PNGs verified locally (1024x1536 RGBA, SHA-256). Alpha edge artifacts and outfit detail continuity remain QA pending; no runtime approval. Combined turnaround outputs rejected. All four candidate paths returned 404 before this manifest-only update; no binary import is implied. Face and happy entries unchanged."
   ]
 }
