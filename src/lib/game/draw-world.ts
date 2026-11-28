@@ -5,7 +5,7 @@ import type { ToolUse } from "./field-engine";
 import {fishingGeometry,fishingPopupLabel,fishingPopupPosition,type FishingVisual} from "./fishing-visuals";
 import { Direction, GameState, isOutdoorLocation, isResidentHome, type ResidentHomeLocation, WORLD, facing, isFarm, HOME, SHED, npcHere, poultryStock, activeQuestProps, weatherForDay, type NpcPlacement } from "./model";
 import { waterRipples } from "./pasirluyu-areas";
-import {drawModularGround, drawIrrigationChannel, outdoorObjects, plotTextureFrame} from "./modular-outdoor";
+import {drawModularGround, drawIrrigationChannel, outdoorObjects, plotArtKeys} from "./modular-outdoor";
 import { YANZEN_MODULAR_INTERIORS_ENABLED, interiorOpacity, yanzenInteriorLayout } from "./yanzen-interior-art";
 
 const { height: H, tile: T } = WORLD;
@@ -26,7 +26,7 @@ function drawPerson(ctx: CanvasRenderingContext2D, tx: number, ty: number,
   box(ctx,x+5,y+3,11,3,hair);
   box(ctx,x+6,y+6,1,1,"#283c35");box(ctx,x+12,y+6,1,1,"#283c35");
 }
-export type WorldArt = Partial<Record<ResidentHomeLocation,HTMLImageElement>> & { people?: HTMLImageElement; gaits?: HTMLImageElement; turns?: HTMLImageElement; cucumber?: HTMLImageElement; effects?: HTMLImageElement;
+export type WorldArt = Partial<Record<ResidentHomeLocation,HTMLImageElement>> & { people?: HTMLImageElement; gaits?: HTMLImageElement; turns?: HTMLImageElement; effects?: HTMLImageElement;
   outdoor?: Record<string,HTMLImageElement>;
   activityAssets?: Record<string,HTMLImageElement>;
   roomAssets?: Record<string, HTMLImageElement>;
@@ -187,19 +187,13 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
     const px=x*T, py=y*T;
     const plot=byTile.get(x+","+y);
     if(!plot)continue;
-    const soil = art.outdoor?.[plot.watered?"plot-wet":"plot-dry"];
-    const tile = plotTextureFrame(x,y,plot.watered,plot.stage);
-    const legacySoil = art.outdoor?.petak;
+    const keys=plotArtKeys(x,y,plot.watered,plot.stage);
+    const soil=art.outdoor?.[keys.soil];
     if (soil) ctx.drawImage(soil,px,py,T,T);
-    else if (legacySoil) ctx.drawImage(legacySoil,(tile%8)*T,Math.floor(tile/8)*T,T,T,px,py,T,T);
     else box(ctx,px,py,T,T,plot.watered?"#927256":"#b48b61");
-    const stageId=Math.min(3,plot.stage);
-    const variant=(x+2*y)%3===0?"-alt":"";
-    const cropStage=art.outdoor?.["cucumber-stage-"+stageId+variant] ?? art.outdoor?.["cucumber-stage-"+stageId];
+    const cropStage=keys.crops.map(key=>art.outdoor?.[key]).find(Boolean);
     if(plot.stage>=0 && cropStage) {
       ctx.drawImage(cropStage,px+2,py+1,16,18);
-    } else if(plot.stage>=0 && art.cucumber){
-      ctx.drawImage(art.cucumber,plot.stage*16,0,16,16,px+2,py+2,16,16);
     } else if(plot.stage>=0){
       const height=5+plot.stage*3;
       box(ctx,px+9,py+16-height,2,height,"#347346");

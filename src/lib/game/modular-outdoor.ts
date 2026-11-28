@@ -48,7 +48,6 @@ export const outdoorSources: Record<string,string> = {
   surfaces: kit + "permukaan-empat-lokasi.png",
   road: kit + "jalan-utama.png",
   fence: kit + "pagar.png",
-  petak: kit + "petak.png",
   ...Object.fromEntries([0,1,2].flatMap(stage => ["","-alt"].map(variant =>
     ["cucumber-stage-"+stage+variant,kit+"kebun/cucumber-stage-"+stage+variant+"-runtime.png"]))),
   "cucumber-stage-3":kit+"kebun/cucumber-ripe.png",
@@ -272,8 +271,12 @@ props.sungai.push(
 for(const location of Object.keys(props) as OutdoorLocation[])props[location].push(...sharedBorderProps(location));
 // Quest-specific art is drawn only while its owner's request is active; see activeQuestProps().
 
-export function plotTextureFrame(x:number,y:number,watered:boolean,stage:number) {
-  return (watered?12:0)+(stage===0?6:3)+((x+2*y)%3);
+/** Select independently authored soil and crop images. Never select a sheet frame. */
+export function plotArtKeys(x:number,y:number,watered:boolean,stage:number) {
+  const soil=watered?"plot-wet":"plot-dry";
+  if(stage<0)return {soil,crops:[] as string[]};
+  const base="cucumber-stage-"+Math.min(3,stage);
+  return {soil,crops:(x+2*y)%3===0?[base+"-alt",base]:[base]};
 }
 
 export function outdoorObjects(location:OutdoorLocation,minutes:number,sluiceOpen=false,eggsReady=false): Placement[] {
