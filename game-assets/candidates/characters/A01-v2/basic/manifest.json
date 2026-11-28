@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "generator": "scripts/game-assets/a01-pipeline/render.py",
+  "status": "ISOLATED_VISUAL_CANDIDATE",
+  "canvasSize": [
+    24,
+    32
+  ],
+  "footAnchor": [
+    12,
+    30
+  ],
+  "palette": {
+    "ink": "#251e28",
+    "ink_soft": "#39303a",
+    "hair": "#201d27",
+    "hair_lit": "#49404f",
+    "skin_shadow": "#b96645",
+    "skin": "#e99a68",
+    "skin_light": "#ffc28a",
+    "shirt_shadow": "#b59a70",
+    "shirt": "#e9d4aa",
+    "shirt_light": "#fff0ce",
+    "navy_shadow": "#252947",
+    "navy": "#39436b",
+    "navy_light": "#535c82",
+    "brass": "#d4a44e",
+    "brown_dark": "#513429",
+    "brown": "#80533c",
+    "brown_light": "#a36d4b",
+    "boot": "#55372f",
+    "boot_light": "#9c6952",
+    "white": "#fff3d7",
+    "eye": "#55372e"
+  },
+  "referenceMasterAudit": [
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/body-back.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        49,
+        1,
+        1005,
+        1524
+      ],
+      "sha256": "ec564a7e1304184139b0d412319aefb33c00216f6587d09763928c4063b09cc0",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/body-front.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        988,
+        1525
+      ],
+      "sha256": "4e602b543e9a1d6a15e611e4cdbc6e14798c2f70729e50ae171dcb93d05d0615",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/body-left.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        81,
+        0,
+        968,
+        1521
+      ],
+      "sha256": "cf956cc204ebb77c01ecc37d1661bda59b438a257d873b84b83d2aff7f8e0284",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/body-right.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        155,
+        0,
+        930,
+        1521
+      ],
+      "sha256": "b4813920d7b4e03acf620a1af237ec92bc4474666d3fcefc686bf82e38e2966b",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/expressions/annoyed.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "03fd7c17db97b8288ae067e614cc534f57d9856ee03f812010b6821530e80f39",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/expressions/happy.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "ef83d33f5f280182b377603805b4f8f5e5fc216765c6ab700d1a210129794d3e",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/expressions/laughing.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "6462c39e180a3cbaadb2c4b94515f446f893a2b9cce3a2679d10326c3615a96b",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/expressions/neutral.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "3de5eeca76a7f49048896f4c4dd8354b7611111eeb0022701a638c02f64dca74",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/expressions/sad.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "8940c6056adb16311414369064595a78eb2fb3cc52e5a16f910ab9c4a5e7d309",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/expressions/shy.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "03d557b253b2768674e2d65bbe7a96b81239285a42afdcd5b4e012b2d16522d7",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/expressions/surprised.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "fbb5e55c6898d257e52f093d3026c54d51ec7131cecc9cfc4fc80fd9e62615db",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/expressions/worried.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "931e7eb1a6465b374242920a2c4c8cf8316c546a6203edcd30c1eb27853dc55e",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/phone.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        49,
+        0,
+        1214,
+        1254
+      ],
+      "sha256": "7b971fb08d0ca286d7d593c1e5f987b1b34b49ea6c9fc54297974dce0a6b67c4",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/portrait-front.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sha256": "9afd67ce137ea99172c0280bf9218e2ac3219c4172b7d125e16d8024b65fdf0c",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    },
+    {
+      "path": "game-assets/masters/characters/A01/identity-v2/profession.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        27,
+        0,
+        1218,
+        1254
+      ],
+      "sha256": "6f0177e8cc9b8258e490094f198b9e7382e4f835611497406b9a5d9324f9123f",
+      "visualQA": "NOT_PERFORMED_BY_RENDERER"
+    }
+  ],
+  "frames": [
+    {
+      "assetId": "motion:A01/basic/down/frame-01",
+      "ownerId": "A01",
+      "sourceFile": "game-assets/candidates/characters/A01-v2/basic/down/frame-01.png",
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/down/frame-01.png",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "alphaBounds": [
+        3,
+        1,
+        21,
+        30
+      ],
+      "visibleHeight": 29,
+      "paletteColorCount": 20,
+      "transparentCorners": true,
+      "sha256": "47849dcfda5b11fd0b59ca4c1ad859f10143e68934b415abfa30a7cdf6c0be6d",
+      "qaStatus": "TECHNICAL_CANDIDATE_VISUAL_REVIEW_REQUIRED",
+      "runtimeApproval": false,
+      "provenance": "Deterministic hand-authored Pillow pixel geometry; no master pixels copied or cropped."
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-01",
+      "ownerId": "A01",
+      "sourceFile": "game-assets/candidates/characters/A01-v2/basic/left/frame-01.png",
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/left/frame-01.png",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "alphaBounds": [
+        6,
+        1,
+        18,
+        30
+      ],
+      "visibleHeight": 29,
+      "paletteColorCount": 18,
+      "transparentCorners": true,
+      "sha256": "0858913b7077e35d8f38d2af186082f7b82f65cbc46114903cd09be0d399005d",
+      "qaStatus": "TECHNICAL_CANDIDATE_VISUAL_REVIEW_REQUIRED",
+      "runtimeApproval": false,
+      "provenance": "Deterministic hand-authored Pillow pixel geometry; no master pixels copied or cropped."
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-01",
+      "ownerId": "A01",
+      "sourceFile": "game-assets/candidates/characters/A01-v2/basic/right/frame-01.png",
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/right/frame-01.png",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "alphaBounds": [
+        6,
+        1,
+        18,
+        30
+      ],
+      "visibleHeight": 29,
+      "paletteColorCount": 18,
+      "transparentCorners": true,
+      "sha256": "badf76937d7753c7633c5f8dd8c9151259a111dd59f7c3b99df72d6bb9cbf491",
+      "qaStatus": "TECHNICAL_CANDIDATE_VISUAL_REVIEW_REQUIRED",
+      "runtimeApproval": false,
+      "provenance": "Deterministic hand-authored Pillow pixel geometry; no master pixels copied or cropped."
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-01",
+      "ownerId": "A01",
+      "sourceFile": "game-assets/candidates/characters/A01-v2/basic/up/frame-01.png",
+      "runtimeFile": "public/game/assets/characters/motion/A01/basic/up/frame-01.png",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "alphaBounds": [
+        3,
+        1,
+        21,
+        30
+      ],
+      "visibleHeight": 29,
+      "paletteColorCount": 14,
+      "transparentCorners": true,
+      "sha256": "ed8e5881ef50cfe434ba970e2de77799d5300a3a8c73997b840bf2122eba8817",
+      "qaStatus": "TECHNICAL_CANDIDATE_VISUAL_REVIEW_REQUIRED",
+      "runtimeApproval": false,
+      "provenance": "Deterministic hand-authored Pillow pixel geometry; no master pixels copied or cropped."
+    }
+  ]
+}

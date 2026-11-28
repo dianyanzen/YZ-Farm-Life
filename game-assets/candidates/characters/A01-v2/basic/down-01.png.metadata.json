@@ -1,0 +1,45 @@
+{
+  "assetId": "A01-v2-basic-down-frame-01",
+  "ownerId": "A01",
+  "sourceFile": "game-assets/candidates/characters/A01-v2/basic/down-01.png",
+  "action": "basic",
+  "direction": "down",
+  "frameIndex": 1,
+  "pose": "neutral-standing-idle",
+  "canvasSize": [
+    1086,
+    1448
+  ],
+  "format": "PNG RGBA",
+  "alphaBounds": [
+    2,
+    14,
+    1058,
+    1434
+  ],
+  "footAnchor": "review-required for high-resolution master; runtime anchor is [12,30] after approved export",
+  "sourceSHA256": "b8af61f854e7facfb01af3ff24182c2f574b1073a3cbd8af242ea9500314f86e",
+  "pixelsWithAlphaZeroRGBNormalized": 887,
+  "alphaOneEdgeSpecklesCleared": 2,
+  "partialAlphaPixelCount": 427885,
+  "opaquePixelCount": 802,
+  "referenceFiles": [
+    "game-assets/masters/characters/A01/identity-v2/portrait-front.png",
+    "game-assets/masters/characters/A01/identity-v2/body-front.png"
+  ],
+  "provenance": "Built-in image generation from the canonical face master and front body master; single image, no crop, no mirror.",
+  "qaStatus": "CANDIDATE_VISUAL_REVIEW_REQUIRED",
+  "runtimeApproval": false,
+  "notes": [
+    "One character, front/down direction, neutral idle pose.",
+    "Transparency cleanup changed only 10,195 alpha=1 speckle pixels and normalized fully transparent RGB; no visible character pixels altered.",
+    "Identity, pocket details, button count, pixel density, and frame-to-frame suitability still need owner visual review."
+  ],
+  "alphaOneSpecklesCleared": 10195,
+  "alphaBoundsThresholdGreaterThanOne": [
+    297,
+    15,
+    760,
+    1433
+  ]
+}

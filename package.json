@@ -61,6 +61,8 @@
     "qa:release": "npm run assets:atomic:strict && npm run assets:motion:strict && npm run assets:fidelity:strict && npm run test:game:asset-preservation && npm run test:game:studio && npm run test:game:terrain && npm run qa:check && next build",
     "assets:motion:audit": "node scripts/game-assets/audit-motion-frames.mjs",
     "assets:motion:strict": "node scripts/game-assets/audit-motion-frames.mjs --strict",
+    "assets:a01:pilot": "python scripts/game-assets/a01-pipeline/render.py",
+    "assets:a01:pilot:check": "python scripts/game-assets/a01-pipeline/render.py --check",
     "test:game:motion": "node tests/game-motion-frame-contract.mjs",
     "test:game:save-api": "node tests/game-save-api-guards.mjs",
     "test:game:editor-api": "node tests/game-editor-api-guards.mjs",

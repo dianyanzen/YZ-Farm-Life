@@ -148,7 +148,8 @@ try {
  await broken.getByRole("button",{name:/Warga$/}).click();
  await broken.getByRole("searchbox",{name:"Cari nama atau pekerjaan"}).fill(sample[0].name);
  await broken.locator('[data-character-card="'+sample[0].id+'"]').click();
- await broken.getByText(displayName(sample[0].name),{exact:true}).waitFor();
+ const brokenDetail=broken.locator('[data-character-detail="'+sample[0].id+'"]');
+ await brokenDetail.locator('.yzg-wargapedia-chapters details').first().waitFor();
  assert.ok(await broken.locator('.yzg-wargapedia-chapters details').count()>=1,"missing portrait cannot hide story");
 
  assert.deepEqual(failures,[]);
