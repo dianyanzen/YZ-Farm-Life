@@ -12,7 +12,7 @@
       1254
     ],
     "format": "RGBA PNG",
-    "storageStatus": "CHAT_ATTACHMENT_NOT_YET_IMPORTED",
+    "storageStatus": "LOCAL_EXACT_BYTES_AVAILABLE_IMPORT_PENDING",
     "containsOriginalPrivatePhoto": false
   },
   "scope": {
@@ -4337,7 +4337,7 @@
       "proposedSourceFile": "game-assets/masters/characters/A01/identity-v2/expressions/happy.png",
       "proposedRuntimeFile": "public/game/assets/portraits/A01/identity-v2/happy.png",
       "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "NOT_STARTED"
+      "status": "GENERATED_LOCAL_IMPORT_PENDING"
     },
     {
       "assetId": "A01-v2-expression-sad",
@@ -4576,5 +4576,6 @@
       "storageStage": "public-candidate",
       "decision": "PRESERVE_LEGACY_UNTIL_CONSUMERS_VERIFIED"
     }
-  ]
+  ],
+  "candidateMasterBatch": "game-assets/catalog/yanzen-identity-v2-batch-001.json"
 }
