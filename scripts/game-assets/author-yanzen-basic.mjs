@@ -6,10 +6,12 @@ import { expectedMotionSlots } from "./motion-frame-contract.mjs";
 
 // Original pixel drawing. Each PNG is painted onto its own transparent canvas.
 const slots = expectedMotionSlots().filter(slot => slot.ownerId === "legacy:A01" && slot.action === "basic");
+const reviseProfiles = process.argv.includes("--revise-profiles");
 const browser = await chromium.launch({ executablePath: await browserPath() });
 try {
   const page = await browser.newPage();
   for (const slot of slots) {
+    if (reviseProfiles && !["left", "right"].includes(slot.direction)) continue;
     const encoded = await page.evaluate(({ direction, frameIndex }) => {
       const canvas = document.createElement("canvas");
       canvas.width = 24;
@@ -37,10 +39,21 @@ try {
         rect("J",x+1,y,width-2);
       }
       function leg(x, lift, color, dx = 0) {
-        rect("k",x,22,5,5-lift);
-        rect(color,x+1,23,3,3-lift);
-        rect("k",x+dx,25-lift,4,4);
-        rect("B",x+dx+1,25-lift,2,2);
+        if (!side) {
+          rect("k",x,22,5,5-lift);
+          rect(color,x+1,23,3,3-lift);
+          rect("k",x+dx,25-lift,4,4);
+          rect("B",x+dx+1,25-lift,2,2);
+          shoe(x+dx,28-lift,4);
+          return;
+        }
+        const knee = Math.trunc(dx / 2);
+        rect("k",x,22,5,3);
+        rect(color,x+1,23,3,2);
+        rect("k",x+knee,24-lift,5,3);
+        rect(color,x+knee+1,25-lift,3,2);
+        rect("k",x+dx,26-lift,4,3);
+        rect(color,x+dx+1,26-lift,2,2);
         shoe(x+dx-(side?1:0),28-lift,side?5:4);
       }
       if (side) {
@@ -70,7 +83,17 @@ try {
         rect("l",9,16,5);
         rect("b",10,17,3,4);
       }
-      if (side) arm(9+step*2,16+step,true);
+      if (side) {
+        const elbow = 9 + step;
+        const hand = 9 + step * 3;
+        rect("k",9,16,4,4);
+        rect("B",10,17,2,3);
+        rect("k",elbow,19,4,3);
+        rect("l",elbow+1,19,2,2);
+        rect("k",hand,21-Math.abs(step),4,4);
+        rect("t",hand+1,22-Math.abs(step),2,2);
+        rect("S",hand+1,22-Math.abs(step),1);
+      }
       else arm(15,15+(back?step:-step),false);
 
       const crown = [
@@ -93,7 +116,7 @@ try {
     const bytes = Buffer.from(encoded, "base64");
     for (const path of [slot.sourceFile, slot.runtimeFile]) {
       await mkdir(dirname(path), { recursive: true });
-      await writeFile(path, bytes, { flag: "wx" });
+      await writeFile(path, bytes, { flag: reviseProfiles ? "w" : "wx" });
     }
   }
 } finally {

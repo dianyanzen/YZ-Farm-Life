@@ -28,6 +28,22 @@ try {
   if (process.env.FARM_STUDIO_SCREENSHOT) {
     await page.locator("#scaleCanvas").screenshot({ path: process.env.FARM_STUDIO_SCREENSHOT });
   }
+  await page.locator("#scaleComparison").uncheck();
+  for (const direction of ["down", "left", "right", "up"]) {
+    await page.locator("#sequence").selectOption("legacy:A01 / basic / " + direction);
+    const rendered = new Set();
+    for (const index of [0, 1, 2]) {
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector("#frame");
+        const pixels = canvas.getContext("2d").getImageData(24, 4, 48, 44).data;
+        return pixels.some((value, offset) => offset % 4 === 3 && value === 255);
+      }, null, { timeout: 10000 });
+      assert.match(await page.locator("#motion").innerText(), new RegExp("frame-0" + index));
+      rendered.add(await page.locator("#frame").evaluate(canvas => canvas.toDataURL()));
+      if (index < 2) await page.locator("#step").click();
+    }
+    assert.equal(rendered.size, 3, direction + " must render three distinct poses");
+  }
   await page.locator("#sequence").selectOption("legacy:A01 / walk / down");
   assert.match(await page.locator("#motion").innerText(), /File belum tersedia/);
   assert.equal((await page.request.get(base + "/png/%2e%2e%2fpackage.json")).status(), 404);

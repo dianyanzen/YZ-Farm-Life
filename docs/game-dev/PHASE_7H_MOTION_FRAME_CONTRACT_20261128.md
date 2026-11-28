@@ -2,6 +2,8 @@
 
 ## Yanzen basic production checkpoint
 
+Profile revision: inspected all twelve candidate PNGs, then repainted six left/right frames with connected knee silhouettes and articulated forearm counter-swing. The browser regression renders all three poses in each of the four directions and checks distinct canvas output. The standalone review ledger records twelve inspected master hashes. This review does not approve the sequence as a golden reference. Gameplay timing, transitions and dual-renderer QA remain open, so the registry still marks the frames as inactive candidates.
+
 Authored twelve individual A01 PNGs across down, left, right and up with left-step, neutral and right-step poses. The production script paints each transparent 24×32 canvas independently. The old stage1 PNG was inspected as a visual reference. The twelve candidate PNGs were inspected individually and the browser Scale Laboratory rendered the candidate beside the shed trim at 2× world scale with a 20 px grid, visible bounds and foot anchor.
 
 Admission passed for all twelve master/runtime pairs with zero invalid or pixel-duplicate frames. The twelve same-owner master/runtime blob pairs are intentional. Missing slots fell from 144 to 132. The candidate manifest records ownership, path, hash and bounds. Runtime activation, animation visual sign-off, transition parity, footprint and hotspot overlays remain pending. In particular, profile steps need a dedicated playback review for stride and arm swing before switching either renderer. The legacy actor sheet remains the runtime consumer.
