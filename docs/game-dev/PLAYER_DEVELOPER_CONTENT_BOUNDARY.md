@@ -55,3 +55,7 @@ Mode pemain memakai presenter `wargaPlayerView`; mode developer menampilkan 12 s
 - Audit penulisan 248 dossier per kelompok profesi dan kelompok ilustrasi. Generator sebelumnya masih menyisakan frasa yang terlalu mirip; hanya pakai bagian yang lolos review untuk layar pemain.
 - Linter di `scripts/game-narrative/audit-game-copy.mjs` menangkap regresi **yang dapat diprogram**; inspeksi editorial manusia dan uji browser tetap wajib.
 - Jika informasi benar-benar privat, pindahkan dari `public/` ke penyimpanan server terotorisasi; menyembunyikan satu field di React bukan kontrol akses.
+
+
+## Pengecualian pemilik — public world map `/maps` (29 November 2026)
+Halaman peta promosi publik boleh menampilkan rencana ekspansi atlas yang sudah dikurasi, dengan Coming Soon dan penjelasan bahwa rencana dapat berubah. Ini pengecualian khusus peta web publik, bukan izin membuka zona dalam gameplay, menampilkan catatan QA, data NPC privat, kredensial, data pemain, atau editor. Gunakan allowlist field publik dan snapshot ber-versi; jangan menyajikan dump registry penelitian. Lihat `PUBLIC_WORLD_MAP_STANDARD.md`.

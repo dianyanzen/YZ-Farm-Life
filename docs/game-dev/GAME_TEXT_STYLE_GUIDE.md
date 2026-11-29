@@ -44,3 +44,6 @@
 - Misi: tokoh menyampaikan apa yang ia butuhkan; tombol pilihan, catatan, dan tujuan teknis berada di UI yang sesuai.
 
 **Batas:** Audit ini harus berulang saat ada konten baru. Belum seluruh prosa generasi massal Character Bible menjadi kalimat yang disetujui penulis; jangan memasukkannya ke layar pemain dengan loop `Object.entries`.
+
+
+**Pengecualian peta web publik `/maps` (keputusan pemilik 29 November 2026):** daftar rencana ekspansi boleh ditampilkan sebagai teaser dengan label Coming Soon, bukan akses nyata atau janji tanggal rilis. Aturan peta/plang di dalam gameplay tetap berlaku. Gunakan bahasa pemain, bukan jargon QA/GIS.
