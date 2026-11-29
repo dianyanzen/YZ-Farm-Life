@@ -1462,7 +1462,9 @@
   ],
   "water_reference": {
     "id": "RIVER_CIKAPUNDUNG",
-    "status": "CONCEPTUAL_NOT_GIS_VERIFIED",
+    "status": "OWNER_DEFINED_STORY_ADAPTATION_NOT_REAL_GEOGRAPHY",
+    "owner_defined_core_slots": ["PSL-02", "WAT-01", "PSL-04"],
+    "provisional_extension_slots": ["ANC-05", "MGR-01"],
     "proposed_continuity": [
       "ANC-05",
       "PSL-02",
