@@ -73,7 +73,8 @@
     "assets:ownership:audit": "node scripts/game-assets/audit-asset-ownership.mjs",
     "test:game:asset-preservation": "node tests/game-asset-preservation.mjs",
     "assets:fidelity:audit": "node scripts/game-assets/audit-asset-fidelity.mjs",
-    "assets:fidelity:strict": "node scripts/game-assets/audit-asset-fidelity.mjs --strict"
+    "assets:fidelity:strict": "node scripts/game-assets/audit-asset-fidelity.mjs --strict",
+    "assets:motion:qa-preflight": "node scripts/game-assets/audit-atomic-motion-qa.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.7.0",

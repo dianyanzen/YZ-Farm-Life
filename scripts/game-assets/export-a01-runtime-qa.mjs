@@ -70,7 +70,7 @@ async function exportImage(key, path, expected, size, anchor) {
   if (anchor && !reclining && !item && Math.abs(visibleBottom - anchor[1]) > 1) throw new Error(`Foot contact mismatch: ${key}`);
   const png = await sharp(pixels, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
   await writeFile(`${output}/${key}.png`, png);
-  records.push({ key, path, sha256: hash, size, anchor: targetContact, scale, visibleBottom,
+  records.push({ key, path, sha256: hash, qaExportSHA256: createHash("sha256").update(png).digest("hex"), size, anchor: targetContact, scale, visibleBottom,
     contactKind: item ? "held-item-grip" : reclining ? "mattress" : key.startsWith("sit-") ? "uncalibrated-sitting" : anchor ? "standing-baseline" : null,
     sourceContact: targetContact ? sourceContact : null, sourceBounds: [minX, minY, maxX, maxY] });
 }
