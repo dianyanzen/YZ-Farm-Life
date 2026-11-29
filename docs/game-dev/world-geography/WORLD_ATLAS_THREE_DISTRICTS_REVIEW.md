@@ -1,6 +1,6 @@
 # Grand World Atlas — Three Districts Research Review
 
-**Status: PARTIAL; candidate only.** Source polygons: Bandung Geodata WFS `geonode:administrasi_ar_5k` (technical verification 2025; portal published 2026-07-14). Raw polygons remain in external cache because GeoNode metadata says license `not_specified`. OSM features are © OpenStreetMap contributors, ODbL 1.0. None of the candidate slots or edges is activated in the game.
+**Status: PARTIAL geographic validation; Compact World selected by owner.** GLOBAL_600X300M is the only active planning scenario (111 cells, 179 edges); other scenarios remain historical comparisons. Scale selection does not certify all geographic ownership or crossings. See [scale policy](../world-atlas-scale-policy.json). Source polygons: Bandung Geodata WFS `geonode:administrasi_ar_5k` (technical verification 2025; portal published 2026-07-14). Raw polygons remain in external cache because GeoNode metadata says license `not_specified`. OSM features are © OpenStreetMap contributors, ODbL 1.0. None of the candidate slots or edges is activated in the game.
 
 ## Geographic coverage
 
