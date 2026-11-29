@@ -6,13 +6,15 @@ import { dirname, resolve, sep } from "node:path";
 import { inflateSync } from "node:zlib";
 
 const plan = JSON.parse(readFileSync("game-assets/catalog/yanzen-identity-v2-plan.json", "utf8"));
+const consumablesPlan = JSON.parse(readFileSync("game-assets/catalog/yanzen-a01-consumables-plan.json", "utf8"));
 const [assetId, inputPath] = process.argv.slice(2);
 if (!assetId || !inputPath) {
   console.error("Usage: node scripts/game-assets/stage-a01-frame.mjs <assetId> <individual.png>");
   process.exit(2);
 }
-const entry = plan.entries.find(item => item.assetId === assetId && ["motion", "activity-body"].includes(item.category));
-if (!entry) throw new Error("Asset ID is not an A01 motion/activity-body entry in the production plan");
+const entry = plan.entries.find(item => item.assetId === assetId && ["motion", "activity-body"].includes(item.category))
+  ?? consumablesPlan.entries.find(item => item.assetId === assetId && item.category === "consumption-item-state");
+if (!entry) throw new Error("Asset ID is not an A01 individual artwork entry in the production plans");
 const input = resolve(inputPath), tmpRoot = resolve("tmp") + sep;
 if (!input.startsWith(tmpRoot)) throw new Error("Input PNG must be supplied from the repository tmp/ handoff folder");
 if (!existsSync(input) || lstatSync(input).isSymbolicLink()) throw new Error("Input is missing or is a symlink");
@@ -79,9 +81,9 @@ if (!absoluteTarget.startsWith(resolve("game-assets/candidates") + sep)) throw n
 mkdirSync(dirname(absoluteTarget), { recursive: true });
 writeFileSync(absoluteTarget, bytes, { flag: "wx" });
 intake.candidates.push({ assetId, category: entry.category, action: entry.action, direction: entry.direction,
-  frameIndex: entry.frameIndex, attempt, sourcePath: candidatePath, sha256: sha256(bytes), gitBlobSha: createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex"),
+  frameIndex: entry.frameIndex, itemId: entry.itemId, state: entry.state, attempt, sourcePath: candidatePath, sha256: sha256(bytes), gitBlobSha: createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex"),
   sourceCanvasSize: [width,height], sourceAlphaBounds: [minX,minY,maxX+1,maxY+1],
-  targetCanvasSize: entry.canvasSize, footAnchor: entry.footAnchor, status: "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+  targetCanvasSize: entry.canvasSize, footAnchor: entry.footAnchor, attachmentAnchor: entry.attachmentAnchor, status: "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
   runtimeApproved: false, stagedAt: new Date().toISOString() });
 writeFileSync(intakePath, JSON.stringify(intake, null, 2) + "\n", "utf8");
 console.log(JSON.stringify({ assetId, path: candidatePath, sha256: sha256(bytes), canvasSize: entry.canvasSize,
