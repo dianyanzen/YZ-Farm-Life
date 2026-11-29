@@ -315,7 +315,7 @@
     "geography_status": "PROVISIONAL_HISTORICAL_COMPARATOR",
     "distance_mae_target_km": 1,
     "district_adjacency_recall_target": 0.95,
-    "roads_deferred": true,
+    "roads_deferred": false,
     "owner_review": false,
     "hydrology": {
       "revision": "3.2",
@@ -370,6 +370,22 @@
         "east_west_axis": "height"
       },
       "no_runtime_resize": true
+    },
+    "roads": {
+      "revision": "1",
+      "status": "PLANNING_CANDIDATE",
+      "main_real_inspired": true,
+      "local_fictional_deferred": true,
+      "local_final_coverage": 1142,
+      "geometry": "NORMALIZED_CURVED_OFF_CENTER_PORTS",
+      "runtime_scene_px": [
+        640,
+        320
+      ],
+      "pasirluyu_scene_adaptation": "AUTHORIZED_DESIGN_RUNTIME_QA_REQUIRED",
+      "preserve_grid_and_legacy_edges": true,
+      "hydrology_geometry_overlay": "CURVED_OFF_CENTER_PRESERVE_TOPOLOGY_AND_LOCKED_PORTS",
+      "deploy": false
     }
   }
 }
