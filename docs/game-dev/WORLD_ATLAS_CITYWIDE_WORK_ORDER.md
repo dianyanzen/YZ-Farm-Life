@@ -1,5 +1,7 @@
 # Unified Bandung World Atlas V2 — Work Order Codex
 
+**Mandat terbaru — Grid First (29 November 2026):** produksi seluruh kotak 30 kecamatan/151 kelurahan secara bertahap, tiga kecamatan per batch, kuota luas kelurahan dahulu, grid padat dan QA topologi/kuota kemudian. Tunda jaringan jalan, jembatan, crossing, transportasi, landmark dan port jalan hingga grid citywide selesai/review; jangan jadikan gate batch grid. Pertahankan 72 edge V1 existing tanpa perubahan; simpan rancangan sungai Batch 01 sebagai referensi dan perluas/validasi hidrologi setelah fondasi grid selesai, sebelum desain jalan. Empat grid utama dan 52 V1 tetap terkunci; izin Pasirluyu reserved tetap berlaku. Batch 02: Bojongloa Kidul 43, Buahbatu 54, Bandung Wetan 23; target kumulatif 9 kecamatan/49 kelurahan/308 kotak. Tidak deploy. Aturan ini mengatasi urutan pekerjaan sebelumnya.
+
 **Addendum pemilik — Pasirluyu (29 November 2026):** Pasirluyu boleh memperoleh slot RESERVED tambahan bila membantu desain; empat grid utama PSL-01 Pasar, PSL-02 Kebun, PSL-03 Gang, PSL-04 Bantaran serta koordinat/scene/portal aktif tidak boleh berubah. Tetap lindungi 52 V1/72 edge sesuai aturan yang belum dicabut. Jika penambahan memerlukan perubahan V1 lain, ajukan opsi eksplisit, jangan pindah diam-diam. Kuota 188 tetap baseline; setiap perubahan kuota dicatat dan diuji, bukan penambahan paksa.
 
 ## MANDAT PEMILIK TERBARU — Open Frontier & Batch 01 (29 November 2026)
