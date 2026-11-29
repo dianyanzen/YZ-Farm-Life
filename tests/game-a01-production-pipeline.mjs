@@ -28,3 +28,17 @@ const outsideTmp=spawnSync(process.execPath,["scripts/game-assets/stage-a01-fram
 assert.notEqual(outsideTmp.status,0,"stager rejects sources outside tmp/");
 assert.match(outsideTmp.stderr,/tmp\/ handoff folder/);
 console.log("A01 queue: 185 active body/motion slots, 20 superseded consumption bodies, 12 independent item states; rejected candidates remain isolated: PASS");
+
+// Candidate hashes must remain bound to the selected artwork, not the old runtime.
+const pending = intake.candidates.filter(x=>x.status==="INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING");
+assert.equal(new Set(pending.map(x=>x.assetId)).size,pending.length);
+const pendingById = new Map(pending.map(x=>[x.assetId,x]));
+for (const entry of [...plan.entries,...items.entries]) {
+ const candidate=pendingById.get(entry.assetId);
+ if (!candidate) continue;
+ assert.equal(entry.candidatePath,candidate.sourcePath,entry.assetId);
+ assert.equal(entry.candidateSHA256,candidate.sha256,entry.assetId);
+ assert.equal(entry.sourceSHA256,candidate.sha256,entry.assetId);
+ assert.equal(entry.runtimeApproved,false,entry.assetId);
+ assert.equal(entry.runtimeSHA256,undefined,entry.assetId+" must not claim a promoted runtime hash");
+}

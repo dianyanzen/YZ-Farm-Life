@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { expectedMotionSlots } from "./motion-frame-contract.mjs";
+import { applyCandidateMetadata } from "./a01-candidate-metadata.mjs";
 
 const planPath = "game-assets/catalog/yanzen-identity-v2-plan.json";
 const plan = JSON.parse(readFileSync(planPath, "utf8"));
@@ -26,12 +27,16 @@ if (process.argv.includes("--write")) {
       previous.supersededBy ??= latest.sourcePath;
     }
     const entry = [...plan.entries, ...consumables.entries].find(item => item.assetId === assetId);
-    if (entry) Object.assign(entry, { status: "STAGED_CANDIDATE_QA_PENDING", runtimeApproved: false,
-      candidatePath: latest.sourcePath, sourceSHA256: latest.sha256,
-      sourceCanvasSize: latest.sourceCanvasSize, sourceAlphaBounds: latest.sourceAlphaBounds });
+    if (entry) applyCandidateMetadata(entry, latest);
   }
   writeFileSync(intakePath, JSON.stringify(intake, null, 2) + "\n", "utf8");
   writeFileSync(consumablesPath, JSON.stringify(consumables, null, 2) + "\n", "utf8");
+}
+const activeById = new Map();
+for (const candidate of intakeCandidates.filter(item => item.status === "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING")) {
+  if (activeById.has(candidate.assetId)) throw new Error("Ambiguous pending candidate: " + candidate.assetId);
+  if (!existsSync(candidate.sourcePath) || sha(candidate.sourcePath) !== candidate.sha256) throw new Error("Missing or changed candidate: " + candidate.assetId);
+  activeById.set(candidate.assetId, candidate);
 }
 const generated = new Set(intakeCandidates
   .filter(item => item.status === "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING").map(item => item.assetId));
@@ -53,13 +58,16 @@ for (const entry of plan.entries ?? []) {
     entry.status = sourceExists && runtimeExists ? "EXISTING_CANDIDATE_QA_PENDING" : "ARTWORK_NOT_AVAILABLE";
     if (sourceExists && runtimeExists) {
       result.motion.existingCandidates++;
-      entry.sourceSHA256 = sha(slot.sourceFile); entry.runtimeSHA256 = sha(slot.runtimeFile);
-      if (entry.sourceSHA256 !== entry.runtimeSHA256) result.errors.push({ assetId: entry.assetId, issue: "master/runtime bytes differ" });
+      entry.existingSourceSHA256 = sha(slot.sourceFile); entry.existingRuntimeSHA256 = sha(slot.runtimeFile);
+      if (entry.existingSourceSHA256 !== entry.existingRuntimeSHA256) result.errors.push({ assetId: entry.assetId, issue: "master/runtime bytes differ" });
       const image = readFileSync(slot.runtimeFile);
       const w = image.readUInt32BE(16), h = image.readUInt32BE(20);
       if (w !== slot.canvasSize[0] || h !== slot.canvasSize[1]) result.errors.push({ assetId: entry.assetId, issue: "runtime dimension mismatch" });
     } else result.motion.missing++;
-    if (generated.has(entry.assetId)) entry.status = "STAGED_CANDIDATE_QA_PENDING";
+    if (generated.has(entry.assetId)) {
+      applyCandidateMetadata(entry, activeById.get(entry.assetId));
+      delete entry.runtimeSHA256; // legacy evidence has its own fields; no promoted export yet
+    }
     else if (rejected.has(entry.assetId)) entry.status = "REJECTED_CANDIDATE_REGEN_REQUIRED";
   } else if (entry.category === "activity-body") {
     result.activityBody.total++;
@@ -68,10 +76,13 @@ for (const entry of plan.entries ?? []) {
     entry.status = sourceExists && runtimeExists ? "LEGACY_FRAME_ART_REVIEW_PENDING" : "ARTWORK_NOT_AVAILABLE";
     if (sourceExists && runtimeExists) {
       result.activityBody.legacyPresent++;
-      entry.sourceSHA256 = sha(source); entry.runtimeSHA256 = sha(runtime);
-      if (entry.sourceSHA256 !== entry.runtimeSHA256) result.errors.push({ assetId: entry.assetId, issue: "legacy source/runtime bytes differ" });
+      entry.existingSourceSHA256 = sha(source); entry.existingRuntimeSHA256 = sha(runtime);
+      if (entry.existingSourceSHA256 !== entry.existingRuntimeSHA256) result.errors.push({ assetId: entry.assetId, issue: "legacy source/runtime bytes differ" });
     } else result.activityBody.missing++;
-    if (generated.has(entry.assetId)) entry.status = "STAGED_CANDIDATE_QA_PENDING";
+    if (generated.has(entry.assetId)) {
+      applyCandidateMetadata(entry, activeById.get(entry.assetId));
+      delete entry.runtimeSHA256; // legacy evidence has its own fields; no promoted export yet
+    }
     else if (rejected.has(entry.assetId)) entry.status = "REJECTED_CANDIDATE_REGEN_REQUIRED";
   } else if (entry.category === "activity-prop") {
     result.props.total++;

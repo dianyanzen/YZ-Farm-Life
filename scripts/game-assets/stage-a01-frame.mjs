@@ -95,7 +95,12 @@ writeFileSync(intakePath, JSON.stringify(intake, null, 2) + "\n", "utf8");
 entry.status = "STAGED_CANDIDATE_QA_PENDING";
 entry.runtimeApproved = false;
 entry.candidatePath = candidatePath;
-entry.sourceSHA256 = sha256(bytes);
+entry.candidateSHA256 = sha256(bytes);
+entry.sourceSHA256 = entry.candidateSHA256;
+if (entry.runtimeSHA256) {
+  entry.existingRuntimeSHA256 ??= entry.runtimeSHA256;
+  delete entry.runtimeSHA256;
+}
 entry.sourceCanvasSize = [width, height];
 entry.sourceAlphaBounds = [minX, minY, maxX + 1, maxY + 1];
 const catalogPath = entry.category === "consumption-item-state"
