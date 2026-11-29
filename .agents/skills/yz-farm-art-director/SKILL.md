@@ -16,6 +16,8 @@ description: Standar wajib YZ Farm Life untuk audit, konsep, desain, generate, v
 
 Kunci proporsi tubuh Yanzen dan pivot kaki pada idle, walk, run, turn, tanam, siram, panen dan memancing, tanpa stretch frame dan tanpa perubahan tinggi nyata saat transisi. Audit terukur ada di `docs/game-dev/YANZEN_ANIMATION_SCALE_AUDIT_20261124.md`. Migrasi legacy bertahap, aman bagi save dan quest, tidak mengklaim compliance sebelum runtime benar-benar beralih.
 
+**Master Scale Audit (29 November 2026):** `docs/game-dev/MASTER_ASSET_SCALE_STANDARD.md` dan `docs/game-dev/asset-scale-profiles-v1.json` wajib dipakai untuk klasifikasi domain, dimensi, skala, pivot/attachment, UI/media, consumer dan placement. Snapshot `docs/game-dev/asset-scale-audit-map-20261129.json` adalah antrean per path, bukan bukti QA atau runtime registry. Rekonsiliasi katalog sebelum audit; desain dan planning tidak mengizinkan implementasi otomatis.
+
 ## Sumber wajib sebelum bertindak
 1. \`AGENTS.md\` — batas aplikasi game vs E-Farmer, NPC/save/runtime.
 2. \`docs/game-dev/YZ_VISUAL_IDENTITY_BIBLE.md\` — *sumber canonical art direction YZ Farm Life*.
