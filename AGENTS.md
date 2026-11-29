@@ -1,5 +1,7 @@
 # AGENTS.md — YZ Farm Life
 
+**Addendum pemilik — Pasirluyu (29 November 2026):** Pasirluyu boleh memperoleh slot RESERVED tambahan bila membantu desain; empat grid utama PSL-01 Pasar, PSL-02 Kebun, PSL-03 Gang, PSL-04 Bantaran serta koordinat/scene/portal aktif tidak boleh berubah. Tetap lindungi 52 V1/72 edge sesuai aturan yang belum dicabut. Jika penambahan memerlukan perubahan V1 lain, ajukan opsi eksplisit, jangan pindah diam-diam. Kuota 188 tetap baseline; setiap perubahan kuota dicatat dan diuji, bukan penambahan paksa.
+
 ## 1. Batas project dan keputusan
 Repository privat `dianyanzen/YZ-Farm-Life` khusus Sundanese Cozy Farming RPG di Pasirluyu, Bandung. Pemilik menentukan visi dan persetujuan strategis. Jangan mengubah repository/project Yanzen-E-Farmer yang dihibernasikan.
 Kandidat migrasi belum dirilis. Ikuti `docs/DEPLOYMENT_POLICY.md` dan skill `.agents/skills/yz-farm-deployment/SKILL.md`: project staging yang sudah ada, QA sebelum merge main/relink/deploy, isolasi alias, rollback, tanpa preview rutin, project/domain baru, perubahan database/RLS/save atau kredensial tanpa izin. Konflik instruksi pemilik dan repository wajib dicatat serta disinkronkan sebelum rilis; jangan menebak target.
