@@ -8,7 +8,14 @@ Keputusan pemilik 29 November 2026. Atlas ini metadata perencanaan YZ Farm Life,
 - Pasirluyu tetap satu-satunya playable. WAT-01 di plot kiri bawah kandidat Wates, bukan Pasirluyu sesuai arahan pemilik; administratif provisional. MGR-01 di bawah bantaran, ANC-05 di utara kebun provisional. Slot Wates versi ini merevisi susunan enam slot bawah dari catatan sebelumnya satu kolom ke barat untuk menghindari benturan Mengger.
 
 ## Registry dan nama
+Daftar administratif lengkap untuk tiga kecamatan yang melatari atlas ada di [referensi administrasi](world-atlas-administration-v1.json): Regol 7 kelurahan, Lengkong 7, Bandung Kidul 4. Delapan kelurahan di tabel berikut adalah subset kandidat atlas, bukan daftar lengkap 18 kelurahan. BAT berarti **Kelurahan Batununggal, Kecamatan Bandung Kidul**, bukan Kecamatan Batununggal. Sepuluh kelurahan lain hanya referensi administratif, tanpa slot atau area game baru.
+
 ID slot stabil, nama zona kandidat berbeda dari nama properti, landmark dan scene ID runtime. Jangan rename scene ID existing. `field` tetap field, meskipun kandidat nama Kebun Pasirluyu. Empat nama existing tetap berlaku di runtime sampai izin revisi. Semua 48 slot tetangga `RESERVED_NON_PLAYABLE` dan EMPTY, tanpa scene ID. Peternakan Wates merupakan kandidat nama/fungsi, bukan bangunan atau ternak yang telah ada. Jika kelak disetujui, fokus sapi dengan nol sapi pada awal cerita; kandang ayam existing tetap di kebun. Ini bukan izin implementasi ternak.
+
+### Bagaimana V1 disusun dan apa yang terbukti
+Commit `64a1dd0` menambahkan registry 52 slot dan standar ini sekaligus. Delapan wilayah kandidat dipilih dari tiga kecamatan; luas polygon historis dan SHA sumber dicatat per wilayah. Jumlah slot merupakan sampel envelope polygon yang disesuaikan untuk grid abstrak, **bukan** perhitungan luas administratif yang mengharuskan jumlah tertentu. Slot lalu diberi koordinat `col,row`, nama kandidat dan 72 edge tetangga kardinal untuk menjaga graf tetap tersambung. Empat scene Pasirluyu yang sudah ada dipertahankan playable; 48 slot lain disimpan sebagai cadangan kosong. Referensi landmark, jalan dan air ditambahkan sebagai petunjuk terpisah, tanpa mengubah edge menjadi jalan nyata.
+
+Validasi sebelumnya hanya membuktikan keunikan ID/koordinat dan keterjangkauan graf hipotetis 52/52. Ia tidak membuktikan batas kelurahan, lokasi jalan atau sungai, identitas geografis setiap slot, jembatan, maupun kelayakan runtime. Untuk memperoleh peta geografis, tahapan berikutnya memerlukan polygon resmi berversi, koordinat titik referensi yang terlacak, overlay jalan/sungai, pemeriksaan konflik, baru keputusan pemilik atas pemetaan slot. Data administratif lengkap ini tidak mengisi slot kosong atau mengubah jumlahnya.
 
 | Kelurahan | Kecamatan | Kotak | Playable |
 |---|---|---:|---:|
