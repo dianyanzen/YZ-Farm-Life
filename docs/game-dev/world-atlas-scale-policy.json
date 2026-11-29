@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "decision_date": "2026-11-29",
-  "status": "OWNER_MANDATED_OPEN_FRONTIER_BATCH_01",
+  "status": "OWNER_MANDATED_GRID_FIRST_BATCH_02",
   "selected_scenario": "GLOBAL_600X300M",
   "label": "Compact World",
   "design_priority": "GEOGRAPHIC_FORM_AND_AREA_RATIO_WITH_GAME_LOGIC_DETAIL",
@@ -281,24 +281,26 @@
       ],
       "other_v1_locks_retained": true,
       "quota_change_requires_documentation": true
-    }
+    },
+    "production_order": [
+      "VILLAGE_AREA_QUOTA",
+      "CONTIGUOUS_GRID_BATCH",
+      "CITYWIDE_GRID_REVIEW",
+      "HYDROLOGY_REVIEW",
+      "ROAD_NETWORK_AND_CROSSINGS",
+      "LANDMARKS",
+      "FINAL_QA"
+    ],
+    "road_network_deferred_until_citywide_grid_review": true
   },
   "active_batch": {
-    "id": "V2-BATCH-01",
-    "districts": 6,
-    "villages": 36,
-    "quota": 188,
+    "id": "V2-BATCH-02",
+    "districts": 9,
+    "villages": 49,
+    "quota": 308,
     "additional_districts": 3,
-    "additional_villages": 18,
-    "additional_quota": 77,
-    "district_ids": [
-      "bdg/regol",
-      "bdg/lengkong",
-      "bdg/bandung-kidul",
-      "bdg/astanaanyar",
-      "bdg/sumur-bandung",
-      "bdg/batununggal"
-    ],
+    "additional_villages": 13,
+    "additional_quota": 120,
     "quota_status": "PLANNING_ONLY"
   }
 }
