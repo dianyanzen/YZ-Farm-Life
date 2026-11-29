@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_CANDIDATE",
+  "origin": [
+    -4,
+    -13
+  ],
+  "layout": "... ... BCM BCM MDK MDK MDK ... ... ... ... ...\n... BCM BCM MDK MDK MDK MDK MDK ... ... ... ...\n... BCM BRG MDK MDK KPS KPS KPS ... ... ... ...\n... ... BRG BRG BRG MLB KPS ... ... ... ... ...\nCBD CBD BLG CKW PLD MLB KCP KCP KCP KCP ... ...\nKRA CBD BLG CKW PLD MLB LGS KCP KBW KBW KBW ...\nKRA KRA BLG TRG TRG MLB LGS LGS KBW KBW KBW KGD\nPNJ PNJ PNG PNG TRG TRG LGS LGS LGS MLR MLR KGD\nPNJ NYS CTA CTA TRG TRG LGS LGS CBK CBK BNG BNG\nNYS NYS CTA CTA CGR TRG TRG TRG CBK CBK BNG BNG\nPLH PLH CGR CGR CGR BUR BUR TRG SMJ SMJ GMR BNG\nPLH PLH CGR ANC ANC BUR BUR CIJ SMJ SMJ GMR GMR\n... KRS KRS ANC ANC BUR BUR CIJ GMR GMR GMR ...\n... KRS KRS ANC ANC PSL CIJ CIJ BAT BAT BAT ...\n... CIS CIS CIS PSL PSL CIJ CIJ CIJ BAT BAT ...\n... ... CIS CIS WAT PSL BAT BAT BAT BAT BAT ...\n... ... WAT WAT WAT MGR BAT BAT BAT BAT BAT ...\n... ... WAT WAT WAT MGR MGR MGR MGR KJG ... ...\n... ... ... ... ... MGR MGR MGR MGR KJG KJG ...\n... ... ... ... ... MGR MGR MGR KJG KJG KJG ...\n... ... ... ... ... ... ... ... KJG KJG KJG ...",
+  "codes": {
+    "Regol": {
+      "ANC": [
+        "Ancol",
+        6,
+        0.7882
+      ],
+      "BLG": [
+        "Balonggede",
+        3,
+        0.5466
+      ],
+      "CTA": [
+        "Ciateul",
+        4,
+        0.6399
+      ],
+      "CGR": [
+        "Cigereleng",
+        5,
+        0.7671
+      ],
+      "CIS": [
+        "Ciseureuh",
+        5,
+        0.6524
+      ],
+      "PSL": [
+        "Pasirluyu",
+        4,
+        0.8286
+      ],
+      "PNG": [
+        "Pungkur",
+        2,
+        0.3969
+      ]
+    },
+    "Lengkong": {
+      "BUR": [
+        "Burangrang",
+        6,
+        0.4675
+      ],
+      "CIJ": [
+        "Cijagra",
+        7,
+        1.1113
+      ],
+      "CKW": [
+        "Cikawao",
+        2,
+        0.3619
+      ],
+      "LGS": [
+        "Lingkar Selatan",
+        8,
+        1.2554
+      ],
+      "MLB": [
+        "Malabar",
+        4,
+        0.6851
+      ],
+      "PLD": [
+        "Paledang",
+        2,
+        0.3622
+      ],
+      "TRG": [
+        "Turangga",
+        10,
+        1.5521
+      ]
+    },
+    "Bandung Kidul": {
+      "BAT": [
+        "Batununggal",
+        15,
+        1.8261
+      ],
+      "KJG": [
+        "Kujangsari",
+        9,
+        1.1726
+      ],
+      "MGR": [
+        "Mengger",
+        12,
+        1.4534
+      ],
+      "WAT": [
+        "Wates",
+        7,
+        0.8371
+      ]
+    },
+    "Astanaanyar": {
+      "CBD": [
+        "Cibadak",
+        3,
+        0.47
+      ],
+      "KRA": [
+        "Karanganyar",
+        3,
+        0.43
+      ],
+      "KRS": [
+        "Karasak",
+        4,
+        0.55
+      ],
+      "NYS": [
+        "Nyengseret",
+        3,
+        0.38
+      ],
+      "PNJ": [
+        "Panjunan",
+        3,
+        0.39
+      ],
+      "PLH": [
+        "Pelindung Hewan",
+        4,
+        0.66
+      ]
+    },
+    "Sumur Bandung": {
+      "BCM": [
+        "Babakan Ciamis",
+        5,
+        0.8
+      ],
+      "BRG": [
+        "Braga",
+        4,
+        0.55
+      ],
+      "KPS": [
+        "Kebon Pisang",
+        4,
+        0.64
+      ],
+      "MDK": [
+        "Merdeka",
+        10,
+        1.4
+      ]
+    },
+    "Batununggal": {
+      "BNG": [
+        "Binong",
+        5,
+        0.72
+      ],
+      "CBK": [
+        "Cibangkong",
+        4,
+        0.64
+      ],
+      "GMR": [
+        "Gumuruh",
+        6,
+        0.96
+      ],
+      "KCP": [
+        "Kacapiring",
+        5,
+        0.78
+      ],
+      "KGD": [
+        "Kebon Gedang",
+        2,
+        0.29
+      ],
+      "KBW": [
+        "Kebonwaru",
+        6,
+        0.96
+      ],
+      "MLR": [
+        "Maleer",
+        2,
+        0.38
+      ],
+      "SMJ": [
+        "Samoja",
+        4,
+        0.54
+      ]
+    }
+  },
+  "sources": {
+    "Regol": "world-village-boundary-reference.json",
+    "Lengkong": "world-village-boundary-reference.json",
+    "Bandung Kidul": "world-village-boundary-reference.json",
+    "Astanaanyar": "https://bandungkota.bps.go.id/id/statistics-table/1/MjIwOSMx/jumlah-penduduk-distribusi-persentase-penduduk-luas-wilayah-kepadatan-penduduk-rasio-jenis-kelamin-penduduk-menurut-kelurahan-di-kecamatan-astana-anyar-2022.html",
+    "Sumur Bandung": "https://bandungkota.bps.go.id/id/statistics-table/1/MjIzNyMx/-jumlah-penduduk--distribusi-persentase-penduduk--luas-wilayah--kepadatan-penduduk--rasio-jenis-kelamin-penduduk-menurut-kelurahan-di-kecamatan-sumur-bandung--2022.html",
+    "Batununggal": "https://bandungkota.bps.go.id/id/statistics-table/2/MTYwMCMy/luas-daerah-menurut-kelurahan-di-kecamatan-batununggal.html"
+  },
+  "source_batch_commit": "1ff20303e50f423f0ebc8e88fa05641acac44151",
+  "allocation_note": "Normalize village area within district quota, enforce V1 minima; PSL 4 and ANC 6 because all PSL neighbors locked. Area versions differ; provisional location and quota. BPS Batununggal village rounded values sum 5.27 vs published 5.26; use weights, not absolute scale."
+}
