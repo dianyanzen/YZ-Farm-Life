@@ -1,0 +1,227 @@
+{
+  "as_of_utc": "2026-11-29T07:39:39.135050+00:00",
+  "historical_repository_tree": "9b8ae6b522b8d409152d00801c4722820f25012e",
+  "historical_license_status": "NO_LICENSE_FOUND_DO_NOT_REDISTRIBUTE_RAW",
+  "historical_polygon_sources": {
+    "PSL": {
+      "url": "https://api.github.com/repos/tryfatur/geojson-bandung/git/blobs/465aa3b52d86e219462af8bc217eab25b78bddeb",
+      "cache_name": "historical-465aa3b52d86e219462af8bc217eab25b78bddeb.json",
+      "sha256": "566f929fcb2187f81863df76a47d6b74cfd9a4bbafb07bb3e21ad2463df010fb",
+      "bytes": 44848
+    },
+    "ANC": {
+      "url": "https://api.github.com/repos/tryfatur/geojson-bandung/git/blobs/e83d0de597ed7c0c659a8a459ca23fdb5c3241c3",
+      "cache_name": "historical-e83d0de597ed7c0c659a8a459ca23fdb5c3241c3.json",
+      "sha256": "83038e8b4091ddd7950460272a52bf38372c021f823f420998965104d624ea68",
+      "bytes": 14294
+    },
+    "CIS": {
+      "url": "https://api.github.com/repos/tryfatur/geojson-bandung/git/blobs/44d56eef3a5a31af2d5cbc538f96359f4ac67ee1",
+      "cache_name": "historical-44d56eef3a5a31af2d5cbc538f96359f4ac67ee1.json",
+      "sha256": "48ba85674a21b57650054f54a1e61e957fb8cc68a022d94269ea631fbdd9cd1a",
+      "bytes": 15940
+    },
+    "BUR": {
+      "url": "https://api.github.com/repos/tryfatur/geojson-bandung/git/blobs/67ed7c0b8c638a4ed876b7a55b620cca82ee39d5",
+      "cache_name": "historical-67ed7c0b8c638a4ed876b7a55b620cca82ee39d5.json",
+      "sha256": "1de2dee8648fc5dd9aa3a2a7d7abe05c3aa66d1ccf3d4fb036ca619dc0b99755",
+      "bytes": 10351
+    },
+    "CIJ": {
+      "url": "https://api.github.com/repos/tryfatur/geojson-bandung/git/blobs/3dae283e00ea05905cc4643f9fa9cd9312358b80",
+      "cache_name": "historical-3dae283e00ea05905cc4643f9fa9cd9312358b80.json",
+      "sha256": "01c7dc4fbf20b889df85ff0f050ebaade2badd8ba76c63e5e30fc51988b4a24e",
+      "bytes": 17006
+    },
+    "WAT": {
+      "url": "https://api.github.com/repos/tryfatur/geojson-bandung/git/blobs/b8ed86a75d52345ece71d993c0845afd80ea600d",
+      "cache_name": "historical-b8ed86a75d52345ece71d993c0845afd80ea600d.json",
+      "sha256": "e2fc94d32b2aa7019085c3d19077f49e0c902416f25b2bec9a6481e32ec5d810",
+      "bytes": 20602
+    },
+    "MGR": {
+      "url": "https://api.github.com/repos/tryfatur/geojson-bandung/git/blobs/445076d75605c9a5098eed38fbe2d5b850cef5b3",
+      "cache_name": "historical-445076d75605c9a5098eed38fbe2d5b850cef5b3.json",
+      "sha256": "60da8f59087212ca4f6364c5849c9562bd80ceb2026b4b930bc5fe320b1a0d79",
+      "bytes": 19420
+    },
+    "BAT": {
+      "url": "https://api.github.com/repos/tryfatur/geojson-bandung/git/blobs/6fc8b0194ab8c597d03e960df7009952e254000e",
+      "cache_name": "historical-6fc8b0194ab8c597d03e960df7009952e254000e.json",
+      "sha256": "a33ada53c5ba1ddc0491c86c3238aaf47e106a658d240d39720c037aa511747b",
+      "bytes": 10941
+    }
+  },
+  "osm_pasirluyu_relation_source": {
+    "url": "https://api.openstreetmap.org/api/0.6/relation/13290170/full",
+    "cache_name": "osm-relation-13290170-full.xml",
+    "sha256": "407a1598d451a8dc6542fd95166d593b46ed45d437180a3111a7c09d6c739df3",
+    "bytes": 70554
+  },
+  "osm_map_sources": [
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6063359,-6.9675931,107.6153359,-6.9585931",
+      "cache_name": "osm-v2-0-0.xml",
+      "sha256": "58239752aa4367972f02cd6ebae7d19c3ece1f32c9a52da860291ff21fef9928",
+      "bytes": 3623461
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6063359,-6.9585931,107.6153359,-6.9495931",
+      "cache_name": "osm-v2-0-1.xml",
+      "sha256": "114dddb43bf84842b023b3dadd19b1a9a7ea2d0ee7dea85762da2d2adcf72f65",
+      "bytes": 3326443
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6063359,-6.9495931,107.6153359,-6.9405931",
+      "cache_name": "osm-v2-0-2.xml",
+      "sha256": "ad2fa7a31d419c9bf8aebe610214998c7de6c949811b3f8b2f8df175e359e687",
+      "bytes": 5941554
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6063359,-6.9405931,107.6153359,-6.9315931",
+      "cache_name": "osm-v2-0-3.xml",
+      "sha256": "1aa23fc3fa76b9d7093e62b39dfcd92f4acce6a7e3759ea4da9cc0ea5e9e3a78",
+      "bytes": 5136785
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6063359,-6.9315931,107.6153359,-6.9225931",
+      "cache_name": "osm-v2-0-4.xml",
+      "sha256": "2dbeb0f5a72d4c9e2cf635e8aabe0501fccf8c1017f97930871bb4cf0305514a",
+      "bytes": 4553615
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6063359,-6.9225931,107.6153359,-6.9203375",
+      "cache_name": "osm-v2-0-5.xml",
+      "sha256": "fd88ebf723d70bb88c1313eacb89e7fbed6f1ca6bb0317e09ca1753550c5d9fd",
+      "bytes": 1243647
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6153359,-6.9675931,107.6243359,-6.9585931",
+      "cache_name": "osm-v2-1-0.xml",
+      "sha256": "c7b21f2fdf0d33ac52f4fdb3e42357c5419bf19fde6ec8ebc46b0d25ef33d5e0",
+      "bytes": 1485919
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6153359,-6.9585931,107.6243359,-6.9495931",
+      "cache_name": "osm-v2-1-1.xml",
+      "sha256": "af3a808809503b479d7146cbd320810f2fca0671fb42766eccdb495984d2c9b3",
+      "bytes": 2574689
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6153359,-6.9495931,107.6243359,-6.9405931",
+      "cache_name": "osm-v2-1-2.xml",
+      "sha256": "b05933ebe85b8edde7c5fa2bdd3eea134af9b631da7748c58fb4b1cb14b69ba6",
+      "bytes": 3524501
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6153359,-6.9405931,107.6243359,-6.9315931",
+      "cache_name": "osm-v2-1-3.xml",
+      "sha256": "74de43d49323b3a974ca5c11eefaf621b4525159f6b02bd98acd0e7a35dcf154",
+      "bytes": 5419666
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6153359,-6.9315931,107.6243359,-6.9225931",
+      "cache_name": "osm-v2-1-4.xml",
+      "sha256": "cc44f3242ff19247413dde4d9563f75486de387f31f2f4ab160e07bdf4a23ebf",
+      "bytes": 3107153
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6153359,-6.9225931,107.6243359,-6.9203375",
+      "cache_name": "osm-v2-1-5.xml",
+      "sha256": "b38635d2f4da69575482f390b27519d072144b80a76501d3a89391854ceb556f",
+      "bytes": 1158401
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6243359,-6.9675931,107.6333359,-6.9585931",
+      "cache_name": "osm-v2-2-0.xml",
+      "sha256": "67d87275ffb81b257f96ec007ccb7f8676b7a28c32da0f85e8e50950aba678a2",
+      "bytes": 1827586
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6243359,-6.9585931,107.6333359,-6.9495931",
+      "cache_name": "osm-v2-2-1.xml",
+      "sha256": "cd340e31fe62f40253ac3dd0860762977f674ea44e840f64d0cd39c86919b924",
+      "bytes": 2628532
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6243359,-6.9495931,107.6333359,-6.9405931",
+      "cache_name": "osm-v2-2-2.xml",
+      "sha256": "c68077e697170dc1219211bb2e9e6eaf570efbef7103a890d29e6a5bf148aad8",
+      "bytes": 4633165
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6243359,-6.9405931,107.6333359,-6.9315931",
+      "cache_name": "osm-v2-2-3.xml",
+      "sha256": "a7f52a676b84d998a8ee215b4c9eb560f57a1cc246abd3398791eaa7aa74d63b",
+      "bytes": 4076758
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6243359,-6.9315931,107.6333359,-6.9225931",
+      "cache_name": "osm-v2-2-4.xml",
+      "sha256": "646ee6f342e4b87eb625761bb8286996b8869cbd1ab63b915cbba0cbcd10db24",
+      "bytes": 4257940
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6243359,-6.9225931,107.6333359,-6.9203375",
+      "cache_name": "osm-v2-2-5.xml",
+      "sha256": "05dfb8fa2bfc99fe8dbda1b152986423af24e4cd57dd9906eb496181f2a7b6db",
+      "bytes": 3418667
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6333359,-6.9675931,107.6423077,-6.9585931",
+      "cache_name": "osm-v2-3-0.xml",
+      "sha256": "db061f95804491084a33163bfa3f410585979df5ab591dd985e992a991768e15",
+      "bytes": 4313889
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6333359,-6.9585931,107.6423077,-6.9495931",
+      "cache_name": "osm-v2-3-1.xml",
+      "sha256": "65d9fcad257aa9b3835de94500c6ec0db9be4571749c486013d183911fcdc34f",
+      "bytes": 6478202
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6333359,-6.9495931,107.6423077,-6.9405931",
+      "cache_name": "osm-v2-3-2.xml",
+      "sha256": "16ebeac5093377ec734deafc3005d992cb9dd18cdb2a9c4680517e20b8398145",
+      "bytes": 5930116
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6333359,-6.9405931,107.6423077,-6.9315931",
+      "cache_name": "osm-v2-3-3.xml",
+      "sha256": "be2893962af46adc3599f3982b3f71a48dc8f6d031a829f91f64de566f97bd7a",
+      "bytes": 7017017
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6333359,-6.9315931,107.6423077,-6.9225931",
+      "cache_name": "osm-v2-3-4.xml",
+      "sha256": "188e509b049d71b45e9e4ab2689cde29c5c0169ce2793383d5332b29efcf2e0b",
+      "bytes": 8430707
+    },
+    {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=107.6333359,-6.9225931,107.6423077,-6.9203375",
+      "cache_name": "osm-v2-3-5.xml",
+      "sha256": "a176bdc2f7c80f7a909195922981b6ad632adc80ec10711364a5cd4281050fe7",
+      "bytes": 2436944
+    }
+  ],
+  "osm_license": "ODbL 1.0; © OpenStreetMap contributors",
+  "raw_storage": "External cache only, path controlled by YZ_ATLAS_CACHE",
+  "official_boundary_status": "UNAVAILABLE",
+  "official_source_attempts": [
+    {
+      "name": "Bandung Geodata",
+      "url": "https://geodata.bandung.go.id/",
+      "result": "Landing page accessible; no licensed eight-village polygon snapshot acquired"
+    },
+    {
+      "name": "BIG BATAS_DESAKEL_AR",
+      "url": "https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_DESAKEL_AR/MapServer/0/query",
+      "result": "TLS handshake timeout; no geometry acquired"
+    }
+  ],
+  "secondary_statistical_source": {
+    "name": "BPS Bandung Kidul 2022 village area",
+    "url": "https://bandungkota.bps.go.id/id/statistics-table/1/MjIxMCMx/total-population--percentage-distribution-of-population--area--population-density--and-sex-ratio-o-by-village-in-bandung-kidul-subdistrict--2022.html",
+    "wates_km2": 1.57
+  }
+}
