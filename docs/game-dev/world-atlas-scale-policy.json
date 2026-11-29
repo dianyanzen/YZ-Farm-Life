@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "decision_date": "2026-11-29",
-  "status": "OWNER_MANDATED_GEOGRAPHIC_LAYOUT_V3",
+  "status": "OWNER_APPROVED_GEOGRAPHIC_V3_LOCKED",
   "selected_scenario": "GLOBAL_600X300M",
   "label": "Compact World",
   "design_priority": "GEOGRAPHIC_FORM_AND_AREA_RATIO_WITH_GAME_LOGIC_DETAIL",
@@ -294,14 +294,11 @@
     "road_network_deferred_until_citywide_grid_review": true
   },
   "active_batch": {
-    "id": "V2-BATCH-02",
-    "districts": 9,
-    "villages": 49,
-    "quota": 308,
-    "additional_districts": 3,
-    "additional_villages": 13,
-    "additional_quota": 120,
-    "quota_status": "PLANNING_ONLY"
+    "id": "V3-CITYWIDE-GEOGRAPHY-LOCK",
+    "districts": 30,
+    "villages": 151,
+    "quota": 1142,
+    "quota_status": "OWNER_APPROVED_LAYOUT_LOCKED"
   },
   "v3": {
     "baseline_commit": "9fce4646529c2d6e7fb8a9a9c40d6f479bc22d2f",
@@ -319,9 +316,9 @@
     "distance_mae_target_km": 1,
     "district_adjacency_recall_target": 0.95,
     "roads_deferred": true,
-    "owner_review": true,
+    "owner_review": false,
     "hydrology": {
-      "revision": "3.1",
+      "revision": "3.2",
       "terminal_types": [
         "FRONTIER_IN",
         "FRONTIER_OUT",
@@ -337,7 +334,42 @@
       "explicit_connections": true,
       "require_no_cycles": true,
       "grid_immutable": true,
-      "geographic_status": "SCHEMATIC_REVIEW_NOT_RUNTIME"
+      "geographic_status": "SCHEMATIC_REVIEW_NOT_RUNTIME",
+      "selected_routes": 17,
+      "candidate_commit": "df53d7258e7708b06bcb656ca099bb1b5393fe2d",
+      "scope_status": "PLANNING_SCOPE_COMPLETE_REVIEW_REQUIRED",
+      "browser_qa": "NOT_RUN",
+      "runtime_qa": "NOT_RUN",
+      "elevation": "NOT_VERIFIED",
+      "explicit_multiway_junction": true
+    },
+    "owner_approval": {
+      "date": "2026-11-29",
+      "scope": "GEOGRAPHIC_DESIGN_ONLY",
+      "grid_blob_sha": "92e3761ac4a368099c631ea083937a126a0a5626",
+      "grid_path": "docs/game-dev/world-geography/world-atlas-citywide-v3.json",
+      "grid_commit": "a65b9434ee3b3f6ed98c564fe268477888155f94",
+      "layout_immutable": true,
+      "historical_adjacency_recall": 0.9242424242424242,
+      "accept_historical_target_shortfall": true,
+      "atlas_cell_ratio": [
+        1,
+        1
+      ],
+      "runtime_scene_ratio": [
+        2,
+        1
+      ],
+      "runtime_scene_px": [
+        640,
+        320
+      ],
+      "runtime_tile_px": 20,
+      "normalized_ports": {
+        "north_south_axis": "width",
+        "east_west_axis": "height"
+      },
+      "no_runtime_resize": true
     }
   }
 }
