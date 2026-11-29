@@ -1,0 +1,6 @@
+import {readFileSync} from "node:fs";import {validate} from "./build-v3-1-hydrology.mjs";
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8"));const grid=read("./world-atlas-citywide-v3.json"),h=read("./world-atlas-v3-1-hydrology.json");validate(grid,h);
+function assert(ok,msg){if(!ok)throw Error(msg)}
+const clone=x=>JSON.parse(JSON.stringify(x)),negatives=[];
+function test(name,mutate){let a=clone(h);mutate(a);let failed=false;try{validate(grid,a)}catch(e){failed=true}assert(failed,"negative test did not fail "+name);negatives.push(name)}
+test("internal source without catchment",a=>{a.routes.find(r=>r.id==="CAS").terminals[0].kind="SOURCE_AREA"});test("Cibeureum inward notch",a=>{a.routes.find(r=>r.id==="BEU").terminals[0].side="N"});test("unpaired Kolot feeder",a=>{a.routes.find(r=>r.id==="KOL").terminals[0].receiver_id="CIK"});test("unknown Cipalasari intake",a=>{a.routes.find(r=>r.id==="PAL").terminals[0].receiver_id="TEP"});test("missing catchment evidence",a=>{delete a.routes.find(r=>r.id==="CBY").terminals[0].evidence_url});test("broken seam",a=>{a.routes[0].seams[0].out="E"});test("missing downstream destination",a=>{delete a.routes.find(r=>r.id==="NAM").terminals[1].receiver});console.log(negatives);

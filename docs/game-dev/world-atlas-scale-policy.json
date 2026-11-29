@@ -319,6 +319,25 @@
     "distance_mae_target_km": 1,
     "district_adjacency_recall_target": 0.95,
     "roads_deferred": true,
-    "owner_review": true
+    "owner_review": true,
+    "hydrology": {
+      "revision": "3.1",
+      "terminal_types": [
+        "FRONTIER_IN",
+        "FRONTIER_OUT",
+        "CATCHMENT_IN",
+        "CONFLUENCE",
+        "JUNCTION_IN",
+        "INTAKE_IN"
+      ],
+      "forbid_bare_source_area": true,
+      "frontier_ray_clear": true,
+      "require_context": true,
+      "require_catchment_evidence": true,
+      "explicit_connections": true,
+      "require_no_cycles": true,
+      "grid_immutable": true,
+      "geographic_status": "SCHEMATIC_REVIEW_NOT_RUNTIME"
+    }
   }
 }
