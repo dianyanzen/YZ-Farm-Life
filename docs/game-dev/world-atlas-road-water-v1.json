@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "PLANNING_ONLY",
+  "as_of": "2026-11-29",
+  "scope": "Pasirluyu sebagai prioritas dengan referensi koridor menuju wilayah tetangga atlas",
+  "geometry_status": "PENDING_GIS_VERIFICATION",
+  "sources": {
+    "rdtr": "https://dpmptsp.bandung.go.id/download-dokumen-informasi/RDTR2024pdf/download-file",
+    "atcs": "https://atcs-dishub.bandung.go.id/",
+    "atcs_buah_batu": "https://atcs-dishub.bandung.go.id/?id=1&page=details",
+    "pasirluyu_njop_2023": "https://jdih.bandung.go.id/media/15317?download=true",
+    "alun_alun_regol": "https://citarumharum.jabarprov.go.id/bantaran-sungai-cikapundung-jadi-tempat-belajar-inspiratif/",
+    "pasirluyu_profile": "https://jabarprov.go.id/berita/kelurahan-pasirluyu-antara-cemburu-buta-gang-pagi-hingga-tiang-pandu-17142",
+    "bandung_kidul_schools": "https://referensi.data.kemendikdasmen.go.id/pendidikan/dikdas/026008/3/jf/all/s1",
+    "mengger_profile": "https://multisite.bandung.go.id/kelurahan-mengger/sasapu-bandung-minggu-1/",
+    "cijagra_address": "https://sinkron.disdik.bandung.go.id/sync-histories/fb9f1b77-3d23-440b-acf4-942188223bdd",
+    "lengkong_profile": "https://multisite.bandung.go.id/kecamatan-lengkong/profilkecamatan/sejarah-visi-dan-misi/",
+    "water_monitoring": "https://www.dlhk.bandung.go.id/detail-pengumuman/hasil-uji-pemantauan-kualitas-air-sungai-kota-bandung-tahun-2018",
+    "soekarno_hatta_channel_2009": "https://jdih.bandung.go.id/home/produk-hukum/peraturan-perundang-undangan-daerah/23645"
+  },
+  "roads": [
+    {"id":"RD-01","name":"Jalan Soekarno-Hatta","kind":"city_corridor","sources":["atcs","atcs_buah_batu"],"evidence":"Dishub mencatat simpang dengan Buah Batu dan Batununggal."},
+    {"id":"RD-02","name":"Jalan Mohammad Toha","kind":"city_corridor","sources":["rdtr","bandung_kidul_schools"],"evidence":"RDTR menyebut simpang BKR. Alamat SDN 040 membuktikan referensi ruas di Wates."},
+    {"id":"RD-03","name":"Jalan BKR","kind":"city_corridor","sources":["rdtr"],"evidence":"Koridor disebut dalam jaringan jalan RDTR dan pada batas segmen Mohammad Toha."},
+    {"id":"RD-04","name":"Jalan Pelajar Pejuang 45","kind":"city_corridor","sources":["rdtr"],"evidence":"RDTR menyebut simpangnya dengan Jalan Buah Batu."},
+    {"id":"RD-05","name":"Jalan Pasirluyu Selatan","kind":"local_road","sources":["alun_alun_regol"],"evidence":"Rujukan alamat Taman Alun-Alun Regol di Pasirluyu."},
+    {"id":"RD-06","name":"Jalan Buah Batu","kind":"city_corridor","sources":["rdtr","atcs_buah_batu"],"evidence":"Rujukan segmen Pelajar Pejuang 45 hingga Soekarno-Hatta. Terusan Buah Batu dicatat terpisah."},
+    {"id":"RD-07","name":"Suryalaya","kind":"area_name_reference","sources":["cijagra_address"],"evidence":"Sumber alamat mencatat Suryalaya Baru di Cijagra. Nama dan cakupan koridor Suryalaya masih perlu rekonsiliasi."},
+    {"id":"RD-08","name":"Jalan Terusan Batununggal","kind":"local_road","sources":["mengger_profile"],"evidence":"Kelurahan Mengger mencatat kegiatan di ruas ini pada RW 04."},
+    {"id":"RD-09","name":"Jalan Mengger Girang","kind":"local_road","sources":["pasirluyu_njop_2023"],"evidence":"Tercantum sebagai nama jalan pada tabel Pasirluyu tahun 2023."},
+    {"id":"RD-10","name":"Sukaati Mengger","kind":"local_road","sources":["pasirluyu_njop_2023"],"evidence":"Nama historis pada tabel Pasirluyu. Hubungan ruas dengan Terusan Sukaati belum diverifikasi."},
+    {"id":"RD-11","name":"Gang Pagi","kind":"alley","sources":["pasirluyu_profile"],"evidence":"Profil Pemprov menempatkannya di Pasirluyu. Titik masuk dan hubungan ke jalan lain belum diketahui."},
+    {"id":"RD-12","name":"Jalan Terusan Sukaati","kind":"local_road","sources":["bandung_kidul_schools"],"evidence":"Rujukan alamat SDN 266 Mengger."},
+    {"id":"RD-13","name":"Jalan Terusan Buah Batu","kind":"city_corridor","sources":["rdtr","bandung_kidul_schools"],"evidence":"RDTR menyebut ruas terusan di selatan simpang Soekarno-Hatta. Alamat SDN 130 merujuk gang yang beralamat pada koridor ini."},
+    {"id":"RD-14","name":"Jalan Murdasan","kind":"local_road","sources":["bandung_kidul_schools"],"evidence":"Rujukan alamat SMP Negeri 60 di Wates."},
+    {"id":"RD-15","name":"Jalan Waas II","kind":"local_road","sources":["bandung_kidul_schools"],"evidence":"Rujukan alamat SDN 094 di Batununggal."}
+  ],
+  "documented_junctions": [
+    {"roads":["RD-01","RD-06"],"sources":["atcs_buah_batu"]},
+    {"roads":["RD-02","RD-03"],"sources":["rdtr"]},
+    {"roads":["RD-04","RD-06"],"sources":["rdtr"]}
+  ],
+  "waterways": [
+    {"id":"HY-01","name":"Sungai Cikapundung","kind":"river","sources":["alun_alun_regol"],"evidence":"Sumber Pemprov menempatkan sungai di samping Taman Alun-Alun Regol. Referensi untuk Bantaran Pasirluyu.","candidate_slot":"PSL-04"},
+    {"id":"HY-02","name":"Sungai Cikapundung Kolot","kind":"river","sources":["lengkong_profile","water_monitoring"],"evidence":"Disebut terpisah dari Cikapundung. Posisi relatif terhadap slot atlas perlu diverifikasi.","candidate_slot":null},
+    {"id":"HY-03","name":"Saluran air Jalan Soekarno-Hatta","kind":"channel_reference","sources":["soekarno_hatta_channel_2009"],"evidence":"Dokumen 2009 menyebut normalisasi saluran di beberapa kelurahan, termasuk Ciseureuh dan Pasirluyu. Keadaan kini dan hubungan hidrologinya belum terverifikasi.","candidate_slot":null}
+  ],
+  "known_road_water_relation": {
+    "road":"RD-05",
+    "waterway":"HY-01",
+    "landmark":"LM-01",
+    "relation":"ROAD_ADDRESS_AND_RIVERBANK_SHARE_LANDMARK",
+    "sources":["alun_alun_regol"]
+  },
+  "verified_bridge_crossings": [],
+  "grid_edge_assignments": [],
+  "proposed_river_slot_sequence": ["ANC-05","PSL-02","WAT-01","PSL-04","MGR-01"],
+  "limits": [
+    "Tabel nama dan alamat mendukung identitas lokal, bukan garis tengah ruas atau batas kelurahan.",
+    "Simpang di daftar belum memiliki koordinat. Kedekatan jalan dengan bantaran tidak membuktikan penyeberangan.",
+    "Belum ada snapshot geometri yang dapat diverifikasi untuk overlay. Percobaan Overpass Pasirluyu berakhir timeout dan HTTP 406.",
+    "Urutan slot sungai adalah konsep atlas. Jangan menghubungkan atau mengubah 72 edge grid dari daftar referensi ini."
+  ]
+}

@@ -82,6 +82,8 @@ ID slot stabil, nama zona kandidat berbeda dari nama properti, landmark dan scen
 Pertahankan 3 sambungan dua arah existing. 69 sambungan lain hanya reservasi graf, bukan jalan nyata terverifikasi. Semua 72 edge menghubungkan tetangga kardinal; 52/52 simpul dapat dicapai dari PSL-02 jika seluruh edge kelak dibuka. Tidak menambah portal sekarang. Jalur air utama usulan ANC-05 → PSL-02 → WAT-01 → PSL-04 → MGR-01, belum overlay GIS. Cikapundung Kolot bukan otomatis aliran yang sama. Jalan dan air harus memakai geometri sambungan yang konsisten setelah izin implementasi; jangan menutupi air dengan seam rumput atau membuka jalan melalui air tanpa jembatan. Pertahankan irigasi dan sluice existing independen.
 
 ## Gate perubahan mendatang
+Referensi nama ruas, simpang, gang dan aliran air beserta batas buktinya disimpan di [registry jalan dan sungai](world-atlas-road-water-v1.json). Sumber administratif membuktikan nama atau lokasi yang disebut, sedangkan geometri ruas, posisi perpotongan sungai, dan padanan edge grid masih memerlukan overlay GIS. Cikapundung, Cikapundung Kolot dan saluran Soekarno-Hatta dicatat terpisah.
+
 1. Periksa bukti geografis dan konflik nama; approval pemilik untuk revisi canonical.
 2. Validasi ID/koordinat unik, edge kardinal dua arah, keterjangkauan, dan empat scene existing.
 3. Perbarui registry dan dokumen dalam commit docs-only. Jangan import registry perencanaan ke runtime. Tidak boleh mengaktifkan wilayah baru hingga pemilik mengizinkan.
