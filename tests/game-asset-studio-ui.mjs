@@ -1,8 +1,37 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { buildA01Review } from "../scripts/game-assets/a01-review-data.mjs";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { chromium } from "@playwright/test";
 import { browserPath } from "./browser-path.mjs";
+
+
+// Exercise selection against real catalog metadata with injected hash/preview fixtures.
+const json = name => JSON.parse(readFileSync(new URL("../game-assets/catalog/"+name,import.meta.url),"utf8"));
+const plan=json("yanzen-identity-v2-plan.json"), intake=json("yanzen-a01-production-intake.json");
+const consumables=json("yanzen-a01-consumables-plan.json");
+const batches=[json("yanzen-identity-v2-batch-001.json"),json("yanzen-identity-v2-batch-003.json")];
+const hashes=new Map([...intake.candidates.map(a=>[a.sourcePath,a.sha256]),
+  ...batches.flatMap(b=>b.files.map(f=>[f.path,f.sha256])),
+  ...plan.entries.filter(e=>e.category==="activity-prop").map(e=>[e.existingRuntimeFile,e.runtimeSHA256]),
+  ...consumables.entries.map(e=>[e.reference,"a".repeat(64)])]);
+const project = (input=intake) => buildA01Review({plan,intake:input,consumables,batches,
+  hash:p=>hashes.get(p)??null,preview:p=>"/fixture/"+p});
+const projected=project();
+assert.equal(projected.summary.bodyMotion,plan.entries.filter(e=>["motion","activity-body"].includes(e.category)).length);
+assert.equal(projected.summary.items,consumables.entries.length);
+assert.equal(projected.rows.length,new Set(projected.rows.map(r=>r.id)).size);
+assert.ok(projected.rows.every(r=>r.runtimeApproved===false));
+const retry=projected.rows.find(r=>r.id==="A01-sleep-2");
+assert.ok(retry.eligible);
+assert.ok(retry.candidate.path.endsWith("-v02.png"));
+assert.ok(retry.history.some(a=>a.status==="VISUAL_QA_REJECTED"));
+hashes.set(retry.candidate.path,"b".repeat(64));
+assert.equal(project().rows.find(r=>r.id===retry.id).eligible,false);
+hashes.set(retry.candidate.path,retry.candidate.sha256);
+const conflicting={...intake,candidates:[...intake.candidates,{...intake.candidates.find(a=>a.sourcePath===retry.candidate.path)}]};
+assert.equal(project(conflicting).rows.find(r=>r.id===retry.id).sourceStatus,"AMBIGUOUS");
 
 const studio = spawn(process.execPath, ["scripts/game-assets/asset-studio.mjs"]);
 let browser;
@@ -54,6 +83,35 @@ try {
   assert.ok(terrain.every(asset => asset.visual === "reviewed" && asset.retention === "KEEP"));
   const groups = new Map();
   for (const asset of data.graph) groups.set(asset.gitBlobSha, (groups.get(asset.gitBlobSha) ?? 0) + 1);
+  // A01 review is read-only and does not promote runtime artwork.
+  const reviewResponse=await page.request.get(base+"/a01-data");
+  assert.equal(reviewResponse.status(),200);
+  const review=await reviewResponse.json();
+  assert.equal(review.rows.length,projected.rows.length);
+  assert.equal(review.summary.runtimeApproved,0);
+  assert.equal((await page.request.post(base+"/a01-data")).status(),404);
+  await page.goto(base+"/a01-review");
+  await page.locator("#group").selectOption("sleep / down");
+  await page.locator('#frames button[title="A01-sleep-2"]').click();
+  assert.equal(await page.locator("#name").innerText(),"A01-sleep-2");
+  await page.waitForFunction(()=>document.querySelector("#images img")?.naturalWidth>0);
+  await page.locator("#note").fill("Fixture: periksa posisi kaki");
+  await page.locator("#revise").click();
+  assert.equal(await page.locator("#decision").innerText(),"revise");
+  const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#export").click()]);
+  const draft=JSON.parse(readFileSync(await download.path(),"utf8"));
+  assert.equal(draft.decisions.length,1);
+  assert.equal(draft.decisions[0].sha256,retry.candidate.sha256);
+  assert.equal(draft.decisions[0].runtimeApproved,false);
+  assert.equal(draft.runtimeApproved,false);
+  await page.locator("#clear").click();
+  await page.locator("#import").setInputFiles({name:"review.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(draft))});
+  await page.waitForFunction(()=>document.querySelector("#decision").textContent==="revise");
+  const stale={...draft,decisions:[{...draft.decisions[0],sha256:"c".repeat(64)}]};
+  await page.locator("#clear").click();
+  await page.locator("#import").setInputFiles({name:"stale.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(stale))});
+  await page.waitForFunction(()=>document.querySelector("#message").textContent.includes("1 dilewati"));
+  assert.equal(await page.locator("#decision").innerText(),"Belum diputuskan");
   console.log({
     media: data.graph.length,
     png: data.graph.filter(asset => asset.preview).length,
