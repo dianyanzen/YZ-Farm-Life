@@ -376,7 +376,7 @@
       "candidate_commit": "b55abe1089ccd19a27d118aad2c3fe22d53d27be",
       "status": "PLANNING_CANDIDATE",
       "main_real_inspired": true,
-      "local_fictional_deferred": true,
+      "local_fictional_deferred": false,
       "local_final_coverage": 1142,
       "geometry": "NORMALIZED_CURVED_OFF_CENTER_PORTS",
       "runtime_scene_px": [
@@ -408,6 +408,45 @@
           "locked_ports_preserved": true,
           "curve_bounds_pass": true,
           "junctions_pass": true,
+          "browser": "NOT_RUN",
+          "runtime": "NOT_RUN"
+        }
+      },
+      "local_network": {
+        "revision": 1,
+        "status": "PLANNING_CANDIDATE",
+        "candidate_commit": "7ba7fa7ff3c4eed5e70eae9ca062234c029477c0",
+        "min_internal_access": 1,
+        "max_total_access": 4,
+        "max_per_side": 1,
+        "frontiers_count": true,
+        "reachable_main": true,
+        "metadata": "KEMENDAGRI_VILLAGE_CODE_PLUS_FICTIONAL_RW",
+        "source": "PARTIAL_OSM_PROJECTED_OR_FICTIONAL_GOOGLE_VISUAL_PENDING",
+        "qa": {
+          "slots": 1142,
+          "admin_codes": 151,
+          "fictional_rw_codes": 1142,
+          "main_reachable": 1142,
+          "components": 1,
+          "edges": 1256,
+          "main_edges": 337,
+          "legacy_edges": 72,
+          "local_new_edges": 871,
+          "osm_projected_local_edges": 58,
+          "fictional_local_edges": 813,
+          "frontiers": 11,
+          "degree_distribution": {
+            "1": 277,
+            "2": 486,
+            "3": 242,
+            "4": 137
+          },
+          "max_hops": 8,
+          "mean_hops": 1.64,
+          "crossing_candidates": 137,
+          "loops_added": 75,
+          "grid_unchanged": true,
           "browser": "NOT_RUN",
           "runtime": "NOT_RUN"
         }
