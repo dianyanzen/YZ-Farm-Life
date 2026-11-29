@@ -7,7 +7,13 @@ COPY . .
 ARG NEXT_PUBLIC_SUPABASE_URL
 ARG NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 ARG NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE
-RUN npm run build
+ARG YZ_DOCKER_BUILD_MODE=verified
+# QA-only images may be built before full QA; compilation/type checks remain enabled.
+RUN case "$YZ_DOCKER_BUILD_MODE" in \
+    qa) npm exec -- next build ;; \
+    verified) npm run build ;; \
+    *) echo 'Invalid YZ_DOCKER_BUILD_MODE' >&2; exit 1 ;; \
+    esac
 
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app
