@@ -66,6 +66,8 @@
     "assets:a01:reconcile": "node scripts/game-assets/reconcile-a01-queue.mjs",
     "assets:a01:reconcile:write": "node scripts/game-assets/reconcile-a01-queue.mjs --write",
     "assets:a01:stage-frame": "node scripts/game-assets/stage-a01-frame.mjs",
+    "assets:npc:stage-motion": "node scripts/game-assets/stage-npc-motion-candidates.mjs",
+    "assets:npc:motion:qa": "node scripts/game-assets/audit-npc-motion-candidates.mjs",
     "test:game:a01:masters": "node tests/game-a01-master-integrity.mjs",
     "test:game:motion": "node tests/game-motion-frame-contract.mjs",
     "test:game:save-api": "node tests/game-save-api-guards.mjs",

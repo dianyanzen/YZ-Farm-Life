@@ -73,7 +73,7 @@ for(const [index,state] of [[2,"full"],[3,"partial"],[4,"empty"]]){
  assert.equal(qaResolver.yanzenSprite(frame,activity,undefined,key=>key!==candidate.prop.key).key,activity.key);
 }
 assert.equal(qaResolver.yanzenSprite(frame,{key:"sleep-2"},undefined,hasKey).key,"qa-a01-sleep-down-2");
-assert.equal(qaResolver.yanzenSprite(frame,{key:"sit-2"},undefined,hasKey).key,"sit-2");
+assert.equal(qaResolver.yanzenSprite(frame,{key:"sit-2"},undefined,hasKey).key,"qa-a01-sit-down-2");
 assert.equal(qaResolver.yanzenSprite(frame,{key:"faucet-left-2"},undefined,hasKey).key,"qa-a01-faucet-left-2");
 assert.equal(qaResolver.yanzenSprite(frame,{key:"bala-bala-4"},undefined,hasKey).prop,undefined);
 console.log("PASS: 144 motion slots, unique ownership, fixed bounds, RGBA normalization and rejection fixtures");
@@ -98,3 +98,14 @@ assert.equal(npcQa.npcAtomicQaFrame("A03","down",1,k=>k!=="qa-npc-a03-basic-up-2
 assert.equal(npcQa.npcAtomicQaFrame("A01","down",1,()=>true),undefined);
 assert.equal(npcQa.npcAtomicQaFrame("A03","down",3,()=>true),undefined);
 console.log("NPC individual motion QA selector: 60 independent URLs, complete-owner pack and local opt-in guards PASS");
+
+// The candidate stager is provenance-only: no source-rectangle extraction,
+// production master/runtime copy, runtime approval, or silent promotion.
+const npcStager = readFileSync("scripts/game-assets/stage-npc-motion-candidates.mjs", "utf8");
+assert.match(npcStager,/TECHNICAL_CANDIDATE_VISUAL_QA_PENDING/);
+assert.match(npcStager,/runtimeApproved: false/);
+assert.doesNotMatch(npcStager,/game-assets\/masters\/characters\/motion/);
+assert.doesNotMatch(npcStager,/public\/game\/assets\/characters\/motion/);
+assert.match(npcStager,/duplicate visible art/);
+assert.match(npcStager,/QA body touches canvas edge/);
+console.log("NPC candidate stager: non-production provenance and atomic QA guards PASS");

@@ -68,11 +68,21 @@ async function exportImage(key, path, expected, size, anchor) {
   }
   if (!visibleBottom) throw new Error(`Invisible export: ${key}`);
   if (anchor && !reclining && !item && Math.abs(visibleBottom - anchor[1]) > 1) throw new Error(`Foot contact mismatch: ${key}`);
+  const sitting = key.startsWith("sit-");
+  // The seated source keeps its feet on the legacy ground baseline. Record a
+  // second, explicit pelvis/bench contact so reviews can verify that a future
+  // placement change does not silently turn the pose back into a standing one.
+  const sourceSeatContact = sitting ? [(minX + maxX) / 2, minY + visibleHeight * 0.62] : null;
+  const qaSeatContact = sourceSeatContact ? [
+    Math.round(x0 + sourceSeatContact[0] * scale), Math.round(y0 + sourceSeatContact[1] * scale),
+  ] : null;
   const png = await sharp(pixels, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
   await writeFile(`${output}/${key}.png`, png);
   records.push({ key, path, sha256: hash, qaExportSHA256: createHash("sha256").update(png).digest("hex"), size, anchor: targetContact, scale, visibleBottom,
-    contactKind: item ? "held-item-grip" : reclining ? "mattress" : key.startsWith("sit-") ? "uncalibrated-sitting" : anchor ? "standing-baseline" : null,
-    sourceContact: targetContact ? sourceContact : null, sourceBounds: [minX, minY, maxX, maxY] });
+    contactKind: item ? "held-item-grip" : reclining ? "mattress" : sitting ? "seated-feet-plus-hip" : anchor ? "standing-baseline" : null,
+    sourceContact: targetContact ? sourceContact : null,
+    secondaryContact: sourceSeatContact ? { kind: "bench-seat", source: sourceSeatContact, qa: qaSeatContact } : null,
+    sourceBounds: [minX, minY, maxX, maxY] });
 }
 const frames = plan.entries.filter(e => ["motion", "activity-body"].includes(e.category));
 if (frames.length !== 185 || items.entries.length !== 12) throw new Error("Unexpected A01 inventory");
