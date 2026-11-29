@@ -329,7 +329,8 @@ def main():
                                     "remaining_districts": [], "output_sha256": digest(OUTPUT)},
                                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     MANIFEST.write_text(json.dumps({"source_files": {str(p.relative_to(DOCS)): digest(p) for p in (ADMIN, SEED, V1)},
-                                    "builder": "world-geography/build_citywide.py", "builder_sha256": digest(Path(__file__)),
+                                    "builder": "world-geography/build_citywide.py",
+                                    "builder_sha256_lf": sha256(Path(__file__).read_text(encoding="utf-8").replace("\r\n", "\n").encode("utf-8")).hexdigest(),
                                     "output_sha256": digest(OUTPUT),
                                     "gis_geometry_republished": False,
                                     "source_note": "Administrative names and parent IDs from canonical game registry snapshot; seed is provisional game planning data."},
