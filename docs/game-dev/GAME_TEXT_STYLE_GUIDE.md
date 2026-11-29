@@ -47,3 +47,5 @@
 
 
 **Pengecualian peta web publik `/maps` (keputusan pemilik 29 November 2026):** daftar rencana ekspansi boleh ditampilkan sebagai teaser dengan label Coming Soon, bukan akses nyata atau janji tanggal rilis. Aturan peta/plang di dalam gameplay tetap berlaku. Gunakan bahasa pemain, bukan jargon QA/GIS.
+
+- Pada `/maps`, Coming Soon hanya muncul saat hover/fokus/tap kotak cadangan; gunakan garis putus-putus untuk penanda visual tetap.

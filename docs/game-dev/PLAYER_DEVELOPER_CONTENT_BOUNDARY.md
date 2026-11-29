@@ -59,3 +59,5 @@ Mode pemain memakai presenter `wargaPlayerView`; mode developer menampilkan 12 s
 
 ## Pengecualian pemilik — public world map `/maps` (29 November 2026)
 Halaman peta promosi publik boleh menampilkan rencana ekspansi atlas yang sudah dikurasi, dengan Coming Soon dan penjelasan bahwa rencana dapat berubah. Ini pengecualian khusus peta web publik, bukan izin membuka zona dalam gameplay, menampilkan catatan QA, data NPC privat, kredensial, data pemain, atau editor. Gunakan allowlist field publik dan snapshot ber-versi; jangan menyajikan dump registry penelitian. Lihat `PUBLIC_WORLD_MAP_STANDARD.md`.
+
+- Klarifikasi pemilik: Coming Soon hanya tampil saat hover/fokus/tap kotak cadangan pada peta publik, bukan teks permanen di kotak.
