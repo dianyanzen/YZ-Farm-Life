@@ -1,5 +1,7 @@
 # World Atlas Standard V1 — historical baseline
 
+**Mandat terbaru Open Frontier Batch 01:** 6 kecamatan/36 kelurahan, kuota 188; tanpa layer/polygon wajib/dinding batas kota, jalan dan sungai tetap menerus ke frontier cadangan. 30/151 adalah roadmap. Ikuti [work order aktif](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md); semua bagian lama yang bertentangan superseded.
+
 **Mandat aktif terbaru — Unified Bandung World Atlas V2 (29 November 2026):** ikuti [work order](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md). Desain 295 kotak ditolak sebagai final; satu daratan tanpa lubang, proporsional terhadap luas BPS, bentuk/adjacency peta asli sebagai acuan. 52 slot/72 edge V1 dan empat scene playable tetap. Target kasar 1.142–1.150, bukan angka wajib. Sungai masuk Kebun dari utara, bukan Gang. Review HTML pemilik sebelum merge/release; semua gate tetap berlaku.
 
 **Isi setelah ini bersifat historis bila bertentangan dengan mandat V2.**
