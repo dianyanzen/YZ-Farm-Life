@@ -2,6 +2,9 @@
 
 Keputusan pemilik 29 November 2026. Atlas ini metadata perencanaan YZ Farm Life, bukan map runtime. Baca [registry JSON](world-atlas-v1.json) dan [Issue #7](https://github.com/dianyanzen/YZ-Farm-Life/issues/7). Nama, fungsi, jumlah dan posisi slot cadangan adalah kandidat yang dapat direvisi pemilik. Tidak ada izin design artwork, generate aset, isi kotak, perubahan gameplay, penambahan NPC, pembukaan portal, database atau deployment.
 
+## Standar skala terpilih — Compact World
+Pemilik memilih **GLOBAL_600X300M** sebagai satu-satunya skala aktif untuk perencanaan 30 kecamatan/151 kelurahan jangka panjang. Snapshot tiga kecamatan 111 slot/179 koneksi, 52 slot/72 edge V1 tetap terkunci; 4 playable dan 107 cadangan. Baca [policy skala](world-atlas-scale-policy.json). Skenario 300×150 dan 450×225 menjadi arsip saja; `/maps` pada revisi berikutnya menampilkan hanya Compact. Jumlah kota belum ditentukan, transformasi geografis tetap provisional, scope saat ini 18 kelurahan. Tidak ada izin deployment atau ekspansi playable.
+
 ## Mandat penelitian aktif
 Baca [Geographic Scale Work Order](WORLD_GEOGRAPHIC_SCALE_WORK_ORDER.md) sebelum bekerja. Google Maps/Earth sebagai pembanding visual yang sah; data GIS berlisensi untuk komputasi dan penyimpanan. Scope aktif seluruh 18 kelurahan Regol, Bandung Kidul dan Lengkong dalam satu atlas global; 8 kelurahan/52 slot/72 edge di bawah adalah baseline V1 yang tidak diubah. Evaluasi seluruh kandidat tambahan, skala global dan konflik luas; hasil provisional sampai bukti cukup. Tidak membuat desain visual atau mengubah runtime. Keputusan terbaru ini mengatasi instruksi atlas historis yang bertentangan.
 

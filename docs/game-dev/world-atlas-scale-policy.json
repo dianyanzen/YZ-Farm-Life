@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "decision_date": "2026-11-29",
+  "status": "OWNER_APPROVED_PLANNING_STANDARD",
+  "selected_scenario": "GLOBAL_600X300M",
+  "label": "Compact World",
+  "reference_cell_m": [
+    600,
+    300
+  ],
+  "crs": "EPSG:32748",
+  "origin_utm48s_m": [
+    788783.4,
+    9231568.9
+  ],
+  "origin_status": "PROVISIONAL_CALIBRATION",
+  "axes": "col east, row south",
+  "runtime_chunk_tiles": [
+    32,
+    16
+  ],
+  "runtime_tile_px": 20,
+  "city_long_term": {
+    "districts": 30,
+    "villages": 151,
+    "scope_status": "LONG_TERM_NOT_CURRENT_IMPLEMENTATION"
+  },
+  "active_scope": {
+    "districts": [
+      "Regol",
+      "Bandung Kidul",
+      "Lengkong"
+    ],
+    "villages": 18,
+    "slots": 111,
+    "connections": 179,
+    "existing_v1_slots": 52,
+    "existing_v1_connections": 72,
+    "playable": 4,
+    "reserved": 107,
+    "baseline_status": "SELECTED_PLANNING_SNAPSHOT_NOT_FINAL_GIS"
+  },
+  "source": {
+    "commit": "d17f8edda80c9b6aaa577b0f9f08f9dc6eefc45c",
+    "path": "docs/game-dev/world-geography/world-atlas-three-districts-candidate.json"
+  },
+  "historical_comparisons": [
+    "GLOBAL_300X150M",
+    "GLOBAL_450X225M"
+  ],
+  "public_map": {
+    "selected_scenario_only": true,
+    "coming_soon": "hover_focus_touch_only"
+  },
+  "constraints": [
+    "Keep V1 IDs, positions, names and 72 connections unchanged unless explicit owner instruction",
+    "Extend same global grid to future authorized districts; do not reset origin per district",
+    "No extra playable scenes, no runtime/save/database changes or deployment authorized by this decision",
+    "Document geographic conflicts, bridge/access uncertainty, and river flow evidence; approval of scale is not verification of all geography"
+  ]
+}
