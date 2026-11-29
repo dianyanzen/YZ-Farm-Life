@@ -12,6 +12,8 @@ description: Aturan wajib 100% individual file per aset dan per frame animasi un
 
 **Original Detail Lock (28 November 2026):** wajib mengikuti `docs/game-dev/ASSET_FIDELITY_STANDARD.md` sebelum reproduksi atau revisi; jangan mengurangi detail artwork asli.
 
+**Master Scale Audit (29 November 2026):** `docs/game-dev/MASTER_ASSET_SCALE_STANDARD.md` dan `docs/game-dev/asset-scale-profiles-v1.json` wajib dipakai untuk klasifikasi domain, dimensi, skala, pivot/attachment, UI/media, consumer dan placement. Snapshot `docs/game-dev/asset-scale-audit-map-20261129.json` adalah antrean per path, bukan bukti QA atau runtime registry. Rekonsiliasi katalog sebelum audit; desain dan planning tidak mengizinkan implementasi otomatis.
+
 ## 1. Kebijakan absolut: satu entitas visual / varian / frame = satu file independen
 1. **DILARANG** memproduksi, menyimpan sebagai keluaran final, memuat, atau merakit: spritesheet, texture atlas, contact sheet sebagai asset game, grid beberapa barang, potongan `drawImage(sx,sy,sw,sh,...)` untuk mengambil satu benda dari gambar lain, `background-position` untuk memotong ekspresi, atau komposit furnitur-interior sebagai sprite tunggal.
 2. **DILARANG SHARED ASSET**: dua objek/karakter/skin/gerak/ekspresi/varian/instance yang berbeda tidak boleh mengacu ke satu file gambar. Setiap identitas aset memiliki file unik dan metadata pemiliknya sendiri. Jangan menyalin byte identik hanya untuk menyiasati aturan; produk visual harus benar-benar disengaja untuk instance itu. Penggunaan berulang objek dalam peta harus diinventarisasi dan dimigrasikan per instance, bukan diasumsikan sudah patuh.
