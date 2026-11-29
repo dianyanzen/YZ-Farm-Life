@@ -14,6 +14,9 @@
 6. **Anchor karakter = kaki di permukaan lantai/tanah.** Collider karakter adalah footprint kaki, bukan keseluruhan tinggi sprite. Posisi dekorasi, bed, bayangan, occlusion, dan z-depth mengikuti anchor yang sama di Canvas dan Phaser.
 7. **Ground truth gameplay:** tile world 20×20 px; frame idle 24×32 px; animasi Yanzen gait/turn 32×40 px (cek kode aktual tiap revisi). Ukuran logis tidak sama dengan resolusi master. Jangan mengklaim karakter 40px lebih tinggi sebelum alpha-bounds diverifikasi.
 
+## Held item scale — standar wajib 29 November 2026
+Untuk setiap benda yang dipegang karakter, gunakan [Held Item Scale & Attachment Standard](./HELD_ITEM_SCALE_STANDARD.md). Ukuran kanvas bukan ukuran benda terlihat. Ukur visible bounds terhadap anatomi canonical, grip, socket, occlusion wajah dan kesetaraan Canvas/Phaser. Standar khusus tersebut mengikat kopi, teh, makanan, alat pertanian, pancing dan benda lain; tidak mengubah skala tubuh atau tile dunia.
+
 ## Proof of problem (kode pada 23 Nov 2026)
 - `src/lib/game/phaser-world.ts` memuat `stage1.png` dengan frame 24×32, sedangkan `yanzen-gaits.png` dan `yanzen-turns.png` 32×40; actor mengubah texture bergantung animasi tanpa satu normalisasi visible-height eksplisit.
 - `src/lib/game/world-layout.ts`: proyeksi interior 320×320 → 232×244; potongan `bed` 97×147 sumber → kira-kira 70×112 world px. **Ini ukuran crop, bukan ukuran kasur fisik terukur.**
