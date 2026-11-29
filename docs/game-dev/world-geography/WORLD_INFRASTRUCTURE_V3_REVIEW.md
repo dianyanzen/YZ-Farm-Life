@@ -42,3 +42,7 @@ QA executed in isolated JS: bounds, local seam endpoints, inventory, wet-sample 
   "geographic_reference": "SCHEMATIC_PARTIAL_OSM_BASELINE"
 }
 ```
+
+## Independent post-push verification (80be1bb)
+
+PASS: main and local seam endpoints, consecutive main cubic joins, exact preservation of all 11 closure records, all structure references and interval bounds, HTML payload counts, and branch head. Independent higher-resolution sampling used 320 steps per road cubic and 100 per water cubic; 18,758 sampled road/water contacts, zero uncovered. All 153 structural groups have a planning grade-separation solution; zero unresolved wet terminal ends. Two external deck ends continue outside the closed map. This remains sampled, schematic planning evidence, not a proof of exact geometric clearance, buildable ramps, surveyed roads, or runtime collision. Visual browser review, actual elevation/road-road grade separation, engineering of viaduct approaches, and four core-scene runtime migrations remain required before release. No deployment.
