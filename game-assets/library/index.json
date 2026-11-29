@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "source": "game-assets/catalog/asset-database.json",
-  "totalMedia": 3421,
-  "uniqueContents": 1924,
-  "totalBytes": 395895476,
+  "totalMedia": 3485,
+  "uniqueContents": 1988,
+  "totalBytes": 440855712,
   "categories": [
     {
       "id": "characters",
       "label": "Karakter dan sprite gerak",
       "description": "Aktor, avatar, karakter dan konsep profesi",
-      "mediaCount": 758,
-      "bytes": 260109746,
+      "mediaCount": 822,
+      "bytes": 305069982,
       "sections": [
         {
           "id": "aset/avatar",
@@ -42,7 +42,11 @@
         },
         {
           "id": "candidates/A01-v2",
-          "count": 294
+          "count": 298
+        },
+        {
+          "id": "candidates/npc-motion",
+          "count": 60
         },
         {
           "id": "characters",
