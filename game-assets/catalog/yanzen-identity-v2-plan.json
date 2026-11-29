@@ -4461,7 +4461,7 @@
         30
       ],
       "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
-      "status": "REJECTED_CANDIDATE_REGEN_REQUIRED"
+      "status": "STAGED_CANDIDATE_QA_PENDING"
     },
     {
       "assetId": "A01-eat-4",
@@ -4546,7 +4546,7 @@
         30
       ],
       "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
-      "status": "REJECTED_CANDIDATE_REGEN_REQUIRED"
+      "status": "STAGED_CANDIDATE_QA_PENDING"
     },
     {
       "assetId": "A01-drink-4",
@@ -4732,7 +4732,7 @@
   "candidateMasterBatch": "game-assets/catalog/yanzen-identity-v2-batch-001.json",
   "candidatePortraitBatch": "game-assets/catalog/yanzen-identity-v2-batch-003.json",
   "lastProductionQueueReconciliation": {
-    "at": "2026-11-29T01:56:44.132Z",
+    "at": "2026-11-29T02:51:30.686Z",
     "productionRequired": {
       "basic": 12,
       "walk": 24,
@@ -4755,7 +4755,7 @@
       "total": 16,
       "present": 16
     },
-    "staged": 182,
+    "staged": 184,
     "errors": [],
     "artisticallyApprovedFrames": 0,
     "runtimePromotedFrames": 0
