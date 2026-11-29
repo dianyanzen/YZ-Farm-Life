@@ -1,7 +1,7 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "decision_date": "2026-11-29",
-  "status": "OWNER_MANDATED_UNIFIED_BANDUNG_V2_REDESIGN_REVIEW_REQUIRED",
+  "status": "OWNER_MANDATED_OPEN_FRONTIER_BATCH_01",
   "selected_scenario": "GLOBAL_600X300M",
   "label": "Compact World",
   "design_priority": "GEOGRAPHIC_FORM_AND_AREA_RATIO_WITH_GAME_LOGIC_DETAIL",
@@ -180,7 +180,7 @@
     "connections": null,
     "playable": 4,
     "reserved": null,
-    "status": "CITYWIDE_DESIGN_AND_PUBLIC_MAP_ONLY"
+    "status": "LONG_TERM_CITYWIDE_ROADMAP_NOT_CURRENT_BATCH_GATE"
   },
   "seed": {
     "districts": [
@@ -205,15 +205,16 @@
   "public_map": {
     "selected_scenario_only": true,
     "coming_soon": "hover_focus_touch_only",
-    "release": "V2_OWNER_HTML_REVIEW_THEN_EXISTING_DEPLOYMENT_POLICY"
+    "release": "BATCH_01_OWNER_HTML_REVIEW_THEN_EXISTING_DEPLOYMENT_POLICY"
   },
   "constraints": [
     "Keep 52 V1 slots and 72 V1 edges unchanged; preserve 4 playable scenes",
-    "One contiguous geographic-inspired city mask, zero interior holes, area-proportional allocation",
+    "One contiguous dense designed batch mask, zero interior holes, area proportional allocation; no mandatory administrative city polygon or boundary layer",
     "600x300m nominal reference; runtime unchanged; report effective density separately",
     "Cikapundung north to south ANC-03 ANC-05 PSL-02 WAT-01 PSL-04, no PSL-03, verify runtime seams",
     "Every village at least one slot, total measured not hardcoded",
-    "No new playable scenes or runtime/save/database/asset changes; owner HTML review and QA before release"
+    "No new playable scenes or runtime/save/database/asset changes; owner HTML review and QA before release",
+    "Future routes/waterways retain explicit reserved frontier seam ports; no live access or hard city boundary collision"
   ],
   "v2": {
     "rejected_candidate": {
@@ -258,6 +259,34 @@
         "S-out"
       ]
     },
-    "owner_html_review_before_merge_release": true
+    "owner_html_review_before_merge_release": true,
+    "city_boundary_required": false,
+    "open_frontier": true,
+    "batch_01": {
+      "districts": 6,
+      "villages": 36,
+      "quota": 188,
+      "additional_districts": 3,
+      "additional_villages": 18,
+      "additional_quota": 77
+    }
+  },
+  "active_batch": {
+    "id": "V2-BATCH-01",
+    "districts": 6,
+    "villages": 36,
+    "quota": 188,
+    "additional_districts": 3,
+    "additional_villages": 18,
+    "additional_quota": 77,
+    "district_ids": [
+      "bdg/regol",
+      "bdg/lengkong",
+      "bdg/bandung-kidul",
+      "bdg/astanaanyar",
+      "bdg/sumur-bandung",
+      "bdg/batununggal"
+    ],
+    "quota_status": "PLANNING_ONLY"
   }
 }

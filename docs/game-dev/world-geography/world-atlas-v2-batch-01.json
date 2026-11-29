@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "status": "SCOPE_AND_QUOTA_VALIDATED_GRID_NOT_BUILT",
+  "long_term": {
+    "districts": 30,
+    "villages": 151,
+    "quota": 1142
+  },
+  "active_batch": "V2-BATCH-01",
+  "selection": "Direct adjacency and useful expansion seams west/north/east; not a numerical distance ranking",
+  "seed_districts": [
+    "bdg/regol",
+    "bdg/lengkong",
+    "bdg/bandung-kidul"
+  ],
+  "new_districts": [
+    "bdg/astanaanyar",
+    "bdg/sumur-bandung",
+    "bdg/batununggal"
+  ],
+  "scope": {
+    "districts": 6,
+    "villages": 36,
+    "quota": 188,
+    "additional_districts": 3,
+    "additional_villages": 18,
+    "additional_quota": 77
+  },
+  "districts": [
+    {
+      "id": "bdg/astanaanyar",
+      "name": "Astanaanyar",
+      "phase": "BATCH_01",
+      "quota": 20,
+      "actual_slots": null,
+      "area_km2": 2.89,
+      "villages": [
+        {
+          "id": "bdg/astanaanyar/cibadak",
+          "name": "Cibadak"
+        },
+        {
+          "id": "bdg/astanaanyar/karang-anyar",
+          "name": "Karanganyar"
+        },
+        {
+          "id": "bdg/astanaanyar/karasak",
+          "name": "Karasak"
+        },
+        {
+          "id": "bdg/astanaanyar/nyengseret",
+          "name": "Nyengseret"
+        },
+        {
+          "id": "bdg/astanaanyar/panjunan",
+          "name": "Panjunan"
+        },
+        {
+          "id": "bdg/astanaanyar/pelindung-hewan",
+          "name": "Pelindung Hewan"
+        }
+      ],
+      "direction": "W",
+      "adjacent_to": [
+        "bdg/regol"
+      ],
+      "source": "https://sip.bandung.go.id/kecamatan/astana-anyar",
+      "support": "Astanaanyar west of Regol; official profile cross-reference",
+      "reference_url": "https://ppid.bandung.go.id/storage/ppid_pembantu/informasi_berkala/8EUeTp8gBL7x2LtucfDpifz7OUtGBYhxrAHAbiWA.pdf"
+    },
+    {
+      "id": "bdg/bandung-kidul",
+      "name": "Bandung Kidul",
+      "phase": "SEED",
+      "quota": 43,
+      "actual_slots": null,
+      "area_km2": 6.06,
+      "villages": [
+        {
+          "id": "bdg/bandung-kidul/batununggal",
+          "name": "Batununggal"
+        },
+        {
+          "id": "bdg/bandung-kidul/kujangsari",
+          "name": "Kujangsari"
+        },
+        {
+          "id": "bdg/bandung-kidul/mengger",
+          "name": "Mengger"
+        },
+        {
+          "id": "bdg/bandung-kidul/wates",
+          "name": "Wates"
+        }
+      ]
+    },
+    {
+      "id": "bdg/batununggal",
+      "name": "Batununggal",
+      "phase": "BATCH_01",
+      "quota": 34,
+      "actual_slots": null,
+      "area_km2": 5.03,
+      "villages": [
+        {
+          "id": "bdg/batununggal/binong",
+          "name": "Binong"
+        },
+        {
+          "id": "bdg/batununggal/cibangkong",
+          "name": "Cibangkong"
+        },
+        {
+          "id": "bdg/batununggal/gumuruh",
+          "name": "Gumuruh"
+        },
+        {
+          "id": "bdg/batununggal/kacapiring",
+          "name": "Kacapiring"
+        },
+        {
+          "id": "bdg/batununggal/kebon-gedang",
+          "name": "Kebon Gedang"
+        },
+        {
+          "id": "bdg/batununggal/kebon-waru",
+          "name": "Kebonwaru"
+        },
+        {
+          "id": "bdg/batununggal/maleer",
+          "name": "Maleer"
+        },
+        {
+          "id": "bdg/batununggal/samoja",
+          "name": "Samoja"
+        }
+      ],
+      "direction": "E",
+      "adjacent_to": [
+        "bdg/lengkong"
+      ],
+      "source": "https://multisite.bandung.go.id/kecamatan-lengkong/profilkecamatan/sejarah-visi-dan-misi/",
+      "support": "Lengkong east borders Batununggal"
+    },
+    {
+      "id": "bdg/lengkong",
+      "name": "Lengkong",
+      "phase": "SEED",
+      "quota": 39,
+      "actual_slots": null,
+      "area_km2": 5.9,
+      "villages": [
+        {
+          "id": "bdg/lengkong/burangrang",
+          "name": "Burangrang"
+        },
+        {
+          "id": "bdg/lengkong/cijagra",
+          "name": "Cijagra"
+        },
+        {
+          "id": "bdg/lengkong/cikawao",
+          "name": "Cikawao"
+        },
+        {
+          "id": "bdg/lengkong/lingkar-selatan",
+          "name": "Lingkar Selatan"
+        },
+        {
+          "id": "bdg/lengkong/malabar",
+          "name": "Malabar"
+        },
+        {
+          "id": "bdg/lengkong/paledang",
+          "name": "Paledang"
+        },
+        {
+          "id": "bdg/lengkong/turangga",
+          "name": "Turangga"
+        }
+      ]
+    },
+    {
+      "id": "bdg/regol",
+      "name": "Regol",
+      "phase": "SEED",
+      "quota": 29,
+      "actual_slots": null,
+      "area_km2": 4.3,
+      "villages": [
+        {
+          "id": "bdg/regol/ancol",
+          "name": "Ancol"
+        },
+        {
+          "id": "bdg/regol/balong-gede",
+          "name": "Balonggede"
+        },
+        {
+          "id": "bdg/regol/ciateul",
+          "name": "Ciateul"
+        },
+        {
+          "id": "bdg/regol/cigereleng",
+          "name": "Cigereleng"
+        },
+        {
+          "id": "bdg/regol/ciseureuh",
+          "name": "Ciseureuh"
+        },
+        {
+          "id": "bdg/regol/pasirluyu",
+          "name": "Pasirluyu"
+        },
+        {
+          "id": "bdg/regol/pungkur",
+          "name": "Pungkur"
+        }
+      ]
+    },
+    {
+      "id": "bdg/sumur-bandung",
+      "name": "Sumur Bandung",
+      "phase": "BATCH_01",
+      "quota": 23,
+      "actual_slots": null,
+      "area_km2": 3.4,
+      "villages": [
+        {
+          "id": "bdg/sumur-bandung/babakan-ciamis",
+          "name": "Babakan Ciamis"
+        },
+        {
+          "id": "bdg/sumur-bandung/braga",
+          "name": "Braga"
+        },
+        {
+          "id": "bdg/sumur-bandung/kebon-pisang",
+          "name": "Kebon Pisang"
+        },
+        {
+          "id": "bdg/sumur-bandung/merdeka",
+          "name": "Merdeka"
+        }
+      ],
+      "direction": "N",
+      "adjacent_to": [
+        "bdg/regol",
+        "bdg/lengkong"
+      ],
+      "source": "https://multisite.bandung.go.id/kecamatan-sumur-bandung/profilkecamatan/sejarah-visi-dan-misi/",
+      "support": "Sumur Bandung south borders Regol and Lengkong"
+    }
+  ],
+  "frontier_policy": {
+    "no_city_boundary_layer": true,
+    "no_city_boundary_collision": true,
+    "no_mandatory_city_polygon": true,
+    "internal_holes_max": 0,
+    "land_components_4neighbor": 1,
+    "roads_to_future_regions": "EXPLICIT_DIRECTION_AND_TARGET_RESERVED_NON_PLAYABLE",
+    "natural_soft_gates": [
+      "road works",
+      "festival",
+      "bridge repairs",
+      "transport route not open",
+      "story gate"
+    ],
+    "water_frontiers": "paired future continuation port; never terminate mid-scene",
+    "no_runtime_changes": true
+  },
+  "following_candidates": [
+    "bdg/buahbatu",
+    "bdg/bojongloa-kidul"
+  ],
+  "source_quota_commit": "d5c917b6adf116cf9cfca50c5403a521e4837610"
+}
