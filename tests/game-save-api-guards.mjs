@@ -49,7 +49,7 @@ function load(path) {
   const compiled = ts.transpileModule(readFileSync(path, "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
-  const module = { exports: {} };
+  const testModule = { exports: {} };
   const require = name => {
     if (name === "next/server") return { NextResponse: Response };
     if (name === "@/lib/supabase/server") return { createClient: async () => db };
@@ -57,10 +57,10 @@ function load(path) {
     if (name.startsWith("@/lib/game/")) return load("src/lib/game/" + name.split("/").at(-1) + ".ts");
     throw Error("Unexpected import " + name);
   };
-  vm.runInNewContext(compiled, { exports: module.exports, module, require, console, Request, Response,
+  vm.runInNewContext(compiled, { exports: testModule.exports, module: testModule, require, console, Request, Response,
     TextEncoder, TextDecoder, URL, Date, process: { env: { YZ_GAME_PUBLIC_ORIGIN: origin } } });
-  modules.set(path, module.exports);
-  return module.exports;
+  modules.set(path, testModule.exports);
+  return testModule.exports;
 }
 const { PUT, POST } = load("src/app/api/game/save/route.ts");
 const { readBoundedGameJson } = load("src/lib/game/bounded-json.ts");

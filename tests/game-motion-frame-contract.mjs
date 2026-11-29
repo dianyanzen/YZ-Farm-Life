@@ -26,13 +26,22 @@ assert.ok(inspectMotionPixels(neutral,24,32,short).errors.length);
 const resolverSource = ts.transpileModule(readFileSync("src/lib/game/yanzen-sprite.ts", "utf8"), {
  compilerOptions: { module: ts.ModuleKind.CommonJS },
 }).outputText;
+const qaSource = ts.transpileModule(readFileSync("src/lib/game/a01-runtime-qa.ts", "utf8"), {
+ compilerOptions: { module: ts.ModuleKind.CommonJS },
+}).outputText;
+function loadQa(hostname, enabled) {
+ const exports = {};
+ runInNewContext(qaSource, { exports, window: { location: { hostname } },
+  process: { env: { NEXT_PUBLIC_YZ_A01_RUNTIME_QA: enabled ? "1" : "" } } });
+ return exports;
+}
 for (const enabled of [undefined, false, true]) {
  const exports = {};
  runInNewContext(resolverSource, {
   exports, ...(enabled === undefined ? {} : {
    process: { env: { NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE: enabled ? "1" : "" } },
   }),
-  require: () => ({ WORLD: { tile: 20 } }),
+  require: name => name === "./a01-runtime-qa" ? loadQa("localhost", false) : { WORLD: { tile: 20 } },
  });
  assert.equal(Object.keys(exports.yanzenIdleCandidates).length, enabled ? 4 : 0);
  for (const dir of ["down", "left", "right", "up"]) {
@@ -46,4 +55,25 @@ for (const enabled of [undefined, false, true]) {
   assert.equal(exports.yanzenSprite({ ...frame, pose: 2 }, undefined, undefined, exists).source, "gaits");
  }
 }
+assert.equal(Object.keys(loadQa("example.com", true).a01RuntimeQaAssets()).length,0);
+const qa=loadQa("127.0.0.1",true);
+const qaAssets=qa.a01RuntimeQaAssets();
+assert.equal(Object.keys(qaAssets).length,197);
+const qaResolver={};
+runInNewContext(resolverSource,{exports:qaResolver,
+ require:name=>name==="./a01-runtime-qa"?qa:{WORLD:{tile:20}}});
+const frame={position:{x:4,y:3,dir:"down"},state:{},pose:null};
+const hasKey=key=>Object.hasOwn(qaAssets,key);
+for(const [index,state] of [[2,"full"],[3,"partial"],[4,"empty"]]){
+ const activity={key:"kopi-hitam-"+index,propKey:"kopi-hitam-"+index+"-prop"};
+ const candidate=qaResolver.yanzenSprite(frame,activity,undefined,hasKey);
+ assert.equal(candidate.key,"qa-a01-drink-down-"+index);
+ assert.equal(candidate.prop.key,"qa-a01-item-kopi-hitam-"+state);
+ assert.ok(Number.isInteger(candidate.prop.x) && Number.isInteger(candidate.prop.y));
+ assert.equal(qaResolver.yanzenSprite(frame,activity,undefined,key=>key!==candidate.prop.key).key,activity.key);
+}
+assert.equal(qaResolver.yanzenSprite(frame,{key:"sleep-2"},undefined,hasKey).key,"qa-a01-sleep-down-2");
+assert.equal(qaResolver.yanzenSprite(frame,{key:"sit-2"},undefined,hasKey).key,"sit-2");
+assert.equal(qaResolver.yanzenSprite(frame,{key:"faucet-left-2"},undefined,hasKey).key,"qa-a01-faucet-left-2");
+assert.equal(qaResolver.yanzenSprite(frame,{key:"bala-bala-4"},undefined,hasKey).prop,undefined);
 console.log("PASS: 144 motion slots, unique ownership, fixed bounds, RGBA normalization and rejection fixtures");

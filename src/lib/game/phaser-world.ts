@@ -10,6 +10,7 @@
 import { poultryStock } from "./model";
 import * as Phaser from "phaser";
 import { yanzenIdleCandidates, yanzenSprite } from "./yanzen-sprite";
+import { a01RuntimeQaAssets } from "./a01-runtime-qa";
 import { activityAssets } from "./character-activities";
 import { farmEffectAssets, farmEffectKey } from "./farm-effect-art";
 import { RESIDENT_HOMES, isResidentHome, WORLD, facing, isOutdoorLocation, npcHere, activeQuestProps, weatherForDay, type GameLocation, type GameState } from "./model";
@@ -89,7 +90,11 @@ class YZWorldScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.on("loaderror", () => this.failed(new Error("Gagal memuat aset Phaser.")));
+    this.load.on("loaderror", (file: { key: string }) => {
+      // The shared selector checks texture existence and falls back per pose.
+      if (file.key.startsWith("yz-activity-qa-a01-")) return;
+      this.failed(new Error("Gagal memuat aset Phaser."));
+    });
     for (const [id,path] of Object.entries(outdoorSources)) {
       if (id.startsWith("terrain-")) this.load.svg("yz-map-"+id,"/game/assets/"+path);
       else if (path.endsWith(".svg")) this.load.svg("yz-map-"+id,"/game/assets/"+path,
@@ -100,7 +105,8 @@ class YZWorldScene extends Phaser.Scene {
     this.load.spritesheet("yz-gaits", "/game/assets/characters/yanzen-gaits.png", { frameWidth: 32, frameHeight: 40 });
     this.load.spritesheet("yz-turns", "/game/assets/characters/yanzen-turns.png", { frameWidth: 32, frameHeight: 40 });
     for(const [key,path] of Object.entries(farmEffectAssets))this.load.svg("yz-effect-"+key,"/game/assets/"+path,{width:16,height:16});
-    for(const [key,path] of Object.entries({...activityAssets,...yanzenIdleCandidates}))this.load.image("yz-activity-"+key,"/game/assets/"+path);
+    for(const [key,path] of Object.entries({...activityAssets,...yanzenIdleCandidates,...a01RuntimeQaAssets()}))
+      this.load.image("yz-activity-"+key,path.startsWith("/")?path:"/game/assets/"+path);
     for(const home of RESIDENT_HOMES)this.load.image(home.location,"/game/assets/residences/"+home.location+".png");
     this.load.svg("yz-home-day", "/game/assets/pasirluyu/rumah-yanzen-interior-day.svg", { width: 480, height: HEIGHT });
     this.load.svg("yz-home-evening", "/game/assets/pasirluyu/rumah-yanzen-interior-evening.svg", { width: 480, height: HEIGHT });

@@ -26,7 +26,7 @@ assert.ok(phone.includes('/game/data/npc/index.json')&&phone.includes('/game/dat
 assert.ok(phone.includes('WARGAPEDIA_CATEGORIES.some'),'all internal 12 sections validated');
 assert.ok(phone.includes('wargaPlayerView(profile)'));
 assert.ok(encyclopedia.includes('wargaPlayerView(profile)'));
-assert.ok(phone.includes('onSelect(person.id)'));
+assert.ok(phone.includes('selectResident(person.id)'));
 assert.ok(phone.includes('data-character-card={person.id}')&&phone.includes('data-character-detail={selectedId}'));
 assert.ok(phone.includes('approvedLegacyId(currentResident)'));
 assert.ok(phone.includes('game.bonds[activeNpc.id]'));

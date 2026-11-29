@@ -173,6 +173,7 @@ try {
   const stopped = await playerX();
   await walk.waitForTimeout(350);
   const right = walk.getByRole('button', { name: 'Kanan', exact: true });
+  await right.scrollIntoViewIfNeeded();
   const rect = await right.boundingBox();
   await walk.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
   await walk.mouse.down();

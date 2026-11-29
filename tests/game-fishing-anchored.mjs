@@ -8,10 +8,9 @@ const source=readFileSync("src/lib/game/fishing-visuals.ts","utf8");
 const js=ts.transpileModule(source,{
  compilerOptions:{esModuleInterop:true,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}
 }).outputText;
-const module={exports:{}};
-vm.runInNewContext(js,{exports:module.exports,module,
- require:createRequire(new URL("../src/lib/game/fishing-visuals.ts",import.meta.url))});
-const {fishingGeometry,fishingPopupLabel,fishingPopupPosition,FISHING_TILE_PX}=module.exports;
+const testModule = { exports: {} };
+vm.runInNewContext(js,{exports:testModule.exports,module: testModule, require:createRequire(new URL("../src/lib/game/fishing-visuals.ts",import.meta.url))});
+const {fishingGeometry,fishingPopupLabel,fishingPopupPosition,FISHING_TILE_PX}=testModule.exports;
 assert.equal(FISHING_TILE_PX,20);
 const axes={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 for(const dir of Object.keys(axes)){

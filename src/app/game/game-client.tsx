@@ -15,6 +15,7 @@ import { marketItemAssets } from "@/lib/game/market-art";
 import { farmEffectAssets } from "@/lib/game/farm-effect-art";
 import { type WorldArt } from "@/lib/game/draw-world";
 import { yanzenIdleCandidates } from "@/lib/game/yanzen-sprite";
+import { a01RuntimeQaAssets } from "@/lib/game/a01-runtime-qa";
 import { YANZEN_MODULAR_INTERIORS_ENABLED, yanzenInteriorAssets } from "@/lib/game/yanzen-interior-art";
 import { START_LOCATION } from "@/lib/game/bandung-locations";
 import WorldRegionDirectory from "./world-region-directory";
@@ -27,7 +28,7 @@ import GameDialog from "./game-dialog";
 import type { ResidentProfile } from "@/lib/game/resident-profile";
 import {approvedLegacyId,conservativeDisplayMatch} from "@/lib/game/legacy-identity";
 import { questObjective, questTalk, questTalks, tales, followUpTales, followUpTalk, followUpAvailable, inspectFollowUpProp } from "@/lib/game/personal-quests";
-import DialoguePanel, { Portrait, ResidentPortrait } from "./dialogue-panel";
+import DialoguePanel, { A01PhonePortrait, A01ProfileFace, A01SpecialPortrait, Portrait, ResidentPortrait } from "./dialogue-panel";
 import ToolWarehouse from "./tool-warehouse";
 import SluiceCutscene from "./sluice-cutscene";
 import {FishingScene} from "./fishing-scene";
@@ -146,10 +147,10 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
       image.onload = () => { if(active)setArt(previous=>({...previous,effects:{...previous.effects,[key]:image}})); };
       image.src = "/game/assets/"+path;
     }
-    for (const [key,path] of Object.entries({...activityAssets,...yanzenIdleCandidates})) {
+    for (const [key,path] of Object.entries({...activityAssets,...yanzenIdleCandidates,...a01RuntimeQaAssets()})) {
       const image = new Image();
       image.onload = () => { if(active)setArt(previous=>({...previous,activityAssets:{...previous.activityAssets,[key]:image}})); };
-      image.src = "/game/assets/"+path;
+      image.src = path.startsWith("/") ? path : "/game/assets/"+path;
     }
     for (const [key,path] of Object.entries(outdoorSources)) {
       const image = new Image();
@@ -311,7 +312,6 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
   // Fishing timers exist only while a cast is active. A reload never restores
   // a hooked fish; the cost of the bait and total attempts remain in the save.
   const gameRef=useRef(game);
-  gameRef.current=game;
   const fishingRef=useRef<ActiveFishing|null>(null);
   const fishingId=useRef(0);
   const [fishingSession,setFishingSession]=useState<ActiveFishing|null>(null);
@@ -480,6 +480,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
   const lastArea = useRef(game.location);
   const portalArrival = useRef(false);
   useLayoutEffect(() => {
+    gameRef.current=game;
     scene.current = { game, art, swing, runMode, fishingSession, fishingNotice, activity };
     if(lastArea.current!==game.location){
       field.clear();
@@ -1073,6 +1074,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
             </div>
             <div className="yzg-phone-content" data-dialog-scroll>
               {phoneTab === "apps" && <>
+                <A01PhonePortrait/>
                 <div className="yzg-phone-greeting">{timeGreeting(game.minutes).toUpperCase()}, YANZEN <strong>Ada kabar dari kebun dan tetangga.</strong><small>Hari {game.day} · Cuaca {weatherForDay(game.day)} · {areaTitle(game.location)}</small></div>
                 <div className="yzg-app-grid">{APPS.map(app => <button key={app.id} data-dialog-start={app.id === "chat" ? "" : undefined} onClick={() => {
                   setRouteMessage("");
@@ -1114,7 +1116,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
               {phoneTab === "ikd" && <>
                 <div className="yzg-phone-card yzg-id">
                   <span className="yzg-id-eyebrow">IKD · IDENTITAS KARAKTER DIGITAL</span>
-                  <div className="yzg-id-portrait"><NextImage className="yzg-character-preview" src="/game/assets/portraits/bandung/professions/work-A01.png" alt="Potret Yanzen" width={80} height={80} unoptimized/></div>
+                  <div className="yzg-id-portrait"><A01SpecialPortrait variant="profession"/></div>
                   <strong>YANZEN</strong>
                   <p className="yzg-id-subtitle">Warga Pasirluyu</p>
                   <dl>
@@ -1202,6 +1204,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
                 })}
               </>}
               {phoneTab === "stats" && <>
+                <A01ProfileFace/>
                 <div className="yzg-phone-card"><b>YANZEN · Lv. {playerLevel(game)}</b><p>Petani urban · Hari {game.day}</p>
                   <p>Berjalan, bertani dan berinteraksi tanpa batas energi. Tidur di rumah untuk berganti hari dan menumbuhkan tanaman.</p>
                   <div className="yzg-phone-stats">

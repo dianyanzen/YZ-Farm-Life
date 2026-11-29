@@ -1,9 +1,11 @@
 import { createServer } from "node:http";
+import { createHash } from "node:crypto";
 import { createReadStream, existsSync, readFileSync, realpathSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, relative, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assetHash } from "./asset-hash.mjs";
+import { buildA01Review } from "./a01-review-data.mjs";
 import { classifyDuplicates, summarizeGroups, fidelityState } from "./asset-preservation.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -63,12 +65,24 @@ for (const slot of slots) {
   slot.validation = validated.get(slot.assetId) ?? null;
   slot.duplicateOf = duplicates.get(slot.assetId) ?? null;
 }
+const a01 = buildA01Review({
+  plan: json("yanzen-identity-v2-plan.json"),
+  intake: json("yanzen-a01-production-intake.json"),
+  consumables: json("yanzen-a01-consumables-plan.json"),
+  batches: [json("yanzen-identity-v2-batch-001.json"),json("yanzen-identity-v2-batch-003.json")],
+  hash: path => assetHash(root,path), preview: register,
+});
+// Bind served A01 bytes to the same snapshot that produced the review hashes.
+const reviewImages = new Map(a01.rows.flatMap(row =>
+  [row.candidate, ...row.references, row.legacy].filter(item => item?.preview && item.sha256)
+    .map(item => [item.preview, item.sha256])));
 const payload = { graph, slots, legacy: audit.findings, stats: inventory.stats, duplicateSummary: summarizeGroups(duplicateGroups) };
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(payload, null, 2));
 } else {
   const images = new Map([...files.values()].map(({ actual, url }) => [url, actual]));
   const html = readFileSync(new URL("./asset-studio.html", import.meta.url));
+  const a01Html = readFileSync(new URL("./a01-review.html", import.meta.url));
   const server = createServer((request, response) => {
     const reply = (type, body) => { response.setHeader("Content-Type", type); response.end(body); };
     response.setHeader("X-Content-Type-Options", "nosniff");
@@ -76,8 +90,21 @@ if (process.argv.includes("--json")) {
     if (request.method === "GET" && request.headers.host === "127.0.0.1:" + server.address().port) {
       if (request.url === "/") return reply("text/html; charset=utf-8", html);
       if (request.url === "/data") return reply("application/json", JSON.stringify(payload));
+      if (request.url === "/a01-review") return reply("text/html; charset=utf-8", a01Html);
+      if (request.url === "/a01-data") return reply("application/json", JSON.stringify(a01));
       const file = images.get(request.url);
       if (file) {
+        if (reviewImages.has(request.url)) {
+          try {
+            const bytes = readFileSync(file);
+            if (createHash("sha256").update(bytes).digest("hex") !== reviewImages.get(request.url)) {
+              response.writeHead(409).end("Asset changed; restart Studio");
+              return;
+            }
+            response.setHeader("Cache-Control","no-store");
+            return reply("image/png", bytes);
+          } catch { response.writeHead(404).end(); return; }
+        }
         response.setHeader("Content-Type", "image/png");
         createReadStream(file).on("error", () => response.destroy()).pipe(response);
         return;
