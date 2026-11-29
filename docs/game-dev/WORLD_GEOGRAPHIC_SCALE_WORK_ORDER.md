@@ -1,5 +1,9 @@
 # World Geographic Scale Work Order
 
+**SUPERSEDED FOR EXECUTION:** mandat aktif terbaru adalah [CITYWIDE Game Logic First](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md) dan [policy](world-atlas-scale-policy.json). Instruksi berikut adalah arsip riset tiga kecamatan, tidak lagi gate pelaksanaan. Geography First, scope 18, validasi GIS wajib sebelum desain, dan pilihan skenario alternatif tidak berlaku sebagai penghambat pekerjaan citywide. Pertahankan lisensi, provenance, V1, dan keamanan.
+
+# World Geographic Scale Work Order
+
 ## Keputusan pemilik terbaru — Compact World (29 November 2026)
 
 Mandat ini mengatasi instruksi historis yang meminta pengembangan paralel atau pemilihan tiga skenario. Pemilik memilih **GLOBAL_600X300M** karena cakupan jangka panjang 30 kecamatan/151 kelurahan memerlukan skala produksi yang realistis. [Policy terstruktur](world-atlas-scale-policy.json) menjadi sumber aturan skala.
