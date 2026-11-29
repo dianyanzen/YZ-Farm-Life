@@ -3532,7 +3532,7 @@
       "existingRuntimeFile": "public/game/assets/characters/activities/sleep-2.png",
       "originalReference": "public/game/assets/characters/activities/sleep-2.png",
       "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "STAGED_CANDIDATE_QA_PENDING",
+      "status": "REJECTED_CANDIDATE_REGEN_REQUIRED",
       "sourceSHA256": "24bb3dbaf5a9a50a138723d6ceadcbb2705f61ab80ff4a8c8bd46fc13fe3d26f",
       "runtimeSHA256": "24bb3dbaf5a9a50a138723d6ceadcbb2705f61ab80ff4a8c8bd46fc13fe3d26f"
     },
@@ -4461,7 +4461,7 @@
         30
       ],
       "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
-      "status": "STAGED_CANDIDATE_QA_PENDING"
+      "status": "REJECTED_CANDIDATE_REGEN_REQUIRED"
     },
     {
       "assetId": "A01-eat-4",
@@ -4546,7 +4546,7 @@
         30
       ],
       "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
-      "status": "STAGED_CANDIDATE_QA_PENDING"
+      "status": "REJECTED_CANDIDATE_REGEN_REQUIRED"
     },
     {
       "assetId": "A01-drink-4",
@@ -4732,7 +4732,7 @@
   "candidateMasterBatch": "game-assets/catalog/yanzen-identity-v2-batch-001.json",
   "candidatePortraitBatch": "game-assets/catalog/yanzen-identity-v2-batch-003.json",
   "lastProductionQueueReconciliation": {
-    "at": "2026-11-29T01:39:23.964Z",
+    "at": "2026-11-29T01:56:44.132Z",
     "productionRequired": {
       "basic": 12,
       "walk": 24,
@@ -4755,7 +4755,7 @@
       "total": 16,
       "present": 16
     },
-    "staged": 185,
+    "staged": 182,
     "errors": [],
     "artisticallyApprovedFrames": 0,
     "runtimePromotedFrames": 0

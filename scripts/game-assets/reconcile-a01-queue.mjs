@@ -7,15 +7,18 @@ import { expectedMotionSlots } from "./motion-frame-contract.mjs";
 const planPath = "game-assets/catalog/yanzen-identity-v2-plan.json";
 const plan = JSON.parse(readFileSync(planPath, "utf8"));
 const sha = path => createHash("sha256").update(readFileSync(path)).digest("hex");
-const generated = new Set((existsSync("game-assets/catalog/yanzen-a01-production-intake.json")
-  ? JSON.parse(readFileSync("game-assets/catalog/yanzen-a01-production-intake.json", "utf8")).candidates : [])
+const intakeCandidates = existsSync("game-assets/catalog/yanzen-a01-production-intake.json")
+  ? JSON.parse(readFileSync("game-assets/catalog/yanzen-a01-production-intake.json", "utf8")).candidates : [];
+const generated = new Set(intakeCandidates
   .filter(item => item.status === "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING").map(item => item.assetId));
+const rejected = new Set(intakeCandidates.filter(item => item.status === "VISUAL_QA_REJECTED").map(item => item.assetId));
 const pilotSlots = new Map(expectedMotionSlots().filter(slot => slot.ownerId === "legacy:A01").map(slot => [slot.assetId, slot]));
 const motionRequired = plan.entries.filter(entry => entry.category === "motion").length;
 const activityRequired = plan.entries.filter(entry => entry.category === "activity-body").length;
+const activeProductionIds = new Set(plan.entries.filter(entry => ["motion", "activity-body"].includes(entry.category)).map(entry => entry.assetId));
 const result = { productionRequired: { basic: 12, walk: 24, run: 24, weight: 24, activityBody: activityRequired, total: motionRequired + activityRequired },
   motion: { total: 0, existingCandidates: 0, missing: 0 }, activityBody: { total: 0, legacyPresent: 0, missing: 0 },
-  props: { total: 0, present: 0 }, staged: generated.size, errors: [] };
+  props: { total: 0, present: 0 }, staged: [...generated].filter(id => activeProductionIds.has(id)).length, errors: [] };
 for (const entry of plan.entries ?? []) {
   if (entry.category === "motion") {
     result.motion.total++;
@@ -33,6 +36,7 @@ for (const entry of plan.entries ?? []) {
       if (w !== slot.canvasSize[0] || h !== slot.canvasSize[1]) result.errors.push({ assetId: entry.assetId, issue: "runtime dimension mismatch" });
     } else result.motion.missing++;
     if (generated.has(entry.assetId)) entry.status = "STAGED_CANDIDATE_QA_PENDING";
+    else if (rejected.has(entry.assetId)) entry.status = "REJECTED_CANDIDATE_REGEN_REQUIRED";
   } else if (entry.category === "activity-body") {
     result.activityBody.total++;
     const source = entry.existingSourceFile, runtime = entry.existingRuntimeFile;
@@ -44,6 +48,7 @@ for (const entry of plan.entries ?? []) {
       if (entry.sourceSHA256 !== entry.runtimeSHA256) result.errors.push({ assetId: entry.assetId, issue: "legacy source/runtime bytes differ" });
     } else result.activityBody.missing++;
     if (generated.has(entry.assetId)) entry.status = "STAGED_CANDIDATE_QA_PENDING";
+    else if (rejected.has(entry.assetId)) entry.status = "REJECTED_CANDIDATE_REGEN_REQUIRED";
   } else if (entry.category === "activity-prop") {
     result.props.total++;
     const path = entry.existingRuntimeFile;

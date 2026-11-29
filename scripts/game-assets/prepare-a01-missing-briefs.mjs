@@ -3,9 +3,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const plan = JSON.parse(readFileSync("game-assets/catalog/yanzen-identity-v2-plan.json", "utf8"));
+const itemPlan = JSON.parse(readFileSync("game-assets/catalog/yanzen-a01-consumables-plan.json", "utf8"));
 const intake = JSON.parse(readFileSync("game-assets/catalog/yanzen-a01-production-intake.json", "utf8"));
 const staged = new Set(intake.candidates.filter(item => item.status === "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING")
   .map(item => item.assetId));
+const activeBodySlots = plan.entries.filter(item => ["motion", "activity-body"].includes(item.category));
 const actions = {
   hoe: "swing a hoe to cultivate soil", seed: "plant seeds into a prepared furrow",
   water: "water a crop with a watering can", harvest: "pick ripe crops carefully",
@@ -14,7 +16,7 @@ const actions = {
   sleep: "lie down and sleep", eat: "perform the generic eating gesture without food baked into the body",
   drink: "perform the generic drinking gesture without a cup baked into the body",
 };
-const entries = plan.entries.filter(item => ["motion", "activity-body"].includes(item.category) && !staged.has(item.assetId));
+const entries = activeBodySlots.filter(item => !staged.has(item.assetId));
 const briefs = entries.map(item => {
   const direction = item.direction;
   const body = direction === "down" ? "front" : direction === "up" ? "back" : direction?.endsWith("left") ? "left" : "right";
@@ -29,7 +31,15 @@ const briefs = entries.map(item => {
     references, handoffPath: `tmp/A01-${item.action}-${direction}-${item.frameIndex}.png`, prompt,
     status: "ARTWORK_GENERATION_PENDING", blocker: "image generation HTTP 429 usage_limit_reached" };
 });
-const output = { schemaVersion: 1, characterId: "A01", expectedTotal: plan.entries.filter(item => ["motion", "activity-body"].includes(item.category)).length,
-  stagedCount: staged.size, missingCount: briefs.length, briefs };
+const itemBriefs = itemPlan.entries.filter(item => !staged.has(item.assetId)).map(item => ({
+  assetId: item.assetId, itemId: item.itemId, state: item.state,
+  reference: item.reference, handoffPath: `tmp/A01-item-${item.itemId}-${item.state}.png`,
+  prompt: `Create exactly ONE transparent pixel-art item sprite for ${item.assetId}. Show ${item.itemId} in its ${item.state} consumption state with a clear visible difference from the full and empty states. Preserve the original item and vessel identity. One independent item only, centered square canvas, no person, hands, sheet, collage, background or text.`,
+  status: "ARTWORK_REGENERATION_REQUIRED",
+}));
+const output = { schemaVersion: 1, characterId: "A01", expectedTotal: activeBodySlots.length,
+  stagedCount: activeBodySlots.filter(item => staged.has(item.assetId)).length, missingCount: briefs.length, briefs,
+  expectedItemStates: itemPlan.entries.length, stagedItemStates: itemPlan.entries.filter(item => staged.has(item.assetId)).length,
+  missingItemStates: itemBriefs.length, itemBriefs };
 writeFileSync("game-assets/catalog/yanzen-a01-pending-artwork-briefs.json", JSON.stringify(output, null, 2) + "\n");
-console.log(`Prepared ${briefs.length} exact A01 artwork briefs; ${staged.size}/${output.expectedTotal} individual candidates staged.`);
+console.log(`Prepared ${briefs.length} exact A01 artwork briefs; ${output.stagedCount}/${output.expectedTotal} individual body/motion candidates staged.`);

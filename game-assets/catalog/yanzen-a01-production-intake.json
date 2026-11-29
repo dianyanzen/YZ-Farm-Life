@@ -5639,9 +5639,14 @@
         12,
         30
       ],
-      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "status": "VISUAL_QA_REJECTED",
       "runtimeApproved": false,
-      "stagedAt": "2026-11-29T01:31:04.928Z"
+      "stagedAt": "2026-11-29T01:31:04.928Z",
+      "visualReview": {
+        "reviewer": "Codex focused visual inspection",
+        "status": "reject-for-regeneration",
+        "reason": "Standing pose despite sleeping phase; no lying/resting body silhouette."
+      }
     },
     {
       "assetId": "A01-sleep-3",
@@ -5767,9 +5772,14 @@
         12,
         30
       ],
-      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "status": "VISUAL_QA_REJECTED",
       "runtimeApproved": false,
-      "stagedAt": "2026-11-29T01:34:09.329Z"
+      "stagedAt": "2026-11-29T01:34:09.329Z",
+      "visualReview": {
+        "reviewer": "Codex focused visual inspection",
+        "status": "reject-for-regeneration",
+        "reason": "Adds waist belt, extra vest fasteners and boot laces absent from body master; visual fidelity failure."
+      }
     },
     {
       "assetId": "A01-eat-4",
@@ -5927,9 +5937,14 @@
         12,
         30
       ],
-      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "status": "VISUAL_QA_REJECTED",
       "runtimeApproved": false,
-      "stagedAt": "2026-11-29T01:37:34.767Z"
+      "stagedAt": "2026-11-29T01:37:34.767Z",
+      "visualReview": {
+        "reviewer": "Codex focused visual inspection",
+        "status": "reject-for-regeneration",
+        "reason": "Adds waist belt, extra vest fasteners and boot laces absent from body master; visual fidelity failure."
+      }
     },
     {
       "assetId": "A01-drink-4",
@@ -6263,9 +6278,14 @@
         10,
         10
       ],
-      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "status": "VISUAL_QA_REJECTED",
       "runtimeApproved": false,
-      "stagedAt": "2026-11-29T01:47:26.923Z"
+      "stagedAt": "2026-11-29T01:47:26.923Z",
+      "visualReview": {
+        "reviewer": "Codex focused visual inspection",
+        "status": "reject-for-regeneration",
+        "reason": "Coffee level appears near full rather than clearly half-filled; state progression ambiguous."
+      }
     },
     {
       "assetId": "item:A01/kopi-hitam/empty",
