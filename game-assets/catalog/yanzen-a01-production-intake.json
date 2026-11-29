@@ -5479,9 +5479,11 @@
         12,
         30
       ],
-      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "status": "SUPERSEDED_BY_NEWER_CANDIDATE",
       "runtimeApproved": false,
-      "stagedAt": "2026-11-29T01:27:23.779Z"
+      "stagedAt": "2026-11-29T01:27:23.779Z",
+      "supersededAt": "2026-11-29T21:54:45.899Z",
+      "supersededBy": "game-assets/candidates/characters/A01-v2/individual/4d54a626e44d03dceeb5fd1b-v02.png"
     },
     {
       "assetId": "A01-sit-2",
@@ -5511,9 +5513,11 @@
         12,
         30
       ],
-      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "status": "SUPERSEDED_BY_NEWER_CANDIDATE",
       "runtimeApproved": false,
-      "stagedAt": "2026-11-29T01:28:12.693Z"
+      "stagedAt": "2026-11-29T01:28:12.693Z",
+      "supersededAt": "2026-11-29T21:54:47.143Z",
+      "supersededBy": "game-assets/candidates/characters/A01-v2/individual/24bb47afd5c4e15d274e5684-v02.png"
     },
     {
       "assetId": "A01-sit-3",
@@ -5543,9 +5547,11 @@
         12,
         30
       ],
-      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "status": "SUPERSEDED_BY_NEWER_CANDIDATE",
       "runtimeApproved": false,
-      "stagedAt": "2026-11-29T01:28:48.294Z"
+      "stagedAt": "2026-11-29T01:28:48.294Z",
+      "supersededAt": "2026-11-29T21:54:48.343Z",
+      "supersededBy": "game-assets/candidates/characters/A01-v2/individual/4fc8488deca9508d598148f3-v02.png"
     },
     {
       "assetId": "A01-sit-4",
@@ -5575,9 +5581,11 @@
         12,
         30
       ],
-      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "status": "SUPERSEDED_BY_NEWER_CANDIDATE",
       "runtimeApproved": false,
-      "stagedAt": "2026-11-29T01:29:26.720Z"
+      "stagedAt": "2026-11-29T01:29:26.720Z",
+      "supersededAt": "2026-11-29T21:54:49.538Z",
+      "supersededBy": "game-assets/candidates/characters/A01-v2/individual/3cd7f55d0311ad2c56620426-v02.png"
     },
     {
       "assetId": "A01-sleep-1",
@@ -6806,6 +6814,134 @@
       "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
       "runtimeApproved": false,
       "stagedAt": "2026-11-29T15:06:20.830Z"
+    },
+    {
+      "assetId": "A01-sit-1",
+      "category": "activity-body",
+      "action": "sit",
+      "direction": "down",
+      "frameIndex": 1,
+      "attempt": 2,
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/4d54a626e44d03dceeb5fd1b-v02.png",
+      "sha256": "bf241f8a3e386b2bf4d5d4bf94ca78da53b2160319a4feac5de4c49a22c71b04",
+      "gitBlobSha": "6aa85f59555a2f14013846280d2ff776233b8bed",
+      "sourceCanvasSize": [
+        1024,
+        1536
+      ],
+      "sourceAlphaBounds": [
+        195,
+        286,
+        830,
+        1492
+      ],
+      "targetCanvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "runtimeApproved": false,
+      "stagedAt": "2026-11-29T21:54:45.899Z"
+    },
+    {
+      "assetId": "A01-sit-2",
+      "category": "activity-body",
+      "action": "sit",
+      "direction": "down",
+      "frameIndex": 2,
+      "attempt": 2,
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/24bb47afd5c4e15d274e5684-v02.png",
+      "sha256": "1443ec203b6f47dfeea2c5307d7d911a1d06a3587ca0481f37127838cedb25ca",
+      "gitBlobSha": "5260704f970df78ed02371f3fbc3758d9e001907",
+      "sourceCanvasSize": [
+        1024,
+        1536
+      ],
+      "sourceAlphaBounds": [
+        223,
+        115,
+        800,
+        1488
+      ],
+      "targetCanvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "runtimeApproved": false,
+      "stagedAt": "2026-11-29T21:54:47.143Z"
+    },
+    {
+      "assetId": "A01-sit-3",
+      "category": "activity-body",
+      "action": "sit",
+      "direction": "down",
+      "frameIndex": 3,
+      "attempt": 2,
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/4fc8488deca9508d598148f3-v02.png",
+      "sha256": "edec5848b3dc84bef244f73ce9e78ae09795857e3088d0208fbf213d7b32e45b",
+      "gitBlobSha": "9547b5a983b2ada731ab71e571bc66b2f5d506d0",
+      "sourceCanvasSize": [
+        1024,
+        1536
+      ],
+      "sourceAlphaBounds": [
+        214,
+        207,
+        788,
+        1473
+      ],
+      "targetCanvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "runtimeApproved": false,
+      "stagedAt": "2026-11-29T21:54:48.343Z"
+    },
+    {
+      "assetId": "A01-sit-4",
+      "category": "activity-body",
+      "action": "sit",
+      "direction": "down",
+      "frameIndex": 4,
+      "attempt": 2,
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/3cd7f55d0311ad2c56620426-v02.png",
+      "sha256": "ed4459605bf8fafc2e984a6126bbd80c11a8997def971969cbe4d909175788d2",
+      "gitBlobSha": "d1dfe4cbc9abadd1183e6b820d2947145b9abe58",
+      "sourceCanvasSize": [
+        1024,
+        1536
+      ],
+      "sourceAlphaBounds": [
+        195,
+        300,
+        814,
+        1489
+      ],
+      "targetCanvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
+      "runtimeApproved": false,
+      "stagedAt": "2026-11-29T21:54:49.538Z"
     }
   ]
 }

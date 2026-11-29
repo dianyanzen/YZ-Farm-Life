@@ -49,9 +49,6 @@ export function a01QaActivity(key: string) {
   if (!match) return;
   const [, action, direction = "down", frame] = match;
   const item = items.find(value => value === action);
-  // Reviewed Sit candidates are standing poses, so keep the legacy seating
-  // path until a seated source with a defensible hip contact is available.
-  if (action === "sit") return;
   if (!item) return { body: `${action}-${direction}-${frame}` };
   const drink = item === "kopi-hitam" || item === "teh-hangat";
   const index = Number(frame);
