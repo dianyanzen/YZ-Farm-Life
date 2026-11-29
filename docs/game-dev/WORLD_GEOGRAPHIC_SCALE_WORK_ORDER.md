@@ -1,5 +1,9 @@
 # World Geographic Scale Work Order
 
+**Mandat aktif terbaru — Unified Bandung World Atlas V2 (29 November 2026):** ikuti [work order](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md). Desain 295 kotak ditolak sebagai final; satu daratan tanpa lubang, proporsional terhadap luas BPS, bentuk/adjacency peta asli sebagai acuan. 52 slot/72 edge V1 dan empat scene playable tetap. Target kasar 1.142–1.150, bukan angka wajib. Sungai masuk Kebun dari utara, bukan Gang. Review HTML pemilik sebelum merge/release; semua gate tetap berlaku.
+
+**Isi setelah ini bersifat historis bila bertentangan dengan mandat V2.**
+
 **SUPERSEDED FOR EXECUTION:** mandat aktif terbaru adalah [CITYWIDE Game Logic First](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md) dan [policy](world-atlas-scale-policy.json). Instruksi berikut adalah arsip riset tiga kecamatan, tidak lagi gate pelaksanaan. Geography First, scope 18, validasi GIS wajib sebelum desain, dan pilihan skenario alternatif tidak berlaku sebagai penghambat pekerjaan citywide. Pertahankan lisensi, provenance, V1, dan keamanan.
 
 # World Geographic Scale Work Order
@@ -32,7 +36,7 @@ Berlaku untuk ChatGPT/Codex pada Issue #7 dan semua pengembangan atlas selanjutn
 ### 3. Satu skala geografis global
 - Pertahankan ukuran runtime 32×16 tile, tile 20 px, chunk 640×320 px; jangan mengubah skala aset. Skala geografis adalah konsep kompresi terpisah dari skala visual/gameplay.
 - Gunakan CRS metrik konsisten (mis. EPSG:32748), titik acuan yang terlacak, origin global, orientasi, satu standar ukuran meter dunia nyata per kotak (rasio 2:1 sebagai kandidat awal, atau distorsi terdokumentasi bila dibutuhkan). Gunakan skala Compact dan origin global terpilih; uji residual kalibrasi bila diperlukan; tidak boleh memakai bounding box independen per kelurahan sebagai atlas global. Catat formula, parameter, sumber anchor, residual jarak dan kompromi terhadap empat scene Pasirluyu existing. Jika anchor belum cukup, buat transform kandidat berstatus PROVISIONAL; jangan menyatakan slot georeferensi final.
-- Untuk skenario Compact hitung footprint, luas/cakupan polygon, jumlah slot per kelurahan, konflik/overlap, posisi relatif dan keterjangkauan. **Keputusan terbaru pemilik:** 52 kotak V1 dan 72 koneksi yang sudah dibuat tetap dikunci; perbedaan terhadap GIS hanya catatan riset, bukan usulan koreksi atau relokasi kotak lama. Kandidat baru mengisi koordinat lain di sekitar baseline. Gunakan batas resmi jika tersedia, atau pembanding historis/OSM dengan label eksplisit. Blokir klaim final, bukan analisis kandidat.
+- Untuk skenario Compact hitung footprint, luas/cakupan polygon, jumlah slot per kelurahan, konflik/overlap, posisi relatif dan keterjangkauan. Bandingkan 52 slot V1 dengan usulan koreksi; jangan mengubah V1 sebelum approval. Gunakan batas resmi jika tersedia, atau pembanding historis/OSM dengan label eksplisit. Blokir klaim final, bukan analisis kandidat.
 - Audit semua 72 koneksi dengan geometri jalan, persimpangan dan crossing sungai. Bedakan graf game, fakta OSM, dan fakta resmi. Koneksi kandidat harus dua arah bila layak, tidak memotong sungai tanpa jembatan, dan tidak membuat slot terisolasi. Jangan mengasumsikan arah hulu/hilir dari urutan vertex; gunakan elevasi/hidrologi yang sah. Jangan menyamakan jalan terdekat dengan akses aktual.
 
 ### 4. Eksekusi dan gate bukti

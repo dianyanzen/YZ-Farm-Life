@@ -1,8 +1,12 @@
 # World Atlas Standard V1 — historical baseline
 
+**Mandat aktif terbaru — Unified Bandung World Atlas V2 (29 November 2026):** ikuti [work order](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md). Desain 295 kotak ditolak sebagai final; satu daratan tanpa lubang, proporsional terhadap luas BPS, bentuk/adjacency peta asli sebagai acuan. 52 slot/72 edge V1 dan empat scene playable tetap. Target kasar 1.142–1.150, bukan angka wajib. Sungai masuk Kebun dari utara, bukan Gang. Review HTML pemilik sebelum merge/release; semua gate tetap berlaku.
+
+**Isi setelah ini bersifat historis bila bertentangan dengan mandat V2.**
+
 **Mandat aktif:** [CITYWIDE Game Logic First](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md). Scope 30 kecamatan/151 kelurahan, peta asli referensi, desain game prioritas. Seluruh isi V1 di bawah adalah arsip baseline, bukan pembatas scope atau aturan Geography First aktif. Compact 600×300 m, seed 111, V1 52/72 terkunci, 4 playable. Rilis `/maps` publik setelah QA; tidak membuka wilayah gameplay.
 
-Keputusan pemilik 29 November 2026. Atlas ini rancangan peta untuk pengembangan YZ Farm Life, bukan map runtime. Baca [registry JSON](world-atlas-v1.json) dan [Issue #7](https://github.com/dianyanzen/YZ-Farm-Life/issues/7). Nama, fungsi, jumlah dan posisi slot cadangan adalah kandidat yang dapat direvisi pemilik. Rancangan struktur peta, hubungan wilayah, koridor jalan dan sungai boleh dikembangkan sebagai dokumen perencanaan. Hanya empat scene Pasirluyu yang playable. Rancangan ini tidak mengizinkan artwork final, generate aset, isi kotak cadangan di game, perubahan gameplay, penambahan NPC, pembukaan portal, database atau deployment.
+Keputusan pemilik 29 November 2026. Atlas ini metadata perencanaan YZ Farm Life, bukan map runtime. Baca [registry JSON](world-atlas-v1.json) dan [Issue #7](https://github.com/dianyanzen/YZ-Farm-Life/issues/7). Nama, fungsi, jumlah dan posisi slot cadangan adalah kandidat yang dapat direvisi pemilik. Tidak ada izin design artwork, generate aset, isi kotak, perubahan gameplay, penambahan NPC, pembukaan portal, database atau deployment.
 
 ## Standar skala terpilih — Compact World
 Pemilik memilih **GLOBAL_600X300M** sebagai satu-satunya skala aktif untuk perencanaan 30 kecamatan/151 kelurahan jangka panjang. Snapshot tiga kecamatan 111 slot/179 koneksi, 52 slot/72 edge V1 tetap terkunci; 4 playable dan 107 cadangan. Baca [policy skala](world-atlas-scale-policy.json). Skenario 300×150 dan 450×225 menjadi arsip saja; `/maps` pada revisi berikutnya menampilkan hanya Compact. Jumlah kota belum ditentukan, transformasi geografis tetap provisional, scope saat ini 18 kelurahan. Tidak ada izin deployment atau ekspansi playable.
@@ -10,24 +14,13 @@ Pemilik memilih **GLOBAL_600X300M** sebagai satu-satunya skala aktif untuk peren
 ## Mandat penelitian aktif
 Baca [Geographic Scale Work Order](WORLD_GEOGRAPHIC_SCALE_WORK_ORDER.md) sebelum bekerja. Google Maps/Earth sebagai pembanding visual yang sah; data GIS berlisensi untuk komputasi dan penyimpanan. Scope aktif seluruh 18 kelurahan Regol, Bandung Kidul dan Lengkong dalam satu atlas global; 8 kelurahan/52 slot/72 edge di bawah adalah baseline V1 yang tidak diubah. Evaluasi seluruh kandidat tambahan, skala global dan konflik luas; hasil provisional sampai bukti cukup. Tidak membuat desain visual atau mengubah runtime. Keputusan terbaru ini mengatasi instruksi atlas historis yang bertentangan.
 
-Hasil penelitian tiga kecamatan dan tiga skenario skala global ada di [review terbaru](world-geography/WORLD_ATLAS_THREE_DISTRICTS_REVIEW.md) dan [registry kandidat](world-geography/world-atlas-three-districts-candidate.json). Jumlah kandidat pada masing-masing skenario bukan keputusan jumlah kotak final; atlas V1 di bawah tetap baseline yang tidak diubah.
-
-**Kunci kotak pemilik:** seluruh 52 ID, koordinat, nama kandidat dan 72 koneksi V1 dipertahankan apa adanya dalam setiap skenario perluasan. Selisih dengan polygon nyata menjadi catatan adaptasi game. Rencana sepuluh kelurahan tambahan hanya menambah kandidat pada koordinat yang belum ditempati; tidak merelokasi atau mengubah kotak lama.
-
 ## Geography First (historical reference, superseded by Game Logic First)
 - Identitas administratif mengikuti bukti peta asli: batas resmi Pemkot/BIG dan koordinat lokasi referensi, kemudian adjacency, sungai, jalan, landmark. Peta game adaptasi bukan 1:1. Dataset historis hanya pembanding; jangan distribusikan polygon mentah tanpa lisensi.
 - Slot global abstrak bukan koordinat bumi; belum ada transform geografis global. Posisi dan nama arah/toponim wajib ditinjau setelah overlay. Referensi landmark belum berarti objek ada atau lokasi final. Lima koordinat sekolah berasal dari analisis sebelumnya, perlu validasi ulang terhadap catatan resmi dan transform; sumber tepat belum lengkap. BPS vs polygon Wates belum direkonsiliasi.
 - Pasirluyu tetap satu-satunya playable. WAT-01 di plot kiri bawah kandidat Wates, bukan Pasirluyu sesuai arahan pemilik; administratif provisional. MGR-01 di bawah bantaran, ANC-05 di utara kebun provisional. Slot Wates versi ini merevisi susunan enam slot bawah dari catatan sebelumnya satu kolom ke barat untuk menghindari benturan Mengger.
 
 ## Registry dan nama
-Daftar administratif lengkap untuk tiga kecamatan yang melatari atlas ada di [referensi administrasi](world-atlas-administration-v1.json): Regol 7 kelurahan, Lengkong 7, Bandung Kidul 4. Delapan kelurahan di tabel berikut adalah subset kandidat atlas, bukan daftar lengkap 18 kelurahan. BAT berarti **Kelurahan Batununggal, Kecamatan Bandung Kidul**, bukan Kecamatan Batununggal. Sepuluh kelurahan lain kini masuk scope perencanaan slot kandidat terpisah sesuai mandat pemilik; tidak menambah slot canonical atau area playable baru.
-
 ID slot stabil, nama zona kandidat berbeda dari nama properti, landmark dan scene ID runtime. Jangan rename scene ID existing. `field` tetap field, meskipun kandidat nama Kebun Pasirluyu. Empat nama existing tetap berlaku di runtime sampai izin revisi. Semua 48 slot tetangga `RESERVED_NON_PLAYABLE` dan EMPTY, tanpa scene ID. Peternakan Wates merupakan kandidat nama/fungsi, bukan bangunan atau ternak yang telah ada. Jika kelak disetujui, fokus sapi dengan nol sapi pada awal cerita; kandang ayam existing tetap di kebun. Ini bukan izin implementasi ternak.
-
-### Bagaimana V1 disusun dan apa yang terbukti
-Commit `64a1dd0` menambahkan registry 52 slot dan standar ini sekaligus. Delapan wilayah kandidat dipilih dari tiga kecamatan; luas polygon historis dan SHA sumber dicatat per wilayah. Jumlah slot merupakan sampel envelope polygon yang disesuaikan untuk grid abstrak, **bukan** perhitungan luas administratif yang mengharuskan jumlah tertentu. Slot lalu diberi koordinat `col,row`, nama kandidat dan 72 edge tetangga kardinal untuk menjaga graf tetap tersambung. Empat scene Pasirluyu yang sudah ada dipertahankan playable; 48 slot lain disimpan sebagai cadangan kosong. Referensi landmark, jalan dan air ditambahkan sebagai petunjuk terpisah, tanpa mengubah edge menjadi jalan nyata.
-
-Validasi sebelumnya hanya membuktikan keunikan ID/koordinat dan keterjangkauan graf hipotetis 52/52. Ia tidak membuktikan batas kelurahan, lokasi jalan atau sungai, identitas geografis setiap slot, jembatan, maupun kelayakan runtime. Untuk memperoleh peta geografis, tahapan berikutnya memerlukan polygon resmi berversi, koordinat titik referensi yang terlacak, overlay jalan/sungai, pemeriksaan konflik, baru keputusan pemilik atas pemetaan slot. Data administratif lengkap ini tidak mengisi slot kosong atau mengubah jumlahnya.
 
 | Kelurahan | Kecamatan | Kotak | Playable |
 |---|---|---:|---:|
@@ -98,11 +91,9 @@ Validasi sebelumnya hanya membuktikan keunikan ID/koordinat dan keterjangkauan g
 | BAT-10 | 5 | 3 | Batununggal Tenggara | Cadangan |
 
 ## Konektivitas
-Pertahankan 3 sambungan dua arah existing. 69 sambungan lain hanya reservasi graf, bukan jalan nyata terverifikasi. Semua 72 edge menghubungkan tetangga kardinal; 52/52 simpul dapat dicapai dari PSL-02 jika seluruh edge kelak dibuka. Tidak menambah portal sekarang. **Keputusan pemilik:** dalam dunia game, Cikapundung melalui Kebun Pasirluyu (PSL-02), calon Peternakan Wates (WAT-01), dan Bantaran Pasirluyu (PSL-04) demi kontinuitas cerita. Ini adaptasi fiksi yang sengaja menyerupai geografi Bandung, bukan klaim jalur sungai nyata. Perpanjangan usulan ANC-05 dan MGR-01 tetap provisional. Temuan GIS boleh membimbing bentuk dan karakter bantaran, tetapi tidak membatalkan tiga titik cerita tersebut. Cikapundung Kolot dan saluran lain tetap identitas air terpisah. Jalan dan air harus memakai geometri sambungan yang konsisten setelah izin implementasi; jangan menutupi air dengan seam rumput atau membuka jalan melalui air tanpa jembatan. Pertahankan irigasi dan sluice existing independen.
+Pertahankan 3 sambungan dua arah existing. 69 sambungan lain hanya reservasi graf, bukan jalan nyata terverifikasi. Semua 72 edge menghubungkan tetangga kardinal; 52/52 simpul dapat dicapai dari PSL-02 jika seluruh edge kelak dibuka. Tidak menambah portal sekarang. Jalur air utama usulan ANC-05 → PSL-02 → WAT-01 → PSL-04 → MGR-01, belum overlay GIS. Cikapundung Kolot bukan otomatis aliran yang sama. Jalan dan air harus memakai geometri sambungan yang konsisten setelah izin implementasi; jangan menutupi air dengan seam rumput atau membuka jalan melalui air tanpa jembatan. Pertahankan irigasi dan sluice existing independen.
 
 ## Gate perubahan mendatang
-Referensi nama ruas, simpang, gang dan aliran air beserta batas buktinya disimpan di [registry jalan dan sungai](world-atlas-road-water-v1.json). Sumber administratif membuktikan nama atau lokasi yang disebut, sedangkan geometri ruas, posisi perpotongan sungai, dan padanan edge grid masih memerlukan overlay GIS. Cikapundung, Cikapundung Kolot dan saluran Soekarno-Hatta dicatat terpisah.
-
 1. Periksa bukti geografis dan konflik nama; approval pemilik untuk revisi canonical.
 2. Validasi ID/koordinat unik, edge kardinal dua arah, keterjangkauan, dan empat scene existing.
 3. Perbarui registry dan dokumen dalam commit docs-only. Jangan import registry perencanaan ke runtime. Tidak boleh mengaktifkan wilayah baru hingga pemilik mengizinkan.

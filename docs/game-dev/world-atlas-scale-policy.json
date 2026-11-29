@@ -1,10 +1,10 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "decision_date": "2026-11-29",
-  "status": "OWNER_APPROVED_CITYWIDE_PLANNING_AND_PUBLIC_MAP_RELEASE_SCOPE",
+  "status": "OWNER_MANDATED_UNIFIED_BANDUNG_V2_REDESIGN_REVIEW_REQUIRED",
   "selected_scenario": "GLOBAL_600X300M",
   "label": "Compact World",
-  "design_priority": "GAME_LOGIC_FIRST_GEOGRAPHY_REFERENCE_ONLY",
+  "design_priority": "GEOGRAPHIC_FORM_AND_AREA_RATIO_WITH_GAME_LOGIC_DETAIL",
   "reference_cell_m": [
     600,
     300
@@ -205,13 +205,59 @@
   "public_map": {
     "selected_scenario_only": true,
     "coming_soon": "hover_focus_touch_only",
-    "release": "CITYWIDE_AFTER_QA_AND_EXISTING_DEPLOYMENT_POLICY"
+    "release": "V2_OWNER_HTML_REVIEW_THEN_EXISTING_DEPLOYMENT_POLICY"
   },
   "constraints": [
     "Keep 52 V1 slots and 72 V1 edges unchanged; preserve 4 playable scenes",
-    "GIS is reference only; distinguish fictional game geometry from source evidence",
-    "Cikapundung game continuous north to south through PSL-02 WAT-01 PSL-04; matching seams and explicit crossings",
-    "Every village has at least one slot; total count measured not prescribed",
-    "No new playable scenes or runtime/save/database changes; public map release only after QA"
-  ]
+    "One contiguous geographic-inspired city mask, zero interior holes, area-proportional allocation",
+    "600x300m nominal reference; runtime unchanged; report effective density separately",
+    "Cikapundung north to south ANC-03 ANC-05 PSL-02 WAT-01 PSL-04, no PSL-03, verify runtime seams",
+    "Every village at least one slot, total measured not hardcoded",
+    "No new playable scenes or runtime/save/database/asset changes; owner HTML review and QA before release"
+  ],
+  "v2": {
+    "rejected_candidate": {
+      "slots": 295,
+      "roads": 396,
+      "commit": "5f2188f57dbde0c2d10082b8fb564e1a8a8f3ad2",
+      "retention": "HISTORICAL_ONLY"
+    },
+    "area_reference_km2": 167.31,
+    "seed_area_km2": 16.26,
+    "seed_slots": 111,
+    "allocation_method": "BPS_AREA_PROPORTIONAL_SEED_DENSITY_LARGEST_REMAINDER",
+    "nominal_area_estimate_slots": 930,
+    "seed_density_estimate_slots": 1142,
+    "working_target_approx": 1150,
+    "exact_target": null,
+    "nominal_reference_not_literal_footprint": true,
+    "interior_holes_max": 0,
+    "land_components_4neighbor": 1,
+    "district_quota_tolerance": {
+      "absolute_slots": 2,
+      "relative": 0.1,
+      "formula": "max(absolute_slots, relative * quota)"
+    },
+    "required_river_order": [
+      "ANC-03",
+      "ANC-05",
+      "PSL-02",
+      "WAT-01",
+      "PSL-04"
+    ],
+    "forbidden_main_river_slots": [
+      "PSL-03"
+    ],
+    "required_ports": {
+      "PSL-02": [
+        "N-in",
+        "S-out"
+      ],
+      "PSL-04": [
+        "W-in",
+        "S-out"
+      ]
+    },
+    "owner_html_review_before_merge_release": true
+  }
 }
