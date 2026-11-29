@@ -3,6 +3,8 @@
   "as_of": "2026-11-29",
   "status": "PLANNING_ONLY",
   "scope": "Pasirluyu first; all neighbor content empty",
+  "transport_hydrography_reference": "world-atlas-road-water-v1.json",
+  "administrative_reference": "world-atlas-administration-v1.json",
   "grid": {
     "tile_px": 20,
     "chunk_tiles": [
@@ -1460,7 +1462,9 @@
   ],
   "water_reference": {
     "id": "RIVER_CIKAPUNDUNG",
-    "status": "CONCEPTUAL_NOT_GIS_VERIFIED",
+    "status": "OWNER_DEFINED_STORY_ADAPTATION_NOT_REAL_GEOGRAPHY",
+    "owner_defined_core_slots": ["PSL-02", "WAT-01", "PSL-04"],
+    "provisional_extension_slots": ["ANC-05", "MGR-01"],
     "proposed_continuity": [
       "ANC-05",
       "PSL-02",

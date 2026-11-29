@@ -1,0 +1,217 @@
+{
+  "schema_version": 2,
+  "decision_date": "2026-11-29",
+  "status": "OWNER_APPROVED_CITYWIDE_PLANNING_AND_PUBLIC_MAP_RELEASE_SCOPE",
+  "selected_scenario": "GLOBAL_600X300M",
+  "label": "Compact World",
+  "design_priority": "GAME_LOGIC_FIRST_GEOGRAPHY_REFERENCE_ONLY",
+  "reference_cell_m": [
+    600,
+    300
+  ],
+  "crs": "EPSG:32748",
+  "origin_utm48s_m": [
+    788783.4,
+    9231568.9
+  ],
+  "origin_status": "PROVISIONAL_REFERENCE_ANCHOR_NOT_GEOGRAPHIC_CONSTRAINT",
+  "axes": "col east, row south",
+  "runtime_chunk_tiles": [
+    32,
+    16
+  ],
+  "runtime_tile_px": 20,
+  "active_scope": {
+    "district_count": 30,
+    "village_count": 151,
+    "districts": [
+      {
+        "id": "bdg/andir",
+        "name": "Andir",
+        "villages": 6
+      },
+      {
+        "id": "bdg/antapani",
+        "name": "Antapani",
+        "villages": 4
+      },
+      {
+        "id": "bdg/arcamanik",
+        "name": "Arcamanik",
+        "villages": 4
+      },
+      {
+        "id": "bdg/astanaanyar",
+        "name": "Astanaanyar",
+        "villages": 6
+      },
+      {
+        "id": "bdg/babakan-ciparay",
+        "name": "Babakan Ciparay",
+        "villages": 6
+      },
+      {
+        "id": "bdg/bandung-kidul",
+        "name": "Bandung Kidul",
+        "villages": 4
+      },
+      {
+        "id": "bdg/bandung-kulon",
+        "name": "Bandung Kulon",
+        "villages": 8
+      },
+      {
+        "id": "bdg/bandung-wetan",
+        "name": "Bandung Wetan",
+        "villages": 3
+      },
+      {
+        "id": "bdg/batununggal",
+        "name": "Batununggal",
+        "villages": 8
+      },
+      {
+        "id": "bdg/bojongloa-kaler",
+        "name": "Bojongloa Kaler",
+        "villages": 5
+      },
+      {
+        "id": "bdg/bojongloa-kidul",
+        "name": "Bojongloa Kidul",
+        "villages": 6
+      },
+      {
+        "id": "bdg/buahbatu",
+        "name": "Buahbatu",
+        "villages": 4
+      },
+      {
+        "id": "bdg/cibeunying-kaler",
+        "name": "Cibeunying Kaler",
+        "villages": 4
+      },
+      {
+        "id": "bdg/cibeunying-kidul",
+        "name": "Cibeunying Kidul",
+        "villages": 6
+      },
+      {
+        "id": "bdg/cibiru",
+        "name": "Cibiru",
+        "villages": 4
+      },
+      {
+        "id": "bdg/cicendo",
+        "name": "Cicendo",
+        "villages": 6
+      },
+      {
+        "id": "bdg/cidadap",
+        "name": "Cidadap",
+        "villages": 3
+      },
+      {
+        "id": "bdg/cinambo",
+        "name": "Cinambo",
+        "villages": 4
+      },
+      {
+        "id": "bdg/coblong",
+        "name": "Coblong",
+        "villages": 6
+      },
+      {
+        "id": "bdg/gedebage",
+        "name": "Gedebage",
+        "villages": 4
+      },
+      {
+        "id": "bdg/kiaracondong",
+        "name": "Kiaracondong",
+        "villages": 6
+      },
+      {
+        "id": "bdg/lengkong",
+        "name": "Lengkong",
+        "villages": 7
+      },
+      {
+        "id": "bdg/mandalajati",
+        "name": "Mandalajati",
+        "villages": 4
+      },
+      {
+        "id": "bdg/panyileukan",
+        "name": "Panyileukan",
+        "villages": 4
+      },
+      {
+        "id": "bdg/rancasari",
+        "name": "Rancasari",
+        "villages": 4
+      },
+      {
+        "id": "bdg/regol",
+        "name": "Regol",
+        "villages": 7
+      },
+      {
+        "id": "bdg/sukajadi",
+        "name": "Sukajadi",
+        "villages": 5
+      },
+      {
+        "id": "bdg/sukasari",
+        "name": "Sukasari",
+        "villages": 4
+      },
+      {
+        "id": "bdg/sumur-bandung",
+        "name": "Sumur Bandung",
+        "villages": 4
+      },
+      {
+        "id": "bdg/ujungberung",
+        "name": "Ujungberung",
+        "villages": 5
+      }
+    ],
+    "slots": null,
+    "connections": null,
+    "playable": 4,
+    "reserved": null,
+    "status": "CITYWIDE_DESIGN_AND_PUBLIC_MAP_ONLY"
+  },
+  "seed": {
+    "districts": [
+      "Regol",
+      "Bandung Kidul",
+      "Lengkong"
+    ],
+    "villages": 18,
+    "slots": 111,
+    "connections": 179,
+    "existing_v1_slots": 52,
+    "existing_v1_connections": 72,
+    "playable": 4,
+    "reserved": 107,
+    "source_commit": "d17f8edda80c9b6aaa577b0f9f08f9dc6eefc45c"
+  },
+  "source_registry": "src/lib/game/data/bandung-master-registry.json",
+  "historical_comparisons": [
+    "GLOBAL_300X150M",
+    "GLOBAL_450X225M"
+  ],
+  "public_map": {
+    "selected_scenario_only": true,
+    "coming_soon": "hover_focus_touch_only",
+    "release": "CITYWIDE_AFTER_QA_AND_EXISTING_DEPLOYMENT_POLICY"
+  },
+  "constraints": [
+    "Keep 52 V1 slots and 72 V1 edges unchanged; preserve 4 playable scenes",
+    "GIS is reference only; distinguish fictional game geometry from source evidence",
+    "Cikapundung game continuous north to south through PSL-02 WAT-01 PSL-04; matching seams and explicit crossings",
+    "Every village has at least one slot; total count measured not prescribed",
+    "No new playable scenes or runtime/save/database changes; public map release only after QA"
+  ]
+}
