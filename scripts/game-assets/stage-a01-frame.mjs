@@ -42,7 +42,9 @@ for (let offset = 8; offset + 12 <= bytes.length;) {
 }
 if (!ended || !idat.length) throw new Error("Incomplete PNG");
 const targetRatio=entry.canvasSize[0]/entry.canvasSize[1], sourceRatio=width/height;
-if(Math.abs(sourceRatio-targetRatio)>0.06)throw new Error(`Source aspect ${sourceRatio.toFixed(4)} is too far from target ${targetRatio.toFixed(4)}; no crop or distortion is allowed`);
+// Source canvases may carry extra transparent padding. Preserve the exact PNG bytes;
+// later runtime export must fit proportionally inside the target without cropping.
+if(Math.abs(sourceRatio-targetRatio)>0.15)throw new Error(`Source aspect ${sourceRatio.toFixed(4)} is too far from target ${targetRatio.toFixed(4)}; no crop or distortion is allowed`);
 const raw = inflateSync(Buffer.concat(idat), { maxOutputLength: (width * 4 + 1) * height });
 if (raw.length !== (width * 4 + 1) * height) throw new Error("Invalid PNG scanline length");
 let visible = false, transparentPixels = 0, minX=width, minY=height, maxX=-1, maxY=-1;

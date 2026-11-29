@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "characterId": "A01",
   "expectedTotal": 195,
-  "stagedCount": 115,
-  "missingCount": 80,
+  "stagedCount": 120,
+  "missingCount": 75,
   "briefs": [
     {
       "assetId": "A01-bala-bala-1",
@@ -1727,121 +1727,6 @@
       ],
       "handoffPath": "tmp/A01-teh-hangat-down-5.png",
       "prompt": "Create exactly ONE original individual transparent PNG pixel-art sprite of Yanzen A01 v2 for A01-teh-hangat-5. Direction: down. Animation phase 5 of 5; make this a distinct coherent pose while Yanzen drink warm tea. Match the attached Yanzen body master for face, swept black hair, skin, body and head proportions, cream rolled-sleeve shirt, navy pocket vest, brown cargo trousers, plain dark-brown boots, and anatomical right-shoulder-to-left-hip bag strap. Use the attached legacy frame, if supplied, only for pose and hand/tool placement; reauthor the artwork. GBA cozy farming RPG style with crisp deliberate pixel clusters. One complete character, one pose, one direction, one frame on a transparent tall 3:4 source canvas suitable for a faithful 24x32 export. No spritesheet, collage, mirroring, cutting, shared artwork, background, text, shadow, extra belt, new buttons, pockets or boot laces.",
-      "status": "ARTWORK_GENERATION_PENDING",
-      "blocker": "image generation HTTP 429 usage_limit_reached"
-    },
-    {
-      "assetId": "A01-water-right-2",
-      "category": "activity-body",
-      "action": "water",
-      "direction": "right",
-      "frameIndex": 2,
-      "targetCanvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "references": [
-        "game-assets/masters/characters/A01/identity-v2/body-right.png",
-        "public/game/assets/characters/activities/water-right-2.png"
-      ],
-      "handoffPath": "tmp/A01-water-right-2.png",
-      "prompt": "Create exactly ONE original individual transparent PNG pixel-art sprite of Yanzen A01 v2 for A01-water-right-2. Direction: right. Animation phase 2 of 3; make this a distinct coherent pose while Yanzen water a crop with a watering can. Match the attached Yanzen body master for face, swept black hair, skin, body and head proportions, cream rolled-sleeve shirt, navy pocket vest, brown cargo trousers, plain dark-brown boots, and anatomical right-shoulder-to-left-hip bag strap. Use the attached legacy frame, if supplied, only for pose and hand/tool placement; reauthor the artwork. GBA cozy farming RPG style with crisp deliberate pixel clusters. One complete character, one pose, one direction, one frame on a transparent tall 3:4 source canvas suitable for a faithful 24x32 export. No spritesheet, collage, mirroring, cutting, shared artwork, background, text, shadow, extra belt, new buttons, pockets or boot laces.",
-      "status": "ARTWORK_GENERATION_PENDING",
-      "blocker": "image generation HTTP 429 usage_limit_reached"
-    },
-    {
-      "assetId": "A01-water-right-3",
-      "category": "activity-body",
-      "action": "water",
-      "direction": "right",
-      "frameIndex": 3,
-      "targetCanvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "references": [
-        "game-assets/masters/characters/A01/identity-v2/body-right.png",
-        "public/game/assets/characters/activities/water-right-3.png"
-      ],
-      "handoffPath": "tmp/A01-water-right-3.png",
-      "prompt": "Create exactly ONE original individual transparent PNG pixel-art sprite of Yanzen A01 v2 for A01-water-right-3. Direction: right. Animation phase 3 of 3; make this a distinct coherent pose while Yanzen water a crop with a watering can. Match the attached Yanzen body master for face, swept black hair, skin, body and head proportions, cream rolled-sleeve shirt, navy pocket vest, brown cargo trousers, plain dark-brown boots, and anatomical right-shoulder-to-left-hip bag strap. Use the attached legacy frame, if supplied, only for pose and hand/tool placement; reauthor the artwork. GBA cozy farming RPG style with crisp deliberate pixel clusters. One complete character, one pose, one direction, one frame on a transparent tall 3:4 source canvas suitable for a faithful 24x32 export. No spritesheet, collage, mirroring, cutting, shared artwork, background, text, shadow, extra belt, new buttons, pockets or boot laces.",
-      "status": "ARTWORK_GENERATION_PENDING",
-      "blocker": "image generation HTTP 429 usage_limit_reached"
-    },
-    {
-      "assetId": "A01-water-up-1",
-      "category": "activity-body",
-      "action": "water",
-      "direction": "up",
-      "frameIndex": 1,
-      "targetCanvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "references": [
-        "game-assets/masters/characters/A01/identity-v2/body-back.png",
-        "public/game/assets/characters/activities/water-up-1.png"
-      ],
-      "handoffPath": "tmp/A01-water-up-1.png",
-      "prompt": "Create exactly ONE original individual transparent PNG pixel-art sprite of Yanzen A01 v2 for A01-water-up-1. Direction: up. Animation phase 1 of 3; make this a distinct coherent pose while Yanzen water a crop with a watering can. Match the attached Yanzen body master for face, swept black hair, skin, body and head proportions, cream rolled-sleeve shirt, navy pocket vest, brown cargo trousers, plain dark-brown boots, and anatomical right-shoulder-to-left-hip bag strap. Use the attached legacy frame, if supplied, only for pose and hand/tool placement; reauthor the artwork. GBA cozy farming RPG style with crisp deliberate pixel clusters. One complete character, one pose, one direction, one frame on a transparent tall 3:4 source canvas suitable for a faithful 24x32 export. No spritesheet, collage, mirroring, cutting, shared artwork, background, text, shadow, extra belt, new buttons, pockets or boot laces.",
-      "status": "ARTWORK_GENERATION_PENDING",
-      "blocker": "image generation HTTP 429 usage_limit_reached"
-    },
-    {
-      "assetId": "A01-water-up-2",
-      "category": "activity-body",
-      "action": "water",
-      "direction": "up",
-      "frameIndex": 2,
-      "targetCanvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "references": [
-        "game-assets/masters/characters/A01/identity-v2/body-back.png",
-        "public/game/assets/characters/activities/water-up-2.png"
-      ],
-      "handoffPath": "tmp/A01-water-up-2.png",
-      "prompt": "Create exactly ONE original individual transparent PNG pixel-art sprite of Yanzen A01 v2 for A01-water-up-2. Direction: up. Animation phase 2 of 3; make this a distinct coherent pose while Yanzen water a crop with a watering can. Match the attached Yanzen body master for face, swept black hair, skin, body and head proportions, cream rolled-sleeve shirt, navy pocket vest, brown cargo trousers, plain dark-brown boots, and anatomical right-shoulder-to-left-hip bag strap. Use the attached legacy frame, if supplied, only for pose and hand/tool placement; reauthor the artwork. GBA cozy farming RPG style with crisp deliberate pixel clusters. One complete character, one pose, one direction, one frame on a transparent tall 3:4 source canvas suitable for a faithful 24x32 export. No spritesheet, collage, mirroring, cutting, shared artwork, background, text, shadow, extra belt, new buttons, pockets or boot laces.",
-      "status": "ARTWORK_GENERATION_PENDING",
-      "blocker": "image generation HTTP 429 usage_limit_reached"
-    },
-    {
-      "assetId": "A01-water-up-3",
-      "category": "activity-body",
-      "action": "water",
-      "direction": "up",
-      "frameIndex": 3,
-      "targetCanvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "references": [
-        "game-assets/masters/characters/A01/identity-v2/body-back.png",
-        "public/game/assets/characters/activities/water-up-3.png"
-      ],
-      "handoffPath": "tmp/A01-water-up-3.png",
-      "prompt": "Create exactly ONE original individual transparent PNG pixel-art sprite of Yanzen A01 v2 for A01-water-up-3. Direction: up. Animation phase 3 of 3; make this a distinct coherent pose while Yanzen water a crop with a watering can. Match the attached Yanzen body master for face, swept black hair, skin, body and head proportions, cream rolled-sleeve shirt, navy pocket vest, brown cargo trousers, plain dark-brown boots, and anatomical right-shoulder-to-left-hip bag strap. Use the attached legacy frame, if supplied, only for pose and hand/tool placement; reauthor the artwork. GBA cozy farming RPG style with crisp deliberate pixel clusters. One complete character, one pose, one direction, one frame on a transparent tall 3:4 source canvas suitable for a faithful 24x32 export. No spritesheet, collage, mirroring, cutting, shared artwork, background, text, shadow, extra belt, new buttons, pockets or boot laces.",
       "status": "ARTWORK_GENERATION_PENDING",
       "blocker": "image generation HTTP 429 usage_limit_reached"
     }
