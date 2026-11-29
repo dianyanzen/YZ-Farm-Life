@@ -22,12 +22,17 @@
   },
   "scope": {
     "motion": 84,
-    "activityBody": 111,
+    "activityBody": 101,
     "activityProp": 16,
     "expressions": 8,
     "portrait": 2,
     "avatarCandidate": 1,
-    "entries": 222
+    "entries": 212,
+    "consumptionBodyProfiles": [
+      "eat",
+      "drink"
+    ],
+    "consumptionItemStateAssets": 12
   },
   "entries": [
     {
@@ -1819,28 +1824,6 @@
       "status": "STAGED_CANDIDATE_QA_PENDING"
     },
     {
-      "assetId": "A01-bala-bala-1",
-      "category": "activity-body",
-      "action": "bala-bala",
-      "direction": "down",
-      "frameIndex": 1,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-1.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-1.png",
-      "originalReference": "public/game/assets/characters/activities/bala-bala-1.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "6a8353c7965e78aa942de66a7eb574f739531abd6110e750e26a5739189f10af",
-      "runtimeSHA256": "6a8353c7965e78aa942de66a7eb574f739531abd6110e750e26a5739189f10af"
-    },
-    {
       "assetId": "A01-bala-bala-2-prop",
       "category": "activity-prop",
       "action": "bala-bala",
@@ -1860,28 +1843,6 @@
       "decision": "KEEP_REVIEW_ATTACHMENT",
       "status": "EXISTING_PROP_VISUAL_AND_ATTACHMENT_REVIEW_PENDING",
       "runtimeSHA256": "1063bfbeab669dacc69877915ef114f9ac27a5fb120ed3d7306c15fade160b2c"
-    },
-    {
-      "assetId": "A01-bala-bala-2",
-      "category": "activity-body",
-      "action": "bala-bala",
-      "direction": "down",
-      "frameIndex": 2,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-2.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-2.png",
-      "originalReference": "public/game/assets/characters/activities/bala-bala-2.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "902b4a4858406851ba469e2cb2b821cb8d13e455d8507b9ffe3a2bf451024aeb",
-      "runtimeSHA256": "902b4a4858406851ba469e2cb2b821cb8d13e455d8507b9ffe3a2bf451024aeb"
     },
     {
       "assetId": "A01-bala-bala-3-prop",
@@ -1905,28 +1866,6 @@
       "runtimeSHA256": "991206c194ead8f793abf5ea3a67c40c8b5f32cdf866b34e57c16842c8d58128"
     },
     {
-      "assetId": "A01-bala-bala-3",
-      "category": "activity-body",
-      "action": "bala-bala",
-      "direction": "down",
-      "frameIndex": 3,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-3.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-3.png",
-      "originalReference": "public/game/assets/characters/activities/bala-bala-3.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "851c8cd55d6eddc3027ef8234520ccbd5e60e77e83a4c652b0ea7a01781293d5",
-      "runtimeSHA256": "851c8cd55d6eddc3027ef8234520ccbd5e60e77e83a4c652b0ea7a01781293d5"
-    },
-    {
       "assetId": "A01-bala-bala-4-prop",
       "category": "activity-prop",
       "action": "bala-bala",
@@ -1946,50 +1885,6 @@
       "decision": "KEEP_REVIEW_ATTACHMENT",
       "status": "EXISTING_PROP_VISUAL_AND_ATTACHMENT_REVIEW_PENDING",
       "runtimeSHA256": "4ef56e77d97a939ab9a301b5d299fd2c0a3ea02cad9564fd70ba75d9e63d7357"
-    },
-    {
-      "assetId": "A01-bala-bala-4",
-      "category": "activity-body",
-      "action": "bala-bala",
-      "direction": "down",
-      "frameIndex": 4,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-4.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-4.png",
-      "originalReference": "public/game/assets/characters/activities/bala-bala-4.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "70687c019386c61a94e8aa7bdac6e13eb210b1b9838f95b1f2d23311ab81e3ca",
-      "runtimeSHA256": "70687c019386c61a94e8aa7bdac6e13eb210b1b9838f95b1f2d23311ab81e3ca"
-    },
-    {
-      "assetId": "A01-bala-bala-5",
-      "category": "activity-body",
-      "action": "bala-bala",
-      "direction": "down",
-      "frameIndex": 5,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-5.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-5.png",
-      "originalReference": "public/game/assets/characters/activities/bala-bala-5.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "0636fd5008844b37fd469c6f4fba37b13d4caf2948fad17e2b6bd499790a0a47",
-      "runtimeSHA256": "0636fd5008844b37fd469c6f4fba37b13d4caf2948fad17e2b6bd499790a0a47"
     },
     {
       "assetId": "A01-faucet-1",
@@ -3120,28 +3015,6 @@
       "runtimeSHA256": "bf5d39bf733cecb31c5687a9bae8660d63630e0c0977e6b7e5421a1b255fbfd3"
     },
     {
-      "assetId": "A01-kopi-hitam-1",
-      "category": "activity-body",
-      "action": "kopi-hitam",
-      "direction": "down",
-      "frameIndex": 1,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-1.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-1.png",
-      "originalReference": "public/game/assets/characters/activities/kopi-hitam-1.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "d752e6a61e3c020aeb14f7ca5db85971895b280d843bb4510452bf45bc5a0161",
-      "runtimeSHA256": "d752e6a61e3c020aeb14f7ca5db85971895b280d843bb4510452bf45bc5a0161"
-    },
-    {
       "assetId": "A01-kopi-hitam-2-prop",
       "category": "activity-prop",
       "action": "kopi-hitam",
@@ -3161,28 +3034,6 @@
       "decision": "KEEP_REVIEW_ATTACHMENT",
       "status": "EXISTING_PROP_VISUAL_AND_ATTACHMENT_REVIEW_PENDING",
       "runtimeSHA256": "53fba0a25efcf0b4f96ce0835274767c3c43d2351bf468dcdb511cfeb9ddb59d"
-    },
-    {
-      "assetId": "A01-kopi-hitam-2",
-      "category": "activity-body",
-      "action": "kopi-hitam",
-      "direction": "down",
-      "frameIndex": 2,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-2.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-2.png",
-      "originalReference": "public/game/assets/characters/activities/kopi-hitam-2.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "e30b62d812775a25edf6d65d153db6bd0d3da0f37f13bb12efcf13d59298d1a6",
-      "runtimeSHA256": "e30b62d812775a25edf6d65d153db6bd0d3da0f37f13bb12efcf13d59298d1a6"
     },
     {
       "assetId": "A01-kopi-hitam-3-prop",
@@ -3206,28 +3057,6 @@
       "runtimeSHA256": "f679d8676f62974ecf722432d195936efd7efb709e84185e947bfd1771b382d2"
     },
     {
-      "assetId": "A01-kopi-hitam-3",
-      "category": "activity-body",
-      "action": "kopi-hitam",
-      "direction": "down",
-      "frameIndex": 3,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-3.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-3.png",
-      "originalReference": "public/game/assets/characters/activities/kopi-hitam-3.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "fa6c04be53c8cf1e41b024bdb2ee29fb6ad46573daed8cf39b5e4bf567cae0f7",
-      "runtimeSHA256": "fa6c04be53c8cf1e41b024bdb2ee29fb6ad46573daed8cf39b5e4bf567cae0f7"
-    },
-    {
       "assetId": "A01-kopi-hitam-4-prop",
       "category": "activity-prop",
       "action": "kopi-hitam",
@@ -3247,72 +3076,6 @@
       "decision": "KEEP_REVIEW_ATTACHMENT",
       "status": "EXISTING_PROP_VISUAL_AND_ATTACHMENT_REVIEW_PENDING",
       "runtimeSHA256": "dbaa7f1565caeff2f49946649e9e5b2dcb64d7d58275ae00f46db5d73b4cd968"
-    },
-    {
-      "assetId": "A01-kopi-hitam-4",
-      "category": "activity-body",
-      "action": "kopi-hitam",
-      "direction": "down",
-      "frameIndex": 4,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-4.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-4.png",
-      "originalReference": "public/game/assets/characters/activities/kopi-hitam-4.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "91c356ecf44269e53fbba4e19baabaef50a7ad6aba7c8be9f1f14e103d6f7d00",
-      "runtimeSHA256": "91c356ecf44269e53fbba4e19baabaef50a7ad6aba7c8be9f1f14e103d6f7d00"
-    },
-    {
-      "assetId": "A01-kopi-hitam-5",
-      "category": "activity-body",
-      "action": "kopi-hitam",
-      "direction": "down",
-      "frameIndex": 5,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-5.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-5.png",
-      "originalReference": "public/game/assets/characters/activities/kopi-hitam-5.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "b09996e2aa393e44df4b069fc9abb36b9f22a64d3a6f8699af98b37e19a1cb17",
-      "runtimeSHA256": "b09996e2aa393e44df4b069fc9abb36b9f22a64d3a6f8699af98b37e19a1cb17"
-    },
-    {
-      "assetId": "A01-nasi-tutug-1",
-      "category": "activity-body",
-      "action": "nasi-tutug",
-      "direction": "down",
-      "frameIndex": 1,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-1.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-1.png",
-      "originalReference": "public/game/assets/characters/activities/nasi-tutug-1.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "a6a36091693823339a07383ce64ec6fbdc7469a4ee5d7029c2778f88c2315027",
-      "runtimeSHA256": "a6a36091693823339a07383ce64ec6fbdc7469a4ee5d7029c2778f88c2315027"
     },
     {
       "assetId": "A01-nasi-tutug-2-prop",
@@ -3336,28 +3099,6 @@
       "runtimeSHA256": "ae456b7f568b34c70cdb83433cd5933420549a51a329e61506b8d62395415a27"
     },
     {
-      "assetId": "A01-nasi-tutug-2",
-      "category": "activity-body",
-      "action": "nasi-tutug",
-      "direction": "down",
-      "frameIndex": 2,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-2.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-2.png",
-      "originalReference": "public/game/assets/characters/activities/nasi-tutug-2.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "a4a576eaa93b04dc40d6ac8af600cdf4a92e625f8c60cda604d19481255b6662",
-      "runtimeSHA256": "a4a576eaa93b04dc40d6ac8af600cdf4a92e625f8c60cda604d19481255b6662"
-    },
-    {
       "assetId": "A01-nasi-tutug-3-prop",
       "category": "activity-prop",
       "action": "nasi-tutug",
@@ -3379,28 +3120,6 @@
       "runtimeSHA256": "2129583b87b86a801526ae697f1b603dda5fc4af76bf93fc9077e3c4b31b65c0"
     },
     {
-      "assetId": "A01-nasi-tutug-3",
-      "category": "activity-body",
-      "action": "nasi-tutug",
-      "direction": "down",
-      "frameIndex": 3,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-3.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-3.png",
-      "originalReference": "public/game/assets/characters/activities/nasi-tutug-3.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "9d5e5b878d682387082d806de3d20b9da1bca27c60d9444ca50c151a8e34ed77",
-      "runtimeSHA256": "9d5e5b878d682387082d806de3d20b9da1bca27c60d9444ca50c151a8e34ed77"
-    },
-    {
       "assetId": "A01-nasi-tutug-4-prop",
       "category": "activity-prop",
       "action": "nasi-tutug",
@@ -3420,50 +3139,6 @@
       "decision": "KEEP_REVIEW_ATTACHMENT",
       "status": "EXISTING_PROP_VISUAL_AND_ATTACHMENT_REVIEW_PENDING",
       "runtimeSHA256": "a556f2676e0ae0833cf5cc12e0fbb3186f887c98f2852775e7c7cd3a495989ef"
-    },
-    {
-      "assetId": "A01-nasi-tutug-4",
-      "category": "activity-body",
-      "action": "nasi-tutug",
-      "direction": "down",
-      "frameIndex": 4,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-4.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-4.png",
-      "originalReference": "public/game/assets/characters/activities/nasi-tutug-4.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "0fc56315b89d543653195acb81538e595346eee9e1d26ba6a8d8677fd5be33db",
-      "runtimeSHA256": "0fc56315b89d543653195acb81538e595346eee9e1d26ba6a8d8677fd5be33db"
-    },
-    {
-      "assetId": "A01-nasi-tutug-5",
-      "category": "activity-body",
-      "action": "nasi-tutug",
-      "direction": "down",
-      "frameIndex": 5,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-5.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-5.png",
-      "originalReference": "public/game/assets/characters/activities/nasi-tutug-5.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "322ce4dfaedaaf0d38884074a5e943a8111a31dc0a39e5bc17483ced90864be9",
-      "runtimeSHA256": "322ce4dfaedaaf0d38884074a5e943a8111a31dc0a39e5bc17483ced90864be9"
     },
     {
       "assetId": "A01-seed-down-1",
@@ -4148,28 +3823,6 @@
       "runtimeSHA256": "e106fd74e7dd18fa98b422d5599b905ec2932d7684ddc416bef45380da1fe2dd"
     },
     {
-      "assetId": "A01-teh-hangat-1",
-      "category": "activity-body",
-      "action": "teh-hangat",
-      "direction": "down",
-      "frameIndex": 1,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-1.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-1.png",
-      "originalReference": "public/game/assets/characters/activities/teh-hangat-1.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "4397877dc884d2bec0af62fc58cb00b30acf10c9315c0b712ef45047c5ff4b08",
-      "runtimeSHA256": "4397877dc884d2bec0af62fc58cb00b30acf10c9315c0b712ef45047c5ff4b08"
-    },
-    {
       "assetId": "A01-teh-hangat-2-prop",
       "category": "activity-prop",
       "action": "teh-hangat",
@@ -4189,28 +3842,6 @@
       "decision": "KEEP_REVIEW_ATTACHMENT",
       "status": "EXISTING_PROP_VISUAL_AND_ATTACHMENT_REVIEW_PENDING",
       "runtimeSHA256": "995d66c2d99a8467793b54e1d6e895b56064d84a0cafc187a9de9b5e96681f2e"
-    },
-    {
-      "assetId": "A01-teh-hangat-2",
-      "category": "activity-body",
-      "action": "teh-hangat",
-      "direction": "down",
-      "frameIndex": 2,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-2.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-2.png",
-      "originalReference": "public/game/assets/characters/activities/teh-hangat-2.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "ee7e9f408f5ed3a306b68a4e376be5bc23773badc5556d6541a5e7f8c06fe946",
-      "runtimeSHA256": "ee7e9f408f5ed3a306b68a4e376be5bc23773badc5556d6541a5e7f8c06fe946"
     },
     {
       "assetId": "A01-teh-hangat-3-prop",
@@ -4234,28 +3865,6 @@
       "runtimeSHA256": "8b368155a207ebbebf460a6cab2dc459114ea00065c20a52b8da21e089bb8bf2"
     },
     {
-      "assetId": "A01-teh-hangat-3",
-      "category": "activity-body",
-      "action": "teh-hangat",
-      "direction": "down",
-      "frameIndex": 3,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-3.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-3.png",
-      "originalReference": "public/game/assets/characters/activities/teh-hangat-3.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "3cddafa9bc3b64202ce219ebdb4f9d52cf1f3ac6b5b52e75c2db7d2129b7dde6",
-      "runtimeSHA256": "3cddafa9bc3b64202ce219ebdb4f9d52cf1f3ac6b5b52e75c2db7d2129b7dde6"
-    },
-    {
       "assetId": "A01-teh-hangat-4-prop",
       "category": "activity-prop",
       "action": "teh-hangat",
@@ -4275,50 +3884,6 @@
       "decision": "KEEP_REVIEW_ATTACHMENT",
       "status": "EXISTING_PROP_VISUAL_AND_ATTACHMENT_REVIEW_PENDING",
       "runtimeSHA256": "ece9a34020422ce01ae6b54829fc14f85398381c3969f879b6aa02c6d239d716"
-    },
-    {
-      "assetId": "A01-teh-hangat-4",
-      "category": "activity-body",
-      "action": "teh-hangat",
-      "direction": "down",
-      "frameIndex": 4,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-4.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-4.png",
-      "originalReference": "public/game/assets/characters/activities/teh-hangat-4.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "ede6be064606ec201638727d19016a1aeff9974a11e06ce64e67d01689e95f93",
-      "runtimeSHA256": "ede6be064606ec201638727d19016a1aeff9974a11e06ce64e67d01689e95f93"
-    },
-    {
-      "assetId": "A01-teh-hangat-5",
-      "category": "activity-body",
-      "action": "teh-hangat",
-      "direction": "down",
-      "frameIndex": 5,
-      "canvasSize": [
-        24,
-        32
-      ],
-      "footAnchor": [
-        12,
-        30
-      ],
-      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-5.png",
-      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-5.png",
-      "originalReference": "public/game/assets/characters/activities/teh-hangat-5.png",
-      "decision": "REAUTHOR_INDIVIDUAL",
-      "status": "LEGACY_FRAME_ART_REVIEW_PENDING",
-      "sourceSHA256": "1cb9c2cdb202b9f78e976c49edf30c0c463ad5b3931ebcd31cfb1accdba5f582",
-      "runtimeSHA256": "1cb9c2cdb202b9f78e976c49edf30c0c463ad5b3931ebcd31cfb1accdba5f582"
     },
     {
       "assetId": "A01-water-down-1",
@@ -4846,6 +4411,176 @@
       "originalReference": "game-assets/yz-farm-life/aset/avatar/A01.png",
       "decision": "REAUTHOR_IF_CONSUMER_VERIFIED",
       "status": "NO_ACTIVE_CONSUMER_FOUND_BY_CODE_AUDIT"
+    },
+    {
+      "assetId": "A01-eat-1",
+      "category": "activity-body",
+      "action": "eat",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
+      "status": "ARTWORK_NOT_AVAILABLE"
+    },
+    {
+      "assetId": "A01-eat-2",
+      "category": "activity-body",
+      "action": "eat",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
+      "status": "ARTWORK_NOT_AVAILABLE"
+    },
+    {
+      "assetId": "A01-eat-3",
+      "category": "activity-body",
+      "action": "eat",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
+      "status": "ARTWORK_NOT_AVAILABLE"
+    },
+    {
+      "assetId": "A01-eat-4",
+      "category": "activity-body",
+      "action": "eat",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
+      "status": "ARTWORK_NOT_AVAILABLE"
+    },
+    {
+      "assetId": "A01-eat-5",
+      "category": "activity-body",
+      "action": "eat",
+      "direction": "down",
+      "frameIndex": 5,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
+      "status": "ARTWORK_NOT_AVAILABLE"
+    },
+    {
+      "assetId": "A01-drink-1",
+      "category": "activity-body",
+      "action": "drink",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
+      "status": "ARTWORK_NOT_AVAILABLE"
+    },
+    {
+      "assetId": "A01-drink-2",
+      "category": "activity-body",
+      "action": "drink",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
+      "status": "ARTWORK_NOT_AVAILABLE"
+    },
+    {
+      "assetId": "A01-drink-3",
+      "category": "activity-body",
+      "action": "drink",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
+      "status": "ARTWORK_NOT_AVAILABLE"
+    },
+    {
+      "assetId": "A01-drink-4",
+      "category": "activity-body",
+      "action": "drink",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
+      "status": "ARTWORK_NOT_AVAILABLE"
+    },
+    {
+      "assetId": "A01-drink-5",
+      "category": "activity-body",
+      "action": "drink",
+      "direction": "down",
+      "frameIndex": 5,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "decision": "CREATE_INDIVIDUAL_GENERIC_CONSUMPTION_BODY",
+      "status": "ARTWORK_NOT_AVAILABLE"
     }
   ],
   "legacyReferences": [
@@ -4997,14 +4732,14 @@
   "candidateMasterBatch": "game-assets/catalog/yanzen-identity-v2-batch-001.json",
   "candidatePortraitBatch": "game-assets/catalog/yanzen-identity-v2-batch-003.json",
   "lastProductionQueueReconciliation": {
-    "at": "2026-11-29T01:01:08.785Z",
+    "at": "2026-11-29T01:05:41.876Z",
     "productionRequired": {
       "basic": 12,
       "walk": 24,
       "run": 24,
       "weight": 24,
-      "activityBody": 111,
-      "total": 195
+      "activityBody": 101,
+      "total": 185
     },
     "motion": {
       "total": 84,
@@ -5012,9 +4747,9 @@
       "missing": 72
     },
     "activityBody": {
-      "total": 111,
-      "legacyPresent": 111,
-      "missing": 0
+      "total": 101,
+      "legacyPresent": 91,
+      "missing": 10
     },
     "props": {
       "total": 16,
@@ -5024,5 +4759,447 @@
     "errors": [],
     "artisticallyApprovedFrames": 0,
     "runtimePromotedFrames": 0
-  }
+  },
+  "supersededConsumptionBody": [
+    {
+      "assetId": "A01-bala-bala-1",
+      "category": "activity-body",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-1.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "6a8353c7965e78aa942de66a7eb574f739531abd6110e750e26a5739189f10af",
+      "runtimeSHA256": "6a8353c7965e78aa942de66a7eb574f739531abd6110e750e26a5739189f10af"
+    },
+    {
+      "assetId": "A01-bala-bala-2",
+      "category": "activity-body",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-2.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "902b4a4858406851ba469e2cb2b821cb8d13e455d8507b9ffe3a2bf451024aeb",
+      "runtimeSHA256": "902b4a4858406851ba469e2cb2b821cb8d13e455d8507b9ffe3a2bf451024aeb"
+    },
+    {
+      "assetId": "A01-bala-bala-3",
+      "category": "activity-body",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-3.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "851c8cd55d6eddc3027ef8234520ccbd5e60e77e83a4c652b0ea7a01781293d5",
+      "runtimeSHA256": "851c8cd55d6eddc3027ef8234520ccbd5e60e77e83a4c652b0ea7a01781293d5"
+    },
+    {
+      "assetId": "A01-bala-bala-4",
+      "category": "activity-body",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-4.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-4.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-4.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "70687c019386c61a94e8aa7bdac6e13eb210b1b9838f95b1f2d23311ab81e3ca",
+      "runtimeSHA256": "70687c019386c61a94e8aa7bdac6e13eb210b1b9838f95b1f2d23311ab81e3ca"
+    },
+    {
+      "assetId": "A01-bala-bala-5",
+      "category": "activity-body",
+      "action": "bala-bala",
+      "direction": "down",
+      "frameIndex": 5,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/bala-bala-5.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/bala-bala-5.png",
+      "originalReference": "public/game/assets/characters/activities/bala-bala-5.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "0636fd5008844b37fd469c6f4fba37b13d4caf2948fad17e2b6bd499790a0a47",
+      "runtimeSHA256": "0636fd5008844b37fd469c6f4fba37b13d4caf2948fad17e2b6bd499790a0a47"
+    },
+    {
+      "assetId": "A01-kopi-hitam-1",
+      "category": "activity-body",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-1.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "d752e6a61e3c020aeb14f7ca5db85971895b280d843bb4510452bf45bc5a0161",
+      "runtimeSHA256": "d752e6a61e3c020aeb14f7ca5db85971895b280d843bb4510452bf45bc5a0161"
+    },
+    {
+      "assetId": "A01-kopi-hitam-2",
+      "category": "activity-body",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-2.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "e30b62d812775a25edf6d65d153db6bd0d3da0f37f13bb12efcf13d59298d1a6",
+      "runtimeSHA256": "e30b62d812775a25edf6d65d153db6bd0d3da0f37f13bb12efcf13d59298d1a6"
+    },
+    {
+      "assetId": "A01-kopi-hitam-3",
+      "category": "activity-body",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-3.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "fa6c04be53c8cf1e41b024bdb2ee29fb6ad46573daed8cf39b5e4bf567cae0f7",
+      "runtimeSHA256": "fa6c04be53c8cf1e41b024bdb2ee29fb6ad46573daed8cf39b5e4bf567cae0f7"
+    },
+    {
+      "assetId": "A01-kopi-hitam-4",
+      "category": "activity-body",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-4.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-4.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-4.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "91c356ecf44269e53fbba4e19baabaef50a7ad6aba7c8be9f1f14e103d6f7d00",
+      "runtimeSHA256": "91c356ecf44269e53fbba4e19baabaef50a7ad6aba7c8be9f1f14e103d6f7d00"
+    },
+    {
+      "assetId": "A01-kopi-hitam-5",
+      "category": "activity-body",
+      "action": "kopi-hitam",
+      "direction": "down",
+      "frameIndex": 5,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/kopi-hitam-5.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/kopi-hitam-5.png",
+      "originalReference": "public/game/assets/characters/activities/kopi-hitam-5.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "b09996e2aa393e44df4b069fc9abb36b9f22a64d3a6f8699af98b37e19a1cb17",
+      "runtimeSHA256": "b09996e2aa393e44df4b069fc9abb36b9f22a64d3a6f8699af98b37e19a1cb17"
+    },
+    {
+      "assetId": "A01-nasi-tutug-1",
+      "category": "activity-body",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-1.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "a6a36091693823339a07383ce64ec6fbdc7469a4ee5d7029c2778f88c2315027",
+      "runtimeSHA256": "a6a36091693823339a07383ce64ec6fbdc7469a4ee5d7029c2778f88c2315027"
+    },
+    {
+      "assetId": "A01-nasi-tutug-2",
+      "category": "activity-body",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-2.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "a4a576eaa93b04dc40d6ac8af600cdf4a92e625f8c60cda604d19481255b6662",
+      "runtimeSHA256": "a4a576eaa93b04dc40d6ac8af600cdf4a92e625f8c60cda604d19481255b6662"
+    },
+    {
+      "assetId": "A01-nasi-tutug-3",
+      "category": "activity-body",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-3.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "9d5e5b878d682387082d806de3d20b9da1bca27c60d9444ca50c151a8e34ed77",
+      "runtimeSHA256": "9d5e5b878d682387082d806de3d20b9da1bca27c60d9444ca50c151a8e34ed77"
+    },
+    {
+      "assetId": "A01-nasi-tutug-4",
+      "category": "activity-body",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-4.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-4.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-4.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "0fc56315b89d543653195acb81538e595346eee9e1d26ba6a8d8677fd5be33db",
+      "runtimeSHA256": "0fc56315b89d543653195acb81538e595346eee9e1d26ba6a8d8677fd5be33db"
+    },
+    {
+      "assetId": "A01-nasi-tutug-5",
+      "category": "activity-body",
+      "action": "nasi-tutug",
+      "direction": "down",
+      "frameIndex": 5,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/nasi-tutug-5.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/nasi-tutug-5.png",
+      "originalReference": "public/game/assets/characters/activities/nasi-tutug-5.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "322ce4dfaedaaf0d38884074a5e943a8111a31dc0a39e5bc17483ced90864be9",
+      "runtimeSHA256": "322ce4dfaedaaf0d38884074a5e943a8111a31dc0a39e5bc17483ced90864be9"
+    },
+    {
+      "assetId": "A01-teh-hangat-1",
+      "category": "activity-body",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 1,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-1.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-1.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-1.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "4397877dc884d2bec0af62fc58cb00b30acf10c9315c0b712ef45047c5ff4b08",
+      "runtimeSHA256": "4397877dc884d2bec0af62fc58cb00b30acf10c9315c0b712ef45047c5ff4b08"
+    },
+    {
+      "assetId": "A01-teh-hangat-2",
+      "category": "activity-body",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 2,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-2.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-2.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-2.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "ee7e9f408f5ed3a306b68a4e376be5bc23773badc5556d6541a5e7f8c06fe946",
+      "runtimeSHA256": "ee7e9f408f5ed3a306b68a4e376be5bc23773badc5556d6541a5e7f8c06fe946"
+    },
+    {
+      "assetId": "A01-teh-hangat-3",
+      "category": "activity-body",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 3,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-3.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-3.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-3.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "3cddafa9bc3b64202ce219ebdb4f9d52cf1f3ac6b5b52e75c2db7d2129b7dde6",
+      "runtimeSHA256": "3cddafa9bc3b64202ce219ebdb4f9d52cf1f3ac6b5b52e75c2db7d2129b7dde6"
+    },
+    {
+      "assetId": "A01-teh-hangat-4",
+      "category": "activity-body",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 4,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-4.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-4.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-4.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "ede6be064606ec201638727d19016a1aeff9974a11e06ce64e67d01689e95f93",
+      "runtimeSHA256": "ede6be064606ec201638727d19016a1aeff9974a11e06ce64e67d01689e95f93"
+    },
+    {
+      "assetId": "A01-teh-hangat-5",
+      "category": "activity-body",
+      "action": "teh-hangat",
+      "direction": "down",
+      "frameIndex": 5,
+      "canvasSize": [
+        24,
+        32
+      ],
+      "footAnchor": [
+        12,
+        30
+      ],
+      "existingSourceFile": "public/game/assets/characters/activities/teh-hangat-5.png",
+      "existingRuntimeFile": "public/game/assets/characters/activities/teh-hangat-5.png",
+      "originalReference": "public/game/assets/characters/activities/teh-hangat-5.png",
+      "decision": "REAUTHOR_INDIVIDUAL",
+      "status": "SUPERSEDED_BY_GENERIC_CONSUMPTION",
+      "sourceSHA256": "1cb9c2cdb202b9f78e976c49edf30c0c463ad5b3931ebcd31cfb1accdba5f582",
+      "runtimeSHA256": "1cb9c2cdb202b9f78e976c49edf30c0c463ad5b3931ebcd31cfb1accdba5f582"
+    }
+  ]
 }

@@ -11,7 +11,9 @@ const generated = new Set((existsSync("game-assets/catalog/yanzen-a01-production
   ? JSON.parse(readFileSync("game-assets/catalog/yanzen-a01-production-intake.json", "utf8")).candidates : [])
   .filter(item => item.status === "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING").map(item => item.assetId));
 const pilotSlots = new Map(expectedMotionSlots().filter(slot => slot.ownerId === "legacy:A01").map(slot => [slot.assetId, slot]));
-const result = { productionRequired: { basic: 12, walk: 24, run: 24, weight: 24, activityBody: 111, total: 195 },
+const motionRequired = plan.entries.filter(entry => entry.category === "motion").length;
+const activityRequired = plan.entries.filter(entry => entry.category === "activity-body").length;
+const result = { productionRequired: { basic: 12, walk: 24, run: 24, weight: 24, activityBody: activityRequired, total: motionRequired + activityRequired },
   motion: { total: 0, existingCandidates: 0, missing: 0 }, activityBody: { total: 0, legacyPresent: 0, missing: 0 },
   props: { total: 0, present: 0 }, staged: generated.size, errors: [] };
 for (const entry of plan.entries ?? []) {

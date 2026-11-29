@@ -11,9 +11,8 @@ const actions = {
   water: "water a crop with a watering can", harvest: "pick ripe crops carefully",
   fish: "cast and reel a fishing rod", faucet: "turn and use a water faucet",
   take: "reach to take an item", sit: "sit down and settle into a chair",
-  sleep: "lie down and sleep", "bala-bala": "eat bala-bala fritters",
-  "nasi-tutug": "eat nasi tutug", "kopi-hitam": "drink black coffee",
-  "teh-hangat": "drink warm tea",
+  sleep: "lie down and sleep", eat: "perform the generic eating gesture without food baked into the body",
+  drink: "perform the generic drinking gesture without a cup baked into the body",
 };
 const entries = plan.entries.filter(item => ["motion", "activity-body"].includes(item.category) && !staged.has(item.assetId));
 const briefs = entries.map(item => {
@@ -30,7 +29,7 @@ const briefs = entries.map(item => {
     references, handoffPath: `tmp/A01-${item.action}-${direction}-${item.frameIndex}.png`, prompt,
     status: "ARTWORK_GENERATION_PENDING", blocker: "image generation HTTP 429 usage_limit_reached" };
 });
-const output = { schemaVersion: 1, characterId: "A01", expectedTotal: 195,
+const output = { schemaVersion: 1, characterId: "A01", expectedTotal: plan.entries.filter(item => ["motion", "activity-body"].includes(item.category)).length,
   stagedCount: staged.size, missingCount: briefs.length, briefs };
 writeFileSync("game-assets/catalog/yanzen-a01-pending-artwork-briefs.json", JSON.stringify(output, null, 2) + "\n");
-console.log(`Prepared ${briefs.length} exact A01 artwork briefs; ${staged.size}/195 individual candidates staged.`);
+console.log(`Prepared ${briefs.length} exact A01 artwork briefs; ${staged.size}/${output.expectedTotal} individual candidates staged.`);
