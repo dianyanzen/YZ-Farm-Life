@@ -8,6 +8,19 @@
 <p id="summary" role="status">Memuat antrean…</p>
 <section><div class="controls"><label>Grup <select id="group"></select></label><label>Status <select id="filter"><option value="all">Semua</option><option value="pending">Belum direview</option><option value="revise">Revisi / tolak</option><option value="blocked">Integrity / referensi bermasalah</option></select></label><label>FPS <input id="fps" type="number" value="6" min="1" max="12" style="width:70px"></label><button id="play">Putar</button><button id="prev">Sebelumnya</button><button id="next">Berikutnya</button></div><div class="controls" id="frames"></div></section>
 <section><h2 id="name"></h2><p id="integrity" role="status"></p><div id="images" class="grid"></div><p><small>Pratinjau sumber disesuaikan ke panel tanpa crop. Playback ini hanya untuk evaluasi pose; bukan pembuktian skala/pivot runtime atau timing gameplay.</small></p><details><summary>Metadata dan riwayat percobaan</summary><pre id="metadata"></pre></details></section>
+<section><h2>Perbandingan ukuran runtime</h2>
+<div class="controls">
+  <label><input id="scaleLock" type="checkbox" checked> Skala tetap per urutan</label>
+  <label><input id="onion" type="checkbox"> Onion skin</label>
+  <label><input id="anchors" type="checkbox" checked> Anchor dan socket</label>
+  <label>Zoom <select id="zoom"><option value="1">1×</option><option value="4" selected>4×</option><option value="8">8×</option></select></label>
+</div>
+<div class="controls">
+  <figure><canvas id="runtimePrevious" style="image-rendering:pixelated"></canvas><figcaption>Frame sebelumnya</figcaption></figure>
+  <figure><canvas id="runtimeCurrent" style="image-rendering:pixelated"></canvas><figcaption>Frame aktif</figcaption></figure>
+</div>
+<p id="runtimeInfo" role="status"></p>
+</section>
 <section><h2>Keputusan visual per file</h2><p>Periksa identitas, pakaian, proporsi, pose, arah, keterbacaan dan kontinuitas. Catatan dan hash menjadi bukti usulan review, bukan izin aktivasi.</p>
 <label>Catatan (wajib) <textarea id="note" maxlength="2000"></textarea></label><div class="controls"><button id="approve">Terima visual</button><button id="revise">Perlu revisi</button><button id="reject">Tolak</button><button id="clear">Hapus keputusan lokal</button></div><p id="decision" role="status"></p></section>
 <section><h2>Hasil review</h2><p id="progress"></p><button id="export">Ekspor JSON keputusan</button> <label>Impor draft JSON <input id="import" type="file" accept="application/json,.json"></label><p id="message" role="status"></p></section>
@@ -18,6 +31,72 @@ const rows=data.rows, decisions=new Map(), allowed=new Set(['approve','revise','
 const key=r=>r.id+'@'+r.candidate.sha256;
 const referenceHashes=r=>[...r.references,...(r.legacy?.sha256?[r.legacy]:[])].map(x=>({path:x.path,sha256:x.sha256}));
 let index=0,timer=null,active=null;
+let previewRevision=0;
+const runtimeImages=new Map();
+function runtimeImage(row){
+  const url=row?.candidate.preview;
+  if(!url)return Promise.resolve(null);
+  if(!runtimeImages.has(url)){
+    const img=new Image();
+    img.src=url;
+    runtimeImages.set(url,img.decode().then(()=>img,()=>null));
+  }
+  return runtimeImages.get(url);
+}
+function fitScale(source,target){
+  return Math.min(target[0]/source[0],target[1]/source[1]);
+}
+async function drawRuntime(row){
+  const revision=++previewRevision;
+  const current=$('runtimeCurrent'),previous=$('runtimePrevious');
+  const sequence=rows.filter(r=>r.group===row?.group);
+  const prior=sequence[sequence.indexOf(row)-1];
+  const target=row?.targetSize;
+  for(const canvas of [current,previous]){
+    canvas.hidden=!target;
+    canvas.width=target?.[0]??1;
+    canvas.height=target?.[1]??1;
+    const zoom=Number($('zoom').value);
+    canvas.style.width=canvas.width*zoom+'px';
+    canvas.style.height=canvas.height*zoom+'px';
+  }
+  $('runtimeInfo').textContent=target?'Memuat PNG…':'Ukuran runtime belum ditetapkan.';
+  if(!target)return;
+  const [image,priorImage]=await Promise.all([runtimeImage(row),runtimeImage(prior)]);
+  if(revision!==previewRevision)return;
+  if(!image){$('runtimeInfo').textContent='PNG kandidat gagal dimuat.';return}
+  const sizes=sequence.filter(r=>r.sourceSize).map(r=>r.sourceSize);
+  const locked=$('scaleLock').checked&&sizes.length?Math.min(...sizes.map(size=>fitScale(size,target))):null;
+  function paint(canvas,img,frame,opacity=1){
+    if(!img)return;
+    const ctx=canvas.getContext('2d');
+    ctx.imageSmoothingEnabled=false;
+    const scale=locked??fitScale([img.naturalWidth,img.naturalHeight],target);
+    const width=img.naturalWidth*scale,height=img.naturalHeight*scale;
+    ctx.globalAlpha=opacity;
+    ctx.drawImage(img,(canvas.width-width)/2,canvas.height-height,width,height);
+    ctx.globalAlpha=1;
+  }
+  paint(previous,priorImage,prior);
+  paint(current,image,row);
+  if($('onion').checked)paint(current,priorImage,prior,.35);
+  function marker(canvas,point,color){
+    if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))return;
+    const [x,y]=point,ctx=canvas.getContext('2d');
+    ctx.fillStyle=color;
+    ctx.fillRect(x-2,y,5,1);
+    ctx.fillRect(x,y-2,1,5);
+  }
+  if($('anchors').checked){
+    for(const [canvas,frame] of [[current,row],[previous,prior]]){
+      marker(canvas,frame?.anchor,'#ffce55');
+      marker(canvas,frame?.handSocket,'#59efff');
+    }
+  }
+  $('runtimeInfo').textContent=target.join('×')+' px · anchor (kuning): '+(row.anchor?.join(', ')??'belum tersedia')+
+    ' · hand socket (biru): '+(row.handSocket?.join(', ')??'belum tersedia')+' · skala pratinjau, kalibrasi anatomi masih perlu QA';
+}
+for(const id of ['scaleLock','onion','anchors','zoom'])$(id).onchange=()=>drawRuntime(active);
 const groups=[...new Set(rows.map(r=>r.group))];
 for(const g of groups)$('group').add(new Option(g,g));
 function selection(){return rows.filter(r=>r.group===$('group').value&&($('filter').value==='all'||$('filter').value==='pending'&&!decisions.has(key(r))||$('filter').value==='revise'&&['revise','reject'].includes(decisions.get(key(r))?.decision)||$('filter').value==='blocked'&&!r.eligible))}
@@ -30,7 +109,7 @@ $('name').textContent=r?.id??'Tidak ada frame pada filter ini';$('integrity').te
 $('integrity').className=r?.eligible?'ok':'warn';$('images').replaceChildren(...(r?[fig(r.candidate,'Kandidat'),...r.references.map((x,i)=>fig(x,'Referensi '+(i+1))),...(r.legacy?.preview?[fig(r.legacy,'Legacy (utuh)')]:[])]:[]));
 $('metadata').textContent=r?JSON.stringify(r,null,2):'';$('note').value=r?decisions.get(key(r))?.note??'':'';$('decision').textContent=r?decisions.get(key(r))?.decision??'Belum diputuskan':'';
 for(const b of ['approve','revise','reject','clear'])$(b).disabled=!r||b==='approve'&&!r.eligible||b!=='clear'&&!r.candidate.sha256;
-if(!seq.length)stop();counts()}
+if(!seq.length)stop();counts();drawRuntime(r)}
 function move(delta){const seq=selection();if(seq.length){index=(index+delta+seq.length)%seq.length;draw()}}
 $('group').onchange=$('filter').onchange=()=>{stop();index=0;draw()};$('prev').onclick=()=>{stop();move(-1)};$('next').onclick=()=>{stop();move(1)};
 $('play').onclick=()=>{if(timer!==null){stop();return}if(selection().length<2)return;$('play').textContent='Jeda';timer=setInterval(()=>move(1),1000/Math.min(12,Math.max(1,Number($('fps').value)||6)))};

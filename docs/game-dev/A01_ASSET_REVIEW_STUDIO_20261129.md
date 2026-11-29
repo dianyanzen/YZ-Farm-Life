@@ -25,3 +25,11 @@ Open the printed 127.0.0.1 URL on that same machine, then select "A01 v2 — Rev
 5. Before any merge to main or deployment, follow AGENTS.md and deployment policy; `npm run qa:check` is not equivalent to release gate. Keep existing legacy runtime and saves until all applicable gates pass.
 
 Evidence from ChatGPT: actual catalog metadata projected using injected hash/preview fixtures (228 rows, four rejected historical attempts, correct Sleep-2 v02 selection, hash mismatch blocked). This is metadata/logic test, not binary SHA verification or Playwright execution. Full checkout, browser, game and release tests NOT RUN here.
+# Bukti QA checkout PR #6
+
+- `npm run test:game:studio` lulus pada head PR `56094ff` sebelum perubahan lanjutan, dan lulus kembali setelah perluasan uji.
+- Browser mendekode 327 PNG unik dari 228 entri (185 body/motion, 12 item, 15 master, 16 prop). Respons PNG diuji terhadap SHA-256 snapshot Studio; seluruh kandidat memenuhi pemeriksaan integritas.
+- Reviewer menampilkan kanvas ukuran target, zoom piksel, frame sebelumnya, onion skin, skala tetap per urutan, dan overlay anchor/socket yang tersedia di metadata. Socket yang belum dikalibrasi ditampilkan sebagai belum tersedia.
+- Pemeriksaan struktural ini belum menyelesaikan penilaian artistik per frame, pengukuran skala anatomi, kalibrasi soket, atau integrasi renderer. Sleep-2 dan ketiga state Kopi Hitam tetap memerlukan peninjauan kontinuitas pada ukuran target.
+- Angka 132 frame hilang berasal dari slot runtime legacy pada galeri umum. Antrean kandidat A01 diverifikasi secara terpisah.
+

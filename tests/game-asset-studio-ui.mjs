@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { buildA01Review } from "../scripts/game-assets/a01-review-data.mjs";
 import { spawn } from "node:child_process";
@@ -88,6 +89,37 @@ try {
   assert.equal(reviewResponse.status(),200);
   const review=await reviewResponse.json();
   assert.equal(review.rows.length,projected.rows.length);
+  assert.equal(review.rows.length,228);
+  assert.ok(review.rows.every(row=>row.eligible && row.candidate.integrity==="MATCH"),
+    review.rows.filter(row=>!row.eligible).map(row=>row.id).join(", "));
+  const pngs=new Map();
+  for(const row of review.rows){
+    for(const ref of [row.candidate,...row.references,row.legacy].filter(ref=>ref?.preview)){
+      pngs.set(ref.preview,ref);
+    }
+  }
+  const files=[...pngs.values()];
+  for(let offset=0;offset<files.length;offset+=12){
+    const batch=files.slice(offset,offset+12);
+    await Promise.all(batch.map(async ref=>{
+      const response=await fetch(base+ref.preview);
+      assert.equal(response.status,200,ref.path);
+      const bytes=Buffer.from(await response.arrayBuffer());
+      assert.equal(bytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a",ref.path);
+      assert.equal(createHash("sha256").update(bytes).digest("hex"),ref.sha256,ref.path);
+    }));
+    const failed=await page.evaluate(async urls=>{
+      const results=await Promise.all(urls.map(async url=>{
+        const image=new Image();
+        image.src=url;
+        try{await image.decode();return image.naturalWidth&&image.naturalHeight?null:url}
+        catch{return url}
+      }));
+      return results.filter(Boolean);
+    },batch.map(ref=>ref.preview));
+    assert.deepEqual(failed,[]);
+  }
+  console.log(`Verified ${review.rows.length} review rows across ${files.length} distinct PNG URLs by byte hash and browser decode.`);
   assert.equal(review.summary.runtimeApproved,0);
   assert.equal((await page.request.post(base+"/a01-data")).status(),404);
   await page.goto(base+"/a01-review");
@@ -95,6 +127,13 @@ try {
   await page.locator('#frames button[title="A01-sleep-2"]').click();
   assert.equal(await page.locator("#name").innerText(),"A01-sleep-2");
   await page.waitForFunction(()=>document.querySelector("#images img")?.naturalWidth>0);
+  await page.waitForFunction(()=>document.querySelector("#runtimeInfo").textContent.includes("24×32 px"));
+  const preview=page.locator("#runtimeCurrent");
+  assert.equal(await preview.getAttribute("width"),"24");
+  assert.equal(await preview.getAttribute("height"),"32");
+  const beforeOnion=await preview.evaluate(canvas=>canvas.toDataURL());
+  await page.locator("#onion").check();
+  await page.waitForFunction(before=>document.querySelector("#runtimeCurrent").toDataURL()!==before,beforeOnion);
   await page.locator("#note").fill("Fixture: periksa posisi kaki");
   await page.locator("#revise").click();
   assert.equal(await page.locator("#decision").innerText(),"revise");

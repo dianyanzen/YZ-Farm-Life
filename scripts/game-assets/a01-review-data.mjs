@@ -46,6 +46,8 @@ export function buildA01Review({plan, intake, consumables, batches, hash, previe
     const refs = isItem ? [original(e.reference)].filter(Boolean) : bodyReference(e.direction);
     add({id:e.assetId,category:e.category,group:isItem?"Item / "+e.itemId:[e.action,e.direction].join(" / "),
       frameIndex:e.frameIndex, targetSize:e.canvasSize, anchor:e.footAnchor??e.attachmentAnchor, state:e.state,
+      handSocket:current?.handSocket??e.handSocket??null,
+      sourceSize:current?.sourceCanvasSize??null,
       candidate, references:refs, legacy:original(e.originalReference),
       sourceStatus:pending.length>1?"AMBIGUOUS":current?PENDING:history.some(a=>a.status===REJECTED)?REJECTED:"NOT_AVAILABLE",
       eligible:!!current && candidate.integrity==="MATCH" && refs.length>0 && refs.every(r=>r.preview && (isItem || r.integrity==="MATCH")),
