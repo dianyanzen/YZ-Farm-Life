@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "decision_date": "2026-11-29",
-  "status": "OWNER_MANDATED_GRID_FIRST_BATCH_02",
+  "status": "OWNER_MANDATED_GEOGRAPHIC_LAYOUT_V3",
   "selected_scenario": "GLOBAL_600X300M",
   "label": "Compact World",
   "design_priority": "GEOGRAPHIC_FORM_AND_AREA_RATIO_WITH_GAME_LOGIC_DETAIL",
@@ -302,5 +302,23 @@
     "additional_villages": 13,
     "additional_quota": 120,
     "quota_status": "PLANNING_ONLY"
+  },
+  "v3": {
+    "baseline_commit": "9fce4646529c2d6e7fb8a9a9c40d6f479bc22d2f",
+    "nominal_geographic_cell_shape": "SQUARE",
+    "effective_cell_m": 382.7611913415438,
+    "runtime_scene_px": [
+      640,
+      320
+    ],
+    "target_slots": 1142,
+    "locked_v1": 52,
+    "locked_edges": 72,
+    "playable": 4,
+    "geography_status": "PROVISIONAL_HISTORICAL_COMPARATOR",
+    "distance_mae_target_km": 1,
+    "district_adjacency_recall_target": 0.95,
+    "roads_deferred": true,
+    "owner_review": true
   }
 }

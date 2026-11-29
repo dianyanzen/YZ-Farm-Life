@@ -1,0 +1,5049 @@
+{
+  "schema_version": 1,
+  "status": "HISTORICAL_COMPARATOR_NOT_OFFICIAL_BOUNDARIES",
+  "source": {
+    "repository": "https://github.com/tryfatur/geojson-bandung",
+    "commit": "9b8ae6b522b8d409152d00801c4722820f25012e",
+    "license": "NOT_SPECIFIED; internal analysis only, no raw polygons copied",
+    "reference_year": 2015,
+    "files": [
+      {
+        "path": "swk/3273-arcamanik/3273-arcamanik.json",
+        "sha": "d25dd9516ce12f133da85be8bb103e90530290ad"
+      },
+      {
+        "path": "swk/3273-bojonagara/3273-bojonagara.json",
+        "sha": "253e37c936754fcdf2abf63d3fe65361140199eb"
+      },
+      {
+        "path": "swk/3273-cibeunying/3273-cibeunying.json",
+        "sha": "017a3312edae146b532f606b651f828452fae08c"
+      },
+      {
+        "path": "swk/3273-gedebage/3273-gedebage.json",
+        "sha": "96dfe1a71c714cfeecc863462db2d96f93ba7852"
+      },
+      {
+        "path": "swk/3273-karees/3273-karees.json",
+        "sha": "814acb6bfa1a584d85305b3b9fd5b0b3495b8f86"
+      },
+      {
+        "path": "swk/3273-kordon/3273-kordon.json",
+        "sha": "2a419bcf1629c5fa40f0d230d24da99bb2b0ad85"
+      },
+      {
+        "path": "swk/3273-tegallega/3273-tegallega.json",
+        "sha": "83d67cad4eeb98e3ad87d4fa96d5f4e9dc6b3ba0"
+      },
+      {
+        "path": "swk/3273-ujungberung/3273-ujungberung.json",
+        "sha": "8afc49680d8ba07a50b320553e35e6e3a3be2855"
+      }
+    ],
+    "official_18_summary": "world-village-boundary-reference.json"
+  },
+  "local_reference_lonlat": [
+    107.62,
+    -6.94
+  ],
+  "km_per_degree": [
+    110.51,
+    110.59
+  ],
+  "cell_km": 0.3827611913415438,
+  "anchor_translation_grid": [
+    0.610787,
+    -1.106386
+  ],
+  "method": "Polygon area centroid and bounding box in approximate local metric coordinates; official 18 centroid overrides. Shared rounded segments >=25m; historical topology incomplete if boundaries digitized differently; not legal boundary evidence.",
+  "villages": [
+    {
+      "id": "bdg/andir/campaka",
+      "name": "Campaka",
+      "district_id": "bdg/andir",
+      "district": "Andir",
+      "quota": 4,
+      "center_km": [
+        -5.814,
+        -4.4377
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -6.6543,
+        -5.3758,
+        -4.9922,
+        -3.2778
+      ],
+      "historical_area_km2": 1.35661
+    },
+    {
+      "id": "bdg/andir/ciroyom",
+      "name": "Ciroyom",
+      "district_id": "bdg/andir",
+      "district": "Andir",
+      "quota": 4,
+      "center_km": [
+        -3.3634,
+        -2.6794
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -4.1452,
+        -3.202,
+        -2.407,
+        -2.2693
+      ],
+      "historical_area_km2": 0.75753
+    },
+    {
+      "id": "bdg/andir/dungus-cariang",
+      "name": "Dunguscariang",
+      "district_id": "bdg/andir",
+      "district": "Andir",
+      "quota": 5,
+      "center_km": [
+        -4.341,
+        -2.8487
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -4.7829,
+        -3.5231,
+        -3.8465,
+        -2.3734
+      ],
+      "historical_area_km2": 0.64664
+    },
+    {
+      "id": "bdg/andir/garuda",
+      "name": "Garuda",
+      "district_id": "bdg/andir",
+      "district": "Andir",
+      "quota": 3,
+      "center_km": [
+        -4.8733,
+        -3.1086
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -5.2234,
+        -3.7517,
+        -4.522,
+        -2.4869
+      ],
+      "historical_area_km2": 0.50419
+    },
+    {
+      "id": "bdg/andir/kebon-jeruk",
+      "name": "Kebon Jeruk",
+      "district_id": "bdg/andir",
+      "district": "Andir",
+      "quota": 5,
+      "center_km": [
+        -2.2592,
+        -2.4761
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.9898,
+        -2.841,
+        -1.7048,
+        -2.1243
+      ],
+      "historical_area_km2": 0.66877
+    },
+    {
+      "id": "bdg/andir/maleber",
+      "name": "Maleber",
+      "district_id": "bdg/andir",
+      "district": "Andir",
+      "quota": 4,
+      "center_km": [
+        -5.2763,
+        -3.4151
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -5.6439,
+        -4.1355,
+        -4.8469,
+        -2.6336
+      ],
+      "historical_area_km2": 0.6109
+    },
+    {
+      "id": "bdg/antapani/antapani-kidul",
+      "name": "Antapani Kidul",
+      "district_id": "bdg/antapani",
+      "district": "Antapani",
+      "quota": 6,
+      "center_km": [
+        4.4041,
+        -1.854
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        3.5726,
+        -2.8235,
+        5.1865,
+        -0.8359
+      ],
+      "historical_area_km2": 1.42872
+    },
+    {
+      "id": "bdg/antapani/antapani-kulon",
+      "name": "Antapani Kulon",
+      "district_id": "bdg/antapani",
+      "district": "Antapani",
+      "quota": 6,
+      "center_km": [
+        4.1205,
+        -3.3124
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        3.5055,
+        -3.8103,
+        4.7208,
+        -2.8568
+      ],
+      "historical_area_km2": 0.69649
+    },
+    {
+      "id": "bdg/antapani/antapani-tengah",
+      "name": "Antapani Tengah",
+      "district_id": "bdg/antapani",
+      "district": "Antapani",
+      "quota": 7,
+      "center_km": [
+        4.6918,
+        -2.3197
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        3.518,
+        -3.0494,
+        5.4001,
+        -1.0484
+      ],
+      "historical_area_km2": 1.20911
+    },
+    {
+      "id": "bdg/antapani/antapani-wetan",
+      "name": "Antapani Wetan",
+      "district_id": "bdg/antapani",
+      "district": "Antapani",
+      "quota": 7,
+      "center_km": [
+        4.9289,
+        -3.4146
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        4.4018,
+        -4.0539,
+        5.4191,
+        -2.6526
+      ],
+      "historical_area_km2": 0.89056
+    },
+    {
+      "id": "bdg/arcamanik/cisaranten-bina-harapan",
+      "name": "Cisaranten Bina Harapan",
+      "district_id": "bdg/arcamanik",
+      "district": "Arcamanik",
+      "quota": 8,
+      "center_km": [
+        7.1883,
+        -3.2194
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        6.4249,
+        -3.8696,
+        7.895,
+        -2.4732
+      ],
+      "historical_area_km2": 1.05046
+    },
+    {
+      "id": "bdg/arcamanik/cisaranten-endah",
+      "name": "Cisaranten Endah",
+      "district_id": "bdg/arcamanik",
+      "district": "Arcamanik",
+      "quota": 7,
+      "center_km": [
+        5.7566,
+        -1.1507
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        5.1002,
+        -2.2479,
+        6.3982,
+        -0.1462
+      ],
+      "historical_area_km2": 1.6803
+    },
+    {
+      "id": "bdg/arcamanik/cisaranten-kulon",
+      "name": "Cisaranten Kulon",
+      "district_id": "bdg/arcamanik",
+      "district": "Arcamanik",
+      "quota": 12,
+      "center_km": [
+        6.6851,
+        -1.691
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        5.9313,
+        -3.4471,
+        7.3862,
+        -0.178
+      ],
+      "historical_area_km2": 2.45133
+    },
+    {
+      "id": "bdg/arcamanik/sukamiskin",
+      "name": "Sukamiskin",
+      "district_id": "bdg/arcamanik",
+      "district": "Arcamanik",
+      "quota": 13,
+      "center_km": [
+        5.8511,
+        -3.0261
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        5.1319,
+        -3.9635,
+        6.5956,
+        -1.895
+      ],
+      "historical_area_km2": 2.14298
+    },
+    {
+      "id": "bdg/astanaanyar/cibadak",
+      "name": "Cibadak",
+      "district_id": "bdg/astanaanyar",
+      "district": "Astanaanyar",
+      "quota": 3,
+      "center_km": [
+        -2.6627,
+        -1.8659
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.1248,
+        -2.2693,
+        -2.2245,
+        -1.4511
+      ],
+      "historical_area_km2": 0.47857
+    },
+    {
+      "id": "bdg/astanaanyar/karang-anyar",
+      "name": "Karanganyar",
+      "district_id": "bdg/astanaanyar",
+      "district": "Astanaanyar",
+      "quota": 3,
+      "center_km": [
+        -2.0603,
+        -1.8225
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.3933,
+        -2.1995,
+        -1.7555,
+        -1.4136
+      ],
+      "historical_area_km2": 0.39956
+    },
+    {
+      "id": "bdg/astanaanyar/karasak",
+      "name": "Karasak",
+      "district_id": "bdg/astanaanyar",
+      "district": "Astanaanyar",
+      "quota": 4,
+      "center_km": [
+        -1.2922,
+        1.144
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -1.7895,
+        0.7284,
+        -0.8324,
+        1.9695
+      ],
+      "historical_area_km2": 0.32786
+    },
+    {
+      "id": "bdg/astanaanyar/nyengseret",
+      "name": "Nyengseret",
+      "district_id": "bdg/astanaanyar",
+      "district": "Astanaanyar",
+      "quota": 3,
+      "center_km": [
+        -2.033,
+        -1.019
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.3011,
+        -1.4535,
+        -1.8036,
+        -0.5118
+      ],
+      "historical_area_km2": 0.33687
+    },
+    {
+      "id": "bdg/astanaanyar/panjunan",
+      "name": "Panjunan",
+      "district_id": "bdg/astanaanyar",
+      "district": "Astanaanyar",
+      "quota": 3,
+      "center_km": [
+        -2.4273,
+        -1.1395
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.7971,
+        -1.5102,
+        -2.1612,
+        -0.6035
+      ],
+      "historical_area_km2": 0.29423
+    },
+    {
+      "id": "bdg/astanaanyar/pelindung-hewan",
+      "name": "Pelindung Hewan",
+      "district_id": "bdg/astanaanyar",
+      "district": "Astanaanyar",
+      "quota": 4,
+      "center_km": [
+        -1.7998,
+        0.0988
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.3028,
+        -0.598,
+        -1.2358,
+        0.7634
+      ],
+      "historical_area_km2": 0.80154
+    },
+    {
+      "id": "bdg/babakan-ciparay/babakan",
+      "name": "Babakan",
+      "district_id": "bdg/babakan-ciparay",
+      "district": "Babakan Ciparay",
+      "quota": 8,
+      "center_km": [
+        -4.8742,
+        -0.7348
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -5.6831,
+        -1.9291,
+        -4.0981,
+        0.4408
+      ],
+      "historical_area_km2": 1.06625
+    },
+    {
+      "id": "bdg/babakan-ciparay/babakan-ciparay",
+      "name": "Babakan Ciparay",
+      "district_id": "bdg/babakan-ciparay",
+      "district": "Babakan Ciparay",
+      "quota": 10,
+      "center_km": [
+        -4.3728,
+        0.31
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -5.2942,
+        -0.6543,
+        -3.4489,
+        1.4937
+      ],
+      "historical_area_km2": 1.64116
+    },
+    {
+      "id": "bdg/babakan-ciparay/cirangrang",
+      "name": "Cirangrang",
+      "district_id": "bdg/babakan-ciparay",
+      "district": "Babakan Ciparay",
+      "quota": 9,
+      "center_km": [
+        -3.7515,
+        1.8927
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -4.4584,
+        1.1578,
+        -3.1943,
+        2.5155
+      ],
+      "historical_area_km2": 0.98239
+    },
+    {
+      "id": "bdg/babakan-ciparay/margahayu-utara",
+      "name": "Margahayu Utara",
+      "district_id": "bdg/babakan-ciparay",
+      "district": "Babakan Ciparay",
+      "quota": 7,
+      "center_km": [
+        -5.0254,
+        0.7765
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -5.8272,
+        -0.0086,
+        -4.1377,
+        1.4214
+      ],
+      "historical_area_km2": 1.20874
+    },
+    {
+      "id": "bdg/babakan-ciparay/margasuka",
+      "name": "Margasuka",
+      "district_id": "bdg/babakan-ciparay",
+      "district": "Babakan Ciparay",
+      "quota": 11,
+      "center_km": [
+        -4.9253,
+        1.5849
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -5.9155,
+        1.0025,
+        -3.9267,
+        2.2589
+      ],
+      "historical_area_km2": 1.22658
+    },
+    {
+      "id": "bdg/babakan-ciparay/sukahaji",
+      "name": "Sukahaji",
+      "district_id": "bdg/babakan-ciparay",
+      "district": "Babakan Ciparay",
+      "quota": 6,
+      "center_km": [
+        -4.0898,
+        -1.4602
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -4.4997,
+        -2.4246,
+        -3.6992,
+        -0.4536
+      ],
+      "historical_area_km2": 0.93475
+    },
+    {
+      "id": "bdg/bandung-kidul/batununggal",
+      "name": "Batununggal",
+      "district_id": "bdg/bandung-kidul",
+      "district": "Bandung Kidul",
+      "quota": 15,
+      "center_km": [
+        1.3309,
+        1.3901
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        0.2056,
+        0.6511,
+        2.2442,
+        2.0543
+      ],
+      "historical_area_km2": 1.82232
+    },
+    {
+      "id": "bdg/bandung-kidul/kujangsari",
+      "name": "Kujangsari",
+      "district_id": "bdg/bandung-kidul",
+      "district": "Bandung Kidul",
+      "quota": 9,
+      "center_km": [
+        2.5123,
+        2.3646
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        1.8014,
+        1.521,
+        3.3856,
+        2.8703
+      ],
+      "historical_area_km2": 1.1573
+    },
+    {
+      "id": "bdg/bandung-kidul/mengger",
+      "name": "Mengger",
+      "district_id": "bdg/bandung-kidul",
+      "district": "Bandung Kidul",
+      "quota": 12,
+      "center_km": [
+        0.9654,
+        2.2338
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        0.0223,
+        1.3498,
+        1.9813,
+        2.8303
+      ],
+      "historical_area_km2": 1.5432
+    },
+    {
+      "id": "bdg/bandung-kidul/wates",
+      "name": "Wates",
+      "district_id": "bdg/bandung-kidul",
+      "district": "Bandung Kidul",
+      "quota": 7,
+      "center_km": [
+        -0.4073,
+        1.9794
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -1.289,
+        1.4487,
+        0.2177,
+        2.4472
+      ],
+      "historical_area_km2": 0.70379
+    },
+    {
+      "id": "bdg/bandung-kulon/caringin",
+      "name": "Caringin",
+      "district_id": "bdg/bandung-kulon",
+      "district": "Bandung Kulon",
+      "quota": 4,
+      "center_km": [
+        -5.4698,
+        -1.0431
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -6.0518,
+        -1.7922,
+        -4.9662,
+        0.2645
+      ],
+      "historical_area_km2": 0.72193
+    },
+    {
+      "id": "bdg/bandung-kulon/cibuntu",
+      "name": "Cibuntu",
+      "district_id": "bdg/bandung-kulon",
+      "district": "Bandung Kulon",
+      "quota": 5,
+      "center_km": [
+        -5.3326,
+        -2.0609
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -6.0007,
+        -2.8055,
+        -4.8349,
+        -1.4224
+      ],
+      "historical_area_km2": 0.69003
+    },
+    {
+      "id": "bdg/bandung-kulon/cigondewah-kaler",
+      "name": "Cigondewah Kaler",
+      "district_id": "bdg/bandung-kulon",
+      "district": "Bandung Kulon",
+      "quota": 9,
+      "center_km": [
+        -6.3973,
+        -0.4982
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -7.4825,
+        -1.3066,
+        -5.4684,
+        0.5159
+      ],
+      "historical_area_km2": 1.38128
+    },
+    {
+      "id": "bdg/bandung-kulon/cigondewah-kidul",
+      "name": "Cigondewah Kidul",
+      "district_id": "bdg/bandung-kulon",
+      "district": "Bandung Kulon",
+      "quota": 4,
+      "center_km": [
+        -6.4098,
+        0.2446
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -6.9357,
+        -0.3408,
+        -5.7765,
+        0.991
+      ],
+      "historical_area_km2": 0.66756
+    },
+    {
+      "id": "bdg/bandung-kulon/cigondewah-rahayu",
+      "name": "Cigondewah Rahayu",
+      "district_id": "bdg/bandung-kulon",
+      "district": "Bandung Kulon",
+      "quota": 4,
+      "center_km": [
+        -6.0569,
+        0.8034
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -6.5468,
+        0.1124,
+        -5.6478,
+        1.5019
+      ],
+      "historical_area_km2": 0.73667
+    },
+    {
+      "id": "bdg/bandung-kulon/cijerah",
+      "name": "Cijerah",
+      "district_id": "bdg/bandung-kulon",
+      "district": "Bandung Kulon",
+      "quota": 6,
+      "center_km": [
+        -5.8362,
+        -2.3335
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -6.3298,
+        -3.2795,
+        -5.3547,
+        -1.1427
+      ],
+      "historical_area_km2": 0.94705
+    },
+    {
+      "id": "bdg/bandung-kulon/gempol-sari",
+      "name": "Gempolsari",
+      "district_id": "bdg/bandung-kulon",
+      "district": "Bandung Kulon",
+      "quota": 7,
+      "center_km": [
+        -7.3837,
+        -0.9709
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -8.2483,
+        -1.5777,
+        -6.5362,
+        -0.2474
+      ],
+      "historical_area_km2": 1.21169
+    },
+    {
+      "id": "bdg/bandung-kulon/warung-muncang",
+      "name": "Warung Muncang",
+      "district_id": "bdg/bandung-kulon",
+      "district": "Bandung Kulon",
+      "quota": 5,
+      "center_km": [
+        -4.7465,
+        -1.7741
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -5.3492,
+        -2.4928,
+        -4.2677,
+        -0.6434
+      ],
+      "historical_area_km2": 0.71546
+    },
+    {
+      "id": "bdg/bandung-wetan/cihapit",
+      "name": "Cihapit",
+      "district_id": "bdg/bandung-wetan",
+      "district": "Bandung Wetan",
+      "quota": 7,
+      "center_km": [
+        0.7717,
+        -3.5092
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -0.1086,
+        -4.3062,
+        1.5863,
+        -2.68
+      ],
+      "historical_area_km2": 1.09323
+    },
+    {
+      "id": "bdg/bandung-wetan/citarum",
+      "name": "Citarum",
+      "district_id": "bdg/bandung-wetan",
+      "district": "Bandung Wetan",
+      "quota": 9,
+      "center_km": [
+        -0.4023,
+        -3.9353
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -1.0408,
+        -4.5378,
+        0.559,
+        -3.2753
+      ],
+      "historical_area_km2": 1.29302
+    },
+    {
+      "id": "bdg/bandung-wetan/taman-sari",
+      "name": "Tamansari",
+      "district_id": "bdg/bandung-wetan",
+      "district": "Bandung Wetan",
+      "quota": 7,
+      "center_km": [
+        -1.407,
+        -4.2581
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -1.9597,
+        -4.9603,
+        -0.8005,
+        -3.5671
+      ],
+      "historical_area_km2": 1.01915
+    },
+    {
+      "id": "bdg/batununggal/binong",
+      "name": "Binong",
+      "district_id": "bdg/batununggal",
+      "district": "Batununggal",
+      "quota": 5,
+      "center_km": [
+        2.2845,
+        -0.2082
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        1.9885,
+        -1.0202,
+        2.5619,
+        0.6511
+      ],
+      "historical_area_km2": 0.58351
+    },
+    {
+      "id": "bdg/batununggal/cibangkong",
+      "name": "Cibangkong",
+      "district_id": "bdg/batununggal",
+      "district": "Batununggal",
+      "quota": 4,
+      "center_km": [
+        1.5011,
+        -1.7965
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        1.0068,
+        -2.2115,
+        1.9293,
+        -1.3294
+      ],
+      "historical_area_km2": 0.49848
+    },
+    {
+      "id": "bdg/batununggal/gumuruh",
+      "name": "Gumuruh",
+      "district_id": "bdg/batununggal",
+      "district": "Batununggal",
+      "quota": 6,
+      "center_km": [
+        1.8919,
+        -0.2206
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        1.6076,
+        -1.3294,
+        2.2645,
+        0.7991
+      ],
+      "historical_area_km2": 0.90891
+    },
+    {
+      "id": "bdg/batununggal/kacapiring",
+      "name": "Kacapiring",
+      "district_id": "bdg/batununggal",
+      "district": "Batununggal",
+      "quota": 5,
+      "center_km": [
+        1.5491,
+        -2.4664
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        0.533,
+        -3.1248,
+        2.2983,
+        -1.9161
+      ],
+      "historical_area_km2": 0.87501
+    },
+    {
+      "id": "bdg/batununggal/kebon-gedang",
+      "name": "Kebon Gedang",
+      "district_id": "bdg/batununggal",
+      "district": "Batununggal",
+      "quota": 2,
+      "center_km": [
+        2.5127,
+        -1.5428
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.1905,
+        -1.9161,
+        2.7082,
+        -0.9053
+      ],
+      "historical_area_km2": 0.21057
+    },
+    {
+      "id": "bdg/batununggal/kebon-waru",
+      "name": "Kebonwaru",
+      "district_id": "bdg/batununggal",
+      "district": "Batununggal",
+      "quota": 6,
+      "center_km": [
+        2.3456,
+        -2.6186
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        1.9119,
+        -3.4576,
+        2.7024,
+        -1.7336
+      ],
+      "historical_area_km2": 0.89272
+    },
+    {
+      "id": "bdg/batununggal/maleer",
+      "name": "Maleer",
+      "district_id": "bdg/batununggal",
+      "district": "Batununggal",
+      "quota": 2,
+      "center_km": [
+        2.1805,
+        -1.4539
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        1.6967,
+        -2.0931,
+        2.6057,
+        -0.9133
+      ],
+      "historical_area_km2": 0.4567
+    },
+    {
+      "id": "bdg/batununggal/samoja",
+      "name": "Samoja",
+      "district_id": "bdg/batununggal",
+      "district": "Batununggal",
+      "quota": 4,
+      "center_km": [
+        0.8074,
+        -2.0413
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        0.4623,
+        -2.3791,
+        1.3227,
+        -1.6695
+      ],
+      "historical_area_km2": 0.35921
+    },
+    {
+      "id": "bdg/bojongloa-kaler/babakan-asih",
+      "name": "Babakan Asih",
+      "district_id": "bdg/bojongloa-kaler",
+      "district": "Bojongloa Kaler",
+      "quota": 2,
+      "center_km": [
+        -2.8555,
+        -0.9524
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.2571,
+        -1.5855,
+        -2.5338,
+        -0.3627
+      ],
+      "historical_area_km2": 0.41923
+    },
+    {
+      "id": "bdg/bojongloa-kaler/babakan-tarogong",
+      "name": "Babakan Tarogong",
+      "district_id": "bdg/bojongloa-kaler",
+      "district": "Bojongloa Kaler",
+      "quota": 3,
+      "center_km": [
+        -3.1915,
+        -1.418
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.6909,
+        -1.9349,
+        -2.8268,
+        -0.9386
+      ],
+      "historical_area_km2": 0.30089
+    },
+    {
+      "id": "bdg/bojongloa-kaler/jamika",
+      "name": "Jamika",
+      "district_id": "bdg/bojongloa-kaler",
+      "district": "Bojongloa Kaler",
+      "quota": 4,
+      "center_km": [
+        -3.4383,
+        -1.9034
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.8267,
+        -2.3498,
+        -2.9863,
+        -1.2893
+      ],
+      "historical_area_km2": 0.58236
+    },
+    {
+      "id": "bdg/bojongloa-kaler/kopo",
+      "name": "Kopo",
+      "district_id": "bdg/bojongloa-kaler",
+      "district": "Bojongloa Kaler",
+      "quota": 6,
+      "center_km": [
+        -3.5931,
+        0.1428
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -4.1105,
+        -0.434,
+        -2.8841,
+        0.7675
+      ],
+      "historical_area_km2": 0.88322
+    },
+    {
+      "id": "bdg/bojongloa-kaler/suka-asih",
+      "name": "Suka Asih",
+      "district_id": "bdg/bojongloa-kaler",
+      "district": "Bojongloa Kaler",
+      "quota": 6,
+      "center_km": [
+        -3.4292,
+        -0.6978
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.9564,
+        -1.5597,
+        -2.7468,
+        -0.1041
+      ],
+      "historical_area_km2": 0.8829
+    },
+    {
+      "id": "bdg/bojongloa-kidul/cibaduyut",
+      "name": "Cibaduyut",
+      "district_id": "bdg/bojongloa-kidul",
+      "district": "Bojongloa Kidul",
+      "quota": 5,
+      "center_km": [
+        -2.7938,
+        1.4597
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.3171,
+        1.1026,
+        -2.2418,
+        1.9332
+      ],
+      "historical_area_km2": 0.55802
+    },
+    {
+      "id": "bdg/bojongloa-kidul/cibaduyut-kidul",
+      "name": "Cibaduyut Kidul",
+      "district_id": "bdg/bojongloa-kidul",
+      "district": "Bojongloa Kidul",
+      "quota": 5,
+      "center_km": [
+        -3.1879,
+        2.1672
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.5267,
+        1.6023,
+        -2.8696,
+        2.5151
+      ],
+      "historical_area_km2": 0.34696
+    },
+    {
+      "id": "bdg/bojongloa-kidul/cibaduyut-wetan",
+      "name": "Cibaduyut Wetan",
+      "district_id": "bdg/bojongloa-kidul",
+      "district": "Bojongloa Kidul",
+      "quota": 8,
+      "center_km": [
+        -2.5129,
+        2.0933
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.9733,
+        1.6352,
+        -1.9755,
+        2.4763
+      ],
+      "historical_area_km2": 0.61744
+    },
+    {
+      "id": "bdg/bojongloa-kidul/kebon-lega",
+      "name": "Kebon Lega",
+      "district_id": "bdg/bojongloa-kidul",
+      "district": "Bojongloa Kidul",
+      "quota": 9,
+      "center_km": [
+        -2.4808,
+        0.7832
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.7093,
+        -0.0247,
+        -1.1212,
+        1.4977
+      ],
+      "historical_area_km2": 1.33189
+    },
+    {
+      "id": "bdg/bojongloa-kidul/mekar-wangi",
+      "name": "Mekarwangi",
+      "district_id": "bdg/bojongloa-kidul",
+      "district": "Bojongloa Kidul",
+      "quota": 10,
+      "center_km": [
+        -1.7114,
+        1.7235
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.4326,
+        1.0067,
+        -0.9712,
+        2.4089
+      ],
+      "historical_area_km2": 1.25551
+    },
+    {
+      "id": "bdg/bojongloa-kidul/situsaeur",
+      "name": "Situsaeur",
+      "district_id": "bdg/bojongloa-kidul",
+      "district": "Bojongloa Kidul",
+      "quota": 6,
+      "center_km": [
+        -2.7228,
+        0.0233
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.3501,
+        -0.9671,
+        -2.2616,
+        0.8043
+      ],
+      "historical_area_km2": 0.76897
+    },
+    {
+      "id": "bdg/buahbatu/cijaura",
+      "name": "Cijawura",
+      "district_id": "bdg/buahbatu",
+      "district": "Buahbatu",
+      "quota": 12,
+      "center_km": [
+        3.3986,
+        2.076
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.1251,
+        0.598,
+        4.45,
+        2.9148
+      ],
+      "historical_area_km2": 1.6287
+    },
+    {
+      "id": "bdg/buahbatu/jati-sari",
+      "name": "Jatisari",
+      "district_id": "bdg/buahbatu",
+      "district": "Buahbatu",
+      "quota": 8,
+      "center_km": [
+        4.6041,
+        -0.4271
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        3.6208,
+        -1.1423,
+        5.4945,
+        0.2061
+      ],
+      "historical_area_km2": 1.17434
+    },
+    {
+      "id": "bdg/buahbatu/margasari",
+      "name": "Margasari",
+      "district_id": "bdg/buahbatu",
+      "district": "Buahbatu",
+      "quota": 19,
+      "center_km": [
+        4.0794,
+        1.622
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.2358,
+        0.771,
+        5.8058,
+        2.4389
+      ],
+      "historical_area_km2": 2.47954
+    },
+    {
+      "id": "bdg/buahbatu/sekejati",
+      "name": "Sekejati",
+      "district_id": "bdg/buahbatu",
+      "district": "Buahbatu",
+      "quota": 15,
+      "center_km": [
+        3.902,
+        0.6644
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.3977,
+        -0.1029,
+        4.8507,
+        1.418
+      ],
+      "historical_area_km2": 2.07913
+    },
+    {
+      "id": "bdg/cibeunying-kaler/cigadung",
+      "name": "Cigadung",
+      "district_id": "bdg/cibeunying-kaler",
+      "district": "Cibeunying Kaler",
+      "quota": 18,
+      "center_km": [
+        0.8536,
+        -6.623
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        0.0861,
+        -8.2013,
+        1.9839,
+        -5.202
+      ],
+      "historical_area_km2": 2.47113
+    },
+    {
+      "id": "bdg/cibeunying-kaler/cihaurgeulis",
+      "name": "Cihargeulis",
+      "district_id": "bdg/cibeunying-kaler",
+      "district": "Cibeunying Kaler",
+      "quota": 5,
+      "center_km": [
+        0.9429,
+        -4.2755
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -0.078,
+        -4.6665,
+        1.6378,
+        -3.6726
+      ],
+      "historical_area_km2": 0.63774
+    },
+    {
+      "id": "bdg/cibeunying-kaler/neglasari",
+      "name": "Neglasari",
+      "district_id": "bdg/cibeunying-kaler",
+      "district": "Cibeunying Kaler",
+      "quota": 3,
+      "center_km": [
+        2.1154,
+        -4.9502
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        1.5649,
+        -5.6511,
+        2.6181,
+        -4.4321
+      ],
+      "historical_area_km2": 0.75838
+    },
+    {
+      "id": "bdg/cibeunying-kaler/sukaluyu",
+      "name": "Sukaluyu",
+      "district_id": "bdg/cibeunying-kaler",
+      "district": "Cibeunying Kaler",
+      "quota": 5,
+      "center_km": [
+        1.1067,
+        -4.8708
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        0.4097,
+        -5.3171,
+        1.7055,
+        -4.437
+      ],
+      "historical_area_km2": 0.72729
+    },
+    {
+      "id": "bdg/cibeunying-kidul/cicadas",
+      "name": "Cicadas",
+      "district_id": "bdg/cibeunying-kidul",
+      "district": "Cibeunying Kidul",
+      "quota": 4,
+      "center_km": [
+        1.9056,
+        -3.7485
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        1.4378,
+        -4.2836,
+        2.3924,
+        -3.175
+      ],
+      "historical_area_km2": 0.44342
+    },
+    {
+      "id": "bdg/cibeunying-kidul/cikutra",
+      "name": "Cikutra",
+      "district_id": "bdg/cibeunying-kidul",
+      "district": "Cibeunying Kidul",
+      "quota": 10,
+      "center_km": [
+        2.21,
+        -4.1131
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        1.5453,
+        -4.6678,
+        2.66,
+        -3.3663
+      ],
+      "historical_area_km2": 0.76989
+    },
+    {
+      "id": "bdg/cibeunying-kidul/padasuka",
+      "name": "Padasuka",
+      "district_id": "bdg/cibeunying-kidul",
+      "district": "Cibeunying Kidul",
+      "quota": 3,
+      "center_km": [
+        3.0553,
+        -4.009
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.5824,
+        -4.4321,
+        3.9488,
+        -3.4928
+      ],
+      "historical_area_km2": 0.54579
+    },
+    {
+      "id": "bdg/cibeunying-kidul/pasirlayung",
+      "name": "Pasirlayung",
+      "district_id": "bdg/cibeunying-kidul",
+      "district": "Cibeunying Kidul",
+      "quota": 9,
+      "center_km": [
+        4.0279,
+        -4.9695
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        3.2904,
+        -6.2281,
+        5.0477,
+        -4.1809
+      ],
+      "historical_area_km2": 0.99888
+    },
+    {
+      "id": "bdg/cibeunying-kidul/sukamaju",
+      "name": "Sukamaju",
+      "district_id": "bdg/cibeunying-kidul",
+      "district": "Cibeunying Kidul",
+      "quota": 3,
+      "center_km": [
+        1.5534,
+        -3.4792
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        1.1081,
+        -4.0921,
+        2.0319,
+        -2.9367
+      ],
+      "historical_area_km2": 0.51496
+    },
+    {
+      "id": "bdg/cibeunying-kidul/sukapada",
+      "name": "Sukapada",
+      "district_id": "bdg/cibeunying-kidul",
+      "district": "Cibeunying Kidul",
+      "quota": 7,
+      "center_km": [
+        2.9666,
+        -4.8769
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.4465,
+        -5.7425,
+        3.3959,
+        -4.2325
+      ],
+      "historical_area_km2": 0.83569
+    },
+    {
+      "id": "bdg/cibiru/cipadung",
+      "name": "Cipadung",
+      "district_id": "bdg/cibiru",
+      "district": "Cibiru",
+      "quota": 7,
+      "center_km": [
+        10.9714,
+        -1.7656
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        10.0705,
+        -3.1657,
+        11.9603,
+        -0.5697
+      ],
+      "historical_area_km2": 1.34205
+    },
+    {
+      "id": "bdg/cibiru/cisurupan",
+      "name": "Cisurupan",
+      "district_id": "bdg/cibiru",
+      "district": "Cibiru",
+      "quota": 15,
+      "center_km": [
+        11.4403,
+        -3.7846
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        9.8167,
+        -4.9698,
+        12.864,
+        -1.7547
+      ],
+      "historical_area_km2": 2.32234
+    },
+    {
+      "id": "bdg/cibiru/palasari",
+      "name": "Palasari",
+      "district_id": "bdg/cibiru",
+      "district": "Cibiru",
+      "quota": 14,
+      "center_km": [
+        11.364,
+        -2.8643
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        9.9787,
+        -4.4763,
+        13.2086,
+        -1.3663
+      ],
+      "historical_area_km2": 1.68622
+    },
+    {
+      "id": "bdg/cibiru/pasir-biru",
+      "name": "Pasirbiru",
+      "district_id": "bdg/cibiru",
+      "district": "Cibiru",
+      "quota": 7,
+      "center_km": [
+        11.7111,
+        -2.1469
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        10.8475,
+        -3.9824,
+        13.0346,
+        -0.5457
+      ],
+      "historical_area_km2": 1.30923
+    },
+    {
+      "id": "bdg/cicendo/arjuna",
+      "name": "Arjuna",
+      "district_id": "bdg/cicendo",
+      "district": "Cicendo",
+      "quota": 4,
+      "center_km": [
+        -2.9332,
+        -3.2723
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.5715,
+        -3.7144,
+        -2.4185,
+        -2.8396
+      ],
+      "historical_area_km2": 0.79769
+    },
+    {
+      "id": "bdg/cicendo/husein-sastranegara",
+      "name": "Husein Sastranegara",
+      "district_id": "bdg/cicendo",
+      "district": "Cicendo",
+      "quota": 17,
+      "center_km": [
+        -4.3485,
+        -4.154
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -5.4292,
+        -5.4488,
+        -3.3754,
+        -2.8849
+      ],
+      "historical_area_km2": 2.38539
+    },
+    {
+      "id": "bdg/cicendo/pajajaran",
+      "name": "Pajajaran",
+      "district_id": "bdg/cicendo",
+      "district": "Cicendo",
+      "quota": 5,
+      "center_km": [
+        -3.6385,
+        -4.5174
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -4.2358,
+        -5.2765,
+        -3.1482,
+        -3.6409
+      ],
+      "historical_area_km2": 0.98844
+    },
+    {
+      "id": "bdg/cicendo/pamoyanan",
+      "name": "Pamoyanan",
+      "district_id": "bdg/cicendo",
+      "district": "Cicendo",
+      "quota": 4,
+      "center_km": [
+        -2.8974,
+        -4.1124
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.2713,
+        -4.795,
+        -2.4753,
+        -3.6327
+      ],
+      "historical_area_km2": 0.6617
+    },
+    {
+      "id": "bdg/cicendo/pasirkaliki",
+      "name": "Pasirkaliki",
+      "district_id": "bdg/cicendo",
+      "district": "Cicendo",
+      "quota": 8,
+      "center_km": [
+        -2.1182,
+        -3.5782
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.4971,
+        -4.392,
+        -1.6886,
+        -2.8086
+      ],
+      "historical_area_km2": 1.05455
+    },
+    {
+      "id": "bdg/cicendo/sukaraja",
+      "name": "Sukaraja",
+      "district_id": "bdg/cicendo",
+      "district": "Cicendo",
+      "quota": 9,
+      "center_km": [
+        -5.8695,
+        -5.2633
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -7.0241,
+        -5.7423,
+        -4.8389,
+        -4.6722
+      ],
+      "historical_area_km2": 1.36752
+    },
+    {
+      "id": "bdg/cidadap/ciumbuleuit",
+      "name": "Ciumbuleuit",
+      "district_id": "bdg/cidadap",
+      "district": "Cidadap",
+      "quota": 20,
+      "center_km": [
+        -0.9585,
+        -8.6609
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.2209,
+        -10.2621,
+        0.3172,
+        -6.9516
+      ],
+      "historical_area_km2": 4.17329
+    },
+    {
+      "id": "bdg/cidadap/hegarmanah",
+      "name": "Hegarmanah",
+      "district_id": "bdg/cidadap",
+      "district": "Cidadap",
+      "quota": 9,
+      "center_km": [
+        -2.1222,
+        -7.2269
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.9301,
+        -8.2834,
+        -1.2738,
+        -6.1189
+      ],
+      "historical_area_km2": 1.88525
+    },
+    {
+      "id": "bdg/cidadap/ledeng",
+      "name": "Ledeng",
+      "district_id": "bdg/cidadap",
+      "district": "Cidadap",
+      "quota": 13,
+      "center_km": [
+        -2.2991,
+        -9.3574
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.8607,
+        -10.9233,
+        -1.7962,
+        -8.0543
+      ],
+      "historical_area_km2": 1.64118
+    },
+    {
+      "id": "bdg/cinambo/babakan-penghulu",
+      "name": "Babakan Penghulu",
+      "district_id": "bdg/cinambo",
+      "district": "Cinambo",
+      "quota": 10,
+      "center_km": [
+        7.7067,
+        -0.4329
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        6.6781,
+        -1.2223,
+        8.8725,
+        0.4947
+      ],
+      "historical_area_km2": 1.81988
+    },
+    {
+      "id": "bdg/cinambo/cisaranten-wetan",
+      "name": "Cisaranten Wetan",
+      "district_id": "bdg/cinambo",
+      "district": "Cinambo",
+      "quota": 5,
+      "center_km": [
+        7.4699,
+        -1.7798
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        6.9422,
+        -2.6929,
+        7.7616,
+        -1.1545
+      ],
+      "historical_area_km2": 0.59103
+    },
+    {
+      "id": "bdg/cinambo/pakemitan",
+      "name": "Pakemitan",
+      "district_id": "bdg/cinambo",
+      "district": "Cinambo",
+      "quota": 6,
+      "center_km": [
+        8.1186,
+        -2.1133
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        7.5303,
+        -3.0607,
+        8.77,
+        -0.8533
+      ],
+      "historical_area_km2": 1.51917
+    },
+    {
+      "id": "bdg/cinambo/sukamulya",
+      "name": "Sukamulya",
+      "district_id": "bdg/cinambo",
+      "district": "Cinambo",
+      "quota": 4,
+      "center_km": [
+        8.7159,
+        -2.1749
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        8.1977,
+        -2.8653,
+        9.2941,
+        -1.195
+      ],
+      "historical_area_km2": 0.36364
+    },
+    {
+      "id": "bdg/coblong/cipaganti",
+      "name": "Cipaganti",
+      "district_id": "bdg/coblong",
+      "district": "Coblong",
+      "quota": 2,
+      "center_km": [
+        -1.7659,
+        -5.4781
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.075,
+        -6.3279,
+        -1.3686,
+        -4.3884
+      ],
+      "historical_area_km2": 0.68232
+    },
+    {
+      "id": "bdg/coblong/dago",
+      "name": "Dago",
+      "district_id": "bdg/coblong",
+      "district": "Coblong",
+      "quota": 17,
+      "center_km": [
+        -0.4632,
+        -7.2403
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -1.5241,
+        -8.6712,
+        0.6834,
+        -6.0568
+      ],
+      "historical_area_km2": 2.64225
+    },
+    {
+      "id": "bdg/coblong/lebak-gede",
+      "name": "Lebakgede",
+      "district_id": "bdg/coblong",
+      "district": "Coblong",
+      "quota": 7,
+      "center_km": [
+        -0.4215,
+        -5.2288
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -0.8005,
+        -6.2564,
+        0.1371,
+        -4.4973
+      ],
+      "historical_area_km2": 0.96188
+    },
+    {
+      "id": "bdg/coblong/lebak-siliwangi",
+      "name": "Lebak Siliwangi",
+      "district_id": "bdg/coblong",
+      "district": "Coblong",
+      "quota": 7,
+      "center_km": [
+        -1.1225,
+        -5.4208
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -1.6283,
+        -6.1389,
+        -0.6951,
+        -4.5377
+      ],
+      "historical_area_km2": 1.09072
+    },
+    {
+      "id": "bdg/coblong/sadang-serang",
+      "name": "Sadang Serang",
+      "district_id": "bdg/coblong",
+      "district": "Coblong",
+      "quota": 9,
+      "center_km": [
+        0.4456,
+        -5.0742
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -0.1277,
+        -5.8999,
+        1.1847,
+        -4.5029
+      ],
+      "historical_area_km2": 0.75475
+    },
+    {
+      "id": "bdg/coblong/sekeloa",
+      "name": "Sekeloa",
+      "district_id": "bdg/coblong",
+      "district": "Coblong",
+      "quota": 8,
+      "center_km": [
+        0.07,
+        -5.9197
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -0.6066,
+        -6.6193,
+        0.7798,
+        -5.0735
+      ],
+      "historical_area_km2": 1.05494
+    },
+    {
+      "id": "bdg/gedebage/cimencrang",
+      "name": "Cimincrang",
+      "district_id": "bdg/gedebage",
+      "district": "Gedebage",
+      "quota": 11,
+      "center_km": [
+        9.3761,
+        0.618
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        8.286,
+        -0.4493,
+        10.3191,
+        1.7211
+      ],
+      "historical_area_km2": 1.88494
+    },
+    {
+      "id": "bdg/gedebage/cisaranten-kidul",
+      "name": "Cisaranten Kidul",
+      "district_id": "bdg/gedebage",
+      "district": "Gedebage",
+      "quota": 28,
+      "center_km": [
+        8.055,
+        1.2775
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        6.5378,
+        -0.243,
+        9.4993,
+        2.8476
+      ],
+      "historical_area_km2": 5.33471
+    },
+    {
+      "id": "bdg/gedebage/rancabolang",
+      "name": "Rancabolang",
+      "district_id": "bdg/gedebage",
+      "district": "Gedebage",
+      "quota": 18,
+      "center_km": [
+        8.1807,
+        2.8449
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        7.3146,
+        2.2833,
+        9.3643,
+        3.2898
+      ],
+      "historical_area_km2": 1.44721
+    },
+    {
+      "id": "bdg/gedebage/rancanumpang",
+      "name": "Rancanumpang",
+      "district_id": "bdg/gedebage",
+      "district": "Gedebage",
+      "quota": 8,
+      "center_km": [
+        9.943,
+        2.2459
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        9.3529,
+        1.6068,
+        10.6993,
+        3.0463
+      ],
+      "historical_area_km2": 1.21865
+    },
+    {
+      "id": "bdg/kiaracondong/babakan-sari",
+      "name": "Babakan Sari",
+      "district_id": "bdg/kiaracondong",
+      "district": "Kiaracondong",
+      "quota": 8,
+      "center_km": [
+        3.3866,
+        -1.8631
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.6485,
+        -2.5814,
+        4.3621,
+        -1.1426
+      ],
+      "historical_area_km2": 1.13835
+    },
+    {
+      "id": "bdg/kiaracondong/babakan-surabaya",
+      "name": "Babakan Surabaya",
+      "district_id": "bdg/kiaracondong",
+      "district": "Kiaracondong",
+      "quota": 6,
+      "center_km": [
+        3.07,
+        -2.8589
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.563,
+        -3.7004,
+        3.8198,
+        -2.1681
+      ],
+      "historical_area_km2": 0.81356
+    },
+    {
+      "id": "bdg/kiaracondong/cicaheum",
+      "name": "Cicaheum",
+      "district_id": "bdg/kiaracondong",
+      "district": "Kiaracondong",
+      "quota": 7,
+      "center_km": [
+        3.6484,
+        -3.6487
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.9518,
+        -4.1892,
+        4.5605,
+        -2.9644
+      ],
+      "historical_area_km2": 0.90955
+    },
+    {
+      "id": "bdg/kiaracondong/kebon-jayanti",
+      "name": "Kebon Jayanti",
+      "district_id": "bdg/kiaracondong",
+      "district": "Kiaracondong",
+      "quota": 2,
+      "center_km": [
+        2.9615,
+        -1.3868
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.649,
+        -1.7336,
+        3.2818,
+        -1.0887
+      ],
+      "historical_area_km2": 0.27642
+    },
+    {
+      "id": "bdg/kiaracondong/kebon-kangkung",
+      "name": "Kebon Kangkung",
+      "district_id": "bdg/kiaracondong",
+      "district": "Kiaracondong",
+      "quota": 4,
+      "center_km": [
+        2.6548,
+        -0.2541
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.4163,
+        -1.1632,
+        2.9047,
+        0.598
+      ],
+      "historical_area_km2": 0.55821
+    },
+    {
+      "id": "bdg/kiaracondong/sukapura",
+      "name": "Sukapura",
+      "district_id": "bdg/kiaracondong",
+      "district": "Kiaracondong",
+      "quota": 15,
+      "center_km": [
+        3.4694,
+        -0.5715
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        2.6978,
+        -1.5633,
+        4.3349,
+        0.4429
+      ],
+      "historical_area_km2": 1.979
+    },
+    {
+      "id": "bdg/lengkong/burangrang",
+      "name": "Burangrang",
+      "district_id": "bdg/lengkong",
+      "district": "Lengkong",
+      "quota": 6,
+      "center_km": [
+        -0.1975,
+        -1.144
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -0.5174,
+        -1.9533,
+        0.0979,
+        -0.3382
+      ],
+      "historical_area_km2": 0.46689
+    },
+    {
+      "id": "bdg/lengkong/cijagra",
+      "name": "Cijagra",
+      "district_id": "bdg/lengkong",
+      "district": "Lengkong",
+      "quota": 7,
+      "center_km": [
+        0.5909,
+        0.4625
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -0.0407,
+        -0.5511,
+        1.4792,
+        1.0519
+      ],
+      "historical_area_km2": 1.10985
+    },
+    {
+      "id": "bdg/lengkong/cikawao",
+      "name": "Cikawao",
+      "district_id": "bdg/lengkong",
+      "district": "Lengkong",
+      "quota": 2,
+      "center_km": [
+        -0.8654,
+        -1.4895
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -1.2658,
+        -2.0649,
+        -0.3903,
+        -0.8839
+      ],
+      "historical_area_km2": 0.36138
+    },
+    {
+      "id": "bdg/lengkong/lingkar-selatan",
+      "name": "Lingkar Selatan",
+      "district_id": "bdg/lengkong",
+      "district": "Lengkong",
+      "quota": 8,
+      "center_km": [
+        1.047,
+        -1.1834
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        0.269,
+        -1.7944,
+        1.8358,
+        -0.5907
+      ],
+      "historical_area_km2": 1.25378
+    },
+    {
+      "id": "bdg/lengkong/malabar",
+      "name": "Malabar",
+      "district_id": "bdg/lengkong",
+      "district": "Lengkong",
+      "quota": 4,
+      "center_km": [
+        0.1699,
+        -1.5357
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -0.2556,
+        -2.3403,
+        0.5282,
+        -0.6151
+      ],
+      "historical_area_km2": 0.6841
+    },
+    {
+      "id": "bdg/lengkong/paledang",
+      "name": "Paledang",
+      "district_id": "bdg/lengkong",
+      "district": "Lengkong",
+      "quota": 2,
+      "center_km": [
+        -0.584,
+        -1.6806
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -0.9182,
+        -2.0179,
+        -0.2556,
+        -1.2391
+      ],
+      "historical_area_km2": 0.3617
+    },
+    {
+      "id": "bdg/lengkong/turangga",
+      "name": "Turangga",
+      "district_id": "bdg/lengkong",
+      "district": "Lengkong",
+      "quota": 10,
+      "center_km": [
+        1.025,
+        -0.1563
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        0.0393,
+        -0.9998,
+        1.7683,
+        0.8874
+      ],
+      "historical_area_km2": 1.55044
+    },
+    {
+      "id": "bdg/mandalajati/jatihandap",
+      "name": "Jatihandap",
+      "district_id": "bdg/mandalajati",
+      "district": "Mandalajati",
+      "quota": 15,
+      "center_km": [
+        4.8784,
+        -4.9048
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        4.0371,
+        -6.1924,
+        5.7378,
+        -3.9809
+      ],
+      "historical_area_km2": 1.92258
+    },
+    {
+      "id": "bdg/mandalajati/karang-pamulang",
+      "name": "Karang Pamulang",
+      "district_id": "bdg/mandalajati",
+      "district": "Mandalajati",
+      "quota": 16,
+      "center_km": [
+        5.8139,
+        -4.5331
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        5.0185,
+        -5.3265,
+        6.4139,
+        -3.8796
+      ],
+      "historical_area_km2": 1.20712
+    },
+    {
+      "id": "bdg/mandalajati/pasir-impun",
+      "name": "Pasir Impun",
+      "district_id": "bdg/mandalajati",
+      "district": "Mandalajati",
+      "quota": 7,
+      "center_km": [
+        6.5738,
+        -4.7447
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        6.1942,
+        -5.593,
+        7.088,
+        -3.8583
+      ],
+      "historical_area_km2": 0.84104
+    },
+    {
+      "id": "bdg/mandalajati/sindang-jaya",
+      "name": "Sindang Jaya",
+      "district_id": "bdg/mandalajati",
+      "district": "Mandalajati",
+      "quota": 7,
+      "center_km": [
+        7.055,
+        -4.3091
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        6.6491,
+        -5.142,
+        7.449,
+        -3.593
+      ],
+      "historical_area_km2": 0.77382
+    },
+    {
+      "id": "bdg/panyileukan/cipadung-kidul",
+      "name": "Cipadung Kidul",
+      "district_id": "bdg/panyileukan",
+      "district": "Panyileukan",
+      "quota": 14,
+      "center_km": [
+        10.2031,
+        0.1125
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        9.4802,
+        -0.6578,
+        11.2726,
+        1.0334
+      ],
+      "historical_area_km2": 1.65514
+    },
+    {
+      "id": "bdg/panyileukan/cipadung-kulon",
+      "name": "Cipadung Kulon",
+      "district_id": "bdg/panyileukan",
+      "district": "Panyileukan",
+      "quota": 8,
+      "center_km": [
+        9.3427,
+        -2.0208
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        8.567,
+        -2.718,
+        10.0594,
+        -1.4176
+      ],
+      "historical_area_km2": 1.08714
+    },
+    {
+      "id": "bdg/panyileukan/cipadung-wetan",
+      "name": "Cipadung Wetan",
+      "district_id": "bdg/panyileukan",
+      "district": "Panyileukan",
+      "quota": 5,
+      "center_km": [
+        9.9369,
+        -0.9193
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        9.3506,
+        -1.5167,
+        10.8517,
+        -0.4397
+      ],
+      "historical_area_km2": 0.91534
+    },
+    {
+      "id": "bdg/panyileukan/mekar-mulya",
+      "name": "Mekarmulya",
+      "district_id": "bdg/panyileukan",
+      "district": "Panyileukan",
+      "quota": 8,
+      "center_km": [
+        8.8337,
+        -0.9898
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        8.0729,
+        -1.7854,
+        9.5705,
+        -0.3569
+      ],
+      "historical_area_km2": 1.53929
+    },
+    {
+      "id": "bdg/rancasari/cipamokolan",
+      "name": "Cipamokolan",
+      "district_id": "bdg/rancasari",
+      "district": "Rancasari",
+      "quota": 20,
+      "center_km": [
+        6.1482,
+        0.7301
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        5.4831,
+        -0.2237,
+        6.992,
+        1.7426
+      ],
+      "historical_area_km2": 1.96332
+    },
+    {
+      "id": "bdg/rancasari/derwati",
+      "name": "Derwati",
+      "district_id": "bdg/rancasari",
+      "district": "Rancasari",
+      "quota": 10,
+      "center_km": [
+        6.8171,
+        2.3446
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        6.2397,
+        1.3711,
+        7.4026,
+        3.2182
+      ],
+      "historical_area_km2": 1.77362
+    },
+    {
+      "id": "bdg/rancasari/manjahlega",
+      "name": "Manjahlega",
+      "district_id": "bdg/rancasari",
+      "district": "Rancasari",
+      "quota": 11,
+      "center_km": [
+        5.1785,
+        0.8059
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        4.557,
+        -0.1462,
+        5.7794,
+        1.6839
+      ],
+      "historical_area_km2": 1.4503
+    },
+    {
+      "id": "bdg/rancasari/mekar-jaya",
+      "name": "Mekarjaya",
+      "district_id": "bdg/rancasari",
+      "district": "Rancasari",
+      "quota": 9,
+      "center_km": [
+        5.4414,
+        2.5332
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        4.297,
+        1.6743,
+        6.3733,
+        3.1082
+      ],
+      "historical_area_km2": 1.72576
+    },
+    {
+      "id": "bdg/regol/ancol",
+      "name": "Ancol",
+      "district_id": "bdg/regol",
+      "district": "Regol",
+      "quota": 6,
+      "center_km": [
+        -0.4151,
+        0.063
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -0.7718,
+        -0.8324,
+        -0.0758,
+        0.9944
+      ],
+      "historical_area_km2": 0.73557
+    },
+    {
+      "id": "bdg/regol/balong-gede",
+      "name": "Balonggede",
+      "district_id": "bdg/regol",
+      "district": "Regol",
+      "quota": 3,
+      "center_km": [
+        -1.3448,
+        -1.5833
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -1.8036,
+        -2.1243,
+        -0.5174,
+        -0.8298
+      ],
+      "historical_area_km2": 0.54592
+    },
+    {
+      "id": "bdg/regol/ciateul",
+      "name": "Ciateul",
+      "district_id": "bdg/regol",
+      "district": "Regol",
+      "quota": 4,
+      "center_km": [
+        -1.3357,
+        -0.6127
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -1.8781,
+        -0.9625,
+        -0.5642,
+        -0.2578
+      ],
+      "historical_area_km2": 0.63908
+    },
+    {
+      "id": "bdg/regol/cigereleng",
+      "name": "Cigereleng",
+      "district_id": "bdg/regol",
+      "district": "Regol",
+      "quota": 5,
+      "center_km": [
+        -1.0306,
+        0.0884
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -1.5285,
+        -0.6037,
+        -0.6038,
+        0.6927
+      ],
+      "historical_area_km2": 0.76486
+    },
+    {
+      "id": "bdg/regol/ciseureuh",
+      "name": "Ciseureuh",
+      "district_id": "bdg/regol",
+      "district": "Regol",
+      "quota": 5,
+      "center_km": [
+        -0.803,
+        1.1597
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -1.2559,
+        0.4572,
+        -0.3324,
+        1.9624
+      ],
+      "historical_area_km2": 0.6332
+    },
+    {
+      "id": "bdg/regol/pasirluyu",
+      "name": "Pasirluyu",
+      "district_id": "bdg/regol",
+      "district": "Regol",
+      "quota": 4,
+      "center_km": [
+        -0.0993,
+        0.7848
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -0.7676,
+        -0.8839,
+        0.2412,
+        2.0322
+      ],
+      "historical_area_km2": 1.0374
+    },
+    {
+      "id": "bdg/regol/pungkur",
+      "name": "Pungkur",
+      "district_id": "bdg/regol",
+      "district": "Regol",
+      "quota": 2,
+      "center_km": [
+        -1.3993,
+        -1.1118
+      ],
+      "centroid_source": "OFFICIAL_WFS_SUMMARY_2025",
+      "historical_bbox_km": [
+        -1.839,
+        -1.4135,
+        -0.8432,
+        -0.8357
+      ],
+      "historical_area_km2": 0.39644
+    },
+    {
+      "id": "bdg/sukajadi/cipedes",
+      "name": "Cipedes",
+      "district_id": "bdg/sukajadi",
+      "district": "Sukajadi",
+      "quota": 4,
+      "center_km": [
+        -2.9143,
+        -5.9866
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.3114,
+        -6.8179,
+        -2.536,
+        -5.1944
+      ],
+      "historical_area_km2": 0.96703
+    },
+    {
+      "id": "bdg/sukajadi/pasteur",
+      "name": "Pasteur",
+      "district_id": "bdg/sukajadi",
+      "district": "Sukajadi",
+      "quota": 8,
+      "center_km": [
+        -2.2752,
+        -5.4791
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -2.6201,
+        -6.731,
+        -1.9204,
+        -4.3854
+      ],
+      "historical_area_km2": 1.24839
+    },
+    {
+      "id": "bdg/sukajadi/sukabungah",
+      "name": "Sukabungah",
+      "district_id": "bdg/sukajadi",
+      "district": "Sukajadi",
+      "quota": 3,
+      "center_km": [
+        -2.9264,
+        -4.9148
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -3.6349,
+        -5.2776,
+        -2.4971,
+        -4.3914
+      ],
+      "historical_area_km2": 0.5765
+    },
+    {
+      "id": "bdg/sukajadi/sukagalih",
+      "name": "Sukagalih",
+      "district_id": "bdg/sukajadi",
+      "district": "Sukajadi",
+      "quota": 9,
+      "center_km": [
+        -3.7267,
+        -5.9395
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -4.302,
+        -6.8234,
+        -3.1893,
+        -5.0836
+      ],
+      "historical_area_km2": 1.52558
+    },
+    {
+      "id": "bdg/sukajadi/sukawarna",
+      "name": "Sukawarna",
+      "district_id": "bdg/sukajadi",
+      "district": "Sukajadi",
+      "quota": 5,
+      "center_km": [
+        -4.6792,
+        -5.9407
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -5.3513,
+        -6.5389,
+        -4.2545,
+        -5.2848
+      ],
+      "historical_area_km2": 0.88233
+    },
+    {
+      "id": "bdg/sukasari/gegerkalong",
+      "name": "Gegerkalong",
+      "district_id": "bdg/sukasari",
+      "district": "Sukasari",
+      "quota": 12,
+      "center_km": [
+        -3.4757,
+        -7.8552
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -4.8198,
+        -8.9173,
+        -2.4082,
+        -6.625
+      ],
+      "historical_area_km2": 1.80519
+    },
+    {
+      "id": "bdg/sukasari/isola",
+      "name": "Isola",
+      "district_id": "bdg/sukasari",
+      "district": "Sukasari",
+      "quota": 12,
+      "center_km": [
+        -2.9799,
+        -9.5478
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -4.0445,
+        -11.4075,
+        -2.1845,
+        -8.3125
+      ],
+      "historical_area_km2": 1.94271
+    },
+    {
+      "id": "bdg/sukasari/sarijadi",
+      "name": "Sarijadi",
+      "district_id": "bdg/sukasari",
+      "district": "Sukasari",
+      "quota": 11,
+      "center_km": [
+        -4.732,
+        -7.0951
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -5.3551,
+        -8.1128,
+        -4.1988,
+        -6.2276
+      ],
+      "historical_area_km2": 1.27024
+    },
+    {
+      "id": "bdg/sukasari/sukarasa",
+      "name": "Sukarasa",
+      "district_id": "bdg/sukasari",
+      "district": "Sukasari",
+      "quota": 8,
+      "center_km": [
+        -3.8196,
+        -7.2762
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -4.3724,
+        -7.9644,
+        -3.2102,
+        -6.5389
+      ],
+      "historical_area_km2": 1.24655
+    },
+    {
+      "id": "bdg/sumur-bandung/babakan-ciamis",
+      "name": "Babakan Ciamis",
+      "district_id": "bdg/sumur-bandung",
+      "district": "Sumur Bandung",
+      "quota": 5,
+      "center_km": [
+        -1.2626,
+        -3.1544
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -1.7742,
+        -3.705,
+        -0.6617,
+        -2.6695
+      ],
+      "historical_area_km2": 0.78965
+    },
+    {
+      "id": "bdg/sumur-bandung/braga",
+      "name": "Braga",
+      "district_id": "bdg/sumur-bandung",
+      "district": "Sumur Bandung",
+      "quota": 4,
+      "center_km": [
+        -1.2668,
+        -2.4192
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -1.7555,
+        -2.8086,
+        -0.6865,
+        -2.0179
+      ],
+      "historical_area_km2": 0.63629
+    },
+    {
+      "id": "bdg/sumur-bandung/kebon-pisang",
+      "name": "Kebon Pisang",
+      "district_id": "bdg/sumur-bandung",
+      "district": "Sumur Bandung",
+      "quota": 4,
+      "center_km": [
+        -0.3212,
+        -2.2894
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -0.8831,
+        -2.6725,
+        0.533,
+        -1.9489
+      ],
+      "historical_area_km2": 0.59978
+    },
+    {
+      "id": "bdg/sumur-bandung/merdeka",
+      "name": "Merdeka",
+      "district_id": "bdg/sumur-bandung",
+      "district": "Sumur Bandung",
+      "quota": 10,
+      "center_km": [
+        0.1279,
+        -2.9288
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        -0.8433,
+        -3.4509,
+        1.1055,
+        -2.3791
+      ],
+      "historical_area_km2": 1.41495
+    },
+    {
+      "id": "bdg/ujungberung/cigending",
+      "name": "Cigending",
+      "district_id": "bdg/ujungberung",
+      "district": "Ujungberung",
+      "quota": 10,
+      "center_km": [
+        8.6353,
+        -3.2477
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        7.8537,
+        -3.7474,
+        9.3039,
+        -2.8487
+      ],
+      "historical_area_km2": 0.89289
+    },
+    {
+      "id": "bdg/ujungberung/pasanggrahan",
+      "name": "Pasanggrahan",
+      "district_id": "bdg/ujungberung",
+      "district": "Ujungberung",
+      "quota": 12,
+      "center_km": [
+        10.4251,
+        -3.3041
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        9.2941,
+        -4.5367,
+        11.4282,
+        -2.0778
+      ],
+      "historical_area_km2": 1.64476
+    },
+    {
+      "id": "bdg/ujungberung/pasir-endah",
+      "name": "Pasir Endah",
+      "district_id": "bdg/ujungberung",
+      "district": "Ujungberung",
+      "quota": 7,
+      "center_km": [
+        7.7418,
+        -3.9374
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        7.3186,
+        -4.797,
+        8.291,
+        -3.0607
+      ],
+      "historical_area_km2": 0.91936
+    },
+    {
+      "id": "bdg/ujungberung/pasir-wangi",
+      "name": "Pasir Wangi",
+      "district_id": "bdg/ujungberung",
+      "district": "Ujungberung",
+      "quota": 9,
+      "center_km": [
+        9.6503,
+        -4.559
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        8.9238,
+        -5.556,
+        10.2668,
+        -3.2199
+      ],
+      "historical_area_km2": 1.51723
+    },
+    {
+      "id": "bdg/ujungberung/pasirjati",
+      "name": "Pasirjati",
+      "district_id": "bdg/ujungberung",
+      "district": "Ujungberung",
+      "quota": 6,
+      "center_km": [
+        9.9913,
+        -3.9629
+      ],
+      "centroid_source": "HISTORICAL_COMPARATOR_2015",
+      "historical_bbox_km": [
+        9.1551,
+        -5.5945,
+        10.4914,
+        -2.6983
+      ],
+      "historical_area_km2": 1.13712
+    }
+  ],
+  "district_edges": [
+    [
+      "bdg/andir",
+      "bdg/astanaanyar",
+      1.0998
+    ],
+    [
+      "bdg/andir",
+      "bdg/babakan-ciparay",
+      0.596
+    ],
+    [
+      "bdg/andir",
+      "bdg/bandung-kulon",
+      1.2566
+    ],
+    [
+      "bdg/andir",
+      "bdg/bojongloa-kaler",
+      0.5829
+    ],
+    [
+      "bdg/andir",
+      "bdg/cicendo",
+      7.5877
+    ],
+    [
+      "bdg/andir",
+      "bdg/sumur-bandung",
+      0.3824
+    ],
+    [
+      "bdg/antapani",
+      "bdg/arcamanik",
+      3.5878
+    ],
+    [
+      "bdg/antapani",
+      "bdg/buahbatu",
+      0.8677
+    ],
+    [
+      "bdg/antapani",
+      "bdg/kiaracondong",
+      5.1502
+    ],
+    [
+      "bdg/antapani",
+      "bdg/mandalajati",
+      0.6266
+    ],
+    [
+      "bdg/arcamanik",
+      "bdg/buahbatu",
+      0.4224
+    ],
+    [
+      "bdg/arcamanik",
+      "bdg/cinambo",
+      4.9281
+    ],
+    [
+      "bdg/arcamanik",
+      "bdg/gedebage",
+      0.2226
+    ],
+    [
+      "bdg/arcamanik",
+      "bdg/mandalajati",
+      2.2303
+    ],
+    [
+      "bdg/arcamanik",
+      "bdg/rancasari",
+      0.0681
+    ],
+    [
+      "bdg/arcamanik",
+      "bdg/ujungberung",
+      0.65
+    ],
+    [
+      "bdg/astanaanyar",
+      "bdg/bandung-kidul",
+      0.1619
+    ],
+    [
+      "bdg/astanaanyar",
+      "bdg/bojongloa-kaler",
+      1.8239
+    ],
+    [
+      "bdg/astanaanyar",
+      "bdg/bojongloa-kidul",
+      3.4686
+    ],
+    [
+      "bdg/astanaanyar",
+      "bdg/regol",
+      3.1124
+    ],
+    [
+      "bdg/babakan-ciparay",
+      "bdg/bandung-kulon",
+      5.2003
+    ],
+    [
+      "bdg/babakan-ciparay",
+      "bdg/bojongloa-kaler",
+      1.7873
+    ],
+    [
+      "bdg/babakan-ciparay",
+      "bdg/bojongloa-kidul",
+      2.2431
+    ],
+    [
+      "bdg/bandung-kidul",
+      "bdg/batununggal",
+      0.494
+    ],
+    [
+      "bdg/bandung-kidul",
+      "bdg/bojongloa-kidul",
+      0.4136
+    ],
+    [
+      "bdg/bandung-kidul",
+      "bdg/buahbatu",
+      2.6847
+    ],
+    [
+      "bdg/bandung-kidul",
+      "bdg/lengkong",
+      1.5973
+    ],
+    [
+      "bdg/bandung-kidul",
+      "bdg/regol",
+      3.4711
+    ],
+    [
+      "bdg/bandung-wetan",
+      "bdg/batununggal",
+      0.3793
+    ],
+    [
+      "bdg/bandung-wetan",
+      "bdg/cibeunying-kaler",
+      1.7375
+    ],
+    [
+      "bdg/bandung-wetan",
+      "bdg/cibeunying-kidul",
+      0.8777
+    ],
+    [
+      "bdg/bandung-wetan",
+      "bdg/cicendo",
+      0.6093
+    ],
+    [
+      "bdg/bandung-wetan",
+      "bdg/coblong",
+      2.6741
+    ],
+    [
+      "bdg/bandung-wetan",
+      "bdg/sumur-bandung",
+      3.6654
+    ],
+    [
+      "bdg/batununggal",
+      "bdg/buahbatu",
+      0.1869
+    ],
+    [
+      "bdg/batununggal",
+      "bdg/cibeunying-kidul",
+      0.687
+    ],
+    [
+      "bdg/batununggal",
+      "bdg/kiaracondong",
+      4.1069
+    ],
+    [
+      "bdg/batununggal",
+      "bdg/lengkong",
+      3.876
+    ],
+    [
+      "bdg/batununggal",
+      "bdg/sumur-bandung",
+      0.4973
+    ],
+    [
+      "bdg/bojongloa-kaler",
+      "bdg/bojongloa-kidul",
+      1.9705
+    ],
+    [
+      "bdg/buahbatu",
+      "bdg/kiaracondong",
+      3.3811
+    ],
+    [
+      "bdg/buahbatu",
+      "bdg/rancasari",
+      4.5144
+    ],
+    [
+      "bdg/cibeunying-kaler",
+      "bdg/cibeunying-kidul",
+      3.0747
+    ],
+    [
+      "bdg/cibeunying-kaler",
+      "bdg/coblong",
+      5.7308
+    ],
+    [
+      "bdg/cibeunying-kidul",
+      "bdg/kiaracondong",
+      1.7487
+    ],
+    [
+      "bdg/cibeunying-kidul",
+      "bdg/mandalajati",
+      2.5004
+    ],
+    [
+      "bdg/cibiru",
+      "bdg/panyileukan",
+      2.3758
+    ],
+    [
+      "bdg/cibiru",
+      "bdg/ujungberung",
+      5.2413
+    ],
+    [
+      "bdg/cicendo",
+      "bdg/sukajadi",
+      3.191
+    ],
+    [
+      "bdg/cicendo",
+      "bdg/sumur-bandung",
+      0.6378
+    ],
+    [
+      "bdg/cidadap",
+      "bdg/coblong",
+      4.7961
+    ],
+    [
+      "bdg/cidadap",
+      "bdg/sukajadi",
+      0.4984
+    ],
+    [
+      "bdg/cidadap",
+      "bdg/sukasari",
+      4.2409
+    ],
+    [
+      "bdg/cinambo",
+      "bdg/gedebage",
+      3.0796
+    ],
+    [
+      "bdg/cinambo",
+      "bdg/panyileukan",
+      3.4062
+    ],
+    [
+      "bdg/cinambo",
+      "bdg/ujungberung",
+      1.482
+    ],
+    [
+      "bdg/coblong",
+      "bdg/sukajadi",
+      1.8431
+    ],
+    [
+      "bdg/gedebage",
+      "bdg/panyileukan",
+      3.332
+    ],
+    [
+      "bdg/gedebage",
+      "bdg/rancasari",
+      4.1809
+    ],
+    [
+      "bdg/kiaracondong",
+      "bdg/mandalajati",
+      0.369
+    ],
+    [
+      "bdg/lengkong",
+      "bdg/regol",
+      3.7502
+    ],
+    [
+      "bdg/lengkong",
+      "bdg/sumur-bandung",
+      1.5098
+    ],
+    [
+      "bdg/mandalajati",
+      "bdg/ujungberung",
+      1.3011
+    ],
+    [
+      "bdg/panyileukan",
+      "bdg/ujungberung",
+      0.88
+    ],
+    [
+      "bdg/regol",
+      "bdg/sumur-bandung",
+      0.454
+    ],
+    [
+      "bdg/sukajadi",
+      "bdg/sukasari",
+      3.1653
+    ]
+  ],
+  "village_edges": [
+    [
+      "bdg/andir/campaka",
+      "bdg/andir/maleber",
+      0.9592
+    ],
+    [
+      "bdg/andir/campaka",
+      "bdg/cicendo/husein-sastranegara",
+      0.8021
+    ],
+    [
+      "bdg/andir/campaka",
+      "bdg/cicendo/sukaraja",
+      2.6546
+    ],
+    [
+      "bdg/andir/ciroyom",
+      "bdg/andir/dungus-cariang",
+      1.0887
+    ],
+    [
+      "bdg/andir/ciroyom",
+      "bdg/andir/kebon-jeruk",
+      1.0939
+    ],
+    [
+      "bdg/andir/ciroyom",
+      "bdg/babakan-ciparay/sukahaji",
+      0.1702
+    ],
+    [
+      "bdg/andir/ciroyom",
+      "bdg/bojongloa-kaler/jamika",
+      0.5829
+    ],
+    [
+      "bdg/andir/ciroyom",
+      "bdg/cicendo/arjuna",
+      0.9991
+    ],
+    [
+      "bdg/andir/ciroyom",
+      "bdg/cicendo/husein-sastranegara",
+      0.7344
+    ],
+    [
+      "bdg/andir/dungus-cariang",
+      "bdg/andir/garuda",
+      1.0687
+    ],
+    [
+      "bdg/andir/dungus-cariang",
+      "bdg/babakan-ciparay/sukahaji",
+      0.4258
+    ],
+    [
+      "bdg/andir/dungus-cariang",
+      "bdg/bandung-kulon/warung-muncang",
+      0.4437
+    ],
+    [
+      "bdg/andir/dungus-cariang",
+      "bdg/cicendo/husein-sastranegara",
+      0.5804
+    ],
+    [
+      "bdg/andir/garuda",
+      "bdg/andir/maleber",
+      1.6319
+    ],
+    [
+      "bdg/andir/garuda",
+      "bdg/bandung-kulon/cibuntu",
+      0.343
+    ],
+    [
+      "bdg/andir/garuda",
+      "bdg/bandung-kulon/warung-muncang",
+      0.0395
+    ],
+    [
+      "bdg/andir/garuda",
+      "bdg/cicendo/husein-sastranegara",
+      0.4031
+    ],
+    [
+      "bdg/andir/kebon-jeruk",
+      "bdg/astanaanyar/cibadak",
+      0.4979
+    ],
+    [
+      "bdg/andir/kebon-jeruk",
+      "bdg/astanaanyar/karang-anyar",
+      0.6019
+    ],
+    [
+      "bdg/andir/kebon-jeruk",
+      "bdg/cicendo/pasirkaliki",
+      0.7163
+    ],
+    [
+      "bdg/andir/kebon-jeruk",
+      "bdg/sumur-bandung/braga",
+      0.3824
+    ],
+    [
+      "bdg/andir/maleber",
+      "bdg/bandung-kulon/cibuntu",
+      0.08
+    ],
+    [
+      "bdg/andir/maleber",
+      "bdg/bandung-kulon/cijerah",
+      0.3504
+    ],
+    [
+      "bdg/andir/maleber",
+      "bdg/cicendo/husein-sastranegara",
+      0.6977
+    ],
+    [
+      "bdg/antapani/antapani-kidul",
+      "bdg/antapani/antapani-tengah",
+      2.5963
+    ],
+    [
+      "bdg/antapani/antapani-kidul",
+      "bdg/arcamanik/cisaranten-endah",
+      0.098
+    ],
+    [
+      "bdg/antapani/antapani-kidul",
+      "bdg/buahbatu/jati-sari",
+      0.8677
+    ],
+    [
+      "bdg/antapani/antapani-kidul",
+      "bdg/kiaracondong/babakan-sari",
+      1.5062
+    ],
+    [
+      "bdg/antapani/antapani-kidul",
+      "bdg/kiaracondong/babakan-surabaya",
+      0.7957
+    ],
+    [
+      "bdg/antapani/antapani-kulon",
+      "bdg/antapani/antapani-tengah",
+      1.1683
+    ],
+    [
+      "bdg/antapani/antapani-kulon",
+      "bdg/antapani/antapani-wetan",
+      1.2039
+    ],
+    [
+      "bdg/antapani/antapani-kulon",
+      "bdg/kiaracondong/cicaheum",
+      2.1974
+    ],
+    [
+      "bdg/antapani/antapani-tengah",
+      "bdg/antapani/antapani-wetan",
+      0.6382
+    ],
+    [
+      "bdg/antapani/antapani-tengah",
+      "bdg/arcamanik/cisaranten-endah",
+      1.1205
+    ],
+    [
+      "bdg/antapani/antapani-tengah",
+      "bdg/arcamanik/sukamiskin",
+      0.8485
+    ],
+    [
+      "bdg/antapani/antapani-tengah",
+      "bdg/kiaracondong/babakan-surabaya",
+      0.1928
+    ],
+    [
+      "bdg/antapani/antapani-wetan",
+      "bdg/arcamanik/sukamiskin",
+      1.5208
+    ],
+    [
+      "bdg/antapani/antapani-wetan",
+      "bdg/kiaracondong/cicaheum",
+      0.4581
+    ],
+    [
+      "bdg/antapani/antapani-wetan",
+      "bdg/mandalajati/jatihandap",
+      0.4695
+    ],
+    [
+      "bdg/antapani/antapani-wetan",
+      "bdg/mandalajati/karang-pamulang",
+      0.1571
+    ],
+    [
+      "bdg/arcamanik/cisaranten-bina-harapan",
+      "bdg/arcamanik/cisaranten-kulon",
+      1.7157
+    ],
+    [
+      "bdg/arcamanik/cisaranten-bina-harapan",
+      "bdg/arcamanik/sukamiskin",
+      0.4831
+    ],
+    [
+      "bdg/arcamanik/cisaranten-bina-harapan",
+      "bdg/cinambo/cisaranten-wetan",
+      0.5032
+    ],
+    [
+      "bdg/arcamanik/cisaranten-bina-harapan",
+      "bdg/cinambo/pakemitan",
+      0.4633
+    ],
+    [
+      "bdg/arcamanik/cisaranten-bina-harapan",
+      "bdg/mandalajati/pasir-impun",
+      0.0857
+    ],
+    [
+      "bdg/arcamanik/cisaranten-bina-harapan",
+      "bdg/mandalajati/sindang-jaya",
+      0.7666
+    ],
+    [
+      "bdg/arcamanik/cisaranten-bina-harapan",
+      "bdg/ujungberung/pasir-endah",
+      0.65
+    ],
+    [
+      "bdg/arcamanik/cisaranten-endah",
+      "bdg/arcamanik/cisaranten-kulon",
+      2.4883
+    ],
+    [
+      "bdg/arcamanik/cisaranten-endah",
+      "bdg/arcamanik/sukamiskin",
+      0.975
+    ],
+    [
+      "bdg/arcamanik/cisaranten-endah",
+      "bdg/buahbatu/jati-sari",
+      0.4224
+    ],
+    [
+      "bdg/arcamanik/cisaranten-kulon",
+      "bdg/arcamanik/sukamiskin",
+      1.5665
+    ],
+    [
+      "bdg/arcamanik/cisaranten-kulon",
+      "bdg/cinambo/babakan-penghulu",
+      1.9973
+    ],
+    [
+      "bdg/arcamanik/cisaranten-kulon",
+      "bdg/cinambo/cisaranten-wetan",
+      1.9643
+    ],
+    [
+      "bdg/arcamanik/cisaranten-kulon",
+      "bdg/gedebage/cisaranten-kidul",
+      0.2226
+    ],
+    [
+      "bdg/arcamanik/cisaranten-kulon",
+      "bdg/rancasari/cipamokolan",
+      0.0681
+    ],
+    [
+      "bdg/arcamanik/sukamiskin",
+      "bdg/mandalajati/karang-pamulang",
+      1.1758
+    ],
+    [
+      "bdg/arcamanik/sukamiskin",
+      "bdg/mandalajati/pasir-impun",
+      0.2022
+    ],
+    [
+      "bdg/astanaanyar/cibadak",
+      "bdg/astanaanyar/karang-anyar",
+      0.7725
+    ],
+    [
+      "bdg/astanaanyar/cibadak",
+      "bdg/astanaanyar/nyengseret",
+      0.0383
+    ],
+    [
+      "bdg/astanaanyar/cibadak",
+      "bdg/astanaanyar/panjunan",
+      0.5283
+    ],
+    [
+      "bdg/astanaanyar/cibadak",
+      "bdg/bojongloa-kaler/babakan-asih",
+      0.0936
+    ],
+    [
+      "bdg/astanaanyar/cibadak",
+      "bdg/bojongloa-kaler/babakan-tarogong",
+      0.4384
+    ],
+    [
+      "bdg/astanaanyar/cibadak",
+      "bdg/bojongloa-kaler/jamika",
+      0.5064
+    ],
+    [
+      "bdg/astanaanyar/karang-anyar",
+      "bdg/astanaanyar/nyengseret",
+      0.4228
+    ],
+    [
+      "bdg/astanaanyar/karang-anyar",
+      "bdg/regol/balong-gede",
+      0.4501
+    ],
+    [
+      "bdg/astanaanyar/karasak",
+      "bdg/astanaanyar/pelindung-hewan",
+      0.6216
+    ],
+    [
+      "bdg/astanaanyar/karasak",
+      "bdg/bandung-kidul/wates",
+      0.1619
+    ],
+    [
+      "bdg/astanaanyar/karasak",
+      "bdg/bojongloa-kidul/kebon-lega",
+      1.0216
+    ],
+    [
+      "bdg/astanaanyar/karasak",
+      "bdg/bojongloa-kidul/mekar-wangi",
+      0.4169
+    ],
+    [
+      "bdg/astanaanyar/karasak",
+      "bdg/regol/ciseureuh",
+      0.9426
+    ],
+    [
+      "bdg/astanaanyar/nyengseret",
+      "bdg/astanaanyar/panjunan",
+      0.9513
+    ],
+    [
+      "bdg/astanaanyar/nyengseret",
+      "bdg/astanaanyar/pelindung-hewan",
+      0.5222
+    ],
+    [
+      "bdg/astanaanyar/nyengseret",
+      "bdg/bojongloa-kidul/situsaeur",
+      0.0846
+    ],
+    [
+      "bdg/astanaanyar/nyengseret",
+      "bdg/regol/ciateul",
+      0.3944
+    ],
+    [
+      "bdg/astanaanyar/nyengseret",
+      "bdg/regol/pungkur",
+      0.2298
+    ],
+    [
+      "bdg/astanaanyar/panjunan",
+      "bdg/bojongloa-kaler/babakan-asih",
+      0.7855
+    ],
+    [
+      "bdg/astanaanyar/panjunan",
+      "bdg/bojongloa-kidul/situsaeur",
+      0.4238
+    ],
+    [
+      "bdg/astanaanyar/pelindung-hewan",
+      "bdg/bojongloa-kidul/kebon-lega",
+      1.0179
+    ],
+    [
+      "bdg/astanaanyar/pelindung-hewan",
+      "bdg/bojongloa-kidul/situsaeur",
+      0.5038
+    ],
+    [
+      "bdg/astanaanyar/pelindung-hewan",
+      "bdg/regol/ciateul",
+      0.5657
+    ],
+    [
+      "bdg/astanaanyar/pelindung-hewan",
+      "bdg/regol/cigereleng",
+      0.5298
+    ],
+    [
+      "bdg/babakan-ciparay/babakan",
+      "bdg/babakan-ciparay/margahayu-utara",
+      0.7927
+    ],
+    [
+      "bdg/babakan-ciparay/babakan",
+      "bdg/babakan-ciparay/sukahaji",
+      1.9355
+    ],
+    [
+      "bdg/babakan-ciparay/babakan",
+      "bdg/bandung-kulon/caringin",
+      0.743
+    ],
+    [
+      "bdg/babakan-ciparay/babakan",
+      "bdg/bandung-kulon/warung-muncang",
+      1.7972
+    ],
+    [
+      "bdg/babakan-ciparay/babakan-ciparay",
+      "bdg/babakan-ciparay/margasuka",
+      0.4013
+    ],
+    [
+      "bdg/babakan-ciparay/cirangrang",
+      "bdg/babakan-ciparay/margasuka",
+      0.3579
+    ],
+    [
+      "bdg/babakan-ciparay/cirangrang",
+      "bdg/bojongloa-kidul/cibaduyut",
+      0.3931
+    ],
+    [
+      "bdg/babakan-ciparay/cirangrang",
+      "bdg/bojongloa-kidul/cibaduyut-kidul",
+      1.241
+    ],
+    [
+      "bdg/babakan-ciparay/cirangrang",
+      "bdg/bojongloa-kidul/kebon-lega",
+      0.609
+    ],
+    [
+      "bdg/babakan-ciparay/margahayu-utara",
+      "bdg/babakan-ciparay/margasuka",
+      1.2598
+    ],
+    [
+      "bdg/babakan-ciparay/margahayu-utara",
+      "bdg/bandung-kulon/caringin",
+      0.2845
+    ],
+    [
+      "bdg/babakan-ciparay/margahayu-utara",
+      "bdg/bandung-kulon/cigondewah-rahayu",
+      0.9275
+    ],
+    [
+      "bdg/babakan-ciparay/margasuka",
+      "bdg/bandung-kulon/cigondewah-rahayu",
+      0.8321
+    ],
+    [
+      "bdg/babakan-ciparay/sukahaji",
+      "bdg/bandung-kulon/warung-muncang",
+      0.616
+    ],
+    [
+      "bdg/babakan-ciparay/sukahaji",
+      "bdg/bojongloa-kaler/jamika",
+      0.8745
+    ],
+    [
+      "bdg/babakan-ciparay/sukahaji",
+      "bdg/bojongloa-kaler/suka-asih",
+      0.9128
+    ],
+    [
+      "bdg/bandung-kidul/batununggal",
+      "bdg/bandung-kidul/kujangsari",
+      0.651
+    ],
+    [
+      "bdg/bandung-kidul/batununggal",
+      "bdg/bandung-kidul/mengger",
+      2.1108
+    ],
+    [
+      "bdg/bandung-kidul/batununggal",
+      "bdg/batununggal/gumuruh",
+      0.494
+    ],
+    [
+      "bdg/bandung-kidul/batununggal",
+      "bdg/buahbatu/cijaura",
+      0.9456
+    ],
+    [
+      "bdg/bandung-kidul/batununggal",
+      "bdg/lengkong/cijagra",
+      1.295
+    ],
+    [
+      "bdg/bandung-kidul/batununggal",
+      "bdg/lengkong/turangga",
+      0.3023
+    ],
+    [
+      "bdg/bandung-kidul/batununggal",
+      "bdg/regol/pasirluyu",
+      0.3325
+    ],
+    [
+      "bdg/bandung-kidul/kujangsari",
+      "bdg/bandung-kidul/mengger",
+      0.8127
+    ],
+    [
+      "bdg/bandung-kidul/kujangsari",
+      "bdg/buahbatu/cijaura",
+      1.7391
+    ],
+    [
+      "bdg/bandung-kidul/mengger",
+      "bdg/bandung-kidul/wates",
+      0.6562
+    ],
+    [
+      "bdg/bandung-kidul/mengger",
+      "bdg/regol/pasirluyu",
+      1.1091
+    ],
+    [
+      "bdg/bandung-kidul/wates",
+      "bdg/bojongloa-kidul/mekar-wangi",
+      0.4136
+    ],
+    [
+      "bdg/bandung-kidul/wates",
+      "bdg/regol/ciseureuh",
+      0.987
+    ],
+    [
+      "bdg/bandung-kidul/wates",
+      "bdg/regol/pasirluyu",
+      1.0425
+    ],
+    [
+      "bdg/bandung-kulon/caringin",
+      "bdg/bandung-kulon/cibuntu",
+      1.4812
+    ],
+    [
+      "bdg/bandung-kulon/caringin",
+      "bdg/bandung-kulon/cigondewah-kaler",
+      1.9896
+    ],
+    [
+      "bdg/bandung-kulon/caringin",
+      "bdg/bandung-kulon/cigondewah-kidul",
+      0.3597
+    ],
+    [
+      "bdg/bandung-kulon/caringin",
+      "bdg/bandung-kulon/cigondewah-rahayu",
+      0.0661
+    ],
+    [
+      "bdg/bandung-kulon/caringin",
+      "bdg/bandung-kulon/cijerah",
+      0.3345
+    ],
+    [
+      "bdg/bandung-kulon/caringin",
+      "bdg/bandung-kulon/warung-muncang",
+      1.1707
+    ],
+    [
+      "bdg/bandung-kulon/cibuntu",
+      "bdg/bandung-kulon/cijerah",
+      1.5756
+    ],
+    [
+      "bdg/bandung-kulon/cibuntu",
+      "bdg/bandung-kulon/warung-muncang",
+      0.7443
+    ],
+    [
+      "bdg/bandung-kulon/cigondewah-kaler",
+      "bdg/bandung-kulon/cigondewah-kidul",
+      2.156
+    ],
+    [
+      "bdg/bandung-kulon/cigondewah-kaler",
+      "bdg/bandung-kulon/gempol-sari",
+      1.339
+    ],
+    [
+      "bdg/bandung-kulon/cigondewah-kidul",
+      "bdg/bandung-kulon/cigondewah-rahayu",
+      1.2497
+    ],
+    [
+      "bdg/bandung-wetan/cihapit",
+      "bdg/bandung-wetan/citarum",
+      1.147
+    ],
+    [
+      "bdg/bandung-wetan/cihapit",
+      "bdg/batununggal/kacapiring",
+      0.3793
+    ],
+    [
+      "bdg/bandung-wetan/cihapit",
+      "bdg/cibeunying-kaler/cihaurgeulis",
+      0.8922
+    ],
+    [
+      "bdg/bandung-wetan/cihapit",
+      "bdg/cibeunying-kidul/sukamaju",
+      0.8777
+    ],
+    [
+      "bdg/bandung-wetan/cihapit",
+      "bdg/sumur-bandung/merdeka",
+      1.5829
+    ],
+    [
+      "bdg/bandung-wetan/citarum",
+      "bdg/bandung-wetan/taman-sari",
+      0.9368
+    ],
+    [
+      "bdg/bandung-wetan/citarum",
+      "bdg/cibeunying-kaler/cihaurgeulis",
+      0.8453
+    ],
+    [
+      "bdg/bandung-wetan/citarum",
+      "bdg/coblong/lebak-gede",
+      0.6875
+    ],
+    [
+      "bdg/bandung-wetan/citarum",
+      "bdg/coblong/sadang-serang",
+      0.0378
+    ],
+    [
+      "bdg/bandung-wetan/citarum",
+      "bdg/sumur-bandung/babakan-ciamis",
+      0.5028
+    ],
+    [
+      "bdg/bandung-wetan/citarum",
+      "bdg/sumur-bandung/merdeka",
+      0.7664
+    ],
+    [
+      "bdg/bandung-wetan/taman-sari",
+      "bdg/cicendo/pasirkaliki",
+      0.6093
+    ],
+    [
+      "bdg/bandung-wetan/taman-sari",
+      "bdg/coblong/cipaganti",
+      1.0288
+    ],
+    [
+      "bdg/bandung-wetan/taman-sari",
+      "bdg/coblong/lebak-siliwangi",
+      0.92
+    ],
+    [
+      "bdg/bandung-wetan/taman-sari",
+      "bdg/sumur-bandung/babakan-ciamis",
+      0.8133
+    ],
+    [
+      "bdg/batununggal/binong",
+      "bdg/batununggal/gumuruh",
+      2.379
+    ],
+    [
+      "bdg/batununggal/binong",
+      "bdg/batununggal/maleer",
+      0.2987
+    ],
+    [
+      "bdg/batununggal/binong",
+      "bdg/buahbatu/cijaura",
+      0.1869
+    ],
+    [
+      "bdg/batununggal/binong",
+      "bdg/kiaracondong/kebon-kangkung",
+      1.5133
+    ],
+    [
+      "bdg/batununggal/cibangkong",
+      "bdg/batununggal/kacapiring",
+      0.4939
+    ],
+    [
+      "bdg/batununggal/cibangkong",
+      "bdg/batununggal/maleer",
+      0.8697
+    ],
+    [
+      "bdg/batununggal/cibangkong",
+      "bdg/batununggal/samoja",
+      0.9116
+    ],
+    [
+      "bdg/batununggal/cibangkong",
+      "bdg/lengkong/lingkar-selatan",
+      0.8328
+    ],
+    [
+      "bdg/batununggal/gumuruh",
+      "bdg/batununggal/maleer",
+      0.5329
+    ],
+    [
+      "bdg/batununggal/gumuruh",
+      "bdg/lengkong/lingkar-selatan",
+      0.7642
+    ],
+    [
+      "bdg/batununggal/gumuruh",
+      "bdg/lengkong/turangga",
+      1.3373
+    ],
+    [
+      "bdg/batununggal/kacapiring",
+      "bdg/batununggal/kebon-waru",
+      1.4614
+    ],
+    [
+      "bdg/batununggal/kacapiring",
+      "bdg/batununggal/maleer",
+      0.5458
+    ],
+    [
+      "bdg/batununggal/kacapiring",
+      "bdg/batununggal/samoja",
+      0.7088
+    ],
+    [
+      "bdg/batununggal/kacapiring",
+      "bdg/cibeunying-kidul/sukamaju",
+      0.2192
+    ],
+    [
+      "bdg/batununggal/kacapiring",
+      "bdg/sumur-bandung/merdeka",
+      0.425
+    ],
+    [
+      "bdg/batununggal/kebon-gedang",
+      "bdg/batununggal/kebon-waru",
+      0.5184
+    ],
+    [
+      "bdg/batununggal/kebon-gedang",
+      "bdg/batununggal/maleer",
+      1.1804
+    ],
+    [
+      "bdg/batununggal/kebon-gedang",
+      "bdg/kiaracondong/kebon-jayanti",
+      0.596
+    ],
+    [
+      "bdg/batununggal/kebon-gedang",
+      "bdg/kiaracondong/kebon-kangkung",
+      0.2666
+    ],
+    [
+      "bdg/batununggal/kebon-waru",
+      "bdg/cibeunying-kidul/cicadas",
+      0.282
+    ],
+    [
+      "bdg/batununggal/kebon-waru",
+      "bdg/cibeunying-kidul/cikutra",
+      0.0795
+    ],
+    [
+      "bdg/batununggal/kebon-waru",
+      "bdg/cibeunying-kidul/sukamaju",
+      0.1063
+    ],
+    [
+      "bdg/batununggal/kebon-waru",
+      "bdg/kiaracondong/babakan-sari",
+      0.8499
+    ],
+    [
+      "bdg/batununggal/kebon-waru",
+      "bdg/kiaracondong/babakan-surabaya",
+      0.8811
+    ],
+    [
+      "bdg/batununggal/samoja",
+      "bdg/lengkong/lingkar-selatan",
+      0.3824
+    ],
+    [
+      "bdg/batununggal/samoja",
+      "bdg/lengkong/malabar",
+      0.5593
+    ],
+    [
+      "bdg/batununggal/samoja",
+      "bdg/sumur-bandung/kebon-pisang",
+      0.0723
+    ],
+    [
+      "bdg/bojongloa-kaler/babakan-asih",
+      "bdg/bojongloa-kaler/babakan-tarogong",
+      0.9636
+    ],
+    [
+      "bdg/bojongloa-kaler/babakan-asih",
+      "bdg/bojongloa-kaler/suka-asih",
+      0.9227
+    ],
+    [
+      "bdg/bojongloa-kaler/babakan-asih",
+      "bdg/bojongloa-kidul/situsaeur",
+      0.6387
+    ],
+    [
+      "bdg/bojongloa-kaler/babakan-tarogong",
+      "bdg/bojongloa-kaler/jamika",
+      1.5532
+    ],
+    [
+      "bdg/bojongloa-kaler/babakan-tarogong",
+      "bdg/bojongloa-kaler/suka-asih",
+      0.8208
+    ],
+    [
+      "bdg/bojongloa-kaler/jamika",
+      "bdg/bojongloa-kaler/suka-asih",
+      0.1531
+    ],
+    [
+      "bdg/bojongloa-kaler/kopo",
+      "bdg/bojongloa-kaler/suka-asih",
+      1.4301
+    ],
+    [
+      "bdg/bojongloa-kaler/kopo",
+      "bdg/bojongloa-kidul/kebon-lega",
+      0.1791
+    ],
+    [
+      "bdg/bojongloa-kaler/kopo",
+      "bdg/bojongloa-kidul/situsaeur",
+      0.8759
+    ],
+    [
+      "bdg/bojongloa-kaler/suka-asih",
+      "bdg/bojongloa-kidul/situsaeur",
+      0.2768
+    ],
+    [
+      "bdg/bojongloa-kidul/cibaduyut",
+      "bdg/bojongloa-kidul/cibaduyut-kidul",
+      0.5686
+    ],
+    [
+      "bdg/bojongloa-kidul/cibaduyut",
+      "bdg/bojongloa-kidul/cibaduyut-wetan",
+      1.3107
+    ],
+    [
+      "bdg/bojongloa-kidul/cibaduyut",
+      "bdg/bojongloa-kidul/kebon-lega",
+      1.2027
+    ],
+    [
+      "bdg/bojongloa-kidul/cibaduyut",
+      "bdg/bojongloa-kidul/mekar-wangi",
+      0.9574
+    ],
+    [
+      "bdg/bojongloa-kidul/cibaduyut-kidul",
+      "bdg/bojongloa-kidul/cibaduyut-wetan",
+      0.6593
+    ],
+    [
+      "bdg/bojongloa-kidul/cibaduyut-wetan",
+      "bdg/bojongloa-kidul/mekar-wangi",
+      0.6876
+    ],
+    [
+      "bdg/bojongloa-kidul/kebon-lega",
+      "bdg/bojongloa-kidul/mekar-wangi",
+      1.6585
+    ],
+    [
+      "bdg/bojongloa-kidul/kebon-lega",
+      "bdg/bojongloa-kidul/situsaeur",
+      1.8076
+    ],
+    [
+      "bdg/buahbatu/cijaura",
+      "bdg/buahbatu/margasari",
+      1.0161
+    ],
+    [
+      "bdg/buahbatu/cijaura",
+      "bdg/buahbatu/sekejati",
+      0.1741
+    ],
+    [
+      "bdg/buahbatu/cijaura",
+      "bdg/rancasari/mekar-jaya",
+      0.9129
+    ],
+    [
+      "bdg/buahbatu/jati-sari",
+      "bdg/buahbatu/sekejati",
+      1.2452
+    ],
+    [
+      "bdg/buahbatu/jati-sari",
+      "bdg/kiaracondong/sukapura",
+      2.0914
+    ],
+    [
+      "bdg/buahbatu/margasari",
+      "bdg/buahbatu/sekejati",
+      1.3823
+    ],
+    [
+      "bdg/buahbatu/margasari",
+      "bdg/rancasari/manjahlega",
+      1.2569
+    ],
+    [
+      "bdg/buahbatu/margasari",
+      "bdg/rancasari/mekar-jaya",
+      0.7559
+    ],
+    [
+      "bdg/buahbatu/sekejati",
+      "bdg/kiaracondong/kebon-kangkung",
+      0.5127
+    ],
+    [
+      "bdg/buahbatu/sekejati",
+      "bdg/kiaracondong/sukapura",
+      0.777
+    ],
+    [
+      "bdg/buahbatu/sekejati",
+      "bdg/rancasari/manjahlega",
+      1.5887
+    ],
+    [
+      "bdg/cibeunying-kaler/cigadung",
+      "bdg/cibeunying-kaler/neglasari",
+      0.6782
+    ],
+    [
+      "bdg/cibeunying-kaler/cigadung",
+      "bdg/cibeunying-kaler/sukaluyu",
+      0.542
+    ],
+    [
+      "bdg/cibeunying-kaler/cigadung",
+      "bdg/coblong/dago",
+      1.7415
+    ],
+    [
+      "bdg/cibeunying-kaler/cigadung",
+      "bdg/coblong/sadang-serang",
+      1.0353
+    ],
+    [
+      "bdg/cibeunying-kaler/cigadung",
+      "bdg/coblong/sekeloa",
+      0.9708
+    ],
+    [
+      "bdg/cibeunying-kaler/cihaurgeulis",
+      "bdg/cibeunying-kaler/sukaluyu",
+      1.2188
+    ],
+    [
+      "bdg/cibeunying-kaler/cihaurgeulis",
+      "bdg/cibeunying-kidul/cicadas",
+      0.2905
+    ],
+    [
+      "bdg/cibeunying-kaler/cihaurgeulis",
+      "bdg/cibeunying-kidul/cikutra",
+      0.3667
+    ],
+    [
+      "bdg/cibeunying-kaler/cihaurgeulis",
+      "bdg/cibeunying-kidul/sukamaju",
+      0.5374
+    ],
+    [
+      "bdg/cibeunying-kaler/cihaurgeulis",
+      "bdg/coblong/sadang-serang",
+      0.4878
+    ],
+    [
+      "bdg/cibeunying-kaler/neglasari",
+      "bdg/cibeunying-kaler/sukaluyu",
+      0.5648
+    ],
+    [
+      "bdg/cibeunying-kaler/neglasari",
+      "bdg/cibeunying-kidul/cikutra",
+      1.0456
+    ],
+    [
+      "bdg/cibeunying-kaler/neglasari",
+      "bdg/cibeunying-kidul/sukapada",
+      0.8345
+    ],
+    [
+      "bdg/cibeunying-kaler/sukaluyu",
+      "bdg/coblong/sadang-serang",
+      1.4954
+    ],
+    [
+      "bdg/cibeunying-kidul/cicadas",
+      "bdg/cibeunying-kidul/cikutra",
+      1.3483
+    ],
+    [
+      "bdg/cibeunying-kidul/cicadas",
+      "bdg/cibeunying-kidul/sukamaju",
+      1.2098
+    ],
+    [
+      "bdg/cibeunying-kidul/cikutra",
+      "bdg/cibeunying-kidul/padasuka",
+      0.968
+    ],
+    [
+      "bdg/cibeunying-kidul/cikutra",
+      "bdg/kiaracondong/babakan-surabaya",
+      0.0742
+    ],
+    [
+      "bdg/cibeunying-kidul/padasuka",
+      "bdg/cibeunying-kidul/pasirlayung",
+      0.66
+    ],
+    [
+      "bdg/cibeunying-kidul/padasuka",
+      "bdg/cibeunying-kidul/sukapada",
+      0.7462
+    ],
+    [
+      "bdg/cibeunying-kidul/padasuka",
+      "bdg/kiaracondong/babakan-surabaya",
+      0.421
+    ],
+    [
+      "bdg/cibeunying-kidul/padasuka",
+      "bdg/kiaracondong/cicaheum",
+      1.0436
+    ],
+    [
+      "bdg/cibeunying-kidul/pasirlayung",
+      "bdg/cibeunying-kidul/sukapada",
+      0.9032
+    ],
+    [
+      "bdg/cibeunying-kidul/pasirlayung",
+      "bdg/kiaracondong/cicaheum",
+      0.2099
+    ],
+    [
+      "bdg/cibeunying-kidul/pasirlayung",
+      "bdg/mandalajati/jatihandap",
+      2.5004
+    ],
+    [
+      "bdg/cibiru/cipadung",
+      "bdg/cibiru/palasari",
+      3.1432
+    ],
+    [
+      "bdg/cibiru/cipadung",
+      "bdg/cibiru/pasir-biru",
+      3.1251
+    ],
+    [
+      "bdg/cibiru/cipadung",
+      "bdg/panyileukan/cipadung-wetan",
+      1.1979
+    ],
+    [
+      "bdg/cibiru/cisurupan",
+      "bdg/cibiru/palasari",
+      4.843
+    ],
+    [
+      "bdg/cibiru/cisurupan",
+      "bdg/panyileukan/cipadung-kulon",
+      0.3365
+    ],
+    [
+      "bdg/cibiru/cisurupan",
+      "bdg/ujungberung/pasanggrahan",
+      5.2413
+    ],
+    [
+      "bdg/cibiru/palasari",
+      "bdg/cibiru/pasir-biru",
+      1.7105
+    ],
+    [
+      "bdg/cibiru/palasari",
+      "bdg/panyileukan/cipadung-kulon",
+      0.3463
+    ],
+    [
+      "bdg/cibiru/palasari",
+      "bdg/panyileukan/cipadung-wetan",
+      0.0534
+    ],
+    [
+      "bdg/cibiru/pasir-biru",
+      "bdg/panyileukan/cipadung-kidul",
+      0.4417
+    ],
+    [
+      "bdg/cicendo/arjuna",
+      "bdg/cicendo/husein-sastranegara",
+      0.8167
+    ],
+    [
+      "bdg/cicendo/arjuna",
+      "bdg/cicendo/pajajaran",
+      0.3544
+    ],
+    [
+      "bdg/cicendo/arjuna",
+      "bdg/cicendo/pamoyanan",
+      0.75
+    ],
+    [
+      "bdg/cicendo/arjuna",
+      "bdg/cicendo/pasirkaliki",
+      0.8764
+    ],
+    [
+      "bdg/cicendo/husein-sastranegara",
+      "bdg/cicendo/pajajaran",
+      2.3901
+    ],
+    [
+      "bdg/cicendo/husein-sastranegara",
+      "bdg/cicendo/sukaraja",
+      0.9098
+    ],
+    [
+      "bdg/cicendo/husein-sastranegara",
+      "bdg/sukajadi/sukagalih",
+      0.1187
+    ],
+    [
+      "bdg/cicendo/husein-sastranegara",
+      "bdg/sukajadi/sukawarna",
+      0.5746
+    ],
+    [
+      "bdg/cicendo/pajajaran",
+      "bdg/cicendo/pamoyanan",
+      1.2542
+    ],
+    [
+      "bdg/cicendo/pajajaran",
+      "bdg/sukajadi/sukabungah",
+      0.5321
+    ],
+    [
+      "bdg/cicendo/pajajaran",
+      "bdg/sukajadi/sukagalih",
+      0.602
+    ],
+    [
+      "bdg/cicendo/pamoyanan",
+      "bdg/cicendo/pasirkaliki",
+      0.678
+    ],
+    [
+      "bdg/cicendo/pamoyanan",
+      "bdg/sukajadi/sukabungah",
+      0.826
+    ],
+    [
+      "bdg/cicendo/pasirkaliki",
+      "bdg/sukajadi/pasteur",
+      0.5376
+    ],
+    [
+      "bdg/cicendo/pasirkaliki",
+      "bdg/sumur-bandung/babakan-ciamis",
+      0.6378
+    ],
+    [
+      "bdg/cidadap/ciumbuleuit",
+      "bdg/cidadap/hegarmanah",
+      2.183
+    ],
+    [
+      "bdg/cidadap/ciumbuleuit",
+      "bdg/cidadap/ledeng",
+      1.6005
+    ],
+    [
+      "bdg/cidadap/ciumbuleuit",
+      "bdg/coblong/dago",
+      2.8834
+    ],
+    [
+      "bdg/cidadap/hegarmanah",
+      "bdg/cidadap/ledeng",
+      0.9004
+    ],
+    [
+      "bdg/cidadap/hegarmanah",
+      "bdg/coblong/cipaganti",
+      0.9179
+    ],
+    [
+      "bdg/cidadap/hegarmanah",
+      "bdg/coblong/dago",
+      0.9948
+    ],
+    [
+      "bdg/cidadap/hegarmanah",
+      "bdg/sukajadi/pasteur",
+      0.4984
+    ],
+    [
+      "bdg/cidadap/hegarmanah",
+      "bdg/sukasari/gegerkalong",
+      1.211
+    ],
+    [
+      "bdg/cidadap/ledeng",
+      "bdg/sukasari/isola",
+      3.0299
+    ],
+    [
+      "bdg/cinambo/babakan-penghulu",
+      "bdg/cinambo/cisaranten-wetan",
+      0.7706
+    ],
+    [
+      "bdg/cinambo/babakan-penghulu",
+      "bdg/cinambo/pakemitan",
+      0.5744
+    ],
+    [
+      "bdg/cinambo/babakan-penghulu",
+      "bdg/gedebage/cimencrang",
+      1.605
+    ],
+    [
+      "bdg/cinambo/babakan-penghulu",
+      "bdg/gedebage/cisaranten-kidul",
+      1.4746
+    ],
+    [
+      "bdg/cinambo/babakan-penghulu",
+      "bdg/panyileukan/mekar-mulya",
+      0.6845
+    ],
+    [
+      "bdg/cinambo/cisaranten-wetan",
+      "bdg/cinambo/pakemitan",
+      1.6715
+    ],
+    [
+      "bdg/cinambo/pakemitan",
+      "bdg/cinambo/sukamulya",
+      1.7848
+    ],
+    [
+      "bdg/cinambo/pakemitan",
+      "bdg/panyileukan/mekar-mulya",
+      0.2796
+    ],
+    [
+      "bdg/cinambo/pakemitan",
+      "bdg/ujungberung/cigending",
+      0.9039
+    ],
+    [
+      "bdg/cinambo/sukamulya",
+      "bdg/panyileukan/cipadung-kulon",
+      1.5596
+    ],
+    [
+      "bdg/cinambo/sukamulya",
+      "bdg/panyileukan/mekar-mulya",
+      0.8825
+    ],
+    [
+      "bdg/cinambo/sukamulya",
+      "bdg/ujungberung/cigending",
+      0.3868
+    ],
+    [
+      "bdg/cinambo/sukamulya",
+      "bdg/ujungberung/pasirjati",
+      0.1913
+    ],
+    [
+      "bdg/coblong/cipaganti",
+      "bdg/coblong/lebak-siliwangi",
+      1.456
+    ],
+    [
+      "bdg/coblong/cipaganti",
+      "bdg/sukajadi/pasteur",
+      1.8431
+    ],
+    [
+      "bdg/coblong/dago",
+      "bdg/coblong/lebak-gede",
+      0.224
+    ],
+    [
+      "bdg/coblong/dago",
+      "bdg/coblong/lebak-siliwangi",
+      0.7157
+    ],
+    [
+      "bdg/coblong/dago",
+      "bdg/coblong/sekeloa",
+      0.9554
+    ],
+    [
+      "bdg/coblong/lebak-gede",
+      "bdg/coblong/lebak-siliwangi",
+      1.5234
+    ],
+    [
+      "bdg/coblong/lebak-gede",
+      "bdg/coblong/sadang-serang",
+      0.829
+    ],
+    [
+      "bdg/coblong/lebak-gede",
+      "bdg/coblong/sekeloa",
+      1.6028
+    ],
+    [
+      "bdg/coblong/sadang-serang",
+      "bdg/coblong/sekeloa",
+      1.9847
+    ],
+    [
+      "bdg/gedebage/cimencrang",
+      "bdg/gedebage/cisaranten-kidul",
+      1.8358
+    ],
+    [
+      "bdg/gedebage/cimencrang",
+      "bdg/gedebage/rancanumpang",
+      0.8359
+    ],
+    [
+      "bdg/gedebage/cimencrang",
+      "bdg/panyileukan/cipadung-kidul",
+      2.0441
+    ],
+    [
+      "bdg/gedebage/cimencrang",
+      "bdg/panyileukan/mekar-mulya",
+      1.2879
+    ],
+    [
+      "bdg/gedebage/cisaranten-kidul",
+      "bdg/gedebage/rancabolang",
+      2.2521
+    ],
+    [
+      "bdg/gedebage/cisaranten-kidul",
+      "bdg/gedebage/rancanumpang",
+      1.1385
+    ],
+    [
+      "bdg/gedebage/cisaranten-kidul",
+      "bdg/rancasari/cipamokolan",
+      2.0112
+    ],
+    [
+      "bdg/gedebage/cisaranten-kidul",
+      "bdg/rancasari/derwati",
+      1.1751
+    ],
+    [
+      "bdg/gedebage/rancabolang",
+      "bdg/gedebage/rancanumpang",
+      0.1579
+    ],
+    [
+      "bdg/gedebage/rancabolang",
+      "bdg/rancasari/derwati",
+      0.9946
+    ],
+    [
+      "bdg/kiaracondong/babakan-sari",
+      "bdg/kiaracondong/babakan-surabaya",
+      1.2865
+    ],
+    [
+      "bdg/kiaracondong/babakan-sari",
+      "bdg/kiaracondong/kebon-jayanti",
+      0.4945
+    ],
+    [
+      "bdg/kiaracondong/babakan-sari",
+      "bdg/kiaracondong/sukapura",
+      1.2424
+    ],
+    [
+      "bdg/kiaracondong/babakan-surabaya",
+      "bdg/kiaracondong/cicaheum",
+      1.286
+    ],
+    [
+      "bdg/kiaracondong/cicaheum",
+      "bdg/mandalajati/jatihandap",
+      0.369
+    ],
+    [
+      "bdg/kiaracondong/kebon-jayanti",
+      "bdg/kiaracondong/kebon-kangkung",
+      0.2237
+    ],
+    [
+      "bdg/kiaracondong/kebon-jayanti",
+      "bdg/kiaracondong/sukapura",
+      0.9852
+    ],
+    [
+      "bdg/kiaracondong/kebon-kangkung",
+      "bdg/kiaracondong/sukapura",
+      2.0014
+    ],
+    [
+      "bdg/lengkong/burangrang",
+      "bdg/lengkong/cijagra",
+      0.259
+    ],
+    [
+      "bdg/lengkong/burangrang",
+      "bdg/lengkong/cikawao",
+      0.381
+    ],
+    [
+      "bdg/lengkong/burangrang",
+      "bdg/lengkong/malabar",
+      1.7443
+    ],
+    [
+      "bdg/lengkong/burangrang",
+      "bdg/lengkong/paledang",
+      0.7294
+    ],
+    [
+      "bdg/lengkong/burangrang",
+      "bdg/lengkong/turangga",
+      0.0868
+    ],
+    [
+      "bdg/lengkong/burangrang",
+      "bdg/regol/pasirluyu",
+      0.7443
+    ],
+    [
+      "bdg/lengkong/cijagra",
+      "bdg/lengkong/turangga",
+      1.995
+    ],
+    [
+      "bdg/lengkong/cijagra",
+      "bdg/regol/pasirluyu",
+      1.4857
+    ],
+    [
+      "bdg/lengkong/cikawao",
+      "bdg/lengkong/paledang",
+      1.061
+    ],
+    [
+      "bdg/lengkong/cikawao",
+      "bdg/regol/balong-gede",
+      1.5202
+    ],
+    [
+      "bdg/lengkong/cikawao",
+      "bdg/sumur-bandung/braga",
+      0.3066
+    ],
+    [
+      "bdg/lengkong/lingkar-selatan",
+      "bdg/lengkong/malabar",
+      0.8243
+    ],
+    [
+      "bdg/lengkong/lingkar-selatan",
+      "bdg/lengkong/turangga",
+      1.4626
+    ],
+    [
+      "bdg/lengkong/malabar",
+      "bdg/lengkong/turangga",
+      0.4712
+    ],
+    [
+      "bdg/lengkong/malabar",
+      "bdg/sumur-bandung/kebon-pisang",
+      0.647
+    ],
+    [
+      "bdg/lengkong/paledang",
+      "bdg/sumur-bandung/kebon-pisang",
+      0.5562
+    ],
+    [
+      "bdg/mandalajati/jatihandap",
+      "bdg/mandalajati/karang-pamulang",
+      1.6637
+    ],
+    [
+      "bdg/mandalajati/karang-pamulang",
+      "bdg/mandalajati/pasir-impun",
+      1.4862
+    ],
+    [
+      "bdg/mandalajati/pasir-impun",
+      "bdg/mandalajati/sindang-jaya",
+      1.3738
+    ],
+    [
+      "bdg/mandalajati/sindang-jaya",
+      "bdg/ujungberung/pasir-endah",
+      1.3011
+    ],
+    [
+      "bdg/panyileukan/cipadung-kidul",
+      "bdg/panyileukan/cipadung-wetan",
+      1.2836
+    ],
+    [
+      "bdg/panyileukan/cipadung-kulon",
+      "bdg/panyileukan/cipadung-wetan",
+      0.7368
+    ],
+    [
+      "bdg/panyileukan/cipadung-kulon",
+      "bdg/panyileukan/mekar-mulya",
+      0.93
+    ],
+    [
+      "bdg/panyileukan/cipadung-kulon",
+      "bdg/ujungberung/pasanggrahan",
+      0.88
+    ],
+    [
+      "bdg/panyileukan/cipadung-wetan",
+      "bdg/panyileukan/mekar-mulya",
+      1.1778
+    ],
+    [
+      "bdg/rancasari/cipamokolan",
+      "bdg/rancasari/derwati",
+      0.8464
+    ],
+    [
+      "bdg/rancasari/cipamokolan",
+      "bdg/rancasari/manjahlega",
+      1.8195
+    ],
+    [
+      "bdg/rancasari/cipamokolan",
+      "bdg/rancasari/mekar-jaya",
+      0.6718
+    ],
+    [
+      "bdg/rancasari/derwati",
+      "bdg/rancasari/mekar-jaya",
+      1.428
+    ],
+    [
+      "bdg/regol/ancol",
+      "bdg/regol/ciateul",
+      0.3072
+    ],
+    [
+      "bdg/regol/ancol",
+      "bdg/regol/cigereleng",
+      1.2216
+    ],
+    [
+      "bdg/regol/ancol",
+      "bdg/regol/ciseureuh",
+      0.6788
+    ],
+    [
+      "bdg/regol/ancol",
+      "bdg/regol/pasirluyu",
+      2.6146
+    ],
+    [
+      "bdg/regol/balong-gede",
+      "bdg/regol/ciateul",
+      0.3149
+    ],
+    [
+      "bdg/regol/balong-gede",
+      "bdg/regol/pasirluyu",
+      0.0682
+    ],
+    [
+      "bdg/regol/balong-gede",
+      "bdg/regol/pungkur",
+      1.1261
+    ],
+    [
+      "bdg/regol/balong-gede",
+      "bdg/sumur-bandung/braga",
+      0.454
+    ],
+    [
+      "bdg/regol/ciateul",
+      "bdg/regol/cigereleng",
+      0.874
+    ],
+    [
+      "bdg/regol/ciateul",
+      "bdg/regol/pungkur",
+      1.0638
+    ],
+    [
+      "bdg/regol/cigereleng",
+      "bdg/regol/ciseureuh",
+      0.8328
+    ],
+    [
+      "bdg/regol/ciseureuh",
+      "bdg/regol/pasirluyu",
+      1.1071
+    ],
+    [
+      "bdg/sukajadi/cipedes",
+      "bdg/sukajadi/pasteur",
+      1.4415
+    ],
+    [
+      "bdg/sukajadi/cipedes",
+      "bdg/sukajadi/sukabungah",
+      0.7146
+    ],
+    [
+      "bdg/sukajadi/cipedes",
+      "bdg/sukajadi/sukagalih",
+      1.6349
+    ],
+    [
+      "bdg/sukajadi/cipedes",
+      "bdg/sukasari/gegerkalong",
+      0.7421
+    ],
+    [
+      "bdg/sukajadi/pasteur",
+      "bdg/sukajadi/sukabungah",
+      0.8034
+    ],
+    [
+      "bdg/sukajadi/pasteur",
+      "bdg/sukasari/gegerkalong",
+      0.3032
+    ],
+    [
+      "bdg/sukajadi/sukabungah",
+      "bdg/sukajadi/sukagalih",
+      0.576
+    ],
+    [
+      "bdg/sukajadi/sukagalih",
+      "bdg/sukajadi/sukawarna",
+      1.2671
+    ],
+    [
+      "bdg/sukajadi/sukagalih",
+      "bdg/sukasari/sukarasa",
+      1.0763
+    ],
+    [
+      "bdg/sukajadi/sukawarna",
+      "bdg/sukasari/sarijadi",
+      1.0437
+    ],
+    [
+      "bdg/sukasari/gegerkalong",
+      "bdg/sukasari/isola",
+      1.865
+    ],
+    [
+      "bdg/sukasari/gegerkalong",
+      "bdg/sukasari/sarijadi",
+      0.622
+    ],
+    [
+      "bdg/sukasari/gegerkalong",
+      "bdg/sukasari/sukarasa",
+      2.0546
+    ],
+    [
+      "bdg/sukasari/sarijadi",
+      "bdg/sukasari/sukarasa",
+      1.6347
+    ],
+    [
+      "bdg/sumur-bandung/babakan-ciamis",
+      "bdg/sumur-bandung/braga",
+      1.0398
+    ],
+    [
+      "bdg/sumur-bandung/babakan-ciamis",
+      "bdg/sumur-bandung/merdeka",
+      0.708
+    ],
+    [
+      "bdg/sumur-bandung/braga",
+      "bdg/sumur-bandung/kebon-pisang",
+      0.7342
+    ],
+    [
+      "bdg/sumur-bandung/kebon-pisang",
+      "bdg/sumur-bandung/merdeka",
+      1.2544
+    ],
+    [
+      "bdg/ujungberung/cigending",
+      "bdg/ujungberung/pasir-endah",
+      0.878
+    ],
+    [
+      "bdg/ujungberung/cigending",
+      "bdg/ujungberung/pasir-wangi",
+      0.4104
+    ],
+    [
+      "bdg/ujungberung/cigending",
+      "bdg/ujungberung/pasirjati",
+      0.4064
+    ],
+    [
+      "bdg/ujungberung/pasanggrahan",
+      "bdg/ujungberung/pasirjati",
+      2.0521
+    ],
+    [
+      "bdg/ujungberung/pasir-wangi",
+      "bdg/ujungberung/pasirjati",
+      3.1085
+    ]
+  ]
+}
