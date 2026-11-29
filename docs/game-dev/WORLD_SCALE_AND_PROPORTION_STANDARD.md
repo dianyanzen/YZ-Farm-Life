@@ -14,6 +14,9 @@
 6. **Anchor karakter = kaki di permukaan lantai/tanah.** Collider karakter adalah footprint kaki, bukan keseluruhan tinggi sprite. Posisi dekorasi, bed, bayangan, occlusion, dan z-depth mengikuti anchor yang sama di Canvas dan Phaser.
 7. **Ground truth gameplay:** tile world 20×20 px; frame idle 24×32 px; animasi Yanzen gait/turn 32×40 px (cek kode aktual tiap revisi). Ukuran logis tidak sama dengan resolusi master. Jangan mengklaim karakter 40px lebih tinggi sebelum alpha-bounds diverifikasi.
 
+## Master scale mapping — 29 November 2026
+Gunakan [Master Asset Scale & Dimension Standard](./MASTER_ASSET_SCALE_STANDARD.md) beserta profil mesin dan antrean audit untuk seluruh kategori, termasuk world, attachment, UI, audio, dan reference. Angka target belum merupakan hasil pengukuran. Standar ini melengkapi kontrak dunia, tidak mengubah grid atau collision secara otomatis.
+
 ## Held item scale — standar wajib 29 November 2026
 Untuk setiap benda yang dipegang karakter, gunakan [Held Item Scale & Attachment Standard](./HELD_ITEM_SCALE_STANDARD.md). Ukuran kanvas bukan ukuran benda terlihat. Ukur visible bounds terhadap anatomi canonical, grip, socket, occlusion wajah dan kesetaraan Canvas/Phaser. Standar khusus tersebut mengikat kopi, teh, makanan, alat pertanian, pancing dan benda lain; tidak mengubah skala tubuh atau tile dunia.
 
