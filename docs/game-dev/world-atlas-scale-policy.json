@@ -391,7 +391,27 @@
       "districts_not_touched": [
         "Antapani"
       ],
-      "deploy": false
+      "deploy": false,
+      "geometry_refinement": {
+        "revision": 2,
+        "candidate_commit": "2c53465b8d2254960a2b1a98dd6d428cd286503d",
+        "status": "CITY_SCALE_CURVE_CANDIDATE",
+        "source": "OSM_PARTIAL_GOOGLE_VISUAL_REFERENCE_ONLY",
+        "full_city_centerline": "PENDING",
+        "preserve_grid": true,
+        "qa": {
+          "seams_checked": 669,
+          "tangent_checks": 669,
+          "zero_tangent_seams": 0,
+          "grid_preserved": true,
+          "topology_preserved": true,
+          "locked_ports_preserved": true,
+          "curve_bounds_pass": true,
+          "junctions_pass": true,
+          "browser": "NOT_RUN",
+          "runtime": "NOT_RUN"
+        }
+      }
     }
   }
 }
