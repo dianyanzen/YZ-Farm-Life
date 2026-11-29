@@ -11,6 +11,8 @@ import { poultryStock } from "./model";
 import * as Phaser from "phaser";
 import { yanzenIdleCandidates, yanzenSprite } from "./yanzen-sprite";
 import { a01RuntimeQaAssets } from "./a01-runtime-qa";
+import { npcAtomicQaAssets, npcAtomicQaFrame } from "./atomic-npc-motion";
+import type { Direction } from "./model";
 import { activityAssets } from "./character-activities";
 import { farmEffectAssets, farmEffectKey } from "./farm-effect-art";
 import { RESIDENT_HOMES, isResidentHome, WORLD, facing, isOutdoorLocation, npcHere, activeQuestProps, weatherForDay, type GameLocation, type GameState } from "./model";
@@ -61,7 +63,7 @@ class YZWorldScene extends Phaser.Scene {
   private highlight!: Phaser.GameObjects.Graphics;
   private dust!: Phaser.GameObjects.Graphics;
   private readonly npcTargets = new Map<string, {
-    row:number; idle:number; path:{x:number;y:number}[]; leaving:boolean;
+    row:number; idle:number; idleDirection:Direction; path:{x:number;y:number}[]; leaving:boolean;
   }>();
   private npcClock?: {day:number;minutes:number;location:GameLocation};
   private propState = "";
@@ -92,7 +94,7 @@ class YZWorldScene extends Phaser.Scene {
   preload() {
     this.load.on("loaderror", (file: { key: string }) => {
       // The shared selector checks texture existence and falls back per pose.
-      if (file.key.startsWith("yz-activity-qa-a01-")) return;
+      if (file.key.startsWith("yz-activity-qa-a01-") || file.key.startsWith("yz-activity-qa-npc-")) return;
       this.failed(new Error("Gagal memuat aset Phaser."));
     });
     for (const [id,path] of Object.entries(outdoorSources)) {
@@ -105,7 +107,7 @@ class YZWorldScene extends Phaser.Scene {
     this.load.spritesheet("yz-gaits", "/game/assets/characters/yanzen-gaits.png", { frameWidth: 32, frameHeight: 40 });
     this.load.spritesheet("yz-turns", "/game/assets/characters/yanzen-turns.png", { frameWidth: 32, frameHeight: 40 });
     for(const [key,path] of Object.entries(farmEffectAssets))this.load.svg("yz-effect-"+key,"/game/assets/"+path,{width:16,height:16});
-    for(const [key,path] of Object.entries({...activityAssets,...yanzenIdleCandidates,...a01RuntimeQaAssets()}))
+    for(const [key,path] of Object.entries({...activityAssets,...yanzenIdleCandidates,...a01RuntimeQaAssets(),...npcAtomicQaAssets()}))
       this.load.image("yz-activity-"+key,path.startsWith("/")?path:"/game/assets/"+path);
     for(const home of RESIDENT_HOMES)this.load.image(home.location,"/game/assets/residences/"+home.location+".png");
     this.load.svg("yz-home-day", "/game/assets/pasirluyu/rumah-yanzen-interior-day.svg", { width: 480, height: HEIGHT });
@@ -151,6 +153,12 @@ class YZWorldScene extends Phaser.Scene {
     }
   }
 
+  private selectNpcFrame(sprite: Phaser.GameObjects.Sprite, id: string, direction: Direction, frame: number, legacyFrame: number) {
+    const key=npcAtomicQaFrame(id,direction,frame,k=>this.textures.exists("yz-activity-"+k));
+    if(key) sprite.setTexture("yz-activity-"+key);
+    else sprite.setTexture("yz-people",legacyFrame);
+  }
+
   update(time: number, delta: number) {
     for (const [id, target] of this.npcTargets) {
       const sprite = this.npcSprites.get(id);
@@ -160,7 +168,7 @@ class YZWorldScene extends Phaser.Scene {
         if (target.leaving) {
           sprite.setVisible(false);
           this.npcTargets.delete(id);
-        } else sprite.setFrame(target.idle);
+        } else this.selectNpcFrame(sprite,id,target.idleDirection,1,target.idle);
         continue;
       }
       const dx = next.x-sprite.x, dy = next.y-sprite.y;
@@ -174,8 +182,9 @@ class YZWorldScene extends Phaser.Scene {
         sprite.setPosition(sprite.x+dx*travel/distance,sprite.y+dy*travel/distance);
       }
       const direction=Math.abs(dx)>Math.abs(dy) ? (dx>0?"right":"left") : (dy>0?"down":"up");
-      sprite.setDepth(characterDepth((sprite.y+12)/TILE))
-        .setFrame((target.row*4+dirs[direction])*3+Math.floor(time/90)%3);
+      const stepFrame=Math.floor(time/90)%3;
+      sprite.setDepth(characterDepth((sprite.y+12)/TILE));
+      this.selectNpcFrame(sprite,id,direction,stepFrame,(target.row*4+dirs[direction])*3+stepFrame);
     }
     if (!this.frame) return;
     const camera = this.cameras.main;
@@ -368,13 +377,15 @@ class YZWorldScene extends Phaser.Scene {
         }
         let target=this.npcTargets.get(npc.id);
         if(!target || target.leaving || frame.reducedMotion){
-          sprite.setPosition(x,y).setDepth(characterDepth(npc.y)).setFrame(idle).setVisible(true);
-          target={row,idle,path:[],leaving:false};
+          sprite.setPosition(x,y).setDepth(characterDepth(npc.y)).setVisible(true);
+          this.selectNpcFrame(sprite,npc.id,dir,1,idle);
+          target={row,idle,idleDirection:dir,path:[],leaving:false};
           this.npcTargets.set(npc.id,target);
         }else{
           const tail=target.path[target.path.length-1]??sprite;
           if(tail.x!==x || tail.y!==y)target.path.push({x,y});
           target.idle=idle;
+          target.idleDirection=dir;
         }
       }
       for(const [id,target] of this.npcTargets)if(!seen.has(id))target.leaving=true;

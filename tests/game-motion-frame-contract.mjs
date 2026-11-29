@@ -77,3 +77,24 @@ assert.equal(qaResolver.yanzenSprite(frame,{key:"sit-2"},undefined,hasKey).key,"
 assert.equal(qaResolver.yanzenSprite(frame,{key:"faucet-left-2"},undefined,hasKey).key,"qa-a01-faucet-left-2");
 assert.equal(qaResolver.yanzenSprite(frame,{key:"bala-bala-4"},undefined,hasKey).prop,undefined);
 console.log("PASS: 144 motion slots, unique ownership, fixed bounds, RGBA normalization and rejection fixtures");
+
+// NPC atomic QA is opt-in and never mixes owners or partial animation packs.
+const npcQaSource = ts.transpileModule(readFileSync("src/lib/game/atomic-npc-motion.ts","utf8"), {
+ compilerOptions:{module:ts.ModuleKind.CommonJS},
+}).outputText;
+function loadNpcQa(local, enabled) {
+ const exports={};
+ runInNewContext(npcQaSource,{exports,require:()=>({a01RuntimeQaEnabled:()=>local}),
+  process:{env:{NEXT_PUBLIC_YZ_NPC_ATOMIC_QA:enabled?"1":""}}});
+ return exports;
+}
+assert.equal(Object.keys(loadNpcQa(false,true).npcAtomicQaAssets()).length,0);
+assert.equal(Object.keys(loadNpcQa(true,false).npcAtomicQaAssets()).length,0);
+const npcQa=loadNpcQa(true,true), npcAssets=npcQa.npcAtomicQaAssets();
+assert.equal(Object.keys(npcAssets).length,60);
+assert.equal(new Set(Object.values(npcAssets)).size,60);
+assert.equal(npcQa.npcAtomicQaFrame("A03","down",1,k=>Object.hasOwn(npcAssets,k)),"qa-npc-a03-basic-down-1");
+assert.equal(npcQa.npcAtomicQaFrame("A03","down",1,k=>k!=="qa-npc-a03-basic-up-2"),undefined);
+assert.equal(npcQa.npcAtomicQaFrame("A01","down",1,()=>true),undefined);
+assert.equal(npcQa.npcAtomicQaFrame("A03","down",3,()=>true),undefined);
+console.log("NPC individual motion QA selector: 60 independent URLs, complete-owner pack and local opt-in guards PASS");
