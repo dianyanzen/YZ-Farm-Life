@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Jelajahi Compact World YZ Farm Life: 30 kecamatan Bandung dalam satu peta dunia game.">
+  <title>Peta Dunia · YZ Farm Life</title>
+  <style>
+    :root{--forest:#123e31;--leaf:#3d8158;--paper:#f6f5ed;--ink:#1a3d32;--muted:#5d7668;--border:#d9e3d5;--gold:#b99a60}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+    header{background:var(--forest);color:#fff;padding:18px max(20px,calc((100vw - 1400px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}
+    header strong{font-size:20px}header a{color:#fff;border:1px solid #a7c79d;border-radius:9px;padding:8px 13px;text-decoration:none}
+    main{max-width:1400px;margin:auto;padding:24px 18px}h1{font:700 clamp(30px,4vw,48px)/1.1 Georgia,serif;margin:4px 0 8px}h2{font-size:18px;margin:0 0 10px}
+    .eyebrow{color:var(--leaf);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.intro{max-width:750px;color:var(--muted);margin:0 0 16px}
+    .stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.stat{background:#e9efe3;border:1px solid var(--border);border-radius:20px;padding:6px 12px;font-size:13px}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.card{background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px #123e3109}
+    .controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--border)}.controls label{font-size:13px;display:flex;gap:5px;align-items:center}
+    button,select{font:inherit;color:var(--forest);background:#fff;border:1px solid #cbd9ca;border-radius:9px;padding:8px;cursor:pointer}select{max-width:220px}button:hover,select:hover{background:#eef5e9}
+    button:focus-visible,select:focus-visible,svg g:focus-visible{outline:3px solid #328359;outline-offset:2px}#viewport{height:min(68vh,720px);min-height:380px;overflow:auto;background:radial-gradient(ellipse at center,#fbfcf5,#edf3e9)}
+    svg{display:block;max-width:none}svg g[role=button]{cursor:pointer}.zone-status{visibility:hidden;pointer-events:none}svg g[role=button]:hover .zone-status,svg g[role=button]:focus-visible .zone-status,svg g[role=button][data-tapped=true] .zone-status{visibility:visible}svg g[role=button][data-filtered=true] .zone-status{visibility:hidden}
+    aside{padding:18px}.pill{display:inline-block;border-radius:20px;padding:5px 10px;background:#e2f0db;color:#315c34;font-size:12px;font-weight:700}.muted{color:var(--muted);font-size:13px}#detail h2{font:700 23px Georgia,serif;margin:8px 0}#detail p{margin:7px 0}.divider{height:1px;background:var(--border);margin:18px 0}
+    .legend{display:flex;flex-wrap:wrap;gap:12px;padding:11px 14px;border-top:1px solid var(--border);font-size:12px}.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+    #district-list{max-height:250px;overflow:auto}.region{display:flex;width:100%;align-items:center;gap:8px;text-align:left;margin:3px 0;font-size:13px}.region b{margin-left:auto;font-size:12px;color:var(--muted)}.region[aria-pressed=true]{background:#e9f2e5;border-color:#7ca67b}
+    footer{padding:20px 0;color:var(--muted);font-size:12px}#help{font-size:12px;color:var(--muted);margin:0;padding:8px 14px;border-top:1px solid var(--border)}
+    @media(max-width:840px){.layout{grid-template-columns:1fr}main{padding:18px 12px}header{padding:16px}#viewport{height:50vh;min-height:320px}aside{padding:14px}#district-list{max-height:180px}}
+    @media print{header a,.controls,aside,footer,#help{display:none}.layout{display:block}#viewport{height:auto;overflow:visible}svg{width:100%!important;height:auto!important}}
+  </style>
+</head>
+<body>
+  <header><strong>YZ Farm Life</strong><a href="/game">Masuk ke game ↗</a></header>
+  <main>
+    <div class="eyebrow">Kehidupan di Bandung</div>
+    <h1>Peta Dunia</h1>
+    <p class="intro">Dari kebun Pasirluyu, jalan dan sungai menghubungkan seluruh kota. Jelajahi rencana dunia game ini; perjalanan yang bisa dimainkan saat ini tetap di empat tempat Pasirluyu.</p>
+    <div class="stats" id="stats"></div>
+    <div class="layout">
+      <section class="card" aria-label="Peta interaktif Compact World">
+        <div class="controls">
+          <select id="district" aria-label="Pilih kecamatan"><option value="">Semua kecamatan</option></select>
+          <select id="village" aria-label="Pilih kelurahan"><option value="">Semua kelurahan</option></select>
+          <label><input id="roads" type="checkbox" checked> Jalan</label>
+          <label><input id="river" type="checkbox" checked> Sungai</label>
+          <button id="minus" aria-label="Perkecil peta">−</button><button id="plus" aria-label="Perbesar peta">+</button><button id="reset">Reset</button>
+        </div>
+        <div id="viewport"><svg id="map" role="group" aria-label="Peta kotak dunia game"></svg></div>
+        <div class="legend"><span><i class="swatch" style="background:#79a36b"></i>Tersedia</span><span><i class="swatch" style="background:#d7c7a1"></i>Rencana · garis putus-putus</span><span><i class="swatch" style="background:#b99a60"></i>Jalan game</span><span><i class="swatch" style="background:#4299c1"></i>Cikapundung cerita</span></div>
+        <p id="help">Geser peta untuk menjelajah. Pilih kotak untuk membaca tempatnya. Status rencana terlihat saat kursor diarahkan, kotak mendapat fokus, atau disentuh.</p>
+      </section>
+      <aside class="card"><div id="detail" aria-live="polite"></div><div class="divider"></div><h2>Kecamatan</h2><div id="district-list"></div></aside>
+    </div>
+    <footer>Peta ini adalah adaptasi fiksi yang terinspirasi Bandung. Bentuk wilayah, jalan, jembatan dan aliran air adalah rancangan game; rencana tempat dapat berubah. Kotak bergaris putus-putus belum dapat dikunjungi.</footer>
+  </main>
+  <script id="atlas-data" type="application/json"></script>
+  <script>
+  (()=>{'use strict';
+    const data=JSON.parse(document.getElementById('atlas-data').textContent),$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+    const district=new Map(data.districts),village=new Map(data.villages.map(v=>[v[0],{name:v[1],district:v[2]}]));
+    const by=new Map(data.cells.map(c=>[c[0],c])),bridge=new Set(data.bridge_slots);
+    const xs=data.cells.map(c=>c[2]),ys=data.cells.map(c=>c[3]),minX=Math.min(...xs),minY=Math.min(...ys),maxX=Math.max(...xs),maxY=Math.max(...ys);
+    const pitchX=88,pitchY=60,pad=24,width=(maxX-minX+1)*pitchX+2*pad,height=(maxY-minY+1)*pitchY+2*pad;
+    let zoom=.8,selected='PSL-02',tapped=null;
+    const position=c=>[pad+(c[2]-minX)*pitchX,pad+(c[3]-minY)*pitchY];
+    const center=c=>{const [x,y]=position(c);return[x+41,y+27]};
+    const svg=(tag,attrs,parent)=>{const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));parent.append(n);return n};
+    const districtColor=id=>{const i=data.districts.findIndex(d=>d[0]===id);return `hsl(${(76+i*31)%360} 28% 62%)`};
+    const visible=c=>(!$('district').value||village.get(c[1]).district===$('district').value)&&(!$('village').value||c[1]===$('village').value);
+    function detail(c){const target=$('detail');target.replaceChildren();if(c[5]){const status=document.createElement('span');status.className='pill';status.textContent='Tersedia';target.append(status)}const h=document.createElement('h2');h.textContent=c[4];target.append(h);const p=document.createElement('p');p.className='muted';const v=village.get(c[1]);p.textContent=v.name+' · '+district.get(v.district);target.append(p);const description=document.createElement('p');description.textContent=c[5]?'Bagian dari perjalanan awal di Pasirluyu.':'Tempat ini masih dalam rencana dan belum dapat dikunjungi.';target.append(description);if(bridge.has(c[0])){const note=document.createElement('p');note.className='muted';note.textContent='Ada rancangan jembatan pada jalur game di sekitar tempat ini.';target.append(note)}}
+    function focusSlot(id){const c=by.get(id);if(!c)return;const [x,y]=center(c),vp=$('viewport');vp.scrollTo({left:Math.max(0,x*zoom-vp.clientWidth/2),top:Math.max(0,y*zoom-vp.clientHeight/2),behavior:'instant'})}
+    function updateVillageOptions(){const select=$('village'),previous=select.value;select.replaceChildren(new Option('Semua kelurahan',''));for(const row of data.villages)if(!$('district').value||row[2]===$('district').value)select.add(new Option(row[1],row[0]));select.value=[...select.options].some(o=>o.value===previous)?previous:''}
+    function render(){const root=$('map');root.replaceChildren();root.setAttribute('viewBox',`0 0 ${width} ${height}`);root.style.width=width*zoom+'px';root.style.height=height*zoom+'px';
+      for(const c of data.cells){const [x,y]=position(c),shown=visible(c),color=c[5]?'#79a36b':districtColor(village.get(c[1]).district);svg('rect',{x,y,width:82,height:54,rx:6,fill:color,'fill-opacity':shown?(c[5]?.65:.36):.07,stroke:color,'stroke-opacity':shown?1:.18,'stroke-width':c[0]===selected?3:1.2,'stroke-dasharray':c[5]?'none':'4 3'},root)}
+      if($('roads').checked)for(const e of data.roads){const a=by.get(e[0]),b=by.get(e[1]),[x1,y1]=center(a),[x2,y2]=center(b);svg('line',{x1,y1,x2,y2,stroke:e[2]?'#866a3e':'#b99a60','stroke-width':e[2]?2.8:1.5,'stroke-dasharray':e[2]?'none':'3 4',opacity:visible(a)&&visible(b)?.8:.11},root)}
+      if($('river').checked){const points=data.river.map(id=>center(by.get(id))),first=by.get(data.river[0]),last=by.get(data.river.at(-1));points.unshift([points[0][0],position(first)[1]]);points.push([points.at(-1)[0],position(last)[1]+54]);svg('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#4299c1','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.92},root)}
+      for(const c of data.cells){const [x,y]=position(c),shown=visible(c),g=svg('g',{role:'button',tabindex:shown?0:-1,'aria-label':c[4]+' · '+(c[5]?'Tersedia':'Belum tersedia'),'data-zone':c[0],'data-tapped':tapped===c[0],'data-filtered':!shown,opacity:shown?1:.15},root);svg('rect',{x,y,width:82,height:54,fill:'transparent',class:'zone-hit'},g);const t=svg('text',{x:x+41,y:y+15,'text-anchor':'middle','font-size':10,'font-weight':c[5]?700:600,fill:'#193e32'},g);const name=village.get(c[1]).name;t.textContent=name.length>13?name.slice(0,12)+'…':name;if(c[5]){const tag=svg('text',{x:x+41,y:y+47,'text-anchor':'middle','font-size':8,fill:'#315c34'},g);tag.textContent='Tersedia'}else{const status=svg('g',{class:'zone-status','aria-hidden':'true'},g);svg('rect',{x:x+3,y:y+35,width:76,height:17,rx:4,fill:'#123e31'},status);const tag=svg('text',{x:x+41,y:y+47,'text-anchor':'middle','font-size':9,'font-weight':700,fill:'white'},status);tag.textContent='Coming Soon'}
+        if(bridge.has(c[0]))svg('circle',{cx:x+72,cy:y+9,r:3,fill:'#a27c35'},g);
+        const choose=touch=>{if(!shown)return;selected=c[0];tapped=touch&&!c[5]?c[0]:null;render();focusSlot(selected)};
+        g.addEventListener('click',e=>choose(e.pointerType==='touch'||e.pointerType==='pen'||(e.pointerType===undefined&&matchMedia('(hover:none)').matches)));
+        g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(false);root.querySelector(`g[data-zone="${c[0]}"]`)?.focus()}})
+      }
+      detail(by.get(selected));const panel=$('district-list');panel.replaceChildren();for(const [id,name] of data.districts){const count=data.cells.filter(c=>village.get(c[1]).district===id).length,button=document.createElement('button');button.className='region';button.setAttribute('aria-pressed',String($('district').value===id));button.append(document.createTextNode(name));const number=document.createElement('b');number.textContent=count;button.append(number);button.onclick=()=>{$('district').value=$('district').value===id?'':id;$('village').value='';updateVillageOptions();selected=data.cells.find(visible)?.[0]||'PSL-02';tapped=null;render();focusSlot(selected)};panel.append(button)}
+    }
+    for(const [id,name] of data.districts)$('district').add(new Option(name,id));updateVillageOptions();
+    for(const [n,label] of data.counts.map((n,i)=>[n,['kecamatan','kelurahan','kotak dunia','jalur'][i]])){const item=document.createElement('span');item.className='stat';item.textContent=n+' '+label;$('stats').append(item)}
+    $('district').onchange=()=>{updateVillageOptions();selected=data.cells.find(visible)?.[0]||'PSL-02';tapped=null;render();focusSlot(selected)};
+    $('village').onchange=()=>{selected=data.cells.find(visible)?.[0]||'PSL-02';tapped=null;render();focusSlot(selected)};
+    $('roads').onchange=render;$('river').onchange=render;
+    $('plus').onclick=()=>{zoom=Math.min(1.8,+(zoom+.2).toFixed(2));render();focusSlot(selected)};
+    $('minus').onclick=()=>{zoom=Math.max(.45,+(zoom-.2).toFixed(2));render();focusSlot(selected)};
+    $('reset').onclick=()=>{zoom=.8;selected='PSL-02';tapped=null;$('district').value='';updateVillageOptions();$('village').value='';render();focusSlot(selected)};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tapped){tapped=null;render()}});
+    render();requestAnimationFrame(()=>focusSlot(selected));
+  })();
+  </script>
+</body>
+</html>
