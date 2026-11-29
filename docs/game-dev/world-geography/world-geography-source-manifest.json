@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-29T08:12:00.979263+00:00",
+  "as_of_utc": "2026-11-29T08:13:47.546589+00:00",
   "official_wfs_source": {
     "url": "https://geodata.bandung.go.id/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:administrasi_ar_5k&count=151&outputFormat=application/json",
     "cache_name": "official-bandung-administrasi-ar-5k.geojson",
@@ -367,5 +367,11 @@
     "name": "BPS Bandung Kidul 2022 village area",
     "url": "https://bandungkota.bps.go.id/id/statistics-table/1/MjIxMCMx/total-population--percentage-distribution-of-population--area--population-density--and-sex-ratio-o-by-village-in-bandung-kidul-subdistrict--2022.html",
     "wates_km2": 1.57
+  },
+  "rdtr_2024_reference": {
+    "name": "Peraturan Wali Kota Bandung 29/2024 RDTR 2024–2044, Pasal 10",
+    "url": "https://jdih.bandung.go.id/index.php/media/1661f413-41e3-4e92-a96d-71ba515ad0ee?download=true",
+    "wates_entire_block_km2": 0.5994,
+    "interpretation_status": "CONFLICTS_WITH_WFS_AND_BPS_REQUIRES_RECONCILIATION"
   }
 }
