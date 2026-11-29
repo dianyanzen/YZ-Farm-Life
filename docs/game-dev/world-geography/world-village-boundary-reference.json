@@ -1,104 +1,228 @@
 {
-  "status": "HISTORICAL_AND_OSM_COMPARATORS_ONLY",
+  "status": "OFFICIAL_WFS_WITH_OSM_HISTORICAL_COMPARATORS",
   "villages": [
-    {
-      "id": "PSL",
-      "district": "Regol",
-      "village": "Pasirluyu",
-      "source_type": "UNLICENSED_HISTORICAL_COMPARATOR",
-      "source_sha": "465aa3b52d86e219462af8bc217eab25b78bddeb",
-      "crs": "OGC:CRS84",
-      "metric_crs": "EPSG:32748",
-      "valid": true,
-      "empty": false,
-      "geometry_type": "Polygon",
-      "area_km2": 1.0387,
-      "bbox_lonlat": [
-        107.613054,
-        -6.9583758,
-        107.6221829,
-        -6.9320074
-      ],
-      "centroid_lonlat": [
-        107.6188752,
-        -6.9476148
-      ],
-      "point_on_surface_lonlat": [
-        107.6198908,
-        -6.9451908
-      ],
-      "v1_area_km2": 1.0374,
-      "official_boundary_status": "UNVERIFIED"
-    },
     {
       "id": "ANC",
       "district": "Regol",
       "village": "Ancol",
-      "source_type": "UNLICENSED_HISTORICAL_COMPARATOR",
-      "source_sha": "e83d0de597ed7c0c659a8a459ca23fdb5c3241c3",
-      "crs": "OGC:CRS84",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "e83d0de597ed7c0c659a8a459ca23fdb5c3241c3",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
       "metric_crs": "EPSG:32748",
       "valid": true,
       "empty": false,
-      "geometry_type": "Polygon",
-      "area_km2": 0.7365,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.7882,
       "bbox_lonlat": [
         107.6130159,
-        -6.9489913,
-        107.6193143,
-        -6.9324731
+        -6.9489691,
+        107.6193162,
+        -6.9320073
       ],
       "centroid_lonlat": [
-        107.616228,
-        -6.9411752
+        107.6162435,
+        -6.94057
       ],
       "point_on_surface_lonlat": [
-        107.616139,
-        -6.9407309
+        107.616048,
+        -6.9404636
       ],
-      "v1_area_km2": 0.7356,
-      "official_boundary_status": "UNVERIFIED"
+      "historical_comparator_area_km2": 0.7365,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "BLG",
+      "district": "Regol",
+      "village": "Balonggede",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "99a4d7e189845b4a179999e365b6c1ec51e789a4",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.5466,
+      "bbox_lonlat": [
+        107.6036792,
+        -6.9324965,
+        107.6153183,
+        -6.920791
+      ],
+      "centroid_lonlat": [
+        107.6078312,
+        -6.9256829
+      ],
+      "point_on_surface_lonlat": [
+        107.6068414,
+        -6.9267215
+      ],
+      "historical_comparator_area_km2": 0.5466,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "CTA",
+      "district": "Regol",
+      "village": "Ciateul",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "b66b338ed5531aa1cc581df329322d0821fee0e7",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.6399,
+      "bbox_lonlat": [
+        107.6030049,
+        -6.9376686,
+        107.614895,
+        -6.9312964
+      ],
+      "centroid_lonlat": [
+        107.6079133,
+        -6.9344597
+      ],
+      "point_on_surface_lonlat": [
+        107.6081789,
+        -6.9343756
+      ],
+      "historical_comparator_area_km2": 0.6399,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "CGR",
+      "district": "Regol",
+      "village": "Cigereleng",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "8b8b703266e2e44cdb74c6bed28ec3faaab14234",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.7671,
+      "bbox_lonlat": [
+        107.6061689,
+        -6.9462639,
+        107.6149192,
+        -6.9345415
+      ],
+      "centroid_lonlat": [
+        107.610674,
+        -6.9407993
+      ],
+      "point_on_surface_lonlat": [
+        107.610224,
+        -6.9402903
+      ],
+      "historical_comparator_area_km2": 0.7658,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
     },
     {
       "id": "CIS",
       "district": "Regol",
       "village": "Ciseureuh",
-      "source_type": "UNLICENSED_HISTORICAL_COMPARATOR",
-      "source_sha": "44d56eef3a5a31af2d5cbc538f96359f4ac67ee1",
-      "crs": "OGC:CRS84",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "44d56eef3a5a31af2d5cbc538f96359f4ac67ee1",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
       "metric_crs": "EPSG:32748",
       "valid": true,
       "empty": false,
-      "geometry_type": "Polygon",
-      "area_km2": 0.634,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.6524,
       "bbox_lonlat": [
         107.6086358,
-        -6.9577449,
-        107.6169924,
+        -6.9576618,
+        107.6169919,
         -6.9441341
       ],
       "centroid_lonlat": [
-        107.6126765,
-        -6.9504109
+        107.6127339,
+        -6.9504869
       ],
       "point_on_surface_lonlat": [
-        107.6124116,
-        -6.9509415
+        107.6123674,
+        -6.9508698
       ],
-      "v1_area_km2": 0.6332,
-      "official_boundary_status": "UNVERIFIED"
+      "historical_comparator_area_km2": 0.634,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "PSL",
+      "district": "Regol",
+      "village": "Pasirluyu",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "465aa3b52d86e219462af8bc217eab25b78bddeb",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.8286,
+      "bbox_lonlat": [
+        107.6137289,
+        -6.9537138,
+        107.6223267,
+        -6.936038
+      ],
+      "centroid_lonlat": [
+        107.619101,
+        -6.9470964
+      ],
+      "point_on_surface_lonlat": [
+        107.6199252,
+        -6.9448937
+      ],
+      "historical_comparator_area_km2": 1.0387,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "PNG",
+      "district": "Regol",
+      "village": "Pungkur",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "4b53baa75541a0d6d72d5e62d046e0eeb23d7a11",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.3969,
+      "bbox_lonlat": [
+        107.6033589,
+        -6.9324432,
+        107.6123701,
+        -6.9272179
+      ],
+      "centroid_lonlat": [
+        107.6073381,
+        -6.9299466
+      ],
+      "point_on_surface_lonlat": [
+        107.6071887,
+        -6.9298799
+      ],
+      "historical_comparator_area_km2": 0.3969,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
     },
     {
       "id": "BUR",
       "district": "Lengkong",
       "village": "Burangrang",
-      "source_type": "UNLICENSED_HISTORICAL_COMPARATOR",
-      "source_sha": "67ed7c0b8c638a4ed876b7a55b620cca82ee39d5",
-      "crs": "OGC:CRS84",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "67ed7c0b8c638a4ed876b7a55b620cca82ee39d5",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
       "metric_crs": "EPSG:32748",
       "valid": true,
       "empty": false,
-      "geometry_type": "Polygon",
+      "geometry_type": "MultiPolygon",
       "area_km2": 0.4675,
       "bbox_lonlat": [
         107.6153183,
@@ -107,27 +231,28 @@
         -6.9223375
       ],
       "centroid_lonlat": [
-        107.618213,
+        107.6182131,
         -6.9296552
       ],
       "point_on_surface_lonlat": [
         107.6179602,
         -6.9296335
       ],
-      "v1_area_km2": 0.4669,
-      "official_boundary_status": "UNVERIFIED"
+      "historical_comparator_area_km2": 0.4675,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
     },
     {
       "id": "CIJ",
       "district": "Lengkong",
       "village": "Cijagra",
-      "source_type": "UNLICENSED_HISTORICAL_COMPARATOR",
-      "source_sha": "3dae283e00ea05905cc4643f9fa9cd9312358b80",
-      "crs": "OGC:CRS84",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "3dae283e00ea05905cc4643f9fa9cd9312358b80",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
       "metric_crs": "EPSG:32748",
       "valid": true,
       "empty": false,
-      "geometry_type": "Polygon",
+      "geometry_type": "MultiPolygon",
       "area_km2": 1.1113,
       "bbox_lonlat": [
         107.6196321,
@@ -143,150 +268,393 @@
         107.6247623,
         -6.9422729
       ],
-      "v1_area_km2": 1.1098,
-      "official_boundary_status": "UNVERIFIED"
+      "historical_comparator_area_km2": 1.1113,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
     },
     {
-      "id": "WAT",
-      "district": "Bandung Kidul",
-      "village": "Wates",
-      "source_type": "UNLICENSED_HISTORICAL_COMPARATOR",
-      "source_sha": "b8ed86a75d52345ece71d993c0845afd80ea600d",
-      "crs": "OGC:CRS84",
+      "id": "CKW",
+      "district": "Lengkong",
+      "village": "Cikawao",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "7684babb50cecc2e146d6a066781e639235afae2",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
       "metric_crs": "EPSG:32748",
       "valid": true,
       "empty": false,
-      "geometry_type": "Polygon",
-      "area_km2": 0.7047,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.3619,
       "bbox_lonlat": [
-        107.6083359,
-        -6.9621288,
-        107.6219695,
-        -6.9531001
+        107.608546,
+        -6.9320073,
+        107.6164683,
+        -6.921328
       ],
       "centroid_lonlat": [
-        107.6155169,
-        -6.9586434
+        107.6121688,
+        -6.9265312
       ],
       "point_on_surface_lonlat": [
-        107.6170856,
-        -6.9576298
+        107.6114882,
+        -6.9266354
       ],
-      "v1_area_km2": 0.7038,
-      "official_boundary_status": "UNVERIFIED"
+      "historical_comparator_area_km2": 0.3618,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
     },
     {
-      "id": "MGR",
-      "district": "Bandung Kidul",
-      "village": "Mengger",
-      "source_type": "UNLICENSED_HISTORICAL_COMPARATOR",
-      "source_sha": "445076d75605c9a5098eed38fbe2d5b850cef5b3",
-      "crs": "OGC:CRS84",
+      "id": "LGS",
+      "district": "Lengkong",
+      "village": "Lingkar Selatan",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "c248d2605f7b1cba4a08ba423580ab23aac15d74",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
       "metric_crs": "EPSG:32748",
       "valid": true,
       "empty": false,
-      "geometry_type": "Polygon",
-      "area_km2": 1.5451,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 1.2554,
       "bbox_lonlat": [
-        107.620202,
-        -6.9655931,
-        107.6379284,
-        -6.9522054
+        107.6224338,
+        -6.9346589,
+        107.6366124,
+        -6.9237747
       ],
       "centroid_lonlat": [
-        107.6287463,
-        -6.9602218
+        107.6294746,
+        -6.929299
       ],
       "point_on_surface_lonlat": [
-        107.6297793,
-        -6.9588606
+        107.6295592,
+        -6.9291468
       ],
-      "v1_area_km2": 1.5432,
-      "official_boundary_status": "UNVERIFIED"
+      "historical_comparator_area_km2": 1.2554,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "MLB",
+      "district": "Lengkong",
+      "village": "Malabar",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "44ca896057d2e78b45fa460e2176a7f0fa51bfad",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.6851,
+      "bbox_lonlat": [
+        107.6176875,
+        -6.9344377,
+        107.6247797,
+        -6.9188385
+      ],
+      "centroid_lonlat": [
+        107.6215376,
+        -6.9261137
+      ],
+      "point_on_surface_lonlat": [
+        107.6215416,
+        -6.9266155
+      ],
+      "historical_comparator_area_km2": 0.685,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "PLD",
+      "district": "Lengkong",
+      "village": "Paledang",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "9e34a6f76bc576de91d562556cb055e0d34ef8c1",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.3622,
+      "bbox_lonlat": [
+        107.6116916,
+        -6.9287952,
+        107.6176875,
+        -6.9217529
+      ],
+      "centroid_lonlat": [
+        107.6147152,
+        -6.924803
+      ],
+      "point_on_surface_lonlat": [
+        107.614542,
+        -6.9251968
+      ],
+      "historical_comparator_area_km2": 0.3622,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "TRG",
+      "district": "Lengkong",
+      "village": "Turangga",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "499a755085f3954f4a9c92893465fa54a24b318b",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 1.5521,
+      "bbox_lonlat": [
+        107.6203555,
+        -6.9480246,
+        107.6360009,
+        -6.9309592
+      ],
+      "centroid_lonlat": [
+        107.6292756,
+        -6.9385863
+      ],
+      "point_on_surface_lonlat": [
+        107.629938,
+        -6.9394834
+      ],
+      "historical_comparator_area_km2": 1.5524,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
     },
     {
       "id": "BAT",
       "district": "Bandung Kidul",
       "village": "Batununggal",
-      "source_type": "UNLICENSED_HISTORICAL_COMPARATOR",
-      "source_sha": "6fc8b0194ab8c597d03e960df7009952e254000e",
-      "crs": "OGC:CRS84",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "6fc8b0194ab8c597d03e960df7009952e254000e",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
       "metric_crs": "EPSG:32748",
       "valid": true,
       "empty": false,
-      "geometry_type": "Polygon",
-      "area_km2": 1.8246,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 1.8261,
       "bbox_lonlat": [
         107.6218606,
-        -6.9585758,
+        -6.9590566,
         107.6403077,
         -6.9458871
       ],
       "centroid_lonlat": [
-        107.6319936,
-        -6.9525522
+        107.6320435,
+        -6.9525703
       ],
       "point_on_surface_lonlat": [
-        107.6308131,
-        -6.9522773
+        107.6307607,
+        -6.9524221
       ],
-      "v1_area_km2": 1.8223,
-      "official_boundary_status": "UNVERIFIED"
+      "historical_comparator_area_km2": 1.8246,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "KJG",
+      "district": "Bandung Kidul",
+      "village": "Kujangsari",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "96447f295f6749b849c21565a92c88d26030b9f0",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 1.1726,
+      "bbox_lonlat": [
+        107.636301,
+        -6.9657039,
+        107.650647,
+        -6.9537534
+      ],
+      "centroid_lonlat": [
+        107.6427341,
+        -6.9613819
+      ],
+      "point_on_surface_lonlat": [
+        107.6427155,
+        -6.959726
+      ],
+      "historical_comparator_area_km2": 1.1588,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "MGR",
+      "district": "Bandung Kidul",
+      "village": "Mengger",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "445076d75605c9a5098eed38fbe2d5b850cef5b3",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 1.4534,
+      "bbox_lonlat": [
+        107.6203096,
+        -6.9652807,
+        107.6376663,
+        -6.9533139
+      ],
+      "centroid_lonlat": [
+        107.6287357,
+        -6.9601986
+      ],
+      "point_on_surface_lonlat": [
+        107.6293927,
+        -6.9593048
+      ],
+      "historical_comparator_area_km2": 1.5451,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
+    },
+    {
+      "id": "WAT",
+      "district": "Bandung Kidul",
+      "village": "Wates",
+      "source_type": "OFFICIAL_WFS_LICENSE_NOT_SPECIFIED",
+      "historical_comparator_blob_sha": "b8ed86a75d52345ece71d993c0845afd80ea600d",
+      "official_feature_id": "administrasi_ar_5k.7",
+      "crs": "EPSG:4326",
+      "metric_crs": "EPSG:32748",
+      "valid": true,
+      "empty": false,
+      "geometry_type": "MultiPolygon",
+      "area_km2": 0.8371,
+      "bbox_lonlat": [
+        107.6083359,
+        -6.9620013,
+        107.6219323,
+        -6.9527561
+      ],
+      "centroid_lonlat": [
+        107.6163142,
+        -6.9578987
+      ],
+      "point_on_surface_lonlat": [
+        107.6175124,
+        -6.9573827
+      ],
+      "historical_comparator_area_km2": 0.7047,
+      "official_boundary_status": "WFS_VERIFICATION_TECHNICAL_2025"
     }
   ],
   "pairwise_findings": [
     {
-      "a": "PSL",
-      "b": "ANC",
-      "shared_boundary_m": 2616.2,
+      "a": "ANC",
+      "b": "BLG",
+      "shared_boundary_m": 71.6,
       "overlap_m2": 0.0
     },
     {
-      "a": "PSL",
-      "b": "CIS",
-      "shared_boundary_m": 1107.8,
+      "a": "ANC",
+      "b": "CTA",
+      "shared_boundary_m": 307.4,
       "overlap_m2": 0.0
     },
     {
-      "a": "PSL",
-      "b": "BUR",
-      "shared_boundary_m": 744.8,
-      "overlap_m2": 0.0
-    },
-    {
-      "a": "PSL",
-      "b": "CIJ",
-      "shared_boundary_m": 1486.8,
-      "overlap_m2": 0.0
-    },
-    {
-      "a": "PSL",
-      "b": "WAT",
-      "shared_boundary_m": 1043.2,
-      "overlap_m2": 0.0
-    },
-    {
-      "a": "PSL",
-      "b": "MGR",
-      "shared_boundary_m": 1109.8,
-      "overlap_m2": 0.0
-    },
-    {
-      "a": "PSL",
-      "b": "BAT",
-      "shared_boundary_m": 332.7,
+      "a": "ANC",
+      "b": "CGR",
+      "shared_boundary_m": 1296.4,
       "overlap_m2": 0.0
     },
     {
       "a": "ANC",
       "b": "CIS",
-      "shared_boundary_m": 679.2,
+      "shared_boundary_m": 679.0,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "ANC",
+      "b": "PSL",
+      "shared_boundary_m": 2105.2,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "ANC",
+      "b": "BUR",
+      "shared_boundary_m": 560.2,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "BLG",
+      "b": "CTA",
+      "shared_boundary_m": 315.1,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "BLG",
+      "b": "PNG",
+      "shared_boundary_m": 1126.8,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "BLG",
+      "b": "CKW",
+      "shared_boundary_m": 1572.1,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "CTA",
+      "b": "CGR",
+      "shared_boundary_m": 874.6,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "CTA",
+      "b": "PNG",
+      "shared_boundary_m": 1064.5,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "CGR",
+      "b": "CIS",
+      "shared_boundary_m": 833.4,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "CIS",
+      "b": "PSL",
+      "shared_boundary_m": 917.6,
       "overlap_m2": 0.0
     },
     {
       "a": "CIS",
       "b": "WAT",
-      "shared_boundary_m": 987.6,
+      "shared_boundary_m": 966.0,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "PSL",
+      "b": "BUR",
+      "shared_boundary_m": 213.5,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "PSL",
+      "b": "CIJ",
+      "shared_boundary_m": 1530.3,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "PSL",
+      "b": "BAT",
+      "shared_boundary_m": 487.2,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "PSL",
+      "b": "MGR",
+      "shared_boundary_m": 235.3,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "PSL",
+      "b": "WAT",
+      "shared_boundary_m": 818.4,
       "overlap_m2": 0.0
     },
     {
@@ -296,21 +664,93 @@
       "overlap_m2": 0.0
     },
     {
+      "a": "BUR",
+      "b": "CKW",
+      "shared_boundary_m": 381.3,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "BUR",
+      "b": "MLB",
+      "shared_boundary_m": 1745.4,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "BUR",
+      "b": "PLD",
+      "shared_boundary_m": 729.9,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "BUR",
+      "b": "TRG",
+      "shared_boundary_m": 86.8,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "CIJ",
+      "b": "TRG",
+      "shared_boundary_m": 1996.2,
+      "overlap_m2": 0.0
+    },
+    {
       "a": "CIJ",
       "b": "BAT",
       "shared_boundary_m": 1295.8,
       "overlap_m2": 0.0
     },
     {
-      "a": "WAT",
+      "a": "CKW",
+      "b": "PLD",
+      "shared_boundary_m": 1061.7,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "LGS",
+      "b": "MLB",
+      "shared_boundary_m": 824.8,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "LGS",
+      "b": "TRG",
+      "shared_boundary_m": 1466.2,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "MLB",
+      "b": "TRG",
+      "shared_boundary_m": 480.0,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "TRG",
+      "b": "BAT",
+      "shared_boundary_m": 302.6,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "BAT",
+      "b": "KJG",
+      "shared_boundary_m": 818.0,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "BAT",
       "b": "MGR",
-      "shared_boundary_m": 656.6,
+      "shared_boundary_m": 2033.2,
+      "overlap_m2": 0.0
+    },
+    {
+      "a": "KJG",
+      "b": "MGR",
+      "shared_boundary_m": 762.5,
       "overlap_m2": 0.0
     },
     {
       "a": "MGR",
-      "b": "BAT",
-      "shared_boundary_m": 2112.1,
+      "b": "WAT",
+      "shared_boundary_m": 1429.8,
       "overlap_m2": 0.0
     }
   ],
@@ -320,9 +760,10 @@
     "valid": true,
     "polygon_count": 1,
     "area_km2": 1.0366,
-    "historical_area_km2": 1.0387,
-    "intersection_km2": 1.0321,
-    "symmetric_difference_km2": 0.0111,
+    "comparison_area_km2": 0.8286,
+    "comparison_source": "OFFICIAL_WFS",
+    "intersection_km2": 0.788,
+    "symmetric_difference_km2": 0.2891,
     "bbox_lonlat": [
       107.6130493,
       -6.9584165,

@@ -5,6 +5,8 @@ Keputusan pemilik 29 November 2026. Atlas ini rancangan peta untuk pengembangan 
 ## Mandat penelitian aktif
 Baca [Geographic Scale Work Order](WORLD_GEOGRAPHIC_SCALE_WORK_ORDER.md) sebelum bekerja. Google Maps/Earth sebagai pembanding visual yang sah; data GIS berlisensi untuk komputasi dan penyimpanan. Scope aktif seluruh 18 kelurahan Regol, Bandung Kidul dan Lengkong dalam satu atlas global; 8 kelurahan/52 slot/72 edge di bawah adalah baseline V1 yang tidak diubah. Evaluasi seluruh kandidat tambahan, skala global dan konflik luas; hasil provisional sampai bukti cukup. Tidak membuat desain visual atau mengubah runtime. Keputusan terbaru ini mengatasi instruksi atlas historis yang bertentangan.
 
+Hasil penelitian tiga kecamatan dan tiga skenario skala global ada di [review terbaru](world-geography/WORLD_ATLAS_THREE_DISTRICTS_REVIEW.md) dan [registry kandidat](world-geography/world-atlas-three-districts-candidate.json). Jumlah kandidat pada masing-masing skenario bukan keputusan jumlah kotak final; atlas V1 di bawah tetap baseline yang tidak diubah.
+
 ## Geography First
 - Identitas administratif mengikuti bukti peta asli: batas resmi Pemkot/BIG dan koordinat lokasi referensi, kemudian adjacency, sungai, jalan, landmark. Peta game adaptasi bukan 1:1. Dataset historis hanya pembanding; jangan distribusikan polygon mentah tanpa lisensi.
 - Slot global abstrak bukan koordinat bumi; belum ada transform geografis global. Posisi dan nama arah/toponim wajib ditinjau setelah overlay. Referensi landmark belum berarti objek ada atau lokasi final. Lima koordinat sekolah berasal dari analisis sebelumnya, perlu validasi ulang terhadap catatan resmi dan transform; sumber tepat belum lengkap. BPS vs polygon Wates belum direkonsiliasi.

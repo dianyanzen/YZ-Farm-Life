@@ -1,18 +1,32 @@
-# World Atlas Geographic Validation Report
+# World Atlas Geographic Validation Report — 18 villages
 
-Run 29 November 2026. Perintah: `python docs/game-dev/world-geography/audit.py` dan `python docs/game-dev/world-geography/validate.py`.
+Run 29 November 2026. Commands:
 
-| Pemeriksaan | Hasil | Batas bukti |
+```text
+python docs/game-dev/world-geography/three_districts.py
+python docs/game-dev/world-geography/audit.py
+python docs/game-dev/world-geography/enrich_candidate.py
+python docs/game-dev/world-geography/validate.py
+python docs/game-dev/world-geography/report_three_districts.py
+```
+
+The scripts downloaded Bandung Geodata WFS (151 polygon features; 18 selected) and OSM API map tiles into an external temp cache. Official WFS checksum and OSM tile checksums are in `world-geography-source-manifest.json`. Only derived data is committed for official polygons because the dataset license is not specified; OSM-derived data is attributed to © OpenStreetMap contributors, ODbL 1.0.
+
+| Check | Result | Limit |
 |---|---:|---|
-| Polygon historis diperiksa | 8 valid / 8 | Bukan batas resmi |
-| Jalan dengan geometri OSM | 2544 way | Cakupan OSM, bukan seluruh jalan nyata |
-| Aliran dengan geometri OSM | 75 way | Arah aliran belum dibuktikan |
-| Way jalan bertag jembatan | 71 | 46 berpotongan dengan air OSM; 0 verifikasi resmi/lapangan |
-| POI publik bernama | 178 | Titik OSM, belum verifikasi resmi |
-| Slot dievaluasi | 52 / 52 | 0 footprint slot tergeoreferensi |
-| Edge dievaluasi | 72 / 72 | 0 edge geografis terverifikasi |
-| Keterjangkauan graf hipotetis | 52 / 52 | Bukan QA runtime/geografi |
+| Official WFS village polygons | 18/18 valid | Technical verification remark 2025; license unspecified |
+| Shared-boundary pairs | 35 | Among 18 selected villages |
+| Pairwise polygon overlaps >1 m² | 0 | External district seams not audited |
+| OSM road geometries | 5189 ways | Not a complete real-world road inventory |
+| OSM water geometries | 174 ways | Flow direction not independently proved |
+| OSM bridge-tagged road ways | 111 | 80 intersect OSM water geometry; not field verification |
+| Named OSM public POI nodes | 664 | Source points, not official facility certification |
+| OSM landuse polygons | 725 | Partial coverage |
+| V1 slots and edges reviewed | 52/52 and 72/72 | 0 slot edges geographically certified |
+| Global candidate scenarios | 392/727, 176/315, 102/176 cells/edges | Sensitivity cases, no final count |
+| Connected candidate components | 1 in each scenario | Graph only, no access claim |
+| Playable scenes | 4 Pasirluyu in each scenario | All other cells reserved |
 
-**PASS:** integritas statis atlas, geometri OSM yang dapat diparse dan valid, 8 polygon pembanding valid. **PARTIAL:** overlay regional, jaringan jalan/air, kandidat jembatan dan landmark. **BLOCKED:** validasi batas resmi, konflik Wates, arah aliran, pemetaan slot global, penyeberangan resmi. **NOT RUN:** QA runtime (tidak ada perubahan runtime).
+**PASS:** 18 official polygon features retrieved and parsed; codes matched historical administrative records; EPSG:32748 area and shared-boundary calculations; static V1 and candidate graph invariants; actual OSM geometry parsing and overlay. **PARTIAL:** village road, water, landuse, bridge and landmark evidence; Google Maps/Earth overview visual comparison. **BLOCKED:** final cell count and geographic alignment to four game scene footprints, Wates BPS conflict, hydrologic flow direction, and individual road/bridge access verification. **NOT RUN:** runtime QA, excluded by planning-only scope.
 
-Kesimpulan `audit.py` dapat direproduksi dari URL manifest dan snapshot cache lokal. JSON hasil dan kode analisis disimpan di folder ini. Tidak ada raw polygon historis atau raw OSM XML di repo. Data OSM yang diturunkan dalam JSON memakai atribusi © OpenStreetMap contributors dan ODbL 1.0. Status keseluruhan pekerjaan: **PARTIAL**.
+The [three-district review](WORLD_ATLAS_THREE_DISTRICTS_REVIEW.md) records measured conflicts, scenario comparison and decision limits. Work order status remains **PARTIAL**. No candidate atlas is approved or merged.

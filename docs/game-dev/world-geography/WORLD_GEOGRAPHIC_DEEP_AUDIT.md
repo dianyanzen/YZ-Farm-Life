@@ -1,6 +1,6 @@
 # World Geographic Deep Audit — 29 November 2026
 
-**Status: PARTIAL.** Penelitian ini hanya referensi perencanaan. Delapan kelurahan kandidat diperiksa menggunakan polygon historis dan geometri OpenStreetMap (OSM). Belum ada polygon resmi Pemkot/BIG yang berhasil diunduh dan diverifikasi. Empat scene Pasirluyu dan seluruh runtime tetap utuh.
+**Arsip audit awal delapan kelurahan; status PARTIAL.** Temuan awal di bawah menggunakan polygon historis dan OSM. Setelah audit ini, sumber resmi Bandung Geodata WFS berhasil diperoleh untuk seluruh 18 kelurahan. Untuk angka dan keputusan terkini, gunakan [Grand World Atlas Three Districts Review](WORLD_ATLAS_THREE_DISTRICTS_REVIEW.md), [registry kandidat](world-atlas-three-districts-candidate.json), dan [laporan validasi terbaru](WORLD_ATLAS_GEO_VALIDATION_REPORT.md). Temuan lama seperti “batas resmi belum tersedia” tidak lagi berlaku. Empat scene Pasirluyu dan runtime tetap utuh.
 
 ## Metode yang dapat diulang
 

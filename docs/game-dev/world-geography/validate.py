@@ -32,7 +32,7 @@ while queue:
 assert visited == ids
 assert sum(s["play_status"] == "EXISTING_PLAYABLE" for s in slots) == 4
 boundaries = read(HERE / "world-village-boundary-reference.json")["villages"]
-assert len(boundaries) == 8 and all(x["valid"] and x["metric_crs"] == "EPSG:32748" for x in boundaries)
+assert len(boundaries) == 18 and all(x["valid"] and x["metric_crs"] == "EPSG:32748" for x in boundaries)
 roads = read(HERE / "world-road-network-reference.json")["roads"]
 water = read(HERE / "world-hydrography-reference.json")["waterways"]
 bridges = read(HERE / "world-bridge-reference.json")["bridges"]
@@ -42,7 +42,42 @@ assert len({x["source_id"] for x in roads}) == len(roads)
 assert len({x["source_id"] for x in water}) == len(water)
 assert len(read(HERE / "world-atlas-slot-mapping-review.json")["slots"]) == 52
 assert len(read(HERE / "world-atlas-connectivity-review.json")["connections"]) == 72
+candidate = read(HERE / "world-atlas-three-districts-candidate.json")
+assert len(candidate["villages"]) == 18
+assert len({v["administrative_code_official"] for v in candidate["villages"]}) == 18
+assert all(v["valid"] for v in candidate["villages"])
+for scenario in candidate["scenarios"]:
+    cells, candidate_edges = scenario["cells"], scenario["edges"]
+    assert len(cells) == len({c["candidate_id"] for c in cells}) == len({(c["col"], c["row"]) for c in cells})
+    assert {c["village_prefix"] for c in cells} == {v["prefix"] for v in candidate["villages"]}
+    assert scenario["components"] == [len(cells)] and not scenario["core_scene_conflicts"]
+    candidate_by_id = {c["candidate_id"]: c for c in cells}
+    candidate_graph = {key: set() for key in candidate_by_id}
+    candidate_pairs = set()
+    for edge in candidate_edges:
+        left, right = edge["from"], edge["to"]
+        assert left in candidate_by_id and right in candidate_by_id and left != right
+        assert abs(candidate_by_id[left]["col"] - candidate_by_id[right]["col"]) + abs(candidate_by_id[left]["row"] - candidate_by_id[right]["row"]) == 1
+        pair = frozenset((left, right))
+        assert pair not in candidate_pairs
+        candidate_pairs.add(pair)
+        candidate_graph[left].add(right); candidate_graph[right].add(left)
+    candidate_seen = {next(iter(candidate_by_id))}; pending = list(candidate_seen)
+    while pending:
+        for neighbor in candidate_graph[pending.pop()] - candidate_seen:
+            candidate_seen.add(neighbor); pending.append(neighbor)
+    assert len(candidate_seen) == len(cells)
+    assert sum(c["play_status"] == "EXISTING_PLAYABLE" for c in cells) == 4
+    assert all(c["play_status"] == "RESERVED_NON_PLAYABLE" and c["content_status"] == "EMPTY" for c in cells if not c["existing_v1_slot_id"])
+    road_ids = {r["source_id"] for r in roads}
+    water_ids = {w["source_id"] for w in water}
+    for cell in cells:
+        assert all(r["source_id"] in road_ids for r in cell["road_evidence"])
+        assert all(w["source_id"] in water_ids for w in cell["water_evidence"])
+    assert all(e["bidirectional"] and e["river_crossing_status"] in ("UNVERIFIED", "REQUIRES_BRIDGE_REVIEW")
+               and e["access_status"] == "UNVERIFIED_EVEN_IF_COMMON_WAY" for e in candidate_edges)
 print(json.dumps({"result": "PASS_STATIC_AND_OSM_GEOMETRY", "slots": len(slots), "reachable": len(visited),
-                  "edges": len(edges), "historical_polygons": len(boundaries), "roads": len(roads),
+                  "edges": len(edges), "official_wfs_polygons": len(boundaries), "roads": len(roads),
                   "waterways": len(water), "osm_bridge_tagged": len(bridges),
-                  "osm_bridge_water_crossings": sum(bool(x["osm_water_crossings"]) for x in bridges)}, indent=2))
+                  "osm_bridge_water_crossings": sum(bool(x["osm_water_crossings"]) for x in bridges),
+                  "candidate_scenarios": [(s["cells_count"], s["edges_count"]) for s in candidate["scenarios"]]}, indent=2))
