@@ -1,5 +1,9 @@
 # Public World Map — /maps
 
+**Mandat aktif terbaru — Unified Bandung World Atlas V2 (29 November 2026):** ikuti [work order](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md). Desain 295 kotak ditolak sebagai final; satu daratan tanpa lubang, proporsional terhadap luas BPS, bentuk/adjacency peta asli sebagai acuan. 52 slot/72 edge V1 dan empat scene playable tetap. Target kasar 1.142–1.150, bukan angka wajib. Sungai masuk Kebun dari utara, bukan Gang. Review HTML pemilik sebelum merge/release; semua gate tetap berlaku.
+
+**Isi setelah ini bersifat historis bila bertentangan dengan mandat V2.**
+
 Keputusan pemilik 29 November 2026. Halaman mandiri publik di origin game existing, target yang diminta https://yanzen-fl.vercel.app/maps. Login tidak diperlukan; gameplay tetap mengikuti login existing. Peta bernuansa visual YZ Farm Life: hijau, krem, gold, sungai biru, nyaman dibaca desktop/mobile. Tampilkan empat zona Pasirluyu sebagai Tersedia; seluruh rencana zona lain berbingkai putus-putus; tulisan Coming Soon hanya muncul pada hover, fokus keyboard atau tap mobile, tidak permanen (tanpa tanggal rilis atau akses palsu). Rencana bisa berubah. Peta merupakan adaptasi fiksi, bukan peta navigasi Bandung.
 
 ## Kontrak

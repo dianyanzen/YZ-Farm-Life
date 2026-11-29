@@ -1,5 +1,9 @@
 # World Geographic Scale Work Order
 
+**Mandat aktif terbaru — Unified Bandung World Atlas V2 (29 November 2026):** ikuti [work order](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md). Desain 295 kotak ditolak sebagai final; satu daratan tanpa lubang, proporsional terhadap luas BPS, bentuk/adjacency peta asli sebagai acuan. 52 slot/72 edge V1 dan empat scene playable tetap. Target kasar 1.142–1.150, bukan angka wajib. Sungai masuk Kebun dari utara, bukan Gang. Review HTML pemilik sebelum merge/release; semua gate tetap berlaku.
+
+**Isi setelah ini bersifat historis bila bertentangan dengan mandat V2.**
+
 **SUPERSEDED FOR EXECUTION:** mandat aktif terbaru adalah [CITYWIDE Game Logic First](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md) dan [policy](world-atlas-scale-policy.json). Instruksi berikut adalah arsip riset tiga kecamatan, tidak lagi gate pelaksanaan. Geography First, scope 18, validasi GIS wajib sebelum desain, dan pilihan skenario alternatif tidak berlaku sebagai penghambat pekerjaan citywide. Pertahankan lisensi, provenance, V1, dan keamanan.
 
 # World Geographic Scale Work Order
