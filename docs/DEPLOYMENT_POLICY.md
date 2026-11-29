@@ -1,10 +1,14 @@
 # Deployment YZ Farm Life — migrasi 26 November 2026
 
+## Mandat terbaru — Server 7 HTTP internal
+
+**Mandat pemilik — Server 7 HTTP internal (29 November 2026):** origin Docker yang resmi adalah `http://10.32.73.7:3002` (game `/game`), khusus jaringan internal tepercaya. HTTPS/TLS pada Server 7 bukan persyaratan release; jangan meminta pemilik menyediakan sertifikat, CA, domain atau reverse proxy HTTPS. Vercel tetap HTTPS dengan validasi TLS normal. Verifikasi Server 7 dengan HTTP pada origin persis tersebut, tanpa redirect, cocokkan SHA/roster dan uji gameplay/login/save sesuai gate yang berlaku. HTTP tidak mengenkripsi trafik; jangan membuka origin ini ke internet atau melemahkan kontrol auth, cookie, RLS, origin maupun validasi TLS Vercel. Gunakan akun QA non-produksi pada jaringan tepercaya; laporkan kegagalan autentikasi/secure-context yang nyata, bukan memaksa HTTPS. Semua gate aset dan QA lain tetap wajib.
+
 ## Mandat terbaru — release satu perintah (29 November 2026)
 
 **MANDAT PEMILIK TERBARU — ONE COMMAND, END-TO-END RELEASE (29 November 2026).** Untuk perintah implementasi yang meminta penyelesaian seluruh tahap atau sampai deployment, satu perintah merupakan otorisasi seluruh siklus dalam scope tersebut: analisis → desain → produksi → implementasi → test → fix/retest → review → commit/push → integrasi main → QA release SHA final → deploy Vercel dan Docker Server 7 → verifikasi → dokumentasi. Tidak perlu meminta perintah atau konfirmasi rutin lagi di setiap tahap. Mandat ini juga berlaku untuk work order Asset Remediation & Runtime Stabilization / Issue #5 saat dijalankan. Baca `docs/game-dev/END_TO_END_RELEASE_WORK_ORDER.md` dan `docs/DEPLOYMENT_POLICY.md`. Ini menggantikan pembatas historis “no deployment” untuk work order aset yang secara eksplisit diperintahkan sampai deployment, **bukan** larangan aktivasi wilayah baru, perintah planning-only, atau gate kualitas. Audit/analisis saja tetap read-only; perubahan docs-only tetap [skip vercel]. Otorisasi release bersyarat tidak membatalkan approval wajib, branch protection, akses dan keselamatan data. Jangan berhenti pada laporan atau meminta izin rutin bila langkah berikutnya sudah diotorisasi; lanjutkan semua langkah yang dapat dilakukan, termasuk diagnosis dan perbaikan kegagalan QA. Hanya eskalasi blocker nyata yang tidak bisa diselesaikan dengan akses dan izin yang ada; jangan memalsukan hasil atau bypass gate.
 
-Perintah end-to-end mencakup merge dan aktivasi kedua target game yang telah diverifikasi, tanpa konfirmasi rutin tambahan. Jalankan gate sebelum integrasi; validasi SHA final main sebelum staging dan promosi. Jika SHA berubah akibat merge, tes ulang SHA final. Vercel harus menggunakan project ID yang tercantum di bawah, verifikasi kepemilikan alias `yanzen-fl.vercel.app` dan alias staging aktual; Server 7 verifikasi origin dan protokol aktual (jangan mengasumsikan HTTP/HTTPS atau bypass TLS). Jangan alihkan trafik bila kandidat pasangan belum lolos. Jika salah satu aktivasi gagal, rollback pasangan ke rilis sebelumnya bila diperlukan. Tidak mengubah konfigurasi akses, protection, DB, kredensial, atau target tanpa otorisasi yang sesuai. Bukti release hanya setelah kedua live SHA dan smoke/login/save lulus.
+Perintah end-to-end mencakup merge dan aktivasi kedua target game yang telah diverifikasi, tanpa konfirmasi rutin tambahan. Jalankan gate sebelum integrasi; validasi SHA final main sebelum staging dan promosi. Jika SHA berubah akibat merge, tes ulang SHA final. Vercel harus menggunakan project ID yang tercantum di bawah, verifikasi kepemilikan alias `yanzen-fl.vercel.app` dan alias staging aktual; Server 7 verifikasi origin HTTP internal yang ditetapkan pemilik (`http://10.32.73.7:3002`). Jangan alihkan trafik bila kandidat pasangan belum lolos. Jika salah satu aktivasi gagal, rollback pasangan ke rilis sebelumnya bila diperlukan. Tidak mengubah konfigurasi akses, protection, DB, kredensial, atau target tanpa otorisasi yang sesuai. Bukti release hanya setelah kedua live SHA dan smoke/login/save lulus.
 
 **Aktif untuk repository baru, status kandidat.** Repository pertanian dianyanzen/Yanzen-E-Farmer dihibernasikan, tidak dihapus. Repository game dianyanzen/YZ-Farm-Life privat. 76 branch identik saat migrasi. Main historis belum diubah. Branch migration/game-only-20261126 untuk QA pemisahan dari baseline 982fb5d; kandidat visual qa/merchant-visual-20261126 harus diintegrasikan setelah perbaikan QA.
 
@@ -46,18 +50,18 @@ Gunakan SHA penuh dari checkout bersih yang sama untuk kedua target. Jalankan ga
 Uji roster, login dan save pada kedua kandidat sebelum mengalihkan trafik. Setelah aktivasi, jalankan pemeriksaan di kedua URL:
 
 ```sh
-node scripts/deploy/verify-mirrored-release.mjs <sha-penuh> https://yanzen-e-farmer-staging.vercel.app/game https://10.32.73.7:3002/game
+node scripts/deploy/verify-mirrored-release.mjs <sha-penuh> https://yanzen-e-farmer-staging.vercel.app/game http://10.32.73.7:3002/game
 ```
 
 Pemeriksaan gagal jika salah satu target tidak melaporkan SHA yang diminta atau roster 248 belum siap. Jika hanya satu target berhasil beralih, gunakan paket atau deployment sebelumnya pada target tersebut. Verifikasi login dan save secara terpisah dengan akun QA.
 
-Jalankan pemeriksaan dari mesin atau runner yang bisa mengakses kedua target dan mempercayai CA Server 7. Jika URL memakai alamat IP, sertifikat TLS harus mencantumkan IP tersebut sebagai Subject Alternative Name.
+Jalankan pemeriksaan dari mesin atau runner pada jaringan internal tepercaya yang dapat mengakses kedua target. Server 7 memakai HTTP pada origin tetap; Vercel tetap memvalidasi sertifikat TLS secara normal.
 
 Saat menjalankan Docker di balik port mapping atau reverse proxy, set `YZ_GAME_PUBLIC_ORIGIN` ke origin yang persis dibuka pemain, termasuk protokol dan port, tanpa path atau slash terakhir. Save dan reset memeriksa origin tersebut sebelum memproses perubahan.
 
 ## Pemulihan kata sandi
 
-Tambahkan `https://yanzen-e-farmer-staging.vercel.app/login?mode=recovery` ke Redirect URLs di Supabase Auth. Tambahkan URL Server 7 setelah alamat HTTPS final bisa diakses pemain. Template Reset Password harus memakai tautan konfirmasi Supabase yang meneruskan redirect tersebut. Untuk penggunaan pemain umum, siapkan pengiriman email melalui SMTP dan uji dengan akun QA. Pemain membuka tautan di browser yang dipakai untuk memintanya karena alur PKCE memerlukan verifier yang tersimpan di browser itu.
+Tambahkan `https://yanzen-e-farmer-staging.vercel.app/login?mode=recovery` ke Redirect URLs di Supabase Auth. Untuk Server 7, gunakan origin HTTP internal yang ditetapkan pemilik; verifikasi dukungan redirect dari konfigurasi Auth yang berlaku sebelum perubahan apa pun. Jangan mengubah konfigurasi Auth tanpa otorisasi. Template Reset Password harus memakai tautan konfirmasi Supabase yang meneruskan redirect tersebut. Untuk penggunaan pemain umum, siapkan pengiriman email melalui SMTP dan uji dengan akun QA. Pemain membuka tautan di browser yang dipakai untuk memintanya karena alur PKCE memerlukan verifier yang tersimpan di browser itu.
 
 Sebelum promosi, pastikan domain pertanian tidak terpasang pada deployment staging dan cegah integrasi Git lama mengambil alih domain staging pada push berikutnya. Promosikan kandidat Vercel yang sudah diuji, aktifkan paket yang sama di Server 7, lalu cocokkan SHA keduanya.
 
