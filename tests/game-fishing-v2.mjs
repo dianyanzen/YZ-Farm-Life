@@ -6,9 +6,9 @@ import ts from "typescript";
 function loadTypescript(path){
  const compiled=ts.transpileModule(readFileSync(path,"utf8"),{
    compilerOptions:{esModuleInterop:true,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
- const module={exports:{}};
- vm.runInNewContext(compiled,{exports:module.exports,module,require:createRequire(new URL("../"+path,import.meta.url))});
- return module.exports;
+ const testModule = { exports: {} };
+ vm.runInNewContext(compiled,{exports:testModule.exports,module: testModule, require:createRequire(new URL("../"+path,import.meta.url))});
+ return testModule.exports;
 }
 const {facing,newGame,safeLoad,fishingWaterAt,newFishingInventory,castRod,finishFishingAttempt}=
  loadTypescript("src/lib/game/model.ts");

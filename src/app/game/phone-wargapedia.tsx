@@ -28,7 +28,6 @@ export default function PhoneWargapedia({selectedId,onSelect,game,residents}:{
  const [page,setPage]=useState(0);
  const [profile,setProfile]=useState<Dossier|null>(null);
  const [error,setError]=useState("");
- const [loading,setLoading]=useState(false);
 
  useEffect(()=>{
   const controller=new AbortController();
@@ -46,19 +45,18 @@ export default function PhoneWargapedia({selectedId,onSelect,game,residents}:{
 
  const safeSelected=Boolean(selectedId&&catalog?.characters.some(person=>person.id===selectedId));
  useEffect(()=>{
-  if(!selectedId||!safeSelected){setProfile(null);setLoading(false);return;}
+  if(!selectedId||!safeSelected)return;
   const controller=new AbortController();
-  setError("");setProfile(null);setLoading(true);
   fetch("/game/data/npc/"+encodeURIComponent(selectedId)+".json",{signal:controller.signal,cache:"force-cache"})
    .then(response=>{if(!response.ok)throw new Error("dossier");return response.json() as Promise<Dossier>;})
    .then(data=>{
     if(data.id!==selectedId||data.characterClass!=="canonical-public-fictional-draft"||data.approval!=="draft"||
        WARGAPEDIA_CATEGORIES.some(([key])=>!data.sections||!data.sections[key]))
       throw new Error("invalid public dossier");
-    if(!controller.signal.aborted){setProfile(data);setLoading(false);}
+    if(!controller.signal.aborted)setProfile(data);
    })
    .catch(()=>{if(!controller.signal.aborted){
-    setError("Catatan warga ini belum bisa dibuka. Coba lagi sebentar.");setLoading(false);
+    setError("Catatan warga ini belum bisa dibuka. Coba lagi sebentar.");
    }});
   return()=>controller.abort();
  },[selectedId,safeSelected]);
@@ -75,7 +73,9 @@ export default function PhoneWargapedia({selectedId,onSelect,game,residents}:{
  },[catalog,query]);
  const pages=Math.max(1,Math.ceil(results.length/PAGE_SIZE));
  const currentPage=Math.min(page,pages-1);
- const backToList=()=>{setError("");onSelect(null);};
+ const selectResident=(id:string|null)=>{setError("");setProfile(null);onSelect(id);};
+ const backToList=()=>selectResident(null);
+ const loading=Boolean(selectedId&&safeSelected&&!error&&profile?.id!==selectedId);
 
  // Save data may only be joined to a citizen with an explicitly approved legacy link.
  const currentResident=residents.find(person=>person.id===selectedId);
@@ -136,7 +136,7 @@ export default function PhoneWargapedia({selectedId,onSelect,game,residents}:{
   {error&&<p role="alert">{error}</p>}
   <div className="yzg-wargapedia-list">
    {results.slice(currentPage*PAGE_SIZE,(currentPage+1)*PAGE_SIZE).map(person=><button
-    key={person.id} type="button" data-character-card={person.id} onClick={()=>onSelect(person.id)} aria-label={`Baca tentang ${wargaDisplayName(person.name)}`}>
+    key={person.id} type="button" data-character-card={person.id} onClick={()=>selectResident(person.id)} aria-label={`Baca tentang ${wargaDisplayName(person.name)}`}>
     <Image src={person.portraitUrl} width={49} height={49} alt="" sizes="49px" unoptimized/>
     <span><strong>{wargaDisplayName(person.name)}</strong><small>{person.occupation}</small></span>
     <span aria-hidden="true">›</span>

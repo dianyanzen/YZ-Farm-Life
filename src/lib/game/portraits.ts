@@ -16,6 +16,25 @@ export function legacyPortraitTransform(id: string, column: number) {
   return `translateX(${-offset * scale / 192 * 100}%) scale(${scale})`;
 }
 export type PortraitEmotion = (typeof PORTRAIT_EMOTIONS)[number];
+function individualA01PortraitQaEnabled() {
+  try { return process.env.NEXT_PUBLIC_YZ_QA_A01_INDIVIDUAL_PORTRAITS === "1"; }
+  catch (error) { if (error instanceof ReferenceError) return false; throw error; }
+}
+/** Candidate paths stay opt-in; callers must retain their legacy fallback on load failure. */
+export function a01IndividualExpressionPath(id: string, emotion: string, enabled = individualA01PortraitQaEnabled()) {
+  if (id !== "A01" || !enabled || !PORTRAIT_EMOTIONS.includes(emotion as PortraitEmotion)) return undefined;
+  return `/game/assets/portraits/A01/identity-v2/expressions/${emotion}.png`;
+}
+export type A01SpecialPortrait = "phone" | "profession";
+export function a01IndividualSpecialPortraitPath(variant: A01SpecialPortrait, enabled = individualA01PortraitQaEnabled()) {
+  if (!enabled) return undefined;
+  return `/game/assets/portraits/A01/identity-v2/${variant}.png`;
+}
+export function a01LegacySpecialPortraitPath(variant: A01SpecialPortrait) {
+  return variant === "profession"
+    ? "/game/assets/portraits/bandung/professions/work-A01.png"
+    : "/game/assets/portraits/bandung/phone/phone-A01.png";
+}
 export function iyanPortraitFor(emotion: PortraitEmotion, neutral: string) {
   if (emotion === "neutral") return neutral;
   const version = neutral.split("?")[1];

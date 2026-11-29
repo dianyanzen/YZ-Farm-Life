@@ -47,7 +47,7 @@ visit(APP);
 const missing=[...ROUTES].filter(p=>!candidates.includes(p));
 if(missing.length)throw new Error("Required playable route missing: "+missing.join(", "));
 const discarded=candidates.filter(p=>!ROUTES.has(p));
-const DEBUG_ROUTES=new Set(["src/app/game/canvas/page.tsx","src/app/game/phaser/page.tsx","src/app/game/encyclopedia/page.tsx","src/app/api/game/character-bible/[id]/route.ts","src/app/api/game/health/route.ts","src/app/api/game/reset/route.ts"]);
+const DEBUG_ROUTES=new Set(["src/app/game/canvas/page.tsx","src/app/game/phaser/page.tsx","src/app/game/encyclopedia/page.tsx","src/app/api/game/a01-runtime-qa/[asset]/route.ts","src/app/api/game/character-bible/[id]/route.ts","src/app/api/game/health/route.ts","src/app/api/game/reset/route.ts"]);
 const unexpected=discarded.filter(p=>!DEBUG_ROUTES.has(p));
 if(unexpected.length)throw new Error("Unexpected non-game route entries: "+unexpected.join(", "));
 if(ROUTES.size>8)throw new Error("Playtest route set is too large for Hobby quota");

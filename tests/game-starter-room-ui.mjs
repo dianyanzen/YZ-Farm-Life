@@ -11,15 +11,44 @@ import { apiFixture, loadCheckpoint } from './game-ui-api-fixture.mjs';
 
 const engine=process.env.FARM_TEST_ENGINE==='phaser'?'phaser':'canvas';
 const individualIdle = process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE === '1';
+const a01RuntimeQa = process.env.NEXT_PUBLIC_YZ_A01_RUNTIME_QA === '1';
+const servedQaAssets = new Set();
 const output = path.resolve(process.env.FARM_GAME_UI_OUTPUT || `../starter-room-ui-${engine}`);
 await mkdir(output, { recursive: true });
+const qaRenderObserver = !a01RuntimeQa ? '' : engine === 'phaser' ? `
+ import Phaser from 'phaser';
+ window.__a01Drawn=new Set();
+ for(const type of [Phaser.GameObjects.Sprite,Phaser.GameObjects.Image]){
+  const original=type.prototype.setTexture;
+  type.prototype.setTexture=function(key,...args){
+   const match=typeof key==='string'&&/^yz-activity-qa-a01-(.+)$/.exec(key);
+   if(match)window.__a01Drawn.add(match[1]);
+   if(key==='yz-activity-sit-2')window.__a01Drawn.add('legacy:sit-2');
+   return original.call(this,key,...args);
+  };
+ }
+` : `
+ window.__a01Drawn=new Set();
+ const original=CanvasRenderingContext2D.prototype.drawImage;
+ CanvasRenderingContext2D.prototype.drawImage=function(image,...args){
+  const match=image?.src?.match(/\\/api\\/game\\/a01-runtime-qa\\/([a-z0-9-]+)$/);
+  if(match)window.__a01Drawn.add(match[1]);
+  if(image?.src?.endsWith('/characters/activities/sit-2.png'))window.__a01Drawn.add('legacy:sit-2');
+  return original.call(this,image,...args);
+ };
+`;
 await build({
-  stdin: { contents: `import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client';createRoot(document.getElementById('root')).render(<Game engine="${engine}"/>);`, resolveDir: process.cwd(), loader: 'tsx' },
+  stdin: { contents: `import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client';${qaRenderObserver}
+   if (${a01RuntimeQa} && location.search === '?matrix') {
+    import('./tests/a01-render-matrix-fixture.mjs').then(m=>m.exerciseA01RenderMatrix('${engine}'))
+     .then(keys=>window.__a01Matrix={keys},error=>window.__a01Matrix={error:String(error)});
+   } else createRoot(document.getElementById('root')).render(<Game engine="${engine}"/>);`, resolveDir: process.cwd(), loader: 'tsx' },
   external: ["/game/*"],
   bundle: true, outfile: path.join(output, 'app.js'), jsx: 'automatic',
   define: {
     'process.env.NODE_ENV': '"development"',
     'process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE': JSON.stringify(individualIdle ? '1' : '0'),
+    'process.env.NEXT_PUBLIC_YZ_A01_RUNTIME_QA': JSON.stringify(a01RuntimeQa ? '1' : '0'),
   },
   plugins: [{ name: 'game-test-only-adapters', setup(b) {
     b.onResolve({ filter: /^next\/(link|image|navigation)$/ }, a => ({ path: a.path, namespace: 'test-adapter' }));
@@ -34,10 +63,13 @@ await build({
 await writeFile(path.join(output, 'index.html'), '<!doctype html><html lang="id"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"><style>body{margin:0}button{cursor:pointer;font:inherit}*{box-sizing:border-box}</style><div id="root"></div>'+apiFixture+'<script src="/app.js"></script></html>');
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  const target = url.pathname.startsWith('/game/assets/') ? path.join(process.cwd(), 'public', url.pathname) :
+  const qaAsset = a01RuntimeQa && /^\/api\/game\/a01-runtime-qa\/([a-z][a-z0-9-]{0,60})$/.exec(url.pathname)?.[1];
+  const target = qaAsset ? path.resolve('tmp/a01-runtime-qa', qaAsset + '.png') :
+    url.pathname.startsWith('/game/assets/') ? path.join(process.cwd(), 'public', url.pathname) :
     path.join(output, url.pathname === '/' ? 'index.html' : url.pathname);
   try {
     const data = await readFile(target);
+    if (qaAsset) servedQaAssets.add(qaAsset);
     res.setHeader('Content-Type', target.endsWith('.css') ? 'text/css' : target.endsWith('.js') ? 'text/javascript' : target.endsWith('.png') ? 'image/png' : target.endsWith('.svg') ? 'image/svg+xml' : 'text/html');
     res.end(data);
   } catch { res.statusCode = 404; res.end('Not found'); }
@@ -97,7 +129,18 @@ const seed=JSON.parse(JSON.stringify(model.newGame()));
 const roomAssetPaths=(await readFile('src/lib/game/yanzen-interior-art.ts','utf8'))
   .match(/locations\/yanzen\/[^"]+\.(?:png|svg)/g);
 try {
- if (process.env.FARM_TERRAIN_ONLY === '1') {
+ if (a01RuntimeQa && process.env.FARM_A01_MATRIX_ONLY === '1') {
+  for(const width of [1280,393]){
+   const page=await browser.newPage({viewport:{width,height:width===393?852:900},hasTouch:width===393});
+   await page.goto(url+'/?matrix');
+   await page.waitForFunction(()=>window.__a01Matrix,null,{timeout:30000});
+   const result=await page.evaluate(()=>window.__a01Matrix);
+   assert.equal(result.error,undefined);
+   assert.equal(new Set(result.keys).size,15);
+   console.log(engine,width,'rendered 15 groups including Sit legacy fallback:', result.keys.join(', '));
+   await page.close();
+  }
+ } else if (process.env.FARM_TERRAIN_ONLY === '1') {
   const registry = await readFile('src/lib/game/terrain-art.ts', 'utf8');
   const terrain = [...registry.matchAll(/"terrain-[^"]+": "(terrain\/[^"]+\.svg)"/g)].map(match => match[1]);
   assert.equal(terrain.length, Object.values(model.ROAD_PATHS).flat().length + 7);
@@ -188,6 +231,7 @@ try {
    await go(page,'ArrowUp');
    await go(page,'e');
    await page.getByRole('button',{name:'Tidur sampai pagi',exact:true}).click();
+   if(a01RuntimeQa)await page.waitForFunction(()=>window.__a01Drawn.has('sleep-down-2'));
    await saved(page,()=>JSON.parse(localStorage.getItem('yz-test-save')).data.day===2);
   }else{
    await go(page,'ArrowUp',4);
@@ -260,11 +304,29 @@ try {
  }
  for (const width of [1280,393]) {
   const touch=width===393;
-  const page=await browser.newPage({viewport:{width,height:touch?852:900},hasTouch:touch,reducedMotion:'reduce'});
+  const page=await browser.newPage({viewport:{width,height:touch?852:900},hasTouch:touch,
+   reducedMotion:a01RuntimeQa?'no-preference':'reduce',
+   ...(a01RuntimeQa && process.env.FARM_A01_QA_VIDEO === '1' ? {recordVideo:{dir:output,size:{width,height:touch?852:900}}} : {})});
   const {x,y}=model.INGGIT_WARUNG;
   const state={...seed,minutes:14*60,location:'field',player:{x,y:y+1,dir:'up'},phoneRead:true};
   await page.addInitScript(data=>{if(!localStorage.getItem('yz-test-save'))localStorage.setItem('yz-test-save',JSON.stringify({data}));},state);
   await start(page);
+  if(a01RuntimeQa){
+   const phone=page.getByRole('dialog',{name:'YZ Phone',exact:true});
+   const portrait=async (scope,key)=>{
+    const image=scope.locator(`img[src="/api/game/a01-runtime-qa/portrait-${key}"]`);
+    await image.waitFor({state:'visible'});
+    assert.ok(await image.evaluate(async element=>{await element.decode();return element.naturalWidth===256;}),key);
+   };
+   await page.locator('.yzg-phone-trigger').click();
+   await portrait(phone,'phone');
+   await phone.getByRole('button',{name:/Statistik/}).click();
+   await portrait(phone,'portrait-front');
+   await phone.getByRole('button',{name:'Beranda YZ Phone'}).click();
+   await phone.getByRole('button',{name:/IKD/}).click();
+   await portrait(phone,'profession');
+   await phone.getByRole('button',{name:'Tutup ponsel'}).click();
+  }
   if(engine==='phaser')await page.waitForFunction(()=>document.querySelector('.yzg-phaser-host')?.style.opacity==='1');
   await page.getByText('Bicara dengan Inggit',{exact:true}).first().waitFor();
   await page.waitForTimeout(800);
@@ -273,31 +335,55 @@ try {
   else await go(page,'e');
   const warung=page.getByRole('dialog',{name:/Inggit/});
   await warung.waitFor();
-  await warung.getByText(/Mampir dulu/).first().waitFor();
-  for(let line=0;line<5;line++){
-   const next=warung.getByRole('button',{name:'Lanjut ›',exact:true});
-   if(!await next.isVisible())break;
-   await next.click();
+  if(a01RuntimeQa){
+   const panel=warung.getByText('Ekspresi Yanzen · QA',{exact:true});
+   await panel.click();
+   const select=warung.getByLabel('Ekspresi QA Yanzen');
+   const emotions=await select.locator('option').evaluateAll(options=>options.map(option=>option.value));
+   assert.equal(emotions.length,8);
+   for(const emotion of emotions){
+    await select.selectOption(emotion);
+    const image=warung.locator(`img[src="/api/game/a01-runtime-qa/portrait-${emotion}"]`);
+    assert.ok(await image.evaluate(async element=>{await element.decode();return element.naturalWidth===256;}),emotion);
+   }
+   await panel.click();
   }
-  await warung.getByText('Menu Warung Inggit',{exact:true}).click();
+  await warung.getByText(/Mampir dulu/).first().waitFor();
+  async function openWarungMenu(){
+   const menu=warung.getByText('Menu Warung Inggit',{exact:true});
+   const advance=warung.getByRole('button',{name:/^(Lanjut ›|Tampilkan teks)$/});
+   for(let step=0;step<10&&!await menu.isVisible();step++){
+    await menu.or(advance).first().waitFor();
+    if(!await menu.isVisible())await advance.click();
+   }
+   await menu.click();
+  }
+  await openWarungMenu();
   await warung.getByRole('button',{name:/Kopi hitam/}).click();
   await saved(page,()=>{
    const state=JSON.parse(localStorage.getItem('yz-test-save')).data;
    return state.location==='field'&&state.coins===268&&state.player.dir==='down';
   });
   await page.getByText('Yanzen menikmati kopi hitam.',{exact:true}).first().waitFor();
+  if(a01RuntimeQa)await page.screenshot({path:path.join(output,'kopi-hitam-'+width+'.png')});
   await page.waitForTimeout(1500);
+  if(a01RuntimeQa){
+   const states=await page.evaluate(()=>[...window.__a01Drawn].filter(key=>key.startsWith('item-kopi-hitam-')));
+   assert.deepEqual(states,['item-kopi-hitam-full','item-kopi-hitam-partial','item-kopi-hitam-empty']);
+   await saved(page,()=>JSON.parse(localStorage.getItem('yz-test-save')).data.coins===268);
+  }
   await go(page,'ArrowUp');
   await go(page,'e');
   await warung.waitFor();
-  for(let line=0;line<5;line++){
-   const next=warung.getByRole('button',{name:'Lanjut ›',exact:true});
-   if(!await next.isVisible())break;
-   await next.click();
-  }
-  await warung.getByText('Menu Warung Inggit',{exact:true}).click();
+  await openWarungMenu();
   await warung.getByRole('button',{name:/Bala-bala/}).click();
   await saved(page,()=>JSON.parse(localStorage.getItem('yz-test-save')).data.coins===253);
+  if(a01RuntimeQa){
+   await page.waitForFunction(()=>window.__a01Drawn.has('item-bala-bala-partial'));
+   await page.reload();
+   await page.waitForFunction(() => /Siap|Tersimpan/.test(document.querySelector('.yzg-headsup')?.textContent ?? ''));
+   await saved(page,()=>JSON.parse(localStorage.getItem('yz-test-save')).data.coins===253);
+  }
   await page.close();
  }
  const poultry=await browser.newPage({viewport:{width:393,height:852},hasTouch:true,reducedMotion:'reduce'});
@@ -381,6 +467,28 @@ try {
  assert.equal(await recovery.count(),0);
  await conflict.close();
  assert.deepEqual(errors,[]);
+ if (a01RuntimeQa) {
+   const manifest = JSON.parse(await readFile('tmp/a01-runtime-qa/manifest.json', 'utf8'));
+   const required = manifest.filter(record => !record.key.startsWith('portrait-')).map(record => record.key);
+   assert.equal(required.length, 197);
+   assert.deepEqual(required.filter(key => !servedQaAssets.has(key)), []);
+   const portraits=manifest.filter(record=>record.key.startsWith('portrait-')).map(record=>record.key);
+   assert.equal(portraits.length,11);
+   assert.deepEqual(portraits.filter(key=>!servedQaAssets.has(key)),[]);
+   assert.equal(servedQaAssets.size, required.length+portraits.length);
+   console.log('PASS: 197 body/item QA PNGs served and all 11 portraits decoded through game UI');
+   if(engine==='phaser'){
+    const page=await browser.newPage();
+    await page.route('**/api/game/a01-runtime-qa/basic-down-1',route=>route.fulfill({status:404}));
+    const state={...seed,location:'field',player:{...seed.player,dir:'down'}};
+    await page.addInitScript(data=>localStorage.setItem('yz-test-save',JSON.stringify({data})),state);
+    await start(page);
+    await page.waitForFunction(()=>document.querySelector('.yzg-phaser-host')?.style.opacity==='1');
+    assert.equal(await page.evaluate(()=>window.__a01Drawn.has('basic-down-1')),false);
+    await page.close();
+    console.log('PASS: missing QA texture leaves Phaser active with legacy fallback');
+   }
+ }
  console.log('PASS: desktop/mobile room assets decode, bed sleep, shed tool transfer, exterior doors, save and layout');
  }
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }

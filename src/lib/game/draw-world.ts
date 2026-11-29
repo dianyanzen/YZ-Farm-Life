@@ -1,4 +1,5 @@
 import { yanzenSprite } from "./yanzen-sprite";
+import { npcAtomicQaFrame } from "./atomic-npc-motion";
 import { farmEffectKey } from "./farm-effect-art";
 import type { WeightPose } from "./footwork";
 import type { ActivityFrame } from "./character-activities";
@@ -216,6 +217,12 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
   }
   }
   function actor(id: keyof typeof actorRows, x: number, y: number, dir: Direction, frame: number, color: string) {
+    const key = npcAtomicQaFrame(id,dir,frame,k=>!!art.activityAssets?.[k]);
+    const individual = key ? art.activityAssets?.[key] : undefined;
+    if (individual) {
+      ctx!.drawImage(individual,Math.round(x*T)-2,Math.round(y*T)-12);
+      return;
+    }
     if (art.people) {
       const row = actorRows[id] * 4 + facingRows[dir];
       ctx!.drawImage(art.people, frame*24, row*32, 24, 32, Math.round(x*T)-2, Math.round(y*T)-12, 24, 32);
