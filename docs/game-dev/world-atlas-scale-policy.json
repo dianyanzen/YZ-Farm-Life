@@ -385,7 +385,14 @@
       "pasirluyu_scene_adaptation": "AUTHORIZED_DESIGN_RUNTIME_QA_REQUIRED",
       "preserve_grid_and_legacy_edges": true,
       "hydrology_geometry_overlay": "CURVED_OFF_CENTER_PRESERVE_TOPOLOGY_AND_LOCKED_PORTS",
-      "deploy": false
+      "deploy": false,
+      "geometry_refinement": {
+        "revision": 2,
+        "status": "CITY_SCALE_CURVE_CANDIDATE",
+        "source": "OSM_PARTIAL_GOOGLE_VISUAL_REFERENCE_ONLY",
+        "full_city_centerline": "PENDING",
+        "preserve_grid": true
+      }
     }
   }
 }
