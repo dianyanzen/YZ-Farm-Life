@@ -7,6 +7,8 @@ Baca [Geographic Scale Work Order](WORLD_GEOGRAPHIC_SCALE_WORK_ORDER.md) sebelum
 
 Hasil penelitian tiga kecamatan dan tiga skenario skala global ada di [review terbaru](world-geography/WORLD_ATLAS_THREE_DISTRICTS_REVIEW.md) dan [registry kandidat](world-geography/world-atlas-three-districts-candidate.json). Jumlah kandidat pada masing-masing skenario bukan keputusan jumlah kotak final; atlas V1 di bawah tetap baseline yang tidak diubah.
 
+**Kunci kotak pemilik:** seluruh 52 ID, koordinat, nama kandidat dan 72 koneksi V1 dipertahankan apa adanya dalam setiap skenario perluasan. Selisih dengan polygon nyata menjadi catatan adaptasi game. Rencana sepuluh kelurahan tambahan hanya menambah kandidat pada koordinat yang belum ditempati; tidak merelokasi atau mengubah kotak lama.
+
 ## Geography First
 - Identitas administratif mengikuti bukti peta asli: batas resmi Pemkot/BIG dan koordinat lokasi referensi, kemudian adjacency, sungai, jalan, landmark. Peta game adaptasi bukan 1:1. Dataset historis hanya pembanding; jangan distribusikan polygon mentah tanpa lisensi.
 - Slot global abstrak bukan koordinat bumi; belum ada transform geografis global. Posisi dan nama arah/toponim wajib ditinjau setelah overlay. Referensi landmark belum berarti objek ada atau lokasi final. Lima koordinat sekolah berasal dari analisis sebelumnya, perlu validasi ulang terhadap catatan resmi dan transform; sumber tepat belum lengkap. BPS vs polygon Wates belum direkonsiliasi.

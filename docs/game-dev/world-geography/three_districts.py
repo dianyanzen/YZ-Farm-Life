@@ -149,24 +149,54 @@ for width, height in ((300, 150), (450, 225), (600, 300)):
         v1_comparison.append({"v1_slot_id": s["id"], "v1_region": s["id"].split("-")[0],
                               "candidate_region_at_same_grid_coordinate": actual,
                               "status": "SAME_REGION" if actual == s["id"].split("-")[0] else "DIFFERENT_OR_NO_COVERAGE"})
-    # Candidate IDs are scenario-local, stable under sorted grid order. They do
-    # not rename or replace V1 IDs. Exact geographic slot identity is provisional.
-    core_by_coord = {(s["col"], s["row"]): s for s in core}
+    # Lock every V1 slot before adding candidates. Geodata may describe a
+    # different polygon at a fixed coordinate, but cannot move/rename V1.
+    v1_by_coord = {(s["col"], s["row"]): s for s in V1["slots"]}
+    for s in V1["slots"]:
+        coordinate = (s["col"], s["row"])
+        observed = by_coord.get(coordinate)
+        by_coord[coordinate] = {"col": s["col"], "row": s["row"],
+                                "village_prefix": s["id"].split("-")[0],
+                                "coverage_fraction": observed["coverage_fraction"] if observed else 0,
+                                "geographic_owner_before_lock": observed["village_prefix"] if observed else None,
+                                "locked_v1_slot_id": s["id"]}
+    cells = list(by_coord.values())
+    counts = {r["prefix"]: 0 for r in rows}
+    for c in cells:
+        counts[c["village_prefix"]] += 1
     for c in sorted(cells, key=lambda x: (x["village_prefix"], x["row"], x["col"])):
+        existing = v1_by_coord.get((c["col"], c["row"]))
+        if existing:
+            c["candidate_id"] = existing["id"]
+            c["name_candidate"] = existing["candidate_name"]
+            c["status"] = "LOCKED_EXISTING_V1"
+            c["existing_scene_id"] = existing.get("scene_id")
+            c["existing_v1_slot_id"] = existing["id"]
+            c["play_status"] = existing["play_status"]
+            c["content_status"] = existing["content_status"]
+            continue
         c["candidate_id"] = f"G{width}-{c['village_prefix']}-{c['col']:+d}-{c['row']:+d}"
         c["name_candidate"] = next(r["village"] for r in rows if r["prefix"] == c["village_prefix"]) + " / grid candidate"
         c["status"] = "PROVISIONAL_GEOMETRIC_GRID_NOT_GAME_ZONE"
-        existing = core_by_coord.get((c["col"], c["row"]))
-        c["existing_scene_id"] = existing["scene_id"] if existing else None
-        c["existing_v1_slot_id"] = existing["id"] if existing else None
-        c["play_status"] = "EXISTING_PLAYABLE" if existing else "RESERVED_NON_PLAYABLE"
-        c["content_status"] = "EXISTING_UNCHANGED" if existing else "EMPTY"
+        c["existing_scene_id"] = None
+        c["existing_v1_slot_id"] = None
+        c["play_status"] = "RESERVED_NON_PLAYABLE"
+        c["content_status"] = "EMPTY"
     game_graph = {c["candidate_id"]: set() for c in cells}
     candidate_edges = []
+    existing_pairs = set()
+    for edge in V1["road_connections"]:
+        left, right = edge["from"], edge["to"]
+        existing_pairs.add(frozenset((left, right)))
+        candidate_edges.append({"from": left, "to": right, "bidirectional": True,
+                                "status": "LOCKED_EXISTING_V1_EDGE", "v1_status": edge["status"],
+                                "river_crossing_status": "UNVERIFIED"})
+        game_graph[left].add(right)
+        game_graph[right].add(left)
     for c in cells:
         for dx, dy in ((1, 0), (0, 1)):
             n = by_coord.get((c["col"] + dx, c["row"] + dy))
-            if n:
+            if n and not (c["existing_v1_slot_id"] and n["existing_v1_slot_id"]):
                 candidate_edges.append({"from": c["candidate_id"], "to": n["candidate_id"],
                                         "bidirectional": True, "status": "GEOMETRIC_NEIGHBOR_ONLY_ACCESS_UNVERIFIED",
                                         "river_crossing_status": "UNVERIFIED"})
@@ -184,13 +214,14 @@ for width, height in ((300, 150), (450, 225), (600, 300)):
             seen.add(current); component.append(current); pending.extend(game_graph[current] - seen)
         components.append(len(component))
     scenarios.append({"scenario_id": f"GLOBAL_{width}X{height}M", "crs": "EPSG:32748",
-                      "anchor": "historical Pasirluyu polygon centroid aligned to mean center of four existing scene cells",
+                      "anchor": "official Pasirluyu polygon centroid aligned to mean center of four existing scene cells; all 52 V1 slots locked",
                       "origin_utm48s_m": [round(origin_x, 1), round(origin_y, 1)],
                       "origin_shift_from_centroid_alignment_m": [round(origin_x - base_x, 1), round(origin_y - base_y, 1)],
                       "minimum_core_owner_conflicts_found": best[0],
                       "cell_size_m": [width, height], "cell_area_km2": round(width * height / 1e6, 4),
                       "cells_count": len(cells), "edges_count": len(candidate_edges), "components": components,
                       "count_by_prefix": counts, "core_scene_conflicts": core_conflicts,
+                      "locked_v1_slot_count": 52, "locked_v1_edge_count": 72,
                       "v1_coordinate_comparison": v1_comparison,
                       "cells": cells, "edges": candidate_edges})
 

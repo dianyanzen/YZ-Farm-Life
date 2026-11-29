@@ -48,6 +48,17 @@ assert len({v["administrative_code_official"] for v in candidate["villages"]}) =
 assert all(v["valid"] for v in candidate["villages"])
 for scenario in candidate["scenarios"]:
     cells, candidate_edges = scenario["cells"], scenario["edges"]
+    assert scenario["locked_v1_slot_count"] == 52 and scenario["locked_v1_edge_count"] == 72
+    locked = {c["candidate_id"]: c for c in cells if c["existing_v1_slot_id"]}
+    assert set(locked) == ids
+    for slot in slots:
+        cell = locked[slot["id"]]
+        assert (cell["col"], cell["row"], cell["village_prefix"], cell["name_candidate"], cell["play_status"], cell["content_status"]) == (
+            slot["col"], slot["row"], slot["id"].split("-")[0], slot["candidate_name"], slot["play_status"], slot["content_status"])
+    locked_edges = {frozenset((e["from"], e["to"])): e for e in candidate_edges if e["status"] == "LOCKED_EXISTING_V1_EDGE"}
+    assert len(locked_edges) == 72
+    for edge in edges:
+        assert locked_edges[frozenset((edge["from"], edge["to"]))]["v1_status"] == edge["status"]
     assert len(cells) == len({c["candidate_id"] for c in cells}) == len({(c["col"], c["row"]) for c in cells})
     assert {c["village_prefix"] for c in cells} == {v["prefix"] for v in candidate["villages"]}
     assert scenario["components"] == [len(cells)] and not scenario["core_scene_conflicts"]

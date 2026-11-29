@@ -8,24 +8,24 @@ All 18 official polygon features were found, valid, and have matching historical
 
 | Kecamatan | Kelurahan | Official km² | Historical km² | V1 slots | Candidate cells 300×150 / 450×225 / 600×300 m | Road / water / bridge / POI / landuse references | Named road examples | Water names |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| Regol | Ancol | 0.7882 | 0.7365 | 5 | 15/7/5 | 262/3/11/9/57 | Jalan BKR, Jalan Srimolek | Ci Kapundung |
+| Regol | Ancol | 0.7882 | 0.7365 | 5 | 15/10/8 | 262/3/11/9/57 | Jalan BKR, Jalan Srimolek | Ci Kapundung |
 | Regol | Balonggede | 0.5466 | 0.5466 | 0 | 13/7/3 | 192/7/5/115/36 | Koridor BRT Cekungan Bandung, Jalan Dewi Sartika | Saluran Cipalasari, Ci Kapundung |
 | Regol | Ciateul | 0.6399 | 0.6399 | 0 | 17/7/5 | 267/4/6/31/43 | Jalan Otto Iskandardinata, Jalan Mohammad Toha | Saluran Cipalasari, Saluran Air PLN Sakudal |
-| Regol | Cigereleng | 0.7671 | 0.7658 | 0 | 20/10/4 | 298/38/3/19/12 | Jalan BKR, Jalan Mochammad Ramdhan | Saluran Cipalasari |
-| Regol | Ciseureuh | 0.6524 | 0.6340 | 5 | 18/10/4 | 346/33/5/14/22 | Jalan Mohammad Toha, Jalan Soekarno-Hatta | Saluran Cipalasari |
-| Regol | Pasirluyu | 0.8286 | 1.0387 | 4 | 24/9/5 | 307/8/13/7/29 | Jalan Soekarno-Hatta, Jalan Batumas I | Ci Kapundung, Saluran Cipalasari |
+| Regol | Cigereleng | 0.7671 | 0.7658 | 0 | 20/8/2 | 298/38/3/19/12 | Jalan BKR, Jalan Mochammad Ramdhan | Saluran Cipalasari |
+| Regol | Ciseureuh | 0.6524 | 0.6340 | 5 | 18/7/5 | 346/33/5/14/22 | Jalan Mohammad Toha, Jalan Soekarno-Hatta | Saluran Cipalasari |
+| Regol | Pasirluyu | 0.8286 | 1.0387 | 4 | 11/4/4 | 307/8/13/7/29 | Jalan Soekarno-Hatta, Jalan Batumas I | Ci Kapundung, Saluran Cipalasari |
 | Regol | Pungkur | 0.3969 | 0.3969 | 0 | 9/4/2 | 168/27/6/20/24 | Jalan Dewi Sartika, Jalan Pangampaan | Saluran Cipalasari |
-| Lengkong | Burangrang | 0.4675 | 0.4675 | 6 | 11/4/1 | 208/2/2/45/13 | Jalan Sadakeling, Jalan Karapitan | Ci Kapundung |
-| Lengkong | Cijagra | 1.1113 | 1.1113 | 6 | 22/11/6 | 435/4/15/58/97 | Jalan Buah Batu, Jalan Soekarno-Hatta | Ci Karees, Ci Kapundung |
+| Lengkong | Burangrang | 0.4675 | 0.4675 | 6 | 17/10/7 | 208/2/2/45/13 | Jalan Sadakeling, Jalan Karapitan | Ci Kapundung |
+| Lengkong | Cijagra | 1.1113 | 1.1113 | 6 | 15/8/6 | 435/4/15/58/97 | Jalan Buah Batu, Jalan Soekarno-Hatta | Ci Karees, Ci Kapundung |
 | Lengkong | Cikawao | 0.3619 | 0.3618 | 0 | 9/2/4 | 126/2/4/30/8 | Jalan Lengkong Besar, Jalan Lengkong Dalam | Ci Kapundung |
 | Lengkong | Lingkar Selatan | 1.2554 | 1.2554 | 0 | 32/16/8 | 425/0/2/75/37 | Jalan Pelajar Pejuang 45, Jalan Jenderal Gatot Subroto | — |
 | Lengkong | Malabar | 0.6851 | 0.6850 | 0 | 16/9/6 | 229/5/3/62/58 | Jalan Burangrang, Jalan Malabar | Ci Kapundung Kolot |
 | Lengkong | Paledang | 0.3622 | 0.3622 | 0 | 9/5/3 | 147/1/2/26/13 | Jalan Lengkong Kecil, Jalan Cikawao | — |
-| Lengkong | Turangga | 1.5521 | 1.5524 | 0 | 39/15/9 | 611/8/1/94/147 | Jalan Pelajar Pejuang 45, Jalan Buah Batu | — |
-| Bandung Kidul | Batununggal | 1.8261 | 1.8246 | 10 | 45/18/11 | 589/6/12/36/68 | Jalan Buah Batu, Jalan Soekarno-Hatta | Ci Kapundung, Ci Kapundung Kolot |
-| Bandung Kidul | Kujangsari | 1.1726 | 1.1588 | 0 | 34/16/10 | 439/19/25/14/61 | Jalan Buah Batu, Simpang Susun Buah Batu | Ci Kapundung Kolot |
-| Bandung Kidul | Mengger | 1.4534 | 1.5451 | 9 | 37/17/10 | 301/15/14/9/9 | Simpang Susun Buah Batu, Jalan Batununggal Indah VIII | Saluran Cipalasari, Ci Kapundung |
-| Bandung Kidul | Wates | 0.8371 | 0.7047 | 7 | 22/9/6 | 189/14/6/0/4 | Jalan Naradireja, Jembatan Sekekuda | Saluran Cipalasari, Ci Tepus |
+| Lengkong | Turangga | 1.5521 | 1.5524 | 0 | 39/15/5 | 611/8/1/94/147 | Jalan Pelajar Pejuang 45, Jalan Buah Batu | — |
+| Bandung Kidul | Batununggal | 1.8261 | 1.8246 | 10 | 43/13/11 | 589/6/12/36/68 | Jalan Buah Batu, Jalan Soekarno-Hatta | Ci Kapundung, Ci Kapundung Kolot |
+| Bandung Kidul | Kujangsari | 1.1726 | 1.1588 | 0 | 34/16/9 | 439/19/25/14/61 | Jalan Buah Batu, Simpang Susun Buah Batu | Ci Kapundung Kolot |
+| Bandung Kidul | Mengger | 1.4534 | 1.5451 | 9 | 46/23/14 | 301/15/14/9/9 | Simpang Susun Buah Batu, Jalan Batununggal Indah VIII | Saluran Cipalasari, Ci Kapundung |
+| Bandung Kidul | Wates | 0.8371 | 0.7047 | 7 | 29/15/9 | 189/14/6/0/4 | Jalan Naradireja, Jembatan Sekekuda | Saluran Cipalasari, Ci Tepus |
 
 The counts above indicate intersecting source features, not complete real-world inventories. No water name in a row means no named OSM waterway in this extraction, not proof of a dry village. `Peternakan Wates` and other V1 concepts are fictional land use until separately approved.
 
@@ -33,15 +33,15 @@ The counts above indicate intersecting source features, not complete real-world 
 
 Grid orientation: col increases east, row increases south. For every scenario, origin `(E0,N0)` in EPSG:32748 defines cell `col,row` as `[E0+col·W,E0+(col+1)·W] × [N0-(row+1)·H,N0-row·H]`. One width/height and one origin apply to all 18 villages. The starting anchor aligns the center of four existing Pasirluyu scene cells with the **official** Pasirluyu polygon centroid; a small translation is searched to keep all four cells owned by Pasirluyu. This is a provisional calibration, not a measured registration of game pixels to Earth.
 
-| Scenario | Origin E,N (m) | Shift from centroid anchor (m) | Cells | Grid-neighbor edges | V1 coordinates with different/no polygon owner | River-adjacent edges needing bridge review | Connected components |
-|---|---|---|---:|---:|---:|---:|---:|
-| GLOBAL_300X150M | [789218.4, 9231463.9] | [180.0, -60.0] | 392 | 727 | 29/52 | 144 | 1 |
-| GLOBAL_450X225M | [788985.9, 9231501.4] | [135.0, -135.0] | 176 | 315 | 24/52 | 75 | 1 |
-| GLOBAL_600X300M | [788783.4, 9231568.9] | [120.0, -180.0] | 102 | 176 | 28/52 | 57 | 1 |
+| Scenario | Origin E,N (m) | Shift from centroid anchor (m) | Cells (52 V1 locked) | Edges (72 V1 locked) | River-adjacent edges needing bridge review | Connected components |
+|---|---|---|---:|---:|---:|---:|
+| GLOBAL_300X150M | [789218.4, 9231463.9] | [180.0, -60.0] | 392 | 715 | 143 | 1 |
+| GLOBAL_450X225M | [788985.9, 9231501.4] | [135.0, -135.0] | 179 | 307 | 76 | 1 |
+| GLOBAL_600X300M | [788783.4, 9231568.9] | [120.0, -180.0] | 111 | 179 | 56 | 1 |
 
-These are **three sensitivity scenarios**, not a choice of final slot count. The 10% cell-coverage threshold is an analysis rule, not a gameplay requirement. Smaller cells add coverage/detail but multiply candidate slots and crossings; larger cells compress several real features into one candidate. The graph test only proves cardinal grid neighbors connect; it does not prove walkable roads, bridges, or terrain. The four existing Pasirluyu positions remain at their V1 `col,row` coordinates and are the only `EXISTING_PLAYABLE` records in every scenario.
+These are **three sensitivity scenarios**, not a choice of final slot count. All 52 V1 slots retain their IDs, coordinates, names, village assignments, playable/content status, and all 72 V1 edges are copied exactly into every candidate scenario. New cells occupy only free coordinates. The 10% polygon coverage threshold applies only to those new cells. The graph test proves cardinal-neighbor connectivity, not walkable roads, bridges, or terrain. Only the four existing Pasirluyu scenes are playable.
 
-**Important WAT-01 conflict:** at its unchanged V1 coordinate `(0,2)`, all three rigid-grid scenarios assign the largest official-polygon overlap to **Pasirluyu**, not Wates. This does not change the owner's Wates candidate or the story river route; it shows that the current anchor plus an undistorted geographic grid cannot certify that administrative identity. WAT-01 remains a planning candidate requiring a calibrated game-to-Earth transform, documented compression/distortion, or an owner decision after reviewing alternatives. No runtime scene or slot is moved.
+Official-polygon ownership at some fixed V1 coordinates differs from the game atlas, including WAT-01. This is recorded solely as geographic context for a compressed fictional world. The owner's V1 boxes and story river route stay fixed; no relocation, renaming, or administrative reassignment is proposed.
 
 ## Boundary and area conflicts
 

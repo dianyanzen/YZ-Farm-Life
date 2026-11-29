@@ -23,7 +23,7 @@ The scripts downloaded Bandung Geodata WFS (151 polygon features; 18 selected) a
 | Named OSM public POI nodes | 664 | Source points, not official facility certification |
 | OSM landuse polygons | 725 | Partial coverage |
 | V1 slots and edges reviewed | 52/52 and 72/72 | 0 slot edges geographically certified |
-| Global candidate scenarios | 392/727, 176/315, 102/176 cells/edges | Sensitivity cases, no final count |
+| Global candidate scenarios | 392/715, 179/307, 111/179 cells/edges | Each includes 52 unchanged V1 cells and 72 unchanged V1 edges; no final count |
 | Connected candidate components | 1 in each scenario | Graph only, no access claim |
 | Playable scenes | 4 Pasirluyu in each scenario | All other cells reserved |
 
