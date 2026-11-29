@@ -5,10 +5,14 @@ if (!/^[a-f0-9]{40}$/.test(expectedSha ?? "") || !vercelUrl || !serverUrl) {
 }
 
 async function verify(target, baseUrl) {
-  const url = new URL("/api/game/roster-health", baseUrl);
-  if (url.protocol !== "https:" || url.username || url.password) {
-    throw new Error("Use an HTTPS URL without credentials");
+  const base = new URL(baseUrl);
+  if (base.username || base.password) throw new Error("URLs must not contain credentials");
+  if (target === "Server 7") {
+    if (base.origin !== "http://10.32.73.7:3002") throw new Error("Use the approved internal Server 7 HTTP origin");
+  } else if (base.protocol !== "https:") {
+    throw new Error("Vercel requires HTTPS");
   }
+  const url = new URL("/api/game/roster-health", base);
   const response = await fetch(url, {
     redirect: "error",
     cache: "no-store",
