@@ -2,6 +2,7 @@ import type { ActivityFrame } from "./character-activities";
 import type { FieldFrame } from "./field-engine";
 import type { fishingGeometry } from "./fishing-visuals";
 import { WORLD } from "./model";
+import { a01Headings, a01QaActivity, a01RuntimeQaEnabled } from "./a01-runtime-qa";
 
 const rows = { down: 0, left: 1, right: 2, up: 3 } as const;
 function individualIdleEnabled() {
@@ -54,6 +55,35 @@ export function yanzenSprite(
   const x = Math.round(point.x * WORLD.tile);
   const y = Math.round(point.y * WORLD.tile);
   const atom = { source: "asset", x: x - 2, y: y - 12 } as const;
+  if (a01RuntimeQaEnabled()) {
+    const active = action && action.use.origin.x === state.player.x && action.use.origin.y === state.player.y ? action : undefined;
+    const activityKey = activity?.key ?? (fish ? `fish-${position.dir}-${fish.spriteFrame + 1}`
+      : active ? `${active.use.tool}-${active.use.origin.dir}-${active.frame + 1}` : undefined);
+    const selection = activityKey ? a01QaActivity(activityKey) : undefined;
+    const wide = !activityKey && (weight || pose !== null);
+    const body = selection?.body ?? (activityKey ? undefined
+      : weight ? `weight-${a01Headings[weight.row]}-${weight.column}`
+      : pose !== null ? `${running ? "run" : "walk"}-${position.dir}-${pose}`
+      : `basic-${position.dir}-1`);
+    const key = "qa-a01-" + body;
+    const item = selection?.item ? "qa-a01-" + selection.item : undefined;
+    if (body && hasIndividualFrame?.(key) && (!item || hasIndividualFrame(item))) {
+      const socket = selection?.socket;
+      const prop = item && socket ? { key: item, x: atom.x + socket[0] - 10, y: atom.y + socket[1] - 10 } : undefined;
+      if (wide) return { ...atom, key, x: x - 6 + (weight?.shiftX ?? 0), y: y - 18 + (weight?.shiftY ?? 0) };
+      if (active && !activity && !fish) {
+        const { tool, origin } = active.use;
+        const index = active.frame as 0 | 1 | 2;
+        const [handX, handY] = farmHands[tool][index];
+        if (tool !== "harvest" || index !== 0) return { ...atom, key, prop: {
+          key: `held-${tool}`, x: atom.x + (origin.dir === "left" ? 24 - handX : handX),
+          y: atom.y + handY - (origin.dir === "up" ? 2 : 0),
+          angle: (origin.dir === "left" ? -1 : 1) * (index - 1) * (tool === "hoe" ? 0.65 : 0.25),
+        } };
+      }
+      return { ...atom, key, prop };
+    }
+  }
   if (activity) {
     const prop = activity.propKey ? { key: activity.propKey, x: atom.x, y: atom.y } : undefined;
     return { ...atom, key: activity.key, prop };

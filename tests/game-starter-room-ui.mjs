@@ -11,6 +11,8 @@ import { apiFixture, loadCheckpoint } from './game-ui-api-fixture.mjs';
 
 const engine=process.env.FARM_TEST_ENGINE==='phaser'?'phaser':'canvas';
 const individualIdle = process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE === '1';
+const a01RuntimeQa = process.env.NEXT_PUBLIC_YZ_A01_RUNTIME_QA === '1';
+const servedQaAssets = new Set();
 const output = path.resolve(process.env.FARM_GAME_UI_OUTPUT || `../starter-room-ui-${engine}`);
 await mkdir(output, { recursive: true });
 await build({
@@ -20,6 +22,7 @@ await build({
   define: {
     'process.env.NODE_ENV': '"development"',
     'process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE': JSON.stringify(individualIdle ? '1' : '0'),
+    'process.env.NEXT_PUBLIC_YZ_A01_RUNTIME_QA': JSON.stringify(a01RuntimeQa ? '1' : '0'),
   },
   plugins: [{ name: 'game-test-only-adapters', setup(b) {
     b.onResolve({ filter: /^next\/(link|image|navigation)$/ }, a => ({ path: a.path, namespace: 'test-adapter' }));
@@ -34,10 +37,13 @@ await build({
 await writeFile(path.join(output, 'index.html'), '<!doctype html><html lang="id"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"><style>body{margin:0}button{cursor:pointer;font:inherit}*{box-sizing:border-box}</style><div id="root"></div>'+apiFixture+'<script src="/app.js"></script></html>');
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  const target = url.pathname.startsWith('/game/assets/') ? path.join(process.cwd(), 'public', url.pathname) :
+  const qaAsset = a01RuntimeQa && /^\/api\/game\/a01-runtime-qa\/([a-z][a-z0-9-]{0,60})$/.exec(url.pathname)?.[1];
+  const target = qaAsset ? path.resolve('tmp/a01-runtime-qa', qaAsset + '.png') :
+    url.pathname.startsWith('/game/assets/') ? path.join(process.cwd(), 'public', url.pathname) :
     path.join(output, url.pathname === '/' ? 'index.html' : url.pathname);
   try {
     const data = await readFile(target);
+    if (qaAsset) servedQaAssets.add(qaAsset);
     res.setHeader('Content-Type', target.endsWith('.css') ? 'text/css' : target.endsWith('.js') ? 'text/javascript' : target.endsWith('.png') ? 'image/png' : target.endsWith('.svg') ? 'image/svg+xml' : 'text/html');
     res.end(data);
   } catch { res.statusCode = 404; res.end('Not found'); }
@@ -260,7 +266,9 @@ try {
  }
  for (const width of [1280,393]) {
   const touch=width===393;
-  const page=await browser.newPage({viewport:{width,height:touch?852:900},hasTouch:touch,reducedMotion:'reduce'});
+  const page=await browser.newPage({viewport:{width,height:touch?852:900},hasTouch:touch,
+   reducedMotion:a01RuntimeQa?'no-preference':'reduce',
+   ...(a01RuntimeQa && process.env.FARM_A01_QA_VIDEO === '1' ? {recordVideo:{dir:output,size:{width,height:touch?852:900}}} : {})});
   const {x,y}=model.INGGIT_WARUNG;
   const state={...seed,minutes:14*60,location:'field',player:{x,y:y+1,dir:'up'},phoneRead:true};
   await page.addInitScript(data=>{if(!localStorage.getItem('yz-test-save'))localStorage.setItem('yz-test-save',JSON.stringify({data}));},state);
@@ -274,28 +282,29 @@ try {
   const warung=page.getByRole('dialog',{name:/Inggit/});
   await warung.waitFor();
   await warung.getByText(/Mampir dulu/).first().waitFor();
-  for(let line=0;line<5;line++){
-   const next=warung.getByRole('button',{name:'Lanjut ›',exact:true});
-   if(!await next.isVisible())break;
-   await next.click();
+  async function openWarungMenu(){
+   const menu=warung.getByText('Menu Warung Inggit',{exact:true});
+   const advance=warung.getByRole('button',{name:/^(Lanjut ›|Tampilkan teks)$/});
+   for(let step=0;step<10&&!await menu.isVisible();step++){
+    await menu.or(advance).first().waitFor();
+    if(!await menu.isVisible())await advance.click();
+   }
+   await menu.click();
   }
-  await warung.getByText('Menu Warung Inggit',{exact:true}).click();
+  await openWarungMenu();
   await warung.getByRole('button',{name:/Kopi hitam/}).click();
   await saved(page,()=>{
    const state=JSON.parse(localStorage.getItem('yz-test-save')).data;
    return state.location==='field'&&state.coins===268&&state.player.dir==='down';
   });
   await page.getByText('Yanzen menikmati kopi hitam.',{exact:true}).first().waitFor();
+  if(a01RuntimeQa)await page.screenshot({path:path.join(output,'kopi-hitam-'+width+'.png')});
   await page.waitForTimeout(1500);
+  if(a01RuntimeQa)await saved(page,()=>JSON.parse(localStorage.getItem('yz-test-save')).data.coins===268);
   await go(page,'ArrowUp');
   await go(page,'e');
   await warung.waitFor();
-  for(let line=0;line<5;line++){
-   const next=warung.getByRole('button',{name:'Lanjut ›',exact:true});
-   if(!await next.isVisible())break;
-   await next.click();
-  }
-  await warung.getByText('Menu Warung Inggit',{exact:true}).click();
+  await openWarungMenu();
   await warung.getByRole('button',{name:/Bala-bala/}).click();
   await saved(page,()=>JSON.parse(localStorage.getItem('yz-test-save')).data.coins===253);
   await page.close();
@@ -381,6 +390,14 @@ try {
  assert.equal(await recovery.count(),0);
  await conflict.close();
  assert.deepEqual(errors,[]);
+ if (a01RuntimeQa) {
+   const manifest = JSON.parse(await readFile('tmp/a01-runtime-qa/manifest.json', 'utf8'));
+   const required = manifest.filter(record => !record.key.startsWith('portrait-')).map(record => record.key);
+   assert.equal(required.length, 197);
+   assert.deepEqual(required.filter(key => !servedQaAssets.has(key)), []);
+   assert.equal(servedQaAssets.size, required.length);
+   console.log('PASS: both body and item QA request coverage, 197 individual PNGs');
+ }
  console.log('PASS: desktop/mobile room assets decode, bed sleep, shed tool transfer, exterior doors, save and layout');
  }
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
