@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // Public read-only atlas: no auth request, no cookie mutation. Keep all game/API checks intact.
+  if ((request.method === 'GET' || request.method === 'HEAD') && ['/maps', '/maps/', '/maps.html'].includes(pathname)) return NextResponse.next();
   if (pathname === '/login' && request.nextUrl.searchParams.get('mode') === 'recovery') {
     return NextResponse.next({ headers: { 'Cache-Control': 'private, no-store' } });
   }
