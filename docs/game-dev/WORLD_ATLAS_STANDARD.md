@@ -1,4 +1,6 @@
-# World Atlas Standard V1 — planning only
+# World Atlas Standard V1 — historical baseline
+
+**Mandat aktif:** [CITYWIDE Game Logic First](WORLD_ATLAS_CITYWIDE_WORK_ORDER.md). Scope 30 kecamatan/151 kelurahan, peta asli referensi, desain game prioritas. Seluruh isi V1 di bawah adalah arsip baseline, bukan pembatas scope atau aturan Geography First aktif. Compact 600×300 m, seed 111, V1 52/72 terkunci, 4 playable. Rilis `/maps` publik setelah QA; tidak membuka wilayah gameplay.
 
 Keputusan pemilik 29 November 2026. Atlas ini rancangan peta untuk pengembangan YZ Farm Life, bukan map runtime. Baca [registry JSON](world-atlas-v1.json) dan [Issue #7](https://github.com/dianyanzen/YZ-Farm-Life/issues/7). Nama, fungsi, jumlah dan posisi slot cadangan adalah kandidat yang dapat direvisi pemilik. Rancangan struktur peta, hubungan wilayah, koridor jalan dan sungai boleh dikembangkan sebagai dokumen perencanaan. Hanya empat scene Pasirluyu yang playable. Rancangan ini tidak mengizinkan artwork final, generate aset, isi kotak cadangan di game, perubahan gameplay, penambahan NPC, pembukaan portal, database atau deployment.
 
@@ -12,7 +14,7 @@ Hasil penelitian tiga kecamatan dan tiga skenario skala global ada di [review te
 
 **Kunci kotak pemilik:** seluruh 52 ID, koordinat, nama kandidat dan 72 koneksi V1 dipertahankan apa adanya dalam setiap skenario perluasan. Selisih dengan polygon nyata menjadi catatan adaptasi game. Rencana sepuluh kelurahan tambahan hanya menambah kandidat pada koordinat yang belum ditempati; tidak merelokasi atau mengubah kotak lama.
 
-## Geography First
+## Geography First (historical reference, superseded by Game Logic First)
 - Identitas administratif mengikuti bukti peta asli: batas resmi Pemkot/BIG dan koordinat lokasi referensi, kemudian adjacency, sungai, jalan, landmark. Peta game adaptasi bukan 1:1. Dataset historis hanya pembanding; jangan distribusikan polygon mentah tanpa lisensi.
 - Slot global abstrak bukan koordinat bumi; belum ada transform geografis global. Posisi dan nama arah/toponim wajib ditinjau setelah overlay. Referensi landmark belum berarti objek ada atau lokasi final. Lima koordinat sekolah berasal dari analisis sebelumnya, perlu validasi ulang terhadap catatan resmi dan transform; sumber tepat belum lengkap. BPS vs polygon Wates belum direkonsiliasi.
 - Pasirluyu tetap satu-satunya playable. WAT-01 di plot kiri bawah kandidat Wates, bukan Pasirluyu sesuai arahan pemilik; administratif provisional. MGR-01 di bawah bantaran, ANC-05 di utara kebun provisional. Slot Wates versi ini merevisi susunan enam slot bawah dari catatan sebelumnya satu kolom ke barat untuk menghindari benturan Mengger.
