@@ -25,11 +25,17 @@ const briefs = entries.map(item => {
   const siblings = plan.entries.filter(other => other.action === item.action && other.direction === direction && other.category === item.category);
   const phase = siblings.findIndex(other => other.assetId === item.assetId) + 1;
   const actionDescription = actions[item.action] ?? item.action;
-  const prompt = `Create exactly ONE original individual transparent PNG pixel-art sprite of Yanzen A01 v2 for ${item.assetId}. Direction: ${direction}. Animation phase ${phase} of ${siblings.length}; make this a distinct coherent pose while Yanzen ${actionDescription}. Match the attached Yanzen body master for face, swept black hair, skin, body and head proportions, cream rolled-sleeve shirt, navy pocket vest, brown cargo trousers, plain dark-brown boots, and anatomical right-shoulder-to-left-hip bag strap. Use the attached legacy frame, if supplied, only for pose and hand/tool placement; reauthor the artwork. GBA cozy farming RPG style with crisp deliberate pixel clusters. One complete character, one pose, one direction, one frame on a transparent tall 3:4 source canvas suitable for a faithful 24x32 export. No spritesheet, collage, mirroring, cutting, shared artwork, background, text, shadow, extra belt, new buttons, pockets or boot laces.`;
+  const poseAndCanvas = item.action === "sleep"
+    ? "Show the complete character lying on his side with both knees bent and both feet beside the torso; the whole body must read as resting, with no upright legs. Use a canvas that accommodates the complete compact reclining silhouette without stretching the body."
+    : "Use a transparent tall 3:4 source canvas suitable for a faithful 24x32 export.";
+  const prompt = `Create exactly ONE original individual transparent PNG pixel-art sprite of Yanzen A01 v2 for ${item.assetId}. Direction: ${direction}. Animation phase ${phase} of ${siblings.length}; make this a distinct coherent pose while Yanzen ${actionDescription}. Match the attached Yanzen body master for face, swept black hair, skin, body and head proportions, cream rolled-sleeve shirt, navy pocket vest with its existing fasteners, brown cargo trousers and belt, brown laced boots, and anatomical right-shoulder-to-left-hip bag strap. Use the attached legacy frame, if supplied, only for pose and hand/tool placement; reauthor the artwork. GBA cozy farming RPG style with crisp deliberate pixel clusters. One complete character, one pose, one direction, one frame. ${poseAndCanvas} No spritesheet, collage, mirroring, cutting, shared artwork, background, text, shadow or newly invented clothing details.`;
   return { assetId: item.assetId, category: item.category, action: item.action, direction,
     frameIndex: item.frameIndex, targetCanvasSize: item.canvasSize, footAnchor: item.footAnchor,
     references, handoffPath: `tmp/A01-${item.action}-${direction}-${item.frameIndex}.png`, prompt,
-    status: "ARTWORK_GENERATION_PENDING", blocker: "image generation HTTP 429 usage_limit_reached" };
+    status: "ARTWORK_GENERATION_PENDING",
+    blocker: item.assetId === "A01-sleep-2"
+      ? "Image Generation HTTP 429 usage_limit_reached; Adobe attempts remain upright or have upright legs"
+      : "image generation HTTP 429 usage_limit_reached" };
 });
 const itemBriefs = itemPlan.entries.filter(item => !staged.has(item.assetId)).map(item => ({
   assetId: item.assetId, itemId: item.itemId, state: item.state,

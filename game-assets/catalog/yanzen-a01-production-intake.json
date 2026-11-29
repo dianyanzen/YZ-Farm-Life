@@ -5772,13 +5772,13 @@
         12,
         30
       ],
-      "status": "VISUAL_QA_REJECTED",
+      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
       "runtimeApproved": false,
       "stagedAt": "2026-11-29T01:34:09.329Z",
-      "visualReview": {
-        "reviewer": "Codex focused visual inspection",
-        "status": "reject-for-regeneration",
-        "reason": "Adds waist belt, extra vest fasteners and boot laces absent from body master; visual fidelity failure."
+      "reviewCorrection": {
+        "reviewer": "Codex source comparison",
+        "reason": "The previous rejection cited a belt, vest fasteners and boot laces as absent from body-front.png, but all three details are visible in that master. The original candidate remains pending batch visual QA; this correction does not approve it for runtime.",
+        "supersededStatus": "VISUAL_QA_REJECTED"
       }
     },
     {
@@ -5937,13 +5937,13 @@
         12,
         30
       ],
-      "status": "VISUAL_QA_REJECTED",
+      "status": "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
       "runtimeApproved": false,
       "stagedAt": "2026-11-29T01:37:34.767Z",
-      "visualReview": {
-        "reviewer": "Codex focused visual inspection",
-        "status": "reject-for-regeneration",
-        "reason": "Adds waist belt, extra vest fasteners and boot laces absent from body master; visual fidelity failure."
+      "reviewCorrection": {
+        "reviewer": "Codex source comparison",
+        "reason": "The previous rejection cited a belt, vest fasteners and boot laces as absent from body-front.png, but all three details are visible in that master. The original candidate remains pending batch visual QA; this correction does not approve it for runtime.",
+        "supersededStatus": "VISUAL_QA_REJECTED"
       }
     },
     {
