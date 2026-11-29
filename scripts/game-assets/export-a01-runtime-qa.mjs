@@ -10,6 +10,14 @@ const [plan, items, intake, masters] = await Promise.all([
 const output = "tmp/a01-runtime-qa";
 await mkdir(output, { recursive: true });
 const records = [];
+// Source pixel density measured on standing references at each production
+// resolution. All poses in a cohort retain the same source-to-world factor.
+const standingReferenceHeight = {
+  "1086x1448": 1407, // neutral basic/down
+  "1248x1888": 1856, // standing eat/down entry pose
+  "1024x1536": 1514, // full-standing canonical body-front master, alpha > 50
+};
+const canonicalHeight = 29;
 async function exportImage(key, path, expected, size, anchor) {
   const source = await readFile(path);
   if (source.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a") throw new Error(`Expected PNG: ${path}`);
@@ -25,16 +33,23 @@ async function exportImage(key, path, expected, size, anchor) {
   }
   if (minX >= maxX || minY >= maxY) throw new Error(`Empty artwork: ${path}`);
   const [w, h] = size;
-  const contactX = (minX + maxX) / 2;
-  // Scale the full source canvas uniformly. Padding stays in the transform,
-  // and the canvas is positioned so no visible source pixels are clipped.
-  const scale = anchor
-    ? Math.min(w / (maxX - minX), 29 / (maxY - minY),
-      anchor[0] / (contactX - minX), (w - anchor[0]) / (maxX - contactX),
-      anchor[1] / (maxY - minY))
-    : Math.min(w / width, h / height);
-  const x0 = anchor ? anchor[0] - contactX * scale : (w - width * scale) / 2;
-  const y0 = anchor ? anchor[1] - maxY * scale : (h - height * scale) / 2;
+  const referenceHeight = standingReferenceHeight[`${width}x${height}`];
+  if (anchor && !referenceHeight) throw new Error(`Uncalibrated source resolution: ${path}`);
+  const scale = anchor ? canonicalHeight / referenceHeight : Math.min(w / width, h / height);
+  // Sleep-2 v02 uses the flank against the mattress as its contact. The
+  // boot tips sit below that point in projection and are not the pivot.
+  const reclining = key === "sleep-down-2";
+  if (reclining && hash !== "48946d23af31807bacaf91c25391e29778ad55137d14e70727ea3109de8ccc25") {
+    throw new Error("Sleep-2 contact needs recalibration for the changed PNG");
+  }
+  const sourceContact = reclining ? [490, 625] : [(minX + maxX) / 2, maxY];
+  const targetContact = reclining ? [12, 14] : anchor;
+  const x0 = targetContact ? targetContact[0] - sourceContact[0] * scale : (w - width * scale) / 2;
+  const y0 = targetContact ? targetContact[1] - sourceContact[1] * scale : (h - height * scale) / 2;
+  if (x0 + minX * scale < -0.5 || x0 + maxX * scale > w + 0.5 ||
+      y0 + minY * scale < -0.5 || y0 + maxY * scale > h + 0.5) {
+    throw new Error(`Visible pixels exceed target canvas at canonical scale: ${key}`);
+  }
   const pixels = Buffer.alloc(w * h * 4);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const sx = Math.floor((x + 0.5 - x0) / scale);
@@ -48,10 +63,12 @@ async function exportImage(key, path, expected, size, anchor) {
     if (pixels[i] > 50) visibleBottom = Math.floor(i / 4 / w) + 1;
   }
   if (!visibleBottom) throw new Error(`Invisible export: ${key}`);
-  if (anchor && visibleBottom !== anchor[1]) throw new Error(`Foot contact mismatch: ${key}`);
+  if (anchor && !reclining && Math.abs(visibleBottom - anchor[1]) > 1) throw new Error(`Foot contact mismatch: ${key}`);
   const png = await sharp(pixels, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
   await writeFile(`${output}/${key}.png`, png);
-  records.push({ key, path, sha256: hash, size, anchor, scale, visibleBottom, sourceBounds: [minX, minY, maxX, maxY] });
+  records.push({ key, path, sha256: hash, size, anchor: targetContact, scale, visibleBottom,
+    contactKind: reclining ? "mattress" : key.startsWith("sit-") ? "uncalibrated-sitting" : anchor ? "standing-baseline" : null,
+    sourceContact: targetContact ? sourceContact : null, sourceBounds: [minX, minY, maxX, maxY] });
 }
 const frames = plan.entries.filter(e => ["motion", "activity-body"].includes(e.category));
 if (frames.length !== 185 || items.entries.length !== 12) throw new Error("Unexpected A01 inventory");

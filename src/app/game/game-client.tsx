@@ -28,7 +28,7 @@ import GameDialog from "./game-dialog";
 import type { ResidentProfile } from "@/lib/game/resident-profile";
 import {approvedLegacyId,conservativeDisplayMatch} from "@/lib/game/legacy-identity";
 import { questObjective, questTalk, questTalks, tales, followUpTales, followUpTalk, followUpAvailable, inspectFollowUpProp } from "@/lib/game/personal-quests";
-import DialoguePanel, { A01SpecialPortrait, Portrait, ResidentPortrait } from "./dialogue-panel";
+import DialoguePanel, { A01PhonePortrait, A01ProfileFace, A01SpecialPortrait, Portrait, ResidentPortrait } from "./dialogue-panel";
 import ToolWarehouse from "./tool-warehouse";
 import SluiceCutscene from "./sluice-cutscene";
 import {FishingScene} from "./fishing-scene";
@@ -1074,6 +1074,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
             </div>
             <div className="yzg-phone-content" data-dialog-scroll>
               {phoneTab === "apps" && <>
+                <A01PhonePortrait/>
                 <div className="yzg-phone-greeting">{timeGreeting(game.minutes).toUpperCase()}, YANZEN <strong>Ada kabar dari kebun dan tetangga.</strong><small>Hari {game.day} · Cuaca {weatherForDay(game.day)} · {areaTitle(game.location)}</small></div>
                 <div className="yzg-app-grid">{APPS.map(app => <button key={app.id} data-dialog-start={app.id === "chat" ? "" : undefined} onClick={() => {
                   setRouteMessage("");
@@ -1203,6 +1204,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
                 })}
               </>}
               {phoneTab === "stats" && <>
+                <A01ProfileFace/>
                 <div className="yzg-phone-card"><b>YANZEN · Lv. {playerLevel(game)}</b><p>Petani urban · Hari {game.day}</p>
                   <p>Berjalan, bertani dan berinteraksi tanpa batas energi. Tidur di rumah untuk berganti hari dan menumbuhkan tanaman.</p>
                   <div className="yzg-phone-stats">

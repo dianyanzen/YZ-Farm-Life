@@ -2,6 +2,17 @@ const directions = ["down", "left", "right", "up"];
 export const a01Headings = ["down", "down-left", "left", "up-left", "up", "up-right", "right", "down-right"];
 const items = ["kopi-hitam", "teh-hangat", "bala-bala", "nasi-tutug"];
 const states = ["full", "partial", "empty"];
+// Hand positions read from the normalized individual down-facing PNGs.
+// The last two eat frames have no attachment after the second bite.
+const eatSockets = [[15, 10], [8, 11], [9, 8]] as const;
+const drinkSockets = [[10, 11], [9, 9], [11, 7], [8, 16], [8, 17]] as const;
+const consumptionPhases = [
+  { event: "hold", state: "full" },
+  { event: "raise", state: "full" },
+  { event: "first-bite-or-sip", state: "partial" },
+  { event: "last-bite-or-sip", state: "empty" },
+  { event: "lower", state: "empty" },
+] as const;
 
 export function a01RuntimeQaEnabled() {
   if (typeof window === "undefined" || !["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)) return false;
@@ -38,13 +49,17 @@ export function a01QaActivity(key: string) {
   if (!match) return;
   const [, action, direction = "down", frame] = match;
   const item = items.find(value => value === action);
+  // Reviewed Sit candidates are standing poses, so keep the legacy seating
+  // path until a seated source with a defensible hip contact is available.
+  if (action === "sit") return;
   if (!item) return { body: `${action}-${direction}-${frame}` };
   const drink = item === "kopi-hitam" || item === "teh-hangat";
   const index = Number(frame);
-  const state = index <= 2 ? "full" : index === 3 ? "partial" : "empty";
-  // Provisional target-canvas sockets for QA. These need individual visual calibration.
-  const sockets = [[17, 19], [17, 15], [15, 11], [17, 16], [17, 20]];
+  const phase = consumptionPhases[index - 1];
+  if (!phase) return;
+  const { state, event } = phase;
+  const sockets = drink ? drinkSockets : eatSockets;
   return { body: `${drink ? "drink" : "eat"}-down-${frame}`,
     item: !drink && state === "empty" ? undefined : `item-${item}-${state}`,
-    socket: sockets[index - 1] };
+    socket: sockets[index - 1], event };
 }

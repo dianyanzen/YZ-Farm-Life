@@ -71,6 +71,11 @@ export function yanzenSprite(
       const socket = selection?.socket;
       const prop = item && socket ? { key: item, x: atom.x + socket[0] - 10, y: atom.y + socket[1] - 10 } : undefined;
       if (wide) return { ...atom, key, x: x - 6 + (weight?.shiftX ?? 0), y: y - 18 + (weight?.shiftY ?? 0) };
+      if (body === "sleep-down-2") {
+        // The sleep activity's world anchor is on the mattress. Align the
+        // export's flank contact to that point rather than using a foot line.
+        return { ...atom, key, x: x + 10 - 12, y: y + 2 - 14 };
+      }
       if (active && !activity && !fish) {
         const { tool, origin } = active.use;
         const index = active.frame as 0 | 1 | 2;

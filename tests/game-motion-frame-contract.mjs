@@ -72,6 +72,7 @@ for(const [index,state] of [[2,"full"],[3,"partial"],[4,"empty"]]){
  assert.equal(qaResolver.yanzenSprite(frame,activity,undefined,key=>key!==candidate.prop.key).key,activity.key);
 }
 assert.equal(qaResolver.yanzenSprite(frame,{key:"sleep-2"},undefined,hasKey).key,"qa-a01-sleep-down-2");
+assert.equal(qaResolver.yanzenSprite(frame,{key:"sit-2"},undefined,hasKey).key,"sit-2");
 assert.equal(qaResolver.yanzenSprite(frame,{key:"faucet-left-2"},undefined,hasKey).key,"qa-a01-faucet-left-2");
 assert.equal(qaResolver.yanzenSprite(frame,{key:"bala-bala-4"},undefined,hasKey).prop,undefined);
 console.log("PASS: 144 motion slots, unique ownership, fixed bounds, RGBA normalization and rejection fixtures");

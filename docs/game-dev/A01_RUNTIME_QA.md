@@ -11,7 +11,13 @@ npm run dev -- --hostname 127.0.0.1
 
 Build uji juga dapat memakai kedua flag yang sama. Flag publik dibaca saat build, flag server saat request. Endpoint menerima hostname loopback, memblokir Vercel dan hanya membaca PNG QA bernama sederhana. Jalankan server dengan binding loopback. Jika texture QA tidak termuat, fungsi pemilih sprite bersama memakai aset legacy.
 
-Exporter memeriksa hash sumber dan menghasilkan 185 frame tubuh, 12 state item serta 11 PNG potret 256×256 (wajah, delapan ekspresi, phone dan profession). Manifest lokal menyimpan bounds sumber, ukuran target, skala dan anchor. Frame memakai skala seragam pada kedua sumbu, dengan target tinggi maksimum 29 piksel dan penempatan berdasarkan batas alpha. Ini penempatan awal untuk QA. Titik kontak pose rebah dan skala anatomi antarpose masih membutuhkan kalibrasi visual. Koordinat pegangan makan/minum masih provisional. Konsumsi memakai timeline aktivitas bersama dengan transaksi warung yang sama, yang mendebit koin pada awal aktivitas.
+Exporter memeriksa hash sumber dan menghasilkan 185 frame tubuh, 12 state item serta 11 PNG potret 256×256 (wajah, delapan ekspresi, phone dan profession). Satu faktor skala berlaku untuk setiap resolusi sumber. Faktor dihitung dari tinggi berdiri referensi untuk target anatomi 29 piksel, sehingga tinggi siluet tiap pose dapat berubah tanpa mengubah faktor skala. Exporter gagal jika piksel tampak keluar dari kanvas pada skala tersebut.
+
+Manifest lokal mencatat garis kontak kaki dan kontak flank di kasur untuk Sleep-2 v02. Keempat kandidat Sit menggambarkan pose tegak, sehingga mode QA memakai fallback Sit. Sleep-1 dan Sleep-3 juga masih tegak dan belum lolos review kontinuitas. Faktor skala per resolusi menghilangkan normalisasi per pose, tetapi perbedaan proporsi yang sudah ada dalam gambar tetap memerlukan review.
+
+Dialog QA menampilkan pilihan delapan ekspresi Yanzen. Beranda HP memakai potret phone, Statistik memakai master wajah, dan IKD memakai potret profession. Fallback potret lama tersedia jika gambar QA gagal dimuat.
+
+Pegangan EAT dan DRINK diukur pada PNG runtime per frame yang membawa item. State item mengikuti tahap pegang, angkat, suapan/tegukan pertama, dan suapan/tegukan terakhir pada timeline aktivitas. Transaksi warung yang sama mendebit koin pada awal aktivitas. Soket alat pertanian dan memancing masih memerlukan kalibrasi per PNG.
 
 Uji browser terisolasi memakai komponen game, endpoint save fixture, dan kedua renderer. Contoh perintah PowerShell setelah ekspor:
 
@@ -27,7 +33,9 @@ Ulangi dengan `phaser` dan direktori keluaran terpisah. Untuk perekaman WebM, pa
 
 ## Bukti checkout
 
-- 208 PNG hasil ekspor terdekode sebagai RGBA pada ukuran kontrak. Seluruh 185 batas bawah alpha tubuh mencapai garis anchor, dan tidak ada hash output ganda. Batas bawah ini masih perlu dibandingkan dengan titik kontak anatomi tiap pose.
+- 208 PNG hasil ekspor memakai ukuran kontrak. Exporter memeriksa garis kaki dengan toleransi satu piksel untuk pose berdiri dan memakai titik kontak kasur terpisah untuk Sleep-2. Titik kontak duduk belum dapat diverifikasi dari kandidat yang tersedia.
 - Server Next lokal memberi `200 image/png` untuk Sleep-2 dan ketiga state Kopi Hitam. Nama yang tidak tersedia dan header Host di luar loopback memberi `404`.
-- Bukti browser ada di `tmp/a01-runtime-qa/evidence/canvas-final` dan `tmp/a01-runtime-qa/evidence/phaser-final`. Folder berisi screenshot interior, eksterior, tanaman dan warung serta rekaman perjalanan dari dialog Inggit ke konsumsi kopi dan bala-bala.
+- Bukti browser terbaru ada di `tmp/a01-runtime-qa/evidence/canvas-contacts` dan `tmp/a01-runtime-qa/evidence/phaser-contacts-final`. Kedua folder berisi screenshot interior, eksterior, tanaman dan warung serta masing-masing dua WebM desktop/mobile. Seluruh WebM dapat dibuka dan di-seek pada browser.
+- Uji gameplay Canvas dan Phaser mendekode kesebelas potret lewat consumer UI, mengamati Sleep-2 serta ketiga state kopi pada renderer, dan memeriksa saldo setelah reload ketika konsumsi bala-bala berjalan. Uji Phaser juga memaksa PNG idle QA mengembalikan 404 dan memastikan renderer tetap aktif.
+- Dengan `FARM_A01_MATRIX_ONLY=1`, fixture menjalankan satu pose representatif dari masing-masing 15 kelompok melalui renderer Canvas dan Phaser di viewport 1280 dan 393 piksel. Sit diverifikasi melalui fallback legacy. Ini uji render deterministik, sedangkan skenario interaksi dan save memakai mode browser reguler.
 - Sleep-2 masih berbeda pose dari frame sebelum/sesudahnya. Perbedaan tinggi cairan Kopi Hitam penuh dan partial masih kecil pada 20×20. Temuan ini tetap terbuka untuk QA visual.

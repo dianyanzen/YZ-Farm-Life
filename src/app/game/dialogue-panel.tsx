@@ -1,7 +1,8 @@
 "use client";
 
 import { IYAN_MARKET } from "@/lib/game/model";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { a01RuntimeQaEnabled } from "@/lib/game/a01-runtime-qa";
 import { bandungConceptPortraitPath } from "@/lib/game/bandung-concept-portrait";
 import type { ResidentProfile } from "@/lib/game/resident-profile";
 import NextImage from "next/image";
@@ -9,11 +10,20 @@ import { a01IndividualExpressionPath, a01IndividualSpecialPortraitPath, a01Legac
 import { NPCS, type Dialogue, type Emotion, type GameState } from "@/lib/game/model";
 import {wargaDisplayName} from "@/lib/game/public-wargapedia";
 
+const subscribeToQaConfig = () => () => {};
+const serverQaConfig = () => false;
+function useA01RuntimeQa() {
+  return useSyncExternalStore(subscribeToQaConfig, a01RuntimeQaEnabled, serverQaConfig);
+}
+
 export function Portrait({ npcId, emotion = "neutral", name }: { npcId: string; emotion?: Emotion; name?: string }) {
   const [failedPath,setFailedPath]=useState<string|null>(null);
   const person = portraitCharacter(npcId);
   const column = portraitColumn(emotion);
-  const individualPath = a01IndividualExpressionPath(npcId,PORTRAIT_EMOTIONS[column]);
+  const qa = useA01RuntimeQa();
+  const individualPath = qa && npcId === "A01"
+    ? "/api/game/a01-runtime-qa/portrait-" + PORTRAIT_EMOTIONS[column]
+    : a01IndividualExpressionPath(npcId,PORTRAIT_EMOTIONS[column]);
   const showIndividual = !!individualPath && failedPath !== individualPath;
   const label = (name || person?.name || "Karakter belum dikenal") + " · " + EMOTION_LABELS[PORTRAIT_EMOTIONS[column]];
   // CSS background cropping avoids browser-specific sizing of 1536px image elements
@@ -34,13 +44,40 @@ export function Portrait({ npcId, emotion = "neutral", name }: { npcId: string; 
 
 export function A01SpecialPortrait({ variant }: { variant: A01SpecialPortrait }) {
   const [failedPath,setFailedPath]=useState<string|null>(null);
-  const individualPath=a01IndividualSpecialPortraitPath(variant);
+  const qa=useA01RuntimeQa();
+  const individualPath=qa ? "/api/game/a01-runtime-qa/portrait-" + variant : a01IndividualSpecialPortraitPath(variant);
   const legacyPath=a01LegacySpecialPortraitPath(variant);
   const src=individualPath&&failedPath!==individualPath?individualPath:legacyPath;
   if(failedPath===legacyPath)return <span role="img" aria-label="Potret Yanzen belum tersedia"
     className="yzg-character-preview yzg-portrait-fallback">Y</span>;
   return <NextImage className="yzg-character-preview" src={src} alt="Potret Yanzen"
     width={80} height={80} unoptimized onError={()=>setFailedPath(src)}/>;
+}
+
+export function A01PhonePortrait() {
+  return useA01RuntimeQa() ? <A01SpecialPortrait variant="phone"/> : null;
+}
+
+export function A01ProfileFace() {
+  const qa = useA01RuntimeQa();
+  const [failed, setFailed] = useState(false);
+  if (!qa) return null;
+  if (failed) return <Portrait npcId="A01"/>;
+  return <NextImage className="yzg-character-preview" src="/api/game/a01-runtime-qa/portrait-portrait-front"
+    alt="Wajah Yanzen" width={80} height={80} unoptimized onError={() => setFailed(true)}/>;
+}
+
+function A01DialoguePortrait() {
+  const qa = useA01RuntimeQa();
+  const [emotion, setEmotion] = useState<Emotion>("neutral");
+  if (!qa) return null;
+  return <details>
+    <summary>Ekspresi Yanzen · QA</summary>
+    <Portrait npcId="A01" emotion={emotion}/>
+    <select aria-label="Ekspresi QA Yanzen" value={emotion} onChange={event => setEmotion(event.target.value as Emotion)}>
+      {PORTRAIT_EMOTIONS.map(value => <option key={value} value={value}>{EMOTION_LABELS[value]}</option>)}
+    </select>
+  </details>;
 }
 
 export function ResidentPortrait({ resident }: { resident: ResidentProfile }) {
@@ -98,5 +135,6 @@ export default function DialoguePanel({ dialogue, resident, children }: { dialog
       </div>
     </div>
     {last && <div className="yzg-dialog-options">{children}</div>}
+    <A01DialoguePortrait/>
   </>;
 }
