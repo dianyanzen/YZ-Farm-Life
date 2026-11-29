@@ -26,10 +26,12 @@ QA isolated JS positive and 6 negatives; embedded HTML payload validated, browse
   },
   "max_hops": 8,
   "mean_hops": 1.64,
-  "crossing_candidates": 170,
+  "crossing_candidates": 137,
   "loops_added": 75,
   "grid_unchanged": true,
   "browser": "NOT_RUN",
   "runtime": "NOT_RUN"
 }
 ```
+
+Follow-up geometry: all 322 main-road RW junctions located on interior samples of main-road curves or shared junctions; fictional port coordinates adapt to neighboring hubs rather than mandatory midpoint. Local crossing candidates recomputed with 32 subdivisions (approximate only). Google Maps web view attempted but inaccessible. Geometry checks executed; no browser or runtime QA.
