@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_ROUTE_VALIDATED_RUNTIME_FIDELITY_PENDING",
+  "name": "Cikapundung (adaptasi game)",
+  "ordered_slot_ids": [
+    "V2-BCM--2--13",
+    "V2-BCM--2--12",
+    "V2-BCM--2--11",
+    "V2-BRG--2--10",
+    "G600-BLG--2--9",
+    "G600-BLG--2--8",
+    "G600-BLG--2--7",
+    "G600-PNG--2--6",
+    "G600-CTA--2--5",
+    "G600-CTA--2--4",
+    "V2-CGR--2--3",
+    "G600-CGR--1--3",
+    "V2-CGR-+0--3",
+    "G600-ANC-+0--2",
+    "ANC-03",
+    "ANC-05",
+    "PSL-02",
+    "WAT-01",
+    "PSL-04",
+    "MGR-01",
+    "MGR-02",
+    "MGR-06",
+    "G600-MGR-+1-+6"
+  ],
+  "coords": [
+    [
+      -2,
+      -13
+    ],
+    [
+      -2,
+      -12
+    ],
+    [
+      -2,
+      -11
+    ],
+    [
+      -2,
+      -10
+    ],
+    [
+      -2,
+      -9
+    ],
+    [
+      -2,
+      -8
+    ],
+    [
+      -2,
+      -7
+    ],
+    [
+      -2,
+      -6
+    ],
+    [
+      -2,
+      -5
+    ],
+    [
+      -2,
+      -4
+    ],
+    [
+      -2,
+      -3
+    ],
+    [
+      -1,
+      -3
+    ],
+    [
+      0,
+      -3
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      6
+    ]
+  ],
+  "seams": [
+    {
+      "id": "CIK-V2-001",
+      "from": "V2-BCM--2--13",
+      "to": "V2-BCM--2--12",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-002",
+      "from": "V2-BCM--2--12",
+      "to": "V2-BCM--2--11",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-003",
+      "from": "V2-BCM--2--11",
+      "to": "V2-BRG--2--10",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-004",
+      "from": "V2-BRG--2--10",
+      "to": "G600-BLG--2--9",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-005",
+      "from": "G600-BLG--2--9",
+      "to": "G600-BLG--2--8",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-006",
+      "from": "G600-BLG--2--8",
+      "to": "G600-BLG--2--7",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-007",
+      "from": "G600-BLG--2--7",
+      "to": "G600-PNG--2--6",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-008",
+      "from": "G600-PNG--2--6",
+      "to": "G600-CTA--2--5",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-009",
+      "from": "G600-CTA--2--5",
+      "to": "G600-CTA--2--4",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-010",
+      "from": "G600-CTA--2--4",
+      "to": "V2-CGR--2--3",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-011",
+      "from": "V2-CGR--2--3",
+      "to": "G600-CGR--1--3",
+      "from_side": "E",
+      "to_side": "W",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-012",
+      "from": "G600-CGR--1--3",
+      "to": "V2-CGR-+0--3",
+      "from_side": "E",
+      "to_side": "W",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-013",
+      "from": "V2-CGR-+0--3",
+      "to": "G600-ANC-+0--2",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-014",
+      "from": "G600-ANC-+0--2",
+      "to": "ANC-03",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-015",
+      "from": "ANC-03",
+      "to": "ANC-05",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-016",
+      "from": "ANC-05",
+      "to": "PSL-02",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-017",
+      "from": "PSL-02",
+      "to": "WAT-01",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-018",
+      "from": "WAT-01",
+      "to": "PSL-04",
+      "from_side": "E",
+      "to_side": "W",
+      "position": 0.15,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-019",
+      "from": "PSL-04",
+      "to": "MGR-01",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.1,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-020",
+      "from": "MGR-01",
+      "to": "MGR-02",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-021",
+      "from": "MGR-02",
+      "to": "MGR-06",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CIK-V2-022",
+      "from": "MGR-06",
+      "to": "G600-MGR-+1-+6",
+      "from_side": "S",
+      "to_side": "N",
+      "position": 0.5,
+      "width_fraction": 0.12,
+      "status": "DESIGN_PROVISIONAL_RUNTIME_PORT_REVIEW_REQUIRED"
+    }
+  ],
+  "frontiers": [
+    {
+      "id": "CIK-UPSTREAM-FUTURE",
+      "at": "V2-BCM--2--13",
+      "side": "N",
+      "direction": "in",
+      "position": 0.5,
+      "future_coord": [
+        -2,
+        -14
+      ],
+      "state": "RESERVED_NON_PLAYABLE",
+      "destination": "Hulu kota / batch utara berikutnya"
+    },
+    {
+      "id": "CIK-DOWNSTREAM-FUTURE",
+      "at": "G600-MGR-+1-+6",
+      "side": "S",
+      "direction": "out",
+      "position": 0.5,
+      "future_coord": [
+        1,
+        7
+      ],
+      "state": "RESERVED_NON_PLAYABLE",
+      "destination": "Hilir kota / batch selatan berikutnya"
+    }
+  ],
+  "notes": [
+    "Game route, not literal geographic alignment. No river through Gang PSL-03. River cannot end at a city boundary; exposed ends are future continuation seams.",
+    "Field and Wates port positions provisional. Bantaran W-in ~0.15 and S-out ~0.1 inferred from existing CHANNEL_SECTIONS; widths are design placeholders, not exact runtime values.",
+    "Road crossings and road frontier ports not yet designed. Do not activate or modify runtime."
+  ]
+}

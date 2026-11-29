@@ -269,6 +269,18 @@
       "additional_districts": 3,
       "additional_villages": 18,
       "additional_quota": 77
+    },
+    "pasirluyu_expansion": {
+      "allowed": true,
+      "reserved_only": true,
+      "required_core_unchanged": [
+        "PSL-01",
+        "PSL-02",
+        "PSL-03",
+        "PSL-04"
+      ],
+      "other_v1_locks_retained": true,
+      "quota_change_requires_documentation": true
     }
   },
   "active_batch": {

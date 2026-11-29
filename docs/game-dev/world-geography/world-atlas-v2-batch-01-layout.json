@@ -5,7 +5,7 @@
     -4,
     -13
   ],
-  "layout": "... ... BCM BCM MDK MDK MDK ... ... ... ... ...\n... BCM BCM MDK MDK MDK MDK MDK ... ... ... ...\n... BCM BRG MDK MDK KPS KPS KPS ... ... ... ...\n... ... BRG BRG BRG MLB KPS ... ... ... ... ...\nCBD CBD BLG CKW PLD MLB KCP KCP KCP KCP ... ...\nKRA CBD BLG CKW PLD MLB LGS KCP KBW KBW KBW ...\nKRA KRA BLG TRG TRG MLB LGS LGS KBW KBW KBW KGD\nPNJ PNJ PNG PNG TRG TRG LGS LGS LGS MLR MLR KGD\nPNJ NYS CTA CTA TRG TRG LGS LGS CBK CBK BNG BNG\nNYS NYS CTA CTA CGR TRG TRG TRG CBK CBK BNG BNG\nPLH PLH CGR CGR CGR BUR BUR TRG SMJ SMJ GMR BNG\nPLH PLH CGR ANC ANC BUR BUR CIJ SMJ SMJ GMR GMR\n... KRS KRS ANC ANC BUR BUR CIJ GMR GMR GMR ...\n... KRS KRS ANC ANC PSL CIJ CIJ BAT BAT BAT ...\n... CIS CIS CIS PSL PSL CIJ CIJ CIJ BAT BAT ...\n... ... CIS CIS WAT PSL BAT BAT BAT BAT BAT ...\n... ... WAT WAT WAT MGR BAT BAT BAT BAT BAT ...\n... ... WAT WAT WAT MGR MGR MGR MGR KJG ... ...\n... ... ... ... ... MGR MGR MGR MGR KJG KJG ...\n... ... ... ... ... MGR MGR MGR KJG KJG KJG ...\n... ... ... ... ... ... ... ... KJG KJG KJG ...",
+  "layout": "... ... BCM MDK MDK MDK MDK ... ... ... ... ...\n... BCM BCM MDK MDK MDK MDK KPS ... ... ... ...\n... BCM BCM BRG MDK MDK KPS KPS ... ... ... ...\n... ... BRG BRG BRG MLB KPS ... ... ... ... ...\nCBD CBD BLG PLD PLD MLB KCP KCP KCP KCP ... ...\nKRA CBD BLG CKW MLB MLB LGS KCP KBW KBW KBW ...\nKRA KRA BLG CKW LGS LGS LGS LGS KBW KBW KBW KGD\nPNJ PNJ PNG PNG LGS LGS LGS TRG TRG MLR MLR KGD\nPNJ NYS CTA CTA TRG TRG TRG TRG CBK CBK BNG BNG\nNYS NYS CTA CTA CGR TRG TRG TRG CBK CBK BNG BNG\nPLH PLH CGR CGR CGR BUR BUR TRG SMJ SMJ GMR BNG\nPLH PLH CGR ANC ANC BUR BUR CIJ SMJ SMJ GMR GMR\n... KRS KRS ANC ANC BUR BUR CIJ GMR GMR GMR ...\n... KRS KRS ANC ANC PSL CIJ CIJ BAT BAT BAT ...\n... CIS CIS CIS PSL PSL CIJ CIJ CIJ BAT BAT ...\n... ... CIS CIS WAT PSL BAT BAT BAT BAT BAT ...\n... ... WAT WAT WAT MGR BAT BAT BAT BAT BAT ...\n... ... WAT WAT WAT MGR MGR MGR MGR KJG ... ...\n... ... ... ... ... MGR MGR MGR MGR KJG KJG ...\n... ... ... ... ... MGR MGR MGR KJG KJG KJG ...\n... ... ... ... ... ... ... ... KJG KJG KJG ...",
   "codes": {
     "Regol": {
       "ANC": [
@@ -209,5 +209,30 @@
     "Batununggal": "https://bandungkota.bps.go.id/id/statistics-table/2/MTYwMCMy/luas-daerah-menurut-kelurahan-di-kecamatan-batununggal.html"
   },
   "source_batch_commit": "1ff20303e50f423f0ebc8e88fa05641acac44151",
-  "allocation_note": "Normalize village area within district quota, enforce V1 minima; PSL 4 and ANC 6 because all PSL neighbors locked. Area versions differ; provisional location and quota. BPS Batununggal village rounded values sum 5.27 vs published 5.26; use weights, not absolute scale."
+  "allocation_note": "Normalize village area within district quota, enforce V1 minima; PSL 4 and ANC 6 because all PSL neighbors locked. Area versions differ; provisional location and quota. BPS Batununggal village rounded values sum 5.27 vs published 5.26; use weights, not absolute scale.",
+  "revision": "BATCH_01_REFINED_R2",
+  "refinement_notes": [
+    "All four active Pasirluyu grids and all 52 V1 positions remain unchanged. Expansion permission recorded, no extra Pasirluyu needed now because neighboring V1 cells are locked.",
+    "Lengkong north/mid partition compacted: Paledang north, Cikawao southwest, Malabar northeast, Lingkar Selatan above Turangga. This is game-oriented adaptation; absolute positions not GIS verified.",
+    "Sumur Bandung blocks refined following published relative directions; Astanaanyar retains north-south strip as district reference supports elongated form; Batununggal north/south ordering retained.",
+    "BPS and source boundary evidence are planning references; no raw polygon copied."
+  ],
+  "refinement_sources": [
+    {
+      "url": "https://elibrary.unikom.ac.id/id/eprint/2565/7/UNIKOM_RANGGA%20RAMADHANI_BAB%201.pdf",
+      "evidence": "map text: Babakan Ciamis NW, Braga SW, Merdeka N/E, Kebon Pisang SE; screenshot fetch failed"
+    },
+    {
+      "url": "https://ppid.bandung.go.id/storage/ppid_pembantu/informasi_berkala/8EUeTp8gBL7x2LtucfDpifz7OUtGBYhxrAHAbiWA.pdf",
+      "evidence": "Astanaanyar elongated N/S, Regol east; screenshot fetch failed"
+    },
+    {
+      "url": "https://bandungkota.bps.go.id/id/publication/2015/11/02/26a91a0ce5b747884c3ec06c/statistik-daerah-kecamatan-batununggal-2015.html",
+      "evidence": "Kacapiring/Kebonwaru north; Gumuruh/Binong south; Maleer middle"
+    },
+    {
+      "path": "world-village-boundary-reference.json",
+      "evidence": "18 original village centroids; positional conflicts due to V1 anchors, not precise raster"
+    }
+  ]
 }
