@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "DEVELOPER_PLANNING_ONLY",
+  "global": [
+    "One selected RW at a time; no batch physical production.",
+    "Preserve V3 grid, 72 legacy edges, main/river seams and 11 closed roadwork frontiers; four core scenes only playable.",
+    "No construction on road, water or deck envelopes; establish terrain mask and real clearance during production.",
+    "Individual assets only. No spritesheets, cutting or cross-entity reuse.",
+    "No private addresses; all RW numbers fictional.",
+    "Canonical 248 NPC registry authoritative; no name-based historic identity migration.",
+    "No quest trigger, economy, save, portal or runtime activation until explicit review and QA.",
+    "Secret/spoiler details developer-only; never publish /maps or client bundle.",
+    "Review neighbor seams, gameplay, NPC, collision, save, mobile and desktop before opening.",
+    "No named NPC, NPC ID, historical NPC reference or assignment in missions not implemented in runtime. Preserve existing runtime quests and canonical roster. Historical NPC drafts are retained only in Git history, not active dossier."
+  ],
+  "profiles": {
+    "MARKET": [
+      "reserve stalls and deliveries",
+      "separate pedestrians"
+    ],
+    "FARM_HOME": [
+      "preserve farm, house, storage, poultry and saves",
+      "irrigation"
+    ],
+    "RESIDENTIAL": [
+      "quiet homes and footpaths",
+      "fictional addresses only"
+    ],
+    "RIVERSIDE": [
+      "reserve dry bank and river setbacks",
+      "use designated decks only"
+    ],
+    "LANDMARK_HUB": [
+      "protect sightline and pedestrian approach",
+      "do not invent history"
+    ],
+    "MAIN_CORRIDOR": [
+      "keep main corridor and safe side access",
+      "no excess junctions"
+    ],
+    "LOCAL_HUB": [
+      "reserve village activity facility",
+      "pedestrian access"
+    ],
+    "GREEN_EDGE": [
+      "retain open green area and dry access"
+    ],
+    "NEIGHBORHOOD": [
+      "local homes/green/service mix",
+      "avoid repetitive filler"
+    ]
+  },
+  "special": {
+    "MAIN_CLEARANCE": "reserve main road corridor",
+    "RIVER_CONTINUITY": "protect water seams and setbacks",
+    "BRIDGE_APPROACH_CLEARANCE": "reserve approaches and deck elevation",
+    "EXTERNAL_ROADWORKS_LOCK": "no external travel",
+    "RUNTIME_SAVE_PROTECTION": "protect existing scene and save"
+  },
+  "formats": {
+    "links": [
+      "neighbor_slot",
+      "side",
+      "planning_position",
+      "kind",
+      "legacy",
+      "activation"
+    ],
+    "road_refs": [
+      "road_id",
+      "segment_index",
+      "class"
+    ],
+    "index_slots": [
+      "slot_id",
+      "display_name",
+      "game_area_code",
+      "district_id",
+      "col",
+      "row",
+      "role",
+      "status"
+    ]
+  },
+  "source_priority": "main runtime > historical story draft; no automatic activation"
+}

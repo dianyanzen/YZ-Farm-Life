@@ -1,0 +1,12 @@
+{
+  "source_files": {
+    "world-geography\\bandung-admin-citywide-snapshot.json": "1dcc56e4bd54fbcea4e2c4a371746426e89f4c074ae9143b9e575196b11331ba",
+    "world-geography\\world-atlas-three-districts-candidate.json": "95c1cc60ffa4cc829d262fef7bddaea588b40518f6768b9c3875bbc0a0cf60a9",
+    "world-atlas-v1.json": "bbd033e721c79dc13517bd258f11ee3ada4b8d17cb7ac42f74ae50450343dd4b"
+  },
+  "builder": "world-geography/build_citywide.py",
+  "builder_sha256_lf": "8c57e19de8466807ef70169d9652db09a297b698c80e2613c893783ea3173788",
+  "output_sha256": "a2e43659d5c1346051ff6a642c2969e4d1b52f769baab6451edb3c05f454ff20",
+  "gis_geometry_republished": false,
+  "source_note": "Administrative names and parent IDs from canonical game registry snapshot; seed is provisional game planning data."
+}

@@ -1,0 +1,5203 @@
+{
+  "schema_version": 1,
+  "status": "HYDROLOGY_REVIEW_CANDIDATE_NOT_RUNTIME",
+  "grid_scope": {
+    "districts": 30,
+    "villages": 151,
+    "slots": 1142,
+    "playable": 4,
+    "reserved": 1138
+  },
+  "grid_commit": "a65b9434ee3b3f6ed98c564fe268477888155f94",
+  "routes": [
+    {
+      "id": "CIK",
+      "name": "Cikapundung",
+      "class": "MAIN",
+      "width_m": [
+        6,
+        12
+      ],
+      "receiver": "Citarum",
+      "start": {
+        "point": [
+          3,
+          -25
+        ],
+        "district": "Coblong",
+        "side": "E"
+      },
+      "via": [
+        {
+          "point": [
+            1,
+            -21
+          ],
+          "district": "Coblong"
+        },
+        {
+          "point": [
+            -2,
+            -16
+          ],
+          "district": "Bandung Wetan"
+        },
+        {
+          "point": [
+            -1,
+            -10
+          ],
+          "district": "Sumur Bandung"
+        },
+        {
+          "point": [
+            -1,
+            -6
+          ],
+          "district": "Regol"
+        },
+        {
+          "id": "ANC-03"
+        },
+        {
+          "id": "ANC-05"
+        },
+        {
+          "id": "PSL-02"
+        },
+        {
+          "id": "WAT-01"
+        },
+        {
+          "id": "PSL-04"
+        },
+        {
+          "point": [
+            1,
+            3
+          ]
+        },
+        {
+          "point": [
+            2,
+            5
+          ],
+          "district": "Bandung Kidul"
+        }
+      ],
+      "end": {
+        "point": [
+          2,
+          7
+        ],
+        "district": "Bandung Kidul",
+        "side": "S"
+      },
+      "evidence": "OSM middle/lower 7 connected named ways; northern course generalized from Citarum Harum and BPS; fixed game core is fictional adaptation",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V3-bdg_coblong_dago-+3--25",
+        "V3-bdg_coblong_dago-+3--24",
+        "V2-DAGO-+2--24",
+        "V2-DAGO-+2--23",
+        "V3-bdg_coblong_dago-+2--22",
+        "V2-DAGO-+1--22",
+        "V3-bdg_coblong_lebak-siliwangi-+1--21",
+        "V3-bdg_coblong_lebak-siliwangi-+1--20",
+        "V3-bdg_coblong_lebak-siliwangi-+0--20",
+        "V3-bdg_coblong_lebak-gede-+0--19",
+        "V3-bdg_coblong_lebak-gede--1--19",
+        "V3-bdg_coblong_sadang-serang--1--18",
+        "V3-bdg_bandung-wetan_taman-sari--1--17",
+        "V3-bdg_bandung-wetan_taman-sari--2--17",
+        "V2-TAMAN-SARI--2--16",
+        "V2-TAMAN-SARI--2--15",
+        "V2-TAMAN-SARI--2--14",
+        "V2-BCM--2--13",
+        "V3-bdg_bandung-wetan_citarum--1--13",
+        "V2-MDK--1--12",
+        "V2-BRG--1--11",
+        "V2-BRG--1--10",
+        "V3-bdg_sumur-bandung_braga--1--9",
+        "G600-CKW--1--8",
+        "G600-CKW--1--7",
+        "V3-bdg_regol_ciateul--1--6",
+        "G600-CTA--1--5",
+        "G600-CTA--1--4",
+        "G600-CGR--1--3",
+        "V2-CGR-+0--3",
+        "G600-ANC-+0--2",
+        "ANC-03",
+        "ANC-05",
+        "PSL-02",
+        "WAT-01",
+        "PSL-04",
+        "MGR-01",
+        "MGR-02",
+        "MGR-03",
+        "MGR-07",
+        "V3-bdg_bojongloa-kidul_cibaduyut-kidul-+2-+6",
+        "V3-bdg_bandung-kidul_mengger-+2-+7"
+      ],
+      "coords": [
+        [
+          3,
+          -25
+        ],
+        [
+          3,
+          -24
+        ],
+        [
+          2,
+          -24
+        ],
+        [
+          2,
+          -23
+        ],
+        [
+          2,
+          -22
+        ],
+        [
+          1,
+          -22
+        ],
+        [
+          1,
+          -21
+        ],
+        [
+          1,
+          -20
+        ],
+        [
+          0,
+          -20
+        ],
+        [
+          0,
+          -19
+        ],
+        [
+          -1,
+          -19
+        ],
+        [
+          -1,
+          -18
+        ],
+        [
+          -1,
+          -17
+        ],
+        [
+          -2,
+          -17
+        ],
+        [
+          -2,
+          -16
+        ],
+        [
+          -2,
+          -15
+        ],
+        [
+          -2,
+          -14
+        ],
+        [
+          -2,
+          -13
+        ],
+        [
+          -1,
+          -13
+        ],
+        [
+          -1,
+          -12
+        ],
+        [
+          -1,
+          -11
+        ],
+        [
+          -1,
+          -10
+        ],
+        [
+          -1,
+          -9
+        ],
+        [
+          -1,
+          -8
+        ],
+        [
+          -1,
+          -7
+        ],
+        [
+          -1,
+          -6
+        ],
+        [
+          -1,
+          -5
+        ],
+        [
+          -1,
+          -4
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "districts": [
+        "Coblong",
+        "Bandung Wetan",
+        "Sumur Bandung",
+        "Lengkong",
+        "Regol",
+        "Bandung Kidul",
+        "Bojongloa Kidul"
+      ],
+      "villages": [
+        "bdg/coblong/dago",
+        "bdg/coblong/lebak-siliwangi",
+        "bdg/coblong/lebak-gede",
+        "bdg/coblong/sadang-serang",
+        "bdg/bandung-wetan/taman-sari",
+        "bdg/sumur-bandung/babakan-ciamis",
+        "bdg/bandung-wetan/citarum",
+        "bdg/sumur-bandung/merdeka",
+        "bdg/sumur-bandung/braga",
+        "bdg/lengkong/cikawao",
+        "bdg/regol/ciateul",
+        "bdg/regol/cigereleng",
+        "bdg/regol/ancol",
+        "bdg/regol/pasirluyu",
+        "bdg/bandung-kidul/wates",
+        "bdg/bandung-kidul/mengger",
+        "bdg/bojongloa-kidul/cibaduyut-kidul"
+      ],
+      "seams": [
+        {
+          "id": "CIK-001",
+          "from": "V3-bdg_coblong_dago-+3--25",
+          "to": "V3-bdg_coblong_dago-+3--24",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-002",
+          "from": "V3-bdg_coblong_dago-+3--24",
+          "to": "V2-DAGO-+2--24",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-003",
+          "from": "V2-DAGO-+2--24",
+          "to": "V2-DAGO-+2--23",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-004",
+          "from": "V2-DAGO-+2--23",
+          "to": "V3-bdg_coblong_dago-+2--22",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-005",
+          "from": "V3-bdg_coblong_dago-+2--22",
+          "to": "V2-DAGO-+1--22",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-006",
+          "from": "V2-DAGO-+1--22",
+          "to": "V3-bdg_coblong_lebak-siliwangi-+1--21",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-007",
+          "from": "V3-bdg_coblong_lebak-siliwangi-+1--21",
+          "to": "V3-bdg_coblong_lebak-siliwangi-+1--20",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-008",
+          "from": "V3-bdg_coblong_lebak-siliwangi-+1--20",
+          "to": "V3-bdg_coblong_lebak-siliwangi-+0--20",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-009",
+          "from": "V3-bdg_coblong_lebak-siliwangi-+0--20",
+          "to": "V3-bdg_coblong_lebak-gede-+0--19",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-010",
+          "from": "V3-bdg_coblong_lebak-gede-+0--19",
+          "to": "V3-bdg_coblong_lebak-gede--1--19",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-011",
+          "from": "V3-bdg_coblong_lebak-gede--1--19",
+          "to": "V3-bdg_coblong_sadang-serang--1--18",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-012",
+          "from": "V3-bdg_coblong_sadang-serang--1--18",
+          "to": "V3-bdg_bandung-wetan_taman-sari--1--17",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-013",
+          "from": "V3-bdg_bandung-wetan_taman-sari--1--17",
+          "to": "V3-bdg_bandung-wetan_taman-sari--2--17",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-014",
+          "from": "V3-bdg_bandung-wetan_taman-sari--2--17",
+          "to": "V2-TAMAN-SARI--2--16",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-015",
+          "from": "V2-TAMAN-SARI--2--16",
+          "to": "V2-TAMAN-SARI--2--15",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-016",
+          "from": "V2-TAMAN-SARI--2--15",
+          "to": "V2-TAMAN-SARI--2--14",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-017",
+          "from": "V2-TAMAN-SARI--2--14",
+          "to": "V2-BCM--2--13",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-018",
+          "from": "V2-BCM--2--13",
+          "to": "V3-bdg_bandung-wetan_citarum--1--13",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-019",
+          "from": "V3-bdg_bandung-wetan_citarum--1--13",
+          "to": "V2-MDK--1--12",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-020",
+          "from": "V2-MDK--1--12",
+          "to": "V2-BRG--1--11",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-021",
+          "from": "V2-BRG--1--11",
+          "to": "V2-BRG--1--10",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-022",
+          "from": "V2-BRG--1--10",
+          "to": "V3-bdg_sumur-bandung_braga--1--9",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-023",
+          "from": "V3-bdg_sumur-bandung_braga--1--9",
+          "to": "G600-CKW--1--8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-024",
+          "from": "G600-CKW--1--8",
+          "to": "G600-CKW--1--7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-025",
+          "from": "G600-CKW--1--7",
+          "to": "V3-bdg_regol_ciateul--1--6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-026",
+          "from": "V3-bdg_regol_ciateul--1--6",
+          "to": "G600-CTA--1--5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-027",
+          "from": "G600-CTA--1--5",
+          "to": "G600-CTA--1--4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-028",
+          "from": "G600-CTA--1--4",
+          "to": "G600-CGR--1--3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-029",
+          "from": "G600-CGR--1--3",
+          "to": "V2-CGR-+0--3",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-030",
+          "from": "V2-CGR-+0--3",
+          "to": "G600-ANC-+0--2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-031",
+          "from": "G600-ANC-+0--2",
+          "to": "ANC-03",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-032",
+          "from": "ANC-03",
+          "to": "ANC-05",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-033",
+          "from": "ANC-05",
+          "to": "PSL-02",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-034",
+          "from": "PSL-02",
+          "to": "WAT-01",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-035",
+          "from": "WAT-01",
+          "to": "PSL-04",
+          "out": "E",
+          "in": "W",
+          "position": 0.13,
+          "width_fraction": 0.105,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-036",
+          "from": "PSL-04",
+          "to": "MGR-01",
+          "out": "S",
+          "in": "N",
+          "position": 0.1,
+          "width_fraction": 0.1375,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-037",
+          "from": "MGR-01",
+          "to": "MGR-02",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-038",
+          "from": "MGR-02",
+          "to": "MGR-03",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-039",
+          "from": "MGR-03",
+          "to": "MGR-07",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-040",
+          "from": "MGR-07",
+          "to": "V3-bdg_bojongloa-kidul_cibaduyut-kidul-+2-+6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CIK-041",
+          "from": "V3-bdg_bojongloa-kidul_cibaduyut-kidul-+2-+6",
+          "to": "V3-bdg_bandung-kidul_mengger-+2-+7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "FRONTIER_IN",
+          "slot": "V3-bdg_coblong_dago-+3--25",
+          "side": "E",
+          "position": 0.5
+        },
+        {
+          "kind": "FRONTIER_OUT",
+          "slot": "V3-bdg_bandung-kidul_mengger-+2-+7",
+          "side": "S",
+          "position": 0.5,
+          "receiver": "Citarum"
+        }
+      ],
+      "reference_osm_ids": [
+        "osm:way/561409635",
+        "osm:way/1370426926",
+        "osm:way/1370426924",
+        "osm:way/1370426920",
+        "osm:way/1370426921",
+        "osm:way/1370426922",
+        "osm:way/1370426923"
+      ]
+    },
+    {
+      "id": "TEP",
+      "name": "Citepus",
+      "class": "MAIN",
+      "width_m": [
+        2,
+        15
+      ],
+      "receiver": "Citarum",
+      "start": {
+        "point": [
+          -5,
+          -29
+        ],
+        "district": "Cidadap",
+        "side": "N"
+      },
+      "via": [
+        {
+          "point": [
+            -6,
+            -20
+          ],
+          "district": "Sukajadi"
+        },
+        {
+          "point": [
+            -7,
+            -13
+          ],
+          "district": "Cicendo"
+        },
+        {
+          "point": [
+            -7,
+            -7
+          ],
+          "district": "Andir"
+        },
+        {
+          "point": [
+            -4,
+            -5
+          ],
+          "district": "Astanaanyar"
+        },
+        {
+          "point": [
+            -5,
+            -2
+          ],
+          "district": "Bojongloa Kaler"
+        },
+        {
+          "point": [
+            -4,
+            4
+          ],
+          "district": "Bojongloa Kidul"
+        }
+      ],
+      "end": {
+        "point": [
+          -4,
+          7
+        ],
+        "district": "Bojongloa Kidul",
+        "side": "S"
+      },
+      "evidence": "BPS 2018/2020 district list; 2009 inventory Ledeng to Citarum; OSM Ci Tepus lower segment",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V3-bdg_cidadap_ledeng--5--29",
+        "V3-bdg_cidadap_ledeng--5--28",
+        "V3-bdg_cidadap_ledeng--5--27",
+        "V2-GEGERKALONG--5--26",
+        "V2-GEGERKALONG--5--25",
+        "V2-GEGERKALONG--4--25",
+        "V3-bdg_sukasari_gegerkalong--4--24",
+        "V3-bdg_sukasari_gegerkalong--4--23",
+        "V3-bdg_sukajadi_pasteur--4--22",
+        "V3-bdg_sukajadi_pasteur--4--21",
+        "V2-PASTEUR--4--20",
+        "V3-bdg_sukajadi_cipedes--5--20",
+        "V3-bdg_sukajadi_cipedes--6--20",
+        "V3-bdg_sukajadi_sukabungah--6--19",
+        "V3-bdg_sukajadi_sukabungah--6--18",
+        "V3-bdg_sukajadi_sukagalih--6--17",
+        "V3-bdg_cicendo_pajajaran--5--17",
+        "V2-PAJAJARAN--4--17",
+        "V2-PAJAJARAN--4--16",
+        "V3-bdg_cicendo_pajajaran--4--15",
+        "V2-HUSEIN-SASTRANEGARA--4--14",
+        "V2-HUSEIN-SASTRANEGARA--5--14",
+        "V2-HUSEIN-SASTRANEGARA--6--14",
+        "V2-HUSEIN-SASTRANEGARA--7--14",
+        "V2-HUSEIN-SASTRANEGARA--7--13",
+        "V3-bdg_cicendo_husein-sastranegara--7--12",
+        "V3-bdg_cicendo_husein-sastranegara--7--11",
+        "V3-bdg_cicendo_husein-sastranegara--7--10",
+        "V3-bdg_andir_campaka--7--9",
+        "V3-bdg_andir_kebon-jeruk--7--8",
+        "V2-JAMIKA--6--8",
+        "V3-bdg_bojongloa-kaler_jamika--6--7",
+        "V2-BABAKAN-TAROGONG--5--7",
+        "V2-BABAKAN-TAROGONG--5--6",
+        "V2-PNJ--4--6",
+        "V2-PNJ--4--5",
+        "V3-bdg_astanaanyar_panjunan--4--4",
+        "V3-bdg_bojongloa-kaler_babakan-asih--5--4",
+        "V3-bdg_bojongloa-kidul_situsaeur--5--3",
+        "V2-KOPO--6--3",
+        "V2-KOPO--6--2",
+        "V3-bdg_bojongloa-kaler_kopo--6--1",
+        "V2-SITUSAEUR--5--1",
+        "V2-SITUSAEUR--5-+0",
+        "V2-SITUSAEUR--5-+1",
+        "V3-bdg_bojongloa-kidul_situsaeur--5-+2",
+        "V2-KEBON-LEGA--4-+2",
+        "V2-KEBON-LEGA--4-+3",
+        "V2-CIBADUYUT--4-+4",
+        "V3-bdg_bojongloa-kidul_mekar-wangi--4-+5",
+        "V3-bdg_bojongloa-kidul_cibaduyut-wetan--4-+6",
+        "V2-CIBADUYUT-WETAN--4-+7"
+      ],
+      "coords": [
+        [
+          -5,
+          -29
+        ],
+        [
+          -5,
+          -28
+        ],
+        [
+          -5,
+          -27
+        ],
+        [
+          -5,
+          -26
+        ],
+        [
+          -5,
+          -25
+        ],
+        [
+          -4,
+          -25
+        ],
+        [
+          -4,
+          -24
+        ],
+        [
+          -4,
+          -23
+        ],
+        [
+          -4,
+          -22
+        ],
+        [
+          -4,
+          -21
+        ],
+        [
+          -4,
+          -20
+        ],
+        [
+          -5,
+          -20
+        ],
+        [
+          -6,
+          -20
+        ],
+        [
+          -6,
+          -19
+        ],
+        [
+          -6,
+          -18
+        ],
+        [
+          -6,
+          -17
+        ],
+        [
+          -5,
+          -17
+        ],
+        [
+          -4,
+          -17
+        ],
+        [
+          -4,
+          -16
+        ],
+        [
+          -4,
+          -15
+        ],
+        [
+          -4,
+          -14
+        ],
+        [
+          -5,
+          -14
+        ],
+        [
+          -6,
+          -14
+        ],
+        [
+          -7,
+          -14
+        ],
+        [
+          -7,
+          -13
+        ],
+        [
+          -7,
+          -12
+        ],
+        [
+          -7,
+          -11
+        ],
+        [
+          -7,
+          -10
+        ],
+        [
+          -7,
+          -9
+        ],
+        [
+          -7,
+          -8
+        ],
+        [
+          -6,
+          -8
+        ],
+        [
+          -6,
+          -7
+        ],
+        [
+          -5,
+          -7
+        ],
+        [
+          -5,
+          -6
+        ],
+        [
+          -4,
+          -6
+        ],
+        [
+          -4,
+          -5
+        ],
+        [
+          -4,
+          -4
+        ],
+        [
+          -5,
+          -4
+        ],
+        [
+          -5,
+          -3
+        ],
+        [
+          -6,
+          -3
+        ],
+        [
+          -6,
+          -2
+        ],
+        [
+          -6,
+          -1
+        ],
+        [
+          -5,
+          -1
+        ],
+        [
+          -5,
+          0
+        ],
+        [
+          -5,
+          1
+        ],
+        [
+          -5,
+          2
+        ],
+        [
+          -4,
+          2
+        ],
+        [
+          -4,
+          3
+        ],
+        [
+          -4,
+          4
+        ],
+        [
+          -4,
+          5
+        ],
+        [
+          -4,
+          6
+        ],
+        [
+          -4,
+          7
+        ]
+      ],
+      "districts": [
+        "Cidadap",
+        "Sukasari",
+        "Sukajadi",
+        "Cicendo",
+        "Andir",
+        "Bojongloa Kaler",
+        "Astanaanyar",
+        "Bojongloa Kidul"
+      ],
+      "villages": [
+        "bdg/cidadap/ledeng",
+        "bdg/sukasari/gegerkalong",
+        "bdg/sukajadi/pasteur",
+        "bdg/sukajadi/cipedes",
+        "bdg/sukajadi/sukabungah",
+        "bdg/sukajadi/sukagalih",
+        "bdg/cicendo/pajajaran",
+        "bdg/cicendo/husein-sastranegara",
+        "bdg/andir/campaka",
+        "bdg/andir/kebon-jeruk",
+        "bdg/bojongloa-kaler/jamika",
+        "bdg/bojongloa-kaler/babakan-tarogong",
+        "bdg/astanaanyar/panjunan",
+        "bdg/bojongloa-kaler/babakan-asih",
+        "bdg/bojongloa-kidul/situsaeur",
+        "bdg/bojongloa-kaler/kopo",
+        "bdg/bojongloa-kidul/kebon-lega",
+        "bdg/bojongloa-kidul/cibaduyut",
+        "bdg/bojongloa-kidul/mekar-wangi",
+        "bdg/bojongloa-kidul/cibaduyut-wetan"
+      ],
+      "seams": [
+        {
+          "id": "TEP-001",
+          "from": "V3-bdg_cidadap_ledeng--5--29",
+          "to": "V3-bdg_cidadap_ledeng--5--28",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-002",
+          "from": "V3-bdg_cidadap_ledeng--5--28",
+          "to": "V3-bdg_cidadap_ledeng--5--27",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-003",
+          "from": "V3-bdg_cidadap_ledeng--5--27",
+          "to": "V2-GEGERKALONG--5--26",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-004",
+          "from": "V2-GEGERKALONG--5--26",
+          "to": "V2-GEGERKALONG--5--25",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-005",
+          "from": "V2-GEGERKALONG--5--25",
+          "to": "V2-GEGERKALONG--4--25",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-006",
+          "from": "V2-GEGERKALONG--4--25",
+          "to": "V3-bdg_sukasari_gegerkalong--4--24",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-007",
+          "from": "V3-bdg_sukasari_gegerkalong--4--24",
+          "to": "V3-bdg_sukasari_gegerkalong--4--23",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-008",
+          "from": "V3-bdg_sukasari_gegerkalong--4--23",
+          "to": "V3-bdg_sukajadi_pasteur--4--22",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-009",
+          "from": "V3-bdg_sukajadi_pasteur--4--22",
+          "to": "V3-bdg_sukajadi_pasteur--4--21",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-010",
+          "from": "V3-bdg_sukajadi_pasteur--4--21",
+          "to": "V2-PASTEUR--4--20",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-011",
+          "from": "V2-PASTEUR--4--20",
+          "to": "V3-bdg_sukajadi_cipedes--5--20",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-012",
+          "from": "V3-bdg_sukajadi_cipedes--5--20",
+          "to": "V3-bdg_sukajadi_cipedes--6--20",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-013",
+          "from": "V3-bdg_sukajadi_cipedes--6--20",
+          "to": "V3-bdg_sukajadi_sukabungah--6--19",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-014",
+          "from": "V3-bdg_sukajadi_sukabungah--6--19",
+          "to": "V3-bdg_sukajadi_sukabungah--6--18",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-015",
+          "from": "V3-bdg_sukajadi_sukabungah--6--18",
+          "to": "V3-bdg_sukajadi_sukagalih--6--17",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-016",
+          "from": "V3-bdg_sukajadi_sukagalih--6--17",
+          "to": "V3-bdg_cicendo_pajajaran--5--17",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-017",
+          "from": "V3-bdg_cicendo_pajajaran--5--17",
+          "to": "V2-PAJAJARAN--4--17",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-018",
+          "from": "V2-PAJAJARAN--4--17",
+          "to": "V2-PAJAJARAN--4--16",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-019",
+          "from": "V2-PAJAJARAN--4--16",
+          "to": "V3-bdg_cicendo_pajajaran--4--15",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-020",
+          "from": "V3-bdg_cicendo_pajajaran--4--15",
+          "to": "V2-HUSEIN-SASTRANEGARA--4--14",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-021",
+          "from": "V2-HUSEIN-SASTRANEGARA--4--14",
+          "to": "V2-HUSEIN-SASTRANEGARA--5--14",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-022",
+          "from": "V2-HUSEIN-SASTRANEGARA--5--14",
+          "to": "V2-HUSEIN-SASTRANEGARA--6--14",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-023",
+          "from": "V2-HUSEIN-SASTRANEGARA--6--14",
+          "to": "V2-HUSEIN-SASTRANEGARA--7--14",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-024",
+          "from": "V2-HUSEIN-SASTRANEGARA--7--14",
+          "to": "V2-HUSEIN-SASTRANEGARA--7--13",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-025",
+          "from": "V2-HUSEIN-SASTRANEGARA--7--13",
+          "to": "V3-bdg_cicendo_husein-sastranegara--7--12",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-026",
+          "from": "V3-bdg_cicendo_husein-sastranegara--7--12",
+          "to": "V3-bdg_cicendo_husein-sastranegara--7--11",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-027",
+          "from": "V3-bdg_cicendo_husein-sastranegara--7--11",
+          "to": "V3-bdg_cicendo_husein-sastranegara--7--10",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-028",
+          "from": "V3-bdg_cicendo_husein-sastranegara--7--10",
+          "to": "V3-bdg_andir_campaka--7--9",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-029",
+          "from": "V3-bdg_andir_campaka--7--9",
+          "to": "V3-bdg_andir_kebon-jeruk--7--8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-030",
+          "from": "V3-bdg_andir_kebon-jeruk--7--8",
+          "to": "V2-JAMIKA--6--8",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-031",
+          "from": "V2-JAMIKA--6--8",
+          "to": "V3-bdg_bojongloa-kaler_jamika--6--7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-032",
+          "from": "V3-bdg_bojongloa-kaler_jamika--6--7",
+          "to": "V2-BABAKAN-TAROGONG--5--7",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-033",
+          "from": "V2-BABAKAN-TAROGONG--5--7",
+          "to": "V2-BABAKAN-TAROGONG--5--6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-034",
+          "from": "V2-BABAKAN-TAROGONG--5--6",
+          "to": "V2-PNJ--4--6",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-035",
+          "from": "V2-PNJ--4--6",
+          "to": "V2-PNJ--4--5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-036",
+          "from": "V2-PNJ--4--5",
+          "to": "V3-bdg_astanaanyar_panjunan--4--4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-037",
+          "from": "V3-bdg_astanaanyar_panjunan--4--4",
+          "to": "V3-bdg_bojongloa-kaler_babakan-asih--5--4",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-038",
+          "from": "V3-bdg_bojongloa-kaler_babakan-asih--5--4",
+          "to": "V3-bdg_bojongloa-kidul_situsaeur--5--3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-039",
+          "from": "V3-bdg_bojongloa-kidul_situsaeur--5--3",
+          "to": "V2-KOPO--6--3",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-040",
+          "from": "V2-KOPO--6--3",
+          "to": "V2-KOPO--6--2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-041",
+          "from": "V2-KOPO--6--2",
+          "to": "V3-bdg_bojongloa-kaler_kopo--6--1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-042",
+          "from": "V3-bdg_bojongloa-kaler_kopo--6--1",
+          "to": "V2-SITUSAEUR--5--1",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-043",
+          "from": "V2-SITUSAEUR--5--1",
+          "to": "V2-SITUSAEUR--5-+0",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-044",
+          "from": "V2-SITUSAEUR--5-+0",
+          "to": "V2-SITUSAEUR--5-+1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-045",
+          "from": "V2-SITUSAEUR--5-+1",
+          "to": "V3-bdg_bojongloa-kidul_situsaeur--5-+2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-046",
+          "from": "V3-bdg_bojongloa-kidul_situsaeur--5-+2",
+          "to": "V2-KEBON-LEGA--4-+2",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-047",
+          "from": "V2-KEBON-LEGA--4-+2",
+          "to": "V2-KEBON-LEGA--4-+3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-048",
+          "from": "V2-KEBON-LEGA--4-+3",
+          "to": "V2-CIBADUYUT--4-+4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-049",
+          "from": "V2-CIBADUYUT--4-+4",
+          "to": "V3-bdg_bojongloa-kidul_mekar-wangi--4-+5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-050",
+          "from": "V3-bdg_bojongloa-kidul_mekar-wangi--4-+5",
+          "to": "V3-bdg_bojongloa-kidul_cibaduyut-wetan--4-+6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "TEP-051",
+          "from": "V3-bdg_bojongloa-kidul_cibaduyut-wetan--4-+6",
+          "to": "V2-CIBADUYUT-WETAN--4-+7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "FRONTIER_IN",
+          "slot": "V3-bdg_cidadap_ledeng--5--29",
+          "side": "N",
+          "position": 0.5
+        },
+        {
+          "kind": "FRONTIER_OUT",
+          "slot": "V2-CIBADUYUT-WETAN--4-+7",
+          "side": "S",
+          "position": 0.5,
+          "receiver": "Citarum"
+        }
+      ],
+      "reference_osm_ids": [
+        "osm:way/43542980"
+      ]
+    },
+    {
+      "id": "BEU",
+      "name": "Cibeureum",
+      "class": "MAIN",
+      "width_m": [
+        6,
+        8
+      ],
+      "receiver": "Citarum",
+      "start": {
+        "point": [
+          -14,
+          -5
+        ],
+        "district": "Bandung Kulon",
+        "side": "N"
+      },
+      "via": [
+        {
+          "point": [
+            -16,
+            -1
+          ],
+          "district": "Bandung Kulon"
+        },
+        {
+          "point": [
+            -16,
+            2
+          ],
+          "district": "Bandung Kulon"
+        }
+      ],
+      "end": {
+        "point": [
+          -16,
+          4
+        ],
+        "district": "Bandung Kulon",
+        "side": "S"
+      },
+      "evidence": "2009 inventory Lembang to Citarum; western corridor near Cimahi; schematic city segment only",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V3-bdg_bandung-kulon_cijerah--14--5",
+        "V3-bdg_bandung-kulon_cijerah--14--4",
+        "V3-bdg_bandung-kulon_caringin--15--4",
+        "V3-bdg_bandung-kulon_caringin--15--3",
+        "V3-bdg_bandung-kulon_caringin--15--2",
+        "V3-bdg_bandung-kulon_cigondewah-rahayu--16--2",
+        "V3-bdg_bandung-kulon_cigondewah-kaler--16--1",
+        "V3-bdg_bandung-kulon_cigondewah-kaler--16-+0",
+        "V3-bdg_bandung-kulon_cigondewah-kaler--16-+1",
+        "V3-bdg_bandung-kulon_cigondewah-kaler--16-+2",
+        "V3-bdg_bandung-kulon_cigondewah-kidul--16-+3",
+        "V3-bdg_bandung-kulon_cigondewah-kaler--16-+4"
+      ],
+      "coords": [
+        [
+          -14,
+          -5
+        ],
+        [
+          -14,
+          -4
+        ],
+        [
+          -15,
+          -4
+        ],
+        [
+          -15,
+          -3
+        ],
+        [
+          -15,
+          -2
+        ],
+        [
+          -16,
+          -2
+        ],
+        [
+          -16,
+          -1
+        ],
+        [
+          -16,
+          0
+        ],
+        [
+          -16,
+          1
+        ],
+        [
+          -16,
+          2
+        ],
+        [
+          -16,
+          3
+        ],
+        [
+          -16,
+          4
+        ]
+      ],
+      "districts": [
+        "Bandung Kulon"
+      ],
+      "villages": [
+        "bdg/bandung-kulon/cijerah",
+        "bdg/bandung-kulon/caringin",
+        "bdg/bandung-kulon/cigondewah-rahayu",
+        "bdg/bandung-kulon/cigondewah-kaler",
+        "bdg/bandung-kulon/cigondewah-kidul"
+      ],
+      "seams": [
+        {
+          "id": "BEU-001",
+          "from": "V3-bdg_bandung-kulon_cijerah--14--5",
+          "to": "V3-bdg_bandung-kulon_cijerah--14--4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BEU-002",
+          "from": "V3-bdg_bandung-kulon_cijerah--14--4",
+          "to": "V3-bdg_bandung-kulon_caringin--15--4",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BEU-003",
+          "from": "V3-bdg_bandung-kulon_caringin--15--4",
+          "to": "V3-bdg_bandung-kulon_caringin--15--3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BEU-004",
+          "from": "V3-bdg_bandung-kulon_caringin--15--3",
+          "to": "V3-bdg_bandung-kulon_caringin--15--2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BEU-005",
+          "from": "V3-bdg_bandung-kulon_caringin--15--2",
+          "to": "V3-bdg_bandung-kulon_cigondewah-rahayu--16--2",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BEU-006",
+          "from": "V3-bdg_bandung-kulon_cigondewah-rahayu--16--2",
+          "to": "V3-bdg_bandung-kulon_cigondewah-kaler--16--1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BEU-007",
+          "from": "V3-bdg_bandung-kulon_cigondewah-kaler--16--1",
+          "to": "V3-bdg_bandung-kulon_cigondewah-kaler--16-+0",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BEU-008",
+          "from": "V3-bdg_bandung-kulon_cigondewah-kaler--16-+0",
+          "to": "V3-bdg_bandung-kulon_cigondewah-kaler--16-+1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BEU-009",
+          "from": "V3-bdg_bandung-kulon_cigondewah-kaler--16-+1",
+          "to": "V3-bdg_bandung-kulon_cigondewah-kaler--16-+2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BEU-010",
+          "from": "V3-bdg_bandung-kulon_cigondewah-kaler--16-+2",
+          "to": "V3-bdg_bandung-kulon_cigondewah-kidul--16-+3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BEU-011",
+          "from": "V3-bdg_bandung-kulon_cigondewah-kidul--16-+3",
+          "to": "V3-bdg_bandung-kulon_cigondewah-kaler--16-+4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "FRONTIER_IN",
+          "slot": "V3-bdg_bandung-kulon_cijerah--14--5",
+          "side": "N",
+          "position": 0.5
+        },
+        {
+          "kind": "FRONTIER_OUT",
+          "slot": "V3-bdg_bandung-kulon_cigondewah-kaler--16-+4",
+          "side": "S",
+          "position": 0.5,
+          "receiver": "Citarum"
+        }
+      ],
+      "reference_osm_ids": []
+    },
+    {
+      "id": "KOL",
+      "name": "Cikapundung Kolot",
+      "class": "TRIBUTARY",
+      "width_m": [
+        4,
+        8
+      ],
+      "receiver": "Cikapundung (pertemuan luar atlas, belum dipastikan lokasi)",
+      "start": {
+        "point": [
+          2,
+          -13
+        ],
+        "district": "Bandung Wetan",
+        "kind": "SOURCE_AREA"
+      },
+      "via": [
+        {
+          "point": [
+            3,
+            -10
+          ],
+          "district": "Sumur Bandung"
+        },
+        {
+          "point": [
+            4,
+            -7
+          ],
+          "district": "Batununggal"
+        },
+        {
+          "point": [
+            6,
+            -2
+          ],
+          "village": "Binong",
+          "district": "Batununggal"
+        },
+        {
+          "point": [
+            5,
+            3
+          ],
+          "district": "Bandung Kidul"
+        }
+      ],
+      "end": {
+        "point": [
+          5,
+          8
+        ],
+        "district": "Bandung Kidul",
+        "side": "S"
+      },
+      "evidence": "2009 inventory tributary of Cikapundung; OSM incomplete segments, Pemprov confirms Binong; off-atlas receiver conceptual",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V2-CIHAPIT-+2--14",
+        "V2-MDK-+2--13",
+        "V2-MDK-+2--12",
+        "V3-bdg_bandung-wetan_cihapit-+3--12",
+        "V3-bdg_bandung-wetan_cihapit-+3--11",
+        "V3-bdg_sumur-bandung_kebon-pisang-+3--10",
+        "V2-KCP-+3--9",
+        "V2-KCP-+3--8",
+        "V3-bdg_batununggal_kacapiring-+4--8",
+        "V3-bdg_batununggal_kacapiring-+4--7",
+        "V3-bdg_batununggal_cibangkong-+4--6",
+        "V3-bdg_batununggal_cibangkong-+5--6",
+        "V2-CBK-+5--5",
+        "V3-bdg_lengkong_lingkar-selatan-+5--4",
+        "V3-bdg_batununggal_gumuruh-+5--3",
+        "V2-GMR-+6--3",
+        "V2-GMR-+6--2",
+        "V3-bdg_batununggal_binong-+6--1",
+        "V3-bdg_buahbatu_sekejati-+6-+0",
+        "BAT-02",
+        "BAT-01",
+        "BAT-06",
+        "BAT-10",
+        "V3-bdg_bandung-kidul_batununggal-+5-+4",
+        "V3-bdg_bandung-kidul_batununggal-+5-+5",
+        "G600-KJG-+5-+6",
+        "G600-KJG-+5-+7",
+        "V3-bdg_bandung-kidul_kujangsari-+5-+8"
+      ],
+      "coords": [
+        [
+          2,
+          -14
+        ],
+        [
+          2,
+          -13
+        ],
+        [
+          2,
+          -12
+        ],
+        [
+          3,
+          -12
+        ],
+        [
+          3,
+          -11
+        ],
+        [
+          3,
+          -10
+        ],
+        [
+          3,
+          -9
+        ],
+        [
+          3,
+          -8
+        ],
+        [
+          4,
+          -8
+        ],
+        [
+          4,
+          -7
+        ],
+        [
+          4,
+          -6
+        ],
+        [
+          5,
+          -6
+        ],
+        [
+          5,
+          -5
+        ],
+        [
+          5,
+          -4
+        ],
+        [
+          5,
+          -3
+        ],
+        [
+          6,
+          -3
+        ],
+        [
+          6,
+          -2
+        ],
+        [
+          6,
+          -1
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "districts": [
+        "Bandung Wetan",
+        "Sumur Bandung",
+        "Batununggal",
+        "Lengkong",
+        "Buahbatu",
+        "Bandung Kidul"
+      ],
+      "villages": [
+        "bdg/bandung-wetan/cihapit",
+        "bdg/sumur-bandung/merdeka",
+        "bdg/sumur-bandung/kebon-pisang",
+        "bdg/batununggal/kacapiring",
+        "bdg/batununggal/cibangkong",
+        "bdg/lengkong/lingkar-selatan",
+        "bdg/batununggal/gumuruh",
+        "bdg/batununggal/binong",
+        "bdg/buahbatu/sekejati",
+        "bdg/bandung-kidul/batununggal",
+        "bdg/bandung-kidul/kujangsari"
+      ],
+      "seams": [
+        {
+          "id": "KOL-001",
+          "from": "V2-CIHAPIT-+2--14",
+          "to": "V2-MDK-+2--13",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-002",
+          "from": "V2-MDK-+2--13",
+          "to": "V2-MDK-+2--12",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-003",
+          "from": "V2-MDK-+2--12",
+          "to": "V3-bdg_bandung-wetan_cihapit-+3--12",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-004",
+          "from": "V3-bdg_bandung-wetan_cihapit-+3--12",
+          "to": "V3-bdg_bandung-wetan_cihapit-+3--11",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-005",
+          "from": "V3-bdg_bandung-wetan_cihapit-+3--11",
+          "to": "V3-bdg_sumur-bandung_kebon-pisang-+3--10",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-006",
+          "from": "V3-bdg_sumur-bandung_kebon-pisang-+3--10",
+          "to": "V2-KCP-+3--9",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-007",
+          "from": "V2-KCP-+3--9",
+          "to": "V2-KCP-+3--8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-008",
+          "from": "V2-KCP-+3--8",
+          "to": "V3-bdg_batununggal_kacapiring-+4--8",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-009",
+          "from": "V3-bdg_batununggal_kacapiring-+4--8",
+          "to": "V3-bdg_batununggal_kacapiring-+4--7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-010",
+          "from": "V3-bdg_batununggal_kacapiring-+4--7",
+          "to": "V3-bdg_batununggal_cibangkong-+4--6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-011",
+          "from": "V3-bdg_batununggal_cibangkong-+4--6",
+          "to": "V3-bdg_batununggal_cibangkong-+5--6",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-012",
+          "from": "V3-bdg_batununggal_cibangkong-+5--6",
+          "to": "V2-CBK-+5--5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-013",
+          "from": "V2-CBK-+5--5",
+          "to": "V3-bdg_lengkong_lingkar-selatan-+5--4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-014",
+          "from": "V3-bdg_lengkong_lingkar-selatan-+5--4",
+          "to": "V3-bdg_batununggal_gumuruh-+5--3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-015",
+          "from": "V3-bdg_batununggal_gumuruh-+5--3",
+          "to": "V2-GMR-+6--3",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-016",
+          "from": "V2-GMR-+6--3",
+          "to": "V2-GMR-+6--2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-017",
+          "from": "V2-GMR-+6--2",
+          "to": "V3-bdg_batununggal_binong-+6--1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-018",
+          "from": "V3-bdg_batununggal_binong-+6--1",
+          "to": "V3-bdg_buahbatu_sekejati-+6-+0",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-019",
+          "from": "V3-bdg_buahbatu_sekejati-+6-+0",
+          "to": "BAT-02",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-020",
+          "from": "BAT-02",
+          "to": "BAT-01",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-021",
+          "from": "BAT-01",
+          "to": "BAT-06",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-022",
+          "from": "BAT-06",
+          "to": "BAT-10",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-023",
+          "from": "BAT-10",
+          "to": "V3-bdg_bandung-kidul_batununggal-+5-+4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-024",
+          "from": "V3-bdg_bandung-kidul_batununggal-+5-+4",
+          "to": "V3-bdg_bandung-kidul_batununggal-+5-+5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-025",
+          "from": "V3-bdg_bandung-kidul_batununggal-+5-+5",
+          "to": "G600-KJG-+5-+6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-026",
+          "from": "G600-KJG-+5-+6",
+          "to": "G600-KJG-+5-+7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "KOL-027",
+          "from": "G600-KJG-+5-+7",
+          "to": "V3-bdg_bandung-kidul_kujangsari-+5-+8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "SOURCE_AREA",
+          "slot": "V2-CIHAPIT-+2--14",
+          "side": null,
+          "position": 0.5
+        },
+        {
+          "kind": "FRONTIER_OUT",
+          "slot": "V3-bdg_bandung-kidul_kujangsari-+5-+8",
+          "side": "S",
+          "position": 0.5,
+          "receiver": "Cikapundung (pertemuan luar atlas, belum dipastikan lokasi)"
+        }
+      ],
+      "reference_osm_ids": [
+        "osm:way/154205203",
+        "osm:way/1363308079",
+        "osm:way/1370415596",
+        "osm:way/1370415597",
+        "osm:way/1370415600"
+      ]
+    },
+    {
+      "id": "DUR",
+      "name": "Cidurian",
+      "class": "MAIN",
+      "width_m": [
+        6,
+        12
+      ],
+      "receiver": "Citarum",
+      "start": {
+        "point": [
+          5,
+          -21
+        ],
+        "district": "Cibeunying Kaler",
+        "side": "N"
+      },
+      "via": [
+        {
+          "point": [
+            6,
+            -13
+          ],
+          "district": "Cibeunying Kidul"
+        },
+        {
+          "point": [
+            9,
+            -8
+          ],
+          "district": "Kiaracondong"
+        },
+        {
+          "point": [
+            11,
+            -3
+          ],
+          "district": "Kiaracondong"
+        },
+        {
+          "point": [
+            12,
+            1
+          ],
+          "district": "Buahbatu"
+        },
+        {
+          "point": [
+            13,
+            4
+          ],
+          "district": "Rancasari"
+        }
+      ],
+      "end": {
+        "point": [
+          13,
+          7
+        ],
+        "district": "Rancasari",
+        "side": "S"
+      },
+      "evidence": "DLHK 2018 Cidurian map/infographic; BPS district list and 2009 inventory",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V3-bdg_cibeunying-kaler_cigadung-+5--21",
+        "V3-bdg_cibeunying-kaler_cigadung-+5--20",
+        "V2-CIGADUNG-+5--19",
+        "V2-CIGADUNG-+5--18",
+        "V2-CIGADUNG-+5--17",
+        "V2-CIGADUNG-+6--17",
+        "V2-SUKALUYU-+6--16",
+        "V3-bdg_cibeunying-kidul_cikutra-+6--15",
+        "V3-bdg_cibeunying-kidul_cikutra-+6--14",
+        "V3-bdg_cibeunying-kidul_cikutra-+6--13",
+        "V2-CIKUTRA-+6--12",
+        "V2-SUKAPADA-+7--12",
+        "V3-bdg_cibeunying-kidul_cikutra-+7--11",
+        "V2-CICADAS-+7--10",
+        "V3-bdg_cibeunying-kidul_padasuka-+8--10",
+        "V2-CICAHEUM-+8--9",
+        "V2-CICAHEUM-+9--9",
+        "V3-bdg_kiaracondong_babakan-surabaya-+9--8",
+        "V3-bdg_kiaracondong_babakan-surabaya-+9--7",
+        "V2-BABAKAN-SURABAYA-+10--7",
+        "V2-BABAKAN-SARI-+10--6",
+        "V2-SUKAPURA-+10--5",
+        "V2-SUKAPURA-+10--4",
+        "V2-SUKAPURA-+11--4",
+        "V2-SUKAPURA-+11--3",
+        "V2-SUKAPURA-+11--2",
+        "V3-bdg_buahbatu_jati-sari-+11--1",
+        "V3-bdg_buahbatu_jati-sari-+11-+0",
+        "V3-bdg_buahbatu_jati-sari-+11-+1",
+        "V2-SEKEJATI-+11-+2",
+        "V2-MANJAHLEGA-+12-+2",
+        "V3-bdg_rancasari_manjahlega-+12-+3",
+        "V3-bdg_rancasari_manjahlega-+13-+3",
+        "V3-bdg_rancasari_manjahlega-+13-+4",
+        "V2-MEKAR-JAYA-+13-+5",
+        "V2-MEKAR-JAYA-+13-+6",
+        "V3-bdg_rancasari_mekar-jaya-+13-+7"
+      ],
+      "coords": [
+        [
+          5,
+          -21
+        ],
+        [
+          5,
+          -20
+        ],
+        [
+          5,
+          -19
+        ],
+        [
+          5,
+          -18
+        ],
+        [
+          5,
+          -17
+        ],
+        [
+          6,
+          -17
+        ],
+        [
+          6,
+          -16
+        ],
+        [
+          6,
+          -15
+        ],
+        [
+          6,
+          -14
+        ],
+        [
+          6,
+          -13
+        ],
+        [
+          6,
+          -12
+        ],
+        [
+          7,
+          -12
+        ],
+        [
+          7,
+          -11
+        ],
+        [
+          7,
+          -10
+        ],
+        [
+          8,
+          -10
+        ],
+        [
+          8,
+          -9
+        ],
+        [
+          9,
+          -9
+        ],
+        [
+          9,
+          -8
+        ],
+        [
+          9,
+          -7
+        ],
+        [
+          10,
+          -7
+        ],
+        [
+          10,
+          -6
+        ],
+        [
+          10,
+          -5
+        ],
+        [
+          10,
+          -4
+        ],
+        [
+          11,
+          -4
+        ],
+        [
+          11,
+          -3
+        ],
+        [
+          11,
+          -2
+        ],
+        [
+          11,
+          -1
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          7
+        ]
+      ],
+      "districts": [
+        "Cibeunying Kaler",
+        "Cibeunying Kidul",
+        "Kiaracondong",
+        "Buahbatu",
+        "Rancasari"
+      ],
+      "villages": [
+        "bdg/cibeunying-kaler/cigadung",
+        "bdg/cibeunying-kaler/sukaluyu",
+        "bdg/cibeunying-kidul/cikutra",
+        "bdg/cibeunying-kidul/sukapada",
+        "bdg/cibeunying-kidul/cicadas",
+        "bdg/cibeunying-kidul/padasuka",
+        "bdg/kiaracondong/cicaheum",
+        "bdg/kiaracondong/babakan-surabaya",
+        "bdg/kiaracondong/babakan-sari",
+        "bdg/kiaracondong/sukapura",
+        "bdg/buahbatu/jati-sari",
+        "bdg/buahbatu/sekejati",
+        "bdg/rancasari/manjahlega",
+        "bdg/rancasari/mekar-jaya"
+      ],
+      "seams": [
+        {
+          "id": "DUR-001",
+          "from": "V3-bdg_cibeunying-kaler_cigadung-+5--21",
+          "to": "V3-bdg_cibeunying-kaler_cigadung-+5--20",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-002",
+          "from": "V3-bdg_cibeunying-kaler_cigadung-+5--20",
+          "to": "V2-CIGADUNG-+5--19",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-003",
+          "from": "V2-CIGADUNG-+5--19",
+          "to": "V2-CIGADUNG-+5--18",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-004",
+          "from": "V2-CIGADUNG-+5--18",
+          "to": "V2-CIGADUNG-+5--17",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-005",
+          "from": "V2-CIGADUNG-+5--17",
+          "to": "V2-CIGADUNG-+6--17",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-006",
+          "from": "V2-CIGADUNG-+6--17",
+          "to": "V2-SUKALUYU-+6--16",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-007",
+          "from": "V2-SUKALUYU-+6--16",
+          "to": "V3-bdg_cibeunying-kidul_cikutra-+6--15",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-008",
+          "from": "V3-bdg_cibeunying-kidul_cikutra-+6--15",
+          "to": "V3-bdg_cibeunying-kidul_cikutra-+6--14",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-009",
+          "from": "V3-bdg_cibeunying-kidul_cikutra-+6--14",
+          "to": "V3-bdg_cibeunying-kidul_cikutra-+6--13",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-010",
+          "from": "V3-bdg_cibeunying-kidul_cikutra-+6--13",
+          "to": "V2-CIKUTRA-+6--12",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-011",
+          "from": "V2-CIKUTRA-+6--12",
+          "to": "V2-SUKAPADA-+7--12",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-012",
+          "from": "V2-SUKAPADA-+7--12",
+          "to": "V3-bdg_cibeunying-kidul_cikutra-+7--11",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-013",
+          "from": "V3-bdg_cibeunying-kidul_cikutra-+7--11",
+          "to": "V2-CICADAS-+7--10",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-014",
+          "from": "V2-CICADAS-+7--10",
+          "to": "V3-bdg_cibeunying-kidul_padasuka-+8--10",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-015",
+          "from": "V3-bdg_cibeunying-kidul_padasuka-+8--10",
+          "to": "V2-CICAHEUM-+8--9",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-016",
+          "from": "V2-CICAHEUM-+8--9",
+          "to": "V2-CICAHEUM-+9--9",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-017",
+          "from": "V2-CICAHEUM-+9--9",
+          "to": "V3-bdg_kiaracondong_babakan-surabaya-+9--8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-018",
+          "from": "V3-bdg_kiaracondong_babakan-surabaya-+9--8",
+          "to": "V3-bdg_kiaracondong_babakan-surabaya-+9--7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-019",
+          "from": "V3-bdg_kiaracondong_babakan-surabaya-+9--7",
+          "to": "V2-BABAKAN-SURABAYA-+10--7",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-020",
+          "from": "V2-BABAKAN-SURABAYA-+10--7",
+          "to": "V2-BABAKAN-SARI-+10--6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-021",
+          "from": "V2-BABAKAN-SARI-+10--6",
+          "to": "V2-SUKAPURA-+10--5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-022",
+          "from": "V2-SUKAPURA-+10--5",
+          "to": "V2-SUKAPURA-+10--4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-023",
+          "from": "V2-SUKAPURA-+10--4",
+          "to": "V2-SUKAPURA-+11--4",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-024",
+          "from": "V2-SUKAPURA-+11--4",
+          "to": "V2-SUKAPURA-+11--3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-025",
+          "from": "V2-SUKAPURA-+11--3",
+          "to": "V2-SUKAPURA-+11--2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-026",
+          "from": "V2-SUKAPURA-+11--2",
+          "to": "V3-bdg_buahbatu_jati-sari-+11--1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-027",
+          "from": "V3-bdg_buahbatu_jati-sari-+11--1",
+          "to": "V3-bdg_buahbatu_jati-sari-+11-+0",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-028",
+          "from": "V3-bdg_buahbatu_jati-sari-+11-+0",
+          "to": "V3-bdg_buahbatu_jati-sari-+11-+1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-029",
+          "from": "V3-bdg_buahbatu_jati-sari-+11-+1",
+          "to": "V2-SEKEJATI-+11-+2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-030",
+          "from": "V2-SEKEJATI-+11-+2",
+          "to": "V2-MANJAHLEGA-+12-+2",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-031",
+          "from": "V2-MANJAHLEGA-+12-+2",
+          "to": "V3-bdg_rancasari_manjahlega-+12-+3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-032",
+          "from": "V3-bdg_rancasari_manjahlega-+12-+3",
+          "to": "V3-bdg_rancasari_manjahlega-+13-+3",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-033",
+          "from": "V3-bdg_rancasari_manjahlega-+13-+3",
+          "to": "V3-bdg_rancasari_manjahlega-+13-+4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-034",
+          "from": "V3-bdg_rancasari_manjahlega-+13-+4",
+          "to": "V2-MEKAR-JAYA-+13-+5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-035",
+          "from": "V2-MEKAR-JAYA-+13-+5",
+          "to": "V2-MEKAR-JAYA-+13-+6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "DUR-036",
+          "from": "V2-MEKAR-JAYA-+13-+6",
+          "to": "V3-bdg_rancasari_mekar-jaya-+13-+7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "FRONTIER_IN",
+          "slot": "V3-bdg_cibeunying-kaler_cigadung-+5--21",
+          "side": "N",
+          "position": 0.5
+        },
+        {
+          "kind": "FRONTIER_OUT",
+          "slot": "V3-bdg_rancasari_mekar-jaya-+13-+7",
+          "side": "S",
+          "position": 0.5,
+          "receiver": "Citarum"
+        }
+      ],
+      "reference_osm_ids": []
+    },
+    {
+      "id": "PAM",
+      "name": "Cipamokolan",
+      "class": "MAIN",
+      "width_m": [
+        5,
+        15
+      ],
+      "receiver": "Citarum",
+      "start": {
+        "point": [
+          14,
+          -16
+        ],
+        "district": "Mandalajati",
+        "side": "N"
+      },
+      "via": [
+        {
+          "point": [
+            14,
+            -9
+          ],
+          "district": "Antapani"
+        },
+        {
+          "point": [
+            13,
+            -5
+          ],
+          "district": "Arcamanik"
+        },
+        {
+          "point": [
+            16,
+            0
+          ],
+          "district": "Rancasari"
+        },
+        {
+          "point": [
+            16,
+            4
+          ],
+          "district": "Rancasari"
+        }
+      ],
+      "end": {
+        "point": [
+          17,
+          8
+        ],
+        "district": "Rancasari",
+        "side": "S"
+      },
+      "evidence": "2009 inventory Manglayang to Citarum; BPS lists Mandalajati, Kiaracondong, Rancasari; schematic path may differ",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V3-bdg_mandalajati_jatihandap-+14--16",
+        "V3-bdg_mandalajati_jatihandap-+14--15",
+        "V2-JATIHANDAP-+14--14",
+        "V2-JATIHANDAP-+14--13",
+        "V3-bdg_mandalajati_karang-pamulang-+14--12",
+        "V2-KARANG-PAMULANG-+14--11",
+        "V2-KARANG-PAMULANG-+14--10",
+        "V3-bdg_antapani_antapani-wetan-+14--9",
+        "V3-bdg_antapani_antapani-wetan-+14--8",
+        "V2-ANTAPANI-KULON-+14--7",
+        "V2-ANTAPANI-KULON-+14--6",
+        "V3-bdg_antapani_antapani-tengah-+14--5",
+        "V3-bdg_antapani_antapani-kidul-+14--4",
+        "V3-bdg_antapani_antapani-kidul-+14--3",
+        "V3-bdg_arcamanik_cisaranten-endah-+14--2",
+        "V3-bdg_arcamanik_cisaranten-endah-+15--2",
+        "V2-CIPAMOKOLAN-+15--1",
+        "V2-CIPAMOKOLAN-+15-+0",
+        "V2-CIPAMOKOLAN-+16-+0",
+        "V2-CIPAMOKOLAN-+16-+1",
+        "V2-CIPAMOKOLAN-+16-+2",
+        "V2-CIPAMOKOLAN-+16-+3",
+        "V3-bdg_rancasari_derwati-+16-+4",
+        "V3-bdg_rancasari_derwati-+16-+5",
+        "V3-bdg_rancasari_derwati-+16-+6",
+        "V3-bdg_rancasari_derwati-+17-+6",
+        "V3-bdg_rancasari_derwati-+17-+7",
+        "V3-bdg_rancasari_derwati-+17-+8"
+      ],
+      "coords": [
+        [
+          14,
+          -16
+        ],
+        [
+          14,
+          -15
+        ],
+        [
+          14,
+          -14
+        ],
+        [
+          14,
+          -13
+        ],
+        [
+          14,
+          -12
+        ],
+        [
+          14,
+          -11
+        ],
+        [
+          14,
+          -10
+        ],
+        [
+          14,
+          -9
+        ],
+        [
+          14,
+          -8
+        ],
+        [
+          14,
+          -7
+        ],
+        [
+          14,
+          -6
+        ],
+        [
+          14,
+          -5
+        ],
+        [
+          14,
+          -4
+        ],
+        [
+          14,
+          -3
+        ],
+        [
+          14,
+          -2
+        ],
+        [
+          15,
+          -2
+        ],
+        [
+          15,
+          -1
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          17,
+          8
+        ]
+      ],
+      "districts": [
+        "Mandalajati",
+        "Antapani",
+        "Arcamanik",
+        "Rancasari"
+      ],
+      "villages": [
+        "bdg/mandalajati/jatihandap",
+        "bdg/mandalajati/karang-pamulang",
+        "bdg/antapani/antapani-wetan",
+        "bdg/antapani/antapani-kulon",
+        "bdg/antapani/antapani-tengah",
+        "bdg/antapani/antapani-kidul",
+        "bdg/arcamanik/cisaranten-endah",
+        "bdg/rancasari/cipamokolan",
+        "bdg/rancasari/derwati"
+      ],
+      "seams": [
+        {
+          "id": "PAM-001",
+          "from": "V3-bdg_mandalajati_jatihandap-+14--16",
+          "to": "V3-bdg_mandalajati_jatihandap-+14--15",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-002",
+          "from": "V3-bdg_mandalajati_jatihandap-+14--15",
+          "to": "V2-JATIHANDAP-+14--14",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-003",
+          "from": "V2-JATIHANDAP-+14--14",
+          "to": "V2-JATIHANDAP-+14--13",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-004",
+          "from": "V2-JATIHANDAP-+14--13",
+          "to": "V3-bdg_mandalajati_karang-pamulang-+14--12",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-005",
+          "from": "V3-bdg_mandalajati_karang-pamulang-+14--12",
+          "to": "V2-KARANG-PAMULANG-+14--11",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-006",
+          "from": "V2-KARANG-PAMULANG-+14--11",
+          "to": "V2-KARANG-PAMULANG-+14--10",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-007",
+          "from": "V2-KARANG-PAMULANG-+14--10",
+          "to": "V3-bdg_antapani_antapani-wetan-+14--9",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-008",
+          "from": "V3-bdg_antapani_antapani-wetan-+14--9",
+          "to": "V3-bdg_antapani_antapani-wetan-+14--8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-009",
+          "from": "V3-bdg_antapani_antapani-wetan-+14--8",
+          "to": "V2-ANTAPANI-KULON-+14--7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-010",
+          "from": "V2-ANTAPANI-KULON-+14--7",
+          "to": "V2-ANTAPANI-KULON-+14--6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-011",
+          "from": "V2-ANTAPANI-KULON-+14--6",
+          "to": "V3-bdg_antapani_antapani-tengah-+14--5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-012",
+          "from": "V3-bdg_antapani_antapani-tengah-+14--5",
+          "to": "V3-bdg_antapani_antapani-kidul-+14--4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-013",
+          "from": "V3-bdg_antapani_antapani-kidul-+14--4",
+          "to": "V3-bdg_antapani_antapani-kidul-+14--3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-014",
+          "from": "V3-bdg_antapani_antapani-kidul-+14--3",
+          "to": "V3-bdg_arcamanik_cisaranten-endah-+14--2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-015",
+          "from": "V3-bdg_arcamanik_cisaranten-endah-+14--2",
+          "to": "V3-bdg_arcamanik_cisaranten-endah-+15--2",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-016",
+          "from": "V3-bdg_arcamanik_cisaranten-endah-+15--2",
+          "to": "V2-CIPAMOKOLAN-+15--1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-017",
+          "from": "V2-CIPAMOKOLAN-+15--1",
+          "to": "V2-CIPAMOKOLAN-+15-+0",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-018",
+          "from": "V2-CIPAMOKOLAN-+15-+0",
+          "to": "V2-CIPAMOKOLAN-+16-+0",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-019",
+          "from": "V2-CIPAMOKOLAN-+16-+0",
+          "to": "V2-CIPAMOKOLAN-+16-+1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-020",
+          "from": "V2-CIPAMOKOLAN-+16-+1",
+          "to": "V2-CIPAMOKOLAN-+16-+2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-021",
+          "from": "V2-CIPAMOKOLAN-+16-+2",
+          "to": "V2-CIPAMOKOLAN-+16-+3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-022",
+          "from": "V2-CIPAMOKOLAN-+16-+3",
+          "to": "V3-bdg_rancasari_derwati-+16-+4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-023",
+          "from": "V3-bdg_rancasari_derwati-+16-+4",
+          "to": "V3-bdg_rancasari_derwati-+16-+5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-024",
+          "from": "V3-bdg_rancasari_derwati-+16-+5",
+          "to": "V3-bdg_rancasari_derwati-+16-+6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-025",
+          "from": "V3-bdg_rancasari_derwati-+16-+6",
+          "to": "V3-bdg_rancasari_derwati-+17-+6",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-026",
+          "from": "V3-bdg_rancasari_derwati-+17-+6",
+          "to": "V3-bdg_rancasari_derwati-+17-+7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAM-027",
+          "from": "V3-bdg_rancasari_derwati-+17-+7",
+          "to": "V3-bdg_rancasari_derwati-+17-+8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "FRONTIER_IN",
+          "slot": "V3-bdg_mandalajati_jatihandap-+14--16",
+          "side": "N",
+          "position": 0.5
+        },
+        {
+          "kind": "FRONTIER_OUT",
+          "slot": "V3-bdg_rancasari_derwati-+17-+8",
+          "side": "S",
+          "position": 0.5,
+          "receiver": "Citarum"
+        }
+      ],
+      "reference_osm_ids": []
+    },
+    {
+      "id": "NAM",
+      "name": "Cinambo",
+      "class": "MAIN",
+      "width_m": [
+        2,
+        20
+      ],
+      "receiver": "Cikeruh → Citarum",
+      "start": {
+        "point": [
+          25,
+          -15
+        ],
+        "district": "Ujungberung",
+        "side": "N"
+      },
+      "via": [
+        {
+          "point": [
+            25,
+            -10
+          ],
+          "district": "Ujungberung"
+        },
+        {
+          "point": [
+            23,
+            -6
+          ],
+          "district": "Cinambo"
+        },
+        {
+          "point": [
+            23,
+            -2
+          ],
+          "district": "Cinambo"
+        }
+      ],
+      "end": {
+        "point": [
+          24,
+          -2
+        ],
+        "district": "Cinambo",
+        "side": "S"
+      },
+      "evidence": "2009 inventory Cinambo to Cikeruh; BPS Ujungberung and Cinambo; exit at open frontier, downstream outside atlas",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V3-bdg_ujungberung_pasir-wangi-+25--15",
+        "V3-bdg_ujungberung_pasir-wangi-+25--14",
+        "V2-PASANGGRAHAN-+25--13",
+        "V2-PASANGGRAHAN-+25--12",
+        "V2-PASANGGRAHAN-+25--11",
+        "V3-bdg_ujungberung_pasanggrahan-+25--10",
+        "V3-bdg_ujungberung_pasanggrahan-+25--9",
+        "V3-bdg_ujungberung_pasanggrahan-+24--9",
+        "V3-bdg_ujungberung_cigending-+24--8",
+        "V3-bdg_cinambo_pakemitan-+24--7",
+        "V3-bdg_arcamanik_cisaranten-bina-harapan-+23--7",
+        "V3-bdg_cinambo_cisaranten-wetan-+23--6",
+        "V3-bdg_cinambo_cisaranten-wetan-+23--5",
+        "V3-bdg_cinambo_babakan-penghulu-+23--4",
+        "V2-BABAKAN-PENGHULU-+23--3",
+        "V3-bdg_cinambo_babakan-penghulu-+23--2",
+        "V3-bdg_cinambo_babakan-penghulu-+24--2"
+      ],
+      "coords": [
+        [
+          25,
+          -15
+        ],
+        [
+          25,
+          -14
+        ],
+        [
+          25,
+          -13
+        ],
+        [
+          25,
+          -12
+        ],
+        [
+          25,
+          -11
+        ],
+        [
+          25,
+          -10
+        ],
+        [
+          25,
+          -9
+        ],
+        [
+          24,
+          -9
+        ],
+        [
+          24,
+          -8
+        ],
+        [
+          24,
+          -7
+        ],
+        [
+          23,
+          -7
+        ],
+        [
+          23,
+          -6
+        ],
+        [
+          23,
+          -5
+        ],
+        [
+          23,
+          -4
+        ],
+        [
+          23,
+          -3
+        ],
+        [
+          23,
+          -2
+        ],
+        [
+          24,
+          -2
+        ]
+      ],
+      "districts": [
+        "Ujungberung",
+        "Cinambo",
+        "Arcamanik"
+      ],
+      "villages": [
+        "bdg/ujungberung/pasir-wangi",
+        "bdg/ujungberung/pasanggrahan",
+        "bdg/ujungberung/cigending",
+        "bdg/cinambo/pakemitan",
+        "bdg/arcamanik/cisaranten-bina-harapan",
+        "bdg/cinambo/cisaranten-wetan",
+        "bdg/cinambo/babakan-penghulu"
+      ],
+      "seams": [
+        {
+          "id": "NAM-001",
+          "from": "V3-bdg_ujungberung_pasir-wangi-+25--15",
+          "to": "V3-bdg_ujungberung_pasir-wangi-+25--14",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-002",
+          "from": "V3-bdg_ujungberung_pasir-wangi-+25--14",
+          "to": "V2-PASANGGRAHAN-+25--13",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-003",
+          "from": "V2-PASANGGRAHAN-+25--13",
+          "to": "V2-PASANGGRAHAN-+25--12",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-004",
+          "from": "V2-PASANGGRAHAN-+25--12",
+          "to": "V2-PASANGGRAHAN-+25--11",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-005",
+          "from": "V2-PASANGGRAHAN-+25--11",
+          "to": "V3-bdg_ujungberung_pasanggrahan-+25--10",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-006",
+          "from": "V3-bdg_ujungberung_pasanggrahan-+25--10",
+          "to": "V3-bdg_ujungberung_pasanggrahan-+25--9",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-007",
+          "from": "V3-bdg_ujungberung_pasanggrahan-+25--9",
+          "to": "V3-bdg_ujungberung_pasanggrahan-+24--9",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-008",
+          "from": "V3-bdg_ujungberung_pasanggrahan-+24--9",
+          "to": "V3-bdg_ujungberung_cigending-+24--8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-009",
+          "from": "V3-bdg_ujungberung_cigending-+24--8",
+          "to": "V3-bdg_cinambo_pakemitan-+24--7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-010",
+          "from": "V3-bdg_cinambo_pakemitan-+24--7",
+          "to": "V3-bdg_arcamanik_cisaranten-bina-harapan-+23--7",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-011",
+          "from": "V3-bdg_arcamanik_cisaranten-bina-harapan-+23--7",
+          "to": "V3-bdg_cinambo_cisaranten-wetan-+23--6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-012",
+          "from": "V3-bdg_cinambo_cisaranten-wetan-+23--6",
+          "to": "V3-bdg_cinambo_cisaranten-wetan-+23--5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-013",
+          "from": "V3-bdg_cinambo_cisaranten-wetan-+23--5",
+          "to": "V3-bdg_cinambo_babakan-penghulu-+23--4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-014",
+          "from": "V3-bdg_cinambo_babakan-penghulu-+23--4",
+          "to": "V2-BABAKAN-PENGHULU-+23--3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-015",
+          "from": "V2-BABAKAN-PENGHULU-+23--3",
+          "to": "V3-bdg_cinambo_babakan-penghulu-+23--2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "NAM-016",
+          "from": "V3-bdg_cinambo_babakan-penghulu-+23--2",
+          "to": "V3-bdg_cinambo_babakan-penghulu-+24--2",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "FRONTIER_IN",
+          "slot": "V3-bdg_ujungberung_pasir-wangi-+25--15",
+          "side": "N",
+          "position": 0.5
+        },
+        {
+          "kind": "FRONTIER_OUT",
+          "slot": "V3-bdg_cinambo_babakan-penghulu-+24--2",
+          "side": "S",
+          "position": 0.5,
+          "receiver": "Cikeruh → Citarum"
+        }
+      ],
+      "reference_osm_ids": []
+    },
+    {
+      "id": "BIR",
+      "name": "Cibiru / Cipariuk",
+      "class": "MAIN",
+      "width_m": [
+        2,
+        4
+      ],
+      "receiver": "Cikeruh → Citarum",
+      "start": {
+        "point": [
+          32,
+          -13
+        ],
+        "district": "Cibiru",
+        "side": "N"
+      },
+      "via": [
+        {
+          "point": [
+            32,
+            -10
+          ],
+          "district": "Cibiru"
+        },
+        {
+          "point": [
+            32,
+            -8
+          ],
+          "district": "Cibiru"
+        }
+      ],
+      "end": {
+        "point": [
+          32,
+          -6
+        ],
+        "district": "Cibiru",
+        "side": "S"
+      },
+      "evidence": "2009 inventory eastern boundary river to Cikeruh; BPS Cibiru/Ujungberung",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V3-bdg_cibiru_cisurupan-+32--13",
+        "V3-bdg_cibiru_cisurupan-+32--12",
+        "V2-PALASARI-+32--11",
+        "V3-bdg_cibiru_palasari-+32--10",
+        "V3-bdg_cibiru_pasir-biru-+32--9",
+        "V3-bdg_cibiru_pasir-biru-+32--8",
+        "V3-bdg_cibiru_pasir-biru-+32--7",
+        "V3-bdg_cibiru_pasir-biru-+32--6"
+      ],
+      "coords": [
+        [
+          32,
+          -13
+        ],
+        [
+          32,
+          -12
+        ],
+        [
+          32,
+          -11
+        ],
+        [
+          32,
+          -10
+        ],
+        [
+          32,
+          -9
+        ],
+        [
+          32,
+          -8
+        ],
+        [
+          32,
+          -7
+        ],
+        [
+          32,
+          -6
+        ]
+      ],
+      "districts": [
+        "Cibiru"
+      ],
+      "villages": [
+        "bdg/cibiru/cisurupan",
+        "bdg/cibiru/palasari",
+        "bdg/cibiru/pasir-biru"
+      ],
+      "seams": [
+        {
+          "id": "BIR-001",
+          "from": "V3-bdg_cibiru_cisurupan-+32--13",
+          "to": "V3-bdg_cibiru_cisurupan-+32--12",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BIR-002",
+          "from": "V3-bdg_cibiru_cisurupan-+32--12",
+          "to": "V2-PALASARI-+32--11",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BIR-003",
+          "from": "V2-PALASARI-+32--11",
+          "to": "V3-bdg_cibiru_palasari-+32--10",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BIR-004",
+          "from": "V3-bdg_cibiru_palasari-+32--10",
+          "to": "V3-bdg_cibiru_pasir-biru-+32--9",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BIR-005",
+          "from": "V3-bdg_cibiru_pasir-biru-+32--9",
+          "to": "V3-bdg_cibiru_pasir-biru-+32--8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BIR-006",
+          "from": "V3-bdg_cibiru_pasir-biru-+32--8",
+          "to": "V3-bdg_cibiru_pasir-biru-+32--7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "BIR-007",
+          "from": "V3-bdg_cibiru_pasir-biru-+32--7",
+          "to": "V3-bdg_cibiru_pasir-biru-+32--6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "FRONTIER_IN",
+          "slot": "V3-bdg_cibiru_cisurupan-+32--13",
+          "side": "N",
+          "position": 0.5
+        },
+        {
+          "kind": "FRONTIER_OUT",
+          "slot": "V3-bdg_cibiru_pasir-biru-+32--6",
+          "side": "S",
+          "position": 0.5,
+          "receiver": "Cikeruh → Citarum"
+        }
+      ],
+      "reference_osm_ids": []
+    },
+    {
+      "id": "CAS",
+      "name": "Cicadas",
+      "class": "MAIN",
+      "width_m": [
+        3,
+        8
+      ],
+      "receiver": "Citarum",
+      "start": {
+        "point": [
+          5,
+          -12
+        ],
+        "district": "Cibeunying Kidul",
+        "village": "Cikutra",
+        "kind": "SOURCE_AREA"
+      },
+      "via": [
+        {
+          "point": [
+            7,
+            -8
+          ],
+          "district": "Kiaracondong"
+        },
+        {
+          "point": [
+            8,
+            -3
+          ],
+          "district": "Kiaracondong"
+        },
+        {
+          "point": [
+            9,
+            3
+          ],
+          "district": "Buahbatu"
+        }
+      ],
+      "end": {
+        "point": [
+          9,
+          8
+        ],
+        "district": "Buahbatu",
+        "side": "S"
+      },
+      "evidence": "2009 inventory Cikutra to Citarum; routing provisional",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V2-CIKUTRA-+5--11",
+        "V2-CIKUTRA-+6--11",
+        "V3-bdg_cibeunying-kidul_cicadas-+6--10",
+        "V3-bdg_cibeunying-kidul_cicadas-+6--9",
+        "V2-CICAHEUM-+7--9",
+        "V3-bdg_batununggal_kebon-waru-+7--8",
+        "V2-KGD-+7--7",
+        "V2-KGD-+7--6",
+        "V3-bdg_kiaracondong_kebon-jayanti-+8--6",
+        "V3-bdg_kiaracondong_kebon-jayanti-+8--5",
+        "V3-bdg_kiaracondong_kebon-kangkung-+8--4",
+        "V3-bdg_kiaracondong_kebon-kangkung-+8--3",
+        "V3-bdg_kiaracondong_kebon-kangkung-+8--2",
+        "V3-bdg_buahbatu_sekejati-+8--1",
+        "V3-bdg_buahbatu_sekejati-+8-+0",
+        "V3-bdg_buahbatu_sekejati-+9-+0",
+        "V2-SEKEJATI-+9-+1",
+        "V2-SEKEJATI-+9-+2",
+        "V3-bdg_buahbatu_margasari-+9-+3",
+        "V3-bdg_buahbatu_margasari-+9-+4",
+        "V2-MARGASARI-+9-+5",
+        "V2-MARGASARI-+9-+6",
+        "V3-bdg_buahbatu_cijaura-+9-+7",
+        "V3-bdg_buahbatu_cijaura-+9-+8"
+      ],
+      "coords": [
+        [
+          5,
+          -11
+        ],
+        [
+          6,
+          -11
+        ],
+        [
+          6,
+          -10
+        ],
+        [
+          6,
+          -9
+        ],
+        [
+          7,
+          -9
+        ],
+        [
+          7,
+          -8
+        ],
+        [
+          7,
+          -7
+        ],
+        [
+          7,
+          -6
+        ],
+        [
+          8,
+          -6
+        ],
+        [
+          8,
+          -5
+        ],
+        [
+          8,
+          -4
+        ],
+        [
+          8,
+          -3
+        ],
+        [
+          8,
+          -2
+        ],
+        [
+          8,
+          -1
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "districts": [
+        "Cibeunying Kidul",
+        "Kiaracondong",
+        "Batununggal",
+        "Buahbatu"
+      ],
+      "villages": [
+        "bdg/cibeunying-kidul/cikutra",
+        "bdg/cibeunying-kidul/cicadas",
+        "bdg/kiaracondong/cicaheum",
+        "bdg/batununggal/kebon-waru",
+        "bdg/batununggal/kebon-gedang",
+        "bdg/kiaracondong/kebon-jayanti",
+        "bdg/kiaracondong/kebon-kangkung",
+        "bdg/buahbatu/sekejati",
+        "bdg/buahbatu/margasari",
+        "bdg/buahbatu/cijaura"
+      ],
+      "seams": [
+        {
+          "id": "CAS-001",
+          "from": "V2-CIKUTRA-+5--11",
+          "to": "V2-CIKUTRA-+6--11",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-002",
+          "from": "V2-CIKUTRA-+6--11",
+          "to": "V3-bdg_cibeunying-kidul_cicadas-+6--10",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-003",
+          "from": "V3-bdg_cibeunying-kidul_cicadas-+6--10",
+          "to": "V3-bdg_cibeunying-kidul_cicadas-+6--9",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-004",
+          "from": "V3-bdg_cibeunying-kidul_cicadas-+6--9",
+          "to": "V2-CICAHEUM-+7--9",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-005",
+          "from": "V2-CICAHEUM-+7--9",
+          "to": "V3-bdg_batununggal_kebon-waru-+7--8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-006",
+          "from": "V3-bdg_batununggal_kebon-waru-+7--8",
+          "to": "V2-KGD-+7--7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-007",
+          "from": "V2-KGD-+7--7",
+          "to": "V2-KGD-+7--6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-008",
+          "from": "V2-KGD-+7--6",
+          "to": "V3-bdg_kiaracondong_kebon-jayanti-+8--6",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-009",
+          "from": "V3-bdg_kiaracondong_kebon-jayanti-+8--6",
+          "to": "V3-bdg_kiaracondong_kebon-jayanti-+8--5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-010",
+          "from": "V3-bdg_kiaracondong_kebon-jayanti-+8--5",
+          "to": "V3-bdg_kiaracondong_kebon-kangkung-+8--4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-011",
+          "from": "V3-bdg_kiaracondong_kebon-kangkung-+8--4",
+          "to": "V3-bdg_kiaracondong_kebon-kangkung-+8--3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-012",
+          "from": "V3-bdg_kiaracondong_kebon-kangkung-+8--3",
+          "to": "V3-bdg_kiaracondong_kebon-kangkung-+8--2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-013",
+          "from": "V3-bdg_kiaracondong_kebon-kangkung-+8--2",
+          "to": "V3-bdg_buahbatu_sekejati-+8--1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-014",
+          "from": "V3-bdg_buahbatu_sekejati-+8--1",
+          "to": "V3-bdg_buahbatu_sekejati-+8-+0",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-015",
+          "from": "V3-bdg_buahbatu_sekejati-+8-+0",
+          "to": "V3-bdg_buahbatu_sekejati-+9-+0",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-016",
+          "from": "V3-bdg_buahbatu_sekejati-+9-+0",
+          "to": "V2-SEKEJATI-+9-+1",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-017",
+          "from": "V2-SEKEJATI-+9-+1",
+          "to": "V2-SEKEJATI-+9-+2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-018",
+          "from": "V2-SEKEJATI-+9-+2",
+          "to": "V3-bdg_buahbatu_margasari-+9-+3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-019",
+          "from": "V3-bdg_buahbatu_margasari-+9-+3",
+          "to": "V3-bdg_buahbatu_margasari-+9-+4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-020",
+          "from": "V3-bdg_buahbatu_margasari-+9-+4",
+          "to": "V2-MARGASARI-+9-+5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-021",
+          "from": "V2-MARGASARI-+9-+5",
+          "to": "V2-MARGASARI-+9-+6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-022",
+          "from": "V2-MARGASARI-+9-+6",
+          "to": "V3-bdg_buahbatu_cijaura-+9-+7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "CAS-023",
+          "from": "V3-bdg_buahbatu_cijaura-+9-+7",
+          "to": "V3-bdg_buahbatu_cijaura-+9-+8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "SOURCE_AREA",
+          "slot": "V2-CIKUTRA-+5--11",
+          "side": null,
+          "position": 0.5
+        },
+        {
+          "kind": "FRONTIER_OUT",
+          "slot": "V3-bdg_buahbatu_cijaura-+9-+8",
+          "side": "S",
+          "position": 0.5,
+          "receiver": "Citarum"
+        }
+      ],
+      "reference_osm_ids": []
+    },
+    {
+      "id": "SAR",
+      "name": "Cisaranten",
+      "class": "TRIBUTARY",
+      "width_m": [
+        2,
+        9
+      ],
+      "receiver": "Cinambo",
+      "start": {
+        "point": [
+          22,
+          -14
+        ],
+        "district": "Ujungberung",
+        "side": "N"
+      },
+      "via": [
+        {
+          "point": [
+            21,
+            -9
+          ],
+          "district": "Ujungberung"
+        },
+        {
+          "point": [
+            21,
+            -6
+          ],
+          "district": "Arcamanik"
+        }
+      ],
+      "join": {
+        "river": "NAM",
+        "point": [
+          23,
+          -5
+        ]
+      },
+      "evidence": "2009 inventory identifies Cisaranten fed by Cipanjalu/Cijalupang and joining Cinambo; distinct from Cisaranten/Cingised entry in same table, identity needs review",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V3-bdg_ujungberung_pasirjati-+22--14",
+        "V3-bdg_ujungberung_pasir-endah-+22--13",
+        "V3-bdg_ujungberung_cigending-+22--12",
+        "V3-bdg_ujungberung_cigending-+22--11",
+        "V3-bdg_ujungberung_pasir-endah-+21--11",
+        "V2-CIGENDING-+21--10",
+        "V2-CIGENDING-+21--9",
+        "V3-bdg_arcamanik_cisaranten-bina-harapan-+21--8",
+        "V3-bdg_arcamanik_cisaranten-bina-harapan-+21--7",
+        "V3-bdg_arcamanik_cisaranten-kulon-+21--6",
+        "V3-bdg_arcamanik_cisaranten-bina-harapan-+22--6",
+        "V3-bdg_cinambo_cisaranten-wetan-+22--5",
+        "V3-bdg_cinambo_cisaranten-wetan-+23--5"
+      ],
+      "coords": [
+        [
+          22,
+          -14
+        ],
+        [
+          22,
+          -13
+        ],
+        [
+          22,
+          -12
+        ],
+        [
+          22,
+          -11
+        ],
+        [
+          21,
+          -11
+        ],
+        [
+          21,
+          -10
+        ],
+        [
+          21,
+          -9
+        ],
+        [
+          21,
+          -8
+        ],
+        [
+          21,
+          -7
+        ],
+        [
+          21,
+          -6
+        ],
+        [
+          22,
+          -6
+        ],
+        [
+          22,
+          -5
+        ],
+        [
+          23,
+          -5
+        ]
+      ],
+      "districts": [
+        "Ujungberung",
+        "Arcamanik",
+        "Cinambo"
+      ],
+      "villages": [
+        "bdg/ujungberung/pasirjati",
+        "bdg/ujungberung/pasir-endah",
+        "bdg/ujungberung/cigending",
+        "bdg/arcamanik/cisaranten-bina-harapan",
+        "bdg/arcamanik/cisaranten-kulon",
+        "bdg/cinambo/cisaranten-wetan"
+      ],
+      "seams": [
+        {
+          "id": "SAR-001",
+          "from": "V3-bdg_ujungberung_pasirjati-+22--14",
+          "to": "V3-bdg_ujungberung_pasir-endah-+22--13",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-002",
+          "from": "V3-bdg_ujungberung_pasir-endah-+22--13",
+          "to": "V3-bdg_ujungberung_cigending-+22--12",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-003",
+          "from": "V3-bdg_ujungberung_cigending-+22--12",
+          "to": "V3-bdg_ujungberung_cigending-+22--11",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-004",
+          "from": "V3-bdg_ujungberung_cigending-+22--11",
+          "to": "V3-bdg_ujungberung_pasir-endah-+21--11",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-005",
+          "from": "V3-bdg_ujungberung_pasir-endah-+21--11",
+          "to": "V2-CIGENDING-+21--10",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-006",
+          "from": "V2-CIGENDING-+21--10",
+          "to": "V2-CIGENDING-+21--9",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-007",
+          "from": "V2-CIGENDING-+21--9",
+          "to": "V3-bdg_arcamanik_cisaranten-bina-harapan-+21--8",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-008",
+          "from": "V3-bdg_arcamanik_cisaranten-bina-harapan-+21--8",
+          "to": "V3-bdg_arcamanik_cisaranten-bina-harapan-+21--7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-009",
+          "from": "V3-bdg_arcamanik_cisaranten-bina-harapan-+21--7",
+          "to": "V3-bdg_arcamanik_cisaranten-kulon-+21--6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-010",
+          "from": "V3-bdg_arcamanik_cisaranten-kulon-+21--6",
+          "to": "V3-bdg_arcamanik_cisaranten-bina-harapan-+22--6",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-011",
+          "from": "V3-bdg_arcamanik_cisaranten-bina-harapan-+22--6",
+          "to": "V3-bdg_cinambo_cisaranten-wetan-+22--5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "SAR-012",
+          "from": "V3-bdg_cinambo_cisaranten-wetan-+22--5",
+          "to": "V3-bdg_cinambo_cisaranten-wetan-+23--5",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "FRONTIER_IN",
+          "slot": "V3-bdg_ujungberung_pasirjati-+22--14",
+          "side": "N",
+          "position": 0.5
+        },
+        {
+          "kind": "CONFLUENCE",
+          "slot": "V3-bdg_cinambo_cisaranten-wetan-+23--5",
+          "receiver_id": "NAM"
+        }
+      ],
+      "reference_osm_ids": []
+    },
+    {
+      "id": "PAL",
+      "name": "Cipalasari",
+      "class": "CANAL",
+      "width_m": [
+        3,
+        5
+      ],
+      "receiver": "Citarum",
+      "start": {
+        "point": [
+          -3,
+          -5
+        ],
+        "district": "Regol",
+        "kind": "SOURCE_AREA"
+      },
+      "via": [
+        {
+          "point": [
+            -2,
+            -1
+          ],
+          "district": "Regol"
+        },
+        {
+          "point": [
+            -2,
+            2
+          ],
+          "district": "Regol"
+        },
+        {
+          "point": [
+            -1,
+            5
+          ],
+          "district": "Bojongloa Kidul"
+        }
+      ],
+      "end": {
+        "point": [
+          -1,
+          7
+        ],
+        "district": "Bojongloa Kidul",
+        "side": "S"
+      },
+      "evidence": "OSM named Saluran Cipalasari in Regol and Bandung Kidul; 2009 inventory associates with Cikapundung and Citarum; intake exact location not verified",
+      "status": "SCHEMATIC_GEOGRAPHIC_CANDIDATE",
+      "slot_ids": [
+        "V3-bdg_regol_pungkur--2--5",
+        "G600-CTA--2--4",
+        "V2-CGR--2--3",
+        "G600-CGR--2--2",
+        "ANC-01",
+        "ANC-02",
+        "ANC-04",
+        "CIS-03",
+        "CIS-02",
+        "CIS-04",
+        "WAT-02",
+        "WAT-03",
+        "WAT-06",
+        "V2-MEKAR-WANGI--1-+5",
+        "V2-MEKAR-WANGI--1-+6",
+        "V3-bdg_bojongloa-kidul_cibaduyut-kidul--1-+7"
+      ],
+      "coords": [
+        [
+          -2,
+          -5
+        ],
+        [
+          -2,
+          -4
+        ],
+        [
+          -2,
+          -3
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          3
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          -1,
+          6
+        ],
+        [
+          -1,
+          7
+        ]
+      ],
+      "districts": [
+        "Regol",
+        "Bandung Kidul",
+        "Bojongloa Kidul"
+      ],
+      "villages": [
+        "bdg/regol/pungkur",
+        "bdg/regol/ciateul",
+        "bdg/regol/cigereleng",
+        "bdg/regol/ancol",
+        "bdg/regol/ciseureuh",
+        "bdg/bandung-kidul/wates",
+        "bdg/bojongloa-kidul/mekar-wangi",
+        "bdg/bojongloa-kidul/cibaduyut-kidul"
+      ],
+      "seams": [
+        {
+          "id": "PAL-001",
+          "from": "V3-bdg_regol_pungkur--2--5",
+          "to": "G600-CTA--2--4",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-002",
+          "from": "G600-CTA--2--4",
+          "to": "V2-CGR--2--3",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-003",
+          "from": "V2-CGR--2--3",
+          "to": "G600-CGR--2--2",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-004",
+          "from": "G600-CGR--2--2",
+          "to": "ANC-01",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-005",
+          "from": "ANC-01",
+          "to": "ANC-02",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-006",
+          "from": "ANC-02",
+          "to": "ANC-04",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-007",
+          "from": "ANC-04",
+          "to": "CIS-03",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-008",
+          "from": "CIS-03",
+          "to": "CIS-02",
+          "out": "W",
+          "in": "E",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-009",
+          "from": "CIS-02",
+          "to": "CIS-04",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-010",
+          "from": "CIS-04",
+          "to": "WAT-02",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-011",
+          "from": "WAT-02",
+          "to": "WAT-03",
+          "out": "E",
+          "in": "W",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-012",
+          "from": "WAT-03",
+          "to": "WAT-06",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-013",
+          "from": "WAT-06",
+          "to": "V2-MEKAR-WANGI--1-+5",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-014",
+          "from": "V2-MEKAR-WANGI--1-+5",
+          "to": "V2-MEKAR-WANGI--1-+6",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        },
+        {
+          "id": "PAL-015",
+          "from": "V2-MEKAR-WANGI--1-+6",
+          "to": "V3-bdg_bojongloa-kidul_cibaduyut-kidul--1-+7",
+          "out": "S",
+          "in": "N",
+          "position": 0.5,
+          "width_fraction": 0.1,
+          "status": "DESIGN_ONLY_RUNTIME_REVIEW"
+        }
+      ],
+      "terminals": [
+        {
+          "kind": "SOURCE_AREA",
+          "slot": "V3-bdg_regol_pungkur--2--5",
+          "side": null,
+          "position": 0.5
+        },
+        {
+          "kind": "FRONTIER_OUT",
+          "slot": "V3-bdg_bojongloa-kidul_cibaduyut-kidul--1-+7",
+          "side": "S",
+          "position": 0.5,
+          "receiver": "Citarum"
+        }
+      ],
+      "reference_osm_ids": [
+        "osm:way/1165584123",
+        "osm:way/1165584124",
+        "osm:way/1165584125",
+        "osm:way/1165584126",
+        "osm:way/1165584127",
+        "osm:way/1165584128",
+        "osm:way/1165584129",
+        "osm:way/1165584130",
+        "osm:way/1165584131",
+        "osm:way/1165584132",
+        "osm:way/1165584133",
+        "osm:way/1165584134",
+        "osm:way/1165584136",
+        "osm:way/1165584137",
+        "osm:way/1165584138",
+        "osm:way/1165584139",
+        "osm:way/1165584140",
+        "osm:way/1165584141",
+        "osm:way/1165584142",
+        "osm:way/1165584143",
+        "osm:way/1165584144",
+        "osm:way/1165584145",
+        "osm:way/1165584146",
+        "osm:way/1201166551",
+        "osm:way/1201166574",
+        "osm:way/1165584147",
+        "osm:way/1165584148",
+        "osm:way/1165584149",
+        "osm:way/1165584150",
+        "osm:way/1165584151",
+        "osm:way/1165584152",
+        "osm:way/1165584153",
+        "osm:way/1165584154",
+        "osm:way/1165584155",
+        "osm:way/1165584156",
+        "osm:way/1201166512",
+        "osm:way/1201166513",
+        "osm:way/1201166527",
+        "osm:way/1201166528",
+        "osm:way/1547300553",
+        "osm:way/1201166535",
+        "osm:way/1201166560",
+        "osm:way/1370426952",
+        "osm:way/1201166552",
+        "osm:way/1201166553",
+        "osm:way/1201166554",
+        "osm:way/1370426953",
+        "osm:way/1201166534",
+        "osm:way/1370426955"
+      ]
+    }
+  ],
+  "pending": [],
+  "qa": {
+    "planned": 11,
+    "routed": 11,
+    "water_slots": 276,
+    "seams": 266,
+    "frontiers": 18,
+    "confluences": 1,
+    "main_core_pass": true,
+    "flow_elevation": "NOT_VERIFIED",
+    "runtime_ports": "PROVISIONAL",
+    "road_crossings": "DEFERRED",
+    "browser": "NOT_RUN"
+  }
+}

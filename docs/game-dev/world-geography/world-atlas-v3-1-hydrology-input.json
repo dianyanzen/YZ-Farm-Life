@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "grid_commit": "a65b9434ee3b3f6ed98c564fe268477888155f94",
+  "prior_hydrology_commit": "07a1beb6b52626654012ee11d6a4891008cbdc7a",
+  "sources": {
+    "inventory": "https://repository.unpas.ac.id/54898/7/1.%20Laporan%20Akhir%20Penelitian%202018_AWH.pdf",
+    "cikapundung": "https://citarumharum.jabarprov.go.id/mengenal-lebih-dekat-sungai-cikapundung-anak-sungai-citarum-terpanjang-di-kota-bandung/",
+    "cinambo": "https://citarumharum.jabarprov.go.id/musim-hujan-pengerukan-sedimentasi-jadi-fokus-satgas-citarum-harum/",
+    "cimincrang": "https://jdih.bandung.go.id/home/produk-hukum/peraturan-perundang-undangan-daerah/23634",
+    "monitoring": "https://ppid.bandung.go.id/storage/ppid_pembantu/informasi_berkala/F17NEepYXHvVqmxh9HluTrs5hfHcNCQZg26cR9YV.pdf",
+    "bps": "https://bandungkota.bps.go.id/id/statistics-table/1/MTQ1OCMx/rivers-by-name--water-quality-and-sub-districts-traversed-in-bandung-municipality--2020.html"
+  },
+  "edits": {
+    "CIK": {
+      "prepend": [
+        [
+          3,
+          -26
+        ]
+      ],
+      "in": {
+        "kind": "FRONTIER_IN",
+        "side": "N",
+        "context": "Hulu Lembang/Bukit Tunggul → koridor utara Ciumbuleuit/Dago; posisi port skematis"
+      }
+    },
+    "BEU": {
+      "in": {
+        "kind": "FRONTIER_IN",
+        "side": "W",
+        "context": "Hulu Lembang melalui koridor barat luar atlas (arah Cimahi); port barat merupakan adaptasi, bukan trase terukur"
+      }
+    },
+    "NAM": {
+      "keep": 16,
+      "append": [
+        [
+          22,
+          -2
+        ],
+        [
+          21,
+          -2
+        ],
+        [
+          20,
+          -2
+        ],
+        [
+          19,
+          -2
+        ],
+        [
+          19,
+          -1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          19,
+          2
+        ],
+        [
+          19,
+          3
+        ],
+        [
+          19,
+          4
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          19,
+          6
+        ]
+      ],
+      "out": {
+        "kind": "FRONTIER_OUT",
+        "side": "S",
+        "receiver": "Cikeruh → Citarum",
+        "context": "Melalui Cimincrang/Cisaranten Kidul/Gedebage menuju hilir luar atlas; port Rancabolang skematis"
+      }
+    },
+    "KOL": {
+      "in": {
+        "kind": "JUNCTION_IN",
+        "receiver_id": "CBY",
+        "context": "Cibeunying → Cikapundung Kolot; node rancangan di Cihapit, bukan titik survei; Cibunut/Cihapit/Cikudapateuh tambahan masih pending"
+      }
+    },
+    "CAS": {
+      "prepend": [
+        [
+          4,
+          -18
+        ],
+        [
+          4,
+          -17
+        ],
+        [
+          4,
+          -16
+        ],
+        [
+          5,
+          -16
+        ],
+        [
+          5,
+          -15
+        ],
+        [
+          5,
+          -14
+        ],
+        [
+          5,
+          -13
+        ],
+        [
+          5,
+          -12
+        ]
+      ],
+      "in": {
+        "kind": "CATCHMENT_IN",
+        "side": null,
+        "catchment": "Koridor Sekeloa–Cikutra",
+        "treatment": "DISTRIBUTED_RUNOFF_COLLECTOR",
+        "context": "Kawasan tangkapan Cikutra pada inventaris 2009; sambungan hulu ke Coblong merupakan adaptasi provisional, bukan mata air terverifikasi"
+      }
+    },
+    "PAL": {
+      "prepend": [
+        [
+          -1,
+          -5
+        ]
+      ],
+      "in": {
+        "kind": "INTAKE_IN",
+        "receiver_id": "CIK",
+        "context": "Pasokan Cikapundung sesuai inventaris 2009; percabangan game di Ciateul menuju Pungkur; lokasi intake aktual belum diketahui"
+      }
+    }
+  },
+  "newRoute": {
+    "id": "CBY",
+    "name": "Cibeunying",
+    "class": "TRIBUTARY",
+    "width_m": [
+      6,
+      8
+    ],
+    "receiver": "Cikapundung Kolot",
+    "coords": [
+      [
+        4,
+        -21
+      ],
+      [
+        3,
+        -21
+      ],
+      [
+        2,
+        -21
+      ],
+      [
+        2,
+        -20
+      ],
+      [
+        2,
+        -19
+      ],
+      [
+        2,
+        -18
+      ],
+      [
+        2,
+        -17
+      ],
+      [
+        2,
+        -16
+      ],
+      [
+        2,
+        -15
+      ],
+      [
+        2,
+        -14
+      ]
+    ],
+    "evidence": "Inventaris sungai 2009 (tabel 5.1 laporan 2018): tangkapan Cigadung, muara Cikapundung Kolot. Lokasi simpul dan jalur skematis.",
+    "in": {
+      "kind": "CATCHMENT_IN",
+      "side": null,
+      "catchment": "Cigadung",
+      "treatment": "DISTRIBUTED_RUNOFF_COLLECTOR",
+      "context": "Tangkapan air Cigadung; kolektor limpasan desain game, bukan klaim mata air nyata"
+    },
+    "out": {
+      "kind": "CONFLUENCE",
+      "receiver_id": "KOL",
+      "context": "Simpul Cibeunying–Kolot dalam game, lokasi geografis belum terverifikasi"
+    }
+  }
+}

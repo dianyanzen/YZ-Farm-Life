@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "PLANNING_ONLY",
+  "as_of": "2026-11-29",
+  "purpose": "Administrative reference, independent of the 52-slot game grid",
+  "sources": {
+    "regol": "https://multisite.bandung.go.id/kelurahan-cigereleng/",
+    "lengkong": "https://ppid.bandung.go.id/storage/ppid_pembantu/informasi_setiap_saat/FZWd2xBfzbQJenYif7upOPw5tuDqnyYU4l7fXUjJ.pdf",
+    "bandung_kidul": "https://jdih.bandung.go.id/index.php/media/0d99a9f7-7cce-40c4-ad8b-0573b60ff802?download=true"
+  },
+  "requested_districts": [
+    {
+      "name": "Regol",
+      "villages": ["Ancol", "Balonggede", "Ciateul", "Cigereleng", "Ciseureuh", "Pasirluyu", "Pungkur"],
+      "villages_in_atlas": ["Ancol", "Ciseureuh", "Pasirluyu"],
+      "source": "regol"
+    },
+    {
+      "name": "Lengkong",
+      "villages": ["Burangrang", "Cijagra", "Cikawao", "Lingkar Selatan", "Malabar", "Paledang", "Turangga"],
+      "villages_in_atlas": ["Burangrang", "Cijagra"],
+      "source": "lengkong"
+    },
+    {
+      "name": "Bandung Kidul",
+      "villages": ["Batununggal", "Kujangsari", "Mengger", "Wates"],
+      "villages_in_atlas": ["Batununggal", "Mengger", "Wates"],
+      "source": "bandung_kidul"
+    }
+  ],
+  "name_collision": {
+    "atlas_prefix": "BAT",
+    "atlas_village": "Batununggal",
+    "atlas_district": "Bandung Kidul",
+    "distinct_from_district_of_same_name": "Batununggal",
+    "source": "bandung_kidul"
+  },
+  "limits": [
+    "Administrative lists do not establish road, river, boundary polygon, or game slot geometry.",
+    "The BAT prefix denotes Kelurahan Batununggal in Bandung Kidul, not Kecamatan Batununggal.",
+    "No village or slot is made playable by this reference."
+  ]
+}
