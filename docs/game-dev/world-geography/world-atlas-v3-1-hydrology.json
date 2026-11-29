@@ -20,80 +20,6 @@
         12
       ],
       "receiver": "Citarum",
-      "start": {
-        "point": [
-          3,
-          -25
-        ],
-        "district": "Coblong",
-        "side": "E"
-      },
-      "via": [
-        {
-          "point": [
-            1,
-            -21
-          ],
-          "district": "Coblong"
-        },
-        {
-          "point": [
-            -2,
-            -16
-          ],
-          "district": "Bandung Wetan"
-        },
-        {
-          "point": [
-            -1,
-            -10
-          ],
-          "district": "Sumur Bandung"
-        },
-        {
-          "point": [
-            -1,
-            -6
-          ],
-          "district": "Regol"
-        },
-        {
-          "id": "ANC-03"
-        },
-        {
-          "id": "ANC-05"
-        },
-        {
-          "id": "PSL-02"
-        },
-        {
-          "id": "WAT-01"
-        },
-        {
-          "id": "PSL-04"
-        },
-        {
-          "point": [
-            1,
-            3
-          ]
-        },
-        {
-          "point": [
-            2,
-            5
-          ],
-          "district": "Bandung Kidul"
-        }
-      ],
-      "end": {
-        "point": [
-          2,
-          7
-        ],
-        "district": "Bandung Kidul",
-        "side": "S"
-      },
       "evidence": "OSM middle/lower 7 connected named ways; northern course generalized from Citarum Harum and BPS; fixed game core is fictional adaptation",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
@@ -803,66 +729,6 @@
         15
       ],
       "receiver": "Citarum",
-      "start": {
-        "point": [
-          -5,
-          -29
-        ],
-        "district": "Cidadap",
-        "side": "N"
-      },
-      "via": [
-        {
-          "point": [
-            -6,
-            -20
-          ],
-          "district": "Sukajadi"
-        },
-        {
-          "point": [
-            -7,
-            -13
-          ],
-          "district": "Cicendo"
-        },
-        {
-          "point": [
-            -7,
-            -7
-          ],
-          "district": "Andir"
-        },
-        {
-          "point": [
-            -4,
-            -5
-          ],
-          "district": "Astanaanyar"
-        },
-        {
-          "point": [
-            -5,
-            -2
-          ],
-          "district": "Bojongloa Kaler"
-        },
-        {
-          "point": [
-            -4,
-            4
-          ],
-          "district": "Bojongloa Kidul"
-        }
-      ],
-      "end": {
-        "point": [
-          -4,
-          7
-        ],
-        "district": "Bojongloa Kidul",
-        "side": "S"
-      },
       "evidence": "BPS 2018/2020 district list; 2009 inventory Ledeng to Citarum; OSM Ci Tepus lower segment",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
@@ -1703,38 +1569,6 @@
         8
       ],
       "receiver": "Citarum",
-      "start": {
-        "point": [
-          -14,
-          -5
-        ],
-        "district": "Bandung Kulon",
-        "side": "N"
-      },
-      "via": [
-        {
-          "point": [
-            -16,
-            -1
-          ],
-          "district": "Bandung Kulon"
-        },
-        {
-          "point": [
-            -16,
-            2
-          ],
-          "district": "Bandung Kulon"
-        }
-      ],
-      "end": {
-        "point": [
-          -16,
-          4
-        ],
-        "district": "Bandung Kulon",
-        "side": "S"
-      },
       "evidence": "2009 inventory Lembang to Citarum; western corridor near Cimahi; schematic city segment only",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
@@ -1951,53 +1785,6 @@
         8
       ],
       "receiver": "Cikapundung (pertemuan luar atlas, belum dipastikan lokasi)",
-      "start": {
-        "point": [
-          2,
-          -13
-        ],
-        "district": "Bandung Wetan",
-        "kind": "SOURCE_AREA"
-      },
-      "via": [
-        {
-          "point": [
-            3,
-            -10
-          ],
-          "district": "Sumur Bandung"
-        },
-        {
-          "point": [
-            4,
-            -7
-          ],
-          "district": "Batununggal"
-        },
-        {
-          "point": [
-            6,
-            -2
-          ],
-          "village": "Binong",
-          "district": "Batununggal"
-        },
-        {
-          "point": [
-            5,
-            3
-          ],
-          "district": "Bandung Kidul"
-        }
-      ],
-      "end": {
-        "point": [
-          5,
-          8
-        ],
-        "district": "Bandung Kidul",
-        "side": "S"
-      },
       "evidence": "2009 inventory tributary of Cikapundung; OSM incomplete segments, Pemprov confirms Binong; off-atlas receiver conceptual",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
@@ -2472,59 +2259,6 @@
         12
       ],
       "receiver": "Citarum",
-      "start": {
-        "point": [
-          5,
-          -21
-        ],
-        "district": "Cibeunying Kaler",
-        "side": "N"
-      },
-      "via": [
-        {
-          "point": [
-            6,
-            -13
-          ],
-          "district": "Cibeunying Kidul"
-        },
-        {
-          "point": [
-            9,
-            -8
-          ],
-          "district": "Kiaracondong"
-        },
-        {
-          "point": [
-            11,
-            -3
-          ],
-          "district": "Kiaracondong"
-        },
-        {
-          "point": [
-            12,
-            1
-          ],
-          "district": "Buahbatu"
-        },
-        {
-          "point": [
-            13,
-            4
-          ],
-          "district": "Rancasari"
-        }
-      ],
-      "end": {
-        "point": [
-          13,
-          7
-        ],
-        "district": "Rancasari",
-        "side": "S"
-      },
       "evidence": "DLHK 2018 Cidurian map/infographic; BPS district list and 2009 inventory",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
@@ -3129,52 +2863,6 @@
         15
       ],
       "receiver": "Citarum",
-      "start": {
-        "point": [
-          14,
-          -16
-        ],
-        "district": "Mandalajati",
-        "side": "N"
-      },
-      "via": [
-        {
-          "point": [
-            14,
-            -9
-          ],
-          "district": "Antapani"
-        },
-        {
-          "point": [
-            13,
-            -5
-          ],
-          "district": "Arcamanik"
-        },
-        {
-          "point": [
-            16,
-            0
-          ],
-          "district": "Rancasari"
-        },
-        {
-          "point": [
-            16,
-            4
-          ],
-          "district": "Rancasari"
-        }
-      ],
-      "end": {
-        "point": [
-          17,
-          8
-        ],
-        "district": "Rancasari",
-        "side": "S"
-      },
       "evidence": "2009 inventory Manglayang to Citarum; BPS lists Mandalajati, Kiaracondong, Rancasari; schematic path may differ",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
@@ -3638,45 +3326,6 @@
         20
       ],
       "receiver": "Cikeruh → Citarum",
-      "start": {
-        "point": [
-          25,
-          -15
-        ],
-        "district": "Ujungberung",
-        "side": "N"
-      },
-      "via": [
-        {
-          "point": [
-            25,
-            -10
-          ],
-          "district": "Ujungberung"
-        },
-        {
-          "point": [
-            23,
-            -6
-          ],
-          "district": "Cinambo"
-        },
-        {
-          "point": [
-            23,
-            -2
-          ],
-          "district": "Cinambo"
-        }
-      ],
-      "end": {
-        "point": [
-          24,
-          -2
-        ],
-        "district": "Cinambo",
-        "side": "S"
-      },
       "evidence": "2009 inventory Cinambo to Cikeruh; BPS Ujungberung and Cinambo; exit at open frontier, downstream outside atlas",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
@@ -4141,38 +3790,6 @@
         4
       ],
       "receiver": "Cikeruh → Citarum",
-      "start": {
-        "point": [
-          32,
-          -13
-        ],
-        "district": "Cibiru",
-        "side": "N"
-      },
-      "via": [
-        {
-          "point": [
-            32,
-            -10
-          ],
-          "district": "Cibiru"
-        },
-        {
-          "point": [
-            32,
-            -8
-          ],
-          "district": "Cibiru"
-        }
-      ],
-      "end": {
-        "point": [
-          32,
-          -6
-        ],
-        "district": "Cibiru",
-        "side": "S"
-      },
       "evidence": "2009 inventory eastern boundary river to Cikeruh; BPS Cibiru/Ujungberung",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
@@ -4327,46 +3944,6 @@
         8
       ],
       "receiver": "Citarum",
-      "start": {
-        "point": [
-          5,
-          -12
-        ],
-        "district": "Cibeunying Kidul",
-        "village": "Cikutra",
-        "kind": "SOURCE_AREA"
-      },
-      "via": [
-        {
-          "point": [
-            7,
-            -8
-          ],
-          "district": "Kiaracondong"
-        },
-        {
-          "point": [
-            8,
-            -3
-          ],
-          "district": "Kiaracondong"
-        },
-        {
-          "point": [
-            9,
-            3
-          ],
-          "district": "Buahbatu"
-        }
-      ],
-      "end": {
-        "point": [
-          9,
-          8
-        ],
-        "district": "Buahbatu",
-        "side": "S"
-      },
       "evidence": "2009 inventory Cikutra to Citarum; routing provisional",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
@@ -4901,37 +4478,6 @@
         9
       ],
       "receiver": "Cinambo",
-      "start": {
-        "point": [
-          22,
-          -14
-        ],
-        "district": "Ujungberung",
-        "side": "N"
-      },
-      "via": [
-        {
-          "point": [
-            21,
-            -9
-          ],
-          "district": "Ujungberung"
-        },
-        {
-          "point": [
-            21,
-            -6
-          ],
-          "district": "Arcamanik"
-        }
-      ],
-      "join": {
-        "river": "NAM",
-        "point": [
-          23,
-          -5
-        ]
-      },
       "evidence": "2009 inventory identifies Cisaranten fed by Cipanjalu/Cijalupang and joining Cinambo; distinct from Cisaranten/Cingised entry in same table, identity needs review",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
@@ -5166,45 +4712,6 @@
         5
       ],
       "receiver": "Citarum",
-      "start": {
-        "point": [
-          -3,
-          -5
-        ],
-        "district": "Regol",
-        "kind": "SOURCE_AREA"
-      },
-      "via": [
-        {
-          "point": [
-            -2,
-            -1
-          ],
-          "district": "Regol"
-        },
-        {
-          "point": [
-            -2,
-            2
-          ],
-          "district": "Regol"
-        },
-        {
-          "point": [
-            -1,
-            5
-          ],
-          "district": "Bojongloa Kidul"
-        }
-      ],
-      "end": {
-        "point": [
-          -1,
-          7
-        ],
-        "district": "Bojongloa Kidul",
-        "side": "S"
-      },
       "evidence": "OSM named Saluran Cipalasari in Regol and Bandung Kidul; 2009 inventory associates with Cikapundung and Citarum; intake exact location not verified",
       "status": "CONTINUOUS_SCHEMATIC_CANDIDATE",
       "slot_ids": [
