@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "status": "DESIGN_TARGETS_PENDING_RUNTIME_VALIDATION",
+  "units": {
+    "tileWorldPx": 20,
+    "a01StandingAnatomicalHeightWorldPx": 29,
+    "alphaThresholdDefault": 50,
+    "rangeOrder": "minW,maxW,minH,maxH; footprint uses D instead of H"
+  },
+  "profileCount": 28,
+  "profiles": {
+    "HELD_CONSUMABLE": {
+      "domain": "attachment",
+      "metrics": [
+        "visibleWorldPx",
+        "gripPivot",
+        "handSocket",
+        "mouthContact",
+        "faceOverlap",
+        "stateGeometry"
+      ],
+      "target": {
+        "cup": {
+          "visible": [
+            5,
+            6,
+            5,
+            6
+          ],
+          "max": [
+            7,
+            6
+          ]
+        },
+        "snack": {
+          "visible": [
+            3,
+            5,
+            3,
+            5
+          ],
+          "max": [
+            6,
+            5
+          ]
+        },
+        "plate": {
+          "visible": [
+            8,
+            10,
+            5,
+            7
+          ],
+          "max": [
+            11,
+            8
+          ]
+        }
+      },
+      "notes": "Use held standard. Ranges ordered minW,maxW,minH,maxH; cup without saucer; preserve container geometry across states."
+    },
+    "HELD_ATTACHMENT": {
+      "domain": "attachment",
+      "metrics": [
+        "visibleWorldPx",
+        "gripPivot",
+        "handSocket",
+        "toolLength",
+        "occlusion",
+        "rotation"
+      ],
+      "target": null,
+      "notes": "Resolve tool/item profile and actual action per frame; no center-canvas default."
+    },
+    "HUMANOID_FRAME": {
+      "domain": "world",
+      "metrics": [
+        "anatomicalLandmarks",
+        "visibleWorldPx",
+        "contactAnchor",
+        "pose",
+        "frameContinuity"
+      ],
+      "target": {
+        "a01StandingHeight": 29,
+        "equivalentStandingTolerance": 1,
+        "idleActionCanvas": [
+          24,
+          32
+        ],
+        "gaitTurnCanvas": [
+          32,
+          40
+        ]
+      },
+      "notes": "A01 only; other humanoids use canonical individual anatomical reference. Sit/sleep have distinct contact."
+    },
+    "HUMANOID_MASTER": {
+      "domain": "source",
+      "metrics": [
+        "sourceCanvas",
+        "alphaBounds",
+        "anatomicalLandmarks",
+        "identity"
+      ],
+      "target": null,
+      "notes": "Master resolution is not world size."
+    },
+    "LEGACY_PACKED_CHARACTER": {
+      "domain": "source",
+      "metrics": [
+        "dependencies",
+        "cellContract",
+        "migrationScope",
+        "referenceIdentity"
+      ],
+      "target": null,
+      "notes": "Legacy source/reference only for migration; no cutting or new packed runtime."
+    },
+    "PORTRAIT": {
+      "domain": "ui",
+      "metrics": [
+        "aspectRatio",
+        "headFraming",
+        "eyeLine",
+        "consumerSize",
+        "fallback"
+      ],
+      "target": {
+        "a01QaCanvas": [
+          256,
+          256
+        ]
+      },
+      "notes": "QA export only; distinct from world scale."
+    },
+    "PORTRAIT_OR_CONCEPT": {
+      "domain": "source_or_ui",
+      "metrics": [
+        "aspectRatio",
+        "identity",
+        "consumer",
+        "framing"
+      ],
+      "target": null,
+      "notes": "Verify portrait vs concept before assigning display."
+    },
+    "TERRAIN_OR_ROOM_LAYER": {
+      "domain": "world",
+      "metrics": [
+        "gridAlignment",
+        "logicalExtent",
+        "footprint",
+        "seams",
+        "transform",
+        "collision"
+      ],
+      "target": {
+        "tile": [
+          20,
+          20
+        ]
+      },
+      "notes": "Large scene layers may span tiles; actual consumer projection required."
+    },
+    "FURNITURE_OR_PROP": {
+      "domain": "world",
+      "metrics": [
+        "visibleWorldPx",
+        "footprintTiles",
+        "contactAnchor",
+        "collision",
+        "hotspot",
+        "depth"
+      ],
+      "target": {
+        "singleBedFootprintTiles": [
+          2,
+          2.5,
+          3.5,
+          4.5
+        ],
+        "singleChairFootprintTiles": [
+          0.75,
+          1,
+          0.75,
+          1
+        ],
+        "worktableFootprintTiles": [
+          2,
+          3,
+          1,
+          1.5
+        ],
+        "coffeeTableFootprintTiles": [
+          1.25,
+          1.75,
+          0.75,
+          1.25
+        ],
+        "smallCrateFootprintTiles": [
+          0.75,
+          1.25,
+          0.75,
+          1.25
+        ],
+        "barrelPotFootprintTiles": [
+          0.5,
+          1,
+          0.5,
+          1
+        ]
+      },
+      "notes": "Provisional blockout; dimensions by function/instance; footprint ranges minW,maxW,minD,maxD."
+    },
+    "CROP_STAGE": {
+      "domain": "world",
+      "metrics": [
+        "visibleWorldPx",
+        "groundPivot",
+        "growthStage",
+        "harvestState",
+        "footprint",
+        "occlusion"
+      ],
+      "target": {
+        "smallCropVisible": [
+          8,
+          16,
+          8,
+          18
+        ],
+        "cucumberReportedDisplay": [
+          16,
+          18
+        ]
+      },
+      "notes": "Verify live consumer; tall crops need distinct profile and stage continuity."
+    },
+    "VEGETATION_OR_DECOR": {
+      "domain": "world",
+      "metrics": [
+        "visibleWorldPx",
+        "groundContact",
+        "canopy",
+        "footprint",
+        "occlusion",
+        "instance"
+      ],
+      "target": {
+        "treeVisibleTiles": [
+          2,
+          3,
+          2.5,
+          4
+        ],
+        "shrubVisibleTiles": [
+          0.5,
+          1.25,
+          0.4,
+          1
+        ],
+        "smallDecorTiles": [
+          0.25,
+          0.75
+        ]
+      },
+      "notes": "Provisional; species-specific; canopy is not collider."
+    },
+    "VENDOR_REFERENCE": {
+      "domain": "source",
+      "metrics": [
+        "license",
+        "provenance",
+        "format",
+        "consumer"
+      ],
+      "target": null,
+      "notes": "No packed new assets; measure world size only when approved use exists."
+    },
+    "TOOL_OR_ACTION_ICON": {
+      "domain": "unresolved_world_or_ui",
+      "metrics": [
+        "consumer",
+        "visibleWorldPxOrCssPx",
+        "gripIfHeld",
+        "readability"
+      ],
+      "target": null,
+      "notes": "Resolve actual role before assigning dimensions."
+    },
+    "UI": {
+      "domain": "ui",
+      "metrics": [
+        "cssSize",
+        "dpr",
+        "aspectRatio",
+        "touchTarget",
+        "viewport",
+        "contrast",
+        "wrap"
+      ],
+      "target": {
+        "iconCssPx": [
+          24,
+          32
+        ],
+        "touchTargetCssPx": [
+          44,
+          44
+        ],
+        "bodyTextCssPx": [
+          14,
+          16
+        ],
+        "testViewportWidth": [
+          393,
+          1280
+        ]
+      },
+      "notes": "Initial design targets, not current measured sizes."
+    },
+    "AUDIO": {
+      "domain": "audio",
+      "metrics": [
+        "duration",
+        "sampleRate",
+        "channels",
+        "gain",
+        "peak",
+        "loop",
+        "latency"
+      ],
+      "target": null,
+      "notes": "Pixel dimensions NOT_APPLICABLE."
+    },
+    "STORY_MEDIA": {
+      "domain": "presentation",
+      "metrics": [
+        "aspectRatio",
+        "safeArea",
+        "consumer",
+        "readability"
+      ],
+      "target": null,
+      "notes": "Story images need presentation context."
+    },
+    "WORLD_EFFECT": {
+      "domain": "world_or_overlay",
+      "metrics": [
+        "visibleWorldPx",
+        "duration",
+        "depth",
+        "alpha",
+        "fps",
+        "radius",
+        "viewport"
+      ],
+      "target": {
+        "smallEffectTiles": [
+          0.25,
+          1
+        ]
+      },
+      "notes": "Overlay/weather tied to scene, not character H."
+    },
+    "PRODUCT_OR_SHOP_UI": {
+      "domain": "ui_or_display",
+      "metrics": [
+        "consumer",
+        "aspectRatio",
+        "cssSizeOrWorldPx",
+        "readability",
+        "variant"
+      ],
+      "target": null,
+      "notes": "Separate inventory/store/table/held assets; verify actual use."
+    },
+    "MAP_REFERENCE": {
+      "domain": "reference",
+      "metrics": [
+        "aspectRatio",
+        "resolution",
+        "coverage",
+        "consumer"
+      ],
+      "target": null,
+      "notes": "Not proof of playable maps."
+    },
+    "INFRASTRUCTURE": {
+      "domain": "world",
+      "metrics": [
+        "tileExtent",
+        "laneWidth",
+        "collision",
+        "seam",
+        "state",
+        "hotspot",
+        "depth"
+      ],
+      "target": {
+        "singleCharacterLaneTiles": 1,
+        "preferredCommonLaneTiles": 2
+      },
+      "notes": "Verify bridge/road/gate/channel blueprint; width is walkable lane."
+    },
+    "ARCHITECTURE": {
+      "domain": "world",
+      "metrics": [
+        "facadeBounds",
+        "groundFootprint",
+        "doorOpening",
+        "threshold",
+        "spawn",
+        "collision",
+        "depth",
+        "layer"
+      ],
+      "target": {
+        "doorWalkableWidthTiles": [
+          1,
+          1.5
+        ],
+        "minimumWalkableLaneTiles": 1
+      },
+      "notes": "Per building/scene blueprint; no fixed universal building size."
+    },
+    "WORLD_OBJECT_UNRESOLVED": {
+      "domain": "unresolved",
+      "metrics": [
+        "consumer",
+        "identity",
+        "profile"
+      ],
+      "target": null,
+      "notes": "Classify before size measurement; not auto-pass."
+    },
+    "ANIMAL_OR_PRODUCE": {
+      "domain": "world",
+      "metrics": [
+        "speciesOrItem",
+        "visibleWorldPx",
+        "contact",
+        "footprint",
+        "state"
+      ],
+      "target": {
+        "adultChickenVisible": [
+          10,
+          14,
+          10,
+          14
+        ],
+        "chickVisible": [
+          5,
+          8,
+          5,
+          8
+        ],
+        "eggVisible": [
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      "notes": "Initial targets; animal vs item and species distinguished."
+    },
+    "CINEMATIC": {
+      "domain": "presentation",
+      "metrics": [
+        "aspectRatio",
+        "resolution",
+        "fps",
+        "duration",
+        "safeArea",
+        "consumer"
+      ],
+      "target": null,
+      "notes": "Do not apply world dimensions."
+    },
+    "FISH": {
+      "domain": "world_or_ui",
+      "metrics": [
+        "species",
+        "visibleWorldPxOrCssPx",
+        "attachment",
+        "state"
+      ],
+      "target": {
+        "smallCaughtFishVisible": [
+          6,
+          12,
+          3,
+          7
+        ]
+      },
+      "notes": "Inventory icon separate from held/world fish; species-specific."
+    },
+    "SCENE_LAYER": {
+      "domain": "world_or_reference",
+      "metrics": [
+        "consumer",
+        "logicalExtent",
+        "tileAlignment",
+        "aspectRatio",
+        "transform"
+      ],
+      "target": {
+        "baseOutdoorSceneTiles": [
+          32,
+          16
+        ],
+        "baseOutdoorSceneWorldPx": [
+          640,
+          320
+        ]
+      },
+      "notes": "Reference or scene must be identified; interiors may differ."
+    },
+    "QUEST_PROP": {
+      "domain": "world_or_ui",
+      "metrics": [
+        "consumer",
+        "visibleWorldPxOrCssPx",
+        "hotspot",
+        "collision",
+        "identity"
+      ],
+      "target": null,
+      "notes": "Quest function/role controls dimensions."
+    },
+    "PLANT_REFERENCE": {
+      "domain": "reference",
+      "metrics": [
+        "species",
+        "stage",
+        "provenance",
+        "consumer"
+      ],
+      "target": null,
+      "notes": "Reference until playable consumer and individual asset verified."
+    }
+  },
+  "measurementStatusDefault": "NOT_RUN",
+  "releaseAuthorization": false,
+  "notes": [
+    "Targets not measurements. Null means derive from consumer/blueprint, not zero or pass.",
+    "All numeric design targets require runtime validation; do not automatically mutate assets or collision.",
+    "Held-item standard governs detailed max bounds and face safety."
+  ]
+}
