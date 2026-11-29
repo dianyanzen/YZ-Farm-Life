@@ -69,6 +69,12 @@ Existing catalog tetap authoritative untuk path/hash. Buat measurement registry 
 5. Status PASS/FAIL/BLOCKED/NOT_RUN/NOT_APPLICABLE per gate. Review no-delete/no-replacement without dependency/approval; save compatible.
 6. Approvals and release policy apply independently. This planning phase creates no release or implementation authorization; wait for explicit owner direction to begin technical execution.
 
+## Phase 1–2 planning deliverables — 29 November 2026
+- [Characters & Attachments](./ASSET_SCALE_PHASE_1_CHARACTERS_AND_ATTACHMENTS.md): 185 body slots, NPC, pose contacts, held-state scale estimates, sockets and visual/functional gates.
+- [Farming, Animals & Fishing](./ASSET_SCALE_PHASE_2_FARMING_ANIMALS_FISHING.md): current gameplay consumers, provisional species/stage/infra targets and regression plan.
+- [Individual path queue](./asset-scale-phase-1-2-queue-20261129.json): 2,019 distinct paths, 1,102 phase 1, 1,082 phase 2, 165 overlapping; all measurements NOT_RUN. Path-based preliminary scope, not full verified instance/consumer enumeration.
+- Planning outputs complete for this scope; measurement and implementation pending explicit owner direction.
+
 ## 6. Audit sequence and deliverables
 A0 baseline + full path map (documented), reconcile actual tree/consumer/instance ownership before measurement.
 A1 A01 + active NPC scale and held items (coffee P0, tea, snack, rice, tool, rod, phone); 197 A01 candidate body/items, 15 masters, 16 legacy props reviewed by identity; do not count attempts as new slots.
