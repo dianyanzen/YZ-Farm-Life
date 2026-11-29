@@ -181,7 +181,7 @@ try {
   await saved(walk, () => document.querySelector('.yzg-headsup').textContent.includes('Tersimpan'));
   await walk.waitForTimeout(1500);
   const afterPad = await playerX();
-  assert.ok(afterPad >= stopped+2 && afterPad <= stopped+4, 'held pad travels and stops on release');
+  assert.ok(afterPad >= stopped+2 && afterPad <= stopped+4, `held pad travels and stops on release (stopped=${stopped}, after=${afterPad})`);
   // Observe the actual sprites submitted to the canvas, including the idle
   // transition. Catch accidentally rendering the standing atlas during travel.
   await walk.evaluate(() => {
