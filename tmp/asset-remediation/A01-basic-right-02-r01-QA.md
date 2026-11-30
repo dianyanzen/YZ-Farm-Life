@@ -1,0 +1,14 @@
+# A01 Basic right/02 — manual revision 01 intake QA
+
+Issue #10 / draft PR #12. Baseline c465049a712ea42aec1c31020925ff9107b859ff. User supplied an individual PNG. Candidate filename: tmp/A01-basic-right-02-r01.png. Source SHA-256 fbe2365adcb224a573babac08a380b223c464ec52c8b4acb994b3e4001c27f01; expected Git blob fe3fa269ec1f988806850e1209d116b2f2fa3436. No binary upload by this commit; exact bytes retained in local copy.
+
+## Evidence
+
+- Local PNG verification: 1086×1448 RGBA, alpha 0..255; 1,115,142 fully transparent pixels, source border alpha max 1, visible bounds [142,14,947,1429].
+- Independent reproduction of repository fixed-scale whole-PNG nearest-neighbor export (29/1407, threshold alpha >50, 24×32 canvas, anchor [12,30]) yields visible bounds [4,1,20,30], height 29, 176 visible pixels, runtime border alpha max 0. Technical geometry PASS locally; official full-checkout preflight NOT RUN.
+- Fresh GitHub normalized decode and inspectMotionPixels: Right-00 [6,2,18,30], 28px, 140 visible pixels, PASS; Right-01 [10,1,14,30], 29px, 98 visible pixels, PASS; old Right-02 [6,3,18,30], 27px, 132 visible pixels, FAIL height. New silhouette differs from all three by visible pixel count; other peers not checked.
+- Visual phase PASS initial: right-facing side profile, near arm advances screen-right, near leg (visible cargo pocket) trails screen-left, far arm and leg reverse. No mirror or stretch applied during local export.
+- Fidelity/sequence REVIEW_REQUIRED: new stride width 16px vs 12px for Right-00 and old Right-02; head silhouette and laced boots, bag visibility and details differ from previous side frames. Compare exact master body-right.png (Git blob 4542e2c65191eb80b7255aad408d3fa55127cdb3; binary read via connector returned empty), verify master anatomy and equivalent stride width/animation continuity before approval. Red fringe pixels matching RGB R>180,G<80,B<80 had source alpha max 7 (1573 pixels); runtime one such pixel alpha 1, none above threshold. Check composite at actual renderer scale; no source alterations made.
+- Status TECHNICAL_LOCAL_PASS / INITIAL_POSE_PASS / FIDELITY_REVIEW_REQUIRED. Formal owner approval, complete peer duplicate preflight, runtime sequence, Canvas/Phaser desktop/mobile, index rebuild and release NOT RUN. No stage, runtime promotion or deployment.
+
+Next: preserve candidate in tmp inbox with exact hashes; if visual comparison calls for correction, request shorter stride and consistent head/boots/satchel while maintaining successful limb polarity. Do not change gates. Official command: `node scripts/game-assets/preflight-a01-basic-replacement.mjs motion:A01/basic/right/frame-02 tmp/A01-basic-right-02-r01.png`.
