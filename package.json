@@ -76,6 +76,7 @@
     "test:game:asset-preservation": "node tests/game-asset-preservation.mjs",
     "assets:fidelity:audit": "node scripts/game-assets/audit-asset-fidelity.mjs",
     "assets:fidelity:strict": "node scripts/game-assets/audit-asset-fidelity.mjs --strict",
+    "assets:a01:stored-motion:audit": "node scripts/game-assets/audit-a01-stored-motion.mjs",
     "assets:motion:qa-preflight": "node scripts/game-assets/audit-atomic-motion-qa.mjs"
   },
   "dependencies": {
