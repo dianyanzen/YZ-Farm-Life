@@ -1,0 +1,1184 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-30",
+  "reviewedRef": "b1bf0723f4337dd5508bb80895a63f051e95cb8f",
+  "scope": "Preliminary source-to-source visual preview triage (96x128 whole PNG, no cropping), and deterministic source re-export bounds comparison. No full fidelity sign-off or production admission.",
+  "summary": {
+    "reviewed": 48,
+    "run": 24,
+    "weight": 24,
+    "heightBlocked": 22,
+    "directionReauthor": 7,
+    "directionAdditionalToHeight": 5,
+    "unionHeightOrDirection": 27
+  },
+  "contractEvidence": [
+    "src/lib/game/footwork.ts",
+    "src/lib/game/yanzen-sprite.ts",
+    "docs/game-dev/PHASE_7H_MOTION_FRAME_CONTRACT_20261128.md"
+  ],
+  "notes": [
+    "Do not relax height gate. Direction labels reflect intended visual heading; upper diagonal reauthor queue is based on preview and requires master comparison before editing.",
+    "Weight phases are event-driven, not a cyclic gait; diagonal headings are particularly relevant during turns.",
+    "Source previews are reduced whole-image review views only, not runtime or source assets. No stored normalized pixel-byte readback for this batch.",
+    "Repeated gait phases are review findings, not measured anatomical failures or proof of duplicated pixels."
+  ],
+  "entries": [
+    {
+      "assetId": "motion:A01/run/down/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/2e96e7f723b93d1de5c7d116-v01.png",
+      "sourceSHA256": "1048b6743e1b35134de711bebce16bc4b014af204ed7b49f94fe86b0a53869a9",
+      "sourceGitBlobSha": "e5dfd73def8ad8f687fff913bb12b4a8fa437743",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-00.png",
+      "normalizedGitBlobSha": "7febadd5d8ea94b972e109dea5643dd2eda04972",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Front-running view; similar repeated phases across half cycles, confirm opposite arm/leg contact and recovery.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/63f4f7dd29ccb612bf93723c-v01.png",
+      "sourceSHA256": "c89cb1bed2a513c3e52230aaa269c66153ec8e5552fb2b376f4600c41f0cc03c",
+      "sourceGitBlobSha": "8445b19901c448bcdc602853c8bee07b7d1deb1c",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-01.png",
+      "normalizedGitBlobSha": "8a61cb9d915501f072c9dd2498c9ca556c626bcd",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Front-running view; similar repeated phases across half cycles, confirm opposite arm/leg contact and recovery.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/16b9db2f57815c025053aeda-v01.png",
+      "sourceSHA256": "a28131335a839910ab5b14ca17a3b5ee1b92fcb2604f5e19360a45e5e47ce0e1",
+      "sourceGitBlobSha": "49d555bf8e1cd171187f329e0126d4378d2d1c09",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-02.png",
+      "normalizedGitBlobSha": "f0fd6574b814331f7f75c062cc7e1207fa773c5d",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Front-running view; similar repeated phases across half cycles, confirm opposite arm/leg contact and recovery.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-03",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/b9e82493651121e7cdadac9e-v01.png",
+      "sourceSHA256": "4e3d1db3aaca2ed2546dcac484a1becbb2e487b3122f5d25c2df822ee2df9bb4",
+      "sourceGitBlobSha": "e5f611fa1672b4ef02af93a90474500f14ec00da",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-03.png",
+      "normalizedGitBlobSha": "630b67cbac87258af5d4fac430224c3c9f4dd99d",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Front-running view; similar repeated phases across half cycles, confirm opposite arm/leg contact and recovery.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-04",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/eb4cc35eb7b895e474c40905-v01.png",
+      "sourceSHA256": "f0d6cd3b94a3596157e3c3a1f44137992cc3eb5fe33662a09ba3fc3ec93a3c40",
+      "sourceGitBlobSha": "2b16973ed3353eafb2da853925e8191b89f0fc53",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-04.png",
+      "normalizedGitBlobSha": "c9d83da5916f3f1354032192903e22288af27105",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Front-running view; similar repeated phases across half cycles, confirm opposite arm/leg contact and recovery.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-05",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/eb9c1b9f0d970f49498eadc5-v01.png",
+      "sourceSHA256": "2c9bf558858f69020c4630ce8648e899f600bb79752617fe752f468298453346",
+      "sourceGitBlobSha": "0b886a2996fa9e185ce7c2bdaac1b3730ec25423",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-05.png",
+      "normalizedGitBlobSha": "0630bee217006398e6d200cebd1e6ab789b0ce19",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Front-running view; similar repeated phases across half cycles, confirm opposite arm/leg contact and recovery.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/7a211ffc70dbe264c9db1223-v01.png",
+      "sourceSHA256": "6a6f0eb946714a25557248c632b80033a20a88c486d65a23e771abb5c8a04888",
+      "sourceGitBlobSha": "a68c9752d75bce434f27a5134dfcfcc8dc9ad961",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-00.png",
+      "normalizedGitBlobSha": "09e46f4424dff3bbf378bfdf1880fd8e5e808853",
+      "visibleHeight": 25,
+      "visibleAlphaBounds": [
+        7,
+        11,
+        26,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/7d8bfd8fe8446849c0a70435-v01.png",
+      "sourceSHA256": "d0a08684fe3cf69e931104bfd277d4c15e8e19f62367ca5663afd21c1e60f987",
+      "sourceGitBlobSha": "0399f307759889f9004341bda79b4be33f291a2c",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-01.png",
+      "normalizedGitBlobSha": "395c04545b6210b38ba6951d6c916b5c8f6f1afc",
+      "visibleHeight": 27,
+      "visibleAlphaBounds": [
+        7,
+        9,
+        25,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/ee4e196e48d582e57c5c39f5-v01.png",
+      "sourceSHA256": "bd70fb65c98fee680ba8ec3196b46edb79230d807ff69c6a10a3d4b6f15ec50d",
+      "sourceGitBlobSha": "1b592e62fd7e7283f7c8e535242bd850965ab9a5",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-02.png",
+      "normalizedGitBlobSha": "c975ff2e2a1a5bf2c8906c4a1c09b163ae0a62a3",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        8,
+        10,
+        24,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-03",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/fa1fb1010e3137845f8cb897-v01.png",
+      "sourceSHA256": "24ee9bced5e9b5d9f2b63027b7eb991b2ba28af66d43cbe53fc1c49e791feacb",
+      "sourceGitBlobSha": "14ebe60e2ae2c19be2d915009ab6e75ad3cd4b0b",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-03.png",
+      "normalizedGitBlobSha": "c2e4aad8eecd79d0b95180315401fcd6d36c438f",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        6,
+        10,
+        26,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-04",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/b456985b211a14e5e1b3406a-v01.png",
+      "sourceSHA256": "6e672d20ea8d3c6d60877a0c06fb279d9fbe9ffee845d8e10bf0bc0d45fd61b8",
+      "sourceGitBlobSha": "688edc86ef7b12801f554e49ece4e171eeec2c24",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-04.png",
+      "normalizedGitBlobSha": "ea2681bc10a0bd2465ae5e5daf4bd410384430f8",
+      "visibleHeight": 25,
+      "visibleAlphaBounds": [
+        7,
+        11,
+        25,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-05",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/69324d7b62d2bfec2a380cbc-v01.png",
+      "sourceSHA256": "c126b1f0f3eb306fd2ba76ddc7724dbe6b6313627f0d4706a3967f97c6f84d2d",
+      "sourceGitBlobSha": "27f949f752a784d8f3303c5c96ecee0103e304aa",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-05.png",
+      "normalizedGitBlobSha": "3eac05ebd4c9a3eeb42fd1b91067cc29b649f3e3",
+      "visibleHeight": 27,
+      "visibleAlphaBounds": [
+        9,
+        9,
+        23,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/886c2914e1509e9d5567c572-v01.png",
+      "sourceSHA256": "597da3d5b9ee2655050b2ea2d8a4e074e6407d2e972d2e3faac7fb7623106e47",
+      "sourceGitBlobSha": "69a897943824687f510b31659ffd8397864086bf",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-00.png",
+      "normalizedGitBlobSha": "87423576c9575a46cdb53dadcf75dd8d6f5aed9b",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        7,
+        10,
+        25,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/f9bc4e0367ed4759ca4da77c-v01.png",
+      "sourceSHA256": "93d96ff5ea9341236a16fa2ea710c4db89b6543ea77971a967fec2cb3c22f6db",
+      "sourceGitBlobSha": "8fba7f8131d40570a386a48bbf7b7767e20b9211",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-01.png",
+      "normalizedGitBlobSha": "3932a5c69a4beec9c0f8efcedd9bf22484d85205",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        8,
+        10,
+        24,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/60138cb424ec2cef0ddde00f-v01.png",
+      "sourceSHA256": "1012f1f3e1e1bb3d2d11e6d25b57ebb173f6ff4ccf13a86e84caed4440085c1e",
+      "sourceGitBlobSha": "e40d8f3ff5ac552ac5dc616b7f1d50a91a1f576d",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-02.png",
+      "normalizedGitBlobSha": "ebc33bd867444b5c5575e82cc43488006ec7cde3",
+      "visibleHeight": 27,
+      "visibleAlphaBounds": [
+        8,
+        9,
+        24,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-03",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/6868a81fe57ed464c15550ea-v01.png",
+      "sourceSHA256": "51e67e0e5d6a073d142d2109efbf51e98567f768ef2832cdd7c0f25d56cebb92",
+      "sourceGitBlobSha": "d6a6b14f2a0e8ebd058ec9235b014ad6dc237eab",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-03.png",
+      "normalizedGitBlobSha": "56943aad96d81832115fa94fb85f301c6369009a",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        6,
+        10,
+        26,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-04",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/f94c14ddc968fd6fe0f304d6-v01.png",
+      "sourceSHA256": "bb6eaf187bf56ecd5f32a53e5f76d19a33b798b0354319d2895a00bc261d734a",
+      "sourceGitBlobSha": "7b8af3dd06593808eaf6905ffe5a8edab18ec0b7",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-04.png",
+      "normalizedGitBlobSha": "84ac70a7a9b6669eae1e026f5439825af26d47cd",
+      "visibleHeight": 25,
+      "visibleAlphaBounds": [
+        8,
+        11,
+        24,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-05",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/a49db4c5514f7b69ee383ca4-v01.png",
+      "sourceSHA256": "4d6c942a724bd11362df63a94e8997f5a6b9b782fc11847bfce449241790e5a8",
+      "sourceGitBlobSha": "a221722270bd6dc3a7d26f2026ed69f5a5f5c801",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-05.png",
+      "normalizedGitBlobSha": "1ee84f178e643f8a6b5e21a7e63aa60a058b1350",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        8,
+        10,
+        24,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Side-running pose with forward lean and bent or extended legs. Shorter silhouette may be natural; near-repeated silhouettes across half cycles require contact/arm-phase and anatomical review.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/7881de2bfeaa01dec4b4907a-v01.png",
+      "sourceSHA256": "f0785ded64017a44e7934b9aaf3343c38a6a643ce5b76f9bc53e84d0675acb53",
+      "sourceGitBlobSha": "272b27d0a03f5113b18d19f367c1fa52ce39fae0",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-00.png",
+      "normalizedGitBlobSha": "f33f9b654a35aa6c9da42c5c59b31a5c33a1704e",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Rear-running view; several similar lifted-leg silhouettes, confirm alternate contacts across six-frame sequence.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/c8b3752b98bf3a9b2f25ebc9-v01.png",
+      "sourceSHA256": "466cb8c0a6ad0b841641d607549ff974de605929cc4a8450c58364af27e5318e",
+      "sourceGitBlobSha": "364e300bd4f008f72647990a27f515af51d948a9",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-01.png",
+      "normalizedGitBlobSha": "4bd73fd5bd799e61c4a35c85eab51ce7dc63f869",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        11,
+        10,
+        21,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Rear-running view; several similar lifted-leg silhouettes, confirm alternate contacts across six-frame sequence. Isolated 26px height compared with 29px preceding frame; inspect posture and scale.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/f7d6e00c2455802d1f4b5365-v01.png",
+      "sourceSHA256": "5ea67933f5adb043fadbe8bbd5c23b119a4cf65d677981a1e33df566095cb57e",
+      "sourceGitBlobSha": "7cf391056a01565c268aaa5d44db7f0ae9ad8c78",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-02.png",
+      "normalizedGitBlobSha": "991327b88ff99d80f5381d24f7fcea47be38c5a0",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Rear-running view; several similar lifted-leg silhouettes, confirm alternate contacts across six-frame sequence.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-03",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/e93860b335c5f227dd13e742-v01.png",
+      "sourceSHA256": "4542a32816675b7b5bf1449c89d2d1b4b110b98b10ea7e9bbafdba6a65bc5972",
+      "sourceGitBlobSha": "ea4bea88efd6b1745620b3edbc45cccd993db3b5",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-03.png",
+      "normalizedGitBlobSha": "ec69329fe42027116a38a505353586d618b285f6",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Rear-running view; several similar lifted-leg silhouettes, confirm alternate contacts across six-frame sequence.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-04",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/9b321b5fb6947b56ba6ae372-v01.png",
+      "sourceSHA256": "a17437da0357b9b27d026fbde26eb90b906f773fa635ec003c5c3d3a3b36c48d",
+      "sourceGitBlobSha": "f415569ead041cf78e1a813c09efa39451dc66ea",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-04.png",
+      "normalizedGitBlobSha": "91e464a103dc496665c3650f9280bdb0a12f8c99",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Rear-running view; several similar lifted-leg silhouettes, confirm alternate contacts across six-frame sequence.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-05",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/73cd2fca0e244a8ad66bd50a-v01.png",
+      "sourceSHA256": "1c7b75fe1827d5370590de1f357200eb89a535fd2345405eb6b03e3ea65afe67",
+      "sourceGitBlobSha": "90cd1a39728acefa3d98c48c0a4626d0cd96775d",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-05.png",
+      "normalizedGitBlobSha": "a974d6cda293cdc03f35372926d91aada7cd837e",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_GAIT_SEQUENCE",
+      "observation": "Rear-running view; several similar lifted-leg silhouettes, confirm alternate contacts across six-frame sequence.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/cfa84f2717d03ad5a552f378-v01.png",
+      "sourceSHA256": "36cb72e32c0f7c8dc9b1a4f905ccdd792f97132938c1447b53407ca2182cb13e",
+      "sourceGitBlobSha": "ecafe2cae11ee3f282204ef4db3558605bf56f16",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down/frame-00.png",
+      "normalizedGitBlobSha": "0c4225964e8255bf4221c28ed31dc0bfe60df1c0",
+      "visibleHeight": 27,
+      "visibleAlphaBounds": [
+        9,
+        9,
+        23,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_POSE_ANATOMY",
+      "observation": "Launch/brake lean or bend may shorten silhouette; confirm intended contact and distinguish launch from brake.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/f40d454705a992f699c3fd3d-v01.png",
+      "sourceSHA256": "b848123cf5a1252c49caf0c13ff7dc9326a394621ea672deb327d17b1a511bd8",
+      "sourceGitBlobSha": "cc4b1c21c47d0696494dea66ec4d0247bbdf5e8f",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down/frame-01.png",
+      "normalizedGitBlobSha": "ee375946ae72fa975c8ac9d8f2e674e7cf16c003",
+      "visibleHeight": 27,
+      "visibleAlphaBounds": [
+        11,
+        9,
+        21,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_POSE_ANATOMY",
+      "observation": "Turn posture appears near standing, inspect lowered head and planted pivot versus neutral baseline.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/1db421f14d2986b23234b7b0-v01.png",
+      "sourceSHA256": "49f00e4e2a57f7c797faff9f3bb6d3e12a5b7e2dff93e38ddc2867a8d558b503",
+      "sourceGitBlobSha": "a2c8c667821763dd6ec78e13ece8144e2ca8cae0",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down/frame-02.png",
+      "normalizedGitBlobSha": "73566883ff4e415e93868dfc91c39e5b22722a39",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        10,
+        10,
+        22,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_POSE_ANATOMY",
+      "observation": "Launch/brake lean or bend may shorten silhouette; confirm intended contact and distinguish launch from brake.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/e2ae1532955d042cd0ffd48c-v01.png",
+      "sourceSHA256": "1f84d21eab7fd0097c342b50fd8848162ef06365ada8d4a6cc7022fedb2e0d38",
+      "sourceGitBlobSha": "42f05693d6b29e83e06a47ed6c64ca732665842d",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-left/frame-00.png",
+      "normalizedGitBlobSha": "f31b176b477f2b147f17f0705db1814c6f254694",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE_PENDING_SEQUENCE",
+      "observation": "No clear heading error identified in preview; action semantics, master fidelity and playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/a6ce0adbfb0f711bad838402-v01.png",
+      "sourceSHA256": "dea865325c946a5efbd969e2fd3406bc53f3f1232e1a46c2ceace9821dd81290",
+      "sourceGitBlobSha": "bd0e21c3a24a271f42bf4f70e0445a961982c86f",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-left/frame-01.png",
+      "normalizedGitBlobSha": "297cd353b62c1561b9d3cc0ce824eed53d7fb5bc",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE_PENDING_SEQUENCE",
+      "observation": "No clear heading error identified in preview; action semantics, master fidelity and playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/06741ea35fdcaa6b53ce572c-v01.png",
+      "sourceSHA256": "8beb439ebe4cb05ae21274d0ec7b53a27acac63a8ea6311e654a4d04793fd806",
+      "sourceGitBlobSha": "84c3369d78b053369544f09569515eaf506f849a",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-left/frame-02.png",
+      "normalizedGitBlobSha": "4849cba9381c7d517ef72049890593b9b8a7df19",
+      "visibleHeight": 27,
+      "visibleAlphaBounds": [
+        10,
+        9,
+        22,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_POSE_ANATOMY",
+      "observation": "Launch/brake lean or bend may shorten silhouette; confirm intended contact and distinguish launch from brake.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/de113a3d63fe085ca0abdd41-v01.png",
+      "sourceSHA256": "a3e3b69ff175412760e3f61868ba4163777d4c8ea928cd1172086faa8f030441",
+      "sourceGitBlobSha": "38652b782b7908e5487c49906adab8f30d915a3b",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/left/frame-00.png",
+      "normalizedGitBlobSha": "5f9ecc44264a94ec917bfc70aa20f88099534342",
+      "visibleHeight": 27,
+      "visibleAlphaBounds": [
+        8,
+        9,
+        23,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_POSE_ANATOMY",
+      "observation": "Launch/brake lean or bend may shorten silhouette; confirm intended contact and distinguish launch from brake.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/89bb517dc32e8edf9cd0e2e6-v01.png",
+      "sourceSHA256": "79c3f4631cad9b20eaa2aa8d5994ca883ac2013427b8d86a30ff40ce9e02aadf",
+      "sourceGitBlobSha": "8d9e693b81c9a5886fca1ff847659093f4a444f7",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/left/frame-01.png",
+      "normalizedGitBlobSha": "1d958796b81a4e3cd547b9d62f7798a7b36af53d",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE_PENDING_SEQUENCE",
+      "observation": "No clear heading error identified in preview; action semantics, master fidelity and playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/9a1db8f9255f25b5c6aa750b-v01.png",
+      "sourceSHA256": "68fc72c63756a4b068ed0ec929e918ea143022d4768a73c10f1c50aa6b9c5106",
+      "sourceGitBlobSha": "a2c73ddff644cdd56aab167dc837286e46eae4ac",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/left/frame-02.png",
+      "normalizedGitBlobSha": "04a30bb7984382cb3a33c92e5884a312a70758e0",
+      "visibleHeight": 27,
+      "visibleAlphaBounds": [
+        9,
+        9,
+        23,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_POSE_ANATOMY",
+      "observation": "Launch/brake lean or bend may shorten silhouette; confirm intended contact and distinguish launch from brake.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/1a7e2c6d3b505b55dbe03fe1-v01.png",
+      "sourceSHA256": "e39dc916ebedfa8d28e149d30e9e1eb3f427bbbb9094928ce0069765237db04d",
+      "sourceGitBlobSha": "344ae7c311b576a0a53e66afccfab164713fd263",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-left/frame-00.png",
+      "normalizedGitBlobSha": "a792a52672093fd5d0176ec7f2552e041a31db8e",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        9,
+        10,
+        23,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REAUTHOR_DIRECTION_REQUIRED",
+      "observation": "Upper diagonal preview shows front-facing or side/front perspective rather than a rear three-quarter view. Preserve actual heading in independently authored replacement.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/01a2f852d0aa0dd47ac09f20-v01.png",
+      "sourceSHA256": "58a9913cd178762c12484fccb8028d3e0b4ecf7f1912b29efd234a916163abb3",
+      "sourceGitBlobSha": "637899dac59cf6dc900feac5f1259832383f55d9",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-left/frame-01.png",
+      "normalizedGitBlobSha": "dbbbb1d485c09a1a5f2f48371cf20cfd8fdbce14",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REAUTHOR_DIRECTION_REQUIRED",
+      "observation": "Upper diagonal preview shows front-facing or side/front perspective rather than a rear three-quarter view. Preserve actual heading in independently authored replacement.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/e5ff8b48a74d1b55b3584f0a-v01.png",
+      "sourceSHA256": "49674d752d48b7827568dee356286aa00d48cb46a14e8de11dc7f193fd2df421",
+      "sourceGitBlobSha": "40897338894a4bd5a2f14f1c2e20f001c974704a",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-left/frame-02.png",
+      "normalizedGitBlobSha": "57a51c1fb0444bd03e268faaaaa883fee3b339ac",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REAUTHOR_DIRECTION_REQUIRED",
+      "observation": "Upper diagonal preview shows front-facing or side/front perspective rather than a rear three-quarter view. Preserve actual heading in independently authored replacement.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/b76ea97b4cf7a0f9bc150129-v01.png",
+      "sourceSHA256": "4b77b156d235f58eb7a0f62ca3d80194d55c15c03eb7b1c3cad8cb6afdfd43a1",
+      "sourceGitBlobSha": "070bd69326c03131cb7c56d91642b917a4fc3399",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up/frame-00.png",
+      "normalizedGitBlobSha": "a94fde9dc72929c6f82e6450fe6ebeaa877a43fd",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE_PENDING_SEQUENCE",
+      "observation": "No clear heading error identified in preview; action semantics, master fidelity and playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/765e77dd5e57aa549f2e7334-v01.png",
+      "sourceSHA256": "c40aced6d04e8abc80efab3bf6ea47ed45304ef5005915f2a1d8c79563a40ecd",
+      "sourceGitBlobSha": "631de3df03a0881c798b504ab29e5b90524a6538",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up/frame-01.png",
+      "normalizedGitBlobSha": "2ae596f4cabd83e8fcde90314bd62623b3ef8b51",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE_PENDING_SEQUENCE",
+      "observation": "No clear heading error identified in preview; action semantics, master fidelity and playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/9e30bacc64d133b6876a5c2d-v01.png",
+      "sourceSHA256": "129bf3749cb4081f609a46041876d754134aef763414121b83e36cb82cd1e706",
+      "sourceGitBlobSha": "8a90729b622758a1365eacc967488a8a028efb52",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up/frame-02.png",
+      "normalizedGitBlobSha": "76be1f8f815c644a522d541a12566ef474dbab8e",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        10,
+        10,
+        23,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REAUTHOR_DIRECTION_REQUIRED",
+      "observation": "Brake visibly faces front rather than rear, inconsistent with up/00 and up/01.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/62c2d9c58401ccbb3c9804df-v01.png",
+      "sourceSHA256": "bf5eb74c7fa3211e9731694e0b2621ef0a8779bfb126e0de619cb1fa64e67219",
+      "sourceGitBlobSha": "403ec5551aa15bfbe352fcd3e492d328d1216147",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-right/frame-00.png",
+      "normalizedGitBlobSha": "4937359b73373ef52dafeb0e80ceb0916114d048",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        9,
+        7,
+        23,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REAUTHOR_DIRECTION_REQUIRED",
+      "observation": "Upper diagonal preview shows front-facing or side/front perspective rather than a rear three-quarter view. Preserve actual heading in independently authored replacement.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/4f5b6f8992e8700b10aed77e-v01.png",
+      "sourceSHA256": "9e97cb8de3e1c279cacaa98f828a1f05da4af75f5283abc48de5f157f636c80b",
+      "sourceGitBlobSha": "d737ecbfb8d7caac27d020eda69eb145cea8e9df",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-right/frame-01.png",
+      "normalizedGitBlobSha": "60342b4dd252a5e20cb4c444a4be6c94ac1e1456",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REAUTHOR_DIRECTION_REQUIRED",
+      "observation": "Upper diagonal preview shows front-facing or side/front perspective rather than a rear three-quarter view. Preserve actual heading in independently authored replacement.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/8240279e5ac424bc2dea7cf0-v01.png",
+      "sourceSHA256": "87d337972798a52a6f6406abe23c225c339f2032f2d1dc6a89db4e502d23b8fa",
+      "sourceGitBlobSha": "5acd5df9a69a67686a637d66d77d52de2bd99650",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-right/frame-02.png",
+      "normalizedGitBlobSha": "4a903d006fdb90443d346ed9b02ce3eacbb2e033",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REAUTHOR_DIRECTION_REQUIRED",
+      "observation": "Upper diagonal preview shows front-facing or side/front perspective rather than a rear three-quarter view. Preserve actual heading in independently authored replacement.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/2b34ac06e7ab035d856808e3-v01.png",
+      "sourceSHA256": "13fad5a4725379952bf60c04ad6e3a7bd3ef28190aa32123054ac0948744b1ce",
+      "sourceGitBlobSha": "120fb3fb2f70c3e5dfa6fa742f8f8e38504c7f7e",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/right/frame-00.png",
+      "normalizedGitBlobSha": "102df35f7a18447a80f1e4f4007644f1c536eb36",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        9,
+        8,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE_PENDING_SEQUENCE",
+      "observation": "No clear heading error identified in preview; action semantics, master fidelity and playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/3d42cc3a3c5f86c73798d6c6-v01.png",
+      "sourceSHA256": "63e20cfb81626d7df3181c7b59a14a6251a1cfac646f8db3941f7cb352c542a9",
+      "sourceGitBlobSha": "0d31653d5bb6966363a9faf9b34138cea57a5ee1",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/right/frame-01.png",
+      "normalizedGitBlobSha": "c4f59c27e5910f784139090e06eb872340fec25f",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        12,
+        7,
+        19,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE_PENDING_SEQUENCE",
+      "observation": "No clear heading error identified in preview; action semantics, master fidelity and playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/1f0b8209aaf4bee82c96a249-v01.png",
+      "sourceSHA256": "4a053f610a157bd730d385a841c25821864b1dfbd30c9457b4cff2fa55762075",
+      "sourceGitBlobSha": "480309dd71b10d2dc1b592efa1ac08b93402ce70",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/right/frame-02.png",
+      "normalizedGitBlobSha": "ecae32061eddd28e3f2c8951cdc0a642b2cf17ec",
+      "visibleHeight": 26,
+      "visibleAlphaBounds": [
+        9,
+        10,
+        23,
+        36
+      ],
+      "technicalErrors": [
+        "height"
+      ],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "REVIEW_POSE_ANATOMY",
+      "observation": "Launch/brake lean or bend may shorten silhouette; confirm intended contact and distinguish launch from brake.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/df146274867d052d79c0693e-v01.png",
+      "sourceSHA256": "92354eb56f2cd1a85a6cd4a0a1d662f888421bb2cebda0ed574bb61618b6eaaa",
+      "sourceGitBlobSha": "7b18d793ce335217b2cd0059d2fc5041aa5e7627",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-right/frame-00.png",
+      "normalizedGitBlobSha": "598aedfc30a0e657b0eb90b5911c087e96032e31",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE_PENDING_SEQUENCE",
+      "observation": "No clear heading error identified in preview; action semantics, master fidelity and playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/cee41fa6dc062ce0d6938916-v01.png",
+      "sourceSHA256": "8ee4c54f9cb2dc7017eb5cba0e37c1e58c510ead24c84c8dfd5f8c4fe2ab0d44",
+      "sourceGitBlobSha": "f66c31181b69b9eeffa646e74b24e26264092275",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-right/frame-01.png",
+      "normalizedGitBlobSha": "66fe505f1967c24c05bdf2a2325274aa4b992e6e",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE_PENDING_SEQUENCE",
+      "observation": "No clear heading error identified in preview; action semantics, master fidelity and playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/813607bfb2be0de770d2e1fe-v01.png",
+      "sourceSHA256": "7fc26e1fd814de63d2b31337a95872b102d457e023ecbed763e2579e903e45c0",
+      "sourceGitBlobSha": "8089ca9eeb9854f72e2b6cef64682adb3c41fde6",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-right/frame-02.png",
+      "normalizedGitBlobSha": "9ba9e5599b4346df2d271db3fc888648a107500e",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "technicalErrors": [],
+      "sourcePreviewReviewed": true,
+      "sourceBlobMatched": true,
+      "reexportBoundsMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE_PENDING_SEQUENCE",
+      "observation": "No clear heading error identified in preview; action semantics, master fidelity and playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    }
+  ],
+  "notRun": [
+    "Full-resolution master fidelity comparison",
+    "Anatomical landmark measurements",
+    "Runtime playback",
+    "Artwork correction",
+    "Full Node QA",
+    "Release approval"
+  ]
+}
