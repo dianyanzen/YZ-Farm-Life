@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-30",
+  "reviewedRef": "7b855d758d18f31e767c259c502b623513570154",
+  "scope": "Six remaining Basic candidate source PNGs, whole-image visual inspection at original source resolution through GitHub. No source editing or new pixel measurement; height and bounds quoted from normalized manifest.",
+  "priorReview": "docs/game-dev/a01-basic-visual-triage-20261130.json",
+  "summary": {
+    "newlyReviewed": 6,
+    "basicReviewedCumulative": 12,
+    "motionReviewedCumulative": 60,
+    "motionRequired": 84,
+    "additionalConfirmedGaitFindingOutsideKnownHeightOrDirection": 1,
+    "knownHeightOrDirectionUnion": 30,
+    "minimumKnownHeightDirectionOrGaitUnion": 31,
+    "walkingSourceReviewRemaining": 24
+  },
+  "entries": [
+    {
+      "assetId": "motion:A01/basic/down/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/a086e7a4d3b8db1982229944-v01.png",
+      "sourceSHA256": "435a4edc59483443ffea2903340619de0de35bbebf38bc9cbdf34dca4337f2f7",
+      "sourceGitBlobSha": "374b48b6d6c3cdf7babd8037124038fa9f510360",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/down/frame-00.png",
+      "normalizedGitBlobSha": "824a7ca41287d0b4f27b0e21cb11cb7beba19c2a",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        7,
+        1,
+        17,
+        30
+      ],
+      "technicalErrors": [],
+      "sourceArtworkVisuallyInspected": true,
+      "sourceGitBlobMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE",
+      "observation": "Front view; screen-right/anatomical left foot advanced, opposite arm slightly advanced. Use as provisional contact reference.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/basic/down/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/5841c6fabbb03f0c1c96e7ed-v03.png",
+      "sourceSHA256": "072d80dcb84572fde48b3b0a457f76f487c44bfb3823fc6a5ff122e44e46ee94",
+      "sourceGitBlobSha": "658fc444a95564630f85435e386ff0fb782330ce",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/down/frame-01.png",
+      "normalizedGitBlobSha": "b1b09a14d5c473138b11c799cce402179a8aee83",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        7,
+        1,
+        16,
+        30
+      ],
+      "technicalErrors": [],
+      "sourceArtworkVisuallyInspected": true,
+      "sourceGitBlobMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE",
+      "observation": "Front neutral stance with two boots planted, satchel and vest present. Master fidelity and runtime playback remain pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/basic/down/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/c65bc7e573620a5a83b7f230-v01.png",
+      "sourceSHA256": "9db248f51b10d2e4061fa5348a4b1270e7ecb63b59ea2fe6797decd6ef0d1d4f",
+      "sourceGitBlobSha": "ebd8851ee651910354604c4a82d8fd539362ebd5",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/down/frame-02.png",
+      "normalizedGitBlobSha": "5a696c4eaba5cce3c61f2e10b712115bae5a2189",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        7,
+        1,
+        17,
+        30
+      ],
+      "technicalErrors": [],
+      "sourceArtworkVisuallyInspected": true,
+      "sourceGitBlobMatched": true,
+      "reviewDecision": "REAUTHOR_REQUIRED",
+      "observation": "Screen-right/anatomical left foot advanced again as in down/00, rather than opposite contact; drawing differs but gait phase is repeated. Reauthor opposite step after comparison to approved identity master. Height passes.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/6f74daf82e4a36fdc0721cde-v01.png",
+      "sourceSHA256": "b9509882795f8e7618d4c92a9fd195414238ee5092ad0eb85a5f18ba47c28c62",
+      "sourceGitBlobSha": "4e300214428636ba627ff066168ae2ce78a1cf2d",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/left/frame-00.png",
+      "normalizedGitBlobSha": "c753be3186824c2294b74fd782684be8c611c2b4",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        6,
+        1,
+        18,
+        30
+      ],
+      "technicalErrors": [],
+      "sourceArtworkVisuallyInspected": true,
+      "sourceGitBlobMatched": true,
+      "reviewDecision": "REVIEW_SEQUENCE",
+      "observation": "Side view left, wide stride and near arm almost neutral. Confirm opposing arm and leg phases and contact timing.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/2757dcd29c0ce62f78eab42d-v01.png",
+      "sourceSHA256": "800939d4bfdf7970fde26d134c4e67497d851ef87b7d1d9225e06e57d5823dd8",
+      "sourceGitBlobSha": "88c0a5acae4deae029930233a7a057ece86e00b7",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/left/frame-01.png",
+      "normalizedGitBlobSha": "420b5baa5090ca811ff285878621c714e06fb63f",
+      "visibleHeight": 29,
+      "visibleAlphaBounds": [
+        9,
+        1,
+        15,
+        30
+      ],
+      "technicalErrors": [],
+      "sourceArtworkVisuallyInspected": true,
+      "sourceGitBlobMatched": true,
+      "reviewDecision": "KEEP_CANDIDATE",
+      "observation": "Left neutral profile with aligned feet; bag, strap, vest and boots present. No correction justified by source comparison alone.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/39d96ffc1ace1fde3effa165-v01.png",
+      "sourceSHA256": "69abac163d2b682d9746818f43470c43077071cc921fe44d1475f311b28b4cee",
+      "sourceGitBlobSha": "3eddf46906d84de939292c278f8ac008924af955",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/left/frame-02.png",
+      "normalizedGitBlobSha": "d55d2d7ad1c109dd15f22c9f883a807201dd0369",
+      "visibleHeight": 28,
+      "visibleAlphaBounds": [
+        5,
+        2,
+        19,
+        30
+      ],
+      "technicalErrors": [],
+      "sourceArtworkVisuallyInspected": true,
+      "sourceGitBlobMatched": true,
+      "reviewDecision": "REVIEW_SEQUENCE_AND_ACCESSORY",
+      "observation": "Side view left with wider arm counter-swing and lifted trailing heel. Satchel not visibly distinct as in left/00 and left/01; check intended occlusion versus omitted accessory and leg identity before deciding on correction.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    }
+  ],
+  "notRun": [
+    "Independent SHA-256 recomputation and normalized PNG decoding for this batch",
+    "Master fidelity and landmark measurement",
+    "Walking and Sitting source review",
+    "Canvas and Phaser sequence playback",
+    "Artwork corrections",
+    "Full QA and deployment"
+  ],
+  "notes": [
+    "GitHub source blob SHA matches manifest for all six; source metadata is not independently rehashed.",
+    "A candidate is not an approved production asset. Preserve all artwork; no mirroring, resizing, or relaxed gates.",
+    "The earlier 30 height/direction findings remain; down/02 adds one distinct gait issue. Accessory and sequence review flags are not counted as confirmed reauthor requirements."
+  ]
+}
