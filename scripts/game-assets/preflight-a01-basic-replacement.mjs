@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Read-only preflight before stage-a01-frame.mjs supersedes Basic artwork. */
+/** Read-only preflight before stage-a01-frame.mjs supersedes Basic or Walking artwork. */
 import { createHash } from "node:crypto";
 import { readFileSync, realpathSync, lstatSync } from "node:fs";
 import { resolve, sep } from "node:path";
@@ -24,7 +24,7 @@ function main(){
  const [id,input]=process.argv.slice(2);
  check(process.argv.length===4&&id&&input,"Usage: node scripts/game-assets/preflight-a01-basic-replacement.mjs <assetId> <tmp/file.png>");
  const slots=expectedMotionSlots().filter(s=>s.ownerId==="legacy:A01");
- const slot=slots.find(s=>s.assetId===id&&s.action==="basic");check(slot,"Expected A01 Basic slot");
+ const slot=slots.find(s=>s.assetId===id&&["basic","walk"].includes(s.action));check(slot,"Expected A01 Basic or Walking slot");
  const path=resolve(input),root=realpathSync("tmp")+sep;
  check(!lstatSync(path).isSymbolicLink()&&realpathSync(path).startsWith(root),"Use non-symlink file under tmp/");
  const bytes=readFileSync(path);check(bytes.length<=16*1024*1024,"Input exceeds 16 MiB");
