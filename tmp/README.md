@@ -38,3 +38,12 @@ ZIP dan tujuh file hasil ekstrak batch tubuh telah diproses dan salinan transit 
 11 portrait candidates stored under canonical master paths with original Git blob SHA preserved. Full binary SHA-256, PNG decode, dimensions, alpha and fidelity QA pending (connector cannot read >1 MB binary). This is candidate storage, not technical admission or runtime approval. Mapping and upload provenance: `game-assets/catalog/yanzen-identity-v2-batch-003.json`. Keep originals in Git history; only identical transit paths may be removed after destination verification. Do not use these masters as approved production references before QA.
 
 Destination metadata verification: all 11 source and destination blob SHAs and sizes matched at commit `c317c54703c51fe1f086c727c9a339a0ad471666`. Identical TMP transit copies removed, originals recoverable from upload commit `a04f405bf832e3729ba442e83a60973c54a5fec6`. Binary/visual QA remains pending. Inbox ready for next approved batch.
+
+## Checkpoint — A01 Basic Right-02 manual intake, 30 November 2026
+
+Owner requested removal of failed TMP uploads after review. Both candidates rejected; no candidate admitted or runtime changed. Originals remain recoverable from upload commit `e5a52d25c63e694720f2490ae68bb3dcbff04c8b`.
+
+- `A01-basic-right-02-r01.png` (`fe3fa269ec1f988806850e1209d116b2f2fa3436`): correct alternate limb phase, local fixed-scale 16×29 px, visual fidelity/stride rejected against Right-00/01. Prior QA evidence in draft PR #12.
+- `Pixel-Art Adventurer in Motion.png` (`f147670e3f53b72017f373263708fe9755b41ae1`, SHA-256 `1e5252094ffdd6275df2c844ea9313bc4ef77bf0ea48599f084714dd0dea195b`): local bytes match Git blob, RGBA 1087×1447, alpha >50 bounds [107,61,832,1340]. Official exporter rejects uncalibrated resolution (requires 1086×1448). Diagnostic fixed-scale sampling only: bbox [5,4,19,30], 14×26 px, below minimum 28 px. Alternate phase visually correct; bag and stride still differ. Full preflight/runtime NOT RUN. Do not stretch or alter fixed scale to pass.
+
+Cleanup limited to two transit PNGs; keep README, previous candidate, manifests, runtime, save and DB unchanged. No deployment. Next artwork: individual 1086×1448 PNG, target visible height 28–29 px with consistent reference anatomy and moderate stride.
