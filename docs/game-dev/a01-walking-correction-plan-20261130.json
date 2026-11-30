@@ -8,7 +8,7 @@
     "normalizedBlobMatches": 24,
     "normalizedBoundsMatches": 24,
     "pixelContractPass": 24,
-    "sourceFreshVisualReviewed": 0,
+    "sourceFreshVisualReviewed": 1,
     "dispositionCounts": {
       "PRESERVE_PHASE_REFERENCE": 7,
       "REVIEW_REQUIRED": 9,
@@ -16,8 +16,9 @@
       "POLISH_AFTER_ALPHA_AND_PHASE_REVIEW": 1
     },
     "approvedCycles": 0,
-    "sourceUp04BytesReturned": 924150,
-    "bodyBackBytesReturned": 0
+    "sourceUp04AlphaResidueConfirmed": true,
+    "sourceUp04Base64Characters": 924150,
+    "bodyBackBase64Characters": 0
   },
   "contract": {
     "sourceCanvas": [
@@ -78,10 +79,10 @@
   ],
   "notes": [
     "Phase proposal indexes are target functions, not verified current pose labels. A=anatomical left, B=anatomical right; resolve near/far anatomy and occlusion on the master before committing any mapping. No swap, copying, mirror or slot reuse performed.",
-    "Prior source observations are historical triage, current normalized previews were inspected separately at 3x nearest-neighbor. Source master unavailable; do not claim new source fidelity.",
+    "Prior source observations are historical triage, current normalized previews were inspected separately at 3x nearest-neighbor. Source master unavailable; Up/04 original was opened separately and alpha inspected; do not claim full source fidelity.",
     "Alpha XOR counts compare consecutive 32x40 masks (alpha >50), including loop. This measures silhouette change only; it is not proof of correct foot polarity, weight transfer or gait quality. Do not introduce an arbitrary numeric phase gate.",
     "Preserve all artwork and legacy fallback. Candidate references that fit another phase may be considered for a reviewed one-to-one reindex only with updated ownership and provenance; no two slots share one file or copy bytes. Avoid redraw if equivalent existing pose is verified. No mapping approved here.",
-    "Basic correction remains dependency for runtime promotion; Walking independent prep is permitted. Up/04 source residue is unconfirmed by fresh pixel inspection. No threshold relaxation."
+    "Basic correction remains dependency for runtime promotion; Walking independent prep is permitted. Up/04 residue confirmed by fresh source pixel inspection; no correction mask or new artwork approved. No threshold relaxation."
   ],
   "productionOrder": [
     "Confirm identity master and phase labels across four directions.",
@@ -92,9 +93,9 @@
   ],
   "validation": {
     "freshNormalizedPixelChecks": "PASS 24/24",
-    "freshSourceSHA256": "NOT RUN",
+    "freshSourceSHA256": "NOT RUN (Up/04 Git blob metadata matched)",
     "masterFidelity": "BLOCKED",
-    "sourceAlphaInspection": "BLOCKED",
+    "sourceAlphaInspection": "PASS for evidence of Up/04 defect; other sources NOT RUN",
     "playback": "NOT RUN",
     "newArtwork": "0",
     "runtimePromotion": "NONE",
@@ -948,7 +949,7 @@
         "VISIBLE_BACKGROUND_RESIDUE"
       ],
       "disposition": "POLISH_AFTER_ALPHA_AND_PHASE_REVIEW",
-      "instruction": "Inspect full-resolution white gaps between legs and right arm/torso. Confirm actual alpha and intended material, perform only localized correction if needed; if pose is wrong resolve phase before polishing. Source alpha currently unverified; normalized preview alone cannot prove residue absent or present.",
+      "instruction": "Source PNG now visually opened and near-opaque white residue confirmed in the two gaps. Review complete component boundaries, protect clothing edges, resolve gait phase and compare master before replacement. Do not remove white globally or use ROI as a deletion mask.",
       "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-back.png",
       "nextAlphaMaskDifference": {
         "nextFrame": 5,
@@ -956,7 +957,63 @@
         "union": 180
       },
       "runtimeApproved": false,
-      "formalFidelityApproved": false
+      "formalFidelityApproved": false,
+      "sourceFreshVisualInspected": true,
+      "sourceGitBlobMatch": true,
+      "sourceAlphaEvidence": {
+        "dimensions": [
+          1086,
+          1448
+        ],
+        "method": "Direct RGBA PNG decode; visually identified gaps; count near-white pixels with min RGB >=235, max-min <=20 and alpha >50 within exclusive ROI. ROI counts are lower-bound samples, not an exact correction mask.",
+        "regions": [
+          {
+            "region": "right arm torso",
+            "roi": [
+              620,
+              480,
+              700,
+              690
+            ],
+            "nearWhitePixels": 2978,
+            "alphaRange": [
+              222,
+              254
+            ],
+            "alpha250OrMore": 2969,
+            "nearWhiteBounds": [
+              646,
+              507,
+              700,
+              676
+            ]
+          },
+          {
+            "region": "between legs",
+            "roi": [
+              475,
+              825,
+              540,
+              1190
+            ],
+            "nearWhitePixels": 4510,
+            "alphaRange": [
+              236,
+              254
+            ],
+            "alpha250OrMore": 4474,
+            "nearWhiteBounds": [
+              502,
+              866,
+              540,
+              1187
+            ]
+          }
+        ],
+        "totalSampleNearWhite": 7488,
+        "alpha250OrMoreTotal": 7443,
+        "conclusion": "Visible nearly opaque white pixels within the two anatomically empty gaps confirm residual background; full mask requires careful boundary review. No edits performed."
+      }
     },
     {
       "assetId": "motion:A01/walk/up/frame-05",
