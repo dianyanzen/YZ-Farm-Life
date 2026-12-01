@@ -71,7 +71,7 @@
     "test:game:a01:masters": "node tests/game-a01-master-integrity.mjs",
     "test:game:motion": "node tests/game-motion-frame-contract.mjs",
     "test:game:save-api": "node tests/game-save-api-guards.mjs",
-    "test:game:editor-api": "node tests/game-editor-api-guards.mjs",
+    "test:game:editor-api": "node tests/game-editor-api-guards.mjs && node tests/game-resident-editor-api-guards.mjs",
     "assets:ownership:audit": "node scripts/game-assets/audit-asset-ownership.mjs",
     "test:game:asset-preservation": "node tests/game-asset-preservation.mjs",
     "assets:fidelity:audit": "node scripts/game-assets/audit-asset-fidelity.mjs",

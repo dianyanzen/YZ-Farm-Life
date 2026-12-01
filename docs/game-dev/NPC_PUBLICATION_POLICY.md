@@ -9,7 +9,7 @@
 - Warga untuk pemain: `wargaPlayerView` di `src/lib/game/public-wargapedia.ts` memilih hanya kisah yang relevan. Detail developer (ID, provenance, source claim, audit/null, approval, runtime status, rencana quest) tidak menjadi teks layar.
 - Relasi actual dan Kronik: `GameState` dan hanya mapping `approvedLegacyId`. `cast.json` lama tidak dijadikan identitas 248 baru secara otomatis.
 - Kameo P01/P02: hanya fakta biografi publik yang dibuktikan sumber ditampilkan sebagai fakta; dialog dan pertemuan adalah fiksi tanpa dukungan politik resmi. Motif/psikologi/privasi yang tak bersumber tidak dibuat-buat.
-- Bahan editorial internal yang memerlukan otorisasi menggunakan endpoint `/api/game/resident-bible/[id]?draft=1` atau media developer yang aman. **Public JSON tidak privat hanya karena UI menyembunyikan field.**
+- Seluruh Bible privat (approved maupun draft) hanya untuk editor yang tercantum dalam `GAME_BIBLE_EDITOR_USER_IDS`. Endpoint `/api/game/resident-bible/[id]` mengembalikan approved Bible untuk editor, dan `?draft=1` mengizinkan draft. Pemain menggunakan katalog fiksi publik; approval editorial bukan izin publikasi. Catatan rollout lama yang menyebut akses approved untuk seluruh pemain sudah digantikan oleh aturan ini. **Public JSON tidak privat hanya karena UI menyembunyikan field.**
 
 ## Aturan antarmuka
 

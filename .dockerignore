@@ -9,3 +9,20 @@ node_modules
 !public/game/atlas/index.html
 *.log
 deploy/private
+
+# Keep private inputs out of the build context even if present outside deploy/private.
+**/.env*
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.p12
+**/id_rsa
+**/id_ed25519
+**/deploy/private
+**/residents.json
+**/approved-legacy.json
+**/resident-bibles.json
+**/character-bibles.json
+**/character-bibles.json.backup-*
+**/*_PRIVATE.json
+**/*_PRIVATE.json.*
