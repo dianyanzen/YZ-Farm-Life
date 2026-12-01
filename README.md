@@ -4,6 +4,19 @@
 
 *Tentang sebuah permainan yang pernah aku cintai, sebuah masa kecil yang aku rindukan, dan sebuah tempat yang ingin aku hidupkan kembali.*
 
+## English overview
+
+YZ Farm Life is an actively developed cozy farming RPG and life simulation inspired by rural Sundanese culture and childhood memories of Pasirluyu, Bandung, Indonesia. The project combines traditional village life with modern technology, using Next.js, TypeScript, Phaser, and Supabase.
+
+The repository contains practical development workflows for automated testing, 2D sprite and asset validation, and controlled release verification. These workflows are being evaluated for reuse by independent game developers. The project is early in adoption; no claims of broad external usage or production readiness are made.
+
+- **Local development:** Node.js 24, `npm ci`, then `npm run dev` with an isolated development environment. Never use production credentials. Some private data and assets are intentionally not distributed; a clean public setup may require further work.
+- **Quality checks:** `npm run qa:check` and `npm run qa:release` where prerequisites are available. Report missing prerequisites or failed gates honestly.
+- **Contributions:** [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Security reporting:** [SECURITY.md](SECURITY.md).
+- **Licensing and readiness:** [docs/OPEN_SOURCE_READINESS.md](docs/OPEN_SOURCE_READINESS.md). Public visibility is not an open-source license. The proposed license scope must be reviewed before activation.
+- **Project status:** development in progress; planning-only areas are not playable, and deployment requires the existing release gates.
+
 ## Dari hati sang pencipta
 
 Ada dua alasan mengapa aku ingin membuat YZ Farm Life.
@@ -44,7 +57,7 @@ Pasirluyu adalah titik awal. Pengembangan wilayah Bandung dilakukan bertahap, sa
 
 ## Project & pengembangan
 
-Repository privat khusus YZ Farm Life. Aplikasi pertanian Yanzen-E-Farmer tetap berada di repository terpisah dan dihibernasikan; jangan mengubahnya dalam pengembangan game.
+Repository publik khusus YZ Farm Life. Visibilitas publik tidak otomatis memberikan hak distribusi ulang; lihat [status lisensi dan persiapan open-source](docs/OPEN_SOURCE_READINESS.md). Aplikasi pertanian Yanzen-E-Farmer tetap berada di repository terpisah dan dihibernasikan; jangan mengubahnya dalam pengembangan game.
 
 | Komponen | Keterangan |
 | --- | --- |
