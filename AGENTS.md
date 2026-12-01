@@ -1,5 +1,9 @@
 # AGENTS.md — YZ Farm Life
 
+## Mandat pemilik — YCAIES v1.1 (1 Desember 2026)
+
+Terapkan skill `.agents/skills/model-efficiency/SKILL.md` pada setiap tugas sesuai kompleksitas. Model yang diizinkan hanya gpt-6-luna, gpt-6.1-terra dan gpt-6.2-sol; Sol adalah batas tertinggi. Dilarang menggunakan seluruh varian Astra, termasuk subagent dan fallback. Gunakan Standard speed, tools deterministik untuk pekerjaan berulang, delegasi selektif ke custom agents yz-economy, yz-standard, yz-specialist, dan eskalasi berdasarkan bukti. Jika model utama tidak dapat diganti secara resmi atau model aktual tidak diketahui, laporkan keterbatasan; jangan mengklaim switch otomatis atau hard enforcement. Catat penggunaan agregat bila tersedia dan rekomendasi efisiensi. Seluruh aturan QA, keamanan, persetujuan, Docker dan Vercel yang sudah ada tetap berlaku tanpa perubahan. Panduan: `docs/codex/MODEL_EFFICIENCY.md`. Perubahan ini docs/tooling-only, tidak deploy.
+
 ## Mandat aktif — Docker QA internal dahulu, Vercel production gate (29 November 2026)
 
 Work order aktif: [Issue #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10), penerus QA/release dari #5 yang sudah ditutup. Issue #10 tidak otomatis memicu sesi Codex.
