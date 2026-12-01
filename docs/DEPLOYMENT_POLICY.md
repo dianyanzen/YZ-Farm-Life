@@ -1,5 +1,10 @@
 # Deployment YZ Farm Life — migrasi 26 November 2026
 
+## Mandat pemilik 1 Desember 2026 — tepat dua URL Vercel permanen
+
+Aturan ini mengatasi semua larangan historis project baru khusus untuk satu Tester dan semua gate Vercel historis khusus Tester. Official tetap https://yanzen-fl.vercel.app (project existing prj_NShhHPImzY1zNXHRksrYAOHGYkJ5). Tester satu-satunya https://yanzen-fl-tester.vercel.app (prj_ILDAG2g3JDJy9QzkXPZegbJF25e8). Dilarang membuat project/domain/alias tambahan untuk game; URL deployment internal otomatis Vercel bukan endpoint publik yang dipromosikan. Nonaktifkan auto Git deploy dan preview rutin. Semua eksperimen melalui subpath /lab pada Tester; deployment manual terkontrol. Official tetap wajib full QA release SHA final main, Docker smoke/login/save dan approval visual. Tester boleh prototype/dummy/QA kandidat belum lulus full QA, tetapi wajib build dasar, keamanan, smoke sesuai scope, label experimental, tanpa data/secret/save produksi, tanpa perubahan DB/RLS produksi. Gunakan fixture lokal atau backend QA terisolasi. Jangan deploy wilayah planning-only atau spoiler. Docker internal HTTP tetap berlaku. Jangan sentuh proyek pertanian terpisah. Alias legacy redirect yanzen-e-farmer-staging.vercel.app bukan endpoint game yang diizinkan; audit dependensi sebelum pelepasan agar tidak memutus auth atau pengguna lama. Jangan mengklaim Tester live sebelum deployment dan verifikasi domain berhasil.
+
+
 ## Mandat aktif — Docker QA internal dahulu, Vercel production gate (29 November 2026)
 
 Work order aktif: [Issue #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10), penerus QA/release dari #5 yang sudah ditutup. Issue #10 tidak otomatis memicu sesi Codex.
