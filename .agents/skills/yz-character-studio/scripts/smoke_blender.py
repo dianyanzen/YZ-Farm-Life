@@ -97,7 +97,7 @@ for name,loc,power in [("Key",(3,-4,5),260),("Fill",(-3,-2,3),100)]:
     obj=bpy.data.objects.new(name,data); scene.collection.objects.link(obj); obj.location=loc; aim(obj,(0,0,.9))
 data=bpy.data.cameras.new("Orthographic"); data.type="ORTHO"; data.ortho_scale=2.15
 cam=bpy.data.objects.new("Orthographic",data); scene.collection.objects.link(cam); scene.camera=cam
-dirs={"down":(0,-6,.95),"up":(0,6,.95),"left":(-6,0,.95),"right":(6,0,.95)}
+dirs={"down":(0,-6,.95),"up":(0,6,.95),"left":(6,0,.95),"right":(-6,0,.95)}
 scene.frame_set(1); cam.location=dirs["down"]; aim(cam,(0,0,.95))
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"fixture.blend"))
 frames=[]
