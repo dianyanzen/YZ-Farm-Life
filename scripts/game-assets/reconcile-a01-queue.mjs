@@ -96,6 +96,22 @@ for (const entry of plan.entries ?? []) {
     entry.status = "NO_ACTIVE_CONSUMER_FOUND_BY_CODE_AUDIT";
   }
 }
+// Pending authored candidates and admitted source/runtime pairs are different stages.
+// Active intake bytes have already been checked above. Do not infer approval here.
+const coverageFor = entries => {
+  const staged = entries.filter(entry => activeById.has(entry.assetId)).length;
+  return { required: entries.length, staged, missing: entries.length - staged };
+};
+result.candidateCoverage = {
+  motion: coverageFor(plan.entries.filter(entry => entry.category === "motion")),
+  activityBody: coverageFor(plan.entries.filter(entry => entry.category === "activity-body")),
+  consumables: coverageFor(consumables.entries),
+};
+result.coverageSemantics = {
+  motion: "existingCandidates/missing count canonical source/runtime file pairs, not authored intake",
+  activityBody: "legacyPresent/missing count existing source/runtime file pairs, not authored intake",
+  candidateCoverage: "hash-verified pending intake only; does not establish visual approval or production admission",
+};
 if (process.argv.includes("--write")) {
   plan.lastProductionQueueReconciliation = { at: new Date().toISOString(), ...result,
     artisticallyApprovedFrames: 0, runtimePromotedFrames: 0 };
