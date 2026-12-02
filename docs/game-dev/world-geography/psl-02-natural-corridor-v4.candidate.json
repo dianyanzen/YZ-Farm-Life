@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "status": "PLANNING_CANDIDATE_NOT_RUNTIME",
+  "slot": "PSL-02",
+  "baseline": {
+    "infrastructure_blob": "33b9bccd7a52b0ff966e2df47465142d928af963",
+    "geometry_blob": "5342ac9651a054acfb88bab4f66596b6273501e3",
+    "dossier_blob": "de68abe702563b6fe09175b157d924a18a54d81b",
+    "grid_blob": "92e3761ac4a368099c631ea083937a126a0a5626"
+  },
+  "water": {
+    "id": "CIK",
+    "width": 0.1,
+    "cubic": [
+      [
+        0.5,
+        0
+      ],
+      [
+        0.5,
+        0.304
+      ],
+      [
+        0.4364504,
+        0.856378
+      ],
+      [
+        0.5,
+        1
+      ]
+    ],
+    "unchanged": true
+  },
+  "main": {
+    "id": "R01",
+    "preserve_locus": true,
+    "segments": [
+      {
+        "id": "R01",
+        "slot": "PSL-02",
+        "index": 0,
+        "class": "ARTERIAL",
+        "cubic": [
+          [
+            0,
+            0.86
+          ],
+          [
+            0.16625,
+            0.86
+          ],
+          [
+            0.3979131,
+            0.86
+          ],
+          [
+            0.6020638,
+            0.86
+          ]
+        ],
+        "width": 0.07
+      },
+      {
+        "id": "R01",
+        "slot": "PSL-02",
+        "index": 1,
+        "class": "ARTERIAL",
+        "cubic": [
+          [
+            0.6020638,
+            0.86
+          ],
+          [
+            0.7712172,
+            0.86
+          ],
+          [
+            0.9214825,
+            0.86
+          ],
+          [
+            1,
+            0.86
+          ]
+        ],
+        "width": 0.07
+      }
+    ]
+  },
+  "local": {
+    "junction": [
+      0.26,
+      0.86
+    ],
+    "roads": [
+      {
+        "id": "ANC-05|PSL-02",
+        "side": "N",
+        "width": 0.035,
+        "cubic": [
+          [
+            0.4,
+            0
+          ],
+          [
+            0.4,
+            0.21
+          ],
+          [
+            0.26,
+            0.6
+          ],
+          [
+            0.26,
+            0.86
+          ]
+        ]
+      },
+      {
+        "id": "PSL-02|WAT-01",
+        "side": "S",
+        "width": 0.035,
+        "cubic": [
+          [
+            0.4,
+            1
+          ],
+          [
+            0.4,
+            0.965
+          ],
+          [
+            0.26,
+            0.91
+          ],
+          [
+            0.26,
+            0.86
+          ]
+        ]
+      }
+    ]
+  },
+  "structures": {
+    "retain": [
+      "STRUCT-004"
+    ],
+    "review_for_retirement": [
+      "STRUCT-059",
+      "STRUCT-060"
+    ],
+    "note": "Recompute main bridge dry approach and split at new junction; no canonical IDs deleted. Old bridge deck begins x=.3458637; ramp envelope not validated."
+  },
+  "qa": {
+    "sample_points_per_curve": 1001,
+    "original_clearance": [
+      {
+        "id": "ANC-05|PSL-02",
+        "gap": -0.0672334204088958
+      },
+      {
+        "id": "PSL-02|WAT-01",
+        "gap": -0.06731452274762119
+      }
+    ],
+    "candidate_clearance": [
+      0.03249999999999997,
+      0.026628788576977924
+    ],
+    "sampled_road_water_overlap": false,
+    "ports_unchanged": true,
+    "local_junction_on_main": true,
+    "neighbor_geometry_unchanged": true,
+    "terrain_elevation": "UNKNOWN",
+    "legal_setback": "NOT_ASSESSED",
+    "ramp_clearance": "NOT_ASSESSED",
+    "parcel_layout": "REQUIRES_REAUDIT",
+    "runtime": "NOT_RUN"
+  },
+  "notes": [
+    "Coordinates normalized square atlas space, not meters; width envelope subtracts half water and road widths. Sampled distances not exact proof.",
+    "Same bank west; no new local crossing within PSL-02. WAT-01 and ANC-05 require corridor-wide review. Existing four playable scenes and portal coordinates untouched.",
+    "No structures removed or enabled until citywide revalidation and approval."
+  ]
+}
