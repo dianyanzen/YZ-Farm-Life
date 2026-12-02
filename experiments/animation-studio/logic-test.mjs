@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import vm from "node:vm";
-const src=readFileSync(new URL("./index.html",import.meta.url),"utf8").match(/<script>\n([\s\S]*?)\n<\/script>/)[1];
+const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert.equal(scripts.length,1,"Expected one inline Studio script");
+const src=scripts[0][1];
 const elements=new Map();
 const document={getElementById(id){if(!elements.has(id))elements.set(id,{handlers:{},addEventListener(type,fn){this.handlers[type]=fn},getContext(){return {fillRect(){}}}});return elements.get(id)}};
 const context=vm.createContext({document,requestAnimationFrame(){}});
