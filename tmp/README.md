@@ -63,3 +63,13 @@ Owner uploaded `Rear-View Wanderer with Satchel.png` (857589 bytes; Git blob `4b
 ## Checkpoint — A01 Basic Up-01 revision 01 selected candidate
 
 Owner uploaded `Rear-View Adventurer Sprite.png` (783188 bytes; Git blob `5f1233a4efbbfaebeeaf9556592a91ee568a7729`; SHA-256 `43658d27a5de170f5d57d36f216e98c3ff4523b9fc4c922c15d08189541e1783`). Local PNG matches uploaded Git blob. Pillow decode/verify PASS, RGBA 1086×1448, 1181023 fully transparent pixels, source alpha >50 bounds [321,30,753,1419], border alpha max 0. Independent fixed-scale whole-image nearest-neighbor diagnostic at 29/1407, canvas 24×32, foot anchor [12,30]: bounds [8,1,16,30], 8×29 px, 152 visible pixels, runtime border alpha max 0. Geometry PASS including neutral height; initial visual review PASS for rear neutral stance, both boots planted, relaxed arms, left-hip satchel. Master fidelity, clothing detail and sequence continuity pending. SELECTED_TECHNICAL_SAMPLE_PASS_FIDELITY_PENDING. Preserve exact blob at `game-assets/candidates/characters/A01-v2/inbox-review/20261130-basic-up-01/A01-basic-up-01-r01.png`; no active intake or runtime change. Full peer preflight, formal owner/fidelity approval, derived index rebuild, Canvas/Phaser playback, Docker and release NOT RUN. Original recoverable at upload commit `c88fcf4f2a36b02dbceaeea688a4cf12e64fb18f`. Remove only verified transit copy. No deployment.
+
+## Checkpoint — A01 rigged 3D master V2 candidate, 2 December 2026
+
+Owner-provided GLB matched the locally uploaded file exactly by Git blob hash and SHA-256. Stored as a **non-runtime development candidate**, not an approved master or production asset.
+
+- Candidate: `game-assets/candidates/characters/A01-v2/rigged-3d/20261202/yanzen-master-v2-rigged.glb`
+- Manifest: `game-assets/candidates/characters/A01-v2/rigged-3d/20261202/yanzen-master-v2-rigged.json`
+- Size: 7,824,756 bytes; Git blob `1d7af65cf76b0a26a12258b41b0437844d783bf3`; SHA-256 `f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53`.
+- GLB metadata inspection: 24 joints; Running, Walking, Idle_9, each with 48 channels. Blender import, full visual motion QA, four-direction rendering, licensing/redistribution review and runtime approval remain pending.
+- Original recoverable at `6625fcec769bcad7df379898568b1a2486050011`. Only the identical GLB transit path is removed; unrelated TMP files and existing approved/candidate assets remain intact. No runtime changes, no deployment. Keep future rendered frames individual; do not use a sprite sheet or atlas.

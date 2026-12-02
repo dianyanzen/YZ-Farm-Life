@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "assetId": "A01-Master-V2-Rigged-20261202",
+  "ownerId": "A01",
+  "status": "DEVELOPMENT_CANDIDATE_NOT_RUNTIME_APPROVED",
+  "file": "game-assets/candidates/characters/A01-v2/rigged-3d/20261202/yanzen-master-v2-rigged.glb",
+  "format": "GLB",
+  "sizeBytes": 7824756,
+  "gitBlobSha": "1d7af65cf76b0a26a12258b41b0437844d783bf3",
+  "sha256": "f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53",
+  "source": {
+    "path": "tmp/Meshy_AI_Yanzen_Master_V2_Rigged_20261202_animated_mixamo_All_animation.glb",
+    "commit": "6625fcec769bcad7df379898568b1a2486050011",
+    "provenance": "Owner-provided Meshy AI model, filename identifies Mixamo animation export; original bytes retained.",
+    "rights": "REVIEW_PENDING: verify Meshy and animation redistribution terms and ownership before public distribution or final runtime admission."
+  },
+  "qa": {
+    "exactByteMatch": "PASS",
+    "glbJsonRead": "PASS",
+    "jointCount": 24,
+    "animations": [
+      {
+        "name": "Running",
+        "channels": 48
+      },
+      {
+        "name": "Walking",
+        "channels": 48
+      },
+      {
+        "name": "Idle_9",
+        "channels": 48
+      }
+    ],
+    "blenderImport": "NOT_RUN",
+    "fullVisualMotionQA": "NOT_RUN",
+    "runtimeApproval": "PENDING",
+    "release": "NOT_RUN"
+  },
+  "usage": "Offline rendering and rig evaluation candidate only. Do not load in live game, replace approved identity masters, or deploy. Produce individual transparent PNG frames; no atlas, cutting, mirroring or shared assets."
+}
