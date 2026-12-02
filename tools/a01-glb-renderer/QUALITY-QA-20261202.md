@@ -12,4 +12,7 @@ Use exact commit and blob, raw binary git cat-file extraction, and new output pa
 
 Usage: python tools/a01-glb-renderer/render_quality_v07.py <source.glb> <new-output-folder> --supersample 2
 
-Server 7 v0.7 NOT RUN. Importer Windows remediation, license review, owner fidelity approval, full gameplay and release gates remain pending. No new URL, merge or deployment.
+Server 7 v0.7 PASS (technical comparison only). Importer Windows remediation, license review, owner fidelity approval, full gameplay and release gates remain pending. No new URL, merge or deployment.
+
+## Server 7 confirmation
+Owner log at commit 86e17de: exact source integrity and syntax PASS; 384 individual 512x512 PNG hashes verified for both v0.4 and v0.7, 384/384 alpha planes identical, 384 unique v0.7 hashes, scale, ground origin, anchor, offsets, clip durations and landmark/depth metadata unchanged. Render duration 57.0509826 seconds; mean RGB absolute delta 5.904565519811501/255. No second v0.7 run or visual approval. No release.
