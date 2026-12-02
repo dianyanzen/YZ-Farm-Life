@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scope": "DEVELOPER_PLANNING_ONLY",
   "global": [
-    "One selected RW at a time; no batch physical production.",
+    "One owner-selected RW per deep audit, physical production and release cycle; no batch physical production or citywide audit prerequisite. Unselected RW remain baseline; inspect neighbors only for shared seams and directly affected dependencies.",
     "Preserve V3 grid, 72 legacy edges, main/river seams and 11 closed roadwork frontiers; four core scenes only playable.",
     "No construction on road, water or deck envelopes; establish terrain mask and real clearance during production.",
     "Individual assets only. No spritesheets, cutting or cross-entity reuse.",
@@ -58,7 +58,7 @@
     "BRIDGE_APPROACH_CLEARANCE": "reserve approaches and deck elevation",
     "EXTERNAL_ROADWORKS_LOCK": "no external travel",
     "RUNTIME_SAVE_PROTECTION": "protect existing scene and save",
-    "NATURAL_INFRASTRUCTURE_V4": "Read ../WORLD_INFRASTRUCTURE_V4_STANDARD.md; compare same-bank dry routes before new crossings; preserve locked grid, active portals, water continuity and topology; no physical approval from sampling alone."
+    "NATURAL_INFRASTRUCTURE_V4": "Read ../WORLD_INFRASTRUCTURE_V4_STANDARD.md; compare same-bank dry routes before new crossings; preserve locked grid, active portals, water continuity and topology; no physical approval from sampling alone. Apply to selected RW only; 153 structure groups are inventory, not a citywide audit gate."
   },
   "formats": {
     "links": [
