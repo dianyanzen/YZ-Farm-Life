@@ -24,3 +24,6 @@ Owner log verifies exact module blob, all corrected PNG hashes, and two identica
 
 ## v0.6 attachment sidecar
 attachment_qa.py commit a45c570f256eca9a5d7c72ce295c004c83e73943 transforms wrist and centroid proxies to corrected frame coordinates, preserves local axes and corrects view depth. Verifies source/manifest linkage, exact frame identity and baseline/corrected PNG hashes, scale and correction metadata. Expected 384 records and 768 candidate hand sockets. prop_origin helper rotates/scales a prop about an authored pivot. No grip calibration, actual props, face safety or occlusion approved. Exact CLI execution and regression tests NOT RUN at this checkpoint; run on Server 7 against paired v0.3 and v0.4 outputs before use. No change to gameplay, existing artwork, auth, DB or deployment.
+
+## Server 7 v0.6 follow-up
+Owner log: raw git cat-file extraction verified Git blob 1122c168643e4bb9e01053b2204bae18718e59e5, 5909 source bytes, Python compile PASS. Exact CLI ran twice on paired v0.3/v0.4 outputs; 384 frame records, 768 candidate hand sockets and repeat JSON hash comparison PASS. Report A01-V06-Retry-20261202-113203/ATTACHMENT-QA.json. Earlier hash mismatch was a mistyped expected hash, not Git corruption. Grip calibration, prop placement, occlusion, and regression/negative tests remain pending. No runtime approval or deploy.
