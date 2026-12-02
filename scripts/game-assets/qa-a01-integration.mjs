@@ -36,9 +36,13 @@ for(const [name,path,...args] of steps){
 }
 try{
  const html=readFileSync(resolve(root,"experiments/pasirluyu-hd-vertical-slice/index.html"),"utf8");
- const js=html.match(/<script>\n([\s\S]*?)\n<\/script>/)[1];
+ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+ if(scripts.length!==1)throw Error("Expected one inline Pasirluyu script");
+ const js=scripts[0][1];
  new Function(js);
- if(new Function(js.slice(0,js.indexOf(";const manifest="))+";return core.selfTest()")()!==20)throw Error("Core check count mismatch");
+ const boundary=js.indexOf(";const manifest=");
+ if(boundary<0)throw Error("Pasirluyu core boundary missing");
+ if(new Function(js.slice(0,boundary)+";return core.selfTest()")()!==20)throw Error("Core check count mismatch");
  results.push({name:"pasirluyu-core-syntax",status:"PASS"});
 }catch(e){results.push({name:"pasirluyu-core-syntax",status:"FAIL",error:e.message})}
 const clean=git("status","--porcelain")==="";
