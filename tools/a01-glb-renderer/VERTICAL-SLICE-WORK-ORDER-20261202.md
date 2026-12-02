@@ -25,3 +25,6 @@ Four directions, separate body PNGs and independent props, no flipping or atlas;
 
 ## Reproduce
 From clean checkout of PR head, install repository dependencies and browser binaries already approved for the project. Run `node experiments/pasirluyu-hd-vertical-slice/smoke.mjs`. Open local index on localhost or file, choose committed 128-frame candidate folder, confirm import success; visually compare all 12 sequences. Record actual device/browser, DPR, p95, clip fps, frame contact and screenshots; all failure cases remain open. Do not replace Official or run production schema migrations. 
+
+## Importer remediation
+Added idempotent existing-destination verification (exact file set, SHA-256, normalized manifest) and bounded transient PermissionError retry, without overwriting candidate assets or deleting the source. Six isolated synthetic helper checks passed in the Linux container: retry, successful publication/readback, existing-target refusal, changed file, extra file and changed manifest rejection. Exact complete CLI/Windows real archive run NOT RUN. No source cleanup authorized by this fixture alone.
