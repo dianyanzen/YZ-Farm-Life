@@ -11,7 +11,8 @@
     "No quest trigger, economy, save, portal or runtime activation until explicit review and QA.",
     "Secret/spoiler details developer-only; never publish /maps or client bundle.",
     "Review neighbor seams, gameplay, NPC, collision, save, mobile and desktop before opening.",
-    "No named NPC, NPC ID, historical NPC reference or assignment in missions not implemented in runtime. Preserve existing runtime quests and canonical roster. Historical NPC drafts are retained only in Git history, not active dossier."
+    "No named NPC, NPC ID, historical NPC reference or assignment in missions not implemented in runtime. Preserve existing runtime quests and canonical roster. Historical NPC drafts are retained only in Git history, not active dossier.",
+    "Apply mandatory Infrastructure V4 interdisciplinary standard before parcel layout: dry-route alternatives, riparian buffers, safe junctions, drainage, architecture, landscape, service/access and environmental review. Unknown terrain, legal setback, flood, grade or ramp clearance remains REVIEW_REQUIRED."
   ],
   "profiles": {
     "MARKET": [
@@ -20,7 +21,8 @@
     ],
     "FARM_HOME": [
       "preserve farm, house, storage, poultry and saves",
-      "irrigation"
+      "irrigation",
+      "reserve 48 productive plots in PSL-02, connected irrigation and drainage, clean water separate from poultry waste, dry pedestrian/service access"
     ],
     "RESIDENTIAL": [
       "quiet homes and footpaths",
@@ -55,7 +57,8 @@
     "RIVER_CONTINUITY": "protect water seams and setbacks",
     "BRIDGE_APPROACH_CLEARANCE": "reserve approaches and deck elevation",
     "EXTERNAL_ROADWORKS_LOCK": "no external travel",
-    "RUNTIME_SAVE_PROTECTION": "protect existing scene and save"
+    "RUNTIME_SAVE_PROTECTION": "protect existing scene and save",
+    "NATURAL_INFRASTRUCTURE_V4": "Read ../WORLD_INFRASTRUCTURE_V4_STANDARD.md; compare same-bank dry routes before new crossings; preserve locked grid, active portals, water continuity and topology; no physical approval from sampling alone."
   },
   "formats": {
     "links": [
