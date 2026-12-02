@@ -23,3 +23,14 @@ python render_profile_v08.py <source.glb> <new-output-folder> --profile profiles
 python compare_render.py <v07-frames-folder> <v08-frames-folder> <new-report.json>
 
 Server 7 v0.8b NOT RUN; actual second NPC NOT RUN. Profile is an explicit experimental calibration, not proof of identity, visual approval or verified logical scale on another NPC. Comparator is 384-frame A01 regression tool, not generic admission gate. No broad glTF support, IK/retargeting, grip calibration, occlusion, licensing, importer repair, runtime QA or deployment. Next test actual independent NPC with authorized source/provenance, clip mapping and separate calibrated proportions. No merge, deployment or new URL.
+
+## Server 7 v0.8b confirmation
+Owner log: exact four source/profile blobs PASS, render 57.5065816 seconds, 384/384 PNG SHA256, RGBA pixels and alpha identical to Server 7 v0.7. Calibration preserved. Reference manifest 425312e651b3e9cda2a4f60e9be5beb807ea4014a1527ff85aea0cbf774fa4ee; candidate 304fe2850858a708206de846f700fe3f842b3efd0269919dcede1e03329254e2. Report A01-V08B-20261202-115742/PROFILE-RENDER-QA.json. Technical PASS; supersedes earlier NOT RUN. Recursive branch tree at 5e36aef (not truncated) contains exactly one .glb/.gltf/.fbx/.blend source, A01. v0.8c independent NPC BLOCKED pending authorized second rigged source and calibrated profile; fixture is not an independent NPC.
+
+## v0.9a offline candidate worker
+asset_worker.py commit c7379bf4ed7baf8a58ab75c11687f937cb644498, verified Git blob 8ec332b85f1a231163e9d49f7576a32708026b6e. One command runs preflight, profile snapshot, v0.8b render, file inventory/identity/hash/alpha checks, optional A01-only comparison, and environment/tool fingerprint report. Exclusive new output folder; WORKER-QA.json written last. No auto-import, Git mutation, cleanup or deployment. Identical PNG bytes are blocked for review, not artificially modified. Only trusted local models; no sandbox or background scheduler. Environment captured, not yet dependency lock enforcement.
+
+Actual local full CLI run exit 0 on locked A01 GLB, exact Git-matching profile and four scripts. 384 unique PNGs, 384/384 pixels/alpha/SHA256 identical to v0.7. Result manifest 8ef65fde01907696392b428bf86c92df990cb1fbf68b2dbb86526be24d6a3935. Four negative verify tests using temporary copies rejected tampered PNG, missing PNG, extra file and wrong profile hash. Server 7 worker NOT RUN. No automatic attachment sidecar regeneration, complete visual/physical contact QA, independent NPC verification or importer repair. No runtime approval or release.
+
+Usage: python asset_worker.py <source.glb> <profile.json> <new-output-folder> --reference <A01-v07-frames-folder> --supersample 2
+Reference comparison is optional and only for A01; other owners remain technical candidates, not admission-approved.
