@@ -179,7 +179,20 @@
   },
   "notes": [
     "Coordinates normalized square atlas space, not meters; width envelope subtracts half water and road widths. Sampled distances not exact proof.",
-    "Same bank west; no new local crossing within PSL-02. WAT-01 and ANC-05 require corridor-wide review. Existing four playable scenes and portal coordinates untouched.",
-    "No structures removed or enabled until citywide revalidation and approval."
-  ]
+    "Same bank west; no new local crossing within PSL-02. WAT-01 and ANC-05 are interface/dependency checks only, not full RW audits. Existing four playable scenes and portal coordinates untouched.",
+    "No structures removed or enabled until scoped PSL-02 geometry, shared structure dependencies, QA and approval; no citywide physical audit prerequisite."
+  ],
+  "audit_scope": {
+    "selected_rw": "PSL-02",
+    "deep_audit_slots": [
+      "PSL-02"
+    ],
+    "structure_groups": [
+      "STRUCT-004",
+      "STRUCT-059",
+      "STRUCT-060"
+    ],
+    "neighbor_policy": "INTERFACE_AND_DIRECT_DEPENDENCY_ONLY",
+    "citywide_physical_audit_required": false
+  }
 }
