@@ -9,6 +9,7 @@ import re
 import shutil
 import stat
 import tempfile
+import time
 import zipfile
 from PIL import Image
 
@@ -79,6 +80,39 @@ def inspect_archive(source):
                            for name, (_, digest, bounds) in sorted(frames.items())]}
     return frames, manifest
 
+
+def verify_existing(dest, frames, manifest):
+    """Idempotent read-only recovery. No partial/foreign destination accepted."""
+    if dest.is_symlink() or not dest.is_dir():
+        raise ValueError("Candidate destination is not a normal directory")
+    expected = set(frames) | {"manifest.json"}
+    if {p.name for p in dest.iterdir()} != expected:
+        raise ValueError("Existing candidate file set differs")
+    for name, (_, digest, _) in frames.items():
+        path = dest / name
+        if path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError("Existing candidate differs: " + name)
+    path = dest / "manifest.json"
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Invalid existing manifest")
+    expected_manifest = json.loads(json.dumps(manifest))
+    if json.loads(path.read_text(encoding="utf-8")) != expected_manifest:
+        raise ValueError("Existing manifest differs")
+    return True
+
+def publish_stage(stage, dest):
+    """Retry transient Windows directory locks, never replace an existing target."""
+    for attempt in range(5):
+        if dest.exists() or dest.is_symlink():
+            raise FileExistsError("Destination appeared during import")
+        try:
+            os.rename(stage, dest)
+            return
+        except PermissionError:
+            if attempt == 4:
+                raise
+            time.sleep(0.15 * (2 ** attempt))
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", type=Path, default=ROOT / "tmp/A01-HD-128-frames.zip")
@@ -88,10 +122,12 @@ def main():
     print(json.dumps(manifest, indent=2))
     if not args.apply:
         return
-    if DEST.exists() or DEST.is_symlink():
-        raise FileExistsError("Destination already exists; refusing overwrite")
     if not DEST.resolve().is_relative_to(ROOT.resolve()):
         raise ValueError("Destination escapes repository")
+    if DEST.exists() or DEST.is_symlink():
+        verify_existing(DEST, frames, manifest)
+        print("Existing 128 candidate files and manifest verified; no write or deletion.")
+        return
     DEST.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix=".a01-import-", dir=DEST.parent))
     try:
@@ -101,9 +137,7 @@ def main():
             if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
                 raise IOError("Write verification failed: " + name)
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        if DEST.exists():
-            raise FileExistsError("Destination appeared during import")
-        os.rename(stage, DEST)
+        publish_stage(stage, DEST)
     finally:
         if stage.exists():
             shutil.rmtree(stage)
