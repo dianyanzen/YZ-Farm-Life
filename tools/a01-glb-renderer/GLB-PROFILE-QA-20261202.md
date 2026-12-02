@@ -34,3 +34,6 @@ Actual local full CLI run exit 0 on locked A01 GLB, exact Git-matching profile a
 
 Usage: python asset_worker.py <source.glb> <profile.json> <new-output-folder> --reference <A01-v07-frames-folder> --supersample 2
 Reference comparison is optional and only for A01; other owners remain technical candidates, not admission-approved.
+
+## Server 7 v0.9a confirmation
+Owner log: five source/profile Git blobs verified from pinned e3caed9, full offline pipeline PASS in 60.6685592 seconds, 384 unique PNGs, all 384 pixel/alpha/SHA256 identical to v0.7, exact same candidate manifest SHA256 304fe2850858a708206de846f700fe3f842b3efd0269919dcede1e03329254e2 as v0.8b. Report A01-V09-Retry-20261202-120939/production/WORKER-QA.json. Windows Server 2025 build 26100, Python 3.12.10, numpy 2.5.5, scipy 1.18.1, Pillow 13.0.0, numba 0.68.1, llvmlite 0.50.0. Source extracted from already available commit to avoid simultaneous fetch ref conflict; dirty working tree untouched. Technical candidate only, no visual/runtime approval.
