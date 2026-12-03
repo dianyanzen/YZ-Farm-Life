@@ -17,7 +17,7 @@ const profiles={
  'qa-check':{npm:'qa:check',timeout:3600000},
  'release-check':{npm:'qa:release',timeout:3600000}
 };
-const stages=new Set(['navigate','layout','animation-import','environment-import','draw-observation','blueprint-toggle','motion','touch','screenshot','invalid-environment','invalid-animation','browser-invariants']);
+const stages=new Set(['navigate','layout','animation-import','environment-import','gait-import','gait-preview','draw-observation','blueprint-toggle','motion','touch','screenshot','invalid-environment','invalid-animation','browser-invariants']);
 const gates=new Set(['asset-index','category-index','reconcile','pipeline','stored-motion','runtime-motion','fidelity','atomic','studio-logic','pasirluyu-core-syntax']);
 const n=v=>Number.isSafeInteger(v)&&v>=0&&v<=1000000?v:null;
 const b=v=>typeof v==='boolean'?v:null;
@@ -34,7 +34,7 @@ function safeReport(profile,raw,sha){
    return {device,status:status(r.status),failureStage:stages.has(r.stage)?r.stage:null,
     loaded:{size:n(l.size),label,anchor:n(l.anchor),body:[386,424.5].includes(l.body)?l.body:null},
     audit:Object.fromEntries(['footprints','clear','overlaps','plots','reachablePlots','targets','reachable'].map(k=>[k,n(a[k])])),
-    walkRunDirections:n(r.walkRunDirections),environmentDrawn:n(r.environmentDrawn),environmentObjects:n(r.environmentObjects),
+    walkRunDirections:n(r.walkRunDirections),environmentDrawn:n(r.environmentDrawn),environmentObjects:n(r.environmentObjects),gaitPilotLoaded:n(r.gaitPilotLoaded),gaitPreviewDirections:n(r.gaitPreviewDirections),gaitPreviewStatus:['PASS','NOT_APPLICABLE'].includes(r.gaitPreviewStatus)?r.gaitPreviewStatus:null,invalidGaitRetainsSet:b(r.invalidGaitRetainsSet),
     invalidEnvironmentRetainsSet:b(r.invalidEnvironmentRetainsSet),canonicalHeight:n(r.canonicalHeight),invalidFolderRetainsFrames:b(r.invalidFolderRetainsFrames),outboundRequests:n(r.outboundRequests)};
   });
   return {status:status(raw.status),clean:b(raw.clean),environmentSources:n(raw.environmentSources),framesPerCamera:n(raw.framesPerCamera),
@@ -242,7 +242,7 @@ function main(){
  const details=safeReport(profile,raw,sha);
  if(profile==='a01-integration'&&details&&sameRevision&&cleanAfter&&details.clean===true){try{details.diagnostics=readDiagnostics(detail,sha)}catch{details.diagnosticsUnavailable=true}}
  const reportPass=profile==='a01-gait-pilot'?details?.status==='PASS'&&details.clean===true&&details.technicalPass===48&&details.blocked===0&&details.notRun===0:
-  profile==='psl02'?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'):
+  profile==='psl02'?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'&&r.gaitPilotLoaded===48&&r.invalidGaitRetainsSet===true&&(details.frameSet==='legacy v0.1'?r.gaitPreviewDirections===4&&r.gaitPreviewStatus==='PASS':r.gaitPreviewStatus==='NOT_APPLICABLE')):
   profile==='a01-integration'?details?.status==='SCOPED_TECHNICAL_QA_PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'):true;
  const passed=child?.status===0&&!child.error&&sameRevision&&cleanAfter&&reportPass;
  const runPath='qa-evidence/'+profile+'/'+startedAt.slice(0,10)+'/'+runId;
