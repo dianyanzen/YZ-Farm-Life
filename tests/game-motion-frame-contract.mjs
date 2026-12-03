@@ -64,6 +64,22 @@ runInNewContext(resolverSource,{exports:qaResolver,
  require:name=>name==="./a01-runtime-qa"?qa:{WORLD:{tile:20}}});
 const frame={position:{x:4,y:3,dir:"down"},state:{},pose:null};
 const hasKey=key=>Object.hasOwn(qaAssets,key);
+// A01 local QA must fall back for the complete motion action if one
+// other direction/frame is absent, without affecting activity selection.
+for (const [action, motion, missing, fallback, expected] of [
+ ["basic", {}, "qa-a01-basic-up-1", "people", "qa-a01-basic-down-1"],
+ ["walk", {pose:2}, "qa-a01-walk-up-5", "gaits", "qa-a01-walk-down-2"],
+ ["run", {pose:2,running:true}, "qa-a01-run-left-0", "gaits", "qa-a01-run-down-2"],
+ ["weight", {weight:{row:0,column:1,shiftX:0,shiftY:0}}, "qa-a01-weight-up-left-2", "turns", "qa-a01-weight-down-1"],
+]) {
+ const motionFrame={...frame,...motion};
+ const available=qaResolver.yanzenSprite(motionFrame,undefined,undefined,hasKey);
+ assert.equal(available.source,"asset",action);
+ assert.equal(available.key,expected);
+ const incomplete=key=>key!==missing&&hasKey(key);
+ assert.equal(qaResolver.yanzenSprite(motionFrame,undefined,undefined,incomplete).source,fallback,action);
+ assert.equal(qaResolver.yanzenSprite(motionFrame,{key:"sleep-2"},undefined,incomplete).key,"qa-a01-sleep-down-2");
+}
 for(const [index,state] of [[2,"full"],[3,"partial"],[4,"empty"]]){
  const activity={key:"kopi-hitam-"+index,propKey:"kopi-hitam-"+index+"-prop"};
  const candidate=qaResolver.yanzenSprite(frame,activity,undefined,hasKey);
