@@ -1,20 +1,35 @@
-# Asset Fidelity & Individual Review — 28 November 2026
+# Asset fidelity and individual review
 
-Keputusan pemilik: analisis setiap aset secara individual; jangan mengubah detail asli demi kecepatan migrasi. Berlaku pada semua aset, master dan runtime. Atomic standard tetap wajib; tidak mengizinkan cutting atau shared artwork.
+Owner policy adopted on 28 November 2026. Review each master and runtime asset individually. Preserve original detail during migration; the individual asset rule remains mandatory, with no cutting or cross-owner sharing.
 
-## Gate visual
-Sebelum edit, lihat file asli pada resolusi yang cukup. Catat identitas, siluet, bentuk, palet, motif, tekstur, shading, ornamen, aksesori, proporsi, perspektif, fungsi, skala, anchor serta consumer. KEEP berarti jangan ubah artwork. Technical fix tanpa perubahan piksel lebih diutamakan. Faithful recreation adalah menggambar ulang satu aset secara setia, bukan crop dari sheet. POLISH terbatas pada masalah terbukti dan tidak boleh menghilangkan detail. Redesign fundamental, perubahan karakter canonical atau penghilangan detail memerlukan persetujuan pemilik sebelum aktivasi. Bila tidak dapat mereproduksi dengan setia, BLOCKED; lanjutkan pekerjaan independen.
+## Visual gate
 
-Bandingkan original dan kandidat secara visual pada zoom pixel-perfect dan skala runtime. Pose dapat berubah sesuai anatomi dan occlusion alami, tetapi identitas, pakaian, rambut, warna serta proporsi tetap. Jangan menjadikan kandidat golden reference hanya karena validasi ukuran/hash lulus. Periksa animasi, Canvas dan Phaser sebelum promosi. Jangan menyederhanakan artwork untuk mengejar jumlah. Analisis per aset, eksekusi per batch, checkpoint bukan stop point.
+Inspect the original at sufficient resolution before editing. Record identity, silhouette, form, palette, motifs, texture, shading, ornament, accessories, proportions, perspective, function, scale, anchor and consumers. KEEP means leave artwork unchanged. Prefer a technical fix that does not change pixels. Faithful recreation means redrawing one asset with its original detail, not cutting it from a sheet. POLISH addresses demonstrated defects without unnecessary detail loss. Fundamental redesign, canonical character changes or detail removal require owner approval before activation. If faithful reproduction is blocked, record the limitation and continue independent work.
 
-## Bukti ledger
-Gunakan visual-reviews.json yang sudah tersedia. Untuk review kandidat tambahkan fidelity: {decision, originalPath, originalSHA256, preservedDetails[], changedDetails[{detail,reason,ownerApprovalRequired,ownerApproval?}], missingDetails[], evidence}. Hash review harus sesuai kandidat; referensi asli dan hash wajib ditelusuri serta diverifikasi reviewer. FIDELITY_RECORDED pada Studio berarti format bukti tersedia, bukan pengesahan kualitas atau QA runtime otomatis. Review lama tanpa perbandingan asli tetap sah sebagai standalone review, bukan fidelity PASS. Jangan mengisi bukti yang belum dilakukan. Tidak boleh aktivasi final jika review fidelity belum disetujui. 
+Compare original and candidate at pixel-perfect zoom and runtime scale. Poses may change through natural anatomy and occlusion; identity, clothing, hair, colors and proportions remain consistent within the approved design. Dimensions and hashes alone do not establish golden-master status. Review animation and both renderers before promotion. Assess per asset, execute in batches and use checkpoints to record progress.
 
-## Duplikasi
-Gunakan assets:ownership:audit untuk memetakan grup blob. DECLARED_MASTER_RUNTIME_PAIR adalah pasangan yang dideklarasikan manifest, bukan bukti penggunaan aktual atau izin penghapusan. REGISTERED_IDENTITY_CONFLICT perlu perbaikan, OWNERSHIP_UNVERIFIED perlu audit consumer. Semua grup tetap NO_REMOVAL_AUTHORIZED; jangan menyatukan referensi lintas entitas. Katalog tidak membuktikan orphan. 
+## Evidence ledger
+
+Use the existing visual-reviews.json. Add the candidate fidelity record:
+
+```text
+{decision, originalPath, originalSHA256, preservedDetails[], changedDetails[{detail,reason,ownerApprovalRequired,ownerApproval?}], missingDetails[], evidence}
+```
+
+The reviewed hash must match the candidate; verify the original path and hash. FIDELITY_RECORDED in Studio means structured evidence exists, not automatic approval or runtime QA. Prior standalone reviews without original comparison remain standalone, not fidelity PASS. Record only inspections actually performed. Final activation requires approved fidelity review.
+
+## Duplicate ownership
+
+Use assets:ownership:audit for blob groups. DECLARED_MASTER_RUNTIME_PAIR is a manifest declaration, not proof of use or deletion permission. REGISTERED_IDENTITY_CONFLICT requires correction; OWNERSHIP_UNVERIFIED requires consumer review. All groups remain NO_REMOVAL_AUTHORIZED. Do not merge cross-owner references or infer orphan status from catalog membership alone.
 
 ## A01
-Foto yang diberikan pemilik untuk evaluasi wajah adalah referensi privat. Pemilik memilih portrait hasil generasi sebagai arah identitas visual A01 v2; persetujuan arah desain bukan persetujuan runtime. Ikuti `docs/game-dev/A01_VISUAL_IDENTITY_V2_MIGRATION.md`. Jangan menyimpan foto asli di GitHub/public, mengubah roster, cerita, outfit canonical atau mengaktifkan desain baru tanpa persetujuan. Pertahankan artwork lama dan kandidat QA. **Production First A01 (29 November 2026):** sesuai AGENTS.md §1A, produksi kandidat turunan individual boleh berjalan setelah master referensi yang tersedia dapat dibuka dan identitas/arah/pose acuan dipahami; tidak perlu menunggu persetujuan visual per frame. Review fidelity formal dan persetujuan master/hasil dilakukan secara batch setelah seluruh paket kandidat tersedia, sebelum aktivasi final. Tidak boleh menganggap kandidat sebagai golden master yang telah disetujui. Jika masalah nyata menghalangi konsistensi, isolasi dan lanjutkan batch independen.
 
-## Gate executable
-`npm run assets:fidelity:audit` audits the currently registered master artwork; `npm run assets:fidelity:strict` fails if any registered artwork lacks a current original comparison. Both candidate and original file hashes are checked against local bytes. The strict gate is required for release, not a substitute for atomic coverage or human visual/runtime QA. At introduction, 21 registered candidates have no structured fidelity comparison; do not backfill PASS without evidence. Tests use synthetic records; full checkout QA remains required.
+The owner's original face reference is private. The generated portrait was selected for A01 v2 identity direction, not runtime approval. Follow `docs/game-dev/A01_VISUAL_IDENTITY_V2_MIGRATION.md`. Never publish the original photo, change the roster/story or canonical outfit without authorization, or activate unapproved artwork. Preserve previous artwork and QA candidates.
+
+The 29 November Production First v2 decision permits isolated individual derivatives after reference masters can be decoded and identity, direction and pose understood. Review fidelity and approve the complete package in batches before activation; no per-frame approval requirement. Isolate inconsistent candidates and continue independent batches.
+
+The 3 December HD chibi world-sprite direction is an owner-selected redesign target, separate from faithful v2 recreation. Existing dialogue portraits remain unchanged. Compare the new model and world in Tester before establishing a new approved master; do not label the redesign as fidelity PASS against incompatible old art or relax existing gates.
+
+## Executable gates
+
+`npm run assets:fidelity:audit` audits registered master artwork. `npm run assets:fidelity:strict` fails when a registered asset lacks a current original comparison. Both candidate and original hashes are checked against local bytes. Strict fidelity is a release gate, separate from atomic coverage and human visual/runtime QA. The original snapshot documented 21 candidates without structured comparisons; do not backfill PASS or treat the historical count as a current measurement. Synthetic tests do not replace full-checkout QA.
