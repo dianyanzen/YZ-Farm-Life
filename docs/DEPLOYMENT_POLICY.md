@@ -1,46 +1,57 @@
-# Deployment YZ Farm Life — migrasi 26 November 2026
+# YZ Farm Life deployment policy
 
-## Mandat pemilik 1 Desember 2026 — tepat dua URL Vercel permanen
+Last reviewed: 3 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
 
-Aturan ini mengatasi semua larangan historis project baru khusus untuk satu Tester dan semua gate Vercel historis khusus Tester. Official tetap https://yanzen-fl.vercel.app (project existing prj_NShhHPImzY1zNXHRksrYAOHGYkJ5). Tester satu-satunya https://yanzen-fl-tester.vercel.app (prj_ILDAG2g3JDJy9QzkXPZegbJF25e8). Dilarang membuat project/domain/alias tambahan untuk game; URL deployment internal otomatis Vercel bukan endpoint publik yang dipromosikan. Nonaktifkan auto Git deploy dan preview rutin. Semua eksperimen melalui subpath /lab pada Tester; deployment manual terkontrol. Official tetap wajib full QA release SHA final main, Docker smoke/login/save dan approval visual. Tester boleh prototype/dummy/QA kandidat belum lulus full QA, tetapi wajib build dasar, keamanan, smoke sesuai scope, label experimental, tanpa data/secret/save produksi, tanpa perubahan DB/RLS produksi. Tester wajib static/client-only, publik tanpa login aplikasi maupun Vercel Auth/password, tanpa database apa pun (termasuk Supabase QA), tanpa backend/API produksi, tanpa kredensial atau data pemain nyata. Semua NPC, inventory, ekonomi, quest dan save menggunakan fixture dummy; state hanya in-memory atau browser lokal dengan namespace Tester. Dilarang mengimpor modul auth/database produksi. Gunakan aset yang diizinkan untuk publik; smoke test akses anonim dan pastikan tidak ada request database. Aturan ini mengatasi izin backend QA terisolasi sebelumnya khusus Tester. Jangan deploy wilayah planning-only atau spoiler. Docker internal HTTP tetap berlaku. Jangan sentuh proyek pertanian terpisah. Alias legacy redirect yanzen-e-farmer-staging.vercel.app bukan endpoint game yang diizinkan; audit dependensi sebelum pelepasan agar tidak memutus auth atau pengguna lama. Jangan mengklaim Tester live sebelum deployment dan verifikasi domain berhasil.
+## Permanent targets
 
+The owner's 1 December decision establishes exactly two permanent Vercel endpoints.
 
-## Mandat aktif — Docker QA internal dahulu, Vercel production gate (29 November 2026)
+| Target | Domain | Project ID |
+|---|---|---|
+| Official | https://yanzen-fl.vercel.app | `prj_NShhHPImzY1zNXHRksrYAOHGYkJ5` |
+| Tester | https://yanzen-fl-tester.vercel.app | `prj_ILDAG2g3JDJy9QzkXPZegbJF25e8` |
 
-Work order aktif: [Issue #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10), penerus QA/release dari #5 yang sudah ditutup. Issue #10 tidak otomatis memicu sesi Codex.
+Use controlled manual deployments. Do not create additional game projects, public domains or aliases. Vercel's automatically generated internal deployment URLs are not promoted public endpoints. Disable Git auto-deployment and routine previews. Keep experiments under `/lab` on Tester. The agricultural administration project remains separate and must not be changed.
 
-Keputusan pemilik terbaru, berlaku permanen untuk YZ Farm Life dan mengatasi semua kalimat lama yang mewajibkan Docker dan Vercel selalu sama SHA atau full QA sebelum Docker. Docker Server 7 (${YZ_SERVER7_ORIGIN}/game, LAN tepercaya) adalah DEV/QA, bukan production publik. Kandidat yang belum lulus full QA, atomic/motion/fidelity, atau review visual boleh dibangun, dijalankan dan diuji di Docker; jangan menyebutnya release atau mengaktifkan wilayah planning-only. Vercel hanya menerima SHA final main yang lulus seluruh gate, termasuk approval visual wajib, npm ci && npm run qa:release, smoke/login/save Docker, dan keamanan. FAIL/BLOCKED/NOT RUN pada gate wajib = NO VERCEL DEPLOY (termasuk preview dan staging). Tidak ada auto-deploy dari Git; gunakan CLI terkontrol setelah QA, --prod --skip-domain, uji kandidat Vercel lalu promote. Jangan memalsukan PASS atau menonaktifkan validator.
+The historical `yanzen-e-farmer-staging.vercel.app` redirect is not an approved game endpoint. Audit authentication and user dependencies before retiring any legacy alias. Verify target ownership and the current project configuration before deployment.
 
-Docker: gunakan checkout bersih, image berlabel SHA aktual dan status QA_CANDIDATE, mode build eksplisit YZ_DOCKER_BUILD_MODE=qa (next build tanpa menjalankan rangkaian tes terlebih dahulu; typecheck/compile tetap berlaku), origin HTTP tetap, env QA terisolasi, akun QA, tanpa data pemain produksi, service-role key, perubahan schema/RLS atau reset save. Jika build gagal, perbaiki; dev server internal terisolasi boleh untuk diagnosis, bukan release. Jangan membuka port ke internet. Simpan image/rollback sebelumnya dan catat hasil smoke, SHA, PASS/FAIL/BLOCKED/NOT RUN; jalankan semua tes independen meski strict gate pertama gagal. Fix → deploy ulang Docker → retest sampai lulus. Kandidat Docker tidak perlu rollback hanya karena Vercel belum lulus; rollback Docker jika tidak dapat dipakai untuk QA atau membahayakan data. Docker boleh lebih maju dari Vercel; pada rilis sukses keduanya harus melaporkan SHA yang sama, lalu Docker boleh maju lagi pada siklus berikutnya. QA final diulang jika SHA berubah. Scope no-deploy/planning-only tetap berlaku. Perintah end-to-end mencakup Docker QA dahulu dan Vercel setelah lulus tanpa konfirmasi rutin. Jangan meminta HTTPS untuk Server 7.
+## Tester
 
+Tester may host experimental prototypes, dummy data and candidates that have not passed the Official release suite. Require a successful scoped build, security review, anonymous smoke testing and clear experimental labeling. It must be public, static or client-only, without application login, Vercel authentication or passwords, any database (including QA Supabase), production APIs, credentials, real player data or production saves. NPCs, inventory, economy, quests and saves use synthetic fixtures; state remains in memory or a Tester-specific browser namespace. Do not import production authentication or database modules. Verify publication rights for assets and confirm zero database requests. Do not expose planning-only playable areas or spoilers. Report Tester availability only after actual deployment and domain verification.
 
+## Docker and Official
 
-## Mandat terbaru — Server 7 HTTP internal
+The owner's 29 November decision allows Docker internal DEV/QA to run buildable candidates before full release validation. [Issue #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10), successor to closed Issue #5, tracks release remediation. An issue does not automatically start a Codex session.
 
-**Mandat pemilik — Server 7 HTTP internal (29 November 2026):** origin Docker yang resmi adalah nilai `YZ_SERVER7_ORIGIN` dari environment lokal yang disetujui pemilik (HTTP, IPv4 privat, port 3002; game `/game`). Jangan commit nilai aktual, jangan gunakan fallback, dan jangan lanjutkan verifikasi bila variabel belum diatur. HTTPS/TLS pada Server 7 bukan persyaratan release; jangan meminta pemilik menyediakan sertifikat, CA, domain atau reverse proxy HTTPS. Vercel tetap HTTPS dengan validasi TLS normal. Verifikasi Server 7 dengan HTTP pada origin persis tersebut, tanpa redirect, cocokkan SHA/roster dan uji gameplay/login/save sesuai gate yang berlaku. HTTP tidak mengenkripsi trafik; jangan membuka origin ini ke internet atau melemahkan kontrol auth, cookie, RLS, origin maupun validasi TLS Vercel. Gunakan akun QA non-produksi pada jaringan tepercaya; laporkan kegagalan autentikasi/secure-context yang nyata, bukan memaksa HTTPS. Semua gate aset dan QA lain tetap wajib.
+Docker candidates must use a clean checkout, exact SHA labels, `QA_CANDIDATE` status and explicit `YZ_DOCKER_BUILD_MODE=qa` (Next build without running the full suite first; compilation and type checking remain required). Use isolated QA environment variables and accounts. Never expose production player data, service-role keys, alter schemas/RLS or reset saves. Preserve the previous image and rollback path. If the candidate fails to build, diagnose and repair it; an isolated internal dev server may support diagnosis. Run independent tests even if an earlier strict gate fails. Record SHA, smoke outcomes and PASS, FAIL, BLOCKED or NOT RUN. Docker may remain ahead of Official for QA; roll it back if it is unusable or endangers data.
 
-## Mandat terbaru — release satu perintah (29 November 2026)
+Official accepts only the final main SHA after all mandatory release gates pass: asset motion, fidelity, atomic compliance, visual approval, security, `npm ci` and `npm run qa:release`, and Docker smoke/login/save. A required FAIL, BLOCKED or NOT RUN prohibits Official deployment, including preview or staging. Do not fabricate results or disable validators. Repeat final QA if the SHA changes. After a successful release, both Official and Docker must report the same SHA; Docker may advance in the next QA cycle.
 
-**MANDAT PEMILIK TERBARU — ONE COMMAND, END-TO-END RELEASE (29 November 2026).** Untuk perintah implementasi yang meminta penyelesaian seluruh tahap atau sampai deployment, satu perintah merupakan otorisasi seluruh siklus dalam scope tersebut: analisis → desain → produksi → implementasi → test → fix/retest → review → commit/push → integrasi main → QA release SHA final → deploy Vercel dan Docker Server 7 → verifikasi → dokumentasi. Tidak perlu meminta perintah atau konfirmasi rutin lagi di setiap tahap. Mandat ini juga berlaku untuk work order Asset Remediation & Runtime Stabilization / Issue #5 saat dijalankan. Baca `docs/game-dev/END_TO_END_RELEASE_WORK_ORDER.md` dan `docs/DEPLOYMENT_POLICY.md`. Ini menggantikan pembatas historis “no deployment” untuk work order aset yang secara eksplisit diperintahkan sampai deployment, **bukan** larangan aktivasi wilayah baru, perintah planning-only, atau gate kualitas. Audit/analisis saja tetap read-only; perubahan docs-only tetap [skip vercel]. Otorisasi release bersyarat tidak membatalkan approval wajib, branch protection, akses dan keselamatan data. Jangan berhenti pada laporan atau meminta izin rutin bila langkah berikutnya sudah diotorisasi; lanjutkan semua langkah yang dapat dilakukan, termasuk diagnosis dan perbaikan kegagalan QA. Hanya eskalasi blocker nyata yang tidak bisa diselesaikan dengan akses dan izin yang ada; jangan memalsukan hasil atau bypass gate.
+### Internal HTTP origin
 
-Perintah end-to-end mencakup merge dan aktivasi kedua target game yang telah diverifikasi, tanpa konfirmasi rutin tambahan. Jalankan gate sebelum integrasi; validasi SHA final main sebelum staging dan promosi. Jika SHA berubah akibat merge, tes ulang SHA final. Vercel harus menggunakan project ID yang tercantum di bawah, verifikasi kepemilikan alias `yanzen-fl.vercel.app` dan alias staging aktual; Server 7 verifikasi origin HTTP internal yang ditetapkan pemilik (`${YZ_SERVER7_ORIGIN}`). Jangan alihkan trafik Vercel sebelum semua gate wajib lulus. Docker QA internal boleh aktif lebih dahulu dan boleh tetap menjadi kandidat aman saat Vercel tertahan; rollback Vercel bila verifikasi rilis gagal. Tidak mengubah konfigurasi akses, protection, DB, kredensial, atau target tanpa otorisasi yang sesuai. Bukti release hanya setelah kedua live SHA dan smoke/login/save lulus.
+Read `YZ_SERVER7_ORIGIN` from the owner-approved local environment (HTTP, private IPv4, port 3002; game at `/game`). Never commit its actual value or use a fallback; stop target verification when it is unset. Internal HTTPS is not required. Do not request a certificate, CA, domain or reverse proxy merely to satisfy a release check. Vercel continues to use HTTPS and normal TLS verification.
 
-**Aktif untuk repository baru, status kandidat.** Repository pertanian dianyanzen/Yanzen-E-Farmer dihibernasikan, tidak dihapus. Repository game dianyanzen/YZ-Farm-Life privat. 76 branch identik saat migrasi. Main historis belum diubah. Branch migration/game-only-20261126 untuk QA pemisahan dari baseline 982fb5d; kandidat visual qa/merchant-visual-20261126 harus diintegrasikan setelah perbaikan QA.
+HTTP does not encrypt traffic. Restrict Docker to the trusted LAN and use non-production QA accounts. Do not weaken authentication, cookies, RLS, origin checks or Vercel TLS. Verify the exact configured origin without redirects, compare SHA and roster, and test gameplay, login and saves. Report actual authentication or secure-context failures.
 
-Target tunggal: team dianyanzens-projects, project yanzen-e-farmer-staging, ID prj_NShhHPImzY1zNXHRksrYAOHGYkJ5, domain https://yanzen-e-farmer-staging.vercel.app/game. Project pertanian prj_xdgYmmEYYaldB4TVzjvIFrp7qepl tidak boleh disentuh untuk revisi game. Koneksi staging masih repository lama sampai pemilik mengalihkan di Vercel. Alias web lama pernah menunjuk deployment staging historis, wajib verifikasi isolasi aktual sebelum deploy. Jangan membuat project atau domain baru.
+## End-to-end release authorization
 
-## Gate
-1. Kandidat game-only tidak memiliki entrypoint farm/admin; debug route hanya dihapus dari checkout Vercel. Komponen bersama, riwayat SQL dan aset dipertahankan sampai audit dependensi.
-2. Pada checkout bersih SHA kandidat di Server 7 (Node 24), jalankan `npm ci` lalu `npm run qa:release`. Gate ini mencakup audit batas game, typecheck, indeks/kualitas aset, seluruh test:game (termasuk save/RLS dan aset), browser Canvas/Phaser, roster dan lint, lalu Next build. GitHub Actions menjalankan `npm run qa:check` sebagai pemeriksaan tambahan dari definisi yang sama. Simpan log aktual untuk SHA penuh, screenshot, hasil regresi save dan bukti QA login/save terpisah. Tidak boleh merilis Vercel jika QA gagal atau belum dijalankan; konsolidasi source main mengikuti aturan integrasi yang berlaku, bukan persetujuan rilis.
-3. Pertahankan akun, RLS, tabel yz_game_saves, env, private roster 248 dan deployment rollback. Tidak ada migration/reset database live sebagai bagian pemisahan repo.
-4. Setelah QA, rilis commit game teruji dari Server 7 ke **project staging yang sudah ada** melalui Vercel CLI. GitHub menyimpan source dan hasil QA Server 7 menjadi bukti rilis untuk jalur ini. Pastikan project ID, commit dan alias. Build npm run build:vercel:game-playtest dengan NEXT_PUBLIC_YZ_GAME_PLAYTEST=1. Siapkan deployment produksi tanpa mengalihkan domain sebelum pengujian.
-5. Jangan membuat preview rutin; docs-only [skip vercel]. Pertahankan satu live + dua rollback sebagai target; tidak menghapus tanpa audit alias dan izin. Jangan mengklaim deploy jika belum diverifikasi.
+An owner instruction explicitly requesting implementation through deployment authorizes the scoped cycle: analysis, design, production, implementation, testing, remediation, review, commit/push, integration, final-SHA QA, controlled deployment, verification and documentation. See [END_TO_END_RELEASE_WORK_ORDER.md](game-dev/END_TO_END_RELEASE_WORK_ORDER.md).
 
-Dokumen historis satu-repo pada riwayat lama bukan kebijakan aktif. Pemisahan kode tidak memisahkan database secara fisik. 
+Do not request routine confirmations or stop at a READY build. Continue independent authorized work, escalating genuine blockers. Mandatory approvals, branch protection, access boundaries, data safeguards and planning-only restrictions remain in force. Analysis-only tasks are read-only; documentation-only changes use [skip vercel] and do not deploy.
 
-## QA tunggal — Server 7 / Codex / GitHub Actions
+## Release gates
 
-Gunakan checkout kandidat yang terpisah dari layanan live, tanpa kredensial produksi untuk pengujian fixture. Jalankan dari root repository menggunakan Bash:
+1. Confirm the game-only boundary. The candidate must not expose farm/admin entry points; debug-route pruning applies only to the dedicated Vercel checkout. Preserve shared components, historical SQL and assets pending dependency review.
+2. In a clean Server 7 candidate checkout with Node 24, run `npm ci` and `npm run qa:release`. This covers game-boundary auditing, type checking, asset indexes and quality, game tests (including save/RLS and assets), Canvas/Phaser browser checks, roster, lint and Next build. Hosted `npm run qa:check` is supplementary. Preserve exact-SHA logs, screenshots, save-regression evidence and separate authenticated smoke evidence.
+3. Preserve accounts, RLS, `yz_game_saves`, environment configuration, the canonical 248-character roster and rollback. Do not migrate or reset the live database during repository separation.
+4. After applicable QA and final integration, prepare the Official candidate using `npm run build:vercel:game-playtest` with `NEXT_PUBLIC_YZ_GAME_PLAYTEST=1`. Verify project ID, revision and alias. Stage without assigning the public domain until candidate checks pass.
+5. Retain one live deployment and two rollback candidates as a target. Do not remove deployments without authorization and alias review. Verify actual live status before claiming deployment.
+
+Source consolidation is governed separately from release authorization.
+
+## Reproducible QA
+
+Use a clean checkout isolated from live services, without production credentials. From the repository root in Bash:
 
 ```bash
 set -euo pipefail
@@ -56,34 +67,42 @@ log="$(mktemp "${TMPDIR:-/tmp}/yz-qa-${sha:0:12}-XXXXXX.log")"
 printf 'QA PASS: %s; log: %s\n' "$sha" "$log"
 ```
 
-Log disimpan di luar repository. Tinjau dan redaksi data sensitif sebelum membagikan bukti. Exit nonzero menghentikan gate; jangan mengulang tanpa diagnosis. `qa:check` tidak melakukan deploy, mutasi database live atau build produksi; `qa:release` menambahkan `next build` setelah typecheck dan test:game sudah berhasil, setara dengan bagian build pada `npm run build` tanpa mengulang keduanya. Jangan gunakan Vercel route pruning pada checkout kerja QA. Build Vercel khusus tetap mengikuti perintah dan guard rilis yang ada. Browser fixture bukan bukti login/save live. Jika Actions startup_failure dengan nol job, catat NOT RUN untuk hosted QA; gunakan bukti QA Server 7 yang lengkap untuk SHA sama, bukan mengabaikan gate. Periksa aturan branch protection/required checks sebelum integrasi; jangan menonaktifkan kontrol tersebut otomatis. Jangan pasang self-hosted runner berakses LAN/secret pada workflow PR tidak tepercaya.
+Keep logs outside the repository and redact sensitive material before sharing. Nonzero exit status blocks the gate; diagnose before retrying. `qa:check` does not deploy, mutate the live database or perform the production build. `qa:release` adds Next build after type checking and game tests, without repeating them. Do not prune Vercel routes in the QA working checkout.
 
-## Rilis game bersama Server 7
+Browser fixtures do not prove live login/save. When Actions reports startup_failure with zero jobs, mark hosted QA NOT RUN and require complete Server 7 evidence for the same SHA. Inspect required checks and branch protection before integration; never disable them automatically. Do not place a runner with LAN or secret access on untrusted PR workflows.
 
-Gunakan SHA penuh dari checkout bersih yang sama untuk kedua target. Jalankan gate QA di Server 7 dan simpan hasilnya untuk SHA itu. Siapkan paket game di Server 7 dan buat deployment di project Vercel staging dengan `vercel deploy --prod --skip-domain --project prj_NShhHPImzY1zNXHRksrYAOHGYkJ5 --scope dianyanzens-projects`. Teruskan SHA yang sudah diuji sebagai `YZ_RELEASE_SHA` ke runtime kedua target. Simpan deployment serta paket yang sedang aktif untuk rollback.
+Use the existing Auto QA Evidence workflow where applicable. Publish only allowlisted, sanitized summaries to `qa-evidence`, never raw logs, private files or credentials. The tested SHA and evidence commit are different.
 
-Uji roster, login dan save pada kedua kandidat sebelum mengalihkan trafik. Setelah aktivasi, jalankan pemeriksaan di kedua URL:
+## Controlled Official promotion
+
+Use the same tested full SHA for both targets. Prepare the Docker package and stage the existing Official project with:
 
 ```sh
-node scripts/deploy/verify-mirrored-release.mjs <sha-penuh> https://yanzen-e-farmer-staging.vercel.app/game "$YZ_SERVER7_ORIGIN/game"
+vercel deploy --prod --skip-domain --project prj_NShhHPImzY1zNXHRksrYAOHGYkJ5 --scope dianyanzens-projects
 ```
 
-Pemeriksaan gagal jika salah satu target tidak melaporkan SHA yang diminta atau roster 248 belum siap. Jika hanya satu target berhasil beralih, gunakan paket atau deployment sebelumnya pada target tersebut. Verifikasi login dan save secara terpisah dengan akun QA.
+Pass the tested SHA to both runtimes as `YZ_RELEASE_SHA`. Preserve the active deployment and package for rollback. Test roster, login and save on candidates before promotion. Do not assign Official traffic until mandatory checks pass. After activation, verify:
 
-Jalankan pemeriksaan dari mesin atau runner pada jaringan internal tepercaya yang dapat mengakses kedua target. Server 7 memakai HTTP pada origin tetap; Vercel tetap memvalidasi sertifikat TLS secara normal.
+```sh
+node scripts/deploy/verify-mirrored-release.mjs <full-sha> https://yanzen-fl.vercel.app/game "$YZ_SERVER7_ORIGIN/game"
+```
 
-Saat menjalankan Docker di balik port mapping atau reverse proxy, set `YZ_GAME_PUBLIC_ORIGIN` ke origin yang persis dibuka pemain, termasuk protokol dan port, tanpa path atau slash terakhir. Save dan reset memeriksa origin tersebut sebelum memproses perubahan.
+The check must fail if either target reports an incorrect SHA or the roster of 248 is not ready. Roll back a failed Official promotion and any unsafe Docker candidate. Verify authenticated login and save separately with QA accounts. Run checks from an authorized machine that can reach both targets.
 
-## Pemulihan kata sandi
+When Docker uses port mapping or a reverse proxy, set `YZ_GAME_PUBLIC_ORIGIN` to the exact player-facing origin, including protocol and port, with no path or trailing slash. Save and reset enforce this origin.
 
-Tambahkan `https://yanzen-e-farmer-staging.vercel.app/login?mode=recovery` ke Redirect URLs di Supabase Auth. Untuk Server 7, gunakan origin HTTP internal yang ditetapkan pemilik; verifikasi dukungan redirect dari konfigurasi Auth yang berlaku sebelum perubahan apa pun. Jangan mengubah konfigurasi Auth tanpa otorisasi. Template Reset Password harus memakai tautan konfirmasi Supabase yang meneruskan redirect tersebut. Untuk penggunaan pemain umum, siapkan pengiriman email melalui SMTP dan uji dengan akun QA. Pemain membuka tautan di browser yang dipakai untuk memintanya karena alur PKCE memerlukan verifier yang tersimpan di browser itu.
+## Password recovery
 
-Sebelum promosi, pastikan domain pertanian tidak terpasang pada deployment staging dan cegah integrasi Git lama mengambil alih domain staging pada push berikutnya. Promosikan kandidat Vercel yang sudah diuji, aktifkan paket yang sama di Server 7, lalu cocokkan SHA keduanya.
+Before making any authorized Supabase Auth configuration changes, verify the current redirect allowlist and Official recovery route (`https://yanzen-fl.vercel.app/login?mode=recovery`) as well as any still-required legacy redirects. The internal Docker origin comes from the approved environment. Do not add or remove redirects without authorization. The reset email template must use the Supabase confirmation URL and forward the intended redirect. Configure SMTP and verify public email delivery with a QA account when applicable. PKCE recovery requires the browser that initiated the request because it retains the verifier.
 
-## Pengecualian konsolidasi sumber 28 November 2026
+Before promotion, ensure agricultural domains are not attached to the game and legacy Git integrations cannot take over the Official domain.
 
-Atas instruksi pemilik, main boleh menerima satu konsolidasi kandidat sumber sebelum QA lengkap. Main hasil konsolidasi berstatus UNRELEASED_CANDIDATE, bukan izin deployment. Seluruh gate QA sebelum rilis, verifikasi target dan perlindungan data tetap berlaku. Ini bukan perubahan permanen aturan merge. Lihat docs/game-dev/MAIN_SOURCE_CONSOLIDATION_20261128.md untuk SHA asal, batasan dan rollback.
+## Historical migration and source exceptions
 
-## Pengecualian konsolidasi sumber 29 November 2026 — Work Order #5
+The agricultural application `dianyanzen/Yanzen-E-Farmer` is hibernated, not deleted. The game repository is now public; the migration record originally described a private repository, 76 matching branches, baseline `982fb5d`, `migration/game-only-20261126` and `qa/merchant-visual-20261126`. The former staging name, alias and agricultural project are historical references, not active targets. Code separation does not physically separate databases.
 
-Instruksi pemilik terbaru: “Push ke main dulu dong semuanya”. Otorisasi satu kali untuk mengintegrasikan kandidat source Work Order #5 (PR #9, head yang diperiksa `add8ef995b7b01bcb590bc1ca1dbdd949d7a1d81`) beserta pekerjaan terkait yang sudah terintegrasi di dalamnya, sebelum seluruh gate rilis selesai. Main berstatus UNRELEASED_CANDIDATE, bukan release approval. Pertahankan main terbaru, atlas/dossier RW planning-only, semua branch protection, data, dan histori; gunakan merge normal, bukan force push. Gunakan `[skip vercel]` pada commit konsolidasi; jangan menjalankan deployment atau promosi. QA hosted startup_failure/NOT RUN, strict atomic/motion/fidelity, visual Sit dan 25 height exceptions dari 84 ekspor kandidat masih belum lulus/terverifikasi pada SHA final. Server 7 HTTP internal sesuai mandat di atas. Seluruh gate produksi tetap wajib dan harus diuji ulang pada SHA final sebelum release; Issue #5 tetap terbuka. Pengecualian ini bukan izin merge permanen atau untuk branch historis yang sudah tergantikan.
+- 28 November 2026: one-time source consolidation authorized before full QA. See [MAIN_SOURCE_CONSOLIDATION_20261128.md](game-dev/MAIN_SOURCE_CONSOLIDATION_20261128.md).
+- 29 November 2026: one-time Work Order #5 / PR #9 source consolidation (reviewed head `add8ef995b7b01bcb590bc1ca1dbdd949d7a1d81`). Historical blockers included hosted QA NOT RUN, strict asset gates, sitting artwork and 25 height exceptions among 84 candidate exports. Issue #5 is now closed and superseded by #10.
+- 3 December 2026: owner-authorized source-only consolidation of PR #19 merged candidate `df8d55d` at `ba1486f`. Main remains UNRELEASED_CANDIDATE. Latest documented strict failures are not resolved by that merge. Final native QA, login/save and visual approval remain unverified; Issue #10 stays open.
+
+These exceptions preserve history, branch protection, data and planning-only boundaries. They do not permit deployment or establish a permanent waiver of integration QA. Never force-push or treat an unreleased source merge as release approval.

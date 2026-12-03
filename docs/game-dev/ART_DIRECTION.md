@@ -1,44 +1,44 @@
-# YZ Farm Life — Visual and Pixel Art Standard
+# YZ Farm Life visual and asset standard
 
-> **ATURAN MUTLAK TERBARU — 24 November 2026:** Semua aset game termasuk setiap frame animasi, setiap ekspresi NPC, tile, furnitur, bangunan, dan efek **wajib berupa file individual milik satu entitas**, tanpa spritesheet, atlas, sumber gambar gabungan, teknik cutting/cropping dari sheet, atau penggunaan file bersama lintas entitas/instance. Tidak boleh mengemas ulang ke atlas pada runtime. Baca [Atomic Assets & Yanzen Scale Standard](./ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md) dan skill [yz-farm-atomic-assets](../../.agents/skills/yz-farm-atomic-assets/SKILL.md). Kunci skala tubuh dan titik kaki Yanzen di semua animasi. Instruksi historis dalam dokumen ini yang menyarankan atlas, sheet, shared asset, atau cutting **tidak berlaku lagi**. Aset lama dimigrasikan bertahap dan tidak boleh dihapus sebelum QA/rollback.
+## Creative direction
 
+The player begins on a fictional farm in Kelurahan Pasirluyu, Kecamatan Regol, Kota Bandung. The game draws on the warmth and readability of classic farming RPGs, especially Harvest Moon, while maintaining original Sundanese artwork and cultural identity.
 
-## Creative brief
-**Familiar GBA-era warmth; an original Bandung identity.** The player begins on a fictional farm in **Kelurahan Pasirluyu, Kecamatan Regol, Kota Bandung**. Visual motifs: shallow irrigation channels, cucumber trellises, wet/dry paddy plots, compact kampung gang, modest rooftops, fruit crates, market food stalls and urban building silhouettes. Never duplicate Harvest Moon's copyrighted characters, map layouts, sprites or UI.
+The direction agreed on 3 December 2026 is high-resolution stylized chibi: compact adult characters, miniature architecture, rounded vegetation and animals, readable furniture and simplified tools. High resolution is an asset-quality requirement; realistic anatomy and architectural dimensions are not the target. Keep functional roads, watercourses, bridges, doors and collision logically connected. Existing dialogue portraits retain their established appearance. Do not translate or redesign player-facing content as a consequence of this visual decision.
 
-**Potret aktif:** ikuti [ACTIVE_NPC_PORTRAIT_STANDARD.md](ACTIVE_NPC_PORTRAIT_STANDARD.md) dan pilihan pemilik untuk Widi; delapan ekspresi individual adalah target wajib, bukan strip baru.
+The new art direction remains a design target. Validate character-to-world proportions in the existing Tester lab before mass production. A 25-degree orthographic camera and the existing 3D-to-2D rendering pipeline are starting points for calibration, not evidence of final runtime approval. Do not automatically change the existing logical grid, collision, NPC identities, mechanics or saves.
 
-## Mandatory art rules
-- **Portrait mobile target:** internal viewport **288 × 512** (target, not yet implemented); keep current 480 × 320 Canvas prototype unchanged until renderer/movement redesign is reviewed.
-- **Tiles:** world 20 × 20 px (verify runtime); see [World Scale](WORLD_SCALE_AND_PROPORTION_STANDARD.md). Maintain 3/4 top-down structures and orthogonal movement.
-- **People:** idle frame baseline 24×32 px, four cardinal directions; body height and foot pivot locked across frame sizes.
-- **Animation baseline:** idle 1–2 frames; walk 4–6 per direction; interact 2–4; hoe/plant/water/harvest 3–6 each; flexible frame counts if visually coherent.
-- **Portrait dialogs:** author high-quality emotion portraits from the **private reference sheets**, then optimize for runtime only. Avoid uploading full 1122×1402 reference sheets to public web.
-- **Palette:** warm leaf green, wet-soil umber, beige stone, muted terracotta, rain-blue; urban-neutral buildings. High contrast for dialogue and UI, distinguish wet/dry soil by shape/pattern as well as color.
-- **Rendering:** nearest-neighbor filtering, integer camera rounding, no anti-alias smoothing on pixel tiles. Avoid scale factors that cause shimmering.
-- **Layers:** terrain → paths/water → soil/crops → props → characters → foreground → interaction → HUD → YZ Phone.
-- **Seasonal identity:** Bandung's tropical rainy and relatively drier periods, *not* mandatory four temperate seasons, snow or autumn leaf cycles.
-- **Landmarks:** creative silhouettes inspired by documented Bandung sites. Do not use logos or proprietary map tiles without permission.
-- **Authenticity:** distinguish verified location names, fictional farm streets, and invented NPC establishments.
+Visual motifs include shallow irrigation channels, cucumber trellises, wet and dry paddy plots, compact kampung lanes, modest rooftops, fruit crates, food stalls and urban building silhouettes. Never duplicate Harvest Moon's proprietary characters, map layouts, sprites or UI.
+
+## Individual asset ownership
+
+The 24 November 2026 rule requires a distinct file for every entity, animation frame, NPC expression, tile, furniture item, building and effect. No spritesheets, atlases, combined-source cutting/cropping, shared files across entities or instances, or runtime atlas packing for new production. Preserve legacy assets until migration, QA and rollback are complete. Keep Yanzen's body scale and foot anchor consistent across animations. See [Atomic Assets & Yanzen Scale Standard](./ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md) and [yz-farm-atomic-assets](../../.agents/skills/yz-farm-atomic-assets/SKILL.md).
+
+## Existing technical baseline
+
+- The historical portrait-mobile target is 288 × 512 internally; the earlier 480 × 320 Canvas prototype remains a baseline, not proof of current implementation. Verify current renderer and movement contracts.
+- Logical world tiles are 20 × 20 px; verify actual runtime. See [World Scale](WORLD_SCALE_AND_PROPORTION_STANDARD.md). Maintain compatible top-down/three-quarter structures and orthogonal movement until a reviewed migration.
+- The legacy idle frame is 24 × 32 px with four cardinal directions. Lock body height and foot pivot across differing frame sizes. High-resolution masters and logical display sizes are separate.
+- Historical animation guidance was idle 1–2 frames, walk 4–6 per direction, interact 2–4 and farming actions 3–6. Use the current canonical animation manifest for implementation rather than these early targets.
+- Keep approved dialogue portraits and expressions. Follow [ACTIVE_NPC_PORTRAIT_STANDARD.md](ACTIVE_NPC_PORTRAIT_STANDARD.md), including the owner's Widi selection and individual expression files. Do not publish private reference sheets (including the historical 1122 × 1402 format).
+- Palette: warm greens, wet-soil umber, beige stone, muted terracotta, rain-blue and neutral urban materials. Distinguish wet and dry soil by shape or pattern as well as color. Ensure dialogue and UI contrast.
+- Existing pixel tiles use nearest-neighbor filtering and integer camera rounding. Avoid shimmer and blur. Evaluate HD rendering separately in the lab; do not silently replace production filtering.
+- Layer order: terrain → paths/water → soil/crops → props → characters → foreground → interaction → HUD → YZ Phone.
+- Reflect Bandung's tropical rainy and relatively drier periods, not obligatory temperate seasons or snow. Use sourced local landmark references without unauthorized logos or proprietary map tiles. Distinguish real location names, fictional streets and invented establishments.
 
 ## Asset harmonization
-Source packs may vary in hue, perspective, shadow and line weight. Do not simply combine all packages:
-1. Select a coherent terrain and city art direction; do not share a file across entities.
-2. Compare character proportions, roof projection, stroke outlines, shadows and palette.
-3. Redraw inconsistent doors, market props and irrigation art as independent individual assets.
-4. Normalize logical world scale to the verified 20px grid; author individual source images and register world offsets without cutting sheets or shifting pivots.
-5. Export individual PNG with alpha, manifests and source attribution IDs; no atlas.
 
-## Performance budgets (targets, to measure)
-- Main entry initial network asset transfer: target 5–15 MB or less; portrait area-specific assets lazy-loaded.
-- Optimize individual runtime files subject to readability; keep masters outside public and measure transfer.
-- 30 districts should load as separate scenes and individual asset collections: avoid shipping the entire city on first load.
-- Critical 4-direction character controls, interaction targets and phone affordance must be reachable one-handed on mobile.
+Compare silhouette, character proportions, roof projection, material, line weight, lighting and palette before combining assets. Redraw only genuinely incompatible elements. Normalize logical scale against the verified grid, register world offsets, and export individual PNGs with alpha, manifests and source attribution. No cutting sheets or changing pivots per frame.
 
-## Pixel quality acceptance
-- Pixel-grid correctness (no subpixel blur).
-- All characters readable in foliage and twilight.
-- Collision box does not include overhead character sprites or tree canopy.
-- Camera framing and UI safe zones at 360×800, 393×852, 430×932 CSS px.
-- Player-to-NPC orientation and walk cycles coherent at 2x–4x nearest-neighbor scaling.
-- No copyrighted Harvest Moon imagery or restricted third-party asset files added to repository.
+## Performance targets
+
+- Measure initial network transfer against the historical 5–15 MB budget; lazy-load location-specific portraits and assets.
+- Keep masters outside public runtime delivery and optimize individual files without sacrificing readability.
+- Load districts as separate scenes and asset collections rather than shipping all 30 on first load.
+- Ensure four-direction movement, interaction targets and phone access work one-handed on mobile.
+
+## Acceptance
+
+Inspect readability in foliage and twilight, consistent actor scale, foot-based collision that excludes overhead sprites and tree canopies, camera framing at 360 × 800, 393 × 852 and 430 × 932 CSS pixels, and coherent orientation/walk cycles. Check the legacy pixel-art baseline at 2×–4× nearest-neighbor scaling and the HD candidate at intended display size. Do not admit copyrighted Harvest Moon images or restricted third-party assets.
+
+Compare a small set of characters and environment objects in context before establishing the production standard. No asset replacement, gameplay redesign or deployment is authorized by this document alone.
