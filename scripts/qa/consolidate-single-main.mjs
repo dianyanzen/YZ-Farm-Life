@@ -67,8 +67,18 @@ async function apiPages(path){
  const all=[];
  for(let page=1;page<=20;page++){
   const url='https://api.github.com/repos/'+canonical+'/'+path+(path.includes('?')?'&':'?')+'per_page=100&page='+page;
-  const response=await fetch(url,{headers:{'User-Agent':'YZ-Farm-Life-Consolidation','Accept':'application/vnd.github+json'},redirect:'error',credentials:'omit',signal:AbortSignal.timeout(30000)});
-  assert.equal(response.status,200,'GitHub public metadata unavailable');
+  let response,lastError;
+  for(let attempt=0;attempt<4;attempt++){
+   try{
+    response=await fetch(url,{headers:{'User-Agent':'YZ-Farm-Life-Consolidation','Accept':'application/vnd.github+json'},redirect:'error',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(30000)});
+   }catch(error){lastError=error;response=undefined;}
+   if(response?.status===200)break;
+   if(response&&response.status<500&&response.status!==429)throw Error('GitHub public metadata unavailable (HTTP '+response.status+')');
+   if(response)lastError=Error('GitHub metadata HTTP '+response.status);
+   if(attempt<3)await new Promise(resolve=>setTimeout(resolve,500*(2**attempt)));
+  }
+  if(!response)throw Error('GitHub metadata request failed after 4 attempts: '+url+' ('+(lastError?.name||'network')+')');
+  assert.equal(response.status,200,'GitHub public metadata unavailable (HTTP '+response.status+')');
   const rows=await response.json();assert.ok(Array.isArray(rows));all.push(...rows);if(rows.length<100)return all;
  }
  throw Error('Metadata pagination limit reached');
