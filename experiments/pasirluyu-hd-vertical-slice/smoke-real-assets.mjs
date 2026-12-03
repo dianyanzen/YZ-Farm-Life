@@ -43,6 +43,12 @@ for(const r of registry){
  await mkdir(dirname(target),{recursive:true});await copyFile(source,target);
 }
 await copyFile(join(environmentFolder,registry[0].path),join(badEnv,'incomplete.png'));
+const pilot=JSON.parse(html.match(/const GAIT_PILOT=(\[[^\n]+\]);/)[1]);
+const pilotCommit=html.match(/const GAIT_EVIDENCE_COMMIT="([a-f0-9]{40})";/)[1];
+const pilotPath=html.match(/const GAIT_EVIDENCE_PATH="(qa-evidence\/a01-gait-pilot\/[a-zA-Z0-9./-]+)";/)[1];
+assert.equal(pilot.length,48);assert.equal(pilot.filter(r=>r.blocked).length,8);assert.equal(new Set(pilot.map(r=>r.file)).size,48);
+const pilotFolder=join(out,'gait-pilot-48');await mkdir(pilotFolder);
+for(const row of pilot){assert.match(row.file,/^A01-(walk|run)-(down|left|right|up)-frame-0[0-5]\.png$/);const bytes=execFileSync('git',['show',pilotCommit+':'+pilotPath+'/'+row.file],{cwd:root,maxBuffer:262144});assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256);await writeFile(join(pilotFolder,row.file),bytes,{flag:'wx'})}
 const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const clean=execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim()==='';
 const result={revision,clean,environmentSources:registry.length,scope:'Real PNG experimental Lab smoke; not production admission or visual approval',
@@ -75,14 +81,21 @@ try{
    assert.equal(await page.evaluate(()=>environmentImages.size),22);
    assert.match(await page.locator('#camera-note').textContent(),hd?/Kamera aktual: 25/:/Legacy v0\.1/);
    // Observe actual image draw calls, rather than just state labels.
+   stage='gait-import';
+   await page.locator('#gait-files').setInputFiles(pilotFolder);
+   await page.waitForFunction(()=>document.getElementById('gait-status').textContent.startsWith('48/48'),null,{timeout:60000});
+   assert.equal(await page.evaluate(()=>gaitImages.size),48);
+   assert.equal(await page.locator('#gait-preview').isEnabled(),!hd);
    stage='draw-observation';
    await page.evaluate(()=>{
     window.__yzDrawn=new Set();
     window.__yzEnvironment=new Set();
+    window.__yzPilot=new Set();
+    const pilotKeys=new Map([...gaitImages].map(([name,im])=>[im,name]));
     const keys=new Map([...imgs].map(([name,im])=>[im,name]));
     const envKeys=new Map([...environmentImages].map(([name,im])=>[im,name]));
     const original=ctx.drawImage.bind(ctx);
-    ctx.drawImage=(im,...args)=>{if(keys.has(im))window.__yzDrawn.add(keys.get(im));if(envKeys.has(im)){if(args.length!==4)throw Error('Environment crop prohibited');window.__yzEnvironment.add(envKeys.get(im));}return original(im,...args)};
+    ctx.drawImage=(im,...args)=>{if(keys.has(im))window.__yzDrawn.add(keys.get(im));if(pilotKeys.has(im)){if(args.length!==4)throw Error('Pilot crop prohibited');window.__yzPilot.add(pilotKeys.get(im))}if(envKeys.has(im)){if(args.length!==4)throw Error('Environment crop prohibited');window.__yzEnvironment.add(envKeys.get(im));}return original(im,...args)};
    });
    await page.waitForFunction(()=>[...window.__yzDrawn].some(k=>k.includes('idle_9')));
    await page.waitForFunction(()=>window.__yzEnvironment.size===22);
@@ -105,6 +118,21 @@ try{
      }finally{await page.keyboard.up(key)}
     }
    }
+   stage='gait-preview';
+   if(!hd){
+    await page.locator('#gait-preview').check();
+    for(const [key,direction] of [['ArrowDown','down'],['ArrowUp','up'],['ArrowLeft','left'],['ArrowRight','right']]){
+     for(const [action,run] of [['walk',false],['run',true]]){
+      await page.locator('#reset').click();await page.locator('#run').setChecked(run);
+      await page.evaluate(()=>{document.activeElement?.blur();window.__yzPilot.clear()});await page.keyboard.down(key);
+      try{await page.waitForFunction(prefix=>[...window.__yzPilot].filter(k=>k.startsWith(prefix)).length>=2,'A01-'+action+'-'+direction+'-',{timeout:8000})}finally{await page.keyboard.up(key)}
+     }
+    }
+    await page.locator('#gait-preview').uncheck();
+   }
+   await page.locator('#gait-files').setInputFiles(badEnv);
+   await page.waitForFunction(()=>document.getElementById('gait-status').textContent.startsWith('Gagal:'),null,{timeout:30000});
+   assert.equal(await page.evaluate(()=>gaitImages.size),48);
    stage='touch';
    if(label==='mobile'){
     await page.locator('#run').uncheck();
@@ -131,7 +159,7 @@ try{
    stage='browser-invariants';
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Horizontal overflow');
    assert.deepEqual(errors,[],'Browser errors');assert.deepEqual(outbound,[],'Outbound requests');
-   result.results.push({device:label,status:'PASS',loaded,audit,walkRunDirections:4,environmentDrawn:22,environmentObjects:8,invalidEnvironmentRetainsSet:true,canonicalHeight:29,invalidFolderRetainsFrames:true,outboundRequests:0});
+   result.results.push({device:label,status:'PASS',loaded,audit,walkRunDirections:4,environmentDrawn:22,environmentObjects:8,gaitPilotLoaded:48,gaitPreviewDirections:hd?0:4,gaitPreviewStatus:hd?'NOT_APPLICABLE':'PASS',invalidGaitRetainsSet:true,invalidEnvironmentRetainsSet:true,canonicalHeight:29,invalidFolderRetainsFrames:true,outboundRequests:0});
    console.log(label+' real PNG import / idle / walk / run / invalid-folder retention PASS');
   }catch(error){
    failed=true;
