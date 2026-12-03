@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "profile": "psl02",
-  "testedSha": "a5ef739bb377ed987e0064019d8548d7bb910f39",
-  "startedAt": "2026-12-03T03:45:04.835Z",
-  "finishedAt": "2026-12-03T03:45:13.705Z",
-  "runPath": "qa-evidence/psl02/2026-12-03/2026-12-03T03-45-04-835Z-a5ef739bb377-932dffa7",
+  "testedSha": "5d27984af58c701a799a91cbbe2c6417fde42f1b",
+  "startedAt": "2026-12-03T04:04:08.961Z",
+  "finishedAt": "2026-12-03T04:04:25.370Z",
+  "runPath": "qa-evidence/psl02/2026-12-03/2026-12-03T04-04-08-961Z-5d27984af58c-1b14f252",
   "status": "PASS",
   "exitCode": 0,
   "runnerFailure": null,
@@ -43,6 +43,10 @@
         "walkRunDirections": 4,
         "environmentDrawn": 22,
         "environmentObjects": 8,
+        "gaitPilotLoaded": 48,
+        "gaitPreviewDirections": 4,
+        "gaitPreviewStatus": "PASS",
+        "invalidGaitRetainsSet": true,
         "invalidEnvironmentRetainsSet": true,
         "canonicalHeight": 29,
         "invalidFolderRetainsFrames": true,
@@ -70,6 +74,10 @@
         "walkRunDirections": 4,
         "environmentDrawn": 22,
         "environmentObjects": 8,
+        "gaitPilotLoaded": 48,
+        "gaitPreviewDirections": 4,
+        "gaitPreviewStatus": "PASS",
+        "invalidGaitRetainsSet": true,
         "invalidEnvironmentRetainsSet": true,
         "canonicalHeight": 29,
         "invalidFolderRetainsFrames": true,
@@ -80,7 +88,7 @@
   "screenshots": [
     {
       "file": "desktop-canvas.png",
-      "sha256": "a610bed8f7cc2b788724bf9284405aeb7ad3833d7f12a8c354155331dd0a8a0c"
+      "sha256": "75bd28e144bb746fa38ff01612054d2f36829de82274b8c445a1a779371b4603"
     },
     {
       "file": "mobile-canvas.png",

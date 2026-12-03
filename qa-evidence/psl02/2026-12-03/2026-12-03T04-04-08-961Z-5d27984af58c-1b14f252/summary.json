@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "profile": "psl02",
+  "testedSha": "5d27984af58c701a799a91cbbe2c6417fde42f1b",
+  "startedAt": "2026-12-03T04:04:08.961Z",
+  "finishedAt": "2026-12-03T04:04:25.370Z",
+  "runPath": "qa-evidence/psl02/2026-12-03/2026-12-03T04-04-08-961Z-5d27984af58c-1b14f252",
+  "status": "PASS",
+  "exitCode": 0,
+  "runnerFailure": null,
+  "cleanBefore": true,
+  "cleanAfter": true,
+  "sameRevision": true,
+  "visualApproval": "NOT_GRANTED",
+  "releaseApproval": "NOT_GRANTED",
+  "details": {
+    "status": "PASS",
+    "clean": true,
+    "environmentSources": 22,
+    "framesPerCamera": 128,
+    "frameSet": "legacy v0.1",
+    "visualApproval": "PENDING",
+    "results": [
+      {
+        "device": "desktop",
+        "status": "PASS",
+        "failureStage": null,
+        "loaded": {
+          "size": 128,
+          "label": "legacy v0.1",
+          "anchor": 480,
+          "body": 424.5
+        },
+        "audit": {
+          "footprints": 19,
+          "clear": 19,
+          "overlaps": 0,
+          "plots": 48,
+          "reachablePlots": 48,
+          "targets": 13,
+          "reachable": 304
+        },
+        "walkRunDirections": 4,
+        "environmentDrawn": 22,
+        "environmentObjects": 8,
+        "gaitPilotLoaded": 48,
+        "gaitPreviewDirections": 4,
+        "gaitPreviewStatus": "PASS",
+        "invalidGaitRetainsSet": true,
+        "invalidEnvironmentRetainsSet": true,
+        "canonicalHeight": 29,
+        "invalidFolderRetainsFrames": true,
+        "outboundRequests": 0
+      },
+      {
+        "device": "mobile",
+        "status": "PASS",
+        "failureStage": null,
+        "loaded": {
+          "size": 128,
+          "label": "legacy v0.1",
+          "anchor": 480,
+          "body": 424.5
+        },
+        "audit": {
+          "footprints": 19,
+          "clear": 19,
+          "overlaps": 0,
+          "plots": 48,
+          "reachablePlots": 48,
+          "targets": 13,
+          "reachable": 304
+        },
+        "walkRunDirections": 4,
+        "environmentDrawn": 22,
+        "environmentObjects": 8,
+        "gaitPilotLoaded": 48,
+        "gaitPreviewDirections": 4,
+        "gaitPreviewStatus": "PASS",
+        "invalidGaitRetainsSet": true,
+        "invalidEnvironmentRetainsSet": true,
+        "canonicalHeight": 29,
+        "invalidFolderRetainsFrames": true,
+        "outboundRequests": 0
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "desktop-canvas.png",
+      "sha256": "75bd28e144bb746fa38ff01612054d2f36829de82274b8c445a1a779371b4603"
+    },
+    {
+      "file": "mobile-canvas.png",
+      "sha256": "6b1b35fa339e4e87fb05cea1af14a9dfb849dd9dd5d3d7e85e8f377e8557bebb"
+    }
+  ],
+  "rawLogs": "LOCAL_ONLY"
+}
