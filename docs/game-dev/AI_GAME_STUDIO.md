@@ -20,7 +20,7 @@ File konfigurasi Codex tidak otomatis mengaktifkan peran di chat biasa; ChatGPT 
 
 ## Mode operasional
 Ikuti mandat eksekusi mandiri di AGENTS.md §1A. Parent agent adalah pelaksana, bukan hanya koordinator laporan. Untuk tugas implementasi, mulai pekerjaan teknis yang aman setelah inspeksi singkat; paralelkan pekerjaan independen apabila alat tersedia. Subagent, persetujuan visual, CI hosted atau akses live yang tidak tersedia bukan alasan menunda engineering independen. Gunakan satu work order untuk bukti dan blocker, bukan banyak dokumen status yang redundan.
-A01 v2: pemilik/Imagen memproduksi artwork; Codex mengerjakan technical admission, runtime preparation dan QA. Persetujuan visual tidak boleh dipalsukan atau digantikan oleh ukuran/hash. Work order aktif: https://github.com/dianyanzen/YZ-Farm-Life/issues/5.
+A01 v2: pemilik/Imagen memproduksi artwork; Codex mengerjakan technical admission, runtime preparation dan QA. Persetujuan visual tidak boleh dipalsukan atau digantikan oleh ukuran/hash. Work order aktif: https://github.com/dianyanzen/YZ-Farm-Life/issues/10; #5 merupakan riwayat. PR #19 menjadi kandidat integrasi sementara; main adalah satu-satunya jalur source permanen.
 
 ## Routing
 - Aset: yz-farm-atomic-assets dan yz-farm-art-director, standar atomic/scale dan visual di AGENTS.md.
@@ -31,7 +31,7 @@ A01 v2: pemilik/Imagen memproduksi artwork; Codex mengerjakan technical admissio
 
 ## Siklus dan bukti
 Analyze → Design → Plan → Implement → Test → Review → Document → Deploy → Verify. Untuk docs-only: inspeksi diff, link, konfigurasi, CI sesuai kebutuhan; tidak ada deployment [skip vercel]. Untuk runtime: jalankan gate yang relevan dan gate rilis lengkap sebelum promosi. Catat base/head SHA, command, hasil aktual, test tidak dijalankan, risiko, dan rollback. Jangan nyatakan lulus dari konfigurasi saja.
-Catatan historis: branch kandidat migrasi awal bukan lagi satu-satunya basis; gunakan main dan branch terkini yang sudah diverifikasi. Domain dalam instruksi pemilik dan deployment policy berbeda; selesaikan verifikasi target sebelum rilis, bukan sebelum coding/testing independen. Jangan mengubah alias atau konfigurasi tanpa izin.
+Catatan historis: branch kandidat migrasi awal bukan lagi satu-satunya basis; gunakan main dan branch terkini yang sudah diverifikasi. Gunakan dua project ID dan domain Official/Tester dari mandat 1 Desember di docs/DEPLOYMENT_POLICY.md, bukan alias historis. Verifikasi target sebelum rilis, bukan sebelum coding/testing independen. Jangan mengubah alias atau konfigurasi tanpa izin.
 
 ## Penegakan
 Instruksi Markdown dan instruksi reviewer bukan sandbox keamanan. Izin konektor, RLS, approval, branch protection, dan CI adalah lapisan terpisah. Jangan aktifkan akses luas, hook deploy, MCP credential, atau perubahan environment tanpa kebutuhan dan verifikasi. Evaluasi skill dengan kasus gameplay, aset, dan save yang nyata sebelum menyatakan efektif. Pangkas instruksi yang tidak menambah nilai berdasarkan bukti, bukan secara massal.

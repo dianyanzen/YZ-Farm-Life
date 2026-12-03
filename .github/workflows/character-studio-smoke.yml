@@ -1,0 +1,38 @@
+name: Character Studio Blender smoke (experiment only)
+on:
+  workflow_dispatch:
+    inputs:
+      run_blender_smoke:
+        description: 'Explicitly authorize native Blender smoke'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  native-blender:
+    if: inputs.run_blender_smoke == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install distro Blender for smoke only
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+          dpkg-query -W blender
+      - name: Test actual Blender
+        run: |
+          python3 -m py_compile .agents/skills/yz-character-studio/scripts/smoke_blender.py
+          blender -b --python-exit-code 1 --python .agents/skills/yz-character-studio/scripts/smoke_blender.py -- "$RUNNER_TEMP/character-studio-smoke"
+      - name: Upload technical sample
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blender-technical-smoke
+          path: ${{ runner.temp }}/character-studio-smoke
+          if-no-files-found: warn
+          retention-days: 7

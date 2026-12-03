@@ -44,6 +44,22 @@ const farmHands = {
   harvest: [[15,22],[18,23],[17,17]],
 } as const;
 
+// A partially loaded motion action must not alternate individual and legacy
+// silhouettes across frames or directions. This is local QA selection only.
+function qaMotionPackReady(body: string, loaded: (key: string) => boolean) {
+  const action = body.split("-")[0];
+  if (action === "basic") return Object.keys(rows).every(dir => loaded(`qa-a01-basic-${dir}-1`));
+  if (action !== "walk" && action !== "run" && action !== "weight") return true;
+  const headings = action === "weight" ? a01Headings : Object.keys(rows);
+  const count = action === "weight" ? 3 : 6;
+  return headings.every(dir => {
+    for (let frame = 0; frame < count; frame++) {
+      if (!loaded(`qa-a01-${action}-${dir}-${frame}`)) return false;
+    }
+    return true;
+  });
+}
+
 /** Both renderers place the same body at the same world-space anchor. */
 export function yanzenSprite(
   { state, position, pose, running, weight, action }: PlayerMotion,
@@ -67,7 +83,8 @@ export function yanzenSprite(
       : `basic-${position.dir}-1`);
     const key = "qa-a01-" + body;
     const item = selection?.item ? "qa-a01-" + selection.item : undefined;
-    if (body && hasIndividualFrame?.(key) && (!item || hasIndividualFrame(item))) {
+    if (body && hasIndividualFrame?.(key) && (!item || hasIndividualFrame(item)) &&
+        (activityKey || qaMotionPackReady(body, hasIndividualFrame))) {
       const socket = selection?.socket;
       const itemAnchor = selection?.itemAnchor;
       const prop = item && socket && itemAnchor ? {
