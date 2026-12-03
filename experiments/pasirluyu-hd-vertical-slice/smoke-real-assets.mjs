@@ -36,6 +36,9 @@ try{
   try{
    await page.goto(new URL('./index.html',import.meta.url).href);
    await page.locator('#hd-camera').selectOption('25');
+   const audit=await page.evaluate(()=>core.audit());
+   assert.deepEqual(audit,{footprints:19,clear:19,overlaps:0,plots:48,reachablePlots:48,targets:13,reachable:304});
+   assert.equal(await page.evaluate(()=>core.D.source),'f3f7329749229964e0e0c6e3b0ab4dfc7cd51cfa');
    await page.locator('#files').setInputFiles(frames);
    await page.waitForFunction(()=>/128\/128 hash, dimensi, alpha bounds PASS/.test(document.getElementById('status').textContent),null,{timeout:120000});
    const loaded=await page.evaluate(()=>({size:imgs.size,label:loadedLabel,anchor:anchorY,body:bodyReference}));
@@ -66,7 +69,7 @@ try{
     await page.locator('#run').uncheck();
     await page.locator('#reset').click();
     await page.locator('[data-dir=right]').tap();
-    await page.waitForFunction(()=>document.getElementById('readout').textContent.includes('13,10'));
+    await page.waitForFunction(()=>document.getElementById('readout').textContent.includes('7,4'));
    }
    await page.locator('#scale').selectOption('58');
    await page.screenshot({path:join(out,label+'-loaded.png'),fullPage:true});
@@ -75,7 +78,7 @@ try{
    assert.deepEqual(await page.evaluate(()=>({size:imgs.size,label:loadedLabel,anchor:anchorY,body:bodyReference})),loaded);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Horizontal overflow');
    assert.deepEqual(errors,[],'Browser errors');assert.deepEqual(outbound,[],'Outbound requests');
-   result.results.push({device:label,status:'PASS',loaded,walkRunDirections:4,invalidFolderRetainsFrames:true,outboundRequests:0});
+   result.results.push({device:label,status:'PASS',loaded,audit,walkRunDirections:4,invalidFolderRetainsFrames:true,outboundRequests:0});
    console.log(label+' real PNG import / idle / walk / run / invalid-folder retention PASS');
   }catch(error){
    failed=true;
