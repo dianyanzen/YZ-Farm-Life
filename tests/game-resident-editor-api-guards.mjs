@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+import ts from "typescript";
+
+const source=readFileSync("src/app/api/game/resident-bible/[id]/route.ts","utf8");
+const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+let user=null,authError=null,rosterReads=0,bibleReads=0,approval="approved";
+const env={};
+const profile={id:"W001",approval:"approved",sections:{editorial:{testOnly:"synthetic"}}};
+const mod={exports:{}};
+const require=name=>{
+ if(name==="next/server")return {NextResponse:Response};
+ if(name==="@/lib/supabase/server")return {createClient:async()=>({auth:{getUser:async()=>({data:{user},error:authError})}})};
+ if(name==="@/lib/game/private-residents")return {readPrivateResidents:async()=>{rosterReads++;return [{id:"W001"}]}};
+ if(name==="@/lib/game/private-resident-bibles")return {readPrivateResidentBible:async(_resident,options)=>{bibleReads++;return approval==="approved"||options.allowDraft?{...profile,approval}:null}};
+ throw Error("Unexpected import "+name);
+};
+vm.runInNewContext(compiled,{module:mod,exports:mod.exports,require,process:{env},URL});
+const get=(id="W001",query="")=>mod.exports.GET(new Request("https://example.invalid/api/game/resident-bible/W001"+query),{params:Promise.resolve({id})});
+for(const query of ["","?draft=1"]){
+ assert.equal((await get("W001",query)).status,401);
+ user={id:"ordinary"};
+ authError=new Error("synthetic auth error");
+ assert.equal((await get("W001",query)).status,401);
+ authError=null;
+ assert.equal((await get("W001",query)).status,403);
+ env.GAME_BIBLE_EDITOR_USER_IDS=" editor , another ";
+ assert.equal((await get("W001",query)).status,403);
+ user={id:"edit"};
+ assert.equal((await get("W001",query)).status,403);
+ user=null;delete env.GAME_BIBLE_EDITOR_USER_IDS;
+}
+assert.equal(rosterReads,0);assert.equal(bibleReads,0);
+user={id:"editor"};env.GAME_BIBLE_EDITOR_USER_IDS=" editor , another ";
+for(const id of ["A01","../private","bad"])assert.equal((await get(id)).status,404);
+assert.equal(rosterReads,0);assert.equal(bibleReads,0);
+assert.equal((await get("W002")).status,404);
+assert.equal(bibleReads,0);
+let res=await get();
+assert.equal(res.status,200);
+assert.equal(res.headers.get("cache-control"),"private, no-store, max-age=0");
+assert.equal((await res.json()).profile.approval,"approved");
+approval="draft";
+assert.equal((await get()).status,404);
+res=await get("W001","?draft=1");
+assert.equal(res.status,200);assert.equal((await res.json()).profile.approval,"draft");
+assert.equal((await get("W001","?draft=0")).status,404);
+const ignore=readFileSync(".dockerignore","utf8").split(/\r?\n/);
+for(const pattern of ["deploy/private","**/.env*","**/*.pem","**/*.key","**/*.pfx","**/*.p12","**/id_rsa","**/id_ed25519","**/deploy/private","**/residents.json","**/approved-legacy.json","**/resident-bibles.json","**/character-bibles.json","**/character-bibles.json.backup-*","**/*_PRIVATE.json","**/*_PRIVATE.json.*"])assert.ok(ignore.includes(pattern),"Missing build context exclusion: "+pattern);
+console.log("PASS: private resident API editor-only, draft gating, no-store, and Docker exclusion rules (mock auth; pattern presence only)");

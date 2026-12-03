@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "scope": "Existing asset-database catalog snapshot, not full Git history or live repository inventory",
+  "catalogBaseCommit": "3330580b90a75f194f7f96b5e48326b7e1945c4e",
+  "ownerStatement": {
+    "date": "2026-12-01",
+    "scope": "Project image/artwork production generally uses image generation (owner wording: imagen) or open-source image creation",
+    "status": "OWNER_REPORTED_GENERAL_ONLY",
+    "provider": "UNCONFIRMED_PER_ASSET",
+    "excludesAutomaticAudioVideoMapAndReferenceRightsApproval": true
+  },
+  "rows": 3619,
+  "uniqueBlobGroups": 2122,
+  "duplicateCopies": 1497,
+  "catalogLabels": {
+    "origin-needs-record": 3395,
+    "project-generated-character": 32,
+    "project-original-artwork": 60,
+    "CC0-1.0-verified-source": 30,
+    "owner-provided-Google-Flow-video": 3,
+    "project-original-vector-art": 56,
+    "project-original-pixel-art": 9,
+    "project-imagegen-production": 34
+  },
+  "pendingKinds": {
+    "image": 3282,
+    "audio": 73,
+    "video": 1,
+    "vector": 39
+  },
+  "pendingRows": 3395,
+  "pendingBlobGroups": 1943,
+  "exactBlobCandidates": {
+    "groups": 12,
+    "rows": 12
+  },
+  "conflictingLabelGroups": 0,
+  "productionManifestCandidates": {
+    "records": 16,
+    "sourceInCatalog": 16,
+    "runtimeInCatalog": 16
+  },
+  "sourceRecords": [
+    {
+      "id": "oga-farming-crops-16",
+      "license": "CC0-1.0",
+      "status": "shortlisted",
+      "rawPresent": false,
+      "runtimePresent": false,
+      "redistribution": "CC0"
+    },
+    {
+      "id": "kenney-tiny-town",
+      "license": "CC0-1.0",
+      "status": "reviewed",
+      "rawPresent": true,
+      "runtimePresent": false,
+      "redistribution": "CC0"
+    },
+    {
+      "id": "kenney-rpg-urban-pack",
+      "license": "CC0-1.0",
+      "status": "reviewed",
+      "rawPresent": true,
+      "runtimePresent": false,
+      "redistribution": "CC0"
+    },
+    {
+      "id": "kenney-pixel-ui",
+      "license": "CC0-1.0",
+      "status": "shortlisted",
+      "rawPresent": false,
+      "runtimePresent": false,
+      "redistribution": "CC0"
+    },
+    {
+      "id": "kenney-interface-sounds",
+      "license": "CC0-1.0",
+      "status": "shortlisted",
+      "rawPresent": false,
+      "runtimePresent": false,
+      "redistribution": "CC0"
+    },
+    {
+      "id": "reodesuxz-farm-16",
+      "license": "custom-free-commercial",
+      "status": "external-download-required",
+      "rawPresent": false,
+      "runtimePresent": false,
+      "redistribution": "commercial-no-standalone-redistribution"
+    },
+    {
+      "id": "reodesuxz-town-16",
+      "license": "custom-free-commercial",
+      "status": "external-download-required",
+      "rawPresent": false,
+      "runtimePresent": false,
+      "redistribution": "commercial-no-standalone-redistribution"
+    },
+    {
+      "id": "reodesuxz-cozy-house",
+      "license": "custom-free-commercial",
+      "status": "external-download-required",
+      "rawPresent": false,
+      "runtimePresent": false,
+      "redistribution": "commercial-no-standalone-redistribution"
+    }
+  ],
+  "rightsApprovedByThisReport": 0
+}

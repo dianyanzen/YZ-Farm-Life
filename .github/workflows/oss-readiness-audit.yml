@@ -1,0 +1,36 @@
+name: OSS readiness — isolated audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Origin policy
+        run: node --test tests/server7-origin-policy.mjs
+      - name: Provenance policy
+        if: always()
+        run: node --test tests/asset-provenance-audit.mjs
+      - name: Catalog evidence and tracked tree
+        if: always()
+        run: node scripts/game-assets/audit-asset-provenance.mjs --check --verify-tree
+  npm-advisories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Audit locked dependencies without installing or running package scripts
+        run: npm audit --package-lock-only --ignore-scripts --audit-level=high --registry=https://registry.npmjs.org/
