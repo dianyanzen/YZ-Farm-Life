@@ -6,6 +6,7 @@ import {existsSync,readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,openS
 import {resolve,relative,isAbsolute,sep,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {randomUUID,createHash} from 'node:crypto';
+import {expectedMotionSlots} from '../game-assets/motion-frame-contract.mjs';
 
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const ref='refs/heads/qa-evidence';
@@ -46,6 +47,77 @@ function safeReport(profile,raw,sha){
  }
  return null;
 }
+// Detailed diagnostics expose only registered public identifiers, known rules and numeric fields.
+const reasonCodes=new Map([
+ ['visible body height outside pilot bounds','HEIGHT_OUTSIDE_BOUNDS'],
+ ['body touches canvas edge','CANVAS_EDGE'],
+ ['body bounds do not align to fixed foot anchor','ANCHOR_MISMATCH'],
+ ['canvas dimensions or RGBA length mismatch','DIMENSION_MISMATCH'],
+ ['empty visible body','EMPTY_BODY'],
+ ['master/runtime RGBA mismatch','MASTER_RUNTIME_MISMATCH'],
+ ['Stored measurement drift','MEASUREMENT_DRIFT'],
+ ['Source bytes mismatch','SOURCE_BYTES_MISMATCH'],
+ ['Normalized bytes mismatch','NORMALIZED_BYTES_MISMATCH'],
+ ['Missing or ambiguous candidate record','CANDIDATE_RECORD_MISSING'],
+ ['Source metadata mismatch','SOURCE_METADATA_MISMATCH']
+]);
+const atomicRules=new Set(['source-rectangle-crop','packed-texture-loader','frame-selection-review','explicit-crop-review','css-position-review','css-sheet-scaling-review']);
+const list=v=>Array.isArray(v)?v:[];
+const count=v=>Array.isArray(v)?v.length:null;
+function projectDiagnostics(raw,slots,registered,tracked,placementKeys){
+ const result={};
+ const reason=v=>reasonCodes.get(v)??'OTHER_LOCAL_DETAIL';
+ const motionId=v=>typeof v==='string'&&slots.has(v);
+ const publicPath=v=>typeof v==='string'&&tracked.has(v)&&/^(src\/(?:app\/game|lib\/game)\/|public\/game\/)/.test(v);
+ const location=r=>publicPath(r?.path)&&Number.isSafeInteger(r.line)&&r.line>0&&r.line<=1000000?{path:r.path,line:r.line}:null;
+ const a=raw.stored;
+ if(a&&Array.isArray(a.results)){
+  result.storedMotion={expected:n(a.expected),technicalPass:n(a.technicalPass),blocked:n(a.blocked),productionApproved:n(a.productionApproved),blockedFrames:a.results.filter(r=>motionId(r?.assetId)&&r.status==='BLOCKED').map(r=>({assetId:r.assetId,visibleHeight:n(r.visibleHeight),reasons:[...new Set(list(r.errors).map(reason))]}))};
+ }
+ const m=raw.runtime;
+ if(m&&Array.isArray(m.missing)&&Array.isArray(m.invalid)&&Array.isArray(m.valid)&&Array.isArray(m.pixelDuplicates)){
+  result.runtimeMotion={expected:n(m.expected),valid:m.valid.length,missing:m.missing.length,invalid:m.invalid.length,pixelDuplicates:m.pixelDuplicates.length,
+   missingSlots:m.missing.filter(r=>motionId(r?.assetId)).map(r=>({assetId:r.assetId,runtimeMissing:b(r.runtimeMissing),sourceMissing:b(r.sourceMissing)})),
+   invalidSlots:m.invalid.filter(r=>motionId(r?.assetId)).map(r=>({assetId:r.assetId,reason:reason(r.error)})),
+   duplicateSlots:m.pixelDuplicates.filter(r=>motionId(r?.assetId)&&motionId(r.duplicateOf)).map(r=>({assetId:r.assetId,duplicateOf:r.duplicateOf}))};
+ }
+ const f=raw.fidelity;
+ if(f&&Array.isArray(f.results)){
+  result.fidelity={registered:n(f.registered),pending:n(f.pending),pendingAssets:f.results.filter(r=>registered.has(r?.assetId)&&r.status!=='FIDELITY_RECORDED').map(r=>({assetId:r.assetId,status:r.status==='FIDELITY_UNVERIFIED'?'FIDELITY_UNVERIFIED':'OTHER_NOT_RECORDED'}))};
+ }
+ const t=raw.atomic;
+ if(t&&Array.isArray(t.findings)){
+  result.atomic={scanned:n(t.scannedGameSourceFiles),legacyFindings:n(t.detectedLegacyUsage),packedMedia:count(t.knownPackedMediaPresent),repeatedGroups:count(t.repeatedLiteralPlacementKeys),manifestErrors:count(t.manifestErrors),parseErrors:count(t.parseErrors),registered:n(t.registeredAtomicAssets),
+   findings:t.findings.flatMap(r=>{const loc=location(r);return loc&&atomicRules.has(r.rule)?[{...loc,rule:r.rule}]:[]}),
+   packedPaths:list(t.knownPackedMediaPresent).filter(publicPath),
+   repeatedPlacements:list(t.repeatedLiteralPlacementKeys).filter(r=>placementKeys.has(r?.asset)).map(r=>({asset:r.asset,count:n(r.count),hits:list(r.hits).map(location).filter(Boolean)}))};
+ }
+ return result;
+}
+function readDiagnostics(detail,sha){
+ // The checkout has already been checked clean and unchanged. Exact public allowlists
+ // are derived from the committed contract and catalog, not arbitrary stdout text.
+ const slots=new Set(expectedMotionSlots().map(r=>r.assetId));
+ const registered=new Set();
+ const readCatalog=name=>JSON.parse(readFileSync(join(root,'game-assets/catalog',name),'utf8'));
+ const registry=readCatalog('atomic-assets.json');
+ for(const row of list(registry.assets))if(typeof row.assetId==='string')registered.add(row.assetId);
+ for(const name of list(registry.imports)){
+  if(typeof name!=='string'||!/^[a-z0-9-]+\.json$/.test(name)||name==='atomic-assets.json')continue;
+  for(const row of list(readCatalog(name).assets))if(typeof row.assetId==='string')registered.add(row.assetId);
+ }
+ const tracked=new Set(git(['ls-tree','-r','--name-only',sha,'src/lib/game','src/app/game','public/game']).split(/\r?\n/));
+ const placementKeys=new Set();
+ for(const path of tracked)if(/^src\/(?:lib|app)\/game\/.*\.[jt]sx?$/.test(path)){
+  const source=readFileSync(join(root,path),'utf8');
+  for(const m of source.matchAll(/\basset\s*:\s*["']([a-zA-Z0-9_-]+)["']/g))placementKeys.add(m[1]);
+ }
+ const raw={};
+ for(const [key,name] of [['stored','stored-motion'],['runtime','runtime-motion'],['fidelity','fidelity'],['atomic','atomic']]){
+  try{const buffer=readFileSync(join(detail,name+'.stdout.txt'));if(buffer.length<=8*1024*1024)raw[key]=JSON.parse(buffer.toString('utf8'))}catch{/* Missing/non-JSON detail stays local. */}
+ }
+ return projectDiagnostics(raw,slots,registered,tracked,placementKeys);
+}
 function selfTest(){
  const sha='a'.repeat(40),secret='DO_NOT_PUBLISH_SECRET';
  const r=safeReport('psl02',{revision:sha,clean:true,status:'FAIL',secret,results:[{device:'desktop',status:'FAIL',stage:'motion',error:secret,loaded:{label:secret},audit:{plots:48,private:secret}},{device:'mobile',status:'PASS',outboundRequests:0}]},sha);
@@ -54,6 +126,9 @@ function selfTest(){
  const a=safeReport('a01-integration',{sha,status:'BLOCKED',results:[{name:'atomic',status:'FAIL',exitCode:1,error:secret},{name:secret,status:'PASS'}]},sha);
  assert.equal(a.results.length,10);assert.equal(a.results.find(x=>x.name==='atomic').exitCode,1);assert.ok(!JSON.stringify(a).includes(secret));
  assert.equal(safeReport('a01-integration',{sha:secret},sha),null);
+ const id='motion:A01/basic/down/frame-00',path='src/lib/game/draw-world.ts';
+ const d=projectDiagnostics({stored:{expected:84,blocked:1,results:[{assetId:id,status:'BLOCKED',visibleHeight:27,errors:['visible body height outside pilot bounds',secret]},{assetId:secret,status:'BLOCKED'}]},runtime:{expected:144,missing:[{assetId:id,runtimeMissing:true,sourceMissing:true}],invalid:[],valid:[],pixelDuplicates:[]},fidelity:{registered:1,pending:1,results:[{assetId:'public-id',status:'FIDELITY_UNVERIFIED'}]},atomic:{findings:[{path,line:89,rule:'source-rectangle-crop',excerpt:secret},{path:secret,line:1,rule:'source-rectangle-crop'}],knownPackedMediaPresent:[secret],repeatedLiteralPlacementKeys:[{asset:'tree',count:2,hits:[{path,line:10}]}]}},new Set([id]),new Set(['public-id']),new Set([path]),new Set(['tree']));
+ assert.equal(d.storedMotion.blockedFrames.length,1);assert.equal(d.storedMotion.blockedFrames[0].reasons[0],'HEIGHT_OUTSIDE_BOUNDS');assert.equal(d.runtimeMotion.missingSlots.length,1);assert.equal(d.atomic.findings.length,1);assert.equal(d.atomic.packedPaths.length,0);assert.equal(d.fidelity.pendingAssets.length,1);assert.ok(!JSON.stringify(d).includes(secret));
  console.log('Evidence projection self-test PASS');
 }
 function git(args,{index,input,allowFail=false}={}){
@@ -145,6 +220,7 @@ function main(){
  let raw=null;
  if(config.report){try{raw=JSON.parse(readFileSync(join(detail,config.report),'utf8'))}catch{}}
  const details=safeReport(profile,raw,sha);
+ if(profile==='a01-integration'&&details&&sameRevision&&cleanAfter&&details.clean===true){try{details.diagnostics=readDiagnostics(detail,sha)}catch{details.diagnosticsUnavailable=true}}
  const reportPass=profile==='psl02'?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'):
   profile==='a01-integration'?details?.status==='SCOPED_TECHNICAL_QA_PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'):true;
  const passed=child?.status===0&&!child.error&&sameRevision&&cleanAfter&&reportPass;
