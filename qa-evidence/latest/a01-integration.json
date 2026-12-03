@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "profile": "a01-integration",
+  "testedSha": "a5ef739bb377ed987e0064019d8548d7bb910f39",
+  "startedAt": "2026-12-03T03:47:28.326Z",
+  "finishedAt": "2026-12-03T03:47:39.387Z",
+  "runPath": "qa-evidence/a01-integration/2026-12-03/2026-12-03T03-47-28-326Z-a5ef739bb377-1d3f763a",
+  "status": "FAIL",
+  "exitCode": 1,
+  "runnerFailure": null,
+  "cleanBefore": true,
+  "cleanAfter": true,
+  "sameRevision": true,
+  "visualApproval": "NOT_GRANTED",
+  "releaseApproval": "NOT_GRANTED",
+  "details": {
+    "status": "BLOCKED",
+    "clean": true,
+    "results": [
+      {
+        "name": "asset-index",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "name": "category-index",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "name": "reconcile",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "name": "pipeline",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "name": "stored-motion",
+        "status": "FAIL",
+        "exitCode": 1
+      },
+      {
+        "name": "runtime-motion",
+        "status": "FAIL",
+        "exitCode": 1
+      },
+      {
+        "name": "fidelity",
+        "status": "FAIL",
+        "exitCode": 1
+      },
+      {
+        "name": "atomic",
+        "status": "FAIL",
+        "exitCode": 1
+      },
+      {
+        "name": "studio-logic",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "name": "pasirluyu-core-syntax",
+        "status": "PASS",
+        "exitCode": null
+      }
+    ],
+    "visual_qa": "NOT_RUN",
+    "release_approval": "NOT_GRANTED"
+  },
+  "screenshots": [],
+  "rawLogs": "LOCAL_ONLY"
+}
