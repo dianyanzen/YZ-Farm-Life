@@ -5,15 +5,19 @@ import {spawnSync} from 'node:child_process';
 import {existsSync,mkdirSync,readFileSync,realpathSync,writeFileSync} from 'node:fs';
 import {join,resolve,relative,isAbsolute,sep,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {createHash} from 'node:crypto';
 
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const owner='dianyanzen',repo='YZ-Farm-Life',canonical=owner+'/'+repo;
 const keep=new Set(['main','qa-evidence']);
 const expectedOrigin=/^(https:\/\/github\.com\/dianyanzen\/YZ-Farm-Life(?:\.git)?|git@github\.com:dianyanzen\/YZ-Farm-Life(?:\.git)?|ssh:\/\/git@github\.com\/dianyanzen\/YZ-Farm-Life(?:\.git)?)$/i;
-function run(args,allowed=[0]){
- const r=spawnSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024,windowsHide:true,timeout:900000});
- if(r.error||!allowed.includes(r.status))throw Error('Git command failed: '+args[0]+' (exit '+r.status+')');
+function run(args,allowed=[0],cwd=root,timeout=900000){
+ const r=spawnSync('git',args,{cwd,encoding:'utf8',maxBuffer:64*1024*1024,windowsHide:true,timeout});
+ if(r.error||!allowed.includes(r.status)){
+  // Raw diagnostics stay in the runner's LOCAL_ONLY stderr log.
+  if(r.stderr)console.error(r.stderr.trimEnd());
+  if(r.error)console.error(String(r.error.message));
+  throw Error('Git command failed: '+args[0]+' (exit '+r.status+')');
+ }
  return r;
 }
 const git=(...args)=>run(args).stdout.trim();
@@ -57,7 +61,7 @@ assert.ok(active==='codex/issue10-remediation-20261202'||active==='main','Unexpe
 const requested=resolve(process.argv[2]),out=join(realpathSync(dirname(requested)),requested.split(sep).at(-1)),rel=relative(root,out);
 assert.ok(rel==='..'||rel.startsWith('..'+sep)||isAbsolute(rel),'Output must be external');
 assert.ok(!existsSync(out),'New external output directory required');mkdirSync(out);
-const report={revision,status:'FAIL',stage:'snapshot',clean:true,initialBranches:0,finalBranches:0,retired:0,mainRedundant:0,pendingMain:0,unique:0,retained:0,archiveVerified:false,defaultMain:true};
+const report={revision,status:'FAIL',stage:'snapshot',clean:true,initialBranches:0,finalBranches:0,retired:0,mainRedundant:0,pendingMain:0,unique:0,retained:0,archiveVerified:false,archiveMethod:null,archiveStep:null,defaultMain:true};
 async function apiPages(path){
  const all=[];
  for(let page=1;page<=20;page++){
@@ -69,7 +73,7 @@ async function apiPages(path){
  throw Error('Metadata pagination limit reached');
 }
 try{
- const initial=parseHeads(git('ls-remote','--heads','origin'));report.initialBranches=initial.size;
+ const initial=parseHeads(git('ls-remote','--heads','origin'));report.initialBranches=initial.size;report.finalBranches=initial.size;
  assert.equal(initial.get(active),revision,'Active source differs from remote');
  // Fetch remote-tracking refs only. No local source branch is reset or overwritten.
  run(['fetch','--prune','--no-tags','origin','+refs/heads/*:refs/remotes/origin/*']);
@@ -100,18 +104,38 @@ try{
  const retirement=rows.filter(r=>r.classification==='REDUNDANT_MAIN');
  report.mainRedundant=retirement.length;report.pendingMain=rows.filter(r=>r.classification==='PENDING_MAIN_MERGE').length;
  report.unique=rows.filter(r=>r.classification==='UNIQUE_REVIEW_REQUIRED').length;report.retained=rows.length-retirement.length;
- // Local archive contains exact source refs, including unique historical work. Never upload it.
- report.stage='archive';
- const bundle=join(out,'remote-heads.bundle'),refs=rows.map(r=>'refs/remotes/origin/'+r.name);
- run(['bundle','create',bundle,...refs]);run(['bundle','verify',bundle]);
- const archived=new Map(git('bundle','list-heads',bundle).split(/\r?\n/).map(line=>{const [sha,ref]=line.split(/\s+/);return [ref,sha]}));
- assert.ok(rows.every(r=>archived.get('refs/remotes/origin/'+r.name)===r.sha),'Archive missing exact ref');
- report.archiveVerified=true;
+ // Persist inventory even on an archive failure. No names, refs or private backup
+ // bytes are published to the public evidence branch.
  writeFileSync(join(out,'BRANCH-INVENTORY.local.json'),JSON.stringify({main,candidate,rows},null,2)+'\n',{flag:'wx'});
+ report.stage='archive';report.archiveMethod='LOCAL_BARE_MIRROR';
+ // A self-contained local mirror copies Git object files instead of invoking
+ // pack-objects for a single large bundle. No hardlinks, no shared alternates.
+ const archive=join(out,'remote-heads.git');
+ report.archiveStep='clone';
+ run(['clone','--mirror','--local','--no-hardlinks','--',root,archive],[0],root,1800000);
+ const backup=(...args)=>run(args,[0],archive,1800000).stdout.trim();
+ report.archiveStep='isolation';
+ assert.equal(backup('rev-parse','--is-bare-repository'),'true');
+ assert.equal(backup('rev-parse','--is-shallow-repository'),'false');
+ assert.ok(!existsSync(join(archive,'objects','info','alternates')),'Archive has external object dependency');
+ assert.ok(!process.env.GIT_ALTERNATE_OBJECT_DIRECTORIES,'External Git alternate environment not allowed');
+ assert.ok(!process.env.GIT_OBJECT_DIRECTORY,'External Git object environment not allowed');
+ // Remove remote config, not remote-tracking refs: git remote remove would delete refs.
+ backup('config','--local','--remove-section','remote.origin');
+ assert.equal(backup('remote'),'','Archive must have no remote');
+ report.archiveStep='verify-refs';
+ const archived=new Map(backup('for-each-ref','--format=%(objectname) %(refname)','refs/remotes/origin/').split(/\r?\n/).filter(Boolean).map(line=>{const [sha,ref]=line.split(' ');return [ref,sha]}));
+ assert.ok(rows.every(r=>archived.get('refs/remotes/origin/'+r.name)===r.sha),'Archive missing exact ref');
+ report.archiveStep='fsck';
+ backup('fsck','--full','--no-reflogs','--no-dangling');
+ report.archiveVerified=true;report.archiveStep='complete';
  report.stage='retire';
  // Lease guards are used for deletions only, never for rewriting a branch. Atomic push prevents partial deletion.
  if(retirement.length){
   assert.equal(sorted(parseHeads(git('ls-remote','--heads','origin'))),sorted(initial),'Remote changed before retirement');
+  const currentMeta=await apiPages('branches');
+  assert.equal(sorted(new Map(currentMeta.map(b=>[b.name,b.commit.sha]))),sorted(initial),'REST inventory changed before retirement');
+  assert.ok(retirement.every(r=>!currentMeta.some(b=>b.name===r.name&&b.protected)),'Branch became protected');
   const currentPRs=await apiPages('pulls?state=open');
   const currentNames=new Set(currentPRs.flatMap(p=>[p.head?.repo?.full_name===canonical?p.head.ref:null,p.base?.repo?.full_name===canonical?p.base.ref:null]).filter(Boolean));
   assert.ok(retirement.every(r=>!currentNames.has(r.name)&&r.name!==active&&!keep.has(r.name)&&ancestor(r.sha,main)),'Branch became active');
