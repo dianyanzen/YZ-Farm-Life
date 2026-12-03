@@ -85,7 +85,9 @@ let browser,server;
 try{
  const html=git('show',source+':'+lab).toString('utf8');
  assert.equal(git('rev-parse',source+':'+lab).toString().trim(),git('rev-parse','HEAD:'+lab).toString().trim(),'Lab source changed since native PASS');
- const frameDir=realpathSync(join(parent,run,'detail'));
+ const frameParent=[parent,dirname(parent)].find(p=>existsSync(join(p,run,'detail','manifest.json')));
+ assert.ok(frameParent,'Recovered calibration folder not found');
+ const frameDir=realpathSync(join(frameParent,run,'detail'));
  const mfBytes=readFileSync(join(frameDir,'manifest.json'));assert.equal(sha256(mfBytes),manifestHash);
  const mf=JSON.parse(mfBytes.toString('utf8'));
  const expected=new Set(Object.entries({idle_9:8,walking:12,running:12}).flatMap(([clip,count])=>['front','back','left','right'].flatMap(dir=>Array.from({length:count},(_,i)=>'camera-25/A01-'+clip+'-'+dir+'-'+String(i).padStart(2,'0')+'.png'))));
