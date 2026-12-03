@@ -1,124 +1,104 @@
-# YZ Farm Life — Visual Identity & Asset Design Bible v1.0
+# YZ Farm Life visual identity and asset design bible
 
-> **ATURAN MUTLAK TERBARU — 24 November 2026:** Semua aset game termasuk setiap frame animasi, setiap ekspresi NPC, tile, furnitur, bangunan, dan efek **wajib berupa file individual milik satu entitas**, tanpa spritesheet, atlas, sumber gambar gabungan, teknik cutting/cropping dari sheet, atau penggunaan file bersama lintas entitas/instance. Tidak boleh mengemas ulang ke atlas pada runtime. Baca [Atomic Assets & Yanzen Scale Standard](./ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md) dan skill [yz-farm-atomic-assets](../../.agents/skills/yz-farm-atomic-assets/SKILL.md). Kunci skala tubuh dan titik kaki Yanzen di semua animasi. Instruksi historis dalam dokumen ini yang menyarankan atlas, sheet, shared asset, atau cutting **tidak berlaku lagi**. Aset lama dimigrasikan bertahap dan tidak boleh dihapus sebelum QA/rollback.
+Original design decision: 23 November 2026. Updated visual direction: 3 December 2026. This standard covers the game, including buildings, interiors, markets, terrain, farming, waterways, NPC world sprites, furniture, props, in-world UI, effects and expansion. The separate agricultural administration application is outside scope.
 
+The individual-asset requirement of 24 November remains binding: one file per entity/instance, variant, frame and expression, including masters and runtime. No spritesheets, atlases, combined-source cutting, shared files across owners or runtime packing. Lock Yanzen's body scale and foot contact. Retain legacy artwork until dependency review, replacement QA and rollback are complete. See [Atomic Assets & Yanzen Scale Standard](ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md) and [yz-farm-atomic-assets](../../.agents/skills/yz-farm-atomic-assets/SKILL.md).
 
-**Status:** keputusan arah desain pemilik proyek, 23 November 2026. **Cakupan:** semua aset game (bangunan, interior, pasar, terrain, pertanian, perairan, NPC world sprites, furnitur, props, UI in-world, efek, dan ekspansi). Tidak berlaku bagi aplikasi E-Farmer administrasi pertanian di repo yang sama.
+## 1. Visual identity
 
-## 0. Identitas yang wajib dipertahankan
+YZ Farm Life evokes the warmth of Bandung's Sundanese village life through original, high-resolution stylized artwork. Detail is selective; places and activities must be recognizable on a phone screen.
 
-**YZ Farm Life adalah dunia farming-life Bandung yang hangat, hidup, sedikit nostalgik, bersahabat, dan konsisten. Detailnya kaya tetapi selektif, sehingga tempat dan aktivitas mudah dibaca pada layar ponsel.**
+The latest direction is adult chibi characters and compact miniature buildings, furniture, vegetation and animals. Harvest Moon informs the experience and readability, not asset copying. Preserve approved dialogue portraits independently from the in-game sprite redesign. Calibrate the new character and representative environment in the existing lab before mass production. See ART_DIRECTION.md and WORLD_SCALE_AND_PROPORTION_STANDARD.md. This is a design target, not a new runtime scale contract.
 
-- **Jelas sebelum ramai.** Pemain harus mengenali pintu, jalur, objek aktif, toko, sungai, dan NPC tanpa menebak fungsi dari ornamen.
-- **Satu dunia, banyak karakter.** Rumah, gudang, warung, toko, sawah, pasar, dan sungai punya identitas masing-masing; tetap memakai perspektif, ketebalan detail, material, bayangan, dan palet keluarga yang selaras.
-- **Fungsi membentuk arsitektur.** Gudang berisi area kerja dan jalur angkut; toko serbaguna punya frontage jual-beli dan penyimpanan; warung punya area pelayanan dan duduk; rumah punya ruang tinggal dan ambang pintu yang masuk akal.
-- **Ruang kosong disengaja.** Hindari mengisi setiap petak dengan tanaman, dekorasi, perabot, papan, peti, atau efek hanya karena tersedia ruang.
-- **Identitas lokal tanpa menjadi karikatur.** Referensi Bandung/Jawa Barat: genteng, teritisan untuk hujan, drainase, pagar, teras, tanaman pekarangan, jalan kampung, pasar. Gunakan variasi masuk akal alih-alih menempel semua simbol budaya di setiap objek.
-- **Aset terbaik bukan yang paling baru atau paling besar resolusinya.** Aset lama boleh tetap dipakai kalau lebih sesuai, lebih mudah dibaca, dan lebih alami di dunia.
+- Give doors, paths, active objects, shops, water and NPCs clear silhouettes.
+- Give each house, shed, warung, shop, field and market a distinct identity within one perspective, detail, material, shadow and palette family.
+- Let function determine architecture: working space and transport access in sheds, storefront and storage in shops, service and seating in warung, plausible rooms and thresholds in homes.
+- Leave intentional negative space. Do not fill every tile with props, furniture or effects.
+- Draw on Bandung and West Java roof tiles, rain eaves, drainage, fences, terraces, yard plants, kampung lanes and markets without attaching every cultural symbol to every object.
+- Keep existing art that already meets the standard; newness and resolution alone do not establish quality.
 
-### 1. Bahasa visual yang dianjurkan
-| Dimensi | Aturan produksi |
+## 2. Visual language
+
+| Dimension | Standard |
 |---|---|
-| Media | Detailed HD pixel art / pixel-inspired game art yang *konsisten secara kolektif*, bukan gambar realistik bercampur sprite kecil. |
-| Perspektif | Ikuti world camera dan grid game; exterior 3/4 serta interior top-down/3/4 yang kompatibel. Jangan mengganti vanishing angle antarbangunan sembarangan. |
-| Palet | Dominan warna bumi hangat, kayu, krem tanah, hijau dedaunan, genteng terakota, air teal/biru yang tertahan. Warna cerah dipakai sebagai aksen cerita, interaksi, dan penanda layanan, bukan untuk setiap detail. Nilai warna final ditetapkan lewat visual calibration, bukan asumsi HEX acak. |
-| Material | Bentuk dan respons pencahayaan konsisten untuk kayu, batu, genteng, kaca, air, tanah, tanaman, logam. |
-| Cahaya | Sumber cahaya lingkungan koheren; bayangan kontak bangunan harus menapak. Variasi siang/sore/malam berasal dari sistem lighting yang sama. |
-| Outline | Tingkat detail/outline seragam pada ukuran tampil. Jangan menyatukan sebuah toko ilustratif sangat halus dengan kios primitif tanpa proses stylization bersama. |
-| Kerapatan | Detail terkumpul pada pusat perhatian dan ruang fungsi; koridor, lantai, jalan, tanah terbuka, dan perairan diberi visual rest. Jangan menerapkan angka persentase dekorasi tanpa uji. |
-| Mobilitas | Bentuk, proporsi, pintu, furnitur, dan props mendukung karakter 24×32 px pada grid world 20 px. Ukuran master dan ukuran render dipisahkan. |
-| UI in-world | Tanda toko, pagar, penanda lokasi, petunjuk interaksi mengikuti skala world. Jangan membuat tulisan kecil tak terbaca pada ponsel. |
-| Identitas objek | Visual aktif harus berbeda dari objek dekoratif lewat keterbacaan fungsi dan feedback saat interaksi; tidak perlu semua objek berkilau/berkedip. |
+| Medium | Coherent HD stylized / pixel-inspired game art, not realistic objects mixed indiscriminately with small sprites |
+| Perspective | Shared camera/grid; compatible three-quarter exterior and top-down/three-quarter interior; review 25° orthographic candidate |
+| Palette | Warm earth, wood, cream, foliage green, terracotta and muted teal/blue water; brighter accents serve narrative and interaction; calibrate final values visually |
+| Materials | Consistent form and lighting response for wood, stone, tile, glass, water, soil, vegetation and metal |
+| Lighting | Coherent environmental source, grounded building contact shadows, consistent day/afternoon/night system |
+| Outlines | Consistent detail and stroke weight at display size |
+| Density | Detail at focal and functional areas; restful floors, roads, soil and water; no arbitrary decoration percentage |
+| Mobility | Doors, furniture and props follow common actor scale; legacy 24×32 frame and 20 px grid remain baseline until reviewed migration |
+| In-world UI | Readable signs, fences, markers and interaction cues at actual mobile size |
+| Function | Active objects recognizable through their design and action feedback, without excessive blinking or glow |
 
-### 2. Peraturan detail dan ruang tenang
+Avoid mass filler foliage, repetitive crop patterns without rhythm, rows of purposeless crates or sacks, multiple kiosks merged into one silhouette, excessive neon/saturation, stacked signs, double shadows, clashing materials, baked checkerboards and 48×48 upscales presented as final HD buildings.
 
-**Larangan gaya:** filler foliage massal; pola tanaman berulang tanpa variasi ritme; deretan karung/peti untuk mengisi lantai; empat bentuk kios berbeda digabung dalam satu silhouette; neon/saturasi berlebihan; tanda toko bertumpuk; bayangan ganda; material interior yang saling menabrak; backdrop kotak-kotak/artefak generator tersisa; aset 48×48 upscale sebagai bangunan HD final.
+Aim for a clear silhouette, one focal point per small area and one or two secondary accents where relevant. Give floors, roads and soil breathing room; variation should reflect function. Break crop repetition with plausible soil, weeds and paths. Reserve extra detail for meaningful locations.
 
-**Kualitas yang dicari:** siluet jelas; 1 focal point per area kecil; 1–2 secondary accents bila relevan; zona lantai/aspal/tanah dengan negative space yang cukup; variasi berkaitan dengan fungsi; repetisi pertanian diselingi tanah/gulma/jalur yang memang logis; detail lebih banyak di lokasi spesial daripada setiap rumah warga.
+## 3. Location composition
 
-### 3. Standar komposisi per lokasi
+**Rumah Yanzen.** Modest but recognizable home with terrace, direct farm access, functional furniture and workspace, and a clear relationship to the shed. Avoid a souvenir shop or luxury villa disconnected from the game's economy.
 
-**Rumah Yanzen:** rumah tokoh utama, sederhana namun berkarakter; teras dan akses langsung ke kebun; perabot yang masuk akal; ruang kerja/pengembangan yang dapat dipakai; hubungan visual nyata dengan gudang. Tidak boleh terlihat seperti toko suvenir atau vila mewah yang terlepas dari ekonomi dunia game.
+**Gudang Yanzen.** Practical storage and work area, transport paths, racks and workbench. Organize seeds, tools, irrigation equipment and crops without blocking the actor. Make doors and field access clear.
 
-**Gudang Yanzen:** utilitarian; jalan dorong/angkut, rak dan meja kerja; barang disusun berdasarkan jenis (benih, alat, irigasi, hasil panen); barang bukan dekorasi yang menghalangi karakter. Pintu harus cukup terbaca dan akses ke lahan masuk akal.
+**Ayu General Store.** Larger than a small stall, with categorized products, readable signs and clear frontage. Preserve actual trade functions; artwork does not activate new categories. Ayu's private home is a separate building.
 
-**Ayu General Store:** bangunan perdagangan utama lebih besar dari kios; barang beragam dan tertata dalam kategori, signage terbaca, depan toko tidak penuh; fungsi jual/beli mengikuti runtime yang memang ada (jangan mengklaim kategori baru aktif hanya karena digambar). Rumah pribadi Ayu adalah bangunan lain.
+**Widi Fishing Shop.** Rods, bait, fish containers and river equipment rather than generic seed-stall decoration. Connect naturally to the river and fishing trade.
 
-**Widi Fishing Shop:** ciri khas pancing, umpan, joran, wadah ikan/peralatan sungai; jangan diberi dekorasi generik lapak bibit. Hubungan wajar dengan sungai, pengelola ikan, dan penjualan.
+**Warung Inggit.** A compact place to eat and meet, with simple service frontage and seating. Resident homes vary by occupant, function and economy rather than arbitrary visual changes.
 
-**Warung Inggit:** skala manusiawi, tempat makan/bertemu, frontage dan area servis sederhana. **Rumah warga:** tetap bervariasi menurut penghuni, bukan variasi acak tanpa logika sosial, fungsi atau ekonomi.
+**Pasar, gang, bantaran and kebun.** Separate public routes, primary frontage, supporting kiosks, unloading and NPC positions. Keep doors connected to paths; place terraces, pots, laundry and drainage logically. Water, docks, roads, bridges, fishing gear and bankside plants must guide navigation without hiding fishable water. Farm plots and crop stages should remain legible rather than one dense uniform texture.
 
-**Pasar:** pembagian jalur publik, frontage utama, kios kecil pendukung, zona bongkar, dan titik NPC; hindari gabungan bangunan yang menindih jalan atau mendominasi map. **Gang:** ambang pintu terhubung ke jalur; teras, pot, jemuran, drainase punya letak masuk akal. **Bantaran sungai:** perairan, dermaga, jalan, jembatan, alat memancing, dan tanaman tepian harus mengarahkan pemain, bukan mengaburkan air yang bisa dipancing. **Kebun:** plot yang mudah dibaca, tanaman memiliki fase berbeda, keteraturan beralasan, tidak seluruh tanah diseragamkan menjadi tekstur kotak rapat.
+The 26 November merchant standard (SUNDANESE_COZY_MERCHANT_STANDARD.md) applies to locations, products and interactions. Widi is the shared interaction baseline; Iyan is an independent NPC in front of the stall, Ayu/Widi use frontage and Inggit may serve behind a counter. Preserve distinct voices, transaction logic, canonical NPCs, individual expressions/frames and scale. Require actual runtime QA before release.
 
-## Standar wajib 26 November 2026 — Sundanese Cozy Farming RPG dan pedagang universal
+## 4. Building blueprint
 
-Gunakan `docs/game-dev/SUNDANESE_COZY_MERCHANT_STANDARD.md` sebagai kontrak desain dan penerimaan seluruh lokasi, terutama pasar, NPC pedagang, produk dan dialog. Widi menjadi baseline struktur interaksi pedagang; Iyan harus berdiri di depan lapak sebagai NPC independen. Ayu dan Widi memakai frontage pasar; Inggit boleh melayani dari balik konter sesuai fungsi warung. Komponen dialog, katalog, ekspresi, input dan transaksi memakai standar bersama tanpa menghilangkan suara masing-masing tokoh. Semua aset baru wajib individual, termasuk delapan ekspresi dan seluruh frame; aturan atomic assets, canonical NPC, scale lock dan staging-only tetap lebih tinggi daripada contoh historis. Dilarang menyatakan pekerjaan selesai tanpa bukti QA runtime pada kandidat rilis yang sama.
+Before generating artwork, define one canonical `buildingId` with:
 
-### 4. Kontrak blueprint per bangunan (WAJIB sebelum generate)
+- `purpose`, `ownerId` where applicable, `locationId`, economic/narrative context, style family and materials;
+- `tileFootprint`, `displaySize`, `masterSize`, `pixelDensity`, `perspective`;
+- `foundationAnchor`, `doorThreshold`, `entrySpawn`, `exitSpawn`, `roadConnection`, `frontY`, `contactShadow`;
+- `floorPlan`, walking routes, service positions, `collisionPolygons/tiles`, `hotspots`, `zDepth`;
+- `layers`: ground/base, floor/walls, exterior/body, roof/upper foreground, furniture behind/front, active objects, shadow/lighting and optional weather;
+- `sourceAssetIds`, `runtimeAssetIds`, provenance, dependencies, checksum, fallback, QA status, version and acceptance screenshots.
 
-Satu \`buildingId\` canonical memiliki:
-- \`purpose\`, \`ownerId\` bila ada, \`locationId\`, konteks ekonomi/narasi, style family dan material utama.
-- \`tileFootprint\` (area tanah yang dipakai), \`displaySize\` (ukuran render), \`masterSize\`, \`pixelDensity\`, \`perspective\`.
-- \`foundationAnchor\`, \`doorThreshold\`, \`entrySpawn\`, \`exitSpawn\`, \`roadConnection\`, \`frontY\`, \`contactShadow\`.
-- \`floorPlan\`, koridor berjalan, titik pelayanan NPC, \`collisionPolygons/tiles\`, \`hotspots\`, \`zDepth\`.
-- \`layers\`: ground/base, floor-wall, exterior/body, roof/upper foreground, furniture-behind, furniture-front, active objects, shadows/lighting, optional weather.
-- \`sourceAssetIds\`, \`runtimeAssetIds\`, provenance, dependency references, checksum, fallback, status QA, version, acceptance screenshot set.
+Start with context and land, then tile blockout, entry/access, collision/routes, character-relative proportions, palette, HD masters, individual runtime layers, device/CI tests and approval. Integration and deployment follow current policy. Do not rely on footOffset and repeated coordinate patches as a substitute for a blueprint. Do not cut independent furniture from a composite background.
 
-**Urutan kerja:** fungsi dan konteks → lahan dan peta → blockout tile → pintu dan akses → collision dan jalur → proporsi terhadap karakter → konsep/palet → render HD master → layer dan file runtime individual → QA perangkat/CI → persetujuan → staging game saja; tidak merge ke main.
+## 5. Technical constraints
 
-**Jangan** mengandalkan \`footOffset\` dan patch koordinat berulang sebagai pengganti blueprint; itu alat kompatibilitas sementara. Jangan menghasilkan satu gambar interior lengkap lalu menyebut satu cropping atlas sebagai furniture independen jika alpha background masih terbawa.
+The legacy logical baseline is 20 px world tiles, 24×32 character frame and 640×320 outdoor world; verify actual runtime. Historical 112 px house and 154 px shop dimensions were tested implementations, not universal standards. Store high-resolution masters separately from alpha runtime files and evaluate at phone display size.
 
-### 5. Standar teknis yang mengikuti repo, bukan menggantikannya
-- Runtime sekarang: world tile 20px; karakter 24×32px; outdoor game world 640×320px. Verifikasi bila engine berubah.
-- Ukuran seperti 112px rumah dan 154px toko adalah **implementasi yang sedang diuji**, bukan standar universal.
-- Source/master beresolusi tinggi disimpan terpisah dari runtime individual ber-alpha; resolusi efektif harus diperiksa pada ukuran tampil ponsel, bukan hanya kanvas 1024px.
-- Active props punya sprite alpha terpisah, footprint terukur, hotspot dan depth kaki; pemain tidak boleh menginjak kasur/rak atau tertutup benda secara salah.
-- Pastikan paritas Canvas/Phaser dan responsif mobile. Tidak boleh ada object, subtitle, toast, atau kontrol game menabrak area gameplay.
-- Door-to-path dan elevation/threshold berada di dunia yang sama dengan collision. Semua lorong utama terjangkau dan portal kembali ke posisi benar.
-- Variant siang/malam, toko buka/tutup, cuaca, dan season tidak menciptakan objek berganda atau mengubah save tanpa migrasi.
-- Jangan menambah mekanik hanya dari gambar (rak, peti, atau etalase dekoratif ≠ fitur gameplay selesai).
-- Jangan mengubah aset/kunci identitas NPC canonical, save, quest, game economy, atau aplikasi administrasi E-Farmer hanya karena redesain visual.
+Active props require individual sprites, measured footprints, hotspots and foot-based depth. Players cannot walk through beds or shelves or disappear behind the wrong layer. Maintain Canvas/Phaser parity and responsive UI without clipping controls, subtitles or toasts. Door thresholds, elevation, routes and collision share a coordinate system. All primary corridors and return portals must be reachable and correct.
 
-### 6. Kriteria penerimaan
-**Hard fail (tidak boleh merge):** pintu terhalang; koridor putus; player tertahan/stuck; objek aktif tak bisa dijangkau; collision tidak sesuai benda; clipping parah; PNG checkerboard terbakar; asset path 404; native image ratio terdistorsi; game/save regress; produk/nama NPC tertukar; material utama tidak terbaca pada ukuran mobile.
+Day/night, shop opening, weather and seasons must not duplicate objects or mutate saves without a migration. Decorative shelves, chests or displays do not establish mechanics. Preserve canonical NPC keys, saves, quests, economy and the separate agricultural project.
 
-**Review desainer (butuh persetujuan pemilik):** satu tempat terlihat terlalu ramai; style berbeda dari tetangga; bangunan terlalu megah untuk fungsi/lore; palet tidak serasi; tanaman repetitif; penempatan props terasa artifisial; ukuran rumah tak masuk akal terhadap karakter dan peta.
+## 6. Acceptance
 
-**Minimum evidence:** before/after pada zoom game, siang dan sore/malam, exterior+interior, desktop dan ponsel, posisi karakter di pintu dan samping furnitur, interaksi, tabel benturan serta hasil tes.
+Hard failures: blocked entrances, disconnected corridors, stuck players, inaccessible active objects, incorrect collision, severe clipping, baked checkerboards, missing asset paths, distorted native ratios, save/game regressions, swapped product/NPC identities or unreadable materials on mobile. These block runtime admission under current policy.
 
-### 7. Aturan aset dari A sampai Z
-- **A — Audit** seluruh aset dan pemakaiannya aktual.
-- **B — Blueprint** bangunan/lokasi sebelum gambar.
-- **C — Canonical identity** pemilik, bangunan, NPC, produk.
-- **D — Density** dan ruang visual tenang.
-- **E — Exterior** berproporsi dan fungsional.
-- **F — Footprint** area tanah sesuai visual.
-- **G — Grounding** pondasi, bayangan, kontak tanah.
-- **H — Hotspot** interaksi tepat pada benda.
-- **I — Interior** modular, tidak bisa diinjak.
-- **J — Jalan** terhubung ke threshold pintu.
-- **K — Konteks** Bandung, pekerjaan, dan kehidupan dunia.
-- **L — Layering** serta foreground dan urutan kedalaman.
-- **M — Material** konsisten.
-- **N — NPC** akses, quest, identitas dan jadwal tidak rusak.
-- **O — Occlusion** avatar tidak menghilang salah lapisan.
-- **P — Palette & perspective** bersama.
-- **Q — Quality gate** bukti gambar dan tes.
-- **R — Retensi** aset bagus untuk pemilik yang sama; dilarang sharing antar-entitas atau instance.
-- **S — Scale** relatif karakter, grid, tetangga.
-- **T — Terrain** cocok dengan gedung, jalur dan musim.
-- **U — Usability** terbaca di mobile.
-- **V — Variants** siang/malam, buka/tutup, cuaca.
-- **W — World cohesion** tidak terasa kolase generator.
-- **X — Cross-renderer** Canvas dan Phaser serupa.
-- **Y — YZ signature** hangat, pertanian, lokal, tidak berisik.
-- **Z — Zero orphan**: tidak ada referensi rusak, file terganti tanpa audit, atau data lama terhapus sembarangan.
+Owner review: excessive clutter, incompatible neighboring styles, buildings too grand for their function, clashing palette, repetitive vegetation, artificial prop placement or incoherent scale. Provide before/after at actual game zoom, exterior/interior, day and evening/night, desktop/mobile, character at doors and furniture, interaction and collision evidence, and test outcomes.
 
-### 8. Prioritas aturan dan tautan kerja
-1. Dokumen ini: visi visual lintas kategori dan prinsip penerimaan.
-2. \`docs/game-dev/ASSET_REDESIGN_LIFECYCLE.md\`: tindakan terhadap aset lama, deduplikasi, penggantian dan penghapusan.
-3. \`docs/game-dev/ASSET_VISUAL_AUDIT_20261123.md\`: observasi baseline dari screenshot 23 Nov; bukan kontrak yang abadi.
-4. \`docs/game-dev/HD_ASSET_STANDARD.md\`: spesifikasi HD runtime saat ini; jika angkanya konflik dengan blueprint baru, lakukan migrasi yang diuji dan revisi dokumen, bukan improvisasi.
-5. \`AGENTS.md\` + \`.agents/skills/yz-farm-art-director/SKILL.md\`: kewajiban agen untuk semua pekerjaan aset.
+## 7. Design checklist
 
-Perubahan konsep, palet final, dan penghapusan luas memerlukan persetujuan pemilik setelah meninjau contoh nyata dalam game. Setiap desain baru boleh menambah aset perpustakaan, tetapi **tidak otomatis menjadi runtime**.
+| Area | Requirement |
+|---|---|
+| Audit and blueprint | Actual use, location/function, dependencies and access before drawing |
+| Identity and context | Canonical owner, building, NPC, products and Bandung/Sundanese context |
+| Density and exterior | Purposeful composition and proportional functional buildings |
+| Footprint and grounding | Matching ground occupation, foundation and contact shadow |
+| Hotspots, interiors and routes | Correct interactions, modular nonwalkable furniture, connected doors |
+| Layering and occlusion | Correct actor depth and foreground |
+| Materials and palette | Shared lighting, perspective and visual family |
+| NPC and quests | Preserve routes, schedules, identity and quest behavior |
+| Quality and retention | Visual/test evidence, preserve good art for the same owner, no cross-owner sharing |
+| Scale and terrain | Common actor/grid/neighbor scale, paths and seasonal context |
+| Usability and variants | Mobile readability, opening states, weather, day/night |
+| World coherence | Consistent original art, Canvas/Phaser parity, warm local identity |
+| References | No orphaned paths, unreviewed replacements or destructive deletion |
+
+## 8. Related contracts and approval
+
+Use ASSET_REDESIGN_LIFECYCLE.md for retention/replacement/removal, ASSET_VISUAL_AUDIT_20261123.md as historical visual evidence, and AGENTS.md plus yz-farm-art-director for execution. The earlier HD_ASSET_STANDARD.md reference may exist only in historical branches; verify before using it. Resolve conflicts through tested migration and documented policy updates rather than improvisation.
+
+The owner approves fundamental concepts, final palette and major removal after reviewing actual in-game examples. Library candidates are not automatically admitted to runtime.
