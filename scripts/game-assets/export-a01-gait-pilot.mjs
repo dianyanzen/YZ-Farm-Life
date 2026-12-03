@@ -32,7 +32,9 @@ if(process.argv[2]==='--self-test'){
  const folder=await realpath(process.env.YZ_A01_HD_FOLDER||join(root,'game-assets/candidates/characters/A01-v2/hd-2d/20261202'));
  const manifestBytes=await readFile(join(folder,'manifest.json')),m=JSON.parse(manifestBytes);
  const hd=sha256(manifestBytes)==='304fe2850858a708206de846f700fe3f842b3efd0269919dcede1e03329254e2';
- assert.ok(hd||blob(manifestBytes)==='282ddc2d351d7ec4f49220a936da81be9f9e3592','Unknown source manifest');
+ const legacyBlob='282ddc2d351d7ec4f49220a936da81be9f9e3592';
+ // Windows Git may materialize tracked JSON with CRLF; canonical LF bytes must still match the pinned blob.
+ assert.ok(hd||blob(manifestBytes)===legacyBlob||blob(Buffer.from(manifestBytes.toString('utf8').replace(/\r\n/g,'\n')))===legacyBlob,'Unknown source manifest');
  const scale=hd?29/386:29/424.5,anchor=hd?448:480,prefix=hd?'camera-25/':'';
  assert.equal(m.frames.length,hd?384:128);
  if(hd){assert.deepEqual(m.anchor_px,[256,448]);assert.equal(m.texture_to_logical_scale,scale);assert.equal(m.owner_id,'A01');assert.equal(m.source_sha256,'f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53')}
