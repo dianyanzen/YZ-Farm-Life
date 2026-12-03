@@ -3,9 +3,12 @@ name: yz-farm-quality-review
 description: Review changes to YZ Farm Life gameplay, UI, assets, save/auth, or release readiness; inspect regression risks and actual QA evidence before merging. Not for routine copy edits alone.
 ---
 
-# Review kualitas YZ Farm Life
-1. Baca AGENTS.md dan diff terhadap base yang tepat; pastikan repository game, bukan pertanian. Pilih skill domain yang berlaku dan telusuri jalur runtime, bukan hanya dokumen desain.
-2. Untuk aset, periksa bukti original-versus-candidate sesuai `docs/game-dev/ASSET_FIDELITY_STANDARD.md`; standalone review dan technical admission bukan fidelity atau runtime approval. Periksa invariant yang tersentuh: identitas NPC canonical, atomic assets dan scale/pivot, collision/interaksi Canvas dan Phaser, mobile/keyboard, quest reward idempotency, save lama, ownership/RLS, secret dan pemisahan konten pemain/developer.
-3. Gunakan subagent reviewer bila tersedia dan manfaatnya jelas. Minta temuan dengan severity, file/simbol, dampak, reproduksi atau bukti, serta tes yang kurang. Reviewer tidak mengedit atau deploy.
-4. Jalankan tes yang sesuai dari package.json dan AGENTS.md; untuk rilis ikuti docs/DEPLOYMENT_POLICY.md tanpa pengecualian. Jika akses runtime/Server 7 tidak tersedia, tandai NOT RUN. Jangan mengarang hasil atau mengubah tes untuk menyembunyikan bug.
-5. Laporkan PASS/FAIL/BLOCKED/NOT RUN per gate, SHA, blocker, keputusan tanpa arahan pemilik, dan risiko residual. Perbaikan oleh parent agent; ulangi tes terkait. Jangan merge runtime atau deploy jika gate wajib belum lulus. Blocker review/rilis tidak menghentikan implementasi, tes dan PR draft yang independen. Ikuti AGENTS.md §1A; perbaiki temuan dalam scope tanpa meminta approval teknis rutin, ulangi tes terkait dan catat temuan yang membutuhkan keputusan pemilik. Reviewer opsional; parent dapat melakukan review sendiri jika subagent tidak tersedia.
+# YZ Farm Life quality review
+
+1. Read AGENTS.md and compare against the correct base. Confirm the game repository, not the separate agricultural application. Select the relevant domain skill and trace actual runtime consumers.
+2. For artwork, inspect original-versus-candidate evidence according to `docs/game-dev/ASSET_FIDELITY_STANDARD.md`. Standalone inspection and technical admission do not establish fidelity or runtime approval. Review affected invariants: canonical NPC identities, individual assets, scale and pivot, Canvas/Phaser collision and interactions, mobile/keyboard input, quest reward idempotency, existing saves, ownership/RLS, secrets and the player/developer content boundary.
+3. Use specialist reviewers only when available and useful. Request severity, file or symbol, impact, reproduction/evidence and missing tests. Reviewers do not edit or deploy.
+4. Run relevant tests from package.json and AGENTS.md. For release work follow `docs/DEPLOYMENT_POLICY.md`. Mark unavailable runtime or Server 7 checks NOT RUN. Never invent results or alter tests to conceal failures.
+5. Report PASS, FAIL, BLOCKED or NOT RUN for each gate, the exact SHA, blockers, decisions made without owner direction and residual risks. The parent agent fixes findings and reruns affected checks. Do not merge runtime changes or deploy when required gates have not passed, except for a separately documented owner-authorized source-only consolidation. Continue independent implementation, testing and draft PR work where safe. Follow AGENTS.md §1A and escalate only decisions that require the owner.
+
+For documentation-only work, check the text, links and changed paths; preserve game content and operational contracts. No deployment is required.

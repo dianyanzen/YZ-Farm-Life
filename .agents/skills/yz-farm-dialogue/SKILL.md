@@ -1,44 +1,41 @@
 ---
 name: yz-farm-dialogue
-description: Editorial Humanizer untuk seluruh teks yang dilihat pemain YZ Farm Life, termasuk dialog, quest, YZ Phone, HUD, papan, inventaris, kronik, tutorial, dan pesan error. Melindungi kontrak gameplay dan suara unik NPC.
+description: Editorial review of Indonesian player-facing dialogue, quests, YZ Phone, HUD, signs, inventory, chronicles, tutorials and errors in YZ Farm Life. Preserve NPC voices and gameplay contracts.
 ---
 
-# YZ Farm Life — narasi yang terasa hidup
+# YZ Farm Life: narrative and player copy
 
-Skill ini khusus **proses penulisan atau review developer**, bukan filter AI pada browser. Untuk aturan gaya baca `../humanizer/SKILL.md`, ikuti `docs/game-dev/GAME_TEXT_STYLE_GUIDE.md` serta `docs/game-dev/PLAYER_DEVELOPER_CONTENT_BOUNDARY.md`.
+Use this skill during development and editorial review, not as an AI filter in the browser. Read `../humanizer/SKILL.md`, `docs/game-dev/GAME_TEXT_STYLE_GUIDE.md` and `docs/game-dev/PLAYER_DEVELOPER_CONTENT_BOUNDARY.md`.
 
-## Sumber yang benar saat ini
+Developer documentation is English. The game remains Indonesian, with Sundanese expressions and local terminology intact. A documentation-only task never authorizes player-copy changes.
 
-1. Cek adegan/komponen **aktif** di `src/app/game/`, `src/lib/game/model.ts`, `src/lib/game/personal-quests.ts`, `src/lib/game/phone-story.ts` dan kondisi save. Struktur cerita yang hanya ditulis di dokumen belum tentu ada di engine.
-2. Kunci identitas tokoh pada `game-assets/catalog/npc-public-roster.json` dan `public/game/data/npc/{ID}.json`. Dari 248 Character Bible, banyak sifat/asal/keluarga masih usulan cerita; jangan mengaku sebagai memori pemain yang telah terjadi.
-3. `game-assets/catalog/cast.json`, `game-assets/characters/profiles/index.json`, dan contoh Ryan (A03), Nani (C01), Inggit (C08), Ayu (A04) berlaku untuk alur **legacy yang masih aktif**. Cocokkan sebelum mengadopsi; asosiasi lama ke identitas 248 harus disahkan via `approvedLegacyId`.
-4. `docs/game-dev/STORY_SYSTEM.md` dan `docs/game-dev/PASIRLUYU_LIVING_WORLD.md` menjadi latar perancangan; `docs/game-dev/YZ_PHONE_WARGA_KRONIK.md` menjelaskan runtime ponsel yang sebenarnya.
+## Current sources
 
-## Tiga suara yang jangan tertukar
+1. Inspect active scenes and components in `src/app/game/`, `src/lib/game/model.ts`, `src/lib/game/personal-quests.ts`, `src/lib/game/phone-story.ts` and save state. A documented story may not yet exist in the engine.
+2. Preserve canonical identities from `game-assets/catalog/npc-public-roster.json` and `public/game/data/npc/{ID}.json`. Many traits, origins and family relationships in the 248 Character Bibles remain proposals, not recorded player memories.
+3. `game-assets/catalog/cast.json`, `game-assets/characters/profiles/index.json` and the examples Ryan (A03), Nani (C01), Inggit (C08) and Ayu (A04) describe active legacy flows. Verify compatibility and require `approvedLegacyId` for mappings to the canonical roster.
+4. Read `docs/game-dev/STORY_SYSTEM.md` and `docs/game-dev/PASIRLUYU_LIVING_WORLD.md` for design background; `docs/game-dev/YZ_PHONE_WARGA_KRONIK.md` describes the phone runtime.
 
-- **Tokoh berbicara**: kalimat punya tujuan, informasi terbatas dan kebiasaan khas; mereka boleh menolak, ragu atau tidak tahu. Tidak membaca tugas seperti petunjuk sistem.
-- **UI pemain**: ringkas, jelas, ramah, bernuansa dunia; beritahu apa yang bisa dilakukan sekarang dan dampaknya. Jangan memakai kosakata pengembangan, menyebut kode NPC atau status approval.
-- **Developer/QA**: boleh teknis, eksplisit, dapat diaudit; di skill, dokumen, console/error server dan alat debug terotorisasi — tidak dicampur ke layar bermain.
+## Three distinct registers
 
-## Pemeriksaan sebelum menulis ulang
+- Character speech reflects personal habits, motives and limited knowledge. NPCs can refuse, hesitate or be uncertain; they do not recite system instructions.
+- Player UI is concise, accessible and grounded in the world. Describe available actions and consequences without NPC IDs or implementation status.
+- Developer and QA prose may be technical and explicit, in documentation, authorized debug tools and server logs.
 
-- Tentukan penutur, tempat, waktu/cuaca, apa yang diketahui, tujuan percakapan, pilihan dan dampak nyata.
-- Catat kontrak `NpcId`, `storyId`, `questId`, `phase`, `requires`, `excludes`, `setFlags`, `reward`, `price`, `coins`, `day`, placeholder dan bentuk save. **Jangan mengganti angka atau mekanik diam-diam**.
-- Cari ciri suara lewat tindakan: Ryan teliti soal aliran air; Nani mengingat benda dan kebun; Inggit memperhatikan stok; Ayu memahami persemaian. Jangan menempelkan satu template tutur pada semua orang.
-- Tulis ulang *hanya* player-facing copy yang bermasalah. Kurangi pengulangan, frasa kebijakan, penutup moral, pujian tanpa alasan, dan teks panjang yang menghalangi kontrol.
-- **Jangan** menambah urusan pribadi ke figur publik atau menyalin dialog dari Harvest Moon. Catatan fakta Kota Bandung memerlukan sumber bila digunakan sebagai sejarah nyata.
-- Setelah itu, baca pada layar ponsel dan desktop, dengarkan percakapan seolah berlangsung di tempatnya, lalu cek variasi pilihan, NPC yang menolak, dan jalan cerita sesudah aksi pemain.
+## Before changing player-facing text
 
-## Pedagang
+Identify speaker, setting, time, weather, knowledge, conversational purpose, choices and consequences. Preserve `NpcId`, `storyId`, `questId`, `phase`, `requires`, `excludes`, `setFlags`, `reward`, `price`, `coins`, `day`, placeholders and save structure. Do not change mechanics or values through copy editing.
 
-Ikuti `docs/game-dev/SUNDANESE_COZY_MERCHANT_STANDARD.md` untuk pola interaksi, transaksi, ekspresi dan dialog pedagang; pertahankan suara masing-masing NPC. Aturan atomic, canonical dan QA di AGENTS.md tetap berlaku.
+Find individual voices through behavior: Ryan attends to water flow, Nani remembers belongings and the farm, Inggit watches stock, and Ayu understands seedlings. Avoid a single speech template. When explicitly authorized to edit game copy, change only problematic active passages; remove unnecessary repetition, policy language, moralizing endings and intrusive praise. Preserve Indonesian wording and Sundanese idiom. Do not invent private details about public figures or copy Harvest Moon dialogue. Source factual claims about Bandung.
 
-## Area wajib
+Review dialogue in mobile and desktop layouts; check choice variations, refusals and subsequent story behavior.
 
-Dialog/ekspresi, reaksi pilihan, pesan, quest, Kronik, Warga, inventaris, gudang, HUD, plang, peta, panduan, toko, rumah, bangun tidur, sistem panen, notifikasi, kesalahan save dan state kosong. Utamakan perbaikan teks yang **aktif** di permainan sebelum menulis ratusan dialog ekspansi yang belum dipakai.
+## Merchants and scope
 
-Jika tugas melibatkan penyajian Character Bible atau ensiklopedia, gunakan pula skill `../yz-farm-encyclopedia/SKILL.md`. UI Warga memakai proyeksi `wargaPlayerView`, bukan semua 12 kategori raw.
+Follow `docs/game-dev/SUNDANESE_COZY_MERCHANT_STANDARD.md` for shared interaction, transactions, expressions and dialogue patterns while retaining individual voices. Atomic assets, canonical IDs and QA rules in AGENTS.md apply.
 
-## QA sebelum selesai
+Review dialogue, expressions, choice reactions, quests, Kronik, Warga, inventory, storage, HUD, signs, maps, guides, shops, home, sleep, harvest, notifications, save errors and empty states when in scope. Prioritize active writing over unused expansion dialogue. For Character Bible or encyclopedia presentation, also use `../yz-farm-encyclopedia/SKILL.md`; Warga uses `wargaPlayerView`, not all 12 raw categories.
 
-Jalankan `npm run test:game:humanizer`, `npm run test:game:copy`, `npm run test:game:phone`, `npm run typecheck`, `npm run test:game` dan tes UI yang relevan. Linter hanya menemukan pola mekanis; **penilaian kualitas dialog tetap editorial manusia**. Jangan menandai game "sepenuhnya humanized" hanya karena build lulus.
+## QA
+
+For authorized game-copy changes, run `npm run test:game:humanizer`, `npm run test:game:copy`, `npm run test:game:phone`, `npm run typecheck`, `npm run test:game` and relevant UI tests. Linters detect mechanical patterns; human editorial review remains necessary. Do not claim complete editorial approval from a successful build.

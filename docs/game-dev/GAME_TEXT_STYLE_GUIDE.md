@@ -1,51 +1,49 @@
-# Gaya bahasa pemain — YZ Farm Life
+# Player-facing writing guide
 
-**Aturan aktif, 22 November 2026.** Semua teks yang pemain baca/dengar harus terasa seperti dunia Pasirluyu dan mudah dipahami di layar ponsel. Humanizer adalah proses editorial saat development, **bukan pemanggilan AI saat game berjalan**.
+Originally adopted on 22 November 2026; editorial language boundary clarified on 3 December 2026.
 
-## Kompas editorial
+Player-facing writing should feel at home in Pasirluyu and remain readable on mobile screens. The Humanizer skill supports editorial work during development; it does not invoke AI at runtime. This English guide does not authorize a translation or rewrite of existing game text. Indonesian remains the game language, including its Sundanese expressions and local terminology.
 
-1. **Konteks dulu, baru kalimat.** Identifikasi siapa bicara, tempat, kondisi cuaca/waktu, suasana, tindakan yang dapat dilakukan dan apa yang diketahui tokoh.
-2. **Suara tokoh berbeda.** Setiap NPC boleh punya kebiasaan, keberatan, dan tujuan sendiri. Hindari sapaan seragam, metafora mengambang, kalimat bantuan generik, dan penutup bermoral di setiap percakapan.
-3. **UI bukan narator teknis.** Tulis "Belum tersimpan", bukan "Gagal save". "Catatan perjalananmu belum bisa dibuka", bukan "Error 500 / JSON". Tidak perlu menjelaskan sesuatu sedang draf, belum ada backend, atau terbuka Lv. 0.
-4. **Satu label cukup.** Nama/pekerjaan berada di header profil; jangan ulangi dengan kode NPC, bab teknis, dan level pada bubble percakapan.
-5. **Ada ruang diam.** Pemain tidak harus menerima tutorial atau pujian dari tiap warga. Dialog boleh pendek, ragu, bercanda, atau menyimpan informasi.
-6. **Yang diketahui berbeda dari yang sudah terjadi.** Profil Warga boleh menampilkan kisah dunia game yang sudah layak disajikan. Kronik hanya menampilkan pilihan, hari, misi dan kejadian dari `GameState`.
-7. **Aksesibilitas tetap jelas.** Jangan menyembunyikan petunjuk penting demi estetika. Gunakan YZ Phone → Panduan untuk kontrol; status aksi tetap terlihat singkat.
-8. **Jangan salin materi game lain.** Semua dialog harus orisinal; Bandung yang nyata membutuhkan sumber untuk klaim sejarah/geografi, sedangkan kisah warga tetap fiksi.
+## Editorial principles
 
-## Bagaimana setiap layar terdengar
+1. Establish context before writing: speaker, location, weather, time, mood, available actions and what the character actually knows.
+2. Give NPCs distinct voices, concerns and goals. Avoid uniform greetings, vague metaphors, generic help and obligatory moral conclusions.
+3. Keep technical jargon out of player-facing UI. Use "Belum tersimpan", not "Gagal save"; use "Catatan perjalananmu belum bisa dibuka", not "Error 500 / JSON". Avoid draft, backend and Lv. 0 status labels.
+4. One label is enough. Keep names and occupations in profile headers; do not repeat NPC codes, technical categories or levels in dialogue bubbles.
+5. Allow silence, hesitation, humor and incomplete knowledge. Not every resident needs to offer advice or praise.
+6. Distinguish established fictional background from events that have actually happened. Warga can show approved lore; Kronik records choices, days, missions and events from `GameState`.
+7. Preserve accessibility. Use YZ Phone → Panduan for controls and concise action feedback.
+8. Write original dialogue. Claims about real Bandung history or geography require sources; fictional residents remain fictional.
 
-| Lokasi | Prioritas isi | Hindari |
+## Writing by interface
+
+| Interface | Prioritize | Avoid |
 |---|---|---|
-| Dialog | Ucapan tokoh sesuai konteks | Level, perintah quest dalam mulut NPC |
-| Warga | Nama, potret, profesi, hal yang relevan tentang tokoh | 12 kategori raw, ID, "draft", status implementasi |
-| Kedekatan | Percakapan dan rasa hubungan yang tercatat | Rasio poin, status legacy, jadwal yang dikarang |
-| Kronik | Kejadian yang tersimpan di save | Cerita proposal disajikan sebagai pengalaman |
-| Gudang/inventaris | Benda yang ada, bisa dipakai dan dipindah | Katalog alat pengembangan yang belum ada |
-| Peta/plang | Arah dan akses yang benar-benar tersedia | Daftar seluruh ekspansi yang belum hidup |
-| HUD | Waktu, lahan, uang, panen, tindakan | Keterangan internal engine |
-| Error/login/save | Dampak yang jelas dan langkah pemulihan | Exception, token, stack trace, SQL atau dump save |
-| IKD fiksi | Identitas karakter dalam semesta game | Data adminduk/NIK/PIN pemerintah nyata |
+| Dialogue | Contextual character speech | Quest instructions or levels in NPC speech |
+| Warga | Name, portrait, occupation and relevant background | Raw 12-category data, IDs, draft and implementation status |
+| Kedekatan | Recorded relationship and conversation progress | Raw point ratios, legacy status or invented schedules |
+| Kronik | Events recorded in the save | Proposed stories presented as past events |
+| Storage and inventory | Items the player owns, can use or transfer | Unimplemented developer catalogs |
+| Maps and signs | Available directions and access | Inactive expansion lists |
+| HUD | Time, land, money, harvest and actions | Engine internals |
+| Error, login and save | Clear impact and recovery steps | Exceptions, tokens, stack traces, SQL and save dumps |
+| Fictional IKD | In-world character identity | Real government population records, NIK or PIN |
 
-## Alur kerja seluruh game
+## Editorial workflow
 
-- Daftarkan string aktif dari `src/app/game/`, `src/lib/game/model.ts`, `src/lib/game/personal-quests.ts`, `src/lib/game/phone-story.ts`, `src/lib/game/signposts.ts` dan komponen YZ Phone.
-- Kelompokkan **dialog tokoh / UI dunia / sistem / developer**. Jangan paksa satu gaya ke semua jenis teks.
-- Pilih teks yang melemahkan pengalaman: pesan panjang, generik, jargon, salah janji fitur, pengulangan, dan informasi yang bocor dari developer.
-- Perbaiki naskah dengan Humanizer `.agents/skills/humanizer/SKILL.md` serta skill `yz-farm-dialogue`. Jika Warga, gunakan `yz-farm-encyclopedia`.
-- Jangan ganti ID, perhitungan, rewards, pilihan, prasyarat quest, timers atau skema save sebagai efek samping copy edit.
-- Jalankan `npm run test:game:copy`, `npm run test:game:humanizer`, `npm run test:game:phone`, `npm run test:game`, `npm run typecheck`, dan lihat hasilnya pada viewport kecil. Tes otomatis tidak dapat menjamin seluruh prosa sudah natural.
+When separately authorized to edit gameplay writing, inventory active strings in `src/app/game/`, `src/lib/game/model.ts`, `src/lib/game/personal-quests.ts`, `src/lib/game/phone-story.ts`, `src/lib/game/signposts.ts` and YZ Phone components. Distinguish dialogue, world UI, system messages and developer copy. Prioritize long, generic, repetitive, misleading or internally focused text. Use `.agents/skills/humanizer/SKILL.md` and `yz-farm-dialogue`; use `yz-farm-encyclopedia` for Warga. Preserve IDs, calculations, rewards, choices, quest prerequisites, timers and save schemas.
 
-## Contoh
+For authorized player-copy edits, run `npm run test:game:copy`, `npm run test:game:humanizer`, `npm run test:game:phone`, `npm run test:game`, `npm run typecheck` and small-viewport review. Automated tests cannot establish natural writing quality.
 
-- Pengalaman rumah: "Pakaian kebunmu tersusun di lemari." Bukan pesan bahwa fitur kostum belum diimplementasikan.
-- Kesalahan memuat: "Catatan perjalananmu belum bisa dibuka. Progres lama tetap aman; coba masuk lagi." Log exception terpisah untuk developer.
-- Warga: "Ryan Andryana Achadiat — Pengelola irigasi." Tidak memajang "A03 · 12 kategori · status draft".
-- Misi: tokoh menyampaikan apa yang ia butuhkan; tombol pilihan, catatan, dan tujuan teknis berada di UI yang sesuai.
+## Indonesian examples (preserve original wording)
 
-**Batas:** Audit ini harus berulang saat ada konten baru. Belum seluruh prosa generasi massal Character Bible menjadi kalimat yang disetujui penulis; jangan memasukkannya ke layar pemain dengan loop `Object.entries`.
+- Home interaction: "Pakaian kebunmu tersusun di lemari." Avoid explaining that a costume feature is unimplemented.
+- Loading error: "Catatan perjalananmu belum bisa dibuka. Progres lama tetap aman; coba masuk lagi." Keep exceptions in developer logs.
+- Warga: "Ryan Andryana Achadiat — Pengelola irigasi." Avoid displaying "A03 · 12 kategori · status draft".
+- Missions: characters explain what they need; choices, notes and technical objectives belong in the appropriate UI.
 
+Review new writing incrementally. Mass-generated Character Bible prose is not automatically approved for display; do not expose it through `Object.entries`.
 
-**Pengecualian peta web publik `/maps` (keputusan pemilik 29 November 2026):** daftar rencana ekspansi boleh ditampilkan sebagai teaser dengan label Coming Soon, bukan akses nyata atau janji tanggal rilis. Aturan peta/plang di dalam gameplay tetap berlaku. Gunakan bahasa pemain, bukan jargon QA/GIS.
+## Public web map exception (29 November 2026)
 
-- Pada `/maps`, Coming Soon hanya muncul saat hover/fokus/tap kotak cadangan; gunakan garis putus-putus untuk penanda visual tetap.
+The public promotional `/maps` page may show curated expansion plans with the label Coming Soon, without promising access or dates. In-game maps and signs continue to reflect playable access. Use player-friendly language and avoid QA/GIS terminology. Coming Soon appears only on hover, focus or tap of reserved cells; dashed lines provide the persistent visual indicator.
