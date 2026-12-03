@@ -1,4 +1,6 @@
-import argparse, json, struct, io, hashlib
+import argparse, json, struct, io, hashlib, os, subprocess
+for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
+    os.environ[key]='2'
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -34,7 +36,16 @@ def main():
     parser.add_argument('glb',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('--supersample',type=int,choices=(1,2),default=2)
+    parser.add_argument('--contact-pilot',action='store_true',help='Experimental constant clip ground calibration at camera 25; never canonical')
     args=parser.parse_args()
+    root=Path(__file__).resolve().parents[2]
+    def git(*items):
+        return subprocess.check_output(['git',*items],cwd=root,text=True).strip()
+    if args.contact_pilot:
+        target=args.output.resolve()
+        if target==root or root in target.parents or git('status','--porcelain'):
+            raise ValueError('Pilot requires clean checkout and external output')
+        revision=git('rev-parse','HEAD')
     source_hash=hashlib.sha256(args.glb.read_bytes()).hexdigest()
     if source_hash!='f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53':
         raise ValueError('Unsupported A01 source GLB')
@@ -60,6 +71,8 @@ def main():
     nodes=g['nodes']
     batches={}
     durations={}
+    dense_min={}
+    dense_max={}
     for clip,count in [('Walking',12),('Running',12),('Idle_9',8)]:
         anim=next(a for a in g['animations'] if a['name']==clip)
         tracks=[]
@@ -90,6 +103,11 @@ def main():
             return pp,nn,glob[23][:3,3]
         poses=[pose(duration*i/count) for i in range(count)]
         batches[clip]=poses
+        if args.contact_pilot:
+            # Sample without retaining full mesh batches. Include exact exported phases.
+            lows=[float(pose(duration*i/120)[0][:,1].min()) for i in range(121)]
+            lows.extend(float(p[:,1].min()) for p,n,h in poses)
+            dense_min[clip],dense_max[clip]=min(lows),max(lows)
     # One world origin and ground plane across all three clips.
     root=batches['Idle_9'][0][2]
     ground=min(p[:,1].min() for p,n,h in batches['Idle_9'])
@@ -118,12 +136,32 @@ def main():
     height=max(p[:,1].max() for poses in batches.values() for p,n in poses)
     scale=float(min(400/height,min(limits)))
     if not np.isfinite(scale) or scale<=0: raise ValueError('Invalid calibration')
+    calibration={}
+    if args.contact_pilot:
+        # Fit the unmodified reference once, then use that same scale. Idle is unchanged.
+        idle_height=max(p[:,1].max() for p,n in batches['Idle_9'])
+        for clip in ('Walking','Running'):
+            shift=dense_min[clip]-ground
+            if abs(shift)>idle_height*.10:
+                raise ValueError('Excessive clip offset; rig review required')
+            before=np.array([float(p[:,1].min()) for p,n in batches[clip]])
+            batches[clip]=[(p-np.array([0,shift,0]),n) for p,n in batches[clip]]
+            after=np.array([float(p[:,1].min()) for p,n in batches[clip]])
+            if not np.allclose(before-before[0],after-after[0],atol=1e-8,rtol=0):
+                raise RuntimeError('Vertical motion changed')
+            milli=lambda v:int(round(float(v)*1000/idle_height))
+            calibration[clip]={'offsetMilli':milli(shift),'denseBeforeMinMilli':milli(dense_min[clip]-ground),'denseBeforeMaxMilli':milli(dense_max[clip]-ground),'denseAfterMinMilli':0,'denseAfterMaxMilli':milli(dense_max[clip]-dense_min[clip]),'sampledAfterMilli':[milli(v) for v in after], 'relativeMotionPreserved':True}
+        elevations=(25,)
     args.output.mkdir(parents=True,exist_ok=False)
     ss=args.supersample
     manifest={'status':'EXPERIMENTAL_CANDIDATE','source_sha256':source_hash,
               'size':[512,512],'anchor_px':list(anchor),'ground_origin_world':origin.tolist(),
               'pixels_per_world_unit':scale,'elevations':list(elevations),'supersample':ss,
               'clip_duration_seconds':durations,'visual_qa':'PENDING','frames':[]}
+    if args.contact_pilot:
+        manifest['mode']='CONTACT_CALIBRATION_PILOT'
+        manifest['clip_calibration']=calibration
+        manifest['dense_samples_per_gait']=121
     for elevation in elevations:
         folder=args.output/f'camera-{elevation:02}'
         folder.mkdir()
@@ -149,9 +187,15 @@ def main():
                     manifest['frames'].append({'file':path.relative_to(args.output).as_posix(),
                         'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'alpha_bounds':list(bounds)})
         print(f'Camera {elevation}: 128 candidate frames',flush=True)
-    if len(manifest['frames'])!=384: raise RuntimeError('Unexpected frame count')
+    expected=128 if args.contact_pilot else 384
+    if len(manifest['frames'])!=expected or (args.contact_pilot and len({r['sha256'] for r in manifest['frames']})!=expected): raise RuntimeError('Unexpected frame count or duplicate pilot output')
     (args.output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
-    print('384 candidate PNGs; visual QA pending')
+    print(f'{expected} candidate PNGs; visual QA pending')
+    if args.contact_pilot:
+        clean=git('status','--porcelain')=='' and git('rev-parse','HEAD')==revision
+        report={'revision':revision,'status':'PASS' if clean else 'FAIL','clean':clean,'sourceSha256':source_hash,'frameCount':expected,'camera':25,'size':[512,512],'anchor':[256,448],'denseSamplesPerGait':121,'calibration':calibration,'frames':manifest['frames'],'visualApproval':'NOT_GRANTED'}
+        (args.output/'CONTACT-CALIBRATION.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+        if not clean: raise SystemExit(1)
 
 if __name__=='__main__':
     main()
