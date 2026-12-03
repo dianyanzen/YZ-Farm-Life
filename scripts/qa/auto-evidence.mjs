@@ -11,6 +11,7 @@ import {expectedMotionSlots} from '../game-assets/motion-frame-contract.mjs';
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const ref='refs/heads/qa-evidence';
 const profiles={
+ 'psl02-contact':{script:'experiments/pasirluyu-hd-vertical-slice/smoke-real-assets.mjs',report:'REAL-ASSET-SMOKE.json',timeout:900000},
  'psl02':{script:'experiments/pasirluyu-hd-vertical-slice/smoke-real-assets.mjs',report:'REAL-ASSET-SMOKE.json',timeout:900000},
  'a01-contact-recovery':{python:'tools/a01-glb-renderer/recover_contact_pilot.py',report:'CONTACT-CALIBRATION.json',timeout:300000},
  'a01-contact-pilot':{python:'tools/a01-glb-renderer/render_v02.py',report:'CONTACT-CALIBRATION.json',timeout:900000},
@@ -27,21 +28,22 @@ const b=v=>typeof v==='boolean'?v:null;
 const status=v=>['PASS','FAIL','NOT_RUN'].includes(v)?v:'NOT_RUN';
 function safeReport(profile,raw,sha){
  if(!raw||typeof raw!=='object')return null;
- if(profile==='psl02'){
+ if(profile==='psl02'||profile==='psl02-contact'){
   if(raw.revision!==sha)return null;
+  if(profile==='psl02-contact'&&raw.frameSet!=='contact-calibrated (camera 25)')return null;
   const results=['desktop','mobile'].map(device=>{
    const r=Array.isArray(raw.results)?raw.results.find(x=>x?.device===device):null;
    if(!r)return {device,status:'NOT_RUN'};
    const a=r.audit||{},l=r.loaded||{};
-   const label=['legacy v0.1','v0.9 / kamera 25°'].includes(l.label)?l.label:null;
+   const label=['legacy v0.1','v0.9 / kamera 25°','contact-calibrated / kamera 25°'].includes(l.label)?l.label:null;
    return {device,status:status(r.status),failureStage:stages.has(r.stage)?r.stage:null,
-    loaded:{size:n(l.size),label,anchor:n(l.anchor),body:[386,424.5].includes(l.body)?l.body:null},
+    loaded:{size:n(l.size),label,anchor:n(l.anchor),body:[375,386,424.5].includes(l.body)?l.body:null},
     audit:Object.fromEntries(['footprints','clear','overlaps','plots','reachablePlots','targets','reachable'].map(k=>[k,n(a[k])])),
     walkRunDirections:n(r.walkRunDirections),environmentDrawn:n(r.environmentDrawn),environmentObjects:n(r.environmentObjects),gaitPilotLoaded:n(r.gaitPilotLoaded),gaitPreviewDirections:n(r.gaitPreviewDirections),gaitPreviewStatus:['PASS','NOT_APPLICABLE'].includes(r.gaitPreviewStatus)?r.gaitPreviewStatus:null,invalidGaitRetainsSet:b(r.invalidGaitRetainsSet),
     invalidEnvironmentRetainsSet:b(r.invalidEnvironmentRetainsSet),canonicalHeight:n(r.canonicalHeight),invalidFolderRetainsFrames:b(r.invalidFolderRetainsFrames),outboundRequests:n(r.outboundRequests)};
   });
   return {status:status(raw.status),clean:b(raw.clean),environmentSources:n(raw.environmentSources),framesPerCamera:n(raw.framesPerCamera),
-    frameSet:['legacy v0.1','v0.9 (camera 25)'].includes(raw.frameSet)?raw.frameSet:null,visualApproval:'PENDING',results};
+    frameSet:['legacy v0.1','v0.9 (camera 25)','contact-calibrated (camera 25)'].includes(raw.frameSet)?raw.frameSet:null,visualApproval:'PENDING',results};
  }
  if(profile==='a01-contact-pilot'||profile==='a01-contact-recovery'){
   if(raw.revision!==sha)return null;
@@ -224,6 +226,9 @@ function selfTest(){
  const pilot=projectContactPilot(pilotRaw);assert.equal(pilot.frames.length,128);assert.ok(!JSON.stringify(pilot).includes(secret));assert.equal(projectContactPilot({...pilotRaw,frames:pilotFrames.slice(1)}),null);
  const recoveryRaw={...pilotRaw,revision:sha,sourceRenderRevision:'637d4c9996fdd4af0c84b79774e8cb14b8f99074',originalEvidenceCommit:'4bd79fd91ff0a57551889abc3239e66dcb488590',recoveryMode:'VALIDATE_EXISTING_OUTPUT_NO_RERENDER',originalManifestSha256:'b'.repeat(64)};
  const recovered=safeReport('a01-contact-recovery',recoveryRaw,sha);assert.equal(recovered.sourceRenderRevision,recoveryRaw.sourceRenderRevision);assert.ok(!JSON.stringify(recovered).includes(secret));assert.equal(safeReport('a01-contact-recovery',{...recoveryRaw,sourceRenderRevision:secret},sha),null);
+ assert.equal(safeReport('psl02-contact',{revision:sha,frameSet:'legacy v0.1'},sha),null);
+ const labContact=safeReport('psl02-contact',{revision:sha,status:'PASS',clean:true,frameSet:'contact-calibrated (camera 25)',results:[{device:'desktop',status:'PASS',loaded:{label:'contact-calibrated / kamera 25°',size:128,body:375,anchor:448}}]},sha);
+ assert.equal(labContact.results[0].loaded.body,375);assert.equal(labContact.frameSet,'contact-calibrated (camera 25)');
  console.log('Evidence projection self-test PASS');
 }
 function git(args,{index,input,allowFail=false}={}){
@@ -289,7 +294,7 @@ function publish(files,summaryFile,runPath,profile,out){
 function main(){
  if(process.argv[2]==='--self-test'){selfTest();return}
  const profile=process.argv[2],config=profiles[profile];
- assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|a01-integration|a01-gait-pilot|a01-contact|a01-contact-pilot|a01-contact-recovery|qa-check|release-check> <external-output-parent>');
+ assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|psl02-contact|a01-integration|a01-gait-pilot|a01-contact|a01-contact-pilot|a01-contact-recovery|qa-check|release-check> <external-output-parent>');
  assert.equal(process.argv.length,4);
  const origin=git(['remote','get-url','origin']);
  const pushOrigin=git(['remote','get-url','--push','origin']);
@@ -310,7 +315,7 @@ function main(){
  let child;
  try{
   const command=config.python?python:config.script?process.execPath:process.platform==='win32'?'cmd.exe':'npm';
-  const args=profile==='a01-contact-pilot'?['-I',config.python,'game-assets/candidates/characters/A01-v2/rigged-3d/20261202/yanzen-master-v2-rigged.glb',detail,'--contact-pilot']:config.python?['-I',config.python,detail]:config.script?[config.script,detail]:process.platform==='win32'?['/d','/s','/c','npm run '+config.npm]:['run',config.npm];
+  const args=profile==='psl02-contact'?[config.script,detail,join(parent,'YZ-QA-a01-contact-pilot-2026-12-03T04-35-01-623Z-637d4c9996fd-ce4c5db2','detail')]:profile==='a01-contact-pilot'?['-I',config.python,'game-assets/candidates/characters/A01-v2/rigged-3d/20261202/yanzen-master-v2-rigged.glb',detail,'--contact-pilot']:config.python?['-I',config.python,detail]:config.script?[config.script,detail]:process.platform==='win32'?['/d','/s','/c','npm run '+config.npm]:['run',config.npm];
   child=spawnSync(command,args,{cwd:root,stdio:['ignore',fd1,fd2],timeout:config.timeout,windowsHide:true});
  }finally{closeSync(fd1);closeSync(fd2)}
  const finalSha=git(['rev-parse','HEAD']),cleanAfter=git(['status','--porcelain'])==='',sameRevision=sha===finalSha;
@@ -321,13 +326,13 @@ function main(){
  const reportPass=['a01-contact-pilot','a01-contact-recovery'].includes(profile)?details?.status==='PASS'&&details.clean===true&&details.frameCount===128:
   profile==='a01-contact'?details?.status==='PASS'&&details.clean===true&&details.sampleCount===32:
   profile==='a01-gait-pilot'?details?.status==='PASS'&&details.clean===true&&details.technicalPass===48&&details.blocked===0&&details.notRun===0:
-  profile==='psl02'?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'&&r.gaitPilotLoaded===48&&r.invalidGaitRetainsSet===true&&(details.frameSet==='legacy v0.1'?r.gaitPreviewDirections===4&&r.gaitPreviewStatus==='PASS':r.gaitPreviewStatus==='NOT_APPLICABLE')):
+  ['psl02','psl02-contact'].includes(profile)?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'&&r.gaitPilotLoaded===48&&r.invalidGaitRetainsSet===true&&(details.frameSet==='legacy v0.1'?r.gaitPreviewDirections===4&&r.gaitPreviewStatus==='PASS':r.gaitPreviewStatus==='NOT_APPLICABLE')):
   profile==='a01-integration'?details?.status==='SCOPED_TECHNICAL_QA_PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'):true;
  const passed=child?.status===0&&!child.error&&sameRevision&&cleanAfter&&reportPass;
  const runPath='qa-evidence/'+profile+'/'+startedAt.slice(0,10)+'/'+runId;
  const files=[],screenshots=[];
  // Only the fixed dummy canvas of a device completing all checks is eligible.
- if(profile==='psl02'&&sameRevision&&cleanAfter&&details?.clean===true){
+ if(['psl02','psl02-contact'].includes(profile)&&sameRevision&&cleanAfter&&details?.clean===true){
   for(const r of details.results){
    const file=join(detail,'public-'+r.device+'.png');
    if(r.status==='PASS'&&r.outboundRequests===0&&r.environmentDrawn===22&&validPng(file)){
