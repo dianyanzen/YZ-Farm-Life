@@ -12,6 +12,7 @@ const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const ref='refs/heads/qa-evidence';
 const profiles={
  'psl02':{script:'experiments/pasirluyu-hd-vertical-slice/smoke-real-assets.mjs',report:'REAL-ASSET-SMOKE.json',timeout:900000},
+ 'a01-contact-pilot':{python:'tools/a01-glb-renderer/render_v02.py',report:'CONTACT-CALIBRATION.json',timeout:900000},
  'a01-contact':{python:'tools/a01-glb-renderer/analyze_contact.py',report:'A01-CONTACT.json',timeout:300000},
  'a01-gait-pilot':{script:'scripts/game-assets/export-a01-gait-pilot.mjs',report:'A01-GAIT-PILOT.json',timeout:900000},
  'a01-integration':{script:'scripts/game-assets/qa-a01-integration.mjs',report:'A01-INTEGRATION-QA.json',timeout:3600000},
@@ -40,6 +41,10 @@ function safeReport(profile,raw,sha){
   });
   return {status:status(raw.status),clean:b(raw.clean),environmentSources:n(raw.environmentSources),framesPerCamera:n(raw.framesPerCamera),
     frameSet:['legacy v0.1','v0.9 (camera 25)'].includes(raw.frameSet)?raw.frameSet:null,visualApproval:'PENDING',results};
+ }
+ if(profile==='a01-contact-pilot'){
+  if(raw.revision!==sha)return null;
+  return projectContactPilot(raw);
  }
  if(profile==='a01-contact'){
   if(raw.revision!==sha)return null;
@@ -159,6 +164,36 @@ function projectContact(raw){
  }
  return {status:status(raw.status),clean:b(raw.clean),sourceSha256:source,sampleCount:rows.length,leftFootVertices:n(raw.leftFootVertices),rightFootVertices:n(raw.rightFootVertices),rows,interpretation:'IDLE_PLANE_DIAGNOSTIC_ONLY',visualApproval:'NOT_GRANTED'};
 }
+function contactReviewFiles(){
+ return ['front','back','left','right'].flatMap(dir=>['walking-00','running-02','running-08'].map(item=>{
+  const [clip,phase]=item.split('-');return 'camera-25/A01-'+clip+'-'+dir+'-'+phase+'.png';
+ }));
+}
+function projectContactPilot(raw){
+ const source='f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53';
+ if(raw.sourceSha256!==source||raw.frameCount!==128||raw.camera!==25||raw.denseSamplesPerGait!==121||JSON.stringify(raw.size)!=='[512,512]'||JSON.stringify(raw.anchor)!=='[256,448]')return null;
+ const metric=v=>Number.isSafeInteger(v)&&Math.abs(v)<=1000?v:null;
+ const calibration={};
+ for(const clip of ['Walking','Running']){
+  const r=raw.calibration?.[clip];if(!r||r.relativeMotionPreserved!==true||!Array.isArray(r.sampledAfterMilli)||r.sampledAfterMilli.length!==12)return null;
+  const keys=['offsetMilli','denseBeforeMinMilli','denseBeforeMaxMilli','denseAfterMinMilli','denseAfterMaxMilli'];
+  const row=Object.fromEntries(keys.map(k=>[k,metric(r[k])]));
+  const sampled=r.sampledAfterMilli.map(metric);
+  if(Object.values(row).some(v=>v===null)||sampled.some(v=>v===null||v<0)||row.offsetMilli!==row.denseBeforeMinMilli||row.denseAfterMinMilli!==0||Math.abs(row.denseBeforeMaxMilli-row.denseBeforeMinMilli-row.denseAfterMaxMilli)>1||Math.abs(row.offsetMilli)>100)return null;
+  calibration[clip]={...row,sampledAfterMilli:sampled,relativeMotionPreserved:true};
+ }
+ const expected=['idle_9','walking','running'].flatMap(clip=>['front','back','left','right'].flatMap(dir=>Array.from({length:clip==='idle_9'?8:12},(_,i)=>'camera-25/A01-'+clip+'-'+dir+'-'+String(i).padStart(2,'0')+'.png')));
+ if(!Array.isArray(raw.frames)||raw.frames.length!==expected.length)return null;
+ const frames=[];
+ for(const file of expected){
+  const rows=raw.frames.filter(r=>r?.file===file);if(rows.length!==1)return null;
+  const r=rows[0],a=r.alpha_bounds;
+  if(typeof r.sha256!=='string'||!/^[a-f0-9]{64}$/.test(r.sha256)||!Array.isArray(a)||a.length!==4||!a.every(v=>Number.isInteger(v)&&v>0&&v<512)||a[0]>=a[2]||a[1]>=a[3])return null;
+  frames.push({file,sha256:r.sha256,alphaBounds:a});
+ }
+ if(new Set(frames.map(r=>r.sha256)).size!==128)return null;
+ return {status:status(raw.status),clean:b(raw.clean),sourceSha256:source,frameCount:128,camera:25,denseSamplesPerGait:121,calibration,frames,visualApproval:'NOT_GRANTED'};
+}
 function selfTest(){
  const sha='a'.repeat(40),secret='DO_NOT_PUBLISH_SECRET';
  const r=safeReport('psl02',{revision:sha,clean:true,status:'FAIL',secret,results:[{device:'desktop',status:'FAIL',stage:'motion',error:secret,loaded:{label:secret},audit:{plots:48,private:secret}},{device:'mobile',status:'PASS',outboundRequests:0}]},sha);
@@ -176,6 +211,11 @@ function selfTest(){
  const contactRows=[['Idle_9',8],['Walking',12],['Running',12]].flatMap(([clip,size])=>Array.from({length:size},(_,phase)=>({clip,phase,meshClearanceMilli:6,leftClearanceMilli:7,rightClearanceMilli:null,hipLiftMilli:-2,classification:'ABOVE_IDLE_PLANE',private:secret})));
  const contact=projectContact({sourceSha256:source,rows:contactRows,sampleCount:32,status:'PASS',clean:true,leftFootVertices:10,rightFootVertices:0,private:secret});
  assert.equal(contact.rows.length,32);assert.equal(contact.rows[0].hipLiftMilli,-2);assert.ok(!JSON.stringify(contact).includes(secret));assert.equal(projectContact({sourceSha256:source,rows:contactRows.slice(1),sampleCount:32}),null);
+ assert.equal(contactReviewFiles().length,12);assert.equal(projectContactPilot({sourceSha256:secret}),null);
+ const pilotFrames=['idle_9','walking','running'].flatMap(clip=>['front','back','left','right'].flatMap(dir=>Array.from({length:clip==='idle_9'?8:12},(_,i)=>({file:'camera-25/A01-'+clip+'-'+dir+'-'+String(i).padStart(2,'0')+'.png',alpha_bounds:[1,2,500,501]})))).map((r,i)=>({...r,sha256:i.toString(16).padStart(64,'0'),private:secret}));
+ const cal={offsetMilli:5,denseBeforeMinMilli:5,denseBeforeMaxMilli:25,denseAfterMinMilli:0,denseAfterMaxMilli:20,sampledAfterMilli:Array(12).fill(8),relativeMotionPreserved:true};
+ const pilotRaw={sourceSha256:source,frameCount:128,camera:25,denseSamplesPerGait:121,size:[512,512],anchor:[256,448],status:'PASS',clean:true,calibration:{Walking:cal,Running:cal},frames:pilotFrames,private:secret};
+ const pilot=projectContactPilot(pilotRaw);assert.equal(pilot.frames.length,128);assert.ok(!JSON.stringify(pilot).includes(secret));assert.equal(projectContactPilot({...pilotRaw,frames:pilotFrames.slice(1)}),null);
  console.log('Evidence projection self-test PASS');
 }
 function git(args,{index,input,allowFail=false}={}){
@@ -241,7 +281,7 @@ function publish(files,summaryFile,runPath,profile,out){
 function main(){
  if(process.argv[2]==='--self-test'){selfTest();return}
  const profile=process.argv[2],config=profiles[profile];
- assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|a01-integration|a01-gait-pilot|a01-contact|qa-check|release-check> <external-output-parent>');
+ assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|a01-integration|a01-gait-pilot|a01-contact|a01-contact-pilot|qa-check|release-check> <external-output-parent>');
  assert.equal(process.argv.length,4);
  const origin=git(['remote','get-url','origin']);
  const pushOrigin=git(['remote','get-url','--push','origin']);
@@ -262,7 +302,7 @@ function main(){
  let child;
  try{
   const command=config.python?python:config.script?process.execPath:process.platform==='win32'?'cmd.exe':'npm';
-  const args=config.python?['-I',config.python,detail]:config.script?[config.script,detail]:process.platform==='win32'?['/d','/s','/c','npm run '+config.npm]:['run',config.npm];
+  const args=profile==='a01-contact-pilot'?['-I',config.python,'game-assets/candidates/characters/A01-v2/rigged-3d/20261202/yanzen-master-v2-rigged.glb',detail,'--contact-pilot']:config.python?['-I',config.python,detail]:config.script?[config.script,detail]:process.platform==='win32'?['/d','/s','/c','npm run '+config.npm]:['run',config.npm];
   child=spawnSync(command,args,{cwd:root,stdio:['ignore',fd1,fd2],timeout:config.timeout,windowsHide:true});
  }finally{closeSync(fd1);closeSync(fd2)}
  const finalSha=git(['rev-parse','HEAD']),cleanAfter=git(['status','--porcelain'])==='',sameRevision=sha===finalSha;
@@ -270,7 +310,8 @@ function main(){
  if(config.report){try{raw=JSON.parse(readFileSync(join(detail,config.report),'utf8'))}catch{}}
  const details=safeReport(profile,raw,sha);
  if(profile==='a01-integration'&&details&&sameRevision&&cleanAfter&&details.clean===true){try{details.diagnostics=readDiagnostics(detail,sha)}catch{details.diagnosticsUnavailable=true}}
- const reportPass=profile==='a01-contact'?details?.status==='PASS'&&details.clean===true&&details.sampleCount===32:
+ const reportPass=profile==='a01-contact-pilot'?details?.status==='PASS'&&details.clean===true&&details.frameCount===128:
+  profile==='a01-contact'?details?.status==='PASS'&&details.clean===true&&details.sampleCount===32:
   profile==='a01-gait-pilot'?details?.status==='PASS'&&details.clean===true&&details.technicalPass===48&&details.blocked===0&&details.notRun===0:
   profile==='psl02'?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'&&r.gaitPilotLoaded===48&&r.invalidGaitRetainsSet===true&&(details.frameSet==='legacy v0.1'?r.gaitPreviewDirections===4&&r.gaitPreviewStatus==='PASS':r.gaitPreviewStatus==='NOT_APPLICABLE')):
   profile==='a01-integration'?details?.status==='SCOPED_TECHNICAL_QA_PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'):true;
@@ -294,6 +335,16 @@ function main(){
    const name=r.assetId.replace('motion:','').replaceAll('/','-')+'.png';
    const file=join(detail,'individual',name);
    if(validPng(file)){const bytes=readFileSync(file);if(bytes.readUInt32BE(16)===32&&bytes.readUInt32BE(20)===40&&createHash('sha256').update(bytes).digest('hex')===r.sha256){files.push([name,file]);screenshots.push({file:name,sha256:r.sha256})}}
+  }
+ }
+ // Only the 12 predefined individual newly rendered calibration review frames are public.
+ if(profile==='a01-contact-pilot'&&sameRevision&&cleanAfter&&details?.clean===true&&details.status==='PASS'){
+  for(const name of contactReviewFiles()){
+   const row=details.frames.find(r=>r.file===name),file=join(detail,name);
+   if(!row||!validPng(file))continue;
+   const bytes=readFileSync(file);
+   if(bytes.readUInt32BE(16)!==512||bytes.readUInt32BE(20)!==512||createHash('sha256').update(bytes).digest('hex')!==row.sha256)continue;
+   const dest=name.split('/').at(-1);files.push([dest,file]);screenshots.push({file:dest,sha256:row.sha256});
   }
  }
  const summary={schemaVersion:1,profile,testedSha:sha,startedAt,finishedAt:new Date().toISOString(),runPath,
