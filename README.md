@@ -1,93 +1,93 @@
 # YZ Farm Life
 
-**Sundanese Cozy Farming RPG & Life Simulation**
+**A Sundanese cozy farming RPG and life simulation**
 
-*Tentang sebuah permainan yang pernah aku cintai, sebuah masa kecil yang aku rindukan, dan sebuah tempat yang ingin aku hidupkan kembali.*
+YZ Farm Life is an independent game inspired by the rural life of Pasirluyu, Bandung, Indonesia, and the experience of playing Harvest Moon: Friends of Mineral Town. It brings farming, village relationships and everyday modern technology into a fictional Sundanese setting.
 
-## English overview
+The game is in active development. Its public repository also contains experiments in 2D animation, asset validation and reproducible release testing. These tools are being developed for the project; their wider usefulness and adoption have yet to be established.
 
-YZ Farm Life is an actively developed cozy farming RPG and life simulation inspired by rural Sundanese culture and childhood memories of Pasirluyu, Bandung, Indonesia. The project combines traditional village life with modern technology, using Next.js, TypeScript, Phaser, and Supabase.
+## A note from the creator
 
-The repository contains practical development workflows for automated testing, 2D sprite and asset validation, and controlled release verification. These workflows are being evaluated for reuse by independent game developers. The project is early in adoption; no claims of broad external usage or production readiness are made.
+I started YZ Farm Life for two reasons.
 
-- **Local development:** Node.js 24, `npm ci`, then `npm run dev` with an isolated development environment. Never use production credentials. Some private data and assets are intentionally not distributed; a clean public setup may require further work.
-- **Quality checks:** `npm run qa:check` and `npm run qa:release` where prerequisites are available. Report missing prerequisites or failed gates honestly.
-- **Contributions:** [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Security reporting:** [SECURITY.md](SECURITY.md).
-- **Licensing and readiness:** [docs/OPEN_SOURCE_READINESS.md](docs/OPEN_SOURCE_READINESS.md). Public visibility is not an open-source license. The proposed license scope must be reviewed before activation.
-- **Project status:** development in progress; planning-only areas are not playable, and deployment requires the existing release gates.
+The first was Harvest Moon, especially Friends of Mineral Town. I loved the quiet routine of caring for a farm, getting to know the villagers and looking forward to the next day. It felt like a small world where I could live another life at my own pace.
 
-## Dari hati sang pencipta
+The second reason is more personal: I miss the Pasirluyu of my childhood.
 
-Ada dua alasan mengapa aku ingin membuat YZ Farm Life.
+There used to be rice fields, gardens and stretches of green woven into everyday life. Bandung has grown since then, and much of that landscape has changed. I understand why cities change, but I still miss the warmth of those neighborhoods and the simple pleasures of living close to nature.
 
-Yang pertama adalah pengalaman bermain Harvest Moon, terutama Friends of Mineral Town. Bagiku, Harvest Moon bukan sekadar permainan tentang menanam, memanen, dan mencari uang. Ada perasaan nyaman ketika menjalani kehidupan sederhana di sebuah desa, mengenal penduduknya, merawat kebun, dan menantikan hari berikutnya. Dunia kecil itu membuatku merasa memiliki kehidupan lain yang bisa aku jalani dengan caraku sendiri.
+I cannot bring back the Pasirluyu I remember. I can, however, make a place where someone can walk along a rice-field path, rest in a saung, fish by the river, drink coffee at a warung and get to know the people nearby.
 
-Yang kedua, dan yang jauh lebih personal, adalah kerinduanku terhadap masa kecilku di Pasirluyu, Bandung.
+I want modern life to belong in that world too. People can use their phones and benefit from technology while keeping their connection to their culture and community.
 
-Dulu, Pasirluyu yang aku kenal masih menyimpan begitu banyak keindahan alam. Sawah, ladang, hamparan hijau, dan suasana pedesaan Sunda masih menjadi bagian dari kehidupan sehari-hari. Ada ketenangan dan kehangatan yang kini semakin sulit aku temukan di tengah perkembangan kota.
+I hope YZ Farm Life gives players who share that longing a small place to come home to.
 
-Waktu terus berjalan. Bandung tumbuh, bangunan bertambah, dan sawah semakin sulit ditemukan. Aku memahami bahwa perubahan adalah bagian dari kehidupan. Namun, ada bagian dari masa lalu itu yang tetap ingin aku simpan. Aku merindukan suasana Sunda yang akrab, kehidupan yang dekat dengan alam, dan kesederhanaan yang dahulu terasa begitu biasa, tetapi sekarang menjadi sesuatu yang berharga.
+*For the Pasirluyu I remember, the Bandung I love, and the Sundanese way of life I miss.*
 
-Aku tidak bisa memutar kembali waktu atau mengembalikan Pasirluyu persis seperti dahulu. Tetapi melalui game ini, aku ingin membangun sebuah dunia yang mampu menghidupkan kembali perasaan itu.
+— The creator of YZ Farm Life
 
-Aku ingin ada tempat di mana kita masih bisa melihat sawah yang hijau, berjalan di pematang, beristirahat di saung, memancing di sungai, menikmati kopi di warung, dan mengenal orang-orang di sekitar kita. Tempat di mana rumah, kebun, pasar, makanan, bahasa, dan kebiasaan masyarakat membawa kehangatan budaya Sunda.
+## The world
 
-Aku juga tidak ingin dunia ini berhenti di masa lalu. Teknologi tetap hadir: kita bisa menggunakan HP, berkomunikasi, dan menikmati kemudahan kehidupan modern. Bagiku, kemajuan tidak harus menghilangkan identitas, dan teknologi tidak harus membuat kita kehilangan kedekatan dengan alam maupun sesama.
+Pasirluyu is the starting point of a fictional interpretation of Bandung. The game draws on local architecture, food, language and traditions without attempting to reproduce the modern city or reconstruct its history exactly.
 
-YZ Farm Life adalah caraku mempertemukan dua hal yang aku cintai: pengalaman bermain Harvest Moon dan kenangan tentang tanah tempat aku tumbuh.
+Farming, fishing, livestock, trade, social relationships and exploration shape the intended daily experience. Development proceeds one neighborhood (RW) at a time so that each playable area receives sufficient attention. Reserved areas remain planning-only until approved and tested.
 
-Mungkin game ini tidak akan pernah bisa mengembalikan masa kecilku. Namun, aku berharap setiap kali memasuki dunia ini, aku bisa merasakan sedikit kehangatan yang dahulu aku kenal. Dan semoga orang lain yang memiliki kerinduan serupa juga bisa menemukan tempat untuk pulang, meskipun hanya di dalam sebuah permainan.
+The latest art direction favors high-resolution, stylized chibi characters and compact, readable buildings, furniture, plants and animals. The goal is the warmth and visual clarity of classic farming RPGs, expressed through original Sundanese art. Existing dialogue portraits retain their established appearance. The new visual direction is a design decision, not a claim that the corresponding assets have already been produced or integrated.
 
-**Untuk Pasirluyu yang pernah aku kenal, untuk Bandung yang aku cintai, dan untuk suasana Sunda yang selalu aku rindukan.**
+The game remains Indonesian-language, including dialogue, narrative, quests, menus and notifications. Sundanese expressions, local names and cultural terms retain their original identity. Developer documentation is maintained in English.
 
-— Sang pencipta YZ Farm Life
+## Development status
 
-## Visi dunia
+As of 3 December 2026, the primary integration work has been consolidated into `main` through [PR #19](https://github.com/dianyanzen/YZ-Farm-Life/pull/19). The branch is an unreleased source candidate. Previous asset-validation failures and final release checks remain unresolved; see [Issue #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10).
 
-Bandung adalah fondasi geografis game ini, tetapi pedesaan Sunda adalah jiwanya. Dunia YZ Farm Life merupakan interpretasi fiktif yang terinspirasi oleh kenangan masa kecil dan budaya Sunda, bukan replika Kota Bandung saat ini maupun rekonstruksi sejarah yang persis.
-
-- **Nostalgia Harvest Moon:** kehidupan sederhana, pertanian, hubungan sosial, kebebasan bermain, dan rasa memiliki.
-- **Identitas Sunda:** sawah, ladang, alam, rumah, warung, kuliner, bahasa, tradisi, dan kehidupan masyarakat yang hangat.
-- **Tradisi berdampingan dengan teknologi:** HP dan teknologi modern tetap menjadi bagian dunia tanpa menghapus suasana pedesaan.
-- **Dunia yang hidup:** pertanian, peternakan, memancing, perdagangan, hubungan sosial, eksplorasi, serta cerita yang berkembang.
-- **Visual orisinal:** detailed HD pixel art bernuansa Sunda, aset individual, material alami, dan lingkungan fungsional. Harvest Moon adalah inspirasi pengalaman bermain, bukan sumber aset untuk disalin.
-
-Pasirluyu adalah titik awal. Pengembangan wilayah Bandung dilakukan bertahap, satu RW pada satu waktu sesuai keputusan pemilik, tanpa mengorbankan kedalaman kehidupan di setiap wilayah. Rencana wilayah bukan klaim bahwa wilayah tersebut telah playable.
-
-## Project & pengembangan
-
-Repository publik khusus YZ Farm Life. Visibilitas publik tidak otomatis memberikan hak distribusi ulang; lihat [status lisensi dan persiapan open-source](docs/OPEN_SOURCE_READINESS.md). Aplikasi pertanian Yanzen-E-Farmer tetap berada di repository terpisah dan dihibernasikan; jangan mengubahnya dalam pengembangan game.
-
-| Komponen | Keterangan |
+| Component | Purpose |
 | --- | --- |
-| GitHub | [YZ Farm Life](https://github.com/dianyanzen/YZ-Farm-Life) |
-| Vercel | [yanzen-fl.vercel.app](https://yanzen-fl.vercel.app/) — target publik, bukan pernyataan bahwa kandidat terbaru telah dirilis |
-| Docker Server 7 | DEV/QA internal melalui HTTP pada LAN tepercaya; lihat kebijakan deployment |
-| Stack | Next.js, React, TypeScript, Phaser, Canvas |
-| Database | Supabase PostgreSQL, Auth dan Row Level Security |
+| [Official game](https://yanzen-fl.vercel.app/) | Public release target; may run an older approved revision |
+| [Tester](https://yanzen-fl-tester.vercel.app/) | Experimental, anonymous, client-only test environment |
+| Docker | Internal development and QA |
+| Application | Next.js, React and TypeScript |
+| Rendering | Phaser and Canvas |
+| Persistence | Supabase PostgreSQL, Auth and Row Level Security |
 
-Gunakan Node 24:
+The existing 3D-to-2D animation experiments generate individual PNG frames from rigged models. They do not imply a migration to a full 3D game or approval of the experimental artwork.
+
+`main` is the permanent source branch. `qa-evidence` stores sanitized test evidence separately and is never deployed or merged into the source. Historical branches may remain until their unique changes have been reviewed and archived safely.
+
+## Local development
+
+Use Node.js 24 and an isolated environment with synthetic data.
 
 ```bash
 npm ci
 npm run dev
+```
+
+Run the appropriate checks before proposing changes:
+
+```bash
 npm run qa:check
 npm run qa:release
 ```
 
-Jalankan perintah sesuai kebutuhan: `dev` untuk pengembangan lokal, `qa:check` untuk pemeriksaan, dan `qa:release` untuk QA lengkap serta build kandidat. Server 7 menyimpan bukti QA berdasarkan SHA. Docker boleh menjalankan kandidat untuk QA internal; Vercel hanya menerima kandidat final yang lulus seluruh gate wajib. Jangan menjalankan migrasi database lama di live, gunakan environment lokal yang sesuai, dan jangan commit secret.
+The release command includes the candidate build. Some private fixtures or assets are intentionally not distributed; a complete public clean-clone setup has not yet been verified. Report unavailable prerequisites rather than bypassing validation. Never use production credentials or apply historical database migrations to a live environment.
 
-## Dokumentasi pengembangan
+## Documentation
 
-- [AGENTS.md](AGENTS.md) — mandat pemilik dan aturan pengembangan aktif.
-- [Deployment policy](docs/DEPLOYMENT_POLICY.md) — QA, Docker, Vercel, dan release gate.
-- [Sundanese Cozy Merchant Standard](docs/game-dev/SUNDANESE_COZY_MERCHANT_STANDARD.md) — standar visual dan pedagang.
-- [Standalone Game Migration](docs/game-dev/STANDALONE_GAME_MIGRATION_20261126.md) — riwayat migrasi.
-- [Work Order #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10) — pekerjaan QA/release yang tercatat aktif dalam mandat 29 November 2026.
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Public roadmap](ROADMAP.md)
+- [Development instructions](AGENTS.md)
+- [Deployment policy](docs/DEPLOYMENT_POLICY.md)
+- [Art direction](docs/game-dev/ART_DIRECTION.md)
+- [Sundanese merchant standard](docs/game-dev/SUNDANESE_COZY_MERCHANT_STANDARD.md)
+- [Standalone game migration history](docs/game-dev/STANDALONE_GAME_MIGRATION_20261126.md)
+- [Open-source publication readiness](docs/OPEN_SOURCE_READINESS.md)
+- [Proposed license scope](LICENSE_SCOPE.md) and [third-party notices](THIRD_PARTY_NOTICES.md)
 
-Catatan historis: migrasi 26 November 2026 berasal dari Yanzen-E-Farmer; 76 branch dicocokkan. README sebelumnya mencatat branch `migration/game-only-20261126`, baseline deployment `3de31f615`, aturan `982fb5d`, kandidat visual `4c2fd9f` pada `qa/merchant-visual-20261126`, dan URL historis https://yanzen-e-farmer-staging.vercel.app/game. Rujukan ini merupakan riwayat, bukan status deployment terkini. Ikuti mandat terbaru dalam AGENTS.md dan verifikasi SHA aktual sebelum release.
+## Licensing and project boundaries
 
----
+The repository is publicly visible, but the proposed software license has not been activated. Public visibility does not grant permission to redistribute the code, artwork or narrative. Third-party materials remain subject to their respective licenses.
 
-*Melestarikan kenangan masa lalu tanpa meninggalkan kehidupan masa kini.*
+YZ Farm Life is a standalone game. Yanzen-E-Farmer, the separate agricultural administration project, is outside its development scope.
+
+Harvest Moon is a creative inspiration; YZ Farm Life does not claim affiliation or use its proprietary artwork as source material.

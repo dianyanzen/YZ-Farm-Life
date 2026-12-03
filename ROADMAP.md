@@ -1,9 +1,22 @@
 # Public roadmap
 
-This roadmap is directional, not a release promise.
+Last reviewed: 3 December 2026. This roadmap describes priorities, not release dates.
 
-- Current: stabilize the playable Pasirluyu area, individual character assets and animation QA; complete publication and licensing review.
-- Next: reproducible public development setup using synthetic fixtures, contributor onboarding, and reusable asset validation tooling.
-- Later: expand farming, fishing, social systems and world content incrementally after review. Reserved areas remain planning-only until approved.
+## Current foundation
 
-Docker is internal QA; public Vercel releases require all mandatory gates. See AGENTS.md and docs/OPEN_SOURCE_READINESS.md. No dates or adoption claims are implied.
+The primary integration pull request (#19) has been merged into main. Release readiness remains open under [Issue #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10), including asset motion, fidelity and individual-asset validation, final regression testing and visual review. Historical branches are retained until their disposition is verified.
+
+## Next: establish a coherent visual direction
+
+Validate high-resolution stylized chibi characters and miniature Sundanese environments in the existing Tester lab before mass-producing artwork. Keep dialogue portraits and Indonesian player-facing text unchanged. Evaluate character scale, doors, furniture, trees, animals, paths, camera framing and touch controls together. Reuse the existing animation renderer and asset pipeline where appropriate.
+
+## Later
+
+- Complete the playable daily loop and improve its usability on mobile and desktop.
+- Expand farming, fishing, trade and social systems within the approved playable scope.
+- Improve the reproducible public development setup, contributor documentation and asset validation tools.
+- Extend the world one approved neighborhood at a time; reserved areas remain planning-only.
+
+## Release and publication
+
+Docker is used for internal QA. Official releases require all applicable gates and visual approval. Tester is a separate, client-only experimental environment. Licensing, full publication review and clean-clone verification remain pending. See [AGENTS.md](AGENTS.md), [deployment policy](docs/DEPLOYMENT_POLICY.md) and [publication readiness](docs/OPEN_SOURCE_READINESS.md).
