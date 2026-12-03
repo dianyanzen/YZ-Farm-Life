@@ -12,6 +12,7 @@ const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const ref='refs/heads/qa-evidence';
 const profiles={
  'psl02':{script:'experiments/pasirluyu-hd-vertical-slice/smoke-real-assets.mjs',report:'REAL-ASSET-SMOKE.json',timeout:900000},
+ 'a01-gait-pilot':{script:'scripts/game-assets/export-a01-gait-pilot.mjs',report:'A01-GAIT-PILOT.json',timeout:900000},
  'a01-integration':{script:'scripts/game-assets/qa-a01-integration.mjs',report:'A01-INTEGRATION-QA.json',timeout:3600000},
  'qa-check':{npm:'qa:check',timeout:3600000},
  'release-check':{npm:'qa:release',timeout:3600000}
@@ -38,6 +39,10 @@ function safeReport(profile,raw,sha){
   });
   return {status:status(raw.status),clean:b(raw.clean),environmentSources:n(raw.environmentSources),framesPerCamera:n(raw.framesPerCamera),
     frameSet:['legacy v0.1','v0.9 (camera 25)'].includes(raw.frameSet)?raw.frameSet:null,visualApproval:'PENDING',results};
+ }
+ if(profile==='a01-gait-pilot'){
+  if(raw.revision!==sha)return null;
+  return projectGait(raw);
  }
  if(profile==='a01-integration'){
   if(raw.sha!==sha)return null;
@@ -94,6 +99,19 @@ function projectDiagnostics(raw,slots,registered,tracked,placementKeys){
  }
  return result;
 }
+function projectGait(raw){
+ const slots=expectedMotionSlots().filter(s=>s.ownerId==='legacy:A01'&&['walk','run'].includes(s.action));
+ const results=slots.map(s=>{
+  const row=list(raw.results).find(r=>r?.assetId===s.assetId);
+  const reasons=list(row?.errors).map(e=>typeof e==='string'&&e.startsWith('Duplicate visible pixels with ')?'DUPLICATE_VISIBLE_PIXELS':reasonCodes.get(e)??'OTHER_LOCAL_DETAIL');
+  return {assetId:s.assetId,status:row?.status==='TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING'?'TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING':row?.status==='BLOCKED'?'BLOCKED':'NOT_RUN',
+   visibleHeight:n(row?.visibleHeight),reasons:[...new Set(reasons)],
+   sha256:typeof row?.sha256==='string'&&/^[a-f0-9]{64}$/.test(row.sha256)?row.sha256:null};
+ });
+ return {status:status(raw.status),clean:b(raw.clean),sourceSet:['legacy-v0.1','v0.9-camera-25'].includes(raw.sourceSet)?raw.sourceSet:null,
+  expected:slots.length,technicalPass:results.filter(r=>r.status==='TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING').length,blocked:results.filter(r=>r.status==='BLOCKED').length,
+  notRun:results.filter(r=>r.status==='NOT_RUN').length,results,visualApproval:'PENDING'};
+}
 function readDiagnostics(detail,sha){
  // The checkout has already been checked clean and unchanged. Exact public allowlists
  // are derived from the committed contract and catalog, not arbitrary stdout text.
@@ -129,6 +147,8 @@ function selfTest(){
  const id='motion:A01/basic/down/frame-00',path='src/lib/game/draw-world.ts';
  const d=projectDiagnostics({stored:{expected:84,blocked:1,results:[{assetId:id,status:'BLOCKED',visibleHeight:27,errors:['visible body height outside pilot bounds',secret]},{assetId:secret,status:'BLOCKED'}]},runtime:{expected:144,missing:[{assetId:id,runtimeMissing:true,sourceMissing:true}],invalid:[],valid:[],pixelDuplicates:[]},fidelity:{registered:1,pending:1,results:[{assetId:'public-id',status:'FIDELITY_UNVERIFIED'}]},atomic:{findings:[{path,line:89,rule:'source-rectangle-crop',excerpt:secret},{path:secret,line:1,rule:'source-rectangle-crop'}],knownPackedMediaPresent:[secret],repeatedLiteralPlacementKeys:[{asset:'tree',count:2,hits:[{path,line:10}]}]}},new Set([id]),new Set(['public-id']),new Set([path]),new Set(['tree']));
  assert.equal(d.storedMotion.blockedFrames.length,1);assert.equal(d.storedMotion.blockedFrames[0].reasons[0],'HEIGHT_OUTSIDE_BOUNDS');assert.equal(d.runtimeMotion.missingSlots.length,1);assert.equal(d.atomic.findings.length,1);assert.equal(d.atomic.packedPaths.length,0);assert.equal(d.fidelity.pendingAssets.length,1);assert.ok(!JSON.stringify(d).includes(secret));
+ const gait=projectGait({status:'FAIL',clean:true,sourceSet:'legacy-v0.1',results:[{assetId:'motion:A01/run/right/frame-00',status:'BLOCKED',visibleHeight:27,errors:[secret,'visible body height outside pilot bounds'],sha256:secret}]});
+ assert.equal(gait.expected,48);assert.equal(gait.blocked,1);assert.equal(gait.notRun,47);assert.ok(!JSON.stringify(gait).includes(secret));
  console.log('Evidence projection self-test PASS');
 }
 function git(args,{index,input,allowFail=false}={}){
@@ -194,7 +214,7 @@ function publish(files,summaryFile,runPath,profile,out){
 function main(){
  if(process.argv[2]==='--self-test'){selfTest();return}
  const profile=process.argv[2],config=profiles[profile];
- assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|a01-integration|qa-check|release-check> <external-output-parent>');
+ assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|a01-integration|a01-gait-pilot|qa-check|release-check> <external-output-parent>');
  assert.equal(process.argv.length,4);
  const origin=git(['remote','get-url','origin']);
  const pushOrigin=git(['remote','get-url','--push','origin']);
@@ -221,7 +241,8 @@ function main(){
  if(config.report){try{raw=JSON.parse(readFileSync(join(detail,config.report),'utf8'))}catch{}}
  const details=safeReport(profile,raw,sha);
  if(profile==='a01-integration'&&details&&sameRevision&&cleanAfter&&details.clean===true){try{details.diagnostics=readDiagnostics(detail,sha)}catch{details.diagnosticsUnavailable=true}}
- const reportPass=profile==='psl02'?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'):
+ const reportPass=profile==='a01-gait-pilot'?details?.status==='PASS'&&details.clean===true&&details.technicalPass===48&&details.blocked===0&&details.notRun===0:
+  profile==='psl02'?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'):
   profile==='a01-integration'?details?.status==='SCOPED_TECHNICAL_QA_PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'):true;
  const passed=child?.status===0&&!child.error&&sameRevision&&cleanAfter&&reportPass;
  const runPath='qa-evidence/'+profile+'/'+startedAt.slice(0,10)+'/'+runId;
@@ -234,6 +255,15 @@ function main(){
     const name=r.device+'-canvas.png';files.push([name,file]);
     screenshots.push({file:name,sha256:createHash('sha256').update(readFileSync(file)).digest('hex')});
    }
+  }
+ }
+ // Publish individually exported, hash-verified tiny motion candidates, not source copies or sheets.
+ if(profile==='a01-gait-pilot'&&sameRevision&&cleanAfter&&details?.clean===true&&details.sourceSet){
+  for(const r of details.results){
+   if(r.status==='NOT_RUN'||!r.sha256)continue;
+   const name=r.assetId.replace('motion:','').replaceAll('/','-')+'.png';
+   const file=join(detail,'individual',name);
+   if(validPng(file)){const bytes=readFileSync(file);if(bytes.readUInt32BE(16)===32&&bytes.readUInt32BE(20)===40&&createHash('sha256').update(bytes).digest('hex')===r.sha256){files.push([name,file]);screenshots.push({file:name,sha256:r.sha256})}}
   }
  }
  const summary={schemaVersion:1,profile,testedSha:sha,startedAt,finishedAt:new Date().toISOString(),runPath,
