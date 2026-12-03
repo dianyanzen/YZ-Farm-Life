@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "scope": "Preliminary candidate-to-candidate Basic visual triage only; no formal master fidelity approval",
+  "reviewDate": "2026-11-30",
+  "reviewedRef": "90505fff161e87e3432050a3104ddae3f75b69be",
+  "alphaThreshold": 50,
+  "fixedScale": 0.02061122956645345,
+  "masterAccess": {
+    "bodyRight": "Git blob 4542e2c65191eb80b7255aad408d3fa55127cdb3; content unavailable",
+    "bodyBack": "Git blob 7687019906ef60f45fbe33ed2aa0f4e1e2ea2717; content unavailable"
+  },
+  "entries": [
+    {
+      "assetId": "motion:A01/basic/right/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/df3a8748b755db12237d1fe2-v01.png",
+      "sourceSHA256": "38c0efef852d99c7a934d6bdbe0dbf648f95c4633ec5bb8b5a47e80c91258882",
+      "sourceGitBlobSha": "5d76bc7e8740f22c46c220764fc923587ee113f7",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/right/frame-00.png",
+      "normalizedGitBlobSha": "4c560252ffb5e726ff7667f1fbd548ec9b6c96d0",
+      "height": 28,
+      "technicalErrors": [],
+      "reviewDecision": "REVIEW_SEQUENCE",
+      "observation": "Step: near arm trailing, far arm forward; compare leg identity and boot detail against right/02.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false,
+      "sourceAndNormalizedVisuallyInspected": true,
+      "exportReproducedPixelIdentical": null
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/cd786144b4e5056fc40db424-v01.png",
+      "sourceSHA256": "33a12f904eb9b1e2db2a4fac6716cdfa72fc575bcf511c6f0d8ff4fa139b26dc",
+      "sourceGitBlobSha": "c6302aad2d7d8896ab6e25d670248f9d533de94d",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/right/frame-01.png",
+      "normalizedGitBlobSha": "11896a08de1e7442415e52f31d1eb6b4efda78dd",
+      "height": 29,
+      "technicalErrors": [],
+      "reviewDecision": "KEEP_CANDIDATE",
+      "observation": "Neutral side standing, no correction justified by this comparison; full master fidelity still pending.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false,
+      "sourceAndNormalizedVisuallyInspected": true,
+      "exportReproducedPixelIdentical": null
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/0843fd9f1901f4a764439e7a-v01.png",
+      "sourceSHA256": "9267faa0f8540cc19130806db84c2094222522813ed7d9449ac579738ccea052",
+      "sourceGitBlobSha": "bf8489daafe1b08a17dfc144f4be5c5744c10841",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/right/frame-02.png",
+      "normalizedGitBlobSha": "2a6862818cff06e646767a6b68ecf73ca738d6c0",
+      "height": 27,
+      "technicalErrors": [
+        "height"
+      ],
+      "reviewDecision": "REAUTHOR_REQUIRED",
+      "observation": "Step is too similar to right/00 in arm swing and side silhouette; visible laces differ from right/00. Opposite gait phase required; height 27 fails dynamic minimum.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false,
+      "sourceAndNormalizedVisuallyInspected": true,
+      "exportReproducedPixelIdentical": true
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-00",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/469e70bebf74a10e9fd8ec41-v01.png",
+      "sourceSHA256": "2f0d98111a25ba7d3c7af6a9cf6cb36e43f877b82dbc02c929699e55053d28e4",
+      "sourceGitBlobSha": "7d3ea10263139516a34c87412928507d1798495e",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/up/frame-00.png",
+      "normalizedGitBlobSha": "63044d3409c1a8486534c71309b1c8e92e863948",
+      "height": 28,
+      "technicalErrors": [],
+      "reviewDecision": "REVIEW_SEQUENCE",
+      "observation": "Rear step visibly lifts screen-right/anatomical right boot, left boot planted. Keep as provisional reference only; verify actual left-step semantics with approved sequence.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false,
+      "sourceAndNormalizedVisuallyInspected": true,
+      "exportReproducedPixelIdentical": null
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-01",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/5c75defd81468dbe62fd8bf9-v01.png",
+      "sourceSHA256": "7929474059090f65b37b3d9d45f52c3cc043a889117458c8e10785d939c64199",
+      "sourceGitBlobSha": "317ce0958816fdf1668c3bc22336a2fa83dd3f7c",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/up/frame-01.png",
+      "normalizedGitBlobSha": "08c904b9aff9f9e19175d6f85fb2143d0ca24684",
+      "height": 28,
+      "technicalErrors": [
+        "height"
+      ],
+      "reviewDecision": "HOLD_FOR_MASTER_COMPARISON",
+      "observation": "Rear neutral stance, both feet planted; silhouette 28 fails neutral 29 minimum. Do not stretch; compare actual body-back master, then determine if source needs correction.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false,
+      "sourceAndNormalizedVisuallyInspected": true,
+      "exportReproducedPixelIdentical": true
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-02",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/bf4effacecd86c2c95f314d5-v01.png",
+      "sourceSHA256": "8c2b8fe0dee9cdf44466a378bab7c3691d74cc1d03db62ff9dba193692b354b3",
+      "sourceGitBlobSha": "3e7938bc922c870c4e0c64af8296ac49217eb1e1",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/up/frame-02.png",
+      "normalizedGitBlobSha": "717e48bc09ee2be0fffd7231c3b5eb10b36ac2db",
+      "height": 27,
+      "technicalErrors": [
+        "height"
+      ],
+      "reviewDecision": "REAUTHOR_REQUIRED",
+      "observation": "Rear step also lifts right boot and plants left like up/00. Must establish alternating foot contacts, preserve satchel, hair and outfit; 27 fails dynamic minimum. No mirroring.",
+      "runtimeApproved": false,
+      "formalFidelityApproved": false,
+      "sourceAndNormalizedVisuallyInspected": true,
+      "exportReproducedPixelIdentical": true
+    }
+  ],
+  "notRun": [
+    "Full master comparison",
+    "Other six Basic frames",
+    "Canvas/Phaser sequence playback",
+    "Full checkout QA",
+    "Artwork correction",
+    "Release approval"
+  ]
+}

@@ -1,0 +1,1056 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-30",
+  "reviewedRef": "0a23ec4fcdad7961977420557cf56ae9460c0bee",
+  "scope": "Issue #10 / PR #12 — Walking correction plan, not runtime contract or artwork approval",
+  "summary": {
+    "normalizedPngDecoded": 24,
+    "normalizedBlobMatches": 24,
+    "normalizedBoundsMatches": 24,
+    "pixelContractPass": 24,
+    "sourceFreshVisualReviewed": 1,
+    "dispositionCounts": {
+      "PRESERVE_PHASE_REFERENCE": 7,
+      "REVIEW_REQUIRED": 9,
+      "PROPOSE_REAUTHOR_AFTER_PHASE_MAPPING": 7,
+      "POLISH_AFTER_ALPHA_AND_PHASE_REVIEW": 1
+    },
+    "approvedCycles": 0,
+    "sourceUp04AlphaResidueConfirmed": true,
+    "sourceUp04Base64Characters": 924150,
+    "bodyBackBase64Characters": 0
+  },
+  "contract": {
+    "sourceCanvas": [
+      1086,
+      1448
+    ],
+    "runtimeCanvas": [
+      32,
+      40
+    ],
+    "footAnchor": [
+      16,
+      36
+    ],
+    "scale": 0.02061122956645345,
+    "alphaThreshold": 50,
+    "existingTechnicalHeight": [
+      28,
+      33
+    ],
+    "observedWalkingHeight": [
+      28,
+      29
+    ],
+    "runtimeSelection": "yanzen-sprite.ts uses numeric pose directly for individual QA and legacy gait; no timing or runtime order changed."
+  },
+  "phaseProposal": [
+    {
+      "index": 0,
+      "name": "CONTACT_L",
+      "instruction": "Anatomical left foot forward and establishing contact, right foot behind, right arm forward, left arm back."
+    },
+    {
+      "index": 1,
+      "name": "LOADING_L",
+      "instruction": "Weight transfers onto left support leg, knee flexes naturally, right heel releases; arms move toward neutral."
+    },
+    {
+      "index": 2,
+      "name": "PASSING_L_SUPPORT",
+      "instruction": "Right free leg passes left supporting leg, pelvis above left support, arms close to midpoint; avoid repeated wide stride."
+    },
+    {
+      "index": 3,
+      "name": "CONTACT_R",
+      "instruction": "Anatomical right foot forward and establishing contact, left foot behind, left arm forward, right arm back."
+    },
+    {
+      "index": 4,
+      "name": "LOADING_R",
+      "instruction": "Weight transfers onto right support leg, knee flexes naturally, left heel releases; arms move toward neutral."
+    },
+    {
+      "index": 5,
+      "name": "PASSING_R_SUPPORT",
+      "instruction": "Left free leg passes right supporting leg, pelvis above right support, arms near midpoint; prepare return to 00."
+    }
+  ],
+  "notes": [
+    "Phase proposal indexes are target functions, not verified current pose labels. A=anatomical left, B=anatomical right; resolve near/far anatomy and occlusion on the master before committing any mapping. No swap, copying, mirror or slot reuse performed.",
+    "Prior source observations are historical triage, current normalized previews were inspected separately at 3x nearest-neighbor. Source master unavailable; Up/04 original was opened separately and alpha inspected; do not claim full source fidelity.",
+    "Alpha XOR counts compare consecutive 32x40 masks (alpha >50), including loop. This measures silhouette change only; it is not proof of correct foot polarity, weight transfer or gait quality. Do not introduce an arbitrary numeric phase gate.",
+    "Preserve all artwork and legacy fallback. Candidate references that fit another phase may be considered for a reviewed one-to-one reindex only with updated ownership and provenance; no two slots share one file or copy bytes. Avoid redraw if equivalent existing pose is verified. No mapping approved here.",
+    "Basic correction remains dependency for runtime promotion; Walking independent prep is permitted. Up/04 residue confirmed by fresh source pixel inspection; no correction mask or new artwork approved. No threshold relaxation."
+  ],
+  "productionOrder": [
+    "Confirm identity master and phase labels across four directions.",
+    "Prioritize left and right missing passing/opposite phase; preserve candidate references; review proposed mappings before artwork.",
+    "Review front/back arm-leg synchronization and closure; fix confirmed alpha/boot issues only.",
+    "Preflight individual proposed motion PNG using scripts/game-assets/preflight-a01-basic-replacement.mjs (now accepts walk). Stage only after visual review. A master-only polish with unchanged runtime pixels is a distinct source fidelity task; do not bypass preflight or falsely certify it as a changed motion replacement.",
+    "Regenerate normalized manifest and derived indices using existing workflow; full stored-motion audit, strict gates, dual-renderer playback and formal approval before production."
+  ],
+  "validation": {
+    "freshNormalizedPixelChecks": "PASS 24/24",
+    "freshSourceSHA256": "NOT RUN (Up/04 Git blob metadata matched)",
+    "masterFidelity": "BLOCKED",
+    "sourceAlphaInspection": "PASS for evidence of Up/04 defect; other sources NOT RUN",
+    "playback": "NOT RUN",
+    "newArtwork": "0",
+    "runtimePromotion": "NONE",
+    "deployment": "NONE"
+  },
+  "entries": [
+    {
+      "assetId": "motion:A01/walk/down/frame-00",
+      "direction": "down",
+      "frameIndex": 0,
+      "proposedTargetPhase": "CONTACT_L",
+      "targetAnatomy": "Anatomical left foot forward and establishing contact, right foot behind, right arm forward, left arm back.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/bef581d44d36d6463c323652-v01.png",
+      "currentSourceSHA256": "93ff522d13dc56817feebed7c05ebe2d842c6a77a4d040d3775440bd452830fd",
+      "currentSourceGitBlobSha": "37f14c16b5bb84a940ae9e40e9954012881c398f",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-00.png",
+      "normalizedGitBlobSha": "a792b2e760519b25b48a6ff896272c913daea32d",
+      "normalizedVisibleBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Left anatomical foot advanced; opposite arm forward, provisional contact reference.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PRESERVE_PHASE_REFERENCE",
+      "instruction": "Preserve source bytes as a provisional phase reference; establish anatomical leading, planted and free foot against master; no automatic reassignment or reuse.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-front.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 1,
+        "xor": 24,
+        "union": 179
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-01",
+      "direction": "down",
+      "frameIndex": 1,
+      "proposedTargetPhase": "LOADING_L",
+      "targetAnatomy": "Weight transfers onto left support leg, knee flexes naturally, right heel releases; arms move toward neutral.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/cbfbeada9b96e6377914ccb0-v01.png",
+      "currentSourceSHA256": "a683c2412c4fd55c2f6af4d78d06ae72beaba871631c139d2b8ab50ba8ed161c",
+      "currentSourceGitBlobSha": "8ac89a6c5ae87b706e88eb0c987689e5e752abdc",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-01.png",
+      "normalizedGitBlobSha": "c70d6f7e42d77f3f69e3575afa3318e80bf4b265",
+      "normalizedVisibleBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Left foot still advanced, arms closer to neutral; similar silhouette to 00, review whether sufficient passing phase.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "REVIEW_REQUIRED",
+      "instruction": "Compare target phase and actual pose; do not redraw solely because of differing texture.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-front.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 2,
+        "xor": 44,
+        "union": 183
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-02",
+      "direction": "down",
+      "frameIndex": 2,
+      "proposedTargetPhase": "PASSING_L_SUPPORT",
+      "targetAnatomy": "Right free leg passes left supporting leg, pelvis above left support, arms close to midpoint; avoid repeated wide stride.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/207fc260cdfe30e746ef1c3e-v01.png",
+      "currentSourceSHA256": "ae2e89d69de29665af878f9cae7f9c8804a3938baf70a9cdb4af2d39b69da063",
+      "currentSourceGitBlobSha": "c2cb69adbd4f0246ef675947cb54c4875f19bc8c",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-02.png",
+      "normalizedGitBlobSha": "ee5f6961f7ec09b5768120c1ef9f9f6770d740e7",
+      "normalizedVisibleBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Right anatomical foot advanced, opposite arm forward; provisional opposite contact reference.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PRESERVE_PHASE_REFERENCE",
+      "instruction": "Preserve source bytes as a provisional phase reference; establish anatomical leading, planted and free foot against master; no automatic reassignment or reuse.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-front.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 3,
+        "xor": 26,
+        "union": 175
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-03",
+      "direction": "down",
+      "frameIndex": 3,
+      "proposedTargetPhase": "CONTACT_R",
+      "targetAnatomy": "Anatomical right foot forward and establishing contact, left foot behind, left arm forward, right arm back.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/f514528bcba11a83aeb5f3a1-v01.png",
+      "currentSourceSHA256": "95302a983d7ab3127b3d4dc87f3458f6ad18351d100ecbb8f8366273e25bfc42",
+      "currentSourceGitBlobSha": "e82e3610bbf9d9b8c8bc4e5c8404743340b605a3",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-03.png",
+      "normalizedGitBlobSha": "714ba6a02c0c364e3a5de6f286f7ffcaae34eb3b",
+      "normalizedVisibleBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Right foot advanced with arms nearer neutral; conspicuous yellow crisscross laces unlike adjacent frames, compare canonical boot design.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW",
+        "BOOT_DETAIL_VARIATION"
+      ],
+      "disposition": "REVIEW_REQUIRED",
+      "instruction": "Compare target phase and actual pose; do not redraw solely because of differing texture. Compare canonical boot and laces; preserve correct design, do not indiscriminately erase laces.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-front.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 4,
+        "xor": 38,
+        "union": 179
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-04",
+      "direction": "down",
+      "frameIndex": 4,
+      "proposedTargetPhase": "LOADING_R",
+      "targetAnatomy": "Weight transfers onto right support leg, knee flexes naturally, left heel releases; arms move toward neutral.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/4485c6b0a3eec6616626e73f-v01.png",
+      "currentSourceSHA256": "ef52cd4da66e277b93ce772ed1f7fea39495cb7aece2f9bce8b3d07303e6bc62",
+      "currentSourceGitBlobSha": "8be98f9ec68c51b382047647507567746fa8ed54",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-04.png",
+      "normalizedGitBlobSha": "1b7da7ca39253285f4f297fb879fcfb6c60bd6fe",
+      "normalizedVisibleBounds": [
+        11,
+        8,
+        21,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Left foot advanced again; arms nearly neutral, review timing and passing phase.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "REVIEW_REQUIRED",
+      "instruction": "Compare target phase and actual pose; do not redraw solely because of differing texture.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-front.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 5,
+        "xor": 40,
+        "union": 181
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-05",
+      "direction": "down",
+      "frameIndex": 5,
+      "proposedTargetPhase": "PASSING_R_SUPPORT",
+      "targetAnatomy": "Left free leg passes right supporting leg, pelvis above right support, arms near midpoint; prepare return to 00.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/b39f65bbd6df3eb4a574cf48-v01.png",
+      "currentSourceSHA256": "f1fc8b4733b92651be4c56f1be996c7177852386bfe685981d13ee4ef9c9b1d9",
+      "currentSourceGitBlobSha": "dcedc440a7b82edda5d6868f0f5cce7a8a050ff3",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-05.png",
+      "normalizedGitBlobSha": "7edc629d9dbab52bec38dc451568587882a53936",
+      "normalizedVisibleBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Right foot advanced; similar to 02 with reduced arm swing, review loop closure.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "REVIEW_REQUIRED",
+      "instruction": "Compare target phase and actual pose; do not redraw solely because of differing texture.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-front.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 0,
+        "xor": 42,
+        "union": 190
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-00",
+      "direction": "left",
+      "frameIndex": 0,
+      "proposedTargetPhase": "CONTACT_L",
+      "targetAnatomy": "Anatomical left foot forward and establishing contact, right foot behind, right arm forward, left arm back.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/e0bff42e3531e1d1b72baa11-v01.png",
+      "currentSourceSHA256": "3be5278b920e8d6b15735fc5c78ba48f48cb5f889dfb53f27cd47b9cf4a2b64c",
+      "currentSourceGitBlobSha": "7521a92586f77ba831450f7a8af93eb6d9c1b80b",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-00.png",
+      "normalizedGitBlobSha": "ffb6eac4aa8c5b8d495c40e4b8ce43fe45786bd0",
+      "normalizedVisibleBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Near leg extends forward and near arm trails; wide stride, provisional reference.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PRESERVE_PHASE_REFERENCE",
+      "instruction": "Preserve source bytes as a provisional phase reference; establish anatomical leading, planted and free foot against master; no automatic reassignment or reuse.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-left.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 1,
+        "xor": 61,
+        "union": 185
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-01",
+      "direction": "left",
+      "frameIndex": 1,
+      "proposedTargetPhase": "LOADING_L",
+      "targetAnatomy": "Weight transfers onto left support leg, knee flexes naturally, right heel releases; arms move toward neutral.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/95382f8d13f39c1f1b5afa90-v01.png",
+      "currentSourceSHA256": "b0d8037b1efde81167fb7e68b4678eef100264c9f09e9e58c5505647f0a288a7",
+      "currentSourceGitBlobSha": "c2fa2409957a91f4eef99267c74dd1c99abbc01e",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-01.png",
+      "normalizedGitBlobSha": "187f66a9167fb6106c2e6fda6779c62007c63c9b",
+      "normalizedVisibleBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Same near-leg and near-arm polarity, leading toe raised; not a visibly distinct passing pose.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "REVIEW_REQUIRED",
+      "instruction": "Compare target phase and actual pose; do not redraw solely because of differing texture.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-left.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 2,
+        "xor": 71,
+        "union": 190
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-02",
+      "direction": "left",
+      "frameIndex": 2,
+      "proposedTargetPhase": "PASSING_L_SUPPORT",
+      "targetAnatomy": "Right free leg passes left supporting leg, pelvis above left support, arms close to midpoint; avoid repeated wide stride.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/12319a8d97bc6244481a01ca-v01.png",
+      "currentSourceSHA256": "516fac71b0c0b65c5eb8830678b3e211e279bd9ceefa5e097cde77ef4d8c25dd",
+      "currentSourceGitBlobSha": "7f78cccf2575c3673987d7556c9cbacd0f7a368a",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-02.png",
+      "normalizedGitBlobSha": "937a992b749fa6641c0fcfeb05c99cd621b84faa",
+      "normalizedVisibleBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Same polarity and spread legs; trailing heel raised, limited phase progression.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PROPOSE_REAUTHOR_AFTER_PHASE_MAPPING",
+      "instruction": "Proposed redraw at target phase if no existing independently owned pose qualifies after full master and cycle review.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-left.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 3,
+        "xor": 103,
+        "union": 207
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-03",
+      "direction": "left",
+      "frameIndex": 3,
+      "proposedTargetPhase": "CONTACT_R",
+      "targetAnatomy": "Anatomical right foot forward and establishing contact, left foot behind, left arm forward, right arm back.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/187f4c05d6f23f3210956c7b-v01.png",
+      "currentSourceSHA256": "b772e66966a2fcb4f12c4c114840e9bb044254b78829d97e68ef08f6b6990295",
+      "currentSourceGitBlobSha": "345fb6179d628ca280caed992ccc2bb89e74683f",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-03.png",
+      "normalizedGitBlobSha": "8fc1f6b905068f636c43c140e51ed160dfee731d",
+      "normalizedVisibleBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Same polarity and wide stride; front toe lifted; conspicuous laces appear.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW",
+        "BOOT_DETAIL_VARIATION"
+      ],
+      "disposition": "PROPOSE_REAUTHOR_AFTER_PHASE_MAPPING",
+      "instruction": "Proposed redraw at target phase if no existing independently owned pose qualifies after full master and cycle review. Compare canonical boot and laces; preserve correct design, do not indiscriminately erase laces.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-left.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 4,
+        "xor": 101,
+        "union": 202
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-04",
+      "direction": "left",
+      "frameIndex": 4,
+      "proposedTargetPhase": "LOADING_R",
+      "targetAnatomy": "Weight transfers onto right support leg, knee flexes naturally, left heel releases; arms move toward neutral.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/5d9af7fe748f75c615760e1b-v01.png",
+      "currentSourceSHA256": "4bcf5a49229fb53c5d9288fe6260d1a69fe26ed8851355531301606ee06e1726",
+      "currentSourceGitBlobSha": "85231897c7207c3e9b1036e2f9d6688ad681f528",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-04.png",
+      "normalizedGitBlobSha": "2568b00949f55bd8f0db35cd105751d0f4cbf458",
+      "normalizedVisibleBounds": [
+        9,
+        8,
+        24,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Same polarity and spread legs, trailing heel lifted; laced boot variant persists.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW",
+        "BOOT_DETAIL_VARIATION"
+      ],
+      "disposition": "PROPOSE_REAUTHOR_AFTER_PHASE_MAPPING",
+      "instruction": "Proposed redraw at target phase if no existing independently owned pose qualifies after full master and cycle review. Compare canonical boot and laces; preserve correct design, do not indiscriminately erase laces.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-left.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 5,
+        "xor": 14,
+        "union": 157
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-05",
+      "direction": "left",
+      "frameIndex": 5,
+      "proposedTargetPhase": "PASSING_R_SUPPORT",
+      "targetAnatomy": "Left free leg passes right supporting leg, pelvis above right support, arms near midpoint; prepare return to 00.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/59ca8ed5467f33f0d246d0fd-v01.png",
+      "currentSourceSHA256": "c54eacf7f714c3396572e456ab2e26e7da569704cb10f7e7c13b5c2f17af2e96",
+      "currentSourceGitBlobSha": "7028b4ac7f16b5f25ef848e6e91484d6f32af4b6",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-05.png",
+      "normalizedGitBlobSha": "cef09b6293918fbb439f1dce46b48233bdcf202c",
+      "normalizedVisibleBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Same polarity and spread legs; laced boot variant persists; no clear crossover before loop.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW",
+        "BOOT_DETAIL_VARIATION"
+      ],
+      "disposition": "PROPOSE_REAUTHOR_AFTER_PHASE_MAPPING",
+      "instruction": "Proposed redraw at target phase if no existing independently owned pose qualifies after full master and cycle review. Compare canonical boot and laces; preserve correct design, do not indiscriminately erase laces.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-left.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 0,
+        "xor": 18,
+        "union": 163
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-00",
+      "direction": "right",
+      "frameIndex": 0,
+      "proposedTargetPhase": "CONTACT_L",
+      "targetAnatomy": "Anatomical left foot forward and establishing contact, right foot behind, right arm forward, left arm back.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/2e11aab926e2b5ddcf3e145f-v01.png",
+      "currentSourceSHA256": "3d905807b199298b55dcbe0f8794eb403412df5395eb52cca71e5e3977244cf2",
+      "currentSourceGitBlobSha": "f5e79eab517391b2629fb2c486c0f4b231f76c76",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-00.png",
+      "normalizedGitBlobSha": "ad19270e18b43a7c5028d5f7b1533d864c9bda78",
+      "normalizedVisibleBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Near leg forward and near arm trailing; wide stride, provisional reference; bag flap button rather than large front buckle, compare master and occlusion.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PRESERVE_PHASE_REFERENCE",
+      "instruction": "Preserve source bytes as a provisional phase reference; establish anatomical leading, planted and free foot against master; no automatic reassignment or reuse. Compare bag flap/buckle and actual occlusion against master.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-right.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 1,
+        "xor": 90,
+        "union": 194
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-01",
+      "direction": "right",
+      "frameIndex": 1,
+      "proposedTargetPhase": "LOADING_L",
+      "targetAnatomy": "Weight transfers onto left support leg, knee flexes naturally, right heel releases; arms move toward neutral.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/68e04dbc255e84bc179327c7-v01.png",
+      "currentSourceSHA256": "e13ca347a7436505a0ca374835a77a29430a166000de2b479a62816c01d9c39e",
+      "currentSourceGitBlobSha": "e745882d0f0e605a1ed414c7a17d284cfd685aa4",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-01.png",
+      "normalizedGitBlobSha": "95c50761d02979575a2e5d8b58751eb94657cbd1",
+      "normalizedVisibleBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Same polarity with front toe lifted; prominent yellow laces unlike adjacent frames.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW",
+        "BOOT_DETAIL_VARIATION"
+      ],
+      "disposition": "REVIEW_REQUIRED",
+      "instruction": "Compare target phase and actual pose; do not redraw solely because of differing texture. Compare canonical boot and laces; preserve correct design, do not indiscriminately erase laces.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-right.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 2,
+        "xor": 95,
+        "union": 200
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-02",
+      "direction": "right",
+      "frameIndex": 2,
+      "proposedTargetPhase": "PASSING_L_SUPPORT",
+      "targetAnatomy": "Right free leg passes left supporting leg, pelvis above left support, arms close to midpoint; avoid repeated wide stride.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/f4255c3f0dd7ec142748274b-v01.png",
+      "currentSourceSHA256": "4b453b965312cd6df9eac2682200d64438dbe9d874a730106251473ea1b42524",
+      "currentSourceGitBlobSha": "5919808bf31ce0611bef2c20682591257d42176d",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-02.png",
+      "normalizedGitBlobSha": "5646ea0a2ef43b94a7fb66751bd7c6c74028ad90",
+      "normalizedVisibleBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Same polarity and wide stride; trailing heel lifted, no visible passing pose.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PROPOSE_REAUTHOR_AFTER_PHASE_MAPPING",
+      "instruction": "Proposed redraw at target phase if no existing independently owned pose qualifies after full master and cycle review.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-right.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 3,
+        "xor": 61,
+        "union": 181
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-03",
+      "direction": "right",
+      "frameIndex": 3,
+      "proposedTargetPhase": "CONTACT_R",
+      "targetAnatomy": "Anatomical right foot forward and establishing contact, left foot behind, left arm forward, right arm back.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/6aa0b8d693d510d0f129b0a3-v01.png",
+      "currentSourceSHA256": "c7285ef600c909404897b900c636c722ffc74330ebf3f9867ec6f59192ebae72",
+      "currentSourceGitBlobSha": "b1d0b98f0fc8747968d1392a60cd008397578f04",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-03.png",
+      "normalizedGitBlobSha": "6be3a12ef869a01b6e0e0fe4544867f31a77d260",
+      "normalizedVisibleBounds": [
+        9,
+        8,
+        22,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Same polarity and extended stride with front toe raised.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PROPOSE_REAUTHOR_AFTER_PHASE_MAPPING",
+      "instruction": "Proposed redraw at target phase if no existing independently owned pose qualifies after full master and cycle review.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-right.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 4,
+        "xor": 95,
+        "union": 203
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-04",
+      "direction": "right",
+      "frameIndex": 4,
+      "proposedTargetPhase": "LOADING_R",
+      "targetAnatomy": "Weight transfers onto right support leg, knee flexes naturally, left heel releases; arms move toward neutral.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/4075adc90e2e13c54c9a2c5d-v01.png",
+      "currentSourceSHA256": "fa3132bffc8919b229cf33d60bc95ba6a212cebf0f9094d97e093393c03ff800",
+      "currentSourceGitBlobSha": "ec10ab90f498312caffe7647c42aaa2486904c01",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-04.png",
+      "normalizedGitBlobSha": "0761ec3ec5c1ecc0517fb062c216e158fd7b84de",
+      "normalizedVisibleBounds": [
+        8,
+        7,
+        24,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Same polarity, wide stride and trailing heel lifted; compare to 00.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PROPOSE_REAUTHOR_AFTER_PHASE_MAPPING",
+      "instruction": "Proposed redraw at target phase if no existing independently owned pose qualifies after full master and cycle review.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-right.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 5,
+        "xor": 56,
+        "union": 185
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-05",
+      "direction": "right",
+      "frameIndex": 5,
+      "proposedTargetPhase": "PASSING_R_SUPPORT",
+      "targetAnatomy": "Left free leg passes right supporting leg, pelvis above right support, arms near midpoint; prepare return to 00.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/4e85928095af455f93d00d3c-v01.png",
+      "currentSourceSHA256": "0b01c8c50eab602e90c7e53ee9bfe2c70e994e02298ff3a02bf4d00cfe922efb",
+      "currentSourceGitBlobSha": "b3f0d7f43d3fd9c693575624c293e7bd422225bc",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-05.png",
+      "normalizedGitBlobSha": "3d5d4cd7d79b419f4d8ac79592ab4ca40424b3e8",
+      "normalizedVisibleBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "normalizedHeight": 28,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Opposite near/far arm and leg polarity finally visible; provisional opposite contact reference; no clear passing pose before loop.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PRESERVE_PHASE_REFERENCE",
+      "instruction": "Preserve source bytes as a provisional phase reference; establish anatomical leading, planted and free foot against master; no automatic reassignment or reuse.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-right.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 0,
+        "xor": 71,
+        "union": 184
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-00",
+      "direction": "up",
+      "frameIndex": 0,
+      "proposedTargetPhase": "CONTACT_L",
+      "targetAnatomy": "Anatomical left foot forward and establishing contact, right foot behind, right arm forward, left arm back.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/7d3a68dc2e469a3d3e144c39-v01.png",
+      "currentSourceSHA256": "29c7182f9a5f086ed34e046dc87df6012b4a010a3f480df52f0274eb9ff11a20",
+      "currentSourceGitBlobSha": "dd7594464beb50529e1e8143597667a1e37171f1",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-00.png",
+      "normalizedGitBlobSha": "9d58c62a551ce470916437e4b74ad377fe9f481b",
+      "normalizedVisibleBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Rear view, right boot lifted with sole visible, left foot planted; left arm appears advanced.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PRESERVE_PHASE_REFERENCE",
+      "instruction": "Preserve source bytes as a provisional phase reference; establish anatomical leading, planted and free foot against master; no automatic reassignment or reuse.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-back.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 1,
+        "xor": 24,
+        "union": 176
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-01",
+      "direction": "up",
+      "frameIndex": 1,
+      "proposedTargetPhase": "LOADING_L",
+      "targetAnatomy": "Weight transfers onto left support leg, knee flexes naturally, right heel releases; arms move toward neutral.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/a39bd2d85ba58b116f5f144a-v01.png",
+      "currentSourceSHA256": "43bbdaac568503d688b1e31ff4132fad53e258e076ec0d6b4b6ce785b1b62d38",
+      "currentSourceGitBlobSha": "3e7ec1b40e3bdcc85a6fc5341b4f95b044c6c694",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-01.png",
+      "normalizedGitBlobSha": "23a1cc7c3a3bb884b0cd25590afa767852116927",
+      "normalizedVisibleBounds": [
+        10,
+        7,
+        21,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Same lifted right boot and arm polarity; similar pose to 00.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "REVIEW_REQUIRED",
+      "instruction": "Compare target phase and actual pose; do not redraw solely because of differing texture.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-back.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 2,
+        "xor": 29,
+        "union": 177
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-02",
+      "direction": "up",
+      "frameIndex": 2,
+      "proposedTargetPhase": "PASSING_L_SUPPORT",
+      "targetAnatomy": "Right free leg passes left supporting leg, pelvis above left support, arms close to midpoint; avoid repeated wide stride.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/34b197613b56af2e9b8bb6ae-v01.png",
+      "currentSourceSHA256": "77cf10a59ed74e19dfa751a9d1f2ca0a7e9aa91b637b7ffe6e6f760ecbc396c6",
+      "currentSourceGitBlobSha": "eefbff37616d7176e3a299dbc8aeb409dac39b51",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-02.png",
+      "normalizedGitBlobSha": "b77eab1fbba3f8f4e37e585d10f67b221fe6af83",
+      "normalizedVisibleBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Left boot sole visible, right boot ahead; reversed arm polarity; evaluate foot contact and ground plane.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "PRESERVE_PHASE_REFERENCE",
+      "instruction": "Preserve source bytes as a provisional phase reference; establish anatomical leading, planted and free foot against master; no automatic reassignment or reuse.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-back.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 3,
+        "xor": 30,
+        "union": 174
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-03",
+      "direction": "up",
+      "frameIndex": 3,
+      "proposedTargetPhase": "CONTACT_R",
+      "targetAnatomy": "Anatomical right foot forward and establishing contact, left foot behind, left arm forward, right arm back.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/d7b8a04630daf2e9b709ed80-v01.png",
+      "currentSourceSHA256": "2a3a6b5b25436fd81143f6a5da09f3ebc5c883cdf925b57cfd84dfe040f99332",
+      "currentSourceGitBlobSha": "3f7b059592c7998deebdf640022ecacbdd789b41",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-03.png",
+      "normalizedGitBlobSha": "219714ec1d93ed71fdb0134e611ccdffa3b17709",
+      "normalizedVisibleBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Right boot lifted again, but left arm trails as in 02; review arm/leg synchronization.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "REVIEW_REQUIRED",
+      "instruction": "Compare target phase and actual pose; do not redraw solely because of differing texture.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-back.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 4,
+        "xor": 39,
+        "union": 177
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-04",
+      "direction": "up",
+      "frameIndex": 4,
+      "proposedTargetPhase": "LOADING_R",
+      "targetAnatomy": "Weight transfers onto right support leg, knee flexes naturally, left heel releases; arms move toward neutral.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/d481815ce51448253dde49e1-v01.png",
+      "currentSourceSHA256": "9ef44d2e70ee9e6e7f98ba7cf577eb8acbd391abf5bb85921fdc00a2a370008d",
+      "currentSourceGitBlobSha": "84a7b2a037da1ddeb76af3a0427b1c936bccc020",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-04.png",
+      "normalizedGitBlobSha": "1e620bcd87f582a295b73ec963f76ca8e334fcf9",
+      "normalizedVisibleBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Rear view; visible white residual regions in the gap between legs and between right arm/torso, not present in neighboring source images; also right sole visible with left arm trailing. Confirm alpha values and correct isolated artwork; do not stretch or erase clothing.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW",
+        "VISIBLE_BACKGROUND_RESIDUE"
+      ],
+      "disposition": "POLISH_AFTER_ALPHA_AND_PHASE_REVIEW",
+      "instruction": "Source PNG now visually opened and near-opaque white residue confirmed in the two gaps. Review complete component boundaries, protect clothing edges, resolve gait phase and compare master before replacement. Do not remove white globally or use ROI as a deletion mask.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-back.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 5,
+        "xor": 42,
+        "union": 180
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false,
+      "sourceFreshVisualInspected": true,
+      "sourceGitBlobMatch": true,
+      "sourceAlphaEvidence": {
+        "dimensions": [
+          1086,
+          1448
+        ],
+        "method": "Direct RGBA PNG decode; visually identified gaps; count near-white pixels with min RGB >=235, max-min <=20 and alpha >50 within exclusive ROI. ROI counts are lower-bound samples, not an exact correction mask.",
+        "regions": [
+          {
+            "region": "right arm torso",
+            "roi": [
+              620,
+              480,
+              700,
+              690
+            ],
+            "nearWhitePixels": 2978,
+            "alphaRange": [
+              222,
+              254
+            ],
+            "alpha250OrMore": 2969,
+            "nearWhiteBounds": [
+              646,
+              507,
+              700,
+              676
+            ]
+          },
+          {
+            "region": "between legs",
+            "roi": [
+              475,
+              825,
+              540,
+              1190
+            ],
+            "nearWhitePixels": 4510,
+            "alphaRange": [
+              236,
+              254
+            ],
+            "alpha250OrMore": 4474,
+            "nearWhiteBounds": [
+              502,
+              866,
+              540,
+              1187
+            ]
+          }
+        ],
+        "totalSampleNearWhite": 7488,
+        "alpha250OrMoreTotal": 7443,
+        "conclusion": "Visible nearly opaque white pixels within the two anatomically empty gaps confirm residual background; full mask requires careful boundary review. No edits performed."
+      }
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-05",
+      "direction": "up",
+      "frameIndex": 5,
+      "proposedTargetPhase": "PASSING_R_SUPPORT",
+      "targetAnatomy": "Left free leg passes right supporting leg, pelvis above right support, arms near midpoint; prepare return to 00.",
+      "currentSourcePath": "game-assets/candidates/characters/A01-v2/individual/20c26a6c7b18f7482f1c4837-v01.png",
+      "currentSourceSHA256": "4c64f8258b8c6860f0e91bfb936cbf71cfda0496ec2f836f1b1cad924987ca5d",
+      "currentSourceGitBlobSha": "719f79db3968aa30778da66874cad553708901ec",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-05.png",
+      "normalizedGitBlobSha": "444517de3f17c84c27c677afac6b54fb0641d031",
+      "normalizedVisibleBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "normalizedHeight": 29,
+      "normalizedPixelContract": "PASS",
+      "normalizedGitBlobMatch": true,
+      "normalizedBoundsMatch": true,
+      "normalizedPreviewInspected": true,
+      "priorObservation": "Left sole visible again, arm polarity similar to 02–04; review loop closure and transition.",
+      "flags": [
+        "GAIT_SEQUENCE_REVIEW"
+      ],
+      "disposition": "REVIEW_REQUIRED",
+      "instruction": "Compare target phase and actual pose; do not redraw solely because of differing texture.",
+      "bodyMaster": "game-assets/masters/characters/A01/identity-v2/body-back.png",
+      "nextAlphaMaskDifference": {
+        "nextFrame": 0,
+        "xor": 34,
+        "union": 179
+      },
+      "runtimeApproved": false,
+      "formalFidelityApproved": false
+    }
+  ]
+}

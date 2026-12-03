@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "mainUploadRef": "4a7c14e95b26bed6bc0ab8a21aa443717d49f552",
+  "qaBaseline": "5cdbdb883ec99a3a216bbd3ebc649be51bcfd0d6",
+  "scope": "tmp upload selection A01 basic/down/frame-02; isolated candidate only",
+  "summary": {
+    "pngPaths": 9,
+    "uniqueBlobs": 8,
+    "selected": 1,
+    "heldUnique": 2,
+    "duplicateAliases": 1,
+    "alreadyRejected": 2,
+    "newlyRejected": 3,
+    "activeReplacements": 0
+  },
+  "records": [
+    {
+      "name": "A01-basic-down-02-r01.png",
+      "sourcePath": "tmp/A01-basic-down-02-r01.png",
+      "gitBlobSha": "b653f6ea8d15d942f0ccf93992fa4acecfbfc5e2",
+      "bytes": 1762108,
+      "decision": "HOLD_BINARY_UNREADABLE",
+      "reason": "Named target; 1762108-byte binary unavailable to connector. No admission.",
+      "destination": "game-assets/candidates/characters/A01-v2/inbox-review/20261130-basic-down-02/A01-basic-down-02-r01.png",
+      "runtimeApproved": false
+    },
+    {
+      "name": "Confident Explorer in Utility Gear.png",
+      "sourcePath": "tmp/Confident Explorer in Utility Gear.png",
+      "gitBlobSha": "b653f6ea8d15d942f0ccf93992fa4acecfbfc5e2",
+      "bytes": 1762108,
+      "decision": "DUPLICATE_ALIAS",
+      "reason": "Same blob as R01; only one preserved copy.",
+      "destination": "game-assets/candidates/characters/A01-v2/inbox-review/20261130-basic-down-02/A01-basic-down-02-r01.png",
+      "runtimeApproved": false
+    },
+    {
+      "name": "A01-basic-down-frame-01-gen1.png",
+      "sourcePath": "tmp/A01-basic-down-frame-01-gen1.png",
+      "gitBlobSha": "f4601ab900c92d52d7c6fcfbb0c3e010d508b2d7",
+      "bytes": 670723,
+      "decision": "ALREADY_REJECTED",
+      "reason": "Intake VISUAL_QA_REJECTED, already retained as individual/5841c6fabbb03f0c1c96e7ed.png.",
+      "destination": null,
+      "runtimeApproved": false
+    },
+    {
+      "name": "A01-basic-down-frame-01-gen2.png",
+      "sourcePath": "tmp/A01-basic-down-frame-01-gen2.png",
+      "gitBlobSha": "cd9cf1823bab05b459bd66eb38c3dd1e166e2480",
+      "bytes": 756794,
+      "decision": "ALREADY_REJECTED",
+      "reason": "Intake VISUAL_QA_REJECTED, already retained as individual/5841c6fabbb03f0c1c96e7ed-v02.png.",
+      "destination": null,
+      "runtimeApproved": false
+    },
+    {
+      "name": "Downward-Step Adventurer Sprite-2.png",
+      "sourcePath": "tmp/Downward-Step Adventurer Sprite-2.png",
+      "gitBlobSha": "ee1b0e7ad31ed133b951d9a26b776418433b789b",
+      "bytes": 899895,
+      "decision": "REJECT_FOR_SLOT",
+      "reason": "1080x1456 uncalibrated source; apparent viewer-right lead. No resize.",
+      "destination": null,
+      "runtimeApproved": false
+    },
+    {
+      "name": "Downward-Striding RPG Adventurer Sprite-3.png",
+      "sourcePath": "tmp/Downward-Striding RPG Adventurer Sprite-3.png",
+      "gitBlobSha": "512eab1ca9147e5b015ac151aa6948be02ec0aa8",
+      "bytes": 901455,
+      "decision": "REJECT_FOR_SLOT",
+      "reason": "1086x1448; 29px technical pass; repeats viewer-right leading foot.",
+      "destination": null,
+      "runtimeApproved": false
+    },
+    {
+      "name": "Pixel Art Adventurer Walking Sprite-1.png",
+      "sourcePath": "tmp/Pixel Art Adventurer Walking Sprite-1.png",
+      "gitBlobSha": "80574c68946e0e156085bb92dc4e33f8c5073207",
+      "bytes": 658043,
+      "decision": "HOLD_ALTERNATE_FIDELITY",
+      "reason": "1086x1448; 29px technical pass; viewer-left lead but head/body proportion drift. Alternate, not selected.",
+      "destination": "game-assets/candidates/characters/A01-v2/inbox-review/20261130-basic-down-02/Pixel-Art-Adventurer-Walking-Sprite-1.png",
+      "runtimeApproved": false
+    },
+    {
+      "name": "Pixel Art Explorer Walking Forward.png",
+      "sourcePath": "tmp/Pixel Art Explorer Walking Forward.png",
+      "gitBlobSha": "46d5a3f062a7fcd32604cabd73479972df5fad53",
+      "bytes": 782730,
+      "decision": "SELECTED_R04_REVIEW_PENDING",
+      "reason": "Matches exact Git blob in prior R04 QA. 1086x1448; fixed export 29px; right anatomical foot leads, left arm advances. Head/boot fidelity and full preflight pending; no active supersession.",
+      "destination": "game-assets/candidates/characters/A01-v2/inbox-review/20261130-basic-down-02/A01-basic-down-02-r04.png",
+      "runtimeApproved": false
+    },
+    {
+      "name": "Pixel Art Farm Life Character Sprite.png",
+      "sourcePath": "tmp/Pixel Art Farm Life Character Sprite.png",
+      "gitBlobSha": "7dcdc99446616d0b991987c041bfb9d24a9a4e82",
+      "bytes": 652646,
+      "decision": "REJECT_FOR_SLOT",
+      "reason": "1086x1448; 27px fails dynamic minimum; neutral/chibi stance.",
+      "destination": null,
+      "runtimeApproved": false
+    }
+  ],
+  "selected": {
+    "assetId": "motion:A01/basic/down/frame-02",
+    "sourcePath": "game-assets/candidates/characters/A01-v2/inbox-review/20261130-basic-down-02/A01-basic-down-02-r04.png",
+    "gitBlobSha": "46d5a3f062a7fcd32604cabd73479972df5fad53",
+    "sha256FromPriorLocalQA": "f83194d93b9c7c3cd6742c0137d5d1e617d28e1b8930571f67a21cb69bf65459",
+    "sourceCanvas": [
+      1086,
+      1448
+    ],
+    "fixedScale": 0.02061122956645345,
+    "visibleHeight": 29,
+    "sourceBoundsAlphaGt50": [
+      281,
+      11,
+      791,
+      1424
+    ],
+    "targetCanvas": [
+      24,
+      32
+    ],
+    "footAnchor": [
+      12,
+      30
+    ],
+    "status": "SELECTED_TECHNICAL_SAMPLE_PASS_FIDELITY_PENDING",
+    "runtimeApproved": false,
+    "activeIntakeChanged": false,
+    "priorQA": "docs/game-dev/A01_BASIC_DOWN_02_R04_INTAKE_QA_20261130.md"
+  },
+  "evidence": "Five new unique readable PNGs decoded and compared against the three current Basic down source thumbnails. Named large blob inaccessible. Prior R04 local SHA-256 and matching Git blob retained; fresh independent SHA-256 not computed. Full master unavailable. Preserve original active source ebd8851ee651910354604c4a82d8fd539362ebd5 and runtime fallback.",
+  "cleanup": "After destination blob verification, remove known batch PNGs from both inboxes; rejected files recoverable at immutable mainUploadRef, old rejected intake untouched. Keep tmp/README.md and move developer tracker and R04 QA note to docs/game-dev.",
+  "notRun": [
+    "Full checkout preflight against 83 peer visible fingerprints",
+    "Formal fidelity/owner approval",
+    "Normalized manifest replacement",
+    "Runtime playback",
+    "Deployment"
+  ]
+}
