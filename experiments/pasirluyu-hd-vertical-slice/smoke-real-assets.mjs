@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from '@playwright/test';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {statSync} from 'node:fs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 assert.ok(process.argv.length===3||process.argv.length===4,
@@ -55,7 +56,37 @@ const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'
 const clean=execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim()==='';
 const result={revision,clean,environmentSources:registry.length,scope:'Real PNG experimental Lab smoke; not production admission or visual approval',
  frameSet:contact?'contact-calibrated (camera 25)':hd?'v0.9 (camera 25)':'legacy v0.1',framesPerCamera:128,results:[],visualApproval:'PENDING'};
-const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+// Prefer an explicitly configured executable, then installed Windows Chrome/Edge,
+ // then Playwright's managed browser. Never download or modify system configuration.
+function selectBrowser(env,platform,isFile){
+ if(env.CHROMIUM_PATH){
+  if(!isAbsolute(env.CHROMIUM_PATH)||!isFile(env.CHROMIUM_PATH))throw Error('YZ_BROWSER_OVERRIDE_INVALID');
+  return {source:'EXPLICIT',executablePath:env.CHROMIUM_PATH};
+ }
+ if(platform==='win32'){
+  const candidates=[];
+  for(const base of [env.ProgramFiles,env['ProgramFiles(x86)'],env.LOCALAPPDATA].filter(Boolean)){
+   candidates.push(join(base,'Google','Chrome','Application','chrome.exe'),join(base,'Microsoft','Edge','Application','msedge.exe'));
+  }
+  const executablePath=candidates.find(isFile);
+  if(executablePath)return {source:'SYSTEM_CHROMIUM',executablePath};
+ }
+ return {source:'PLAYWRIGHT_MANAGED'};
+}
+let browser;
+try{
+ const choice=selectBrowser(process.env,process.platform,path=>{try{return statSync(path).isFile()}catch{return false}});
+ result.browserSource=choice.source;
+ browser=await chromium.launch({headless:true,...(choice.executablePath?{executablePath:choice.executablePath}:{})});
+}catch(error){
+ const message=String(error.message);
+ result.status='FAIL';
+ result.browserDiagnostic=message.includes('YZ_BROWSER_OVERRIDE_INVALID')?'BROWSER_OVERRIDE_INVALID':message.includes("Executable doesn't exist")?'BROWSER_EXECUTABLE_MISSING':'BROWSER_LAUNCH_FAILED';
+ result.results=['desktop','mobile'].map(device=>({device,status:'FAIL',stage:'browser-launch'}));
+ await writeFile(join(out,'REAL-ASSET-SMOKE.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+ console.error(message); // local logs only
+ process.exit(1);
+}
 let failed=false;
 try{
  for(const [label,options] of [['desktop',{viewport:{width:1280,height:900}}],['mobile',{viewport:{width:390,height:844},hasTouch:true,isMobile:true}]]){
