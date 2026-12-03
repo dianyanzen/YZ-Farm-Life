@@ -12,6 +12,7 @@ const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const ref='refs/heads/qa-evidence';
 const profiles={
  'psl02':{script:'experiments/pasirluyu-hd-vertical-slice/smoke-real-assets.mjs',report:'REAL-ASSET-SMOKE.json',timeout:900000},
+ 'a01-contact-recovery':{python:'tools/a01-glb-renderer/recover_contact_pilot.py',report:'CONTACT-CALIBRATION.json',timeout:300000},
  'a01-contact-pilot':{python:'tools/a01-glb-renderer/render_v02.py',report:'CONTACT-CALIBRATION.json',timeout:900000},
  'a01-contact':{python:'tools/a01-glb-renderer/analyze_contact.py',report:'A01-CONTACT.json',timeout:300000},
  'a01-gait-pilot':{script:'scripts/game-assets/export-a01-gait-pilot.mjs',report:'A01-GAIT-PILOT.json',timeout:900000},
@@ -42,9 +43,14 @@ function safeReport(profile,raw,sha){
   return {status:status(raw.status),clean:b(raw.clean),environmentSources:n(raw.environmentSources),framesPerCamera:n(raw.framesPerCamera),
     frameSet:['legacy v0.1','v0.9 (camera 25)'].includes(raw.frameSet)?raw.frameSet:null,visualApproval:'PENDING',results};
  }
- if(profile==='a01-contact-pilot'){
+ if(profile==='a01-contact-pilot'||profile==='a01-contact-recovery'){
   if(raw.revision!==sha)return null;
-  return projectContactPilot(raw);
+  const projected=projectContactPilot(raw);if(!projected)return null;
+  if(profile==='a01-contact-recovery'){
+   if(raw.sourceRenderRevision!=='637d4c9996fdd4af0c84b79774e8cb14b8f99074'||raw.originalEvidenceCommit!=='4bd79fd91ff0a57551889abc3239e66dcb488590'||raw.recoveryMode!=='VALIDATE_EXISTING_OUTPUT_NO_RERENDER'||typeof raw.originalManifestSha256!=='string'||!/^[a-f0-9]{64}$/.test(raw.originalManifestSha256))return null;
+   return {...projected,sourceRenderRevision:raw.sourceRenderRevision,originalEvidenceCommit:raw.originalEvidenceCommit,recoveryMode:raw.recoveryMode,originalManifestSha256:raw.originalManifestSha256};
+  }
+  return projected;
  }
  if(profile==='a01-contact'){
   if(raw.revision!==sha)return null;
@@ -216,6 +222,8 @@ function selfTest(){
  const cal={offsetMilli:5,denseBeforeMinMilli:5,denseBeforeMaxMilli:25,denseAfterMinMilli:0,denseAfterMaxMilli:20,sampledAfterMilli:Array(12).fill(8),relativeMotionPreserved:true};
  const pilotRaw={sourceSha256:source,frameCount:128,camera:25,denseSamplesPerGait:121,size:[512,512],anchor:[256,448],status:'PASS',clean:true,calibration:{Walking:cal,Running:cal},frames:pilotFrames,private:secret};
  const pilot=projectContactPilot(pilotRaw);assert.equal(pilot.frames.length,128);assert.ok(!JSON.stringify(pilot).includes(secret));assert.equal(projectContactPilot({...pilotRaw,frames:pilotFrames.slice(1)}),null);
+ const recoveryRaw={...pilotRaw,revision:sha,sourceRenderRevision:'637d4c9996fdd4af0c84b79774e8cb14b8f99074',originalEvidenceCommit:'4bd79fd91ff0a57551889abc3239e66dcb488590',recoveryMode:'VALIDATE_EXISTING_OUTPUT_NO_RERENDER',originalManifestSha256:'b'.repeat(64)};
+ const recovered=safeReport('a01-contact-recovery',recoveryRaw,sha);assert.equal(recovered.sourceRenderRevision,recoveryRaw.sourceRenderRevision);assert.ok(!JSON.stringify(recovered).includes(secret));assert.equal(safeReport('a01-contact-recovery',{...recoveryRaw,sourceRenderRevision:secret},sha),null);
  console.log('Evidence projection self-test PASS');
 }
 function git(args,{index,input,allowFail=false}={}){
@@ -281,7 +289,7 @@ function publish(files,summaryFile,runPath,profile,out){
 function main(){
  if(process.argv[2]==='--self-test'){selfTest();return}
  const profile=process.argv[2],config=profiles[profile];
- assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|a01-integration|a01-gait-pilot|a01-contact|a01-contact-pilot|qa-check|release-check> <external-output-parent>');
+ assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|a01-integration|a01-gait-pilot|a01-contact|a01-contact-pilot|a01-contact-recovery|qa-check|release-check> <external-output-parent>');
  assert.equal(process.argv.length,4);
  const origin=git(['remote','get-url','origin']);
  const pushOrigin=git(['remote','get-url','--push','origin']);
@@ -310,7 +318,7 @@ function main(){
  if(config.report){try{raw=JSON.parse(readFileSync(join(detail,config.report),'utf8'))}catch{}}
  const details=safeReport(profile,raw,sha);
  if(profile==='a01-integration'&&details&&sameRevision&&cleanAfter&&details.clean===true){try{details.diagnostics=readDiagnostics(detail,sha)}catch{details.diagnosticsUnavailable=true}}
- const reportPass=profile==='a01-contact-pilot'?details?.status==='PASS'&&details.clean===true&&details.frameCount===128:
+ const reportPass=['a01-contact-pilot','a01-contact-recovery'].includes(profile)?details?.status==='PASS'&&details.clean===true&&details.frameCount===128:
   profile==='a01-contact'?details?.status==='PASS'&&details.clean===true&&details.sampleCount===32:
   profile==='a01-gait-pilot'?details?.status==='PASS'&&details.clean===true&&details.technicalPass===48&&details.blocked===0&&details.notRun===0:
   profile==='psl02'?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'&&r.gaitPilotLoaded===48&&r.invalidGaitRetainsSet===true&&(details.frameSet==='legacy v0.1'?r.gaitPreviewDirections===4&&r.gaitPreviewStatus==='PASS':r.gaitPreviewStatus==='NOT_APPLICABLE')):
@@ -338,7 +346,7 @@ function main(){
   }
  }
  // Only the 12 predefined individual newly rendered calibration review frames are public.
- if(profile==='a01-contact-pilot'&&sameRevision&&cleanAfter&&details?.clean===true&&details.status==='PASS'){
+ if(['a01-contact-pilot','a01-contact-recovery'].includes(profile)&&sameRevision&&cleanAfter&&details?.clean===true&&details.status==='PASS'){
   for(const name of contactReviewFiles()){
    const row=details.frames.find(r=>r.file===name),file=join(detail,name);
    if(!row||!validPng(file))continue;
@@ -347,8 +355,26 @@ function main(){
    const dest=name.split('/').at(-1);files.push([dest,file]);screenshots.push({file:dest,sha256:row.sha256});
   }
  }
+ const contactProfile=['a01-contact-pilot','a01-contact-recovery'].includes(profile);
+ // Only fixed failure codes derived from local logs; never publish exception text.
+ let diagnosticCode=null;
+ if(contactProfile&&!passed){
+  try{const log=readFileSync(stderr,'utf8');
+   if(log.includes('TypeError: expected str, bytes or os.PathLike object, not ndarray'))diagnosticCode='GIT_CWD_TYPE_ERROR';
+   else if(log.includes('FRAME_HASH_MISMATCH'))diagnosticCode='FRAME_HASH_MISMATCH';
+   else if(log.includes('FRAME_ALPHA_INVALID'))diagnosticCode='FRAME_ALPHA_INVALID';
+   else if(log.includes('Empty, clipped or opaque frame'))diagnosticCode='FRAME_ALPHA_INVALID';
+   else if(log.includes('FRAME_SET_MISMATCH')||log.includes('PNG_INVENTORY_MISMATCH'))diagnosticCode='FRAME_SET_MISMATCH';
+   else if(log.includes('CALIBRATION_INVARIANT_FAILED')||log.includes('Vertical motion changed'))diagnosticCode='CALIBRATION_INVARIANT_FAILED';
+   else if(log.includes('ORIGINAL_RUN_MISMATCH')||log.includes('ORIGINAL_FAILURE_NOT_MATCHED'))diagnosticCode='ORIGINAL_RUN_MISMATCH';
+   else if(log.includes('FileNotFoundError'))diagnosticCode='INPUT_MISSING';
+   else diagnosticCode='UNCLASSIFIED_LOCAL_ERROR';
+  }catch{diagnosticCode='UNCLASSIFIED_LOCAL_ERROR'}
+ }
+ const evidenceComplete=!contactProfile||screenshots.length===12;
+ const finalPassed=passed&&evidenceComplete;
  const summary={schemaVersion:1,profile,testedSha:sha,startedAt,finishedAt:new Date().toISOString(),runPath,
-  status:passed?'PASS':'FAIL',exitCode:n(child?.status),runnerFailure:child?.error?'PROCESS_ERROR':!sameRevision?'REVISION_CHANGED':!cleanAfter?'WORKTREE_CHANGED':config.report&&!details?'REPORT_MISSING_OR_MISMATCH':null,
+  status:finalPassed?'PASS':'FAIL',exitCode:n(child?.status),diagnosticCode,runnerFailure:child?.error?'PROCESS_ERROR':!sameRevision?'REVISION_CHANGED':!cleanAfter?'WORKTREE_CHANGED':config.report&&!details?'REPORT_MISSING_OR_MISMATCH':!evidenceComplete&&passed?'REVIEW_SAMPLE_INCOMPLETE':null,
   cleanBefore:true,cleanAfter,sameRevision,visualApproval:'NOT_GRANTED',releaseApproval:'NOT_GRANTED',details,screenshots,rawLogs:'LOCAL_ONLY'};
  const summaryFile=join(out,'summary.json');writeFileSync(summaryFile,JSON.stringify(summary,null,2)+'\n',{flag:'wx'});
  files.unshift(['summary.json',summaryFile]);
@@ -357,6 +383,6 @@ function main(){
  const published=publish(files,summaryFile,runPath,profile,out);
  console.log('EVIDENCE_PUSH=PASS '+published);
  console.log('https://github.com/dianyanzen/YZ-Farm-Life/blob/qa-evidence/'+runPath+'/summary.json');
- process.exitCode=passed?0:1;
+ process.exitCode=finalPassed?0:1;
 }
 try{main()}catch(e){console.error('AUTO QA EVIDENCE: '+e.message);process.exitCode=2}
