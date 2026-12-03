@@ -1,0 +1,3 @@
+# Community code of conduct
+
+Contributors and maintainers must treat others respectfully, welcome constructive criticism, and avoid harassment, discrimination, threats, doxxing, and disclosure of private information. Discuss technical disagreements on their merits. Report conduct concerns privately to the maintainer through a mutually agreed private channel; use SECURITY.md for vulnerabilities. The maintainer may remove inappropriate content, warn participants, or restrict participation proportionately. Do not retaliate against good-faith reports. This policy applies to project spaces and project-related interactions.
