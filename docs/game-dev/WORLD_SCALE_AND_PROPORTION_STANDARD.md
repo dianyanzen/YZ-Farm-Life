@@ -1,68 +1,59 @@
-# YZ Farm Life — World Scale & Proportion Contract v1.0
+# YZ Farm Life world scale and proportion contract
 
-> **ATURAN MUTLAK TERBARU — 24 November 2026:** Semua aset game termasuk setiap frame animasi, setiap ekspresi NPC, tile, furnitur, bangunan, dan efek **wajib berupa file individual milik satu entitas**, tanpa spritesheet, atlas, sumber gambar gabungan, teknik cutting/cropping dari sheet, atau penggunaan file bersama lintas entitas/instance. Tidak boleh mengemas ulang ke atlas pada runtime. Baca [Atomic Assets & Yanzen Scale Standard](./ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md) dan skill [yz-farm-atomic-assets](../../.agents/skills/yz-farm-atomic-assets/SKILL.md). Kunci skala tubuh dan titik kaki Yanzen di semua animasi. Instruksi historis dalam dokumen ini yang menyarankan atlas, sheet, shared asset, atau cutting **tidak berlaku lagi**. Aset lama dimigrasikan bertahap dan tidak boleh dihapus sebelum QA/rollback.
+Original contract: 23 November 2026. The owner's 3 December decision adopts HD stylized chibi characters and miniature environments as the next visual target. Existing runtime dimensions remain the baseline until a reviewed migration. This document does not itself change assets, collision or game state.
 
+The 24 November individual asset rule applies: distinct files for each entity, instance, variant and frame. No new spritesheets, atlases, combined-source cropping, shared images or runtime packing. See [Atomic Assets & Yanzen Scale Standard](ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md) and [yz-farm-atomic-assets](../../.agents/skills/yz-farm-atomic-assets/SKILL.md). Preserve legacy assets until dependency checks, QA and rollback are complete.
 
-**Keputusan pemilik:** 23 November 2026. **Status:** standar desain wajib sebelum redesain aset Pasirluyu. Ini bukan perubahan runtime dan tidak boleh dianggap QA visual selesai.
+## Scale principles
 
-## Prinsip yang tidak boleh ditawar
-1. **Satu ukuran karakter yang terasa sama di seluruh lokasi**: kebun, sungai, pasar, gang, rumah Yanzen, gudang, rumah NPC, dan toko. Kamera boleh zoom, tetapi proporsi dunia terhadap karakter tidak boleh berubah.
-2. **Pisahkan ukuran frame dari karakter terlihat.** Sumber idle 24×32, gait/turn 32×40 pada codebase adalah *frame atlas*, bukan bukti tinggi tubuh berbeda. Ukur alpha bounds, foot-anchor, dan bounding box tubuh; frame dengan padding berbeda tidak boleh menyebabkan karakter membesar.
-3. **Jangan memaksa aset besar ke map kecil.** Bangunan dan furnitur harus diawali footprint dalam tile, lalu artistik, baru exported runtime. Hindari kasur raksasa, peti sebesar pemain, pintu lebih kecil dari karakter, dan rak yang tidak mungkin dijangkau.
-4. **Konsistensi indoor–outdoor diputuskan dengan reference board side-by-side pada zoom permainan asli**, bukan hanya screenshot PNG yang dibuka fullscreen. World perspective (exterior 3/4, interior top-down) boleh mengubah siluet, tetapi *perceived scale* benda tetap masuk akal.
-5. **Jangan melakukan scaling nonuniform pada aset.** Jika gambar interior 320×320 diproyeksikan menjadi 232×244, faktor x=.725 dan y=.7625 tidak sama. Revisi artboard/aspect ratio atau gunakan letterbox/padding yang tetap mempertahankan rasio untuk konten dimensional; crop hanya dengan blueprint, bukan stretch.
-6. **Anchor karakter = kaki di permukaan lantai/tanah.** Collider karakter adalah footprint kaki, bukan keseluruhan tinggi sprite. Posisi dekorasi, bed, bayangan, occlusion, dan z-depth mengikuti anchor yang sama di Canvas dan Phaser.
-7. **Ground truth gameplay:** tile world 20×20 px; frame idle 24×32 px; animasi Yanzen gait/turn 32×40 px (cek kode aktual tiap revisi). Ukuran logis tidak sama dengan resolusi master. Jangan mengklaim karakter 40px lebih tinggi sebelum alpha-bounds diverifikasi.
+1. Maintain perceived character size across the farm, river, market, lanes, home, shed, resident houses and shops. Camera zoom may vary; character-to-world ratios must remain consistent.
+2. Separate frame size from visible body size. Legacy idle frames are 24×32 px and gait/turn frames 32×40 px; padding does not imply taller anatomy. Measure alpha bounds and foot anchors.
+3. Start buildings and furnishings with a logical tile footprint. Avoid oversized beds and crates, doors too small for actors or inaccessible shelves.
+4. Compare indoor and outdoor scenes at the same logical zoom and actual mobile display size. Perspective may change the silhouette, but perceived scale must remain coherent.
+5. Never stretch assets nonuniformly. The historical 320×320 to 232×244 projection has unequal x=.725 and y=.7625 factors. Revise the artboard or use aspect-preserving padding; no combined-source cropping for new production.
+6. The actor anchor is the foot contact with ground/floor. Collision uses the foot footprint, not the entire sprite. Furniture, shadows, occlusion and z-depth use consistent anchors in Canvas and Phaser.
+7. The existing logical baseline is 20×20 px tiles, 24×32 idle frames and 32×40 gait/turn frames. Verify code for each revision. A larger master or canvas does not establish larger anatomy.
 
-## Master scale mapping — 29 November 2026
-Gunakan [Master Asset Scale & Dimension Standard](./MASTER_ASSET_SCALE_STANDARD.md) beserta profil mesin dan antrean audit untuk seluruh kategori, termasuk world, attachment, UI, audio, dan reference. Angka target belum merupakan hasil pengukuran. Standar ini melengkapi kontrak dunia, tidak mengubah grid atau collision secara otomatis.
+## HD stylized calibration
 
-## Held item scale — standar wajib 29 November 2026
-Untuk setiap benda yang dipegang karakter, gunakan [Held Item Scale & Attachment Standard](./HELD_ITEM_SCALE_STANDARD.md). Ukuran kanvas bukan ukuran benda terlihat. Ukur visible bounds terhadap anatomi canonical, grip, socket, occlusion wajah dan kesetaraan Canvas/Phaser. Standar khusus tersebut mengikat kopi, teh, makanan, alat pertanian, pancing dan benda lain; tidak mengubah skala tubuh atau tile dunia.
+Use high-resolution masters and coherent stylized adult chibi proportions. Compact buildings, oversized readable roofs, simplified furniture, vegetation and animals should be evaluated relative to the same character height. Natural layout and accessible routes remain mandatory. Start with a 25-degree orthographic camera as a comparison candidate. Preserve existing dialogue portraits. Set final ratios in the lab before mass production; do not hardcode proposed visual ratios into production collision or grids.
 
-## Proof of problem (kode pada 23 Nov 2026)
-- `src/lib/game/phaser-world.ts` memuat `stage1.png` dengan frame 24×32, sedangkan `yanzen-gaits.png` dan `yanzen-turns.png` 32×40; actor mengubah texture bergantung animasi tanpa satu normalisasi visible-height eksplisit.
-- `src/lib/game/world-layout.ts`: proyeksi interior 320×320 → 232×244; potongan `bed` 97×147 sumber → kira-kira 70×112 world px. **Ini ukuran crop, bukan ukuran kasur fisik terukur.**
-- `model.ts` menggunakan koordinat collision dan interaksi yang wajib dipetakan terhadap kaki karakter serta furnitur visual.
-- Jangan otomatis mengubah angka; ukur dahulu kotak alpha dan perspektif pada screenshot runtime.
+## Related standards
 
-## Referensi ukuran awal — HIPOTESIS yang harus dibuktikan lewat blockout
-| Objek | Kesan yang dicari | Kandidat ukuran world-logical |
+Use [Master Asset Scale & Dimension Standard](MASTER_ASSET_SCALE_STANDARD.md) and its machine profiles/audit queue for world, attachment, UI, audio and reference categories. Target dimensions are not measured outcomes. Use [Held Item Scale & Attachment Standard](HELD_ITEM_SCALE_STANDARD.md) for coffee, tea, food, farming tools, fishing equipment and other held objects. Measure visible bounds against body anatomy, grip sockets, face occlusion and both renderers. Canvas size is not visible object size.
+
+## Historical problem evidence (23 November)
+
+- `src/lib/game/phaser-world.ts` loaded stage1.png at 24×32 and yanzen-gaits.png / yanzen-turns.png at 32×40, with texture switching but no explicit common visible-height normalization.
+- `src/lib/game/world-layout.ts` projected 320×320 to 232×244; a 97×147 bed source rectangle became approximately 70×112 world pixels. Those are crop dimensions, not measured physical bed size.
+- `model.ts` collision and interaction coordinates must correspond to feet and actual furniture.
+- Measure current screenshots and alpha bounds before changing these values.
+
+## Initial size hypotheses
+
+These historical logical candidates are starting points for blockout, not final collision measurements.
+
+| Object | Goal | Candidate |
 |---|---|---|
-| Player | Konsisten ketika idle/jalan/memancing/interior | Target visible silhouette sekitar 24×32 px pada semua scene; frame sheet boleh berbeda |
-| Pintu rumah | Jelas bisa dilalui, dekat jalan | Sekitar 1–1,5 tile bukaan jalan; tinggi visual mengikuti perspektif fasad |
-| Kasur satu orang | Panjangnya wajar relatif tubuh, jalur samping cukup | Sekitar 2–2,5 tile lebar area dan 3,5–4,5 tile panjang pada denah; ukuran final berdasarkan alpha bounds dan perspektif, bukan formula buta |
-| Meja kerja | Mudah dijangkau dan seimbang dengan kursi | Sekitar 2–3 tile lebar, bergantung jenis workstation |
-| Rak/lemari | Melekat ke dinding, tidak menghalangi pintu | Berdasarkan footprint 1–2 tile kedalaman, bukan tinggi tampak |
-| Area sirkulasi | Pemain bisa mendekati barang | Koridor minimal satu tile benar-benar walkable; ideal dua tile pada ruang komunal |
+| Player | Consistency across actions and scenes | Legacy silhouette target around 24×32 px; frame padding may differ |
+| Door | Readable, accessible entrance | Approximately 1–1.5 tiles wide, visual height follows facade perspective |
+| Single bed | Proportional to avatar with side access | About 2–2.5 tiles wide and 3.5–4.5 tiles long; evaluate bounds and perspective |
+| Workbench | Accessible and balanced with chair | About 2–3 tiles wide |
+| Shelves/cabinet | Wall placement without blocked doors | 1–2 tiles of depth; visual height separate |
+| Circulation | Reachable objects | At least one genuinely walkable tile; preferably two in communal spaces |
 
-Dimensi contoh tidak boleh digunakan sebagai collision final tanpa QA visual dan jalur. Kasur tidak harus 112px tinggi hanya karena crop atlas saat ini sebesar itu.
+A historical 112 px bed crop does not prescribe physical size. Validate routes and visuals before setting collision.
 
-## Tahap 0 — Scale Lab (wajib, sebelum regenerasi)
-1. Render satu **reference sheet di engine** yang memuat karakter idle, berjalan, memancing, NPC, kasur, kursi, meja, peti, pintu dan satu tile 20px.
-2. Bandingkan karakter di **outdoor, indoor rumah, gudang, rumah NPC** pada zoom **logis yang sama**, juga screenshot aktual mobile setelah kamera zoom.
-3. Ukur `visibleAlphaBounds`, `groundAnchor`, `displayBoundingBox`, `footprintTiles`, `collisionTiles`, `zFootY` tiap objek.
-4. Tetapkan **single scale contract** dalam data; renderer Canvas/Phaser membaca referensi sama; animasi tak mengubah ukuran manusia terlihat.
-5. Buat *silhouette blockout* tanpa ilustrasi final (rumah, gudang, kamar) dan uji jalur tidur, simpan alat, pintu, serta posisi dekorasi.
-6. Terima hasil setelah side-by-side disetujui pemilik; **baru** buat/ganti master seni HD.
+## Scale Lab
 
-## Pilot redesign Pasirluyu
-- **Pilot 1:** karakter Yanzen di kebun vs rumah vs gudang pada tampilan logis yang sama.
-- **Pilot 2:** denah interior rumah Yanzen: kasur, meja kerja, lemari, peti, dan jalur lantai (termasuk collision, prompt dan z-depth).
-- **Pilot 3:** exterior rumah Yanzen, halaman, sambungan jalan ke gudang dan pintu; landasan bangunan harus menapak.
-- **Pilot 4:** gudang dan interior sesudah standar kasur/rumah lolos.
-- Berikutnya: rumah warga dan gang → Ayu/Widi/Inggit/pasar → sungai/pintu air (pertahankan aset landmark bagus) → kebun/plot/vegetasi → polish lingkungan dan UI.
+Before regenerating artwork, compare individual idle, walk and fishing frames, NPCs, bed, chair, table, chest, door and a 20 px tile in the engine. Use separate assets, not a production sheet. Compare farm, home, shed and resident interiors at identical logical zoom, with actual mobile screenshots.
 
-## Gate QA dan bukti wajib
-- Tidak ada perubahan ukuran karakter yang terlihat saat pindah scene, idle/jalan atau aksi.
-- Perabot masuk akal terhadap avatar, tidak terlalu dominan, cocok dengan layout ruang dan aktivitas.
-- Perabot punya collision dan depth terpisah dan dapat didekati; kasur dapat dipakai tanpa pemain berdiri di atasnya.
-- Tidak ada stretch rasio, pixel smear, checkerboard; ukuran final dinilai pada viewport game, bukan master.
-- Semua pintu terhubung ke jalan; karakter, NPC dan camera tidak clipping; kompatibel dengan save lama.
-- Screenshot target: field beside house, interior beside bed/desk, shed beside toolrack, one resident interior, mobile plus desktop, idle and moving, day/night; Canvas dan Phaser setara.
-- Uji typecheck, test:game, no broken references, before/after, QA manual. Tolak merge jika salah satu hard fail.
+Measure `visibleAlphaBounds`, `groundAnchor`, `displayBoundingBox`, `footprintTiles`, `collisionTiles` and `zFootY`. Establish a common data contract for Canvas and Phaser; build silhouette blockouts and test sleeping, storage, door access and decoration placement. Obtain owner review before producing or replacing HD masters.
 
-## Prioritas keputusan
-**P0** konsistensi visible-height karakter dan ukur furnitur. **P0** blockout rumah Yanzen. **P1** perbaikan render furniture/collision, pintu dan jalan. **P1** desain gudang. **P2** pasar/gang/sungai/kebun, dengan audit sebelum regenerate.
+Pilot order: (1) Yanzen on farm/home/shed; (2) home interior, including bed, workbench, cabinet, chest, routes, collision, prompts and depth; (3) grounded home exterior, yard, road and shed access; (4) shed after home validation. Later review resident homes/lanes, Ayu/Widi/Inggit/market, river/gate, farm/plots/vegetation and UI. Preserve useful landmarks.
 
-Dokumen ini melengkapi `YZ_VISUAL_IDENTITY_BIBLE.md` dan `ASSET_REDESIGN_LIFECYCLE.md`; tidak menggantikan keduanya.
+## Acceptance
+
+Require stable perceived actor scale, proportional accessible furniture, separate collision/depth, usable beds without standing on them, correct doors/routes, no stretched ratios, smear, baked checkerboards or clipping, and old save compatibility. Inspect farm beside house, bed/desk interior, shed/tool rack and resident interior on desktop/mobile, idle/moving and day/night. Canvas and Phaser must agree. Run type checking, game tests, reference checks and manual before/after review; hard failures block runtime integration under the applicable policy.
+
+Priorities: P0 actor height and furniture measurement, P0 home blockout, P1 furniture collision and doors/roads, P1 shed, P2 market/lanes/river/farm after audit. This complements YZ_VISUAL_IDENTITY_BIBLE.md and ASSET_REDESIGN_LIFECYCLE.md.

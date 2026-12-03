@@ -1,8 +1,8 @@
-# Template produksi dua frame + Google Flow (YZ Farm Life)
+# Dual-keyframe and Google Flow production template (YZ Farm Life)
 
-Gunakan bersama `../SKILL.md`. Tiga prompt berikut adalah **template editor**. Ubah [PLACEHOLDER] memakai sumber canonical yang benar; jangan menebak desain pemain atau hasil misi.
+Use with `../SKILL.md`. These three prompts are editor templates. Replace [PLACEHOLDER] using verified canonical sources; do not invent player design or mission outcomes.
 
-## PROMPT FRAME AWAL — Gemini / Image Generation
+## Start frame prompt — Gemini / image generation
 
 ```text
 Produce ONE cinematic 16:9 START FRAME for the original YZ Farm Life story cutscene [SCENE_TITLE].
@@ -15,7 +15,7 @@ No text, UI, subtitles, watermark, extra limbs, invented mechanisms, or generic 
 Output a single individual image, NOT a two-panel collage.
 ```
 
-## PROMPT FRAME AKHIR — Gemini / Image Generation
+## End frame prompt — Gemini / image generation
 
 ```text
 Produce ONE cinematic 16:9 END FRAME that is the direct visual continuation of the approved START FRAME, matching [ACTOR_SPRITE], [ACTOR_PORTRAIT] and [CANONICAL_MAP_SCREENSHOT].
@@ -25,7 +25,7 @@ The character remains anatomically complete with both shoes visible and correct 
 Output a single individual image, NOT a montage.
 ```
 
-## PROMPT VIDEO — Google Flow / Veo
+## Video prompt — Google Flow / Veo
 
 ```text
 Animate from the approved START FRAME to the approved END FRAME over [8–12] seconds.
@@ -40,12 +40,12 @@ Original ambience and SFX only; background music if requested. No baked-in capti
 Output MP4 H.264/AAC, highest available quality, landscape 16:9, 24–30 fps. Do not degrade the approved original.
 ```
 
-## Produksi Pasirluyu yang telah selesai
+## Historical Pasirluyu production
 
-`startState`: Yanzen bersiap dan memutar roda di platform inspeksi kanan, dua pintu kayu masih rendah, sedikit air terlihat di hilir.
-`endState`: satu sesi pengoperasian berakhir; pintu terangkat, arus air kuat mengalir menuju hilir; Yanzen berdiri lega.
-`canonical`: `public/game/assets/characters/yanzen-gaits.png`, `public/game/assets/portraits/A01.png`, screenshot peta sungai aktif.
-`style`: cinematic anime 2D, bukan pixel art.
-`video`: milik pemilik game, 10 detik, native 910×512 / 30fps (bukan 1920×1080).
+`startState`: Yanzen prepares and turns the wheel on the right inspection platform; the two wooden gates remain low, with a small downstream flow.
+`endState`: the operating session ends; gates are raised and water flows strongly downstream; Yanzen stands relieved.
+`canonical`: `public/game/assets/characters/yanzen-gaits.png`, `public/game/assets/portraits/A01.png`, active river map screenshot.
+`style`: 2D cinematic anime, not pixel art.
+`video`: owner-produced, 10 seconds, native 910×512 / 30 fps (not 1920×1080).
 
-Untuk klip yang sudah dibuat, dua JPG referensi berasal dari timestamp asli video ±0,2s dan ±9,6s; keduanya **bukan** frame Gemini praproduksi. Pada misi mendatang lakukan dua generasi gambar dahulu, baru pemilik merender di Google Flow.
+For this existing clip, the two continuity JPGs were extracted from the original video at approximately 0.2 s and 9.6 s; they were not Gemini preproduction frames. For future missions, produce two separate images before the owner renders video in Google Flow. Preserve Indonesian dialogue and subtitles.

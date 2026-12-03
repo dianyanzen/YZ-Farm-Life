@@ -1,23 +1,22 @@
-# Kebijakan publikasi profil Warga — YZ Farm Life
+# Warga profile publication policy
 
-**Status: berlaku sejak 22 November 2026.** Pemilik proyek mengizinkan identitas dan lore fiksi 248 NPC dipublikasikan sebagai dokumentasi semesta game. Ini **bukan** izin menyertakan file privasi server, save pengguna, kunci akses atau data pribadi nonpublik.
+Effective 22 November 2026; security boundary updated on 1 December and editorial language confirmed on 3 December. The owner permits publication of fictional identities and lore for 248 NPCs as game-world documentation. This does not authorize disclosure of private server files, user saves, access keys or nonpublic personal information.
 
-## Sumber dan batas
+## Sources and boundaries
 
-- Identitas canonical: `game-assets/catalog/npc-public-roster.json` (ID, nama, pekerjaan, portrait) beserta fingerprint SHA; indeks pengunjung `public/game/data/npc/index.json`.
-- Character Bible 12 kategori: `public/game/data/npc/{ID}.json`, `docs/game-dev/characters/{ID}.md`. Draf asal, keluarga, pendidikan, memori dan sifat fiksi adalah usulan pengembangan, **bukan** rekaman orang nyata maupun kejadian yang sudah dialami pemain.
-- Warga untuk pemain: `wargaPlayerView` di `src/lib/game/public-wargapedia.ts` memilih hanya kisah yang relevan. Detail developer (ID, provenance, source claim, audit/null, approval, runtime status, rencana quest) tidak menjadi teks layar.
-- Relasi actual dan Kronik: `GameState` dan hanya mapping `approvedLegacyId`. `cast.json` lama tidak dijadikan identitas 248 baru secara otomatis.
-- Kameo P01/P02: hanya fakta biografi publik yang dibuktikan sumber ditampilkan sebagai fakta; dialog dan pertemuan adalah fiksi tanpa dukungan politik resmi. Motif/psikologi/privasi yang tak bersumber tidak dibuat-buat.
-- Seluruh Bible privat (approved maupun draft) hanya untuk editor yang tercantum dalam `GAME_BIBLE_EDITOR_USER_IDS`. Endpoint `/api/game/resident-bible/[id]` mengembalikan approved Bible untuk editor, dan `?draft=1` mengizinkan draft. Pemain menggunakan katalog fiksi publik; approval editorial bukan izin publikasi. Catatan rollout lama yang menyebut akses approved untuk seluruh pemain sudah digantikan oleh aturan ini. **Public JSON tidak privat hanya karena UI menyembunyikan field.**
+- Canonical identities: `game-assets/catalog/npc-public-roster.json` (ID, name, occupation, portrait and SHA fingerprint); public index at `public/game/data/npc/index.json`.
+- The 12-category Character Bible uses `public/game/data/npc/{ID}.json` and `docs/game-dev/characters/{ID}.md`. Proposed fictional origins, families, education, memories and traits are development material, not real-person records or events the player has experienced.
+- `wargaPlayerView` in `src/lib/game/public-wargapedia.ts` selects appropriate stories. Do not render developer IDs, provenance, source claims, audit/null details, approval, runtime status or proposed quests.
+- Actual relationships and Kronik come from `GameState` and approved legacy mappings only. Do not automatically replace canonical identities with older cast.json records.
+- For cameos P01/P02, present only sourced public biographical facts as facts; dialogue and encounters are fictional and imply no official political endorsement. Do not invent motives, psychology or private details.
+- Private approved and draft Bibles are restricted to editors in `GAME_BIBLE_EDITOR_USER_IDS`. `/api/game/resident-bible/[id]` returns approved content for authorized editors; `?draft=1` permits draft access for those editors. Players use the fictional public catalog. Editorial approval is not publication authorization. Earlier rollout guidance allowing player access to approved private Bibles is superseded. Public JSON remains public even if the UI hides fields.
 
-## Aturan antarmuka
+## Interface rules
 
-- Pemain melihat daftar nama, pekerjaan, potret, kisah singkat, serta progres jika benar-benar ada. Tidak ada label `A03`, "NPC", "12 kategori", "draf", "belum terintegrasi", "save" atau instruksi tingkat kedekatan di profil.
-- Teks warga ditulis sebagai bagian dari dunia Pasirluyu. Hindari pola template dari hasil pengayaan massal; kelola lewat kurasi sebelum masuk proyeksi pemain.
-- Informasi yang tidak berguna pada layar ponsel **boleh tetap ada di JSON untuk developer**, tetapi tidak otomatis dirender.
-- Jangan menghapus validasi atau mengubah empat identitas canonical hanya agar suatu dialog/buku terlihat rapi.
+Show names, occupations, portraits, concise stories and recorded progress. Do not expose IDs such as `A03` or labels such as "NPC", "12 kategori", "draf", "belum terintegrasi", "save" or relationship-level instructions. Curate repetitive generated text before adding it to the player projection. Developer fields may remain in appropriate published JSON only if safe to publish; do not automatically render them. Do not remove validation or change the four canonical identities to simplify a dialogue or book.
 
-## Pemeriksaan
+Keep player-facing Warga content in Indonesian and preserve Sundanese expressions and local names. Developer documents use English. Documentation editing does not authorize rewriting lore or changing profile data.
 
-Jalankan `npm run chars:public:check`, `npm run test:game:humanizer`, `npm run test:game:copy`, `npm run test:game`, `npm run typecheck`, lalu inspeksi browser mobile/desktop. Untuk detail klasifikasi lihat `PLAYER_DEVELOPER_CONTENT_BOUNDARY.md` dan skill `yz-farm-encyclopedia`.
+## Verification
+
+Run `npm run chars:public:check`, `npm run test:game:humanizer`, `npm run test:game:copy`, `npm run test:game`, `npm run typecheck` and desktop/mobile browser inspection when changing this system. See PLAYER_DEVELOPER_CONTENT_BOUNDARY.md and the yz-farm-encyclopedia skill.
