@@ -14,13 +14,15 @@ const out=join(await realpath(dirname(requested)),basename(requested));
 const rel=relative(await realpath(root),out);
 assert.ok(rel==='..'||rel.startsWith('..'+sep)||isAbsolute(rel),'Report must be outside checkout');
 const frames=await realpath(process.argv[3]||join(root,'game-assets/candidates/characters/A01-v2/hd-2d/20261202'));
-const mf=JSON.parse(await readFile(join(frames,'manifest.json'),'utf8'));
-const hd=mf.frames.length===384;
-assert.ok(hd||mf.frames.length===128,'Expected 128 legacy or 384 v0.9 frames');
+const mfBytes=await readFile(join(frames,'manifest.json'));
+const mf=JSON.parse(mfBytes.toString('utf8'));
+const contact=createHash('sha256').update(mfBytes).digest('hex')==='d3d778c69576420ac35be57d1a896faacd89b725915a56815b064be1ae053953';
+const hd=mf.frames.length===384, modern=hd||contact;
+assert.ok(hd||mf.frames.length===128,'Expected 128 legacy/contact or 384 v0.9 frames');
 assert.equal(new Set(mf.frames.map(r=>r.file)).size,mf.frames.length,'Unique manifest files');
 const names=new Set(Object.entries({idle_9:8,walking:12,running:12}).flatMap(([clip,n])=>
  ['front','back','left','right'].flatMap(d=>Array.from({length:n},(_,i)=>'A01-'+clip+'-'+d+'-'+String(i).padStart(2,'0')+'.png'))));
-const expected=hd?new Set([0,15,25].flatMap(e=>[...names].map(n=>'camera-'+String(e).padStart(2,'0')+'/'+n))):names;
+const expected=modern?new Set((contact?[25]:[0,15,25]).flatMap(e=>[...names].map(n=>'camera-'+String(e).padStart(2,'0')+'/'+n))):names;
 assert.ok(mf.frames.every(r=>expected.has(r.file)),'Unexpected frame path');
 await mkdir(out,{recursive:false});
 const bad=join(out,'negative-incomplete');
@@ -52,7 +54,7 @@ for(const row of pilot){assert.match(row.file,/^A01-(walk|run)-(down|left|right|
 const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const clean=execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim()==='';
 const result={revision,clean,environmentSources:registry.length,scope:'Real PNG experimental Lab smoke; not production admission or visual approval',
- frameSet:hd?'v0.9 (camera 25)':'legacy v0.1',framesPerCamera:128,results:[],visualApproval:'PENDING'};
+ frameSet:contact?'contact-calibrated (camera 25)':hd?'v0.9 (camera 25)':'legacy v0.1',framesPerCamera:128,results:[],visualApproval:'PENDING'};
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 let failed=false;
 try{
@@ -73,19 +75,28 @@ try{
    await page.waitForFunction(()=>/128\/128 hash, dimensi, alpha bounds PASS/.test(document.getElementById('status').textContent),null,{timeout:120000});
    const loaded=await page.evaluate(()=>({size:imgs.size,label:loadedLabel,anchor:anchorY,body:bodyReference}));
    assert.equal(loaded.size,128);
-   assert.equal(loaded.anchor,hd?448:480);
-   assert.equal(loaded.body,hd?386:424.5);
+   assert.equal(loaded.anchor,modern?448:480);
+   assert.equal(loaded.body,contact?375:hd?386:424.5);
+   if(contact)assert.equal(loaded.label,'contact-calibrated / kamera 25°');
+   if(contact){
+    // Unsupported camera selection must retain the verified set rather than silently rotate it.
+    await page.locator('#hd-camera').selectOption('15');
+    await page.waitForFunction(()=>document.getElementById('status').textContent.startsWith('Gagal:'),null,{timeout:30000});
+    assert.deepEqual(await page.evaluate(()=>({size:imgs.size,label:loadedLabel,anchor:anchorY,body:bodyReference})),loaded);
+    await page.locator('#hd-camera').selectOption('25');
+    await page.waitForFunction(()=>document.getElementById('status').textContent.startsWith('128/128 hash'),null,{timeout:120000});
+   }
    stage='environment-import';
    await page.locator('#environment-files').setInputFiles(environmentFolder);
    await page.waitForFunction(()=>document.getElementById('environment-status').textContent.startsWith('22/22'),null,{timeout:60000});
    assert.equal(await page.evaluate(()=>environmentImages.size),22);
-   assert.match(await page.locator('#camera-note').textContent(),hd?/Kamera aktual: 25/:/Legacy v0\.1/);
+   assert.match(await page.locator('#camera-note').textContent(),modern?/Kamera aktual: 25/:/Legacy v0\.1/);
    // Observe actual image draw calls, rather than just state labels.
    stage='gait-import';
    await page.locator('#gait-files').setInputFiles(pilotFolder);
    await page.waitForFunction(()=>document.getElementById('gait-status').textContent.startsWith('48/48'),null,{timeout:60000});
    assert.equal(await page.evaluate(()=>gaitImages.size),48);
-   assert.equal(await page.locator('#gait-preview').isEnabled(),!hd);
+   assert.equal(await page.locator('#gait-preview').isEnabled(),!modern);
    stage='draw-observation';
    await page.evaluate(()=>{
     window.__yzDrawn=new Set();
@@ -119,7 +130,7 @@ try{
     }
    }
    stage='gait-preview';
-   if(!hd){
+   if(!modern){
     await page.locator('#gait-preview').check();
     for(const [key,direction] of [['ArrowDown','down'],['ArrowUp','up'],['ArrowLeft','left'],['ArrowRight','right']]){
      for(const [action,run] of [['walk',false],['run',true]]){
@@ -159,7 +170,7 @@ try{
    stage='browser-invariants';
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Horizontal overflow');
    assert.deepEqual(errors,[],'Browser errors');assert.deepEqual(outbound,[],'Outbound requests');
-   result.results.push({device:label,status:'PASS',loaded,audit,walkRunDirections:4,environmentDrawn:22,environmentObjects:8,gaitPilotLoaded:48,gaitPreviewDirections:hd?0:4,gaitPreviewStatus:hd?'NOT_APPLICABLE':'PASS',invalidGaitRetainsSet:true,invalidEnvironmentRetainsSet:true,canonicalHeight:29,invalidFolderRetainsFrames:true,outboundRequests:0});
+   result.results.push({device:label,status:'PASS',loaded,audit,walkRunDirections:4,environmentDrawn:22,environmentObjects:8,gaitPilotLoaded:48,gaitPreviewDirections:modern?0:4,gaitPreviewStatus:modern?'NOT_APPLICABLE':'PASS',invalidGaitRetainsSet:true,invalidEnvironmentRetainsSet:true,canonicalHeight:29,invalidFolderRetainsFrames:true,outboundRequests:0});
    console.log(label+' real PNG import / idle / walk / run / invalid-folder retention PASS');
   }catch(error){
    failed=true;
