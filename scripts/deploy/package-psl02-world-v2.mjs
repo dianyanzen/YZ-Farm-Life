@@ -9,7 +9,6 @@ import {createServer} from 'node:http';
 import {chromium} from '@playwright/test';
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const entry='/lab/psl02/', candidate='experiments/pasirluyu-hd-vertical-slice/world-v2.html';
-const base='de2c36912b64915af147b58bd51b99034e7697a0';
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:8*1024*1024}).trim();
 const digest=(name,bytes)=>createHash(name).update(bytes).digest('hex');
 function transform(html,frames,environment){
@@ -62,8 +61,8 @@ const revision=git('rev-parse','HEAD'),prev=realpathSync(resolve(process.argv[2]
 for(const p of [prev,out]){const rel=relative(root,p);assert.ok(rel==='..'||rel.startsWith('..'+sep)||isAbsolute(rel),'External paths only')}
 assert.ok(!existsSync(out),'New output required');
 assert.equal(realpathSync(dirname(out)),dirname(out),'Output parent must exist and be canonical');
-const pinned=git('show',base+':scripts/deploy/smoke-psl02-tester-remote.mjs');
-const inventory=JSON.parse(pinned.match(/const inventory=(\[[^\n]+\]);/)[1]);assert.equal(inventory.length,157);
+// Frozen, checked-in inventory from the previously verified Tester deployment.
+const inventory=JSON.parse(readFileSync(new URL('./psl02-tester-previous-inventory.json',import.meta.url),'utf8'));assert.equal(inventory.length,157);
 function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const p=join(dir,e.name);if(dir===prev&&e.name==='.vercel')return [];assert.ok(!e.isSymbolicLink());return e.isDirectory()?walk(p):[p]})}
 assert.deepEqual(walk(prev).map(p=>relative(prev,p).split(sep).join('/')).sort(),inventory.map(r=>r.file).sort());
 const files=new Map();for(const r of inventory){assert.ok(!r.file.split('/').includes('..'));const bytes=readFileSync(join(prev,r.file));assert.equal(digest('sha1',bytes),r.sha1,r.file);files.set('/'+r.file,bytes)}
