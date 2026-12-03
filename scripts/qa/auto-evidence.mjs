@@ -12,6 +12,7 @@ const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const ref='refs/heads/qa-evidence';
 const profiles={
  'psl02':{script:'experiments/pasirluyu-hd-vertical-slice/smoke-real-assets.mjs',report:'REAL-ASSET-SMOKE.json',timeout:900000},
+ 'a01-contact':{python:'tools/a01-glb-renderer/analyze_contact.py',report:'A01-CONTACT.json',timeout:300000},
  'a01-gait-pilot':{script:'scripts/game-assets/export-a01-gait-pilot.mjs',report:'A01-GAIT-PILOT.json',timeout:900000},
  'a01-integration':{script:'scripts/game-assets/qa-a01-integration.mjs',report:'A01-INTEGRATION-QA.json',timeout:3600000},
  'qa-check':{npm:'qa:check',timeout:3600000},
@@ -39,6 +40,10 @@ function safeReport(profile,raw,sha){
   });
   return {status:status(raw.status),clean:b(raw.clean),environmentSources:n(raw.environmentSources),framesPerCamera:n(raw.framesPerCamera),
     frameSet:['legacy v0.1','v0.9 (camera 25)'].includes(raw.frameSet)?raw.frameSet:null,visualApproval:'PENDING',results};
+ }
+ if(profile==='a01-contact'){
+  if(raw.revision!==sha)return null;
+  return projectContact(raw);
  }
  if(profile==='a01-gait-pilot'){
   if(raw.revision!==sha)return null;
@@ -136,6 +141,24 @@ function readDiagnostics(detail,sha){
  }
  return projectDiagnostics(raw,slots,registered,tracked,placementKeys);
 }
+function projectContact(raw){
+ const source='f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53';
+ if(raw.sourceSha256!==source||!Array.isArray(raw.rows)||raw.rows.length!==32||raw.sampleCount!==32)return null;
+ const metric=v=>Number.isSafeInteger(v)&&Math.abs(v)<=10000?v:null;
+ const rows=[];
+ for(const [clip,size] of [['Idle_9',8],['Walking',12],['Running',12]]){
+  for(let phase=0;phase<size;phase++){
+   const matched=raw.rows.filter(r=>r?.clip===clip&&r.phase===phase);
+   if(matched.length!==1)return null;
+   const r=matched[0],mesh=metric(r.meshClearanceMilli),hip=metric(r.hipLiftMilli),left=metric(r.leftClearanceMilli),right=metric(r.rightClearanceMilli);
+   if(mesh===null||hip===null||(r.leftClearanceMilli!==null&&left===null)||(r.rightClearanceMilli!==null&&right===null))return null;
+   const classification=mesh>5?'ABOVE_IDLE_PLANE':mesh< -5?'BELOW_IDLE_PLANE':'NEAR_IDLE_PLANE';
+   if(r.classification!==classification)return null;
+   rows.push({clip,phase,meshClearanceMilli:mesh,leftClearanceMilli:left,rightClearanceMilli:right,hipLiftMilli:hip,classification});
+  }
+ }
+ return {status:status(raw.status),clean:b(raw.clean),sourceSha256:source,sampleCount:rows.length,leftFootVertices:n(raw.leftFootVertices),rightFootVertices:n(raw.rightFootVertices),rows,interpretation:'IDLE_PLANE_DIAGNOSTIC_ONLY',visualApproval:'NOT_GRANTED'};
+}
 function selfTest(){
  const sha='a'.repeat(40),secret='DO_NOT_PUBLISH_SECRET';
  const r=safeReport('psl02',{revision:sha,clean:true,status:'FAIL',secret,results:[{device:'desktop',status:'FAIL',stage:'motion',error:secret,loaded:{label:secret},audit:{plots:48,private:secret}},{device:'mobile',status:'PASS',outboundRequests:0}]},sha);
@@ -149,6 +172,10 @@ function selfTest(){
  assert.equal(d.storedMotion.blockedFrames.length,1);assert.equal(d.storedMotion.blockedFrames[0].reasons[0],'HEIGHT_OUTSIDE_BOUNDS');assert.equal(d.runtimeMotion.missingSlots.length,1);assert.equal(d.atomic.findings.length,1);assert.equal(d.atomic.packedPaths.length,0);assert.equal(d.fidelity.pendingAssets.length,1);assert.ok(!JSON.stringify(d).includes(secret));
  const gait=projectGait({status:'FAIL',clean:true,sourceSet:'legacy-v0.1',results:[{assetId:'motion:A01/run/right/frame-00',status:'BLOCKED',visibleHeight:27,errors:[secret,'visible body height outside pilot bounds'],sha256:secret}]});
  assert.equal(gait.expected,48);assert.equal(gait.blocked,1);assert.equal(gait.notRun,47);assert.ok(!JSON.stringify(gait).includes(secret));
+ const source='f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53';
+ const contactRows=[['Idle_9',8],['Walking',12],['Running',12]].flatMap(([clip,size])=>Array.from({length:size},(_,phase)=>({clip,phase,meshClearanceMilli:6,leftClearanceMilli:7,rightClearanceMilli:null,hipLiftMilli:-2,classification:'ABOVE_IDLE_PLANE',private:secret})));
+ const contact=projectContact({sourceSha256:source,rows:contactRows,sampleCount:32,status:'PASS',clean:true,leftFootVertices:10,rightFootVertices:0,private:secret});
+ assert.equal(contact.rows.length,32);assert.equal(contact.rows[0].hipLiftMilli,-2);assert.ok(!JSON.stringify(contact).includes(secret));assert.equal(projectContact({sourceSha256:source,rows:contactRows.slice(1),sampleCount:32}),null);
  console.log('Evidence projection self-test PASS');
 }
 function git(args,{index,input,allowFail=false}={}){
@@ -214,7 +241,7 @@ function publish(files,summaryFile,runPath,profile,out){
 function main(){
  if(process.argv[2]==='--self-test'){selfTest();return}
  const profile=process.argv[2],config=profiles[profile];
- assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|a01-integration|a01-gait-pilot|qa-check|release-check> <external-output-parent>');
+ assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|a01-integration|a01-gait-pilot|a01-contact|qa-check|release-check> <external-output-parent>');
  assert.equal(process.argv.length,4);
  const origin=git(['remote','get-url','origin']);
  const pushOrigin=git(['remote','get-url','--push','origin']);
@@ -229,11 +256,13 @@ function main(){
  const out=join(parent,'YZ-QA-'+profile+'-'+runId);
  mkdirSync(out);
  const detail=join(out,'detail'),stdout=join(out,'stdout.local.log'),stderr=join(out,'stderr.local.log');
+ const python=config.python?join(parent,'YZ-Asset-Worker-Venv','Scripts','python.exe'):null;
+ if(python&&!existsSync(python))throw Error('Existing isolated Python worker not found');
  const fd1=openSync(stdout,'wx'),fd2=openSync(stderr,'wx');
  let child;
  try{
-  const command=config.script?process.execPath:process.platform==='win32'?'cmd.exe':'npm';
-  const args=config.script?[config.script,detail]:process.platform==='win32'?['/d','/s','/c','npm run '+config.npm]:['run',config.npm];
+  const command=config.python?python:config.script?process.execPath:process.platform==='win32'?'cmd.exe':'npm';
+  const args=config.python?['-I',config.python,detail]:config.script?[config.script,detail]:process.platform==='win32'?['/d','/s','/c','npm run '+config.npm]:['run',config.npm];
   child=spawnSync(command,args,{cwd:root,stdio:['ignore',fd1,fd2],timeout:config.timeout,windowsHide:true});
  }finally{closeSync(fd1);closeSync(fd2)}
  const finalSha=git(['rev-parse','HEAD']),cleanAfter=git(['status','--porcelain'])==='',sameRevision=sha===finalSha;
@@ -241,7 +270,8 @@ function main(){
  if(config.report){try{raw=JSON.parse(readFileSync(join(detail,config.report),'utf8'))}catch{}}
  const details=safeReport(profile,raw,sha);
  if(profile==='a01-integration'&&details&&sameRevision&&cleanAfter&&details.clean===true){try{details.diagnostics=readDiagnostics(detail,sha)}catch{details.diagnosticsUnavailable=true}}
- const reportPass=profile==='a01-gait-pilot'?details?.status==='PASS'&&details.clean===true&&details.technicalPass===48&&details.blocked===0&&details.notRun===0:
+ const reportPass=profile==='a01-contact'?details?.status==='PASS'&&details.clean===true&&details.sampleCount===32:
+  profile==='a01-gait-pilot'?details?.status==='PASS'&&details.clean===true&&details.technicalPass===48&&details.blocked===0&&details.notRun===0:
   profile==='psl02'?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'&&r.gaitPilotLoaded===48&&r.invalidGaitRetainsSet===true&&(details.frameSet==='legacy v0.1'?r.gaitPreviewDirections===4&&r.gaitPreviewStatus==='PASS':r.gaitPreviewStatus==='NOT_APPLICABLE')):
   profile==='a01-integration'?details?.status==='SCOPED_TECHNICAL_QA_PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'):true;
  const passed=child?.status===0&&!child.error&&sameRevision&&cleanAfter&&reportPass;
