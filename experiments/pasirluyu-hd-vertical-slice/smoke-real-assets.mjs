@@ -3,6 +3,8 @@ import {readFile, realpath, mkdir, copyFile, writeFile} from 'node:fs/promises';
 import {resolve, dirname, relative, isAbsolute, sep, join, basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from '@playwright/test';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 assert.ok(process.argv.length===3||process.argv.length===4,
@@ -24,7 +26,26 @@ await mkdir(out,{recursive:false});
 const bad=join(out,'negative-incomplete');
 await mkdir(bad);
 await copyFile(join(frames,'manifest.json'),join(bad,'manifest.json'));
-const result={scope:'Real PNG experimental Lab smoke; not production admission or visual approval',
+const html=await readFile(new URL('./index.html',import.meta.url),'utf8');
+const registry=JSON.parse(html.match(/const ENVIRONMENT_ASSETS=(\[[^\n]+\]);/)[1]);
+assert.equal(registry.length,22);
+assert.equal(new Set(registry.map(r=>r.path)).size,22);
+assert.equal(new Set(registry.map(r=>r.blob)).size,22);
+const environmentFolder=join(out,'environment-22');
+const badEnv=join(out,'negative-environment');
+await mkdir(environmentFolder);await mkdir(badEnv);
+for(const r of registry){
+ assert.match(r.path,/^(locations|tiles)\/[a-zA-Z0-9_./-]+\.png$/);assert.ok(!r.path.split('/').includes('..'));
+ const source=join(root,'public/game/assets',r.path),target=join(environmentFolder,r.path);
+ const raw=await readFile(source);const blob=createHash('sha1').update('blob '+raw.length+String.fromCharCode(0)).update(raw).digest('hex');
+ assert.equal(blob,r.blob,'Source Git blob '+r.path);
+ assert.equal(raw.readUInt32BE(16),r.w);assert.equal(raw.readUInt32BE(20),r.h);
+ await mkdir(dirname(target),{recursive:true});await copyFile(source,target);
+}
+await copyFile(join(environmentFolder,registry[0].path),join(badEnv,'incomplete.png'));
+const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+const clean=execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim()==='';
+const result={revision,clean,environmentSources:registry.length,scope:'Real PNG experimental Lab smoke; not production admission or visual approval',
  frameSet:hd?'v0.9 (camera 25)':'legacy v0.1',framesPerCamera:128,results:[],visualApproval:'PENDING'};
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 let failed=false;
@@ -45,14 +66,26 @@ try{
    assert.equal(loaded.size,128);
    assert.equal(loaded.anchor,hd?448:480);
    assert.equal(loaded.body,hd?386:424.5);
+   await page.locator('#environment-files').setInputFiles(environmentFolder);
+   await page.waitForFunction(()=>document.getElementById('environment-status').textContent.startsWith('22/22'),null,{timeout:60000});
+   assert.equal(await page.evaluate(()=>environmentImages.size),22);
+   assert.match(await page.locator('#camera-note').textContent(),hd?/Kamera aktual: 25/:/Legacy v0\.1/);
    // Observe actual image draw calls, rather than just state labels.
    await page.evaluate(()=>{
     window.__yzDrawn=new Set();
+    window.__yzEnvironment=new Set();
     const keys=new Map([...imgs].map(([name,im])=>[im,name]));
+    const envKeys=new Map([...environmentImages].map(([name,im])=>[im,name]));
     const original=ctx.drawImage.bind(ctx);
-    ctx.drawImage=(im,...args)=>{if(keys.has(im))window.__yzDrawn.add(keys.get(im));return original(im,...args)};
+    ctx.drawImage=(im,...args)=>{if(keys.has(im))window.__yzDrawn.add(keys.get(im));if(envKeys.has(im)){if(args.length!==4)throw Error('Environment crop prohibited');window.__yzEnvironment.add(envKeys.get(im));}return original(im,...args)};
    });
    await page.waitForFunction(()=>[...window.__yzDrawn].some(k=>k.includes('idle_9')));
+   await page.waitForFunction(()=>window.__yzEnvironment.size===22);
+   await page.locator('#blueprint-only').check();
+   await page.evaluate(()=>window.__yzEnvironment.clear());
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   assert.equal(await page.evaluate(()=>window.__yzEnvironment.size),0);
+   await page.locator('#blueprint-only').uncheck();await page.waitForFunction(()=>window.__yzEnvironment.size===22);
    for(const [key,direction] of [['ArrowDown','front'],['ArrowUp','back'],['ArrowLeft','left'],['ArrowRight','right']]){
     for(const [clip,run] of [['walking',false],['running',true]]){
      await page.locator('#reset').click();
@@ -71,14 +104,20 @@ try{
     await page.locator('[data-dir=right]').tap();
     await page.waitForFunction(()=>document.getElementById('readout').textContent.includes('7,4'));
    }
-   await page.locator('#scale').selectOption('58');
+   await page.locator('#run').uncheck();await page.locator('#reset').click();
+   await page.locator('#scale').selectOption('29');
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    await page.screenshot({path:join(out,label+'-loaded.png'),fullPage:true});
+   await page.locator('#environment-files').setInputFiles(badEnv);
+   await page.waitForFunction(()=>document.getElementById('environment-status').textContent.startsWith('Gagal:'),null,{timeout:30000});
+   assert.equal(await page.evaluate(()=>environmentImages.size),22);
+   await page.evaluate(()=>window.__yzEnvironment.clear());await page.waitForFunction(()=>window.__yzEnvironment.size===22);
    await page.locator('#files').setInputFiles(bad);
    await page.waitForFunction(()=>document.getElementById('status').textContent.startsWith('Gagal:'),null,{timeout:30000});
    assert.deepEqual(await page.evaluate(()=>({size:imgs.size,label:loadedLabel,anchor:anchorY,body:bodyReference})),loaded);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Horizontal overflow');
    assert.deepEqual(errors,[],'Browser errors');assert.deepEqual(outbound,[],'Outbound requests');
-   result.results.push({device:label,status:'PASS',loaded,audit,walkRunDirections:4,invalidFolderRetainsFrames:true,outboundRequests:0});
+   result.results.push({device:label,status:'PASS',loaded,audit,walkRunDirections:4,environmentDrawn:22,environmentObjects:8,invalidEnvironmentRetainsSet:true,canonicalHeight:29,invalidFolderRetainsFrames:true,outboundRequests:0});
    console.log(label+' real PNG import / idle / walk / run / invalid-folder retention PASS');
   }catch(error){
    failed=true;
