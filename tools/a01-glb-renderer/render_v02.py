@@ -38,12 +38,12 @@ def main():
     parser.add_argument('--supersample',type=int,choices=(1,2),default=2)
     parser.add_argument('--contact-pilot',action='store_true',help='Experimental constant clip ground calibration at camera 25; never canonical')
     args=parser.parse_args()
-    root=Path(__file__).resolve().parents[2]
+    repo_root=Path(__file__).resolve().parents[2]
     def git(*items):
-        return subprocess.check_output(['git',*items],cwd=root,text=True).strip()
+        return subprocess.check_output(['git',*items],cwd=repo_root,text=True).strip()
     if args.contact_pilot:
         target=args.output.resolve()
-        if target==root or root in target.parents or git('status','--porcelain'):
+        if target==repo_root or repo_root in target.parents or git('status','--porcelain'):
             raise ValueError('Pilot requires clean checkout and external output')
         revision=git('rev-parse','HEAD')
     source_hash=hashlib.sha256(args.glb.read_bytes()).hexdigest()
@@ -109,10 +109,10 @@ def main():
             lows.extend(float(p[:,1].min()) for p,n,h in poses)
             dense_min[clip],dense_max[clip]=min(lows),max(lows)
     # One world origin and ground plane across all three clips.
-    root=batches['Idle_9'][0][2]
+    hip_origin=batches['Idle_9'][0][2]
     ground=min(p[:,1].min() for p,n,h in batches['Idle_9'])
-    origin=np.array([root[0],ground,root[2]])
-    batches={clip:[(p-np.array([h[0]-root[0],0,h[2]-root[2]])-origin,n)
+    origin=np.array([hip_origin[0],ground,hip_origin[2]])
+    batches={clip:[(p-np.array([h[0]-hip_origin[0],0,h[2]-hip_origin[2]])-origin,n)
                    for p,n,h in poses] for clip,poses in batches.items()}
     directions=[('front',0),('back',180),('left',90),('right',-90)]
     elevations=(0,15,25)
