@@ -54,23 +54,28 @@ try{
   const page=await browser.newPage(options),errors=[],outbound=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{if(/^https?:/i.test(r.url()))outbound.push(r.url())});
+  let stage='navigate';
   try{
    await page.goto(new URL('./index.html',import.meta.url).href);
    await page.locator('#hd-camera').selectOption('25');
+   stage='layout';
    const audit=await page.evaluate(()=>core.audit());
    assert.deepEqual(audit,{footprints:19,clear:19,overlaps:0,plots:48,reachablePlots:48,targets:13,reachable:304});
    assert.equal(await page.evaluate(()=>core.D.source),'f3f7329749229964e0e0c6e3b0ab4dfc7cd51cfa');
+   stage='animation-import';
    await page.locator('#files').setInputFiles(frames);
    await page.waitForFunction(()=>/128\/128 hash, dimensi, alpha bounds PASS/.test(document.getElementById('status').textContent),null,{timeout:120000});
    const loaded=await page.evaluate(()=>({size:imgs.size,label:loadedLabel,anchor:anchorY,body:bodyReference}));
    assert.equal(loaded.size,128);
    assert.equal(loaded.anchor,hd?448:480);
    assert.equal(loaded.body,hd?386:424.5);
+   stage='environment-import';
    await page.locator('#environment-files').setInputFiles(environmentFolder);
    await page.waitForFunction(()=>document.getElementById('environment-status').textContent.startsWith('22/22'),null,{timeout:60000});
    assert.equal(await page.evaluate(()=>environmentImages.size),22);
    assert.match(await page.locator('#camera-note').textContent(),hd?/Kamera aktual: 25/:/Legacy v0\.1/);
    // Observe actual image draw calls, rather than just state labels.
+   stage='draw-observation';
    await page.evaluate(()=>{
     window.__yzDrawn=new Set();
     window.__yzEnvironment=new Set();
@@ -81,11 +86,13 @@ try{
    });
    await page.waitForFunction(()=>[...window.__yzDrawn].some(k=>k.includes('idle_9')));
    await page.waitForFunction(()=>window.__yzEnvironment.size===22);
+   stage='blueprint-toggle';
    await page.locator('#blueprint-only').check();
    await page.evaluate(()=>window.__yzEnvironment.clear());
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    assert.equal(await page.evaluate(()=>window.__yzEnvironment.size),0);
    await page.locator('#blueprint-only').uncheck();await page.waitForFunction(()=>window.__yzEnvironment.size===22);
+   stage='motion';
    for(const [key,direction] of [['ArrowDown','front'],['ArrowUp','back'],['ArrowLeft','left'],['ArrowRight','right']]){
     for(const [clip,run] of [['walking',false],['running',true]]){
      await page.locator('#reset').click();
@@ -98,30 +105,37 @@ try{
      }finally{await page.keyboard.up(key)}
     }
    }
+   stage='touch';
    if(label==='mobile'){
     await page.locator('#run').uncheck();
     await page.locator('#reset').click();
     await page.locator('[data-dir=right]').tap();
     await page.waitForFunction(()=>document.getElementById('readout').textContent.includes('7,4'));
    }
+   stage='screenshot';
    await page.locator('#run').uncheck();await page.locator('#reset').click();
    await page.locator('#scale').selectOption('29');
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    await page.screenshot({path:join(out,label+'-loaded.png'),fullPage:true});
+   // Only the fixed dummy canvas is eligible for public evidence, never full browser/error captures.
+   await page.locator('#world').screenshot({path:join(out,'public-'+label+'.png')});
+   stage='invalid-environment';
    await page.locator('#environment-files').setInputFiles(badEnv);
    await page.waitForFunction(()=>document.getElementById('environment-status').textContent.startsWith('Gagal:'),null,{timeout:30000});
    assert.equal(await page.evaluate(()=>environmentImages.size),22);
    await page.evaluate(()=>window.__yzEnvironment.clear());await page.waitForFunction(()=>window.__yzEnvironment.size===22);
+   stage='invalid-animation';
    await page.locator('#files').setInputFiles(bad);
    await page.waitForFunction(()=>document.getElementById('status').textContent.startsWith('Gagal:'),null,{timeout:30000});
    assert.deepEqual(await page.evaluate(()=>({size:imgs.size,label:loadedLabel,anchor:anchorY,body:bodyReference})),loaded);
+   stage='browser-invariants';
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Horizontal overflow');
    assert.deepEqual(errors,[],'Browser errors');assert.deepEqual(outbound,[],'Outbound requests');
    result.results.push({device:label,status:'PASS',loaded,audit,walkRunDirections:4,environmentDrawn:22,environmentObjects:8,invalidEnvironmentRetainsSet:true,canonicalHeight:29,invalidFolderRetainsFrames:true,outboundRequests:0});
    console.log(label+' real PNG import / idle / walk / run / invalid-folder retention PASS');
   }catch(error){
    failed=true;
-   result.results.push({device:label,status:'FAIL',error:String(error.message),browserErrors:errors,outboundRequests:outbound.length});
+   result.results.push({device:label,status:'FAIL',stage,error:String(error.message),browserErrors:errors,outboundRequests:outbound.length});
    await page.screenshot({path:join(out,label+'-failure.png'),fullPage:true}).catch(()=>{});
    console.error(label+' FAIL: '+error.message);
   }finally{await page.close()}
