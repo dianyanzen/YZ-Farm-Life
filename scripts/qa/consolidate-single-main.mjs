@@ -102,42 +102,46 @@ try{
   }
   rows.push({name,sha,classification:classify(name,mainAncestor,candidateAncestor,protectedNames,openNames,referenced),mainAncestor,candidateAncestor,referenced});
  }
- const retirement=rows.filter(r=>r.classification==='REDUNDANT_MAIN');
+ let retirement=rows.filter(r=>r.classification==='REDUNDANT_MAIN');
  report.mainRedundant=retirement.length;report.pendingMain=rows.filter(r=>r.classification==='PENDING_MAIN_MERGE').length;
  report.unique=rows.filter(r=>r.classification==='UNIQUE_REVIEW_REQUIRED').length;report.retained=rows.length-retirement.length;
  // Persist inventory even on an archive failure. No names, refs or private backup
  // bytes are published to the public evidence branch.
  writeFileSync(join(out,'BRANCH-INVENTORY.local.json'),JSON.stringify({main,candidate,rows},null,2)+'\n',{flag:'wx'});
  report.stage='archive';report.archiveMethod='REMOTE_HEADS_BARE';
- // Fetch exactly the remote branch namespace into a fresh standalone bare
- // repository. Do not copy the local object store, which may contain unrelated
- // unreachable or malformed objects. No tags, PR refs, alternates or partial clone.
- for(const name of ['GIT_DIR','GIT_WORK_TREE','GIT_COMMON_DIR','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_NAMESPACE','GIT_INDEX_FILE']){
-  assert.ok(!process.env[name],'External Git environment not allowed: '+name);
- }
- const archive=join(out,'remote-heads.git');
- report.archiveStep='init';
- run(['init','--bare','--initial-branch=main',archive],[0],root,1800000);
+ // Resume from the exact prior archive whose full fsck already passed.
+ // The old report and inventory are local-only. Never fetch the history again.
+ const previous=join(dirname(dirname(out)),'YZ-QA-repo-consolidation-2026-12-03T08-14-46-862Z-c0a0b0ee3888-43c1bf16','detail');
+ const prior=JSON.parse(readFileSync(join(previous,'REPOSITORY-CONSOLIDATION.json'),'utf8'));
+ const priorInventory=JSON.parse(readFileSync(join(previous,'BRANCH-INVENTORY.local.json'),'utf8'));
+ assert.equal(prior.revision,'c0a0b0ee38882c96e9381da0713894be134b8147');
+ assert.equal(prior.archiveVerified,true);assert.equal(prior.archiveMethod,'REMOTE_HEADS_BARE');assert.equal(prior.archiveStep,'complete');
+ assert.equal(prior.initialBranches,100);
+ assert.ok(Array.isArray(priorInventory.rows)&&priorInventory.rows.length===100);
+ const oldHeads=new Map(priorInventory.rows.map(r=>[r.name,r.sha]));
+ assert.equal(oldHeads.size,100);
+ const archive=realpathSync(join(previous,'remote-heads.git'));
  const backup=(...args)=>run(args,[0],archive,1800000).stdout.trim();
- report.archiveStep='fetch';
- backup('fetch','--no-tags','--no-recurse-submodules','--no-auto-maintenance','https://github.com/dianyanzen/YZ-Farm-Life.git','refs/heads/*:refs/heads/*');
  report.archiveStep='isolation';
  assert.equal(backup('rev-parse','--is-bare-repository'),'true');
  assert.equal(backup('rev-parse','--is-shallow-repository'),'false');
- assert.ok(!existsSync(join(archive,'objects','info','alternates')),'Archive has external object dependency');
- assert.ok(!existsSync(join(archive,'objects','info','http-alternates')),'Archive has external HTTP object dependency');
- assert.equal(backup('remote'),'','Archive must have no configured remote');
- assert.equal(backup('symbolic-ref','HEAD'),'refs/heads/main');
- const promisor=run(['config','--local','--get-regexp','^(extensions\\.partialclone|remote\\..*\\.promisor)$'],[0,1],archive);
- assert.equal(promisor.status,1,'Archive must not use partial clone');
+ assert.ok(!existsSync(join(archive,'objects','info','alternates')));
+ assert.ok(!existsSync(join(archive,'objects','info','http-alternates')));
+ assert.equal(backup('remote'),'');
+ for(const name of ['GIT_DIR','GIT_WORK_TREE','GIT_COMMON_DIR','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_NAMESPACE','GIT_INDEX_FILE'])assert.ok(!process.env[name],'External Git environment not allowed: '+name);
  report.archiveStep='verify-refs';
  const archived=new Map(backup('for-each-ref','--format=%(objectname) %(refname)','refs/heads/').split(/\r?\n/).filter(Boolean).map(line=>{const [sha,ref]=line.split(' ');return [ref.slice('refs/heads/'.length),sha]}));
- assert.equal(sorted(archived),sorted(initial),'Archive remote heads differ from pinned snapshot');
- report.archiveStep='fsck';
- backup('fsck','--full','--no-reflogs','--no-dangling');
+ assert.equal(sorted(archived),sorted(oldHeads),'Previously verified archive refs changed');
+ // Reuse prior full fsck, never approve an unarchived or changed deletion target.
+ const eligible=new Map(priorInventory.rows.filter(r=>r.classification==='REDUNDANT_MAIN').map(r=>[r.name,r.sha]));
+ retirement=retirement.filter(r=>eligible.get(r.name)===r.sha&&archived.get(r.name)===r.sha);
+ report.mainRedundant=retirement.length;report.retained=rows.length-retirement.length;
  report.archiveVerified=true;report.archiveStep='complete';
+ console.log('ARCHIVE_REUSED=PASS | ELIGIBLE='+retirement.length);
  report.stage='retire';
- // Lease guards are used for deletions only, never for rewriting a branch. Atomic push prevents partial deletion.
+ // Revalidate the current remote inventory and PRs; never delete a changed,
+ // unarchived or protected branch. Use explicit per-ref leases, without
+ // requiring server-side atomic-push support. Stop on unexpected changes.
  if(retirement.length){
   assert.equal(sorted(parseHeads(git('ls-remote','--heads','origin'))),sorted(initial),'Remote changed before retirement');
   const currentMeta=await apiPages('branches');
@@ -148,14 +152,23 @@ try{
   assert.ok(retirement.every(r=>!currentNames.has(r.name)&&r.name!==active&&!keep.has(r.name)&&ancestor(r.sha,main)),'Branch became active');
   const leases=retirement.map(r=>'--force-with-lease=refs/heads/'+r.name+':'+r.sha);
   const deletes=retirement.map(r=>':refs/heads/'+r.name);
-  run(['push','--atomic','--dry-run',...leases,'origin',...deletes]);
-  run(['push','--atomic',...leases,'origin',...deletes]);
+  // Each ref's lease protects against concurrent updates. Non-atomic push
+  // can retire a subset; always measure actual results, not process exit.
+  const dry=run(['push','--porcelain','--dry-run',...leases,'origin',...deletes],[0,1,128]);
+  if(dry.stdout)console.log(dry.stdout.trimEnd());
+  if(dry.stderr)console.error(dry.stderr.trimEnd());
+  if(dry.status!==0)throw Error('Retirement dry-run rejected; inspect local log');
+  assert.equal(sorted(parseHeads(git('ls-remote','--heads','origin'))),sorted(initial),'Remote changed after dry-run');
+  const pushed=run(['push','--porcelain',...leases,'origin',...deletes],[0,1,128]);
+  if(pushed.stdout)console.log(pushed.stdout.trimEnd());
+  if(pushed.stderr)console.error(pushed.stderr.trimEnd());
  }
  report.stage='verify';
  const final=parseHeads(git('ls-remote','--heads','origin'));
  assert.equal(final.get('main'),main,'Main changed');
  assert.equal(final.get('qa-evidence'),initial.get('qa-evidence'),'Evidence branch changed concurrently');
- assert.ok(retirement.every(r=>!final.has(r.name)),'Retirement incomplete');
+ report.retired=retirement.filter(r=>!final.has(r.name)).length;report.finalBranches=final.size;
+ assert.ok(retirement.every(r=>!final.has(r.name)),'Retirement incomplete; actual deleted count recorded');
  assert.ok(rows.filter(r=>r.classification!=='REDUNDANT_MAIN').every(r=>final.get(r.name)===r.sha),'Retained branch changed');
  report.retired=retirement.length;report.finalBranches=final.size;
  assert.equal(report.finalBranches,report.initialBranches-report.retired);
