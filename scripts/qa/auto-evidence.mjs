@@ -11,6 +11,7 @@ import {expectedMotionSlots} from '../game-assets/motion-frame-contract.mjs';
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const ref='refs/heads/qa-evidence';
 const profiles={
+ 'tester-package':{script:'scripts/deploy/package-psl02-tester.mjs',report:'TESTER-PACKAGE.json',timeout:900000},
  'psl02-contact':{script:'experiments/pasirluyu-hd-vertical-slice/smoke-real-assets.mjs',report:'REAL-ASSET-SMOKE.json',timeout:900000},
  'psl02':{script:'experiments/pasirluyu-hd-vertical-slice/smoke-real-assets.mjs',report:'REAL-ASSET-SMOKE.json',timeout:900000},
  'a01-contact-recovery':{python:'tools/a01-glb-renderer/recover_contact_pilot.py',report:'CONTACT-CALIBRATION.json',timeout:300000},
@@ -28,6 +29,14 @@ const b=v=>typeof v==='boolean'?v:null;
 const status=v=>['PASS','FAIL','NOT_RUN'].includes(v)?v:'NOT_RUN';
 function safeReport(profile,raw,sha){
  if(!raw||typeof raw!=='object')return null;
+ if(profile==='tester-package'){
+  if(raw.revision!==sha||raw.sourceRevision!=='2466c56d91898845b91e9d84b43b6a08619dda12'||raw.manifestSha256!=='d3d778c69576420ac35be57d1a896faacd89b725915a56815b064be1ae053953')return null;
+  const results=['desktop','mobile'].map(device=>{
+   const r=Array.isArray(raw.results)?raw.results.find(x=>x?.device===device):null;
+   return {device,status:status(r?.status),autoload:b(r?.autoload),files:n(r?.files),externalRequests:n(r?.externalRequests),gameplay:b(r?.gameplay)};
+  });
+  return {status:status(raw.status),clean:b(raw.clean),sourceRevision:raw.sourceRevision,manifestSha256:raw.manifestSha256,frames:n(raw.frames),environment:n(raw.environment),files:n(raw.files),packageSha256:typeof raw.packageSha256==='string'&&/^[a-f0-9]{64}$/.test(raw.packageSha256)?raw.packageSha256:null,stage:['package','browser-launch','autoload','gameplay','complete'].includes(raw.stage)?raw.stage:null,results,releaseApproval:'NOT_GRANTED'};
+ }
  if(profile==='psl02'||profile==='psl02-contact'){
   if(raw.revision!==sha)return null;
   if(profile==='psl02-contact'&&raw.frameSet!=='contact-calibrated (camera 25)')return null;
@@ -232,6 +241,8 @@ function selfTest(){
  const browserFailure=safeReport('psl02-contact',{revision:sha,status:'FAIL',frameSet:'contact-calibrated (camera 25)',browserSource:'PLAYWRIGHT_MANAGED',browserDiagnostic:'BROWSER_EXECUTABLE_MISSING',results:[{device:'desktop',status:'FAIL',stage:'browser-launch',error:secret}]},sha);
  assert.equal(browserFailure.browserDiagnostic,'BROWSER_EXECUTABLE_MISSING');assert.equal(browserFailure.results[0].failureStage,'browser-launch');assert.ok(!JSON.stringify(browserFailure).includes(secret));
  const invalidBrowser=safeReport('psl02',{revision:sha,browserSource:secret,browserDiagnostic:secret},sha);assert.equal(invalidBrowser.browserSource,null);assert.equal(invalidBrowser.browserDiagnostic,null);
+ const packageFailure=safeReport('tester-package',{revision:sha,sourceRevision:'2466c56d91898845b91e9d84b43b6a08619dda12',manifestSha256:'d3d778c69576420ac35be57d1a896faacd89b725915a56815b064be1ae053953',status:'FAIL',stage:'autoload',frames:128,environment:22,files:152,packageSha256:secret,results:[{device:'desktop',status:'FAIL',error:secret}]},sha);
+ assert.equal(packageFailure.stage,'autoload');assert.equal(packageFailure.packageSha256,null);assert.ok(!JSON.stringify(packageFailure).includes(secret));
  console.log('Evidence projection self-test PASS');
 }
 function git(args,{index,input,allowFail=false}={}){
@@ -297,7 +308,7 @@ function publish(files,summaryFile,runPath,profile,out){
 function main(){
  if(process.argv[2]==='--self-test'){selfTest();return}
  const profile=process.argv[2],config=profiles[profile];
- assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <psl02|psl02-contact|a01-integration|a01-gait-pilot|a01-contact|a01-contact-pilot|a01-contact-recovery|qa-check|release-check> <external-output-parent>');
+ assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <tester-package|psl02|psl02-contact|a01-integration|a01-gait-pilot|a01-contact|a01-contact-pilot|a01-contact-recovery|qa-check|release-check> <external-output-parent>');
  assert.equal(process.argv.length,4);
  const origin=git(['remote','get-url','origin']);
  const pushOrigin=git(['remote','get-url','--push','origin']);
@@ -326,7 +337,8 @@ function main(){
  if(config.report){try{raw=JSON.parse(readFileSync(join(detail,config.report),'utf8'))}catch{}}
  const details=safeReport(profile,raw,sha);
  if(profile==='a01-integration'&&details&&sameRevision&&cleanAfter&&details.clean===true){try{details.diagnostics=readDiagnostics(detail,sha)}catch{details.diagnosticsUnavailable=true}}
- const reportPass=['a01-contact-pilot','a01-contact-recovery'].includes(profile)?details?.status==='PASS'&&details.clean===true&&details.frameCount===128:
+ const reportPass=profile==='tester-package'?details?.status==='PASS'&&details.clean===true&&details.frames===128&&details.environment===22&&details.files===152&&!!details.packageSha256&&details.stage==='complete'&&details.results.every(r=>r.status==='PASS'&&r.autoload===true&&r.files===152&&r.externalRequests===0&&r.gameplay===true):
+  ['a01-contact-pilot','a01-contact-recovery'].includes(profile)?details?.status==='PASS'&&details.clean===true&&details.frameCount===128:
   profile==='a01-contact'?details?.status==='PASS'&&details.clean===true&&details.sampleCount===32:
   profile==='a01-gait-pilot'?details?.status==='PASS'&&details.clean===true&&details.technicalPass===48&&details.blocked===0&&details.notRun===0:
   ['psl02','psl02-contact'].includes(profile)?details?.status==='PASS'&&details.clean===true&&details.results.every(r=>r.status==='PASS'&&r.gaitPilotLoaded===48&&r.invalidGaitRetainsSet===true&&(details.frameSet==='legacy v0.1'?r.gaitPreviewDirections===4&&r.gaitPreviewStatus==='PASS':r.gaitPreviewStatus==='NOT_APPLICABLE')):
