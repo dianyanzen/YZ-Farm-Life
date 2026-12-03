@@ -11,6 +11,7 @@ import {expectedMotionSlots} from '../game-assets/motion-frame-contract.mjs';
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const ref='refs/heads/qa-evidence';
 const profiles={
+ 'repo-consolidation':{script:'scripts/qa/consolidate-single-main.mjs',report:'REPOSITORY-CONSOLIDATION.json',timeout:3600000},
  'tester-remote':{script:'scripts/deploy/smoke-psl02-tester-remote.mjs',report:'TESTER-REMOTE.json',timeout:900000},
  'tester-package':{script:'scripts/deploy/package-psl02-tester.mjs',report:'TESTER-PACKAGE.json',timeout:900000},
  'psl02-contact':{script:'experiments/pasirluyu-hd-vertical-slice/smoke-real-assets.mjs',report:'REAL-ASSET-SMOKE.json',timeout:900000},
@@ -30,6 +31,10 @@ const b=v=>typeof v==='boolean'?v:null;
 const status=v=>['PASS','FAIL','NOT_RUN'].includes(v)?v:'NOT_RUN';
 function safeReport(profile,raw,sha){
  if(!raw||typeof raw!=='object')return null;
+ if(profile==='repo-consolidation'){
+  if(raw.revision!==sha)return null;
+  return {status:status(raw.status),clean:b(raw.clean),stage:['snapshot','archive','retire','verify','complete'].includes(raw.stage)?raw.stage:null,initialBranches:n(raw.initialBranches),finalBranches:n(raw.finalBranches),retired:n(raw.retired),mainRedundant:n(raw.mainRedundant),pendingMain:n(raw.pendingMain),unique:n(raw.unique),retained:n(raw.retained),archiveVerified:b(raw.archiveVerified),defaultMain:b(raw.defaultMain),scope:'REDUNDANT_MAIN_ANCESTORS_ONLY',releaseApproval:'NOT_GRANTED'};
+ }
  if(profile==='tester-remote'){
   if(raw.revision!==sha||raw.deploymentId!=='dpl_FvBrXYNf9UmnqcMyUKD3RakG2EUY')return null;
   const results=['desktop','mobile'].map(device=>{
@@ -253,6 +258,7 @@ function selfTest(){
  const packageFailure=safeReport('tester-package',{revision:sha,sourceRevision:'2466c56d91898845b91e9d84b43b6a08619dda12',manifestSha256:'d3d778c69576420ac35be57d1a896faacd89b725915a56815b064be1ae053953',status:'FAIL',stage:'autoload',frames:128,environment:22,files:152,packageSha256:secret,results:[{device:'desktop',status:'FAIL',error:secret}]},sha);
  assert.equal(packageFailure.stage,'autoload');assert.equal(packageFailure.packageSha256,null);assert.ok(!JSON.stringify(packageFailure).includes(secret));
  const remote=safeReport('tester-remote',{revision:sha,deploymentId:'dpl_FvBrXYNf9UmnqcMyUKD3RakG2EUY',status:'PASS',files:157,remoteVerified:156,stage:'complete',results:[{device:'desktop',status:'PASS',frames:128,environment:22,externalRequests:0,gameplay:true,error:secret}]},sha);assert.equal(remote.remoteVerified,156);assert.equal(remote.results[0].frames,128);assert.ok(!JSON.stringify(remote).includes(secret));assert.equal(safeReport('tester-remote',{revision:sha,deploymentId:secret},sha),null);
+ const consolidation=safeReport('repo-consolidation',{revision:sha,status:'PASS',clean:true,stage:'complete',initialBranches:100,finalBranches:40,retired:60,mainRedundant:60,pendingMain:25,unique:5,retained:40,archiveVerified:true,defaultMain:true,privateBundlePath:secret},sha);assert.equal(consolidation.retired,60);assert.equal(consolidation.scope,'REDUNDANT_MAIN_ANCESTORS_ONLY');assert.ok(!JSON.stringify(consolidation).includes(secret));assert.equal(safeReport('repo-consolidation',{revision:secret},sha),null);
  console.log('Evidence projection self-test PASS');
 }
 function git(args,{index,input,allowFail=false}={}){
@@ -318,7 +324,7 @@ function publish(files,summaryFile,runPath,profile,out){
 function main(){
  if(process.argv[2]==='--self-test'){selfTest();return}
  const profile=process.argv[2],config=profiles[profile];
- assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <tester-remote|tester-package|psl02|psl02-contact|a01-integration|a01-gait-pilot|a01-contact|a01-contact-pilot|a01-contact-recovery|qa-check|release-check> <external-output-parent>');
+ assert.ok(config&&Object.hasOwn(profiles,profile),'Usage: node scripts/qa/auto-evidence.mjs <repo-consolidation|tester-remote|tester-package|psl02|psl02-contact|a01-integration|a01-gait-pilot|a01-contact|a01-contact-pilot|a01-contact-recovery|qa-check|release-check> <external-output-parent>');
  assert.equal(process.argv.length,4);
  const origin=git(['remote','get-url','origin']);
  const pushOrigin=git(['remote','get-url','--push','origin']);
@@ -339,7 +345,7 @@ function main(){
  let child;
  try{
   const command=config.python?python:config.script?process.execPath:process.platform==='win32'?'cmd.exe':'npm';
-  const args=profile==='psl02-contact'?[config.script,detail,join(parent,'YZ-QA-a01-contact-pilot-2026-12-03T04-35-01-623Z-637d4c9996fd-ce4c5db2','detail')]:profile==='a01-contact-pilot'?['-I',config.python,'game-assets/candidates/characters/A01-v2/rigged-3d/20261202/yanzen-master-v2-rigged.glb',detail,'--contact-pilot']:config.python?['-I',config.python,detail]:config.script?[config.script,detail]:process.platform==='win32'?['/d','/s','/c','npm run '+config.npm]:['run',config.npm];
+  const args=profile==='repo-consolidation'?[config.script,detail,'--retire-merged']:profile==='psl02-contact'?[config.script,detail,join(parent,'YZ-QA-a01-contact-pilot-2026-12-03T04-35-01-623Z-637d4c9996fd-ce4c5db2','detail')]:profile==='a01-contact-pilot'?['-I',config.python,'game-assets/candidates/characters/A01-v2/rigged-3d/20261202/yanzen-master-v2-rigged.glb',detail,'--contact-pilot']:config.python?['-I',config.python,detail]:config.script?[config.script,detail]:process.platform==='win32'?['/d','/s','/c','npm run '+config.npm]:['run',config.npm];
   child=spawnSync(command,args,{cwd:root,stdio:['ignore',fd1,fd2],timeout:config.timeout,windowsHide:true});
  }finally{closeSync(fd1);closeSync(fd2)}
  const finalSha=git(['rev-parse','HEAD']),cleanAfter=git(['status','--porcelain'])==='',sameRevision=sha===finalSha;
@@ -347,7 +353,8 @@ function main(){
  if(config.report){try{raw=JSON.parse(readFileSync(join(detail,config.report),'utf8'))}catch{}}
  const details=safeReport(profile,raw,sha);
  if(profile==='a01-integration'&&details&&sameRevision&&cleanAfter&&details.clean===true){try{details.diagnostics=readDiagnostics(detail,sha)}catch{details.diagnosticsUnavailable=true}}
- const reportPass=profile==='tester-remote'?details?.status==='PASS'&&details.clean===true&&details.files===157&&details.remoteVerified===156&&details.stage==='complete'&&details.results.every(r=>r.status==='PASS'&&r.frames===128&&r.environment===22&&r.externalRequests===0&&r.gameplay===true):
+ const reportPass=profile==='repo-consolidation'?details?.status==='PASS'&&details.clean===true&&details.archiveVerified===true&&details.defaultMain===true&&details.stage==='complete'&&details.initialBranches!==null&&details.finalBranches!==null&&details.retired!==null&&details.finalBranches===details.initialBranches-details.retired&&details.retired===details.mainRedundant&&details.retained===details.finalBranches:
+  profile==='tester-remote'?details?.status==='PASS'&&details.clean===true&&details.files===157&&details.remoteVerified===156&&details.stage==='complete'&&details.results.every(r=>r.status==='PASS'&&r.frames===128&&r.environment===22&&r.externalRequests===0&&r.gameplay===true):
   profile==='tester-package'?details?.status==='PASS'&&details.clean===true&&details.frames===128&&details.environment===22&&details.files===152&&!!details.packageSha256&&details.stage==='complete'&&details.results.every(r=>r.status==='PASS'&&r.autoload===true&&r.files===152&&r.externalRequests===0&&r.gameplay===true):
   ['a01-contact-pilot','a01-contact-recovery'].includes(profile)?details?.status==='PASS'&&details.clean===true&&details.frameCount===128:
   profile==='a01-contact'?details?.status==='PASS'&&details.clean===true&&details.sampleCount===32:
