@@ -42,7 +42,10 @@ try{
  new Function(js);
  const boundary=js.indexOf(";const manifest=");
  if(boundary<0)throw Error("Pasirluyu core boundary missing");
- if(new Function(js.slice(0,boundary)+";return core.selfTest()")()!==20)throw Error("Core check count mismatch");
+ const core=new Function(js.slice(0,boundary)+";return core")();
+ if(core.selfTest()!==24)throw Error("V4 core check count mismatch");
+ const spatial=core.audit();
+ if(spatial.footprints!==19||spatial.clear!==19||spatial.overlaps!==0||spatial.plots!==48||spatial.reachablePlots!==48||spatial.targets!==13||spatial.reachable!==304)throw Error("V4 spatial invariant mismatch");
  results.push({name:"pasirluyu-core-syntax",status:"PASS"});
 }catch(e){results.push({name:"pasirluyu-core-syntax",status:"FAIL",error:e.message})}
 const clean=git("status","--porcelain")==="";
