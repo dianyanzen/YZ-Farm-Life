@@ -1,11 +1,11 @@
-# Setup lokal YZ Farm Life
+# Local development setup
 
-Gunakan checkout game terpisah dengan Node 24 dan `npm ci`. Baca [AGENTS.md](../AGENTS.md) dan [deployment policy](DEPLOYMENT_POLICY.md).
+Use a separate game checkout with Node.js 24 and `npm ci`. Read [AGENTS.md](../AGENTS.md) and the [deployment policy](DEPLOYMENT_POLICY.md).
 
-- Salin `.env.example` menjadi `.env.local`; gunakan konfigurasi lingkungan pengujian yang berwenang. Jangan commit secret.
-- Jalankan `npm run dev` untuk pengembangan lokal.
-- Jalankan `npm run qa:check` atau `npm run qa:release` untuk kandidat QA. Browser fixture tidak memerlukan data pemain live.
-- Jangan menjalankan SQL historis pertanian atau reset/migration database live. Tidak membuat project Supabase/Vercel baru tanpa persetujuan.
-- Pengujian login/save menggunakan akun QA terpisah sesuai policy.
+- Copy `.env.example` to `.env.local` and use authorized test environment values. Never commit secrets.
+- Start local development with `npm run dev`.
+- Run `npm run qa:check` or `npm run qa:release` for candidate QA. Browser fixtures do not require live player data.
+- Do not execute historical agricultural SQL or reset/migrate a live database. Do not create Supabase or Vercel projects without approval.
+- Use separate QA accounts for login/save tests according to policy.
 
-Panduan setup aplikasi pertanian sebelum migrasi tersedia pada riwayat Git, bukan instruksi game.
+A complete public clean-clone setup remains unverified; report missing fixtures or assets. Pre-migration agricultural setup instructions are historical and available in Git history.

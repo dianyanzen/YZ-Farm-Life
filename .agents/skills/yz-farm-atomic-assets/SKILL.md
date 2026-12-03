@@ -1,56 +1,55 @@
 ---
 name: yz-farm-atomic-assets
-description: Aturan wajib 100% individual file per aset dan per frame animasi untuk YZ Farm Life, tanpa atlas/spritesheet/cutting/berbagi gambar antar-entitas, serta penguncian skala dan titik kaki Yanzen pada seluruh animasi. Trigger setiap perubahan artwork, karakter, NPC, animasi, tiles, gedung, furnitur, HUD, efek, dan loader.
+description: Enforce individual asset files and animation frames, unique visual ownership, and consistent Yanzen body scale and foot anchors. Use for artwork, characters, NPCs, animation, tiles, buildings, furniture, HUD, effects and loaders.
 ---
 
-**Deployment aktif 25 November 2026:** baca `.agents/skills/yz-farm-deployment/SKILL.md` dan `docs/DEPLOYMENT_POLICY.md`. Perubahan game hanya ke project `yanzen-e-farmer-staging` pada domain tetap setelah QA lokal/CI; tanpa preview rutin, tanpa deploy web pertanian. Verifikasi READY dan alias live. Aturan ini mengalahkan petunjuk preview/promotion lama; pemain online bukan blocker, save tetap kompatibel.
+# YZ Farm Life individual asset contract
 
+The owner's 24 November 2026 decision is a hard requirement for all new, revised, migrated and final runtime artwork. Read AGENTS.md, `docs/game-dev/ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md`, `docs/game-dev/YANZEN_ANIMATION_SCALE_AUDIT_20261124.md`, `docs/game-dev/YZ_VISUAL_IDENTITY_BIBLE.md` and `docs/game-dev/WORLD_SCALE_AND_PROPORTION_STANDARD.md`. Historical atlas optimization guidance is superseded.
 
-# YZ Farm Life — Atomic Assets Extreme (WAJIB)
+Follow the original-detail lock in `docs/game-dev/ASSET_FIDELITY_STANDARD.md` (28 November) before reproducing existing artwork. A deliberate, owner-approved redesign is a new candidate, not an excuse to reduce detail in a fidelity reproduction. The master scale audit (29 November) uses `docs/game-dev/MASTER_ASSET_SCALE_STANDARD.md`, `docs/game-dev/asset-scale-profiles-v1.json` and the path-level queue `docs/game-dev/asset-scale-audit-map-20261129.json`. Reconcile the catalog first; the queue is not runtime registration or QA evidence.
 
-**Keputusan pemilik: 24 November 2026.** Tingkat aturan: HARD REQUIREMENT untuk seluruh aset baru, revisi, migrasi, dan semua output runtime final. Baca `AGENTS.md`, `docs/game-dev/ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md`, `docs/game-dev/YANZEN_ANIMATION_SCALE_AUDIT_20261124.md`, `docs/game-dev/YZ_VISUAL_IDENTITY_BIBLE.md`, dan `WORLD_SCALE_AND_PROPORTION_STANDARD.md`. Dokumen lama yang menyarankan atlas untuk optimasi bukan pengecualian.
+## 1. Individual ownership
 
-**Original Detail Lock (28 November 2026):** wajib mengikuti `docs/game-dev/ASSET_FIDELITY_STANDARD.md` sebelum reproduksi atau revisi; jangan mengurangi detail artwork asli.
+1. Every visual entity, variant and animation frame has an independent file. Do not produce or load spritesheets, atlases, multi-item grids, composite furniture sprites, source-rectangle slicing such as `drawImage(sx,sy,sw,sh,...)` or expression cropping via `background-position`.
+2. Separate objects, characters, skins, actions, expressions, variants and instances may not share a file. Give each its own identity, metadata and intentionally authored artwork; duplicating identical bytes to evade the rule is prohibited. Inventory repeated map objects and migrate per instance.
+3. Separate floors/walls, roofs/occluders, shadows, doors, furniture, tools, crops, terrain materials, signs, plants, individual fish, NPC emotions, effects and every frame/direction/action into PNGs with alpha (or another approved independent format). One complete character pose, including clothing, is one entity.
+4. Generate or paint one entity or frame at a time. Multi-panel references or storyboards may aid review but cannot serve as canonical production sources or runtime assets.
+5. Preserve character identity, occupation, facial age, palette, narrative and saves during faithful format migration.
+6. Legacy atlases remain until references are migrated and dependency checks and rollback are complete. Mark them `LEGACY_BLOCKED_FOR_NEW_USE`; never add a new dependency.
+7. No evasion through data URIs, multi-object SVG, CSS masks, WebP grids or temporary runtime packing. A texture cache storing one file for one owner is permitted; cross-owner aliasing and texture packing are not.
 
-**Master Scale Audit (29 November 2026):** `docs/game-dev/MASTER_ASSET_SCALE_STANDARD.md` dan `docs/game-dev/asset-scale-profiles-v1.json` wajib dipakai untuk klasifikasi domain, dimensi, skala, pivot/attachment, UI/media, consumer dan placement. Snapshot `docs/game-dev/asset-scale-audit-map-20261129.json` adalah antrean per path, bukan bukti QA atau runtime registry. Rekonsiliasi katalog sebelum audit; desain dan planning tidak mengizinkan implementasi otomatis.
+## 2. File identity and manifests
 
-## 1. Kebijakan absolut: satu entitas visual / varian / frame = satu file independen
-1. **DILARANG** memproduksi, menyimpan sebagai keluaran final, memuat, atau merakit: spritesheet, texture atlas, contact sheet sebagai asset game, grid beberapa barang, potongan `drawImage(sx,sy,sw,sh,...)` untuk mengambil satu benda dari gambar lain, `background-position` untuk memotong ekspresi, atau komposit furnitur-interior sebagai sprite tunggal.
-2. **DILARANG SHARED ASSET**: dua objek/karakter/skin/gerak/ekspresi/varian/instance yang berbeda tidak boleh mengacu ke satu file gambar. Setiap identitas aset memiliki file unik dan metadata pemiliknya sendiri. Jangan menyalin byte identik hanya untuk menyiasati aturan; produk visual harus benar-benar disengaja untuk instance itu. Penggunaan berulang objek dalam peta harus diinventarisasi dan dimigrasikan per instance, bukan diasumsikan sudah patuh.
-3. Background lantai/dinding, atap/occluder, bayangan, pintu, furnitur, alat, hasil panen, material terrain, papan, tanaman, tiap ikan, tiap emosi NPC, efek, dan **tiap frame tiap arah tiap aksi** harus berdiri sendiri sebagai file PNG transparan (atau format terpisah lain yang disetujui dengan dukungan alpha). Satu PNG boleh memuat bagian anatomis dari **satu** pose karakter (tubuh + pakaian dalam satu pose), tetapi tidak boleh berisi beberapa frame atau beberapa entitas logis.
-4. Desain/edit file harus dikerjakan **satu objek per generasi** dengan referensi visual untuk konsistensi, bukan generate contact sheet lalu crop. Artefak referensi/storyboard untuk peninjauan boleh multi-panel tetapi **tidak boleh menjadi source-of-truth atau runtime asset**.
-5. Asset yang sudah tampak baik boleh direproduksi ulang setia sebagai file individual; jangan mengubah identitas, pekerjaan, palet/umur wajah NPC, cerita, dan save hanya untuk migrasi format.
-6. Legacy sheet/atlas masih ada sampai setiap referensi berhasil dimigrasikan. Status wajib `LEGACY_BLOCKED_FOR_NEW_USE`; ini **bukan pengecualian permanen** dan tidak boleh menjadi dependensi aset baru. Penghapusan lama hanya setelah QA dependensi dan rollback.
-7. **Tidak boleh menyiasati ketentuan** lewat data URI berisi sheet, SVG berisi beberapa benda, CSS masking dari sheet, WebP grid, hidden temporary atlas runtime, atau loader yang secara diam-diam mengemas file ke atlas dinamis. Texture cache yang hanya menyimpan satu file untuk pemilik tunggal diperbolehkan; packing texture/alias bersama lintas pemilik tidak.
+Paths reflect owner, object, variant/action, direction and frame index, for example `characters/A01/walk/down/frame-0001.png`, `locations/yanzen/interior/bed-01.png` and `locations/yanzen/interior/chest-01.png`.
 
-## 2. Identitas file dan manifest
-- Nama path mencerminkan **ownerId + objectId + variant/action + direction + frame index**, misal `characters/A01/walk/down/frame-0001.png`, `locations/yanzen/interior/bed-01.png`, `locations/yanzen/interior/chest-01.png`.
-- Setiap item punya `assetId`, `ownerId`, `objectId`, `sourceFile`, `runtimeFile`, `frameIndex` (bila bergerak), `action`, `direction`, `variant`, `canvasSize`, `visibleAlphaBounds`, `footAnchor`, `bodyReferencePx`, `drawOffset`, `displaySize`, `footprint`, `hotspot`, `zDepth`, `sourceSHA256`, `runtimeSHA256`, `status`, `consumers`, dan `qaEvidence`.
-- Satu `runtimeFile` dimiliki tepat satu `assetId`; tidak ada `assetId` menunjuk sub-rectangle dari gambar lain; tidak ada satu file berisi beberapa item. Pemakaian di banyak render pass untuk **entitas fisik yang sama** dapat menggunakan pemilik yang sama, bukan berbagi lintas entitas.
-- File master resolusi tinggi juga dipisah per entitas. Source PSD berlapis untuk sebuah objek boleh dipertahankan sebagai dokumen kerja, tetapi export finalnya tetap atomik.
-- Loader menggunakan file URL untuk masing-masing aset, `load.image`/equivalent untuk setiap frame, lalu membangun animasi sebagai **daftar frame file mandiri** (tanpa `load.spritesheet`).
+Record `assetId`, `ownerId`, `objectId`, `sourceFile`, `runtimeFile`, `frameIndex` (if animated), `action`, `direction`, `variant`, `canvasSize`, `visibleAlphaBounds`, `footAnchor`, `bodyReferencePx`, `drawOffset`, `displaySize`, `footprint`, `hotspot`, `zDepth`, `sourceSHA256`, `runtimeSHA256`, `status`, `consumers` and `qaEvidence`.
 
-## 3. Kontrak Yanzen — ANATOMI & SKALA LOCK
-- Baseline terukur saat ini: `idle` 29–30px (72 frame seluruh stage1; Yanzen bagian di dalamnya), `gait` 28–33px (48), `turn` 30–33px (24), referensi 30px; data `character-frame-bounds.json` pada branch `feat/pasirluyu-indoor-ux-layout-20261123`. Angka ini adalah tinggi bbox alpha, bukan selalu tinggi anatomi.
-- **Tinggi berdiri netral, skala kepala/torso/kaki, lebar bahu, identitas, pakaian, dan proporsi di semua animasi wajib konsisten**. Perubahan pose (melangkah/menekuk/menunduk) boleh mengubah bbox sementara dengan alasan anatomi; **dilarang** memanjangkan/mengecilkan seluruh tokoh untuk menyeimbangkan tiap frame.
-- Satukan coordinate system: tile dunia 20px, avatar foot-contact world coordinate yang sama untuk Canvas dan Phaser, `origin` di kaki, pivot/offset per frame berbasis visible-alpha, bukan ukuran canvas sheet. Tinggi frame PNG tidak menentukan tinggi tubuh. Jangan mengganti zoom/scale saat animasi atau pindah lokasi.
-- Pisahkan tubuh, efek, joran dan pelampung dari art frame lain bila merupakan entitas independen. Untuk fishing, tangan/pose tubuh punya frame unik per tahap casting/waiting/bite/reeling/success/fail, dengan satu body scale; senar/riakan diposisikan relatif ke tangan dan titik air.
-- Idle, walk, run, turn, action hoe/seed/water/harvest, fishing, indoor/outdoor semua wajib melewati `character scale lab` yang sama. Aksi 48×48 historis tidak boleh mengubah ukuran Yanzen.
-- Metode QA: ukur bbox pixel-alpha (> threshold yang didokumentasikan), line of ground contact, top-of-head pada pose upright, pivot kaki, delta posisi frame-to-frame, shoulder/hip proportions. Simpan laporan histogram per animasi, side-by-side pada zoom dunia, screen recording Canvas/Phaser/mobile. Uji tidak ada popping > 1px pada stance yang setara; variasi kepala saat membungkuk dinilai secara pose, bukan dipaksa angka tetap.
+One runtime file belongs to exactly one asset ID. Multiple render passes for the same physical entity may use its own file. Keep high-resolution masters individual; layered PSD working files for one object are allowed. Load each file through `load.image` or its equivalent and build animations from independent frame URLs, without `load.spritesheet`.
 
-## 4. Prosedur produksi satu-per-satu
-1. Audit sumber, status digunakan, asal, kualitas, size, placeholder/crop, semua ref langsung dan dinamis.
-2. Tentukan assetId unik, fungsi interaksi/owner, perspektif, skala acuan Yanzen dan blueprint denah/collision.
-3. Generate/paint **tepat satu entitas atau satu frame** pada satu canvas tanpa item lain, transparan, proporsi konsisten dengan style reference; catat varian dan identitas.
-4. Simpan master & export runtime individual, tambah manifest unik (bukan atlas). Periksa background alpha, tidak ada checkerboard permanen.
-5. Integrasi loader per file, depth berdasarkan kaki, collider footprint, trigger/hotspot sesuai objek. Tidak ada slicing.
-6. QA otomatis duplicate path/duplicate art/provenance, pose metrics, file exist, scene coverage, performance requests/memory (lazy loading per scene; kompresi individual, bukan packing).
-7. QA manual fungsi, rute, clipping, interaksi, dua renderer, portrait mobile/desktop, siang/malam, save lama, ekonomi/quest. Review screenshot/video.
-8. Promosikan setelah QA dan persetujuan. Pertahankan backup legacy; hapus hanya setelah bukti nol dependensi, persetujuan pemilik dan rollback siap.
+## 3. Anatomy and scale
 
-## 5. Kriteria hard fail
-- Ada komposit beberapa entitas, atlas/spritesheet, background sprite cropping, path asset dipakai dua pemilik, frame tak punya file mandiri, frame badan terdistorsi, popping skala, kaki melayang, depth clipping, collision tidak cocok, pintu buntu, hotspot salah, image 404, gameplay/save regress.
-- Test memperingatkan legacy secara terpisah; **tidak boleh** mengklaim seluruh repo sudah compliant sebelum migrasi kode dan biner selesai. Tidak ada menghapus aset massal.
+Historical measured alpha bounds: idle 29–30 px (72 stage1 frames including Yanzen), gait 28–33 px (48), turn 30–33 px (24), reference 30 px. Source: `character-frame-bounds.json` on `feat/pasirluyu-indoor-ux-layout-20261123`. These are silhouette heights, not necessarily anatomical heights.
 
-## 6. Bukti keluaran tiap pekerjaan
-Daftar `KEEP/POLISH/RECREATE/LEGACY`, file individual baru dan ownerId, peta referensi lama→baru, tabel bbox/footAnchor, screenshot dan rekaman animasi, test/QA, branch/commit, status deploy faktual, serta daftar legacy yang tersisa. Jangan tampilkan istilah developer kepada pemain.
+Keep neutral standing height, head/torso/leg scale, shoulder width, identity, clothing and proportions consistent. Natural bends or steps may change silhouette height; never rescale the entire character per frame. Use one foot-contact world coordinate in Canvas and Phaser, logical 20 px tiles and alpha-derived pivots/offsets. Frame padding does not determine body size. Do not change zoom or scale during actions or scene transitions.
+
+Separate independent body, effects, fishing rod and float artwork. Fishing requires unique body frames for casting, waiting, bite, reeling, success and failure; position line and ripples relative to the hand and water. Review idle, walk, run, turn, hoe, seed, water, harvest and fishing indoors/outdoors in the same scale lab. Historical 48×48 action canvases must not change body size.
+
+Measure alpha bounds with a documented threshold, ground contact, upright head height, foot pivot, frame displacement and shoulder/hip proportions. Record per-animation histograms, comparisons at world zoom and Canvas/Phaser/mobile recordings. Equivalent stances must not pop by more than 1 px under the legacy scale contract; evaluate bends and genuine movement by pose. Do not relax the current validator to admit a new HD candidate. Approve a revised scale contract only after calibration.
+
+## 4. Production workflow
+
+1. Audit actual source, use, provenance, quality, dimensions, cropping/placeholders and direct/dynamic references.
+2. Assign a unique asset ID, function, owner, perspective, reference scale and footprint/collision blueprint.
+3. Author one entity or pose at a time with transparent background and consistent visual reference.
+4. Preserve individual masters, export runtime files and update manifests; check alpha and reject baked checkerboards.
+5. Integrate per-file loaders, foot-based depth, footprint colliders and correct triggers/hotspots.
+6. Check duplicate paths/art, provenance, pose metrics, file existence, coverage, memory and requests. Use scene-level lazy loading and individual compression, not packing.
+7. Review routes, functionality, clipping, interaction, both renderers, desktop/mobile, day/night, existing saves, economy and quests using screenshots/video.
+8. Promote only after QA and approval. Preserve legacy backups; removal requires zero dependencies, owner approval and rollback.
+
+## 5. Hard failures and reporting
+
+Reject composites, atlases, slicing, cross-owner paths, missing independent frames, distorted body scale, unintended floating feet, depth clipping, collision or door failures, incorrect hotspots, image 404s and gameplay/save regressions. Genuine airborne motion needs evidence and review, not per-frame adjustment. Track legacy violations separately; never claim repository-wide compliance before code and binaries are migrated. No mass deletion.
+
+Report KEEP/POLISH/RECREATE/LEGACY, individual files and owners, old-to-new references, bounds/anchors, visual evidence, QA, SHA and factual deployment status. Follow the current deployment policy and skill; docs-only work does not deploy. Keep developer terminology out of the game.

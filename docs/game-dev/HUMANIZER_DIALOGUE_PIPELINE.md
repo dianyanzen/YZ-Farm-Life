@@ -1,30 +1,26 @@
-# Humanizer editorial — seluruh YZ Farm Life
+# Humanizer editorial workflow
 
-**Status: proses developer aktif.** Humanizer upstream `.agents/skills/humanizer/SKILL.md` dipasang dengan versi dan lisensi yang dipin. **Jangan mengubah upstream untuk mengikuti karakter game**; gunakan adapter `.agents/skills/yz-farm-dialogue/SKILL.md` dan `.agents/skills/yz-farm-encyclopedia/SKILL.md`.
+Humanizer is a development-time editorial process. The upstream `.agents/skills/humanizer/SKILL.md` is pinned with its license; preserve it unchanged. Apply project-specific adapters in `.agents/skills/yz-farm-dialogue/SKILL.md` and `.agents/skills/yz-farm-encyclopedia/SKILL.md`.
 
-## Cakupan sebenarnya
+English is the developer-documentation language. Game dialogue, UI and narrative remain Indonesian, with Sundanese expressions preserved. Documentation editing alone never authorizes player-copy changes.
 
-Proses ini untuk semua teks yang tampil di `src/app/game/`, termasuk HUD, kontrol, tutorial, Warga, Kronik, gudang, peta, toko, rumah, tidur, pesan error, aksesibilitas, serta dialog dan quest pada `src/lib/game/`. Teks yang hanya ada dalam skema, audit dan catatan developer tidak diubah menjadi bahasa tokoh.
+## Scope for separately authorized game-copy work
 
-## Alur praktis untuk Codex
+Review active HUD, controls, tutorial, Warga, Kronik, storage, maps, shops, home, sleep, errors, accessibility, dialogue and quests in `src/app/game/` and `src/lib/game/`. Technical schemas, audits and developer notes retain their appropriate register.
 
-1. Baca `AGENTS.md`, `GAME_TEXT_STYLE_GUIDE.md`, `PLAYER_DEVELOPER_CONTENT_BOUNDARY.md`.
-2. Temukan komponen/rute yang benar-benar dimainkan, sumber stringnya, kondisi game sebelum muncul, dan aksi yang dapat dilakukan.
-3. Bila menyangkut NPC, kunci nama/profesi/potret dari `game-assets/catalog/npc-public-roster.json` dan dossier 248 canonical. `game-assets/catalog/cast.json` (32 karakter) serta arsip 70 profil adalah **legacy** untuk adegan yang masih berjalan, bukan pengganti roster baru.
-4. Kelompokkan teks: suara tokoh, UI pemain, system status, atau developer. Tulislah dengan bobot dan detail yang sesuai; hilangkan jargon, pola generik dan penjelasan yang sudah disampaikan gambar/aksi.
-5. Gunakan fakta runtime sebagai batas cerita. Tidak mengarang kejadian yang belum terjadi, keluarga/relasi yang belum disahkan, lokasi saat ini tanpa jadwal aktif, atau psikologi kameo nyata.
-6. Buat diff kecil dan cek semua konsekuensi mekanik: ID, flags, harga, hadiah, timing, kondisi quest, pilihan, save, terjemahan, dan label aksesibilitas harus konsisten.
-7. Uji layar ponsel, dialog bercabang, rerender profil saat pilihan berubah, serta state kosong/jaringan gagal. QA manusia menilai apakah teks enak dibaca.
+1. Read AGENTS.md, GAME_TEXT_STYLE_GUIDE.md and PLAYER_DEVELOPER_CONTENT_BOUNDARY.md.
+2. Locate the actual playable route, string source, preceding game state and available actions.
+3. Preserve canonical names, occupations and portraits from `game-assets/catalog/npc-public-roster.json` and the 248 dossiers. The 32-character `game-assets/catalog/cast.json` and 70 historical profiles are legacy sources for active linked scenes, not a replacement roster.
+4. Classify character speech, UI, system status and developer copy. Remove jargon, formulaic wording and explanation already conveyed by visuals or actions.
+5. Use runtime facts as the story boundary. Do not invent past events, unapproved relationships, locations without active schedules or psychological traits for real-person cameos.
+6. Keep diffs focused. Check IDs, flags, prices, rewards, timing, prerequisites, choices, saves, translation boundaries and accessible labels.
+7. Review mobile layouts, branching dialogue, profile changes, empty states and network failure. Human editorial judgment remains necessary.
 
-## Kontrak Warga
+## Warga
 
-- Semua 12 kategori internal tetap untuk penulis. Jangan membuat tabel properti mentah di layar pemain.
-- `wargaPlayerView` memilih ringkasan natural yang dapat dibaca sebagai kisah dunia game; raw generator yang repetitif atau menyebut "draf" belum layak ditampilkan.
-- Kedekatan/misi muncul dari save hanya jika ID legacy telah ditautkan secara resmi.
-- Tautan sumber untuk kameo disediakan, sementara adegan/kutipan fiksi diberi batas dengan bahasa singkat.
-- Editor privat tidak diakses melalui query parameter pemain.
+The 12 internal categories are for writers, not raw player tables. `wargaPlayerView` selects readable summaries; repetitive generated prose and draft labels are not ready for display. Relationships/missions require recorded save state and approved legacy mappings. Link sources for real-person cameos and identify fictional scenes or quotes briefly. Private editing is not accessible through player query parameters.
 
-## QA per perubahan
+## QA for game-copy changes
 
 ```bash
 npm run test:game:humanizer
@@ -35,13 +31,13 @@ npm run typecheck
 npm run test:portraits:ui
 ```
 
-Tes Playwright memerlukan browser yang terpasang dan URL/fixture yang valid. Build Next.js staging tidak otomatis membuktikan interaksi tap/keyboard. Jangan menandai semua dialog telah direvisi hanya karena linter tidak menemukan pola lama.
+Playwright needs an installed browser and valid fixture URL. A successful Next.js build does not prove tap or keyboard interaction. Passing a linter does not mean all dialogue has been revised.
 
-## Contoh suara
+## Character voice references
 
-- **Ryan (A03, pengelola irigasi):** mengamati aliran, memberi alasan praktis; dapat menolak solusi yang tergesa-gesa.
-- **Nani (C01, pekebun bunga senior):** mengenali benda, halaman, dan kebiasaan tetangga; cerita keluarga tidak diobral ke orang asing.
-- **Inggit (C08, pedagang pasar):** menghitung stok, menjaga kesegaran, menawarkan kompromi.
-- **Ayu (A04, penjual benih):** mencoba dan mengamati persemaian, tidak berbicara seperti buku petunjuk.
+- Ryan (A03, pengelola irigasi) notices water flow, explains practical reasons and may reject rushed solutions.
+- Nani (C01, pekebun bunga senior) recognizes belongings, gardens and neighbors' habits; she does not volunteer family stories to strangers.
+- Inggit (C08, pedagang pasar) manages stock and freshness and offers compromises.
+- Ayu (A04, penjual benih) observes and experiments with seedlings rather than speaking like a manual.
 
-Itu adalah arah untuk adegan legacy yang masih aktif, **bukan alasan mengaitkan identitas baru secara otomatis**. Contoh lain harus ditinjau per Character Bible dan kondisi runtime.
+These examples guide active legacy scenes; they do not authorize new canonical mappings. Review other examples against the relevant Character Bible and runtime.
