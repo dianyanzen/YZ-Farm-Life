@@ -14,6 +14,7 @@ function run(args,allowed=[0],cwd=root,timeout=900000){
  const r=spawnSync('git',args,{cwd,encoding:'utf8',maxBuffer:64*1024*1024,windowsHide:true,timeout});
  if(r.error||!allowed.includes(r.status)){
   // Raw diagnostics stay in the runner's LOCAL_ONLY stderr log.
+  if(r.stdout)console.error(r.stdout.trimEnd());
   if(r.stderr)console.error(r.stderr.trimEnd());
   if(r.error)console.error(String(r.error.message));
   throw Error('Git command failed: '+args[0]+' (exit '+r.status+')');
@@ -107,25 +108,31 @@ try{
  // Persist inventory even on an archive failure. No names, refs or private backup
  // bytes are published to the public evidence branch.
  writeFileSync(join(out,'BRANCH-INVENTORY.local.json'),JSON.stringify({main,candidate,rows},null,2)+'\n',{flag:'wx'});
- report.stage='archive';report.archiveMethod='LOCAL_BARE_MIRROR';
- // A self-contained local mirror copies Git object files instead of invoking
- // pack-objects for a single large bundle. No hardlinks, no shared alternates.
+ report.stage='archive';report.archiveMethod='REMOTE_HEADS_BARE';
+ // Fetch exactly the remote branch namespace into a fresh standalone bare
+ // repository. Do not copy the local object store, which may contain unrelated
+ // unreachable or malformed objects. No tags, PR refs, alternates or partial clone.
+ for(const name of ['GIT_DIR','GIT_WORK_TREE','GIT_COMMON_DIR','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_NAMESPACE','GIT_INDEX_FILE']){
+  assert.ok(!process.env[name],'External Git environment not allowed: '+name);
+ }
  const archive=join(out,'remote-heads.git');
- report.archiveStep='clone';
- run(['clone','--mirror','--local','--no-hardlinks','--',root,archive],[0],root,1800000);
+ report.archiveStep='init';
+ run(['init','--bare','--initial-branch=main',archive],[0],root,1800000);
  const backup=(...args)=>run(args,[0],archive,1800000).stdout.trim();
+ report.archiveStep='fetch';
+ backup('fetch','--no-tags','--no-recurse-submodules','--no-auto-maintenance','https://github.com/dianyanzen/YZ-Farm-Life.git','refs/heads/*:refs/heads/*');
  report.archiveStep='isolation';
  assert.equal(backup('rev-parse','--is-bare-repository'),'true');
  assert.equal(backup('rev-parse','--is-shallow-repository'),'false');
  assert.ok(!existsSync(join(archive,'objects','info','alternates')),'Archive has external object dependency');
- assert.ok(!process.env.GIT_ALTERNATE_OBJECT_DIRECTORIES,'External Git alternate environment not allowed');
- assert.ok(!process.env.GIT_OBJECT_DIRECTORY,'External Git object environment not allowed');
- // Remove remote config, not remote-tracking refs: git remote remove would delete refs.
- backup('config','--local','--remove-section','remote.origin');
- assert.equal(backup('remote'),'','Archive must have no remote');
+ assert.ok(!existsSync(join(archive,'objects','info','http-alternates')),'Archive has external HTTP object dependency');
+ assert.equal(backup('remote'),'','Archive must have no configured remote');
+ assert.equal(backup('symbolic-ref','HEAD'),'refs/heads/main');
+ const promisor=run(['config','--local','--get-regexp','^(extensions\\.partialclone|remote\\..*\\.promisor)$'],[0,1],archive);
+ assert.equal(promisor.status,1,'Archive must not use partial clone');
  report.archiveStep='verify-refs';
- const archived=new Map(backup('for-each-ref','--format=%(objectname) %(refname)','refs/remotes/origin/').split(/\r?\n/).filter(Boolean).map(line=>{const [sha,ref]=line.split(' ');return [ref,sha]}));
- assert.ok(rows.every(r=>archived.get('refs/remotes/origin/'+r.name)===r.sha),'Archive missing exact ref');
+ const archived=new Map(backup('for-each-ref','--format=%(objectname) %(refname)','refs/heads/').split(/\r?\n/).filter(Boolean).map(line=>{const [sha,ref]=line.split(' ');return [ref.slice('refs/heads/'.length),sha]}));
+ assert.equal(sorted(archived),sorted(initial),'Archive remote heads differ from pinned snapshot');
  report.archiveStep='fsck';
  backup('fsck','--full','--no-reflogs','--no-dangling');
  report.archiveVerified=true;report.archiveStep='complete';
