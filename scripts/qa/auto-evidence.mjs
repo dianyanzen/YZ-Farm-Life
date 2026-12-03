@@ -21,7 +21,7 @@ const profiles={
  'qa-check':{npm:'qa:check',timeout:3600000},
  'release-check':{npm:'qa:release',timeout:3600000}
 };
-const stages=new Set(['navigate','layout','animation-import','environment-import','gait-import','gait-preview','draw-observation','blueprint-toggle','motion','touch','screenshot','invalid-environment','invalid-animation','browser-invariants']);
+const stages=new Set(['browser-launch','navigate','layout','animation-import','environment-import','gait-import','gait-preview','draw-observation','blueprint-toggle','motion','touch','screenshot','invalid-environment','invalid-animation','browser-invariants']);
 const gates=new Set(['asset-index','category-index','reconcile','pipeline','stored-motion','runtime-motion','fidelity','atomic','studio-logic','pasirluyu-core-syntax']);
 const n=v=>Number.isSafeInteger(v)&&v>=0&&v<=1000000?v:null;
 const b=v=>typeof v==='boolean'?v:null;
@@ -43,7 +43,7 @@ function safeReport(profile,raw,sha){
     invalidEnvironmentRetainsSet:b(r.invalidEnvironmentRetainsSet),canonicalHeight:n(r.canonicalHeight),invalidFolderRetainsFrames:b(r.invalidFolderRetainsFrames),outboundRequests:n(r.outboundRequests)};
   });
   return {status:status(raw.status),clean:b(raw.clean),environmentSources:n(raw.environmentSources),framesPerCamera:n(raw.framesPerCamera),
-    frameSet:['legacy v0.1','v0.9 (camera 25)','contact-calibrated (camera 25)'].includes(raw.frameSet)?raw.frameSet:null,visualApproval:'PENDING',results};
+    frameSet:['legacy v0.1','v0.9 (camera 25)','contact-calibrated (camera 25)'].includes(raw.frameSet)?raw.frameSet:null,browserSource:['EXPLICIT','SYSTEM_CHROMIUM','PLAYWRIGHT_MANAGED'].includes(raw.browserSource)?raw.browserSource:null,browserDiagnostic:['BROWSER_OVERRIDE_INVALID','BROWSER_EXECUTABLE_MISSING','BROWSER_LAUNCH_FAILED'].includes(raw.browserDiagnostic)?raw.browserDiagnostic:null,visualApproval:'PENDING',results};
  }
  if(profile==='a01-contact-pilot'||profile==='a01-contact-recovery'){
   if(raw.revision!==sha)return null;
@@ -229,6 +229,9 @@ function selfTest(){
  assert.equal(safeReport('psl02-contact',{revision:sha,frameSet:'legacy v0.1'},sha),null);
  const labContact=safeReport('psl02-contact',{revision:sha,status:'PASS',clean:true,frameSet:'contact-calibrated (camera 25)',results:[{device:'desktop',status:'PASS',loaded:{label:'contact-calibrated / kamera 25°',size:128,body:375,anchor:448}}]},sha);
  assert.equal(labContact.results[0].loaded.body,375);assert.equal(labContact.frameSet,'contact-calibrated (camera 25)');
+ const browserFailure=safeReport('psl02-contact',{revision:sha,status:'FAIL',frameSet:'contact-calibrated (camera 25)',browserSource:'PLAYWRIGHT_MANAGED',browserDiagnostic:'BROWSER_EXECUTABLE_MISSING',results:[{device:'desktop',status:'FAIL',stage:'browser-launch',error:secret}]},sha);
+ assert.equal(browserFailure.browserDiagnostic,'BROWSER_EXECUTABLE_MISSING');assert.equal(browserFailure.results[0].failureStage,'browser-launch');assert.ok(!JSON.stringify(browserFailure).includes(secret));
+ const invalidBrowser=safeReport('psl02',{revision:sha,browserSource:secret,browserDiagnostic:secret},sha);assert.equal(invalidBrowser.browserSource,null);assert.equal(invalidBrowser.browserDiagnostic,null);
  console.log('Evidence projection self-test PASS');
 }
 function git(args,{index,input,allowFail=false}={}){
@@ -362,7 +365,10 @@ function main(){
  }
  const contactProfile=['a01-contact-pilot','a01-contact-recovery'].includes(profile);
  // Only fixed failure codes derived from local logs; never publish exception text.
- let diagnosticCode=null;
+ let diagnosticCode=['psl02','psl02-contact'].includes(profile)?details?.browserDiagnostic??null:null;
+ if(['psl02','psl02-contact'].includes(profile)&&!passed&&!diagnosticCode){
+  try{const log=readFileSync(stderr,'utf8');diagnosticCode=log.includes("Executable doesn't exist")?'BROWSER_EXECUTABLE_MISSING':log.includes('browserType.launch')?'BROWSER_LAUNCH_FAILED':!details?'LAB_PREFLIGHT_OR_REPORT_FAILED':null}catch{diagnosticCode='LAB_PREFLIGHT_OR_REPORT_FAILED'}
+ }
  if(contactProfile&&!passed){
   try{const log=readFileSync(stderr,'utf8');
    if(log.includes('TypeError: expected str, bytes or os.PathLike object, not ndarray'))diagnosticCode='GIT_CWD_TYPE_ERROR';
