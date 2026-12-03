@@ -1,0 +1,1740 @@
+{
+  "schemaVersion": 1,
+  "profile": "a01-integration",
+  "testedSha": "7a22b20cda22bff4b7ab1730ecc021fa40318331",
+  "startedAt": "2026-12-03T03:51:42.814Z",
+  "finishedAt": "2026-12-03T03:51:47.297Z",
+  "runPath": "qa-evidence/a01-integration/2026-12-03/2026-12-03T03-51-42-814Z-7a22b20cda22-41044237",
+  "status": "FAIL",
+  "exitCode": 1,
+  "runnerFailure": null,
+  "cleanBefore": true,
+  "cleanAfter": true,
+  "sameRevision": true,
+  "visualApproval": "NOT_GRANTED",
+  "releaseApproval": "NOT_GRANTED",
+  "details": {
+    "status": "BLOCKED",
+    "clean": true,
+    "results": [
+      {
+        "name": "asset-index",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "name": "category-index",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "name": "reconcile",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "name": "pipeline",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "name": "stored-motion",
+        "status": "FAIL",
+        "exitCode": 1
+      },
+      {
+        "name": "runtime-motion",
+        "status": "FAIL",
+        "exitCode": 1
+      },
+      {
+        "name": "fidelity",
+        "status": "FAIL",
+        "exitCode": 1
+      },
+      {
+        "name": "atomic",
+        "status": "FAIL",
+        "exitCode": 1
+      },
+      {
+        "name": "studio-logic",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "name": "pasirluyu-core-syntax",
+        "status": "PASS",
+        "exitCode": null
+      }
+    ],
+    "visual_qa": "NOT_RUN",
+    "release_approval": "NOT_GRANTED",
+    "diagnostics": {
+      "storedMotion": {
+        "expected": 84,
+        "technicalPass": 59,
+        "blocked": 25,
+        "productionApproved": 0,
+        "blockedFrames": [
+          {
+            "assetId": "motion:A01/basic/right/frame-02",
+            "visibleHeight": 27,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/basic/up/frame-01",
+            "visibleHeight": 28,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/basic/up/frame-02",
+            "visibleHeight": 27,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-00",
+            "visibleHeight": 25,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-01",
+            "visibleHeight": 27,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-02",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-03",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-04",
+            "visibleHeight": 25,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-05",
+            "visibleHeight": 27,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-00",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-01",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-02",
+            "visibleHeight": 27,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-03",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-04",
+            "visibleHeight": 25,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-05",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/run/up/frame-01",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/weight/down/frame-00",
+            "visibleHeight": 27,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/weight/down/frame-01",
+            "visibleHeight": 27,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/weight/down/frame-02",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/weight/down-left/frame-02",
+            "visibleHeight": 27,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/weight/left/frame-00",
+            "visibleHeight": 27,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/weight/left/frame-02",
+            "visibleHeight": 27,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/weight/up-left/frame-00",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/weight/up/frame-02",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          },
+          {
+            "assetId": "motion:A01/weight/right/frame-02",
+            "visibleHeight": 26,
+            "reasons": [
+              "HEIGHT_OUTSIDE_BOUNDS"
+            ]
+          }
+        ]
+      },
+      "runtimeMotion": {
+        "expected": 144,
+        "valid": 12,
+        "missing": 132,
+        "invalid": 0,
+        "pixelDuplicates": 0,
+        "missingSlots": [
+          {
+            "assetId": "motion:A03/basic/down/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/down/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/down/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/left/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/left/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/left/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/right/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/right/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/right/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/up/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/up/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A03/basic/up/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/down/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/down/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/down/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/left/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/left/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/left/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/right/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/right/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/right/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/up/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/up/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C01/basic/up/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/down/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/down/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/down/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/left/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/left/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/left/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/right/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/right/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/right/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/up/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/up/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C08/basic/up/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/down/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/down/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/down/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/left/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/left/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/left/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/right/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/right/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/right/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/up/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/up/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A04/basic/up/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/down/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/down/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/down/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/left/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/left/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/left/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/right/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/right/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/right/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/up/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/up/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:C07/basic/up/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/down/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/down/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/down/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/down/frame-03",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/down/frame-04",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/down/frame-05",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/left/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/left/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/left/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/left/frame-03",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/left/frame-04",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/left/frame-05",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/right/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/right/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/right/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/right/frame-03",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/right/frame-04",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/right/frame-05",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/up/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/up/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/up/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/up/frame-03",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/up/frame-04",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/walk/up/frame-05",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/down/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/down/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/down/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/down/frame-03",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/down/frame-04",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/down/frame-05",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-03",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-04",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/left/frame-05",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-03",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-04",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/right/frame-05",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/up/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/up/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/up/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/up/frame-03",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/up/frame-04",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/run/up/frame-05",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/down/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/down/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/down/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/down-left/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/down-left/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/down-left/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/left/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/left/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/left/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/up-left/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/up-left/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/up-left/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/up/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/up/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/up/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/up-right/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/up-right/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/up-right/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/right/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/right/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/right/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/down-right/frame-00",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/down-right/frame-01",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          },
+          {
+            "assetId": "motion:A01/weight/down-right/frame-02",
+            "runtimeMissing": true,
+            "sourceMissing": true
+          }
+        ],
+        "invalidSlots": [],
+        "duplicateSlots": []
+      },
+      "fidelity": {
+        "registered": 21,
+        "pending": 21,
+        "pendingAssets": [
+          {
+            "assetId": "phase7-padi-stage-0",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "phase7-padi-stage-1",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "phase7-padi-stage-2",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "phase7-padi-stage-3",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "phase7-jagung-stage-0",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "phase7-jagung-stage-1",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "phase7-jagung-stage-2",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "phase7-jagung-stage-3",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "phase7-shed-front-trim",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/down/frame-00",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/down/frame-01",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/down/frame-02",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/left/frame-00",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/left/frame-01",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/left/frame-02",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/right/frame-00",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/right/frame-01",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/right/frame-02",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/up/frame-00",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/up/frame-01",
+            "status": "FIDELITY_UNVERIFIED"
+          },
+          {
+            "assetId": "motion:A01/basic/up/frame-02",
+            "status": "FIDELITY_UNVERIFIED"
+          }
+        ]
+      },
+      "atomic": {
+        "scanned": 66,
+        "legacyFindings": 10,
+        "packedMedia": 67,
+        "repeatedGroups": 27,
+        "manifestErrors": 0,
+        "parseErrors": 0,
+        "registered": 21,
+        "findings": [
+          {
+            "path": "public/game/atlas/index.html",
+            "line": 14,
+            "rule": "source-rectangle-crop"
+          },
+          {
+            "path": "src/app/game/dialogue-panel.tsx",
+            "line": 33,
+            "rule": "css-sheet-scaling-review"
+          },
+          {
+            "path": "src/app/game/dialogue-panel.tsx",
+            "line": 34,
+            "rule": "css-position-review"
+          },
+          {
+            "path": "src/lib/game/draw-world.ts",
+            "line": 89,
+            "rule": "source-rectangle-crop"
+          },
+          {
+            "path": "src/lib/game/draw-world.ts",
+            "line": 228,
+            "rule": "source-rectangle-crop"
+          },
+          {
+            "path": "src/lib/game/phaser-world.ts",
+            "line": 106,
+            "rule": "packed-texture-loader"
+          },
+          {
+            "path": "src/lib/game/phaser-world.ts",
+            "line": 107,
+            "rule": "packed-texture-loader"
+          },
+          {
+            "path": "src/lib/game/phaser-world.ts",
+            "line": 108,
+            "rule": "packed-texture-loader"
+          },
+          {
+            "path": "src/lib/game/phaser-world.ts",
+            "line": 159,
+            "rule": "frame-selection-review"
+          },
+          {
+            "path": "src/lib/game/phaser-world.ts",
+            "line": 484,
+            "rule": "frame-selection-review"
+          }
+        ],
+        "packedPaths": [
+          "public/game/assets/characters/portraits.png",
+          "public/game/assets/characters/stage1.png",
+          "public/game/assets/characters/yanzen-gaits.png",
+          "public/game/assets/characters/yanzen-turns.png",
+          "public/game/assets/portraits/A01.png",
+          "public/game/assets/portraits/A02.png",
+          "public/game/assets/portraits/A03.png",
+          "public/game/assets/portraits/A04.png",
+          "public/game/assets/portraits/A05.png",
+          "public/game/assets/portraits/A06.png",
+          "public/game/assets/portraits/A07.png",
+          "public/game/assets/portraits/A08.png",
+          "public/game/assets/portraits/A09.png",
+          "public/game/assets/portraits/A10.png",
+          "public/game/assets/portraits/A11.png",
+          "public/game/assets/portraits/A12.png",
+          "public/game/assets/portraits/A13.png",
+          "public/game/assets/portraits/A14.png",
+          "public/game/assets/portraits/A15.png",
+          "public/game/assets/portraits/A16.png",
+          "public/game/assets/portraits/C01.png",
+          "public/game/assets/portraits/C02.png",
+          "public/game/assets/portraits/C03.png",
+          "public/game/assets/portraits/C04.png",
+          "public/game/assets/portraits/C05.png",
+          "public/game/assets/portraits/C06.png",
+          "public/game/assets/portraits/C07.png",
+          "public/game/assets/portraits/C08.png",
+          "public/game/assets/portraits/C09.png",
+          "public/game/assets/portraits/C10.png",
+          "public/game/assets/portraits/C11.png",
+          "public/game/assets/portraits/C12.png",
+          "public/game/assets/portraits/C13.png",
+          "public/game/assets/portraits/C14.png",
+          "public/game/assets/portraits/C15.png",
+          "public/game/assets/portraits/C16.png",
+          "public/game/assets/tiles/actions.png",
+          "public/game/assets/tiles/ayu-shop-atlas.png",
+          "public/game/assets/tiles/cucumber.png",
+          "public/game/assets/tiles/farm-kit/jalan-utama.png",
+          "public/game/assets/tiles/farm-kit/pagar.png",
+          "public/game/assets/tiles/farm-kit/permukaan-empat-lokasi.png",
+          "public/game/assets/tiles/farm-kit/petak.png",
+          "public/game/assets/tiles/field-effects.png",
+          "public/game/assets/tiles/fish-market.png",
+          "public/game/assets/tiles/ground/ground-base.png",
+          "public/game/assets/tiles/widi-shop-atlas.png",
+          "public/game/atlas/kelurahan-0.webp",
+          "public/game/atlas/kelurahan-108.webp",
+          "public/game/atlas/kelurahan-12.webp",
+          "public/game/atlas/kelurahan-120.webp",
+          "public/game/atlas/kelurahan-132.webp",
+          "public/game/atlas/kelurahan-144.webp",
+          "public/game/atlas/kelurahan-24.webp",
+          "public/game/atlas/kelurahan-36.webp",
+          "public/game/atlas/kelurahan-48.webp",
+          "public/game/atlas/kelurahan-60.webp",
+          "public/game/atlas/kelurahan-72.webp",
+          "public/game/atlas/kelurahan-84.webp",
+          "public/game/atlas/kelurahan-96.webp",
+          "public/game/atlas/peta-0.webp",
+          "public/game/atlas/peta-10.webp",
+          "public/game/atlas/peta-20.webp",
+          "public/game/atlas/tanaman-0.webp",
+          "public/game/atlas/tanaman-147.webp",
+          "public/game/atlas/tanaman-49.webp",
+          "public/game/atlas/tanaman-98.webp"
+        ],
+        "repeatedPlacements": [
+          {
+            "asset": "bunga-pinggir",
+            "count": 8,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 119
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 120
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 121
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 123
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 126
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 130
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 178
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 216
+              }
+            ]
+          },
+          {
+            "asset": "tajuk-kebun",
+            "count": 7,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 104
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 104
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 105
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 105
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 106
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 122
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 131
+              }
+            ]
+          },
+          {
+            "asset": "pohon-pisang",
+            "count": 7,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 118
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 129
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 136
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 152
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 159
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 213
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 221
+              }
+            ]
+          },
+          {
+            "asset": "rumpun-bunga-liar",
+            "count": 6,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 136
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 138
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 151
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 152
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 162
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 233
+              }
+            ]
+          },
+          {
+            "asset": "rumpun-tepian",
+            "count": 6,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 157
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 158
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 160
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 160
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 225
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 272
+              }
+            ]
+          },
+          {
+            "asset": "semak-rimbun",
+            "count": 5,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 106
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 119
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 121
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 123
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 130
+              }
+            ]
+          },
+          {
+            "asset": "semak",
+            "count": 5,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 138
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 151
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 153
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 153
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 162
+              }
+            ]
+          },
+          {
+            "asset": "keranjang-buah",
+            "count": 5,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 204
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 219
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 239
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 260
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 268
+              }
+            ]
+          },
+          {
+            "asset": "pot-berbunga",
+            "count": 4,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 117
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 126
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 214
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 219
+              }
+            ]
+          },
+          {
+            "asset": "daun-tropis",
+            "count": 4,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 120
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 122
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 129
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 131
+              }
+            ]
+          },
+          {
+            "asset": "bangku-kayu",
+            "count": 4,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 135
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 215
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 233
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 264
+              }
+            ]
+          },
+          {
+            "asset": "talud-batu",
+            "count": 4,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 137
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 159
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 215
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 224
+              }
+            ]
+          },
+          {
+            "asset": "peti-kayu",
+            "count": 4,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 149
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 153
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 204
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 258
+              }
+            ]
+          },
+          {
+            "asset": "kelompok-pot",
+            "count": 4,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 213
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 234
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 265
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 271
+              }
+            ]
+          },
+          {
+            "asset": "peti-dagangan-sayur",
+            "count": 4,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 239
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 259
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 262
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 267
+              }
+            ]
+          },
+          {
+            "asset": "bunga-melati",
+            "count": 3,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 118
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 137
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 216
+              }
+            ]
+          },
+          {
+            "asset": "rumpun-bambu",
+            "count": 3,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 158
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 224
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 226
+              }
+            ]
+          },
+          {
+            "asset": "rumput-tinggi",
+            "count": 3,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 161
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 227
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 273
+              }
+            ]
+          },
+          {
+            "asset": "tong-dan-papan",
+            "count": 3,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 203
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 263
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 271
+              }
+            ]
+          },
+          {
+            "asset": "lapak-anyaman",
+            "count": 3,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 237
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 257
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 261
+              }
+            ]
+          },
+          {
+            "asset": "pagar-kandang",
+            "count": 2,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 127
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 127
+              }
+            ]
+          },
+          {
+            "asset": "jemuran",
+            "count": 2,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 135
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 214
+              }
+            ]
+          },
+          {
+            "asset": "papan-pasar",
+            "count": 2,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 150
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 221
+              }
+            ]
+          },
+          {
+            "asset": "ilalang-kanal",
+            "count": 2,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 225
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 272
+              }
+            ]
+          },
+          {
+            "asset": "tajuk-teduh",
+            "count": 2,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 232
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 238
+              }
+            ]
+          },
+          {
+            "asset": "tajuk-terang",
+            "count": 2,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 232
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 238
+              }
+            ]
+          },
+          {
+            "asset": "atelier-widi",
+            "count": 2,
+            "hits": [
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 253
+              },
+              {
+                "path": "src/lib/game/modular-outdoor.ts",
+                "line": 266
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "screenshots": [],
+  "rawLogs": "LOCAL_ONLY"
+}
