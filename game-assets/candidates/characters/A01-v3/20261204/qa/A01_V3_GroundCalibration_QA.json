@@ -1,0 +1,35 @@
+{
+  "source_sha256": "8d91b5c8cb27854bd5f39f4205c4643437039215e6b0411c2ad64d436c8a5107",
+  "candidate_sha256": "ec2e302b9b21af7e85818488047deffd2b70e1c2d5122a98c68a88c6d099b407",
+  "changed_bytes": 336,
+  "clips": {
+    "Running": {
+      "samples": 259,
+      "min_before_world": -0.014910182357205759,
+      "min_after_world": 9.998187409511819e-05,
+      "max_before_world": 0.06752139800212634,
+      "max_after_world": 0.08253154509685282,
+      "constant_lift_world": 0.015010182357205758,
+      "vertical_range_preserved": true
+    },
+    "Walking": {
+      "samples": 271,
+      "min_before_world": -0.0157381659006592,
+      "min_after_world": 9.9999500547579e-05,
+      "max_before_world": 0.020473328860993574,
+      "max_after_world": 0.036311495029223165,
+      "constant_lift_world": 0.015838165900659198,
+      "vertical_range_preserved": true
+    },
+    "Idle_9": {
+      "samples": 277,
+      "min_before_world": -0.022634002465140246,
+      "min_after_world": 0.00010002997432364234,
+      "max_before_world": -0.022118171524748736,
+      "max_after_world": 0.0006158609147151528,
+      "constant_lift_world": 0.022734002465140245,
+      "vertical_range_preserved": true
+    }
+  },
+  "limitations": "Sampled mesh-floor calibration only, not foot IK, continuous collision proof, sliding correction, or visual approval. Geometry, material and all rotations unchanged. Constant clip offsets may need blending during runtime transitions."
+}
