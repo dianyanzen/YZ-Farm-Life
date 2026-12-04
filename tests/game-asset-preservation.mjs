@@ -1,4 +1,9 @@
 import assert from "node:assert/strict";
+import { sha256Bytes, gitBlobHash } from "../scripts/game-assets/asset-hash.mjs";
+
+const hashFixture = Buffer.from("hello\n");
+assert.equal(sha256Bytes(hashFixture), "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03");
+assert.equal(gitBlobHash(hashFixture), "ce013625030ba8dba906f756967f9e9ca394464a");
 import { classifyDuplicates, summarizeGroups, fidelityState } from "../scripts/game-assets/asset-preservation.mjs";
 const inventory={"columns":["path","gitBlobSha"],"rows":[["m","a"],["r","a"],["x","b"],["y","b"],["u","c"],["v","c"]]};
 const assets=[{"assetId":"a","ownerId":"o","sourceFile":"m","runtimeFile":"r"},{"assetId":"b","ownerId":"o","sourceFile":"x"},{"assetId":"c","ownerId":"p","runtimeFile":"y"}];

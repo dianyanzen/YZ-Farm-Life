@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import {existsSync} from "node:fs";
+import {readFileSync,existsSync} from "node:fs";
 
 const read=path=>readFileSync(path,"utf8");
 const client=read("src/app/game/game-client.tsx");

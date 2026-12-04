@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-import { createHash } from "node:crypto";
+import { sha256Bytes as hash } from "./asset-hash.mjs";
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
 import { expectedMotionSlots, inspectMotionPixels } from "./motion-frame-contract.mjs";
 import { decodeMotionPng } from "./motion-png.mjs";
 
-const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const catalog = JSON.parse(await readFile("game-assets/catalog/npc-motion-candidates.json", "utf8"));
 const slots = expectedMotionSlots().filter(slot => slot.ownerId !== "legacy:A01");
 if (slots.length !== 60 || catalog.candidates.length !== 60) {

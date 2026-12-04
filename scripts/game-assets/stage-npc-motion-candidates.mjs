@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { createHash } from "node:crypto";
+import { sha256Bytes as hash } from "./asset-hash.mjs";
 import { access, copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import sharp from "sharp";
@@ -13,7 +13,6 @@ const handoffRoot = `tmp/npc-motion-handoff/${actor}/basic`;
 const candidateRoot = `game-assets/candidates/characters/npc-motion/${actor}/basic`;
 const qaRoot = "tmp/a01-runtime-qa";
 const catalogPath = "game-assets/catalog/npc-motion-candidates.json";
-const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 
 async function alphaBounds(bytes, sourcePath) {
   const { data, info } = await sharp(bytes).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
