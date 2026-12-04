@@ -16,6 +16,8 @@ The public repository `dianyanzen/YZ-Farm-Life` contains the Sundanese cozy farm
 
 ### 1A. Autonomous execution
 
+**Refine before expanding (4 December).** Prefer GitHub-first, CPU-first and reuse-first engineering. Maximize existing engine, tools, tests, skills and domain documents before adding new ones. Remove obsolete code only after checking current consumers, tests, deployment paths and rollback evidence. Never equate an unreferenced historical asset or unregistered tool with proof that it will not be needed. Preserve canonical assets and saves; record exact evidence for removals.
+
 Default to EXECUTE for implementation requests. Analysis and short plans support actual work: implement, test, fix, retest, review, commit/push and verify within access and scope. Analysis-only requests remain read-only. Do not stop at a roadmap when independent work is possible.
 
 - Routine technical decisions (code structure, algorithms, file names, small refactors, tooling, fixtures, fixes, optimization, supplied asset imports, manifests, catalogs, docs, working branches and PRs) are authorized within scope. Prefer safe, reversible solutions; report significant assumptions and decisions afterward. Do not request previously supplied information or routine approval.

@@ -26,7 +26,7 @@ These tools are **already available as connected integrations**, not new npm dep
 6. **Atlas export (historical, prohibited)** — no atlas, spritesheet, shared file or cutting for new/runtime assets; follow atomic asset standard.
 
 ## Candidate VS Code extensions (manual, no silent installation)
-- ESLint, Prettier (already part of repo tooling)
+- ESLint (repository tooling); Prettier is optional externally and is not a project dependency
 - Tailwind CSS IntelliSense
 - Tiled / TMX or JSON syntax support (verify publisher and current permissions)
 - Pixel art image viewer optional (avoid extensions requiring broad remote access)

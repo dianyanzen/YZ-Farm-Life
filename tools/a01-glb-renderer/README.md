@@ -9,7 +9,7 @@ SHA-256: `f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53`.
 
 128 candidate PNGs and manifest committed by Server 7 in `755f90d16376fe8c0698d60b5b2a210419dbea33`, under `game-assets/candidates/characters/A01-v2/hd-2d/20261202`. Import: 128/128 SHA256 and manifest PASS. User-supplied Server 7 logs: first render 8.7764046 seconds; two separate executions 128/128 exact file and pixel matches. Against imported reference, 125/128 exact pixel matches, 4 pixels total with maximum channel delta 1 and zero alpha changes. No need to replace reference files solely for that discrepancy.
 
-`render.py` remains unchanged. `import_assets.py` still has a Windows directory-rename failure mode; recovery verified existing PNGs and normalized JSON tuple/list comparison before the successful commit. Permanent repair remains pending.
+`render.py` remains the historical worker baseline. The old `import_assets.py` directory-rename importer is retired; use `import_assets_v2.py` with an explicit source archive and destination. The resume-safe replacement passed the recorded Server 7 verification in [IMPORT-V2-QA-20261202.md](IMPORT-V2-QA-20261202.md). The old implementation remains recoverable from commit `09b70626cffe28fb422978bfc8909fe24b19f341`. Retain the original locked ZIP for provenance and reproducibility.
 
 ## v0.2 camera comparison
 
