@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "status": "P0_CANDIDATE_NOT_RUNTIME_APPROVED",
+  "coordinateSystems": {
+    "logicalTilePx": 20,
+    "hdMultiplier": 2,
+    "hdTilePx": 40,
+    "worldV2Grid": [
+      48,
+      24
+    ],
+    "worldV2LogicalPx": [
+      960,
+      480
+    ],
+    "worldV2HdPx": [
+      1920,
+      960
+    ],
+    "cameraElevationDeg": 25,
+    "modelUnitsAreMeters": false
+  },
+  "character": {
+    "ownerId": "A01",
+    "sourceSha256": "6d194b2cd5b0af971a3549944fa3e6489fb8a40248ace684db6c4438cc0b2e8a",
+    "standingReferenceTexturePx": 331,
+    "standingLogicalPx": 29,
+    "standingHdPx": 58,
+    "canvasPx": [
+      512,
+      512
+    ],
+    "anchorPx": [
+      256,
+      448
+    ],
+    "texturePxPerModelUnit": 220,
+    "textureToLogical": 0.08761329305135952,
+    "textureToHd": 0.17522658610271905,
+    "logicalPxPerModelUnit": 19.274924471299094,
+    "normalizePerPose": false
+  },
+  "profiles": {
+    "cup": {
+      "logicalVisibleMin": [
+        5,
+        5
+      ],
+      "logicalVisibleMax": [
+        7,
+        6
+      ]
+    },
+    "snack": {
+      "logicalVisibleMin": [
+        3,
+        3
+      ],
+      "logicalVisibleMax": [
+        6,
+        5
+      ]
+    },
+    "plate": {
+      "logicalVisibleMin": [
+        8,
+        5
+      ],
+      "logicalVisibleMax": [
+        11,
+        8
+      ]
+    },
+    "phone": {
+      "logicalVisibleMin": [
+        3,
+        5
+      ],
+      "logicalVisibleMax": [
+        5,
+        8
+      ]
+    },
+    "wateringCan": {
+      "logicalVisibleTargetMin": [
+        9,
+        7
+      ],
+      "logicalVisibleTargetMax": [
+        12,
+        10
+      ],
+      "frontReferenceOnlyForMinimumWidth": true
+    },
+    "hoe": {
+      "logicalProjectedLengthTarget": [
+        18,
+        26
+      ]
+    },
+    "fishingRod": {
+      "logicalProjectedLengthTarget": [
+        20,
+        30
+      ]
+    },
+    "seat": {
+      "footprintLogicalTarget": [
+        [
+          15,
+          15
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "contact": "pelvis/support surface, feet/floor"
+    },
+    "bed": {
+      "footprintLogicalTarget": [
+        [
+          40,
+          70
+        ],
+        [
+          50,
+          90
+        ]
+      ],
+      "contact": "reclining flank/mattress, not standing foot anchor"
+    }
+  },
+  "assets": {
+    "hoe": {
+      "legacyGitBlob": "a5fa4ad79ec690a3ef69f2d8d5917056bd4d65e6",
+      "legacyCanvasPx": [
+        15,
+        15
+      ],
+      "legacyVisiblePx": [
+        13,
+        13
+      ],
+      "diagnosticShaftModelLength": 1.15,
+      "shaftRadiusModel": 0.018,
+      "gripsModel": {
+        "left": [
+          0,
+          0.82,
+          0
+        ],
+        "right": [
+          0,
+          1.01,
+          0
+        ]
+      },
+      "bladeContactModel": [
+        0,
+        -0.0055,
+        0.08
+      ],
+      "blockoutSha256": "a8e5157d98a2d573c531bae11f05568bbbd467be0480b77f40e27c8fb995f2be",
+      "status": "BLOCKOUT_ONLY_CONTACT_BLOCKED"
+    },
+    "water": {
+      "legacyGitBlob": "d1f263585052df481fc70e0825e235fa56f9e6cb",
+      "legacyCanvasPx": [
+        15,
+        15
+      ],
+      "legacyVisiblePx": [
+        15,
+        9
+      ],
+      "legacyTrialScale": 0.8,
+      "legacyTrialVisibleLogical": [
+        12,
+        7.2
+      ],
+      "legacyTrialVisibleHd": [
+        24,
+        14.4
+      ],
+      "blockoutFrontLogical": [
+        11.032971634284863,
+        8.135148602799678
+      ],
+      "blockoutMaxProjectedHeightLogical": 9.882138598684431,
+      "gripModel": {
+        "right": [
+          0.1674,
+          0.23715,
+          0
+        ]
+      },
+      "nozzleModel": [
+        -0.35805,
+        0.2046,
+        0
+      ],
+      "blockoutSha256": "f1a90ddfe6fd2ecb5579a59fa914deff8d798dbe081d0d4bb3166a66feb8e731",
+      "status": "SIZE_TARGET_PASS_CONTACT_NOT_RUN"
+    },
+    "homeBed": {
+      "layoutLogicalRect": [
+        176,
+        96,
+        36,
+        72
+      ],
+      "artGitBlob": "db2ec9e7f3fa38871109d1b3d8c47d55c100db71",
+      "existingActivityAnchorTile": [
+        9,
+        6.55
+      ],
+      "estimatedMattressArtworkRect": [
+        38,
+        95,
+        122,
+        220
+      ],
+      "artCanvasPx": [
+        160,
+        320
+      ],
+      "trialSleepYawDeg": 90,
+      "contactStatus": "VISUAL_ESTIMATE_ONLY"
+    },
+    "homeBench": {
+      "layoutLogicalRect": [
+        300,
+        217,
+        34,
+        16
+      ],
+      "contactStatus": "NOT_MEASURED"
+    }
+  },
+  "constraints": [
+    "Preserve existing logical world and collision.",
+    "HD is a 2x equivalent, not another gameplay unit.",
+    "No per-frame scale normalization or nonuniform stretching.",
+    "Prop size ranges are design targets; foreshortening allowed.",
+    "Keep separate asset owners and source objects.",
+    "Do not infer metres from GLB units.",
+    "No runtime admission until visual, contact and browser QA."
+  ]
+}
