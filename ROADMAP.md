@@ -1,6 +1,6 @@
 # Public roadmap
 
-Last reviewed: 3 December 2026. This roadmap describes priorities, not release dates.
+Last reviewed: 4 December 2026. This roadmap describes priorities, not release dates.
 
 ## Current foundation
 
@@ -9,6 +9,8 @@ The primary integration pull request (#19) has been merged into main. Release re
 ## Next: establish a coherent visual direction
 
 Validate high-resolution stylized chibi characters and miniature Sundanese environments in the existing Tester lab before mass-producing artwork. Keep dialogue portraits and Indonesian player-facing text unchanged. Evaluate character scale, doors, furniture, trees, animals, paths, camera framing and touch controls together. Reuse the existing animation renderer and asset pipeline where appropriate.
+
+**A01 V3.1 checkpoint (4 December):** the retexture, remesh and custom walking/running motion tasks have completed in Meshy. Binary import, rigging, retargeting, motion review and the character/world pilot remain pending. See the [Meshy handoff](docs/game-dev/A01_V3_1_MESHY_HANDOFF_20261204.md).
 
 ## Later
 

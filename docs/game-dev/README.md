@@ -7,6 +7,7 @@ Start with [AGENTS.md](../../AGENTS.md) and the [deployment policy](../DEPLOYMEN
 | Editorial standards | [Documentation standard](DOCUMENTATION_STANDARD.md), [AI Game Studio](AI_GAME_STUDIO.md) |
 | Individual assets and scale | [Atomic assets](ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md), [World scale](WORLD_SCALE_AND_PROPORTION_STANDARD.md), [Yanzen animation audit](YANZEN_ANIMATION_SCALE_AUDIT_20261124.md) |
 | Visual design and curation | [Art direction](ART_DIRECTION.md), [Visual identity](YZ_VISUAL_IDENTITY_BIBLE.md), [Retention](ASSET_REDESIGN_LIFECYCLE.md), [Historical visual audit](ASSET_VISUAL_AUDIT_20261123.md), [Asset library](ASSET_LIBRARY_MASTER.md) |
+| A01 character production | [V3.1 Meshy handoff](A01_V3_1_MESHY_HANDOFF_20261204.md) |
 | Merchants and portraits | [Merchant standard](SUNDANESE_COZY_MERCHANT_STANDARD.md), [Active NPC portraits](ACTIVE_NPC_PORTRAIT_STANDARD.md) |
 | Narrative and UI | [Writing guide](GAME_TEXT_STYLE_GUIDE.md), [Humanizer pipeline](HUMANIZER_DIALOGUE_PIPELINE.md), [Player/developer boundary](PLAYER_DEVELOPER_CONTENT_BOUNDARY.md), [Story system](STORY_SYSTEM.md) |
 | NPCs and Warga | [NPC publication](NPC_PUBLICATION_POLICY.md), [Warga and Kronik](YZ_PHONE_WARGA_KRONIK.md), canonical JSON and character wiki |
