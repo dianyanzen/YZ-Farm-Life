@@ -1,0 +1,47 @@
+{
+  "status": "EXPERIMENTAL_CANDIDATE",
+  "source_sha256": "b9df8faf22d93610a67aadc51adc53b4293968652a90aaaa3e9a46bb3d044839",
+  "candidate_sha256": "88c6ff6bf82640e2408435f47070670d15bf2c86c5d365b8407b0b07b7b579cb",
+  "original_binary_prefix_identical": true,
+  "base_positions_and_textures_unchanged": true,
+  "joint_count": 24,
+  "new_morph_targets": 1,
+  "affected_vertices": 1030,
+  "hands": {
+    "Left": {
+      "vertices": 526,
+      "max_bend_degrees": 42.0,
+      "max_displacement_world": 0.026353831778337413
+    },
+    "Right": {
+      "vertices": 504,
+      "max_bend_degrees": 42.0,
+      "max_displacement_world": 0.02624250001060433
+    }
+  },
+  "clip_weights": {
+    "Idle_9": 0.0,
+    "Walking": 0.4,
+    "Running": 1.0
+  },
+  "triangle_area_checks": {
+    "0.4": {
+      "affected_triangles": 1245,
+      "new_degenerate_triangles": 0,
+      "area_ratio_min": 0.9022376434523726,
+      "area_ratio_max": 1.0652026920554165
+    },
+    "1.0": {
+      "affected_triangles": 1245,
+      "new_degenerate_triangles": 0,
+      "area_ratio_min": 0.7850294256352028,
+      "area_ratio_max": 1.1660524293311065
+    }
+  },
+  "limitations": [
+    "Grouped distal bend only; no individual fingers or thumb curl.",
+    "Area check is not self-intersection testing.",
+    "Khronos and in-game visual QA pending.",
+    "Existing renderer must implement morph weights before skinning; otherwise it cannot render this correction."
+  ]
+}
