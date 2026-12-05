@@ -100,7 +100,7 @@ if(worldV2){
   assert.equal(plots.length,48);
   const python=process.env.YZ_ASSET_PYTHON||'python';
   execFileSync(python,['-I',join(root,'tools/cpu-worker/generate-psl02-art.py'),generated,JSON.stringify(plots)],{cwd:root,stdio:'inherit',timeout:120000});
-  const m=JSON.parse(readFileSync(join(generated,'manifest.json'),'utf8'));assert.equal(m.status,'PILOT_ONLY');assert.equal(m.generator,'PSL02_CPU_ART_V1');art=m.assets;
+  const m=JSON.parse(readFileSync(join(generated,'manifest.json'),'utf8'));assert.equal(m.status,'PILOT_ONLY');assert.equal(m.generator,'PSL02_CPU_ART_V2');art=m.assets;
   const expected=new Set(['material-grass.png','material-road.png','material-water.png','material-bank.png','banana.png',...plots.flatMap(([x,y])=>[...['dry','tilled','wet'].map(v=>'plot-'+x+'-'+y+'-soil-'+v+'.png'),...Array.from({length:4},(_,i)=>'plot-'+x+'-'+y+'-crop-'+i+'.png')])]);
   assert.equal(art.length,341);assert.equal(new Set(art.map(r=>r.file)).size,341);assert.equal(new Set(art.map(r=>r.sha256)).size,341);
   assert.deepEqual(readdirSync(generated).sort(),['manifest.json',...expected].sort());

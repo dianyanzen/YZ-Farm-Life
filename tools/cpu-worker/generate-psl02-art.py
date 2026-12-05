@@ -11,6 +11,8 @@ def rng_for(name):
     return random.Random(int.from_bytes(hashlib.sha256(name.encode()).digest()[:8], "big"))
 
 def material(name):
+    if name in ("grass", "road"):
+        return organic_material(name)
     rng = rng_for(name)
     palette = {"grass": ((143,165,100),(117,145,76),(183,196,130)),
                "road": ((154,148,131),(125,121,110),(183,174,153)),
@@ -37,24 +39,74 @@ def material(name):
                 else: d.ellipse((xx,yy,xx+2,yy+1),fill=col)
     return im.convert("RGBA")
 
-def soil(name,state):
-    rng=rng_for(name)
-    im=Image.new("RGBA",(128,128)); d=ImageDraw.Draw(im)
-    colors={"dry":("#776d49","#a48c5b","#b29b69","#8b764d"),
-            "tilled":("#745438","#9a704a","#ad8054","#80603f"),
-            "wet":("#4f4336","#69513e","#80634b","#473c31")}
-    shadow,edge,fill,furrow=colors[state]
-    d.rounded_rectangle((4,9,123,124),radius=13,fill=shadow)
-    d.rounded_rectangle((5,4,122,119),radius=12,fill=edge)
-    d.rounded_rectangle((10,9,117,113),radius=9,fill=fill)
-    for row in range(3):
-        yy=28+row*25
-        d.line([(17,yy),(42,yy-2),(78,yy+1),(111,yy)],fill=furrow,width=4)
-        d.line((18,yy+4,109,yy+4),fill=edge,width=2)
-    for i in range(90):
-        x,y=rng.randint(15,112),rng.randint(14,108)
-        d.ellipse((x,y,x+rng.randint(1,3),y+1),fill=edge if i%2 else furrow)
-    if state=="wet": d.line((22,99,47,97),fill="#a08b75",width=2)
+def noise_field(seed, size, cells):
+    rng = rng_for(seed)
+    grid = Image.new('L', (cells * 3, cells * 3))
+    values = [rng.randrange(256) for _ in range(cells * cells)]
+    grid.putdata([values[(y % cells)*cells+x % cells] for y in range(cells*3) for x in range(cells*3)])
+    return list(grid.resize((size*3, size*3), Image.Resampling.BICUBIC).crop((size,size,size*2,size*2)).getdata())
+
+def organic_material(name):
+    size = 128
+    rng = rng_for('v2-'+name)
+    coarse = noise_field(name+'-coarse',size,4)
+    middle = noise_field(name+'-middle',size,13)
+    fine = noise_field(name+'-fine',size,37)
+    base = (139,164,91) if name == 'grass' else (151,146,132)
+    im = Image.new('RGB',(size,size)); pixels=[]
+    for i in range(size*size):
+        n = (coarse[i]-128)*.16+(middle[i]-128)*.09+(fine[i]-128)*.045
+        pixels.append(tuple(max(0,min(255,round(c+n*k))) for c,k in zip(base,(1,.95,.72))))
+    im.putdata(pixels); d=ImageDraw.Draw(im)
+    for i in range(420 if name=='grass' else 260):
+        x,y=rng.randrange(size),rng.randrange(size)
+        if name=='grass':
+            if middle[y*size+x]<85 and i%3: continue
+            h=rng.randint(2,5); lean=rng.choice((-2,-1,1,2))
+            col=rng.choice(('#79954c','#a3b767','#8ca752','#bac77b'))
+            for ox in (-size,0,size):
+                for oy in (-size,0,size):
+                    xx,yy=x+ox,y+oy
+                    d.line([(xx,yy),(xx+lean//2,yy-h//2),(xx+lean,yy-h)],fill=col,width=1)
+        else:
+            w,h=rng.randint(1,4),rng.randint(1,3)
+            col=rng.choice(('#817e73','#a8a294','#b6ad9c','#918b7e'))
+            for ox in (-size,0,size):
+                for oy in (-size,0,size):
+                    xx,yy=x+ox,y+oy
+                    d.ellipse((xx,yy,xx+w,yy+h),fill=col)
+    return im.convert('RGBA')
+
+def organic_soil(name,state):
+    size=128
+    owner=name.rsplit('-soil-',1)[0]
+    large=noise_field(owner+'-earth',size,7)
+    detail=noise_field(owner+'-clods',size,29)
+    grain=noise_field(owner+'-grain',size,61)
+    colors={'dry':(145,110,72),'tilled':(127,83,48),'wet':(88,65,47)}
+    base=colors[state]; heights=[]; coverage=[]
+    for y in range(size):
+        for x in range(size):
+            i=y*size+x
+            # Irregular perimeter, no thick bevel or manufactured border.
+            edge=min(x-3,124-x,y-3,124-y)
+            corner=max(0,10-min(x,127-x))*max(0,10-min(y,127-y))/22
+            edge += (large[i]-128)/34-corner
+            coverage.append(max(0,min(255,round((edge+1)*110))))
+            wave=y+3*math.sin(x/23)+(large[i]-128)/25
+            furrow=0 if state=='dry' else 2.3*math.cos(wave*math.tau/29)
+            heights.append((large[i]-128)*.017+(detail[i]-128)*.012+furrow)
+    pixels=[]
+    for y in range(size):
+        for x in range(size):
+            i=y*size+x
+            dx=heights[y*size+min(127,x+1)]-heights[y*size+max(0,x-1)]
+            dy=heights[min(127,y+1)*size+x]-heights[max(0,y-1)*size+x]
+            shade=max(-25,min(25,-dx*7-dy*10))+(large[i]-128)*.075+(grain[i]-128)*.035
+            shade-=max(0,1-coverage[i]/255)*6
+            rgb=tuple(max(0,min(255,round(c+shade*k))) for c,k in zip(base,(1,.85,.65)))
+            pixels.append((*rgb,coverage[i]))
+    im=Image.new('RGBA',(size,size));im.putdata(pixels)
     return im
 
 def crop(name,stage):
@@ -112,11 +164,11 @@ def main():
     for x,y in sorted(expected):
         owner=f"plot-{x}-{y}"
         for state in ("dry","tilled","wet"):
-            name=f"{owner}-soil-{state}.png";save(name,soil(name,state),owner,"soil")
+            name=f"{owner}-soil-{state}.png";save(name,organic_soil(name,state),owner,"soil")
         for stage in range(4):
             name=f"{owner}-crop-{stage}.png";save(name,crop(name,stage),owner,"crop")
     assert len(rows)==341 and len({r["sha256"] for r in rows})==341
-    (a.output/"manifest.json").write_text(json.dumps({"status":"PILOT_ONLY","generator":"PSL02_CPU_ART_V1","assets":rows},sort_keys=True,indent=2),encoding="utf-8")
+    (a.output/"manifest.json").write_text(json.dumps({"status":"PILOT_ONLY","generator":"PSL02_CPU_ART_V2","assets":rows},sort_keys=True,indent=2),encoding="utf-8")
     print("PROCEDURAL_ART_GENERATED=341")
 
 if __name__=="__main__":
