@@ -85,6 +85,7 @@ try{
     if(device==='mobile')await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);
     await page.waitForFunction(()=>s.x===10&&s.y===6&&pos.x===s.x&&pos.y===s.y);
     assert.equal(await page.evaluate(()=>lastTap?.key),'10,6');
+    await page.locator('#world').focus();
     await page.keyboard.press('ArrowDown');
     await page.waitForFunction(()=>s.y===7&&pos.y===s.y);
     await page.keyboard.press('Escape');
