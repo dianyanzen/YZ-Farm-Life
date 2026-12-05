@@ -1,0 +1,84 @@
+# PSL-02 integrated revitalization V2
+
+Date: 2026-12-05. Status: PLANNING_CANDIDATE / NOT_ADMITTED. This is a reconstructed continuation of the owner's requested work, not a recovered copy of unpublished local Codex outputs. Baseline PR #21 head: `5bd896744b8daa3b5d725f10c731a68c127c4b4e`. Reference: Tester Visual Master V2, SHA-256 `f45071e224cb7e4b4d5bb45e722427d8d66525a2998a1f9474ead715ee2cbab0`. The reference is concept artwork only; the playable pilot is not visually approved for release.
+
+## Scope and precedence
+
+Follow AGENTS.md, ART_DIRECTION.md, WORLD_SCALE_AND_PROPORTION_STANDARD.md, the atomic asset and art-director skills, WORLD_INFRASTRUCTURE_V4_STANDARD.md and psl-02-natural-corridor-v4.candidate.json. Preserve the 48 x 24 tile / 1920 x 960 world-pixel pilot, provisional 58 world-pixel character, 25-degree source camera, existing structures, portal topology, main road, CIK corridor, 48 farm plots, 13 interaction targets, existing gameplay, identities and saves. No neighboring interior changes, new engine, dependency, deployment, data or release approval.
+
+## WO-01: Hydrology
+
+- Preserve CIK and its north/south continuity (ANC-05 to PSL-02 to WAT-01); preserve the existing main crossing STRUCT-004. STRUCT-059/060 remain review candidates, not deleted. Both local road branches remain on the west bank. Preserve geometry and normalized seam ports.
+- Existing tank (10,13) and faucet (10,12) remain the irrigation interaction baseline. Source/intake, filtration, pump/head, conveyance and outlet are conceptual and unverified. Prefer a contained, buried distribution line or covered channel around farm edges to avoid changing walkability. No open ditch across paths or plots without a scoped collision/access review.
+- Separate roof/yard rainwater infiltration and retention, farm drainage, and poultry/compost runoff. No direct discharge of untreated waste into river or irrigation. Maintain permeable yard and a riparian vegetation corridor. River intake and outfall positions remain undecided until elevation, flow, water quality and access review; do not depict a confirmed connection or claim real hydraulic feasibility.
+- Visually distinguish flowing river, bank, clean irrigation/storage and drainage. Use restrained downstream ripples and bank vegetation, no baked highlights that contradict scene lighting. Terrain elevation, floodplain, setback, structural capacity, ramp envelope, source, discharge and hydraulic gradients: REVIEW_REQUIRED. No real-world engineering certification.
+- Current irrigation gameplay stays unchanged; this phase visualizes existing fixtures and does not introduce water consumption, pumping economy, flooding or new save fields.
+
+## WO-02: Zoning
+
+Coordinates below refer to zero-based pilot tile indices; rectangles are design envelopes, not allocations of legal land or collider additions. Existing footprints and approach tiles take precedence; clip envelopes against water, deck, road protection and locked boundaries. Where envelopes overlap, preserve circulation and productive land before ornament.
+
+| Zone | Envelope or anchor | Function and composition |
+|---|---|---|
+| Z01 Home | existing home (1,1,5,3), immediate yard x1..8 y1..7 | shaded residential garden, open door approach (3,4), purposeful planting |
+| Z02 Shed | (10,1,3,3), nearby x9..14 y1..7 | storage and farm work, dry approach (11,4) |
+| Z03 Farms | (2,8,8,3) and (2,12,6,4) | preserve all 48 productive tiles and access strip |
+| Z04 Main road | existing R01 curves | coherent road surface and dry approaches |
+| Z05 Local road | existing west-bank curves | narrower lane, no additional wet crossings |
+| Z06 Footpaths | routes below | connect entrances and activities, not additional barriers |
+| Z07 Irrigation | existing tank/faucet and farm margins | service access, conceptual underground distribution |
+| Z08 River | existing CIK curve | continuous flow and visible depth |
+| Z09 Bridge | existing deck, STRUCT-004 | preserve crossing and road continuity |
+| Z10 Riparian | existing water/bank envelope | low groundcover and natural bank; no new building |
+| Z11 Warung | (31,3,5,4), community approach x32..35 y7..12 | social frontage, usable seats and table |
+| Z12 Poultry | (36,13,3,2), feeder (40,13), compost (43,15) | service area, separation from clean water and food |
+| Z13 Green space | remaining safe unallocated dry ground | grouped tropical plantings, shade and habitat, not random filler |
+| Z14 Boundary | existing edges and seam approaches | coherent vegetation and continuation, no unlocked portal |
+| Z15 Ambient | whole scene | restrained motion, lighting and water, respect reduced motion |
+
+Visual-density priorities: clustered backdrops and boundary vegetation; medium density around occupied structures; clear sightlines at crossings, entrances and walking routes; uncluttered farming tiles. Do not convert these targets into collision percentages.
+
+### Footpath candidates
+
+Waypoints are tile centers: world coordinate = (index + 0.5) * 40. Connect axis-aligned segments, then round cosmetic corners only within clear space. Initial visual width 16–24 world pixels; retain existing one-tile navigation. All paths are decorative ground overlays at this stage.
+
+| Route | Waypoints |
+|---|---|
+| Home to shed | (3,4) -> (3,6) -> (11,6) -> (11,4) |
+| Home to farm | (3,6) -> (3,7) |
+| Farm service | (9,6) -> (9,7) -> (10,7) -> (10,11) -> (9,11) -> (9,13) |
+| West farm edge to main road | (3,7) -> (1,7) -> (1,18) -> (5,18) -> (5,20) |
+| Warung community | (33,7) -> (34,7) -> (34,12) |
+| Community to poultry | (34,12) -> (34,15) -> (37,15) -> (40,15) -> (40,14) |
+| East access | (37,15) -> (37,19) -> (37,20) -> (45,20) |
+
+The existing farm plots are accessible from adjacent paths; path overlays never cover the plot itself. New props must exclude these centerlines, all existing approaches, spawn, road/bridge sightlines and protected water; use actual sprite footprints and canopy depth before admission.
+
+## WO-03: Masterplan and implementation sequence
+
+1. Preserve the existing layout and compare the master with the playable scene at matched viewport, camera and player position. Reconcile the source HTML with packaged Tester assets; do not edit generated output as the canonical source.
+2. Establish terrain, roads and river materials, coherent surface transitions, visible crossing and dry approaches. Retain existing geometric centerlines.
+3. Polish residential and shed yards, functional stone paths, farm margins, irrigation fixtures, social frontage and poultry service area.
+4. Place vegetation in ecological clusters around boundaries and shade, with low visual density in access corridors. Ground-anchor trees and use foot-based depth; avoid obscuring the player, water edges or door prompts. Do not add colliders during decorative blockout.
+5. Apply consistent soft lighting and restrained ambient motion using existing renderer; no new time/weather mechanics without authorization.
+6. Integrate reviewed individual assets through existing loaders and packaging, preserve original masters and rollback. Test identical camera/character positions before and after on desktop and mobile. Verify all changed paths and real runtime behavior, then request visual approval.
+
+## WO-04: Artwork production queue
+
+Reuse existing suitable assets first. All listed items are candidate briefs, not verified missing assets or generated outputs. Produce one individual owner/variant/frame per file, no cropping from the master, atlas, shared instance art, or duplicated bytes. Source art should be native ImageGen, with CPU tools only for processing and measurable QA, not a substitute for artistic generation. Calibrate visible bounds at actual game size. Keep the art direction original: warm tropical Sundanese storybook 2.5D, soft painterly material, consistent 25-degree orthographic reference, compact chibi-compatible proportions.
+
+| Batch | Candidate asset types | Acceptance |
+|---|---|---|
+| A terrain | grass surface, yard earth, compacted footpath, road, bank, river, bridge deck | matching scale and light, seamless where needed, distinct ownership |
+| B home | mango tree, banana plant, low shrub, pandan, terracotta pot, individual stepping stone, fence segment | transparent individual object, grounded, readable, no door obstruction |
+| C farm | dry/tilled/wet soil, crop stages, independent irrigation fixture art | state readability, preserve plot ownership and existing mechanics |
+| D river | individual bank rock, reeds, riverbank plants, bridge rail/pier components if required | safe crossing and sightlines; no invented structural certification |
+| E service | woodpile, basket, shed props, warung plant, poultry service props | meaningful function, preserve access and existing interactions |
+
+First pilot: one grass material and one independent tropical tree candidate, then review against existing house and character at actual desktop/mobile size before mass production. The complete master is a reference, not a source to slice. Keep artwork unpublished until rights, provenance, individual ownership, dimensions, alpha and visual suitability are reviewed.
+
+## Evidence and gates
+
+Read the exact World V2 source at baseline. Reconstructed its tile mask from the embedded D geometry, 1001 cubic samples, existing water/deck radii, object rectangles and locked edge restrictions. A read-only JavaScript check found all seven proposed axis-aligned path centerline routes clear of blocked tiles and farm tiles (route lengths in unique cells: 13, 2, 10, 20, 7, 11, 14 respectively). Baseline four-neighbor flood-fill from spawn: 814 reachable tiles, 48/48 farm tiles, 13/13 interaction targets. These are sampled baseline tile-center checks, not swept-path width, new-prop clearance, exact continuous geometry, browser or real-device tests. No source/runtime modifications or asset production occurred in this planning checkpoint.
+
+Next gate: render a scoped blockout with actual path widths and prop extents; check transport, water/deck envelopes, reachability, layer/depth and reduced motion. Resolve or record hydrology/structure unknowns. Generate only the reviewed pilot artwork, validate technical and visual quality, then proceed zone-by-zone. Browser, performance, provenance/rights, runtime and final visual approval: NOT RUN / NOT_GRANTED. Existing Tester and Official deployments unchanged. No release authorization.
