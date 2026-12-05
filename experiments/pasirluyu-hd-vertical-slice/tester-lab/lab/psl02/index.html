@@ -23,7 +23,7 @@ h1{font-family:Georgia,serif;font-size:clamp(22px,4vw,34px);color:#ffe5a5}
 
 /* Adaptive controls are ordinary UI, not game artwork. */
 #mobile-controls{display:none}
-#psl-view{box-sizing:border-box}
+#psl-view{box-sizing:border-box;touch-action:none}
 #psl-hud{bottom:auto;height:auto}
 #mobile-controls button{box-sizing:border-box;margin:0;min-width:44px;min-height:44px;color:#fff0ca;background:#513822;border:1px solid #bc965f;border-radius:10px;font:600 14px system-ui;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #mobile-controls button[aria-pressed="true"]{background:#e9c780;color:#302414;border-color:#ffe3a3;box-shadow:inset 0 0 0 2px #7a532d}
@@ -52,7 +52,7 @@ h1{font-family:Georgia,serif;font-size:clamp(22px,4vw,34px);color:#ffe5a5}
  .psl-stats{font-size:11px;gap:4px}
  #interaction{font-size:13px;margin:0;min-height:1.25em}
 }
-@media (orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (max-height:500px) and (max-width:1100px){
+@media (orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (max-width:600px){
  main{max-width:none}
  #world{height:clamp(160px,calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),680px)}
  #mobile-controls{display:block;position:absolute;left:8px;right:8px;bottom:8px;padding:0;background:none;pointer-events:none}
@@ -265,7 +265,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  const center=()=>[(pos.x+.5)*TILE,(pos.y+.5)*TILE+8];
  function follow(snap=false){const [x,y]=center(),a=clamp(x-camera.w/2,0,MW-camera.w),b=clamp(y-camera.h/2,0,MH-camera.h);camera.x=snap?a:camera.x+(a-camera.x)*.18;camera.y=snap?b:camera.y+(b-camera.y)*.18}
  function cameraForAspect(aspect,portrait){let w=portrait?240*aspect:320,h=portrait?240:320/aspect;const scale=Math.min(1,MW/w,MH/h);return [Math.max(4,Math.round(w*scale*4)),Math.max(4,Math.round(h*scale*4))]}
- function resize(){const touch=matchMedia("(any-pointer:coarse),(max-width:600px)").matches,portrait=touch&&matchMedia("(orientation:portrait)").matches;const r=world.getBoundingClientRect();const aspect=touch&&r.width>0&&r.height>0?r.width/r.height:portrait?.75:16/9;const [w,h]=cameraForAspect(aspect,portrait),key=w+","+h;if(viewSize&&viewSize!==key)release();viewSize=key;camera.w=w/4;camera.h=h/4;world.width=w;world.height=h;follow(true)}
+ function resize(){const touch=matchMedia("(any-pointer:coarse),(max-width:600px)").matches,portrait=touch&&matchMedia("(orientation:portrait)").matches;const r=world.getBoundingClientRect();const aspect=touch&&r.width>0&&r.height>0?r.width/r.height:(portrait?0.75:16/9);const [w,h]=cameraForAspect(aspect,portrait),key=w+","+h;if(viewSize&&viewSize!==key)release();viewSize=key;camera.w=w/4;camera.h=h/4;world.width=w;world.height=h;follow(true)}
  function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
  function status(t){$("interaction").textContent=t}
  function cancel(){queue=[];pending=null;autoRun=false}
@@ -292,7 +292,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function pointerCancel(e){if(!ids.has(e.pointerId))return;ids.delete(e.pointerId);gesture=null;lastTap=null;cancel();if(!ids.size)multi=false}
  world.addEventListener("pointercancel",pointerCancel);world.addEventListener("lostpointercapture",pointerCancel);world.addEventListener("wheel",e=>e.preventDefault(),{passive:false});world.addEventListener("contextmenu",e=>e.preventDefault());
  // One movement source at a time; the right-hand buttons retain independent pointer IDs.
- function stickVector(dx,dy,r,previous){const magnitude=Math.hypot(dx,dy);if(magnitude<=r*.18)return {dir:null,x:0,y:0};const k=Math.min(1,r/magnitude),ax=Math.abs(dx),ay=Math.abs(dy);let horizontal=ax>=ay;if(previous&&Math.abs(ax-ay)<r*.12)horizontal=previous==="left"||previous==="right";return {dir:horizontal?(dx<0?"left":"right"):(dy<0?"back":"front"),x:dx*k,y:dy*k}}
+ function stickVector(dx,dy,r,previous){const magnitude=Math.hypot(dx,dy);if(magnitude<=r*.18)return {dir:null,x:0,y:0};const k=Math.min(1,r/magnitude),ax=Math.abs(dx),ay=Math.abs(dy);let horizontal=ax>=ay;if(previous&&Math.abs(ax-ay)<r*.12&&ax>0&&ay>0)horizontal=previous==="left"||previous==="right";return {dir:horizontal?(dx<0?"left":"right"):(dy<0?"back":"front"),x:dx*k,y:dy*k}}
  function moveStick(e){if(e.pointerId!==stickId)return;e.preventDefault();const r=$("stick").getBoundingClientRect(),v=stickVector(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2,Math.min(r.width,r.height)*.32,stickDir);$("stick-knob").style.transform="translate(calc(-50% + "+v.x+"px),calc(-50% + "+v.y+"px))";const before=stickDir;stickDir=v.dir;if(!before&&stickDir&&!held)lastStep=performance.now()-230}
  function stopStick(e){if(e&&e.pointerId!==stickId)return;const id=stickId;stickId=null;stickDir=null;$("stick-knob").style.transform="translate(-50%,-50%)";if(id!==null&&$("stick").hasPointerCapture(id))$("stick").releasePointerCapture(id)}
  const stick=$("stick");
@@ -556,7 +556,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  })),{depth:y,order:D.objects.length+reviewScenery.length,draw:()=>actor(x,y,active)}].sort((a,b)=>a.depth-b.depth||a.order-b.order);for(const item of ordered)item.draw();livingInsects();
  if($("grid").checked){for(let j=0;j<core.H;j++)for(let i=0;i<core.W;i++){if(core.blocked(i,j))rect(i*TILE,j*TILE,TILE,TILE,"#a1292944");ctx.strokeStyle="#283c3433";ctx.lineWidth=.5;ctx.strokeRect(i*TILE,j*TILE,TILE,TILE)}}
  if(now-lastReport>250){lastReport=now;$("readout").textContent="HD V2 | "+s.x+","+s.y+" "+s.dir+" | "+clip+" | Hari "+s.day+" | Bibit "+s.seeds+" | Panen "+s.harvest+" | Core "+coreChecks+" PASS";$("perf").textContent="World 1920×960 · viewport "+camera.w*2+"×"+camera.h*2+" · A01 58 world px · "+imgs.size+"/"+(activeCounts.idle_9+activeCounts.walking+activeCounts.running)*4+" kandidat"}refreshPslHud();requestAnimationFrame(draw)}
- $("day").onclick=()=>{cancel();s=core.nextDay(s);status("Hari berikutnya")};$("reset").onclick=()=>{release();s=core.initial();pos={x:s.x,y:s.y};follow(true);status("Dummy reset")};
+ $("day").onclick=()=>{release();s=core.nextDay(s);status("Hari berikutnya")};$("reset").onclick=()=>{release();s=core.initial();pos={x:s.x,y:s.y};follow(true);status("Dummy reset")};
  addEventListener("resize",()=>{release();resize()});resize();requestAnimationFrame(draw);
 
 const refreshPslHud = (() => {
