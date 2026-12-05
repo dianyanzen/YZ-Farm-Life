@@ -26,7 +26,7 @@ const core=(function core(){
   else if(a==="harvest"&&p?.stage===3){const yields=(p.yields||0)+1;if(yields>=4)delete n.plots[k];else n.plots[k]={stage:1,wet:s.irrigation,yields};n.harvest++}
   else return s;return n};
  const nextDay=s=>({...s,day:s.day+1,plots:Object.fromEntries(Object.entries(s.plots).map(([k,p])=>[k,{...p,stage:p.stage>=0&&p.wet?Math.min(3,p.stage+1):p.stage,wet:s.irrigation&&p.stage>=0}]))});
- const frame=(clip,seconds,fps)=>Math.floor(Math.max(0,seconds)*fps)%counts[clip];
+ const frame=(clip,seconds,fps,count=counts[clip])=>Math.floor(Math.max(0,seconds)*fps)%count;
  const expected=()=>Object.entries(counts).flatMap(([clip,n])=>Object.keys(dirs).flatMap(d=>Array.from({length:n},(_,i)=>"A01-"+clip+"-"+d+"-"+String(i).padStart(2,"0")+".png")));
  function reach(){const q=[D.spawn],seen=new Set([D.spawn.join(",")]);for(let i=0;i<q.length;i++){const [x,y]=q[i];for(const [dx,dy] of Object.values(dirs)){const a=x+dx,b=y+dy,k=a+","+b;if(!blocked(a,b)&&!seen.has(k)){seen.add(k);q.push([a,b])}}}return seen}
  function audit(){const boxes=[...D.objects.map(o=>o.slice(2,6)),...D.farms];let overlaps=0;for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const [x,y,w,h]=boxes[i],[a,b,c,d]=boxes[j];if(x<a+c&&x+w>a&&y<b+d&&y+h>b)overlaps++}const seen=reach();return {footprints:boxes.length,clear:boxes.filter(b=>layers.every(l=>gap(b,l)>0)).length,overlaps,plots:D.farms.reduce((n,b)=>n+b[2]*b[3],0),reachablePlots:[...seen].filter(k=>farm(...k.split(",").map(Number))).length,targets:Object.values(D.targets).filter(p=>seen.has(p.join(","))).length,reachable:seen.size}}
@@ -93,6 +93,8 @@ async function loadGaitPilot(){
 $("gait-files").onchange=loadGaitPilot;
 $("gait-preview").onchange=()=>{phase=0};
 // Recovered manifest from verified evidence 802d27d; fixed idle-front silhouette height 375 px.
+const VERIFIED_PANGSI="711c7e6221c4bba4ebc56fd9443a60a06c07eab3808899251e5a83bac5703cfd";
+let frameCounts=core.counts;
 const VERIFIED_CONTACT="d3d778c69576420ac35be57d1a896faacd89b725915a56815b064be1ae053953";
 const VERIFIED_V09="304fe2850858a708206de846f700fe3f842b3efd0269919dcede1e03329254e2";
 const fail=(ok,msg)=>{if(!ok)throw Error(msg)};
@@ -102,11 +104,24 @@ async function loadFrames(){
  try{
   fail(crypto.subtle,"SHA256 membutuhkan secure context atau file lokal yang didukung");
   const files=new Map();for(const f of input.files){const key=f.webkitRelativePath?f.webkitRelativePath.split("/").slice(1).join("/"):f.name;fail(key&&!files.has(key),"Path duplikat");files.set(key,f)}
-  let rows=manifest,legacy=true,nextFps={idle_9:8,walking:12,running:16},nextBody=424.5,nextAnchor=480,nextLabel="legacy v0.1";
+  let rows=manifest,nextCounts=core.counts,legacy=true,nextFps={idle_9:8,walking:12,running:16},nextBody=424.5,nextAnchor=480,nextLabel="legacy v0.1";
   const mf=files.get("manifest.json"),angle=Number(camera.value);
   if(mf){
    const raw=await mf.arrayBuffer(),hash=hex(await crypto.subtle.digest("SHA-256",raw));
-   if(hash===VERIFIED_CONTACT){
+   if(hash===VERIFIED_PANGSI){
+     const m=JSON.parse(new TextDecoder().decode(raw));
+     const clips={idle_9:"Idle_9",walking:"Walking",running:"Running"};
+     nextCounts={idle_9:4,walking:8,running:8};
+     const expected=new Set(Object.entries(nextCounts).flatMap(([clip,count])=>
+      ["front","back","left","right"].flatMap(dir=>Array.from({length:count},(_,i)=>
+       "A01-"+clip+"-"+dir+"-"+String(i).padStart(2,"0")+".png"))));
+     fail(angle===25&&m.camera_elevation_deg===25&&JSON.stringify(m.anchor_px)==="[256,448]","Kalibrasi pangsi salah");
+     fail(m.status==="PILOT_ONLY"&&m.source_sha256==="14e01246f5209eaddd6ff1987ce9d282a28809c905e47b02e7ae1511a85d4079","Identitas sumber pangsi salah");
+     fail(files.size===81&&m.frames.length===80&&new Set(m.frames.map(r=>r.file)).size===80&&m.frames.every(r=>expected.has(r.file)&&files.has(r.file)),"Inventaris pangsi tidak sesuai");
+     rows=m.frames;
+     nextFps=Object.fromEntries(Object.entries(clips).map(([key,name])=>[key,nextCounts[key]/m.durations[name]]));
+     legacy=false;nextBody=331;nextAnchor=448;nextLabel="A01 pangsi / kamera 25°";
+    }else if(hash===VERIFIED_CONTACT){
     const m=JSON.parse(new TextDecoder().decode(raw));
     fail(angle===25,"Contact calibration hanya tersedia pada kamera 25°");
     fail(m.mode==="CONTACT_CALIBRATION_PILOT"&&m.source_sha256==="f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53"&&JSON.stringify(m.anchor_px)==="[256,448]","Identitas contact pilot salah");
@@ -143,11 +158,11 @@ async function loadFrames(){
     const scaled=document.createElement("canvas");scaled.width=scaled.height=128;scaled.getContext("2d").drawImage(im,0,0,128,128);
     next.set(entry.file.split("/").at(-1),scaled);
    }finally{im.close()}
-   $("status").textContent="Validasi "+next.size+"/128 "+nextLabel;
+   $("status").textContent="Validasi "+next.size+"/"+rows.length+" "+nextLabel;
   }
-  imgs=next;fps=nextFps;bodyReference=nextBody;anchorY=nextAnchor;loadedLabel=nextLabel;loadedCamera=legacy?null:angle;phase=0;syncPilot();
-  $("camera-note").textContent=legacy?"Legacy v0.1 aktif — kamera tetap dari render sumber; selector 25° tidak mengubah PNG.":"Kamera aktual: "+angle+"° ("+(nextLabel.startsWith("contact-")?"contact-calibrated; visual pending":"v0.9")+").";
-  $("status").textContent="128/128 hash, dimensi, alpha bounds PASS • "+loadedLabel+" • Visual approval PENDING";
+  imgs=next;fps=nextFps;frameCounts=nextCounts;bodyReference=nextBody;anchorY=nextAnchor;loadedLabel=nextLabel;loadedCamera=legacy?null:angle;phase=0;syncPilot();
+  $("camera-note").textContent=legacy?"Legacy v0.1 aktif — kamera tetap dari render sumber; selector 25° tidak mengubah PNG.":"Kamera aktual: "+angle+"° ("+nextLabel+").";
+  $("status").textContent=rows.length+"/"+rows.length+" hash, dimensi, alpha bounds PASS • "+loadedLabel+" • Visual approval PENDING";
  }catch(err){$("status").textContent="Gagal: "+err.message+"; frame set sebelumnya dipertahankan ("+loadedLabel+")."}
  finally{busy=false;input.disabled=camera.disabled=false}
 }
@@ -193,7 +208,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function drawObject(o){if(paintEnvironmentObject(o))return;const [id,name,x,y,w,h,kind]=o,X=x*TILE,Y=y*TILE,B=w*TILE,G=(y+h)*TILE;
  if(kind==="building"){rect(X+2,G-5,B,5,"#718151");rect(X,Y+6,B,G-Y-6,"#d5b98b");rect(X-3,Y-9,B+6,20,"#a95c40");rect(X-1,Y-7,B+2,3,"#d48657");for(let z=X;z<X+B;z+=8)rect(z,Y-2,1,10,"#84472f");rect(X+B/2-8,G-33,16,33,"#6d4834");if(w>=4){rect(X+9,Y+18,16,16,"#465c52");rect(X+B-25,Y+18,16,16,"#465c52")}}
  else if(kind==="tree"){rect(X+8,G-19,4,18,"#6d5337");for(const [dx,dy,r,c] of [[10,-23,13,"#4c733f"],[4,-27,10,"#648a48"],[14,-31,11,"#7c9b4f"]]){ctx.fillStyle=c;ctx.beginPath();ctx.arc(X+dx,G+dy,r,0,Math.PI*2);ctx.fill()}}else{rect(X+2,Y+3,B-4,h*TILE-5,kind==="water"?"#638fa2":"#99764b")}}
- function actor(x,y,active){ctx.fillStyle="#263a3055";ctx.beginPath();ctx.ellipse(x,y,7,2.8,0,0,Math.PI*2);ctx.fill();const im=imgs.get("A01-"+clip+"-"+s.dir+"-"+String(core.frame(clip,phase,fps[clip])).padStart(2,"0")+".png"),k=(BODY/2)/bodyReference;if(im){ctx.imageSmoothingEnabled=true;ctx.drawImage(im,x-256*k,y-anchorY*k,512*k,512*k);ctx.imageSmoothingEnabled=false;return}
+ function actor(x,y,active){ctx.fillStyle="#263a3055";ctx.beginPath();ctx.ellipse(x,y,7,2.8,0,0,Math.PI*2);ctx.fill();const im=imgs.get("A01-"+clip+"-"+s.dir+"-"+String(core.frame(clip,phase,fps[clip],frameCounts[clip])).padStart(2,"0")+".png"),k=(BODY/2)/bodyReference;if(im){ctx.imageSmoothingEnabled=true;ctx.drawImage(im,x-256*k,y-anchorY*k,512*k,512*k);ctx.imageSmoothingEnabled=false;return}
  const t=active?Math.sin(phase*18)*2:0;rect(x-5,y-10+t,4,10-t,"#594938");rect(x+1,y-10-t,4,10+t,"#594938");rect(x-7,y-21,14,13,"#324d65");rect(x-8,y-20,3,9,"#d3a783");rect(x+5,y-20,3,9,"#d3a783");rect(x-5,y-28,10,9,"#d8aa83");rect(x-6,y-29,12,4,"#40392f")}
  function draw(now){const dt=last?Math.min(100,now-last):0;last=now;const run=shift||autoRun,interval=run?140:230;let moved=false;
  if(now-lastStep>=interval&&(held||queue.length)){const d=held||queue.shift(),old=s;s=core.move(s,d);moved=old.x!==s.x||old.y!==s.y;if(!moved&&!held)cancel();lastStep=now}

@@ -11,7 +11,7 @@ const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const entry='/lab/psl02/', candidate='experiments/pasirluyu-hd-vertical-slice/world-v2.html';
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:8*1024*1024}).trim();
 const digest=(name,bytes)=>createHash(name).update(bytes).digest('hex');
-function transform(html,frames,environment){
+function transform(html,frames,environment,frameCount,label){
  function replace(a,b){assert.ok(html.includes(a),'Lab packaging source changed');html=html.replace(a,b)}
  replace("connect-src 'none'","connect-src 'self'");
  replace('<title>','<link rel="icon" href="data:,"><title>');
@@ -33,10 +33,10 @@ function transform(html,frames,environment){
  '}',
  '(async()=>{try{',
  ' await loadFrames(await testerFetch("frames",'+JSON.stringify(frames)+'));',
- ' if(imgs.size!==128||loadedLabel!=="contact-calibrated / kamera 25°")throw Error("Validasi animasi gagal");',
+ ' if(imgs.size!=='+frameCount+'||loadedLabel!=='+JSON.stringify(label)+')throw Error("Validasi animasi gagal");',
  ' await loadEnvironment(await testerFetch("environment",'+JSON.stringify(environment)+'));',
  ' if(environmentImages.size!==22)throw Error("Validasi lingkungan gagal");',
- ' $("tester-ready").textContent="TESTER_READY • Experimental • 128 frame + 22 aset • tanpa login/DB";',
+ ' $("tester-ready").textContent="TESTER_READY • Eksperimental • '+frameCount+' frame + 22 aset • tanpa login/DB";',
  '}catch(error){$("tester-ready").textContent="TESTER_BLOCKED • "+error.message}})();'
  ].join('\n');
  replace('</script></html>',bootstrap+'\n</script></html>');
@@ -55,7 +55,8 @@ function selectBrowser(){
  return {};
 }
 
-assert.equal(process.argv.length,4,'Usage: node scripts/deploy/package-psl02-world-v2.mjs <verified previous release> <new external release>');
+const pangsi=process.argv[4]==='--pangsi';
+assert.ok(process.argv.length===4||process.argv.length===5&&pangsi,'Usage: node scripts/deploy/package-psl02-world-v2.mjs <verified previous release> <new external release> [--pangsi]');
 assert.equal(git('status','--porcelain'),'','Clean checkout required');
 const revision=git('rev-parse','HEAD'),prev=realpathSync(resolve(process.argv[2])),out=resolve(process.argv[3]);
 for(const p of [prev,out]){const rel=relative(root,p);assert.ok(rel==='..'||rel.startsWith('..'+sep)||isAbsolute(rel),'External paths only')}
@@ -67,14 +68,32 @@ function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>{cons
 assert.deepEqual(walk(prev).map(p=>relative(prev,p).split(sep).join('/')).sort(),inventory.map(r=>r.file).sort());
 const files=new Map();for(const r of inventory){assert.ok(!r.file.split('/').includes('..'));const bytes=readFileSync(join(prev,r.file));assert.equal(digest('sha1',bytes),r.sha1,r.file);files.set('/'+r.file,bytes)}
 const framePrefix=entry+'assets/frames/',envPrefix=entry+'assets/environment/';
+if(pangsi){
+ const source='game-assets/candidates/characters/A01-v3/20261204/pilot25/';
+ const manifestBytes=execFileSync('git',['show','HEAD:'+source+'manifest.json'],{cwd:root});
+ assert.equal(digest('sha256',manifestBytes),'711c7e6221c4bba4ebc56fd9443a60a06c07eab3808899251e5a83bac5703cfd');
+ const manifest=JSON.parse(manifestBytes);
+ assert.equal(manifest.frames.length,80);
+ for(const key of files.keys())if(key.startsWith(framePrefix))files.delete(key);
+ files.set(framePrefix+'manifest.json',manifestBytes);
+ for(const frame of manifest.frames){
+  assert.match(frame.file,/^A01-(?:idle_9|walking|running)-(?:front|back|left|right)-[0-9]{2}\.png$/);
+  const bytes=readFileSync(join(root,source,frame.file));
+  assert.equal(digest('sha256',bytes),frame.sha256,frame.file);
+  files.set(framePrefix+frame.file,bytes);
+ }
+}
+const frameCount=pangsi?80:128;
+const label=pangsi?'A01 pangsi / kamera 25°':'contact-calibrated / kamera 25°';
 const frames=[...files.keys()].filter(p=>p.startsWith(framePrefix)).map(p=>p.slice(framePrefix.length));
 const env=[...files.keys()].filter(p=>p.startsWith(envPrefix)).map(p=>p.slice(envPrefix.length));
-assert.equal(frames.length,129);assert.equal(env.length,22);
+assert.equal(frames.length,frameCount+1);assert.equal(env.length,22);
 const html=readFileSync(join(root,candidate),'utf8');
-const newHtml=transform(html,frames,env);assert.ok(newHtml.includes('HD V2')&&newHtml.includes('TESTER_READY'));
+const newHtml=transform(html,frames,env,frameCount,label);assert.ok(newHtml.includes('HD V2')&&newHtml.includes('TESTER_READY'));
 files.set(entry+'index.html',Buffer.from(newHtml));
 const packageDigest=()=>{const h=createHash('sha256');for(const [p,v] of [...files].sort(([a],[b])=>a.localeCompare(b,'en')))h.update(p+'\n'+digest('sha256',v)+'\n');return h.digest('hex')};
 const server=createServer((req,res)=>{const p=req.url===entry?entry+'index.html':req.url;if(req.method!=='GET'||!files.has(p)){res.writeHead(404);res.end();return}res.writeHead(200,{'Content-Type':p.endsWith('.png')?'image/png':p.endsWith('.json')?'application/json':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});res.end(files.get(p))});
+const screenshots=new Map();
 let browser;
 try{
  await new Promise((ok,bad)=>{server.once('error',bad);server.listen(0,'127.0.0.1',ok)});
@@ -87,15 +106,15 @@ try{
    await page.route('**/*',async r=>{const u=new URL(r.request().url());const p=u.pathname===entry?entry+'index.html':u.pathname;if(u.origin!==origin||r.request().method()!=='GET'||!files.has(p)){bad.push(u.pathname);return r.abort()}seen.add(p);return r.continue()});
    await page.goto(origin+entry);
    await page.waitForFunction(()=>document.querySelector('#tester-ready')?.textContent.startsWith('TESTER_READY'),null,{timeout:120000});
-   assert.deepEqual(await page.evaluate(()=>({w:core.W,h:core.H,t:core.T,body:BODY,frames:imgs.size,env:environmentImages.size,anchor:anchorY,reference:bodyReference})),{w:48,h:24,t:40,body:58,frames:128,env:22,anchor:448,reference:375});
-   assert.equal([...seen].filter(p=>p.startsWith(entry+'assets/')).length,151);
+   assert.deepEqual(await page.evaluate(()=>({w:core.W,h:core.H,t:core.T,body:BODY,frames:imgs.size,env:environmentImages.size,anchor:anchorY,reference:bodyReference})),{w:48,h:24,t:40,body:58,frames:frameCount,env:22,anchor:448,reference:pangsi?331:375});
+   assert.equal([...seen].filter(p=>p.startsWith(entry+'assets/')).length,frameCount+23);
    assert.deepEqual(await page.evaluate(()=>core.audit()),{footprints:19,clear:19,overlaps:0,plots:48,reachablePlots:48,targets:13,reachable:814});
    assert.equal(await page.locator('[data-dir], [data-action]').count(),0);
    await page.locator('#world').scrollIntoViewIfNeeded();
    const point=await page.evaluate(()=>{const r=world.getBoundingClientRect();return {x:r.left+(10.5*TILE-camera.x)/camera.w*r.width,y:r.top+(6.5*TILE-camera.y)/camera.h*r.height}});
    if(device==='mobile')await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);
    await page.waitForFunction(()=>s.x===10&&s.y===6);
-   await page.keyboard.press('ArrowDown');await page.waitForFunction(()=>s.y===7);
+   await page.keyboard.press('s');await page.waitForFunction(()=>s.y===7);
    await page.keyboard.press('Escape');
    const before=await page.evaluate(()=>[camera.w,camera.h,s.x,s.y]);
    await page.locator('#world').hover();await page.mouse.wheel(0,-500);
@@ -109,11 +128,14 @@ try{
    }
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
-   console.log('PASS '+device+' frames=128 environment=22 no external requests');
+   screenshots.set(device,await page.locator('#world').screenshot());
+   console.log('PASS '+device+' frames='+frameCount+' environment=22 no external requests');
   }finally{await page.close()}
  }
  assert.equal(git('status','--porcelain'),'');assert.equal(git('rev-parse','HEAD'),revision);
  mkdirSync(out);for(const [p,data] of files){const path=join(out,p.slice(1));mkdirSync(dirname(path),{recursive:true});writeFileSync(path,data,{flag:'wx'})}
+ const evidenceDir=out+'-screens';
+ mkdirSync(evidenceDir);for(const [device,bytes] of screenshots)writeFileSync(join(evidenceDir,device+'.png'),bytes,{flag:'wx'});
  console.log('TESTER_HD_V2_PACKAGE=PASS | SHA='+revision+' | FILES='+files.size+' | SHA256='+packageDigest());
  console.log('RELEASE_DIR='+out+' | TARGET_PROJECT=prj_ILDAG2g3JDJy9QzkXPZegbJF25e8 | NO_DEPLOY');
 }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok))}
