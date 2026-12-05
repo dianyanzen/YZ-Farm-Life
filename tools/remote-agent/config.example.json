@@ -1,0 +1,23 @@
+{
+  "Repository": "dianyanzen/YZ-Farm-Life",
+  "Workspace": "C:\\REPLACE\\existing-dedicated-worktree",
+  "StateDirectory": "C:\\REPLACE\\private-worker-state",
+  "Runtime": "C:\\REPLACE\\.codex\\classai-runtime",
+  "Codex": "C:\\REPLACE\\codex.cmd",
+  "TokenFile": "C:\\REPLACE\\github-token.clixml",
+  "OwnerId": 24239933,
+  "TimeoutSeconds": 1800,
+  "TokenBudget": 50000,
+  "MaxAttempts": 2,
+  "Integrations": [
+    {
+      "UserId": 24239933,
+      "AppId": 1144995,
+      "AppSlug": "chatgpt-codex-connector"
+    }
+  ],
+  "IntegrationsEnabled": false,
+  "Enabled": false,
+  "RuntimeDigest": "REPLACE_WITH_REVIEWED_SHA256",
+  "Authentication": "GitCredentialManager"
+}

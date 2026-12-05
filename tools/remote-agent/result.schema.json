@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["status","tests","summary"],"properties":{"status":{"type":"string","enum":["review","approval","blocked"]},"tests":{"type":"string","enum":["PASS","FAIL","NOT_RUN"]},"summary":{"type":"string"}}}
