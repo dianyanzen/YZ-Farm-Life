@@ -80,6 +80,17 @@ try{
     assert.equal(await page.locator('#world').isVisible(),true);
     assert.equal(await page.evaluate(()=>[...imgs.values()].every(im=>im.width===512&&im.height===512)),true);
     await page.locator('#world').scrollIntoViewIfNeeded();
+    const visualMetrics=await page.evaluate(()=>{
+     const r=world.getBoundingClientRect(),scale=r.width/(camera.w*2);
+     const structures=ENVIRONMENT_ASSETS.filter(a=>["home-front-door.png","home-facade.png","shed-facade.png","shed-roof.png"].some(name=>a.path.endsWith("/"+name))).map(a=>{
+      const p=environmentPlacement(a,core.D.objects.find(o=>o[0]===a.owner));return {asset:a.path,widthWorldPx:p.width*2,heightWorldPx:p.height*2,bodyHeightRatio:p.height*2/BODY};
+     });
+     return {bodyWorldPx:BODY,tileWorldPx:core.T,bodyCssPx:BODY*scale,viewportWorld:[camera.w*2,camera.h*2],worldCss:[r.width,r.height],structures};
+    });
+    assert.equal(visualMetrics.bodyWorldPx,58);
+    assert.equal(visualMetrics.tileWorldPx,40);
+    assert.ok(visualMetrics.bodyCssPx>0);
+    writeFileSync(join(evidence,device+'-visual-metrics.json'),JSON.stringify(visualMetrics,null,2),{flag:'wx'});
     await page.locator('#world').screenshot({path:join(evidence,device+'-initial.png')});
     const point=await page.evaluate(()=>{const r=world.getBoundingClientRect();return {x:r.left+(10.5*TILE-camera.x)/camera.w*r.width,y:r.top+(6.5*TILE-camera.y)/camera.h*r.height}});
     if(device==='mobile')await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);
