@@ -40,3 +40,17 @@ export function fidelityState(asset,review,actualHash,originalHash) {
   if(asset?.sourceSHA256&&asset.sourceSHA256!==actualHash)return "CANDIDATE_MANIFEST_MISMATCH";
   return "FIDELITY_RECORDED";
 }
+
+// Byte verification is independent of the human fidelity decision.
+export function fidelityObjectiveChecks(asset, review, candidateHash, originalHash, runtimeHash) {
+  const valid = value => /^[a-f0-9]{64}$/.test(value ?? "");
+  const check = (expected, actual) => !valid(expected) ? "EXPECTED_HASH_MISSING" :
+    !valid(actual) ? "FILE_MISSING_OR_UNSAFE" : expected === actual ? "PASS" : "HASH_MISMATCH";
+  const checks = {
+    candidateReview: check(review?.sha256, candidateHash),
+    candidateManifest: check(asset?.sourceSHA256, candidateHash),
+    original: check(review?.fidelity?.originalSHA256, originalHash),
+    runtimeManifest: check(asset?.runtimeSHA256, runtimeHash),
+  };
+  return { status: Object.values(checks).every(value => value === "PASS") ? "PASS" : "FAIL", checks };
+}
