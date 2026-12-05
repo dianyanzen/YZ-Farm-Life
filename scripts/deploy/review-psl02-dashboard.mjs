@@ -94,6 +94,24 @@ if(mode==='assemble'){
  await page.waitForFunction(()=>document.getElementById('tester-ready')?.textContent.startsWith('V3_READY'),null,{timeout:120000});
  assert.deepEqual(await page.evaluate(()=>[core.W,core.H,core.T,BODY]),[48,24,40,58]);
  assert.equal(await page.evaluate(()=>core.audit().reachablePlots),48);
+ const immersive=()=>page.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect();return document.documentElement.classList.contains('game-immersive')&&getComputedStyle(document.documentElement).overflow==='hidden'&&Math.abs(m.width-innerWidth)<2&&Math.abs(m.height-innerHeight)<3});
+ assert.equal(await immersive(),true);
+ await page.getByRole('button',{name:'Menu permainan'}).click();
+ assert.ok(await page.getByRole('dialog').isVisible());
+ const menuBefore=await page.evaluate(()=>JSON.stringify(s));
+ await page.keyboard.press('ArrowRight');await page.waitForTimeout(300);
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),menuBefore,'Modal must block gameplay');
+ const full=page.locator('#fullscreen-button');
+ if(await full.isEnabled()){
+  await full.click();
+  await page.waitForFunction(()=>Boolean(document.fullscreenElement)||document.getElementById('fullscreen-state').textContent.includes('tidak tersedia')||document.getElementById('fullscreen-state').textContent.includes('imersif')||document.getElementById('fullscreen-state').textContent.includes('viewport'));
+  if(await page.evaluate(()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement)))await full.click();
+ }
+ assert.ok(await page.getByRole('link',{name:'Keluar ke Lab'}).isVisible());
+ await page.getByRole('button',{name:'Lanjut bermain'}).click();
+ assert.equal(await page.getByRole('dialog').isVisible(),false);
+ assert.equal(await immersive(),true);
+ assert.equal(await page.evaluate(()=>JSON.stringify(s)),menuBefore);
  await page.locator('#world').scrollIntoViewIfNeeded();
  const point=await page.evaluate(()=>{const r=world.getBoundingClientRect();return {x:r.left+(10.5*TILE-camera.x)/camera.w*r.width,y:r.top+(6.5*TILE-camera.y)/camera.h*r.height}});
  if(device==='mobile')await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);
@@ -120,10 +138,10 @@ if(mode==='assemble'){
   await reset();await moveStick();const position=await page.evaluate(()=>[s.x,s.y]);await page.setViewportSize({width:390,height:844});await page.waitForFunction(()=>matchMedia('(orientation:portrait)').matches&&Math.abs(world.getBoundingClientRect().width/world.getBoundingClientRect().height-camera.w/camera.h)<.02);await layout();assert.deepEqual(await page.evaluate(()=>[s.x,s.y]),position);
   await cdp.detach();
  }else{
-  assert.equal(await page.locator('#mobile-controls').isVisible(),false);
+  assert.equal(await page.locator('#stick').isVisible(),false);assert.equal(await page.locator('#hotbar').isVisible(),true);
   await page.locator('#world').focus();await page.keyboard.press('ArrowDown');await page.waitForFunction(()=>s.y===7&&pos.y===7);
  }
  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
  }finally{await page.close()}}}finally{await browser.close()}
- console.log(JSON.stringify({revision,status:'TESTER_ADAPTIVE_HUD_SMOKE_PASS',remoteVerified:465,desktop:true,mobilePortrait:true,mobileLandscape:true,joystick:true,toolActions:true,rotationPreservesState:true,externalRequests:0,visualApproval:'NOT_GRANTED'}));
+ console.log(JSON.stringify({revision,status:'TESTER_IMMERSIVE_HUD_SMOKE_PASS',remoteVerified:465,desktop:true,mobilePortrait:true,mobileLandscape:true,joystick:true,toolActions:true,rotationPreservesState:true,immersiveViewport:true,menuPausesInput:true,externalRequests:0,visualApproval:'NOT_GRANTED'}));
 }
