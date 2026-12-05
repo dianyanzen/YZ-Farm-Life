@@ -46,5 +46,14 @@ for (const slot of slots) {
   results.push({ assetId: slot.assetId, sourcePath: row.sourcePath, qaBounds: row.qaBounds,
     status: "TECHNICAL_CANDIDATE_PASS_VISUAL_APPROVAL_PENDING" });
 }
-console.log(JSON.stringify({ expected: 60, technicalCandidatePass: results.length, blocked: 0,
+const ownerScales = [...new Set(catalog.candidates.map(row => row.ownerId))].map(ownerId => {
+  const scales = catalog.candidates.filter(row => row.ownerId === ownerId).map(row => row.scale);
+  if (!scales.every(scale => Number.isFinite(scale) && scale > 0)) throw new Error(`${ownerId}: invalid source scale`);
+  const minimum = Math.min(...scales), maximum = Math.max(...scales);
+  return { ownerId, minimum, maximum, ratio: maximum / minimum,
+    status: maximum - minimum <= 1e-12 ? "FIXED_SCALE" : "PER_FRAME_SCALE_REVIEW_REQUIRED" };
+});
+const scaleBlocked = ownerScales.filter(row => row.status !== "FIXED_SCALE").length;
+if (process.argv.includes("--admission") && scaleBlocked) process.exitCode = 1;
+console.log(JSON.stringify({ scaleBlocked, ownerScales, expected: 60, technicalCandidatePass: results.length, blocked: 0,
   productionApproved: 0, scope: "Five complete independent NPC owner packs; QA exports only", results }, null, 2));
