@@ -94,6 +94,13 @@ try{
     assert.equal(visualMetrics.tileWorldPx,40);
     assert.ok(visualMetrics.bodyCssPx>0);
     writeFileSync(join(evidence,device+'-visual-metrics.json'),JSON.stringify(visualMetrics,null,2),{flag:'wx'});
+    const ambientMetrics=await page.evaluate(()=>{
+     const first=JSON.stringify(living.plants),again=makeLivingWorld(core.D,core.W,core.H,TILE);
+     return {plants:living.plants.length,butterflies:living.butterflies.length,safe:living.plants.every(p=>living.safe(p.x,p.y)),deterministic:first===JSON.stringify(again.plants),motion:JSON.stringify(butterflyPose(living.butterflies[0],0))!==JSON.stringify(butterflyPose(living.butterflies[0],1)),time:ambientTime};
+    });
+    assert.ok(ambientMetrics.plants>=80&&ambientMetrics.butterflies>=5&&ambientMetrics.safe&&ambientMetrics.deterministic&&ambientMetrics.motion);
+    await page.waitForFunction(t=>ambientTime>t,ambientMetrics.time);
+    writeFileSync(join(evidence,device+'-living-world-metrics.json'),JSON.stringify(ambientMetrics,null,2),{flag:'wx'});
     await page.locator('#world').screenshot({path:join(evidence,device+'-initial.png')});
     const point=await page.evaluate(()=>{const r=world.getBoundingClientRect();return {x:r.left+(10.5*TILE-camera.x)/camera.w*r.width,y:r.top+(6.5*TILE-camera.y)/camera.h*r.height}});
     if(device==='mobile')await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);

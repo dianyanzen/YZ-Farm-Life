@@ -9,7 +9,7 @@ import {createHash} from 'node:crypto';
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const worldV2=process.argv[3]==='--world-v2';
 const source='experiments/pasirluyu-hd-vertical-slice/'+(worldV2?'world-v2.html':'index.html');
-const pinned=worldV2?'7d84a824131192711f59ac60327ff15f0ed7c018':'502a6210aa59f3ad9c1d6c269e7d79291424887e';
+const pinned=worldV2?'78e7f84c5426407ee9dbffcf192718b9d5086618':'502a6210aa59f3ad9c1d6c269e7d79291424887e';
 const candidate='game-assets/candidates/characters/A01-v3/20261204/pilot25';
 const digest=(data)=>createHash('sha256').update(data).digest('hex');
 const blob=(data)=>createHash('sha1').update('blob '+data.length+String.fromCharCode(0)).update(data).digest('hex');
