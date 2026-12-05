@@ -28,13 +28,13 @@ function walk(dir){
   if(e.isDirectory()){walk(p);continue}
   assert.ok(e.isFile());
   const key='/'+relative(root,p).split(sep).join('/');
-  assert.match(key,/^\/lab\/psl02\/(?:index\.html|assets\/frames\/manifest\.json|assets\/(?:frames|environment)\/[A-Za-z0-9_./-]+\.png)$/);
+  assert.match(key,/^\/lab\/psl02\/(?:index\.html|assets\/frames\/manifest\.json|assets\/(?:frames|environment|procedural)\/[A-Za-z0-9_./-]+\.png)$/);
   assert.ok(!key.split('/').includes('..'));
   files.set(key,readFileSync(p));
  }
 }
 walk(root);
-assert.equal(files.size,104);
+assert.equal(files.size,worldV2?445:104);
 const entry='/lab/psl02/';
 const canonical=p=>p===entry?entry+'index.html':p;
 const server=createServer((req,res)=>{
@@ -68,7 +68,7 @@ try{
    await page.goto(origin+entry);
    await page.waitForFunction(()=>document.getElementById('tester-ready').textContent.startsWith('V3_READY'),null,{timeout:120000});
    assert.deepEqual(await page.evaluate(()=>({frames:imgs.size,env:environmentImages.size,body:bodyReference,anchor:anchorY,counts:activeCounts,label:loadedLabel})),{frames:80,env:22,body:331,anchor:448,counts:{idle_9:4,walking:8,running:8},label:'A01 V3 ContactIK / kamera 25°'});
-   assert.equal(observed.size,104);
+   assert.equal(observed.size,worldV2?445:104);
    assert.deepEqual(await page.evaluate(()=>core.audit()),{footprints:19,clear:19,overlaps:0,plots:48,reachablePlots:48,targets:13,reachable:worldV2?814:304});
    const slots=await page.evaluate(()=>Object.entries(activeCounts).every(([c,n])=>['front','back','left','right'].every(d=>Array.from({length:n},(_,i)=>imgs.has('A01-'+c+'-'+d+'-'+String(i).padStart(2,'0')+'.png')).every(Boolean))));
    assert.equal(slots,true);
@@ -78,6 +78,9 @@ try{
     assert.deepEqual(await page.evaluate(()=>[core.W,core.H,core.T,BODY]),[48,24,40,58]);
     assert.equal(await page.locator('[data-dir],[data-action]').count(),0);
     assert.equal(await page.locator('#world').isVisible(),true);
+    assert.equal(await page.evaluate(()=>proceduralImages.size),341);
+    await page.waitForFunction(()=>["material-grass.png","material-road.png","material-water.png","material-bank.png","banana.png","plot-2-8-soil-dry.png"].every(k=>proceduralUsed.has(k)));
+    assert.equal(await page.evaluate(()=>{for(let stage=0;stage<4;stage++)paintPlot(2,8,{wet:stage===3,stage});paintPlot(2,8,{wet:false,stage:-1});return ["plot-2-8-soil-wet.png","plot-2-8-soil-tilled.png",...Array.from({length:4},(_,i)=>"plot-2-8-crop-"+i+".png")].every(k=>proceduralUsed.has(k))}),true);
     assert.equal(await page.evaluate(()=>[...imgs.values()].every(im=>im.width===512&&im.height===512)),true);
     await page.locator('#world').scrollIntoViewIfNeeded();
     const visualMetrics=await page.evaluate(()=>{
@@ -122,7 +125,7 @@ try{
    await page.evaluate(async()=>{await loadFrames([new File(['{}'],'manifest.json')])});
    assert.equal(await page.evaluate(()=>imgs.size===80&&loadedLabel.startsWith('A01 V3')&&document.getElementById('status').textContent.startsWith('Gagal:')),true);
    assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
-   results.push({device,status:'PASS',frames:80,environment:22,files:observed.size,externalRequests:0,gameplay:true,invalidImportRejected:true});
+   results.push({device,status:'PASS',frames:80,environment:22,procedural:worldV2?341:0,files:observed.size,externalRequests:0,gameplay:true,invalidImportRejected:true});
   }finally{await page.close()}
  }
  const report={status:'BROWSER_SMOKE_PASS',world:worldV2?'HD_WORLD_V2':'LEGACY_LAB',results,visualApproval:'NOT_GRANTED',runtimeRelease:'NOT_GRANTED'};

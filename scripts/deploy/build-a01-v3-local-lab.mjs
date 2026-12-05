@@ -1,6 +1,7 @@
 // Local-only A01 V3 overlay for the existing PSL-02 lab. No deploy, no credentials.
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync,mkdtempSync,rmSync,readdirSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {resolve,join,dirname,relative,isAbsolute,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -8,12 +9,12 @@ import {createHash} from 'node:crypto';
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const worldV2=process.argv[3]==='--world-v2';
 const source='experiments/pasirluyu-hd-vertical-slice/'+(worldV2?'world-v2.html':'index.html');
-const pinned=worldV2?'150e34c9bb1733cfbe50bfe8d7d46b18db280f5b':'502a6210aa59f3ad9c1d6c269e7d79291424887e';
+const pinned=worldV2?'7d84a824131192711f59ac60327ff15f0ed7c018':'502a6210aa59f3ad9c1d6c269e7d79291424887e';
 const candidate='game-assets/candidates/characters/A01-v3/20261204/pilot25';
 const digest=(data)=>createHash('sha256').update(data).digest('hex');
 const blob=(data)=>createHash('sha1').update('blob '+data.length+String.fromCharCode(0)).update(data).digest('hex');
 const git=(...args)=>execFileSync('git',args,{cwd:root,maxBuffer:16*1024*1024});
-function transform(html,frames,environment,worldV2=false){
+function transform(html,frames,environment,worldV2=false,art=[]){
  function replace(a,b){if(html.split(a).length!==2)throw Error("Expected one source marker: "+a);html=html.replace(a,b)}
  replace("connect-src 'none'","connect-src 'self'");
  replace("<title>","<link rel=\"icon\" href=\"data:,\"><title>");
@@ -67,7 +68,7 @@ function transform(html,frames,environment,worldV2=false){
  if(imgs.size!==80||bodyReference!==331||anchorY!==448||!loadedLabel.startsWith("A01 V3"))throw Error("Validasi A01 V3 gagal");
  await loadEnvironment(await v3Fetch("environment",${JSON.stringify(environment)}));
  if(environmentImages.size!==22)throw Error("Validasi lingkungan gagal");
- ${worldV2?'$("world").hidden=false;resize();':''}
+ ${worldV2?`const rows=${JSON.stringify(art)};if(rows.length!==341)throw Error("Inventaris procedural salah");const loaded=new Map();for(let i=0;i<rows.length;i+=8){await Promise.all(rows.slice(i,i+8).map(async row=>{const [file]=await v3Fetch("procedural",[row.file]);const bytes=await file.arrayBuffer();if(hex(await crypto.subtle.digest("SHA-256",bytes))!==row.sha256)throw Error("Hash procedural salah");const im=await createImageBitmap(file);if(im.width!==row.w||im.height!==row.h)throw Error("Dimensi procedural salah");loaded.set(row.file,im)}))}proceduralImages=loaded;$("world").hidden=false;resize();`:''}
  $("tester-ready").textContent="V3_READY • ${worldV2?'HD World V2 • ':''}Pilot lokal • 80 frame + 22 aset • tanpa login/DB • visual PENDING";
 }catch(error){$("tester-ready").textContent="V3_BLOCKED • "+error.message}})();
 `;
@@ -90,15 +91,31 @@ const files=new Map([['lab/psl02/assets/frames/manifest.json',raw]]);
 function png(data,w,h){assert.ok(data.length>=33&&data.length<=4*1024*1024);assert.ok(data.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));assert.equal(data.toString('ascii',12,16),'IHDR');assert.equal(data.readUInt32BE(16),w);assert.equal(data.readUInt32BE(20),h)}
 for(const r of mf.frames){const data=git('show',revision+':'+candidate+'/'+r.file);assert.equal(digest(data),r.sha256);png(data,512,512);files.set('lab/psl02/assets/frames/'+r.file,data)}
 for(const r of env){assert.match(r.path,/^(locations|tiles)\/[a-zA-Z0-9_./-]+\.png$/);assert.ok(!r.path.split('/').includes('..'));const data=git('show',revision+':public/game/assets/'+r.path);assert.equal(blob(data),r.blob);png(data,r.w,r.h);files.set('lab/psl02/assets/environment/'+r.path,data)}
-const output=transform(html.toString('utf8'),['manifest.json',...mf.frames.map(r=>r.file)],env.map(r=>r.path),worldV2);
+let art=[];
+if(worldV2){
+ const work=mkdtempSync(join(tmpdir(),'yfl-psl02-art-')),generated=join(work,'assets');
+ try{
+  const world=JSON.parse(html.toString('utf8').match(/ const D=(\{[^\n]+\});/)[1]);
+  const plots=world.farms.flatMap(([x,y,w,h])=>Array.from({length:h},(_,dy)=>Array.from({length:w},(_,dx)=>[x+dx,y+dy])).flat());
+  assert.equal(plots.length,48);
+  const python=process.env.YZ_ASSET_PYTHON||'python';
+  execFileSync(python,['-I',join(root,'tools/cpu-worker/generate-psl02-art.py'),generated,JSON.stringify(plots)],{cwd:root,stdio:'inherit',timeout:120000});
+  const m=JSON.parse(readFileSync(join(generated,'manifest.json'),'utf8'));assert.equal(m.status,'PILOT_ONLY');assert.equal(m.generator,'PSL02_CPU_ART_V1');art=m.assets;
+  const expected=new Set(['material-grass.png','material-road.png','material-water.png','material-bank.png','banana.png',...plots.flatMap(([x,y])=>[...['dry','tilled','wet'].map(v=>'plot-'+x+'-'+y+'-soil-'+v+'.png'),...Array.from({length:4},(_,i)=>'plot-'+x+'-'+y+'-crop-'+i+'.png')])]);
+  assert.equal(art.length,341);assert.equal(new Set(art.map(r=>r.file)).size,341);assert.equal(new Set(art.map(r=>r.sha256)).size,341);
+  assert.deepEqual(readdirSync(generated).sort(),['manifest.json',...expected].sort());
+  for(const r of art){assert.ok(expected.has(r.file));const size=r.file==='banana.png'?256:128;assert.equal(r.w,size);assert.equal(r.h,size);const data=readFileSync(join(generated,r.file));png(data,size,size);assert.equal(digest(data),r.sha256);files.set('lab/psl02/assets/procedural/'+r.file,data)}
+ }finally{rmSync(work,{recursive:true,force:true})}
+}
+const output=transform(html.toString('utf8'),['manifest.json',...mf.frames.map(r=>r.file)],env.map(r=>r.path),worldV2,art);
 const js=output.match(/<script>\s*([\s\S]*?)\s*<\/script>/)[1];new Function(js);
 files.set('lab/psl02/index.html',Buffer.from(output));
-assert.equal(files.size,104);
+assert.equal(files.size,worldV2?445:104);
 const out=resolve(process.argv[2]),parent=realpathSync(dirname(out)),rel=relative(root,join(parent,out.split(sep).at(-1)));
 assert.ok(rel==='..'||rel.startsWith('..'+sep)||isAbsolute(rel),'Output must be outside checkout');assert.ok(!existsSync(out),'New output required');
 mkdirSync(out);
 for(const [name,data] of files){const dest=join(out,name);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,data,{flag:'wx'})}
 assert.equal(git('status','--porcelain').toString().trim(),'');assert.equal(git('rev-parse','HEAD').toString().trim(),revision);
-console.log(JSON.stringify({status:'PACKAGE_INTEGRITY_PASS',revision,world:worldV2?'HD_WORLD_V2':'LEGACY_LAB',files:files.size,frames:80,environment:22,bodyReference:331,anchor:448,visual:'NOT_RUN',browser:'NOT_RUN',release:'NOT_GRANTED'},null,2));
+console.log(JSON.stringify({status:'PACKAGE_INTEGRITY_PASS',revision,world:worldV2?'HD_WORLD_V2':'LEGACY_LAB',files:files.size,frames:80,environment:22,procedural:art.length,bodyReference:331,anchor:448,visual:'NOT_RUN',browser:'NOT_RUN',release:'NOT_GRANTED'},null,2));
 console.log('Serve the output locally: python -m http.server 8765 --bind 127.0.0.1 --directory "'+out+'"');
 console.log('Open http://127.0.0.1:8765/lab/psl02/ (local preview only).');
