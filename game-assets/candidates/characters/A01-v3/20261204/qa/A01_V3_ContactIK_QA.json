@@ -1,0 +1,245 @@
+{
+  "status": "EXPERIMENTAL_CONTACT_IK_CANDIDATE",
+  "source_sha256": "88c6ff6bf82640e2408435f47070670d15bf2c86c5d365b8407b0b07b7b579cb",
+  "candidate_sha256": "14e01246f5209eaddd6ff1987ce9d282a28809c905e47b02e7ae1511a85d4079",
+  "clips": {
+    "Running": {
+      "before": {
+        "samples": 95,
+        "min_mesh_world": 0.00022193606276502478,
+        "foot_min_world": [
+          0.020279882248181624,
+          0.00022193606276502478
+        ],
+        "foot_max_world": [
+          0.5380677098254971,
+          0.45210538602486805
+        ],
+        "contact_samples_at_2cm": [
+          0,
+          29
+        ],
+        "mean_spine_forward_lean_deg": 10.302140830444,
+        "minmax_spine_lean_deg": [
+          7.285494983667328,
+          14.451454849056107
+        ],
+        "toe_contact_proxy": {
+          "samples": 22,
+          "inferred_forward_speed_world_per_second": 3.42918782352381,
+          "horizontal_residual_rms_world_per_second": 0.5344618299992487,
+          "per_side_contact_intervals": [
+            0,
+            22
+          ]
+        }
+      },
+      "after": {
+        "samples": 95,
+        "min_mesh_world": 0.00022193606276502478,
+        "foot_min_world": [
+          0.0016085515582453924,
+          0.00022193606276502478
+        ],
+        "foot_max_world": [
+          0.5380677098254971,
+          0.45210538602486805
+        ],
+        "contact_samples_at_2cm": [
+          19,
+          29
+        ],
+        "mean_spine_forward_lean_deg": 10.302140830444,
+        "minmax_spine_lean_deg": [
+          7.285494983667328,
+          14.451454849056107
+        ],
+        "toe_contact_proxy": {
+          "samples": 36,
+          "inferred_forward_speed_world_per_second": 3.3940486502339455,
+          "horizontal_residual_rms_world_per_second": 0.44437265282807686,
+          "per_side_contact_intervals": [
+            14,
+            22
+          ]
+        }
+      },
+      "max_requested_ankle_lowering_world": 0.020291411528905415,
+      "max_rotation_change_deg": 18.532568627496772
+    },
+    "Walking": {
+      "before": {
+        "samples": 152,
+        "min_mesh_world": 0.0002094973400031397,
+        "foot_min_world": [
+          0.02790043596323024,
+          0.0002094973400031397
+        ],
+        "foot_max_world": [
+          0.10462339688100103,
+          0.061728044878465366
+        ],
+        "contact_samples_at_2cm": [
+          0,
+          64
+        ],
+        "mean_spine_forward_lean_deg": 1.2041790537424653,
+        "minmax_spine_lean_deg": [
+          -0.9324564893493064,
+          3.3990957311276557
+        ],
+        "toe_contact_proxy": {
+          "samples": 50,
+          "inferred_forward_speed_world_per_second": 0.9748038504981109,
+          "horizontal_residual_rms_world_per_second": 0.23714483854477963,
+          "per_side_contact_intervals": [
+            0,
+            50
+          ]
+        }
+      },
+      "after": {
+        "samples": 152,
+        "min_mesh_world": 0.0002094973400031397,
+        "foot_min_world": [
+          0.013641402877676963,
+          0.0002094973400031397
+        ],
+        "foot_max_world": [
+          0.10462339688100103,
+          0.061728044878465366
+        ],
+        "contact_samples_at_2cm": [
+          31,
+          64
+        ],
+        "mean_spine_forward_lean_deg": 1.2041790537424653,
+        "minmax_spine_lean_deg": [
+          -0.9324564893493064,
+          3.3990957311276557
+        ],
+        "toe_contact_proxy": {
+          "samples": 74,
+          "inferred_forward_speed_world_per_second": 0.9370787190712271,
+          "horizontal_residual_rms_world_per_second": 0.20754080307525744,
+          "per_side_contact_intervals": [
+            24,
+            50
+          ]
+        }
+      },
+      "max_requested_ankle_lowering_world": 0.02963536028776061,
+      "max_rotation_change_deg": 21.59969350436141
+    },
+    "Idle_9": {
+      "before": {
+        "samples": 277,
+        "min_mesh_world": 0.00010002997432364234,
+        "foot_min_world": [
+          0.004051127475503292,
+          0.00010002997432364234
+        ],
+        "foot_max_world": [
+          0.011748345239750829,
+          0.0006158609147151528
+        ],
+        "contact_samples_at_2cm": [
+          277,
+          277
+        ],
+        "mean_spine_forward_lean_deg": -6.044901721340737,
+        "minmax_spine_lean_deg": [
+          -6.822851285076891,
+          -5.351947398638898
+        ],
+        "toe_contact_proxy": {
+          "samples": 480,
+          "inferred_forward_speed_world_per_second": 0.0,
+          "horizontal_residual_rms_world_per_second": 0.004555636604655635,
+          "per_side_contact_intervals": [
+            240,
+            240
+          ]
+        }
+      },
+      "after": {
+        "samples": 277,
+        "min_mesh_world": 0.00010002997432364234,
+        "foot_min_world": [
+          0.004051127475503292,
+          0.00010002997432364234
+        ],
+        "foot_max_world": [
+          0.011748345239750829,
+          0.0006158609147151528
+        ],
+        "contact_samples_at_2cm": [
+          277,
+          277
+        ],
+        "mean_spine_forward_lean_deg": -6.044901721340737,
+        "minmax_spine_lean_deg": [
+          -6.822851285076891,
+          -5.351947398638898
+        ],
+        "toe_contact_proxy": {
+          "samples": 480,
+          "inferred_forward_speed_world_per_second": 0.0,
+          "horizontal_residual_rms_world_per_second": 0.004555636604655635,
+          "per_side_contact_intervals": [
+            240,
+            240
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Contact defined as strongly foot-weighted vertex below 0.02 world units, not force/contact proof.",
+    "Only left-leg rotations in Walking and Running corrected; Idle unchanged.",
+    "Toe velocity proxy does not establish actual in-game sliding or optimal speed.",
+    "Spine forward lean measured, not whole-body center of mass or balance.",
+    "Khronos, hand self-intersection, and full visual QA pending.",
+    "Existing renderer needs morph target support."
+  ],
+  "integrity": {
+    "changed_rotation_tracks": [
+      {
+        "clip": "Running",
+        "node": 16,
+        "accessor": 542
+      },
+      {
+        "clip": "Running",
+        "node": 17,
+        "accessor": 544
+      },
+      {
+        "clip": "Running",
+        "node": 18,
+        "accessor": 546
+      },
+      {
+        "clip": "Walking",
+        "node": 16,
+        "accessor": 591
+      },
+      {
+        "clip": "Walking",
+        "node": 17,
+        "accessor": 593
+      },
+      {
+        "clip": "Walking",
+        "node": 18,
+        "accessor": 595
+      }
+    ],
+    "changed_binary_bytes": 1057,
+    "other_binary_bytes_unchanged": true,
+    "max_changed_track_loop_delta_deg": 7.854052997377293e-05,
+    "max_quaternion_norm_error": 5.960464477539063e-08,
+    "accessor_bounds_match": true,
+    "mesh_skin_nodes_images_metadata_unchanged": true
+  }
+}
