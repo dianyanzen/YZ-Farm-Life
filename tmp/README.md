@@ -73,3 +73,12 @@ Owner-provided GLB matched the locally uploaded file exactly by Git blob hash an
 - Size: 7,824,756 bytes; Git blob `1d7af65cf76b0a26a12258b41b0437844d783bf3`; SHA-256 `f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53`.
 - GLB metadata inspection: 24 joints; Running, Walking, Idle_9, each with 48 channels. Blender import, full visual motion QA, four-direction rendering, licensing/redistribution review and runtime approval remain pending.
 - Original recoverable at `6625fcec769bcad7df379898568b1a2486050011`. Only the identical GLB transit path is removed; unrelated TMP files and existing approved/candidate assets remain intact. No runtime changes, no deployment. Keep future rendered frames individual; do not use a sprite sheet or atlas.
+
+## Transit cleanup — 4 December 2026
+
+PR #21 removes two unreferenced uploads from the working tree, not Git history. Neither has a current named consumer in the indexed repository search, and neither is admitted to runtime. Their contents were not re-decoded; do not treat retirement as a visual rejection or permanent loss. Recover exact bytes from these ancestor commits if needed:
+
+- `tmp/A01-HD-Transparent.zip`: upload commit `21e9105c5cb077142aad3bf995276828ae84be54`, blob `1e85a0a0589882a337489a9b00e075045767b163` (40,487 bytes).
+- `tmp/Passing Step Adventurer Slice.png`: upload commit `ac098da6f3e880f6cdf79f20d71d2eb128096890`, blob `ea979ffc3a3c832543a29fe9d09aae56ab2b968c` (784,691 bytes).
+
+Retain `A01-HD-Prototype.zip`: Tester packaging and smoke scripts reference it. Retain `A01-HD-128-frames.zip`: locked source archive for the validated legacy importer. Retain QA notes. No canonical or runtime asset changed; no history rewrite.

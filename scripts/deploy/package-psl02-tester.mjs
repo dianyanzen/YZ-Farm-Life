@@ -72,7 +72,7 @@ if(process.argv[2]==='--self-test'){
  assert.ok(t.includes('f.yzPath|| (f.webkitRelativePath?'));assert.ok(t.includes('file.yzPath|| (file.webkitRelativePath?'));assert.ok(t.includes('connect-src \'self\''));assert.ok(t.includes('TESTER_READY'));
  console.log('TESTER_PACKAGING_SELF_TEST=PASS');process.exit(0);
 }
-assert.equal(process.argv.length,3);
+assert.ok([3,4].includes(process.argv.length),'Usage: node scripts/deploy/package-psl02-tester.mjs <external output directory> [verified frame directory]');
 assert.equal(git('status','--porcelain').toString().trim(),'','Clean checkout required');
 const revision=git('rev-parse','HEAD').toString().trim();
 const out=resolve(process.argv[2]),parent=realpathSync(dirname(out)),rel=relative(root,join(parent,basename(out)));
@@ -86,8 +86,8 @@ try{
  const html=git('show',source+':'+lab).toString('utf8');
  assert.equal(git('rev-parse',source+':'+lab).toString().trim(),git('rev-parse','HEAD:'+lab).toString().trim(),'Lab source changed since native PASS');
  const frameParent=[parent,dirname(parent)].find(p=>existsSync(join(p,run,'detail','manifest.json')));
- assert.ok(frameParent,'Recovered calibration folder not found');
- const frameDir=realpathSync(join(frameParent,run,'detail'));
+ assert.ok(process.argv[3]||frameParent,'Recovered calibration folder not found');
+ const frameDir=realpathSync(process.argv[3]||join(frameParent,run,'detail'));
  const mfBytes=readFileSync(join(frameDir,'manifest.json'));assert.equal(sha256(mfBytes),manifestHash);
  const mf=JSON.parse(mfBytes.toString('utf8'));
  const expected=new Set(Object.entries({idle_9:8,walking:12,running:12}).flatMap(([clip,count])=>['front','back','left','right'].flatMap(dir=>Array.from({length:count},(_,i)=>'camera-25/A01-'+clip+'-'+dir+'-'+String(i).padStart(2,'0')+'.png'))));

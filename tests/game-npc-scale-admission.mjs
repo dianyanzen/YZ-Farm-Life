@@ -1,0 +1,11 @@
+﻿import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+const run=spawnSync(process.execPath,['scripts/game-assets/audit-npc-motion-candidates.mjs','--admission'],{encoding:'utf8'});
+assert.equal(run.status,1);
+const report=JSON.parse(run.stdout);
+assert.equal(report.technicalCandidatePass,60);
+assert.equal(report.scaleBlocked,5);
+assert.ok(report.ownerScales.every(row=>row.ratio>1&&row.status==='PER_FRAME_SCALE_REVIEW_REQUIRED'));
+assert.ok(JSON.parse(readFileSync('game-assets/catalog/npc-motion-candidates.json')).candidates.every(row=>row.runtimeApproved===false));
+console.log('PASS: current NPC pixel success cannot bypass fixed-scale admission; all approval states preserved.');

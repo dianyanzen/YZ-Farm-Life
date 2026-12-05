@@ -1,12 +1,11 @@
 import {readFileSync,writeFileSync,existsSync,mkdirSync,lstatSync,realpathSync} from "node:fs";
 import {resolve,dirname,relative,isAbsolute} from "node:path";
 import {fileURLToPath} from "node:url";
-import {createHash} from "node:crypto";
+import { sha256Bytes as sha } from "./asset-hash.mjs";
 const root=realpathSync(fileURLToPath(new URL("../../",import.meta.url)));
 const manifest=JSON.parse(readFileSync(resolve(root,"game-assets/catalog/yanzen-identity-v2-batch-001.json"),"utf8"));
 if(process.argv.length!==3)throw new Error("Usage: node scripts/game-assets/import-yanzen-v2-batch.mjs <extracted package folder>");
 const source=realpathSync(process.argv[2]);
-const sha=b=>createHash("sha256").update(b).digest("hex");
 const prefix="game-assets/masters/characters/A01/identity-v2/";
 const inside=(base,path)=>{const r=relative(base,path);return !!r&&!r.startsWith("..")&&!isAbsolute(r);};
 const seen=new Set();

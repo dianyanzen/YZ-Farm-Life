@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** Stage one exact, individually generated A01 PNG as a non-runtime candidate. */
-import { createHash } from "node:crypto";
+import { sha256Bytes as sha256, gitBlobHash } from "./asset-hash.mjs";
 import { existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
 import { inflateSync } from "node:zlib";
@@ -19,7 +19,6 @@ const input = resolve(inputPath), tmpRoot = resolve("tmp") + sep;
 if (!input.startsWith(tmpRoot)) throw new Error("Input PNG must be supplied from the repository tmp/ handoff folder");
 if (!existsSync(input) || lstatSync(input).isSymbolicLink()) throw new Error("Input is missing or is a symlink");
 const bytes = readFileSync(input), signature = "89504e470d0a1a0a";
-const sha256 = buffer => createHash("sha256").update(buffer).digest("hex");
 function crc32(buffer) {
   let crc = 0xffffffff;
   for (const byte of buffer) { crc ^= byte; for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0); }
@@ -87,7 +86,7 @@ for (const previous of intake.candidates.filter(item => item.assetId === assetId
   previous.supersededBy = candidatePath;
 }
 intake.candidates.push({ assetId, category: entry.category, action: entry.action, direction: entry.direction,
-  frameIndex: entry.frameIndex, itemId: entry.itemId, state: entry.state, attempt, sourcePath: candidatePath, sha256: sha256(bytes), gitBlobSha: createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex"),
+  frameIndex: entry.frameIndex, itemId: entry.itemId, state: entry.state, attempt, sourcePath: candidatePath, sha256: sha256(bytes), gitBlobSha: gitBlobHash(bytes),
   sourceCanvasSize: [width,height], sourceAlphaBounds: [minX,minY,maxX+1,maxY+1],
   targetCanvasSize: entry.canvasSize, footAnchor: entry.footAnchor, attachmentAnchor: entry.attachmentAnchor, status: "INDIVIDUAL_CANDIDATE_VISUAL_QA_PENDING",
   runtimeApproved: false, stagedAt });

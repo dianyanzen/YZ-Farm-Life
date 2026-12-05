@@ -17,7 +17,9 @@ const mod={exports:{}};
 vm.runInNewContext(compiled,{exports:mod.exports,module:mod,
   require:createRequire(new URL("../src/lib/game/model.ts",import.meta.url))});
 const {newGame,marketTrade,isMarketMerchant,applyFarmTool,farmOverview,acceptOrder,
-  sellableCucumbers,chapterJournal,npcWhere,formatGameRupiah}=mod.exports;
+  sellableCucumbers,chapterJournal,npcWhere,formatGameRupiah,SEED_PACK_PRICE,SEED_PACK_SIZE,
+  CUCUMBER_SELL_PRICE,BAIT_PACK_PRICE,BAIT_PACK_SIZE}=mod.exports;
+assert.deepEqual([SEED_PACK_PRICE,SEED_PACK_SIZE,CUCUMBER_SELL_PRICE,BAIT_PACK_PRICE,BAIT_PACK_SIZE],[40,5,25,15,5],"Cleanup must preserve current economy");
 const base=newGame();
 const atAyu={...base,location:"pasar",minutes:780,player:{x:6,y:10,dir:"up"}};
 assert.deepEqual([npcWhere(atAyu,"A04").x,npcWhere(atAyu,"A04").y],[6,9]);
@@ -71,6 +73,7 @@ const atWidi={...base,location:"pasar",minutes:780,player:{x:27,y:9,dir:"up"}};
 const bait=marketTrade(atWidi,"C07","bait");
 assert.match(bait.message,/Widi/);
 assert.equal(bait.state.fishing.bait,base.fishing.bait+5);
+assert.equal(bait.state.coins,base.coins-15);
 assert.equal(marketTrade(atWidi,"C07","seeds").state,atWidi);
 assert.equal(marketTrade(atAyu,"A04","bait").state,atAyu);
 
