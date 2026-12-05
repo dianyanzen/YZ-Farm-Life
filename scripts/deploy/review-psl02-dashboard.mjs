@@ -105,7 +105,9 @@ if(mode==='assemble'){
  if(await full.isEnabled()){
   await full.click();
   await page.waitForFunction(()=>Boolean(document.fullscreenElement)||document.getElementById('fullscreen-state').textContent.includes('tidak tersedia')||document.getElementById('fullscreen-state').textContent.includes('imersif')||document.getElementById('fullscreen-state').textContent.includes('viewport'));
-  if(await page.evaluate(()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement)))await full.click();
+  assert.equal(await page.getByRole('dialog').isVisible(),false);
+  await page.getByRole('button',{name:'Menu permainan'}).click();
+  if(await page.evaluate(()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement))){await full.click();await page.getByRole('button',{name:'Menu permainan'}).click()}
  }
  assert.ok(await page.getByRole('link',{name:'Keluar ke Lab'}).isVisible());
  await page.getByRole('button',{name:'Lanjut bermain'}).click();
