@@ -269,7 +269,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
  function status(t){$("interaction").textContent=t}
  function cancel(){queue=[];pending=null;autoRun=false}
- function release(){keysDown.clear();held=null;shift=false;stopStick();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
+ function release(){keysDown.clear();held=null;shift=false;stopStick();clearHudTouches();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
  function objectAt(x,y){return core.D.objects.find(o=>x>=o[2]&&x<o[2]+o[4]&&y>=o[3]&&y<o[3]+o[5])}function context(x,y){const o=objectAt(x,y);return o?o[0]==="faucet"?"faucet":o[1]:core.farm(x,y)?"farm":null}
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
  if(kind==="faucet"){s=core.action(s,"irrigation");status("Keran "+(s.irrigation?"dibuka":"ditutup"));return}if(kind!=="farm"){status("Interaksi dummy: "+kind);return}
@@ -299,11 +299,21 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  stick.addEventListener("pointerdown",e=>{if(e.button!==0||stickId!==null||world.hidden)return;e.preventDefault();cancel();lastTap=null;gesture=null;stickId=e.pointerId;stick.setPointerCapture(e.pointerId);moveStick(e)});
  stick.addEventListener("pointermove",moveStick);stick.addEventListener("pointerup",stopStick);stick.addEventListener("pointercancel",stopStick);stick.addEventListener("lostpointercapture",stopStick);
  function facingAction(){if(world.hidden)return;cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);else status("Hadapkan Yanzen ke objek atau petak.")}
- $("action-button").addEventListener("click",facingAction);
- $("run-button").addEventListener("click",()=>{if(world.hidden)return;touchRun=!touchRun;$("run-button").setAttribute("aria-pressed",String(touchRun))});
+ // Touch activation must work for a second finger while the joystick is captured.
+ const hudTouches=new Map();
+ function clearHudTouches(){for(const [b,id] of hudTouches){hudTouches.delete(b);if(b.hasPointerCapture(id))b.releasePointerCapture(id)}}
+ function bindHudButton(b,activate){let lastTouch=-Infinity;
+  b.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"||hudTouches.has(b)||world.hidden)return;e.preventDefault();hudTouches.set(b,e.pointerId);b.setPointerCapture(e.pointerId)});
+  b.addEventListener("pointerup",e=>{if(hudTouches.get(b)!==e.pointerId)return;e.preventDefault();hudTouches.delete(b);if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId);lastTouch=performance.now();const r=b.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&!world.hidden)activate()});
+  const cancelTouch=e=>{if(hudTouches.get(b)===e.pointerId){hudTouches.delete(b);lastTouch=performance.now();if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId)}};
+  b.addEventListener("pointercancel",cancelTouch);b.addEventListener("lostpointercapture",cancelTouch);
+  b.addEventListener("click",e=>{if(e.pointerType==="touch"||e.sourceCapabilities?.firesTouchEvents||(e.detail!==0&&performance.now()-lastTouch<650))return;activate()});
+ }
+ bindHudButton($("action-button"),facingAction);
+ bindHudButton($("run-button"),()=>{if(world.hidden)return;touchRun=!touchRun;$("run-button").setAttribute("aria-pressed",String(touchRun))});
  const toolButtons=[...document.querySelectorAll("#hotbar [data-tool]")];
  function syncTools(){for(const b of toolButtons)b.setAttribute("aria-pressed",String(b.dataset.tool===$("tool").value))}
- for(const b of toolButtons)b.addEventListener("click",()=>{$("tool").value=b.dataset.tool;syncTools()});$("tool").addEventListener("change",syncTools);syncTools();
+ for(const b of toolButtons)bindHudButton(b,()=>{$("tool").value=b.dataset.tool;syncTools()});$("tool").addEventListener("change",syncTools);syncTools();
  const keys={ArrowUp:"back",w:"back",ArrowDown:"front",s:"front",ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right"};
  addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea,button")||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift"){shift=true;return}if(k==="Escape"){release();return}if(k==="e"&&!e.repeat){e.preventDefault();cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);return}const d=keys[k];if(d){e.preventDefault();if(!keysDown.has(k)){cancel();keysDown.set(k,d);held=d;s=core.move(s,d);lastStep=performance.now()}}});
  addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift")shift=false;keysDown.delete(k);held=[...keysDown.values()].at(-1)||null});addEventListener("blur",release);document.addEventListener("visibilitychange",()=>{if(document.hidden)release()});
