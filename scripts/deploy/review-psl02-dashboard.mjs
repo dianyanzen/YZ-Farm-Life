@@ -30,6 +30,7 @@ assert.equal(newFiles.length,464,'Unexpected dashboard source inventory');
 assert.deepEqual(newFiles.filter(p=>!oldFiles.includes(p)).sort(),['index.html','lab/psl02-revitalization.html']);
 assert.ok(oldFiles.every(p=>newFiles.includes(p)));
 const changed=['index.html','lab/index.html','lab/psl02-revitalization.html'];
+const runtime='lab/psl02/index.html';
 const config=Buffer.from('eyJjbGVhblVybHMiOnRydWUsImdpdCI6eyJkZXBsb3ltZW50RW5hYmxlZCI6ZmFsc2V9LCJoZWFkZXJzIjpbeyJzb3VyY2UiOiIvKC4qKSIsImhlYWRlcnMiOlt7ImtleSI6IkNvbnRlbnQtU2VjdXJpdHktUG9saWN5IiwidmFsdWUiOiJkZWZhdWx0LXNyYyAnc2VsZic7IHNjcmlwdC1zcmMgJ3NlbGYnICd1bnNhZmUtaW5saW5lJzsgc3R5bGUtc3JjICdzZWxmJyAndW5zYWZlLWlubGluZSc7IGltZy1zcmMgJ3NlbGYnIGJsb2I6IGRhdGE6OyBjb25uZWN0LXNyYyAnc2VsZic7IG9iamVjdC1zcmMgJ25vbmUnOyBiYXNlLXVyaSAnbm9uZSc7IGZvcm0tYWN0aW9uICdub25lJyJ9XX1dfQ==','base64');
 assert.equal(hash('sha1',config),'16e53f1537a5ff5c68a11df66340b29aa458fd8d');
 const zipHash='38da796a886427bd9f5d95dfcf605a558348ad85';
@@ -45,15 +46,22 @@ async function fetchBytes(origin,p,limit){
 }
 async function bounded(items,fn){let next=0;await Promise.all(Array.from({length:6},async()=>{for(;;){const i=next++;if(i>=items.length)return;await fn(items[i])}}))}
 const source=new Map();
-for(const p of newFiles){assert.ok(allowed(p),p);const b=bytes(revision,p);if(oldFiles.includes(p)&&!changed.includes(p))assert.deepEqual(b,bytes(baseline,p),'Unexpected playable change: '+p);source.set(p,b)}
+for(const p of newFiles){assert.ok(allowed(p),p);const b=bytes(revision,p);if(oldFiles.includes(p)&&!changed.includes(p)&&p!==runtime)assert.deepEqual(b,bytes(baseline,p),'Unexpected playable change: '+p);source.set(p,b)}
 for(const p of changed){const html=source.get(p).toString('utf8');assert.ok(html.includes("default-src 'none'"));assert.ok(!/<script\b|<iframe\b|<form\b|\son[a-z]+\s*=/i.test(html),'Active markup: '+p);for(const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)){assert.ok(m[1].startsWith('/')&&!m[1].startsWith('//'),'External link: '+p);assert.ok([...newFiles,'assets/A01-HD-Prototype.zip'].some(f=>publicPath(f)===m[1]),'Broken internal target: '+m[1])}}
+// Allow only the deliberate HUD runtime update; keep all art, manifests and other routes byte-identical.
+const candidate=source.get(runtime).toString('utf8'),original=bytes(baseline,runtime).toString('utf8');
+const coreBlock=t=>t.slice(t.indexOf('const core='),t.indexOf('})();const manifest=')+4).replace(/\r\n/g,'\n');
+assert.equal(coreBlock(candidate),coreBlock(original),'Core must remain unchanged');
+assert.ok(candidate.includes("default-src 'none'")&&candidate.includes("connect-src 'self'"));
+assert.ok(!/<iframe\b|<form\b|<script\b[^>]+src=/i.test(candidate),'Unexpected active surface');
+const scripts=[...candidate.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);new Function(scripts[0][1]);
 source.set('vercel.json',config);
 if(mode==='assemble'){
  assert.ok(!existsSync(dir),'New release directory required');
  assert.equal(realpathSync(dirname(dir)),dirname(dir),'Canonical external parent required');
  // Check the currently active public bytes against the known immutable release before replacing navigation.
  const stable=oldFiles.filter(p=>p!=='lab/index.html');
- await bounded(stable,async p=>{const expected=source.get(p);const received=await fetchBytes(currentOrigin,p,expected.length+1024);assert.deepEqual(received,expected,'Active baseline mismatch: '+p)});
+ await bounded(stable,async p=>{const expected=bytes(baseline,p);const received=await fetchBytes(currentOrigin,p,expected.length+1024);assert.deepEqual(received,expected,'Active baseline mismatch: '+p)});
  const oldRoot=await fetchBytes(currentOrigin,'index.html',1024*1024);
  assert.equal(hash('sha1',oldRoot),'90c654630f57dd14e67cb83881fff71347f11588','Active root changed');
  const oldLab=await fetchBytes(currentOrigin,'lab/index.html',1024*1024);
@@ -90,7 +98,32 @@ if(mode==='assemble'){
  const point=await page.evaluate(()=>{const r=world.getBoundingClientRect();return {x:r.left+(10.5*TILE-camera.x)/camera.w*r.width,y:r.top+(6.5*TILE-camera.y)/camera.h*r.height}});
  if(device==='mobile')await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);
  await page.waitForFunction(()=>s.x===10&&s.y===6&&pos.x===s.x&&pos.y===s.y);
+ if(device==='mobile'){
+  const reset=()=>page.evaluate(()=>document.getElementById('reset').click());
+  const layout=async()=>{const metrics=await page.evaluate(()=>{
+   const box=id=>document.getElementById(id).getBoundingClientRect();
+   const a=box('stick'),b=box('hotbar'),c=box('actions'),w=box('world');
+   const overlap=(x,y)=>x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top;
+   return {overflow:document.documentElement.scrollWidth>innerWidth,aspectError:Math.abs(w.width/w.height-camera.w/camera.h),controlsOverlap:overlap(a,b)||overlap(a,c)||overlap(b,c),targets:[...document.querySelectorAll('#mobile-controls button')].every(e=>e.getBoundingClientRect().width>=44&&e.getBoundingClientRect().height>=44),worldVisible:w.width>0&&w.height>0};
+  });assert.equal(metrics.overflow,false);assert.ok(metrics.aspectError<.02);assert.equal(metrics.controlsOverlap,false);assert.ok(metrics.targets&&metrics.worldVisible)};
+  const cdp=await page.context().newCDPSession(page);
+  async function moveStick(){await page.locator('#stick').scrollIntoViewIfNeeded();const r=await page.locator('#stick').boundingBox(),x=r.x+r.width/2,y=r.y+r.height/2;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+r.width*.36,y,id:1}]});await page.waitForFunction(()=>s.x>=10);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForFunction(()=>stickId===null&&pos.x===s.x&&pos.y===s.y);const end=await page.evaluate(()=>[s.x,s.y]);await page.waitForTimeout(350);assert.deepEqual(await page.evaluate(()=>[s.x,s.y]),end)}
+  await layout();await reset();await moveStick();
+  await reset();await page.locator('#world').focus();await page.keyboard.press('ArrowDown');await page.waitForFunction(()=>s.y===7&&pos.y===7);
+  await page.locator('[data-tool="hoe"]').tap();await page.locator('#action-button').tap();assert.equal(await page.evaluate(()=>s.plots['9,8']?.stage),-1);
+  await page.locator('[data-tool="hand"]').tap();await page.locator('#action-button').tap();assert.equal(await page.evaluate(()=>s.plots['9,8']?.stage),0);
+  await page.locator('[data-tool="water"]').tap();await page.locator('#action-button').tap();assert.equal(await page.evaluate(()=>s.plots['9,8']?.wet),true);
+  await page.locator('#run-button').tap();assert.equal(await page.locator('#run-button').getAttribute('aria-pressed'),'true');
+  const before=await page.evaluate(()=>({s:JSON.stringify(s),tool:document.getElementById('tool').value}));
+  await page.setViewportSize({width:844,height:390});await page.waitForFunction(()=>matchMedia('(orientation:landscape)').matches&&Math.abs(world.getBoundingClientRect().width/world.getBoundingClientRect().height-camera.w/camera.h)<.02);await layout();
+  assert.deepEqual(await page.evaluate(()=>({s:JSON.stringify(s),tool:document.getElementById('tool').value})),before);assert.equal(await page.locator('#run-button').getAttribute('aria-pressed'),'false');
+  await reset();await moveStick();const position=await page.evaluate(()=>[s.x,s.y]);await page.setViewportSize({width:390,height:844});await page.waitForFunction(()=>matchMedia('(orientation:portrait)').matches&&Math.abs(world.getBoundingClientRect().width/world.getBoundingClientRect().height-camera.w/camera.h)<.02);await layout();assert.deepEqual(await page.evaluate(()=>[s.x,s.y]),position);
+  await cdp.detach();
+ }else{
+  assert.equal(await page.locator('#mobile-controls').isVisible(),false);
+  await page.locator('#world').focus();await page.keyboard.press('ArrowDown');await page.waitForFunction(()=>s.y===7&&pos.y===7);
+ }
  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
  }finally{await page.close()}}}finally{await browser.close()}
- console.log(JSON.stringify({revision,status:'TESTER_DASHBOARD_SMOKE_PASS',remoteVerified:465,desktop:true,mobile:true,externalRequests:0,visualApproval:'NOT_GRANTED'}));
+ console.log(JSON.stringify({revision,status:'TESTER_ADAPTIVE_HUD_SMOKE_PASS',remoteVerified:465,desktop:true,mobilePortrait:true,mobileLandscape:true,joystick:true,toolActions:true,rotationPreservesState:true,externalRequests:0,visualApproval:'NOT_GRANTED'}));
 }
