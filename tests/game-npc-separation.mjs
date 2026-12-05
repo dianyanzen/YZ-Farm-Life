@@ -46,12 +46,12 @@ try{
  assert.ok(!ui.includes("fromExpansion"),"Citizen directory must not mix old expansion identities");
  assert.ok(ui.includes("catalog?.characters.filter"),"All 248 public characters must be searchable by default");
  assert.ok(!ui.includes("EditorialDraftNotes")&&!ui.includes("npcDraftPreview"),"Private editorial controls must not appear inside player Warga");
- const entry=file("src/app/game/game-entry.tsx");
- assert.ok(entry.includes("db.auth.getUser()") && entry.includes('redirect("/login")'),"Shared entry must authenticate before rendering");
- assert.ok(entry.indexOf("db.auth.getUser()") < entry.indexOf("await readPrivateResidents()"),"Authentication must precede roster loading");
- assert.ok(entry.includes("await readPrivateResidents()"),"Missing canonical server hydration");
- assert.ok(entry.includes("residents.length !== 248") && entry.includes("<RosterUnavailable />"),"Entry must fail closed on incomplete canonical roster");
- assert.ok(entry.includes("residents={residents}"),"Canonical roster must reach GameClient");
+ const gameEntry=file("src/app/game/game-entry.tsx");
+ assert.ok(gameEntry.includes("db.auth.getUser()") && gameEntry.includes('redirect("/login")'),"Shared entry must authenticate before rendering");
+ assert.ok(gameEntry.indexOf("db.auth.getUser()") < gameEntry.indexOf("await readPrivateResidents()"),"Authentication must precede roster loading");
+ assert.ok(gameEntry.includes("await readPrivateResidents()"),"Missing canonical server hydration");
+ assert.ok(gameEntry.includes("residents.length !== 248") && gameEntry.includes("<RosterUnavailable />"),"Entry must fail closed on incomplete canonical roster");
+ assert.ok(gameEntry.includes("residents={residents}"),"Canonical roster must reach GameClient");
  for(const [route,engine,entryPath] of [
   ["src/app/game/page.tsx","phaser","./game-entry"],
   ["src/app/game/phaser/page.tsx","phaser","../game-entry"],
