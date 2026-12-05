@@ -1,0 +1,64 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "source": "ChatGPT native ImageGen",
+  "date": "2026-12-05",
+  "transfer": "Original PNG transferred via private Google Drive and GitHub binary blob API; each Git blob SHA matched locally computed original Git blob SHA; no resizing or conversion.",
+  "assets": [
+    {
+      "name": "grass-master.png",
+      "gitBlob": "1100827b2f60d914453ba95801e07e6e1cc8553c",
+      "sha256": "a7afb4e02d25b522907b30c831adfc8124447156f22ff0231e32c4805b247895",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "status": "MASTER_CANDIDATE",
+      "runtimeFile": null
+    },
+    {
+      "name": "footpath-master.png",
+      "gitBlob": "c51a9d19c4021800431f1bf6a849f05f55f92f87",
+      "sha256": "9b0837e71598eef69f541789376d9416c96fefb6e44ca9fbb820be872b7aa7ef",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "status": "MASTER_CANDIDATE",
+      "runtimeFile": null
+    },
+    {
+      "name": "mango-master.png",
+      "gitBlob": "dc6ba43429218997a81e958059af98835ec3f734",
+      "sha256": "e70f368eed80153161e69ab3f9de0958985c73a4c5305790b1b76182e3c87f5b",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGBA",
+      "status": "MASTER_CANDIDATE",
+      "runtimeFile": null
+    },
+    {
+      "name": "banana-master.png",
+      "gitBlob": "e9dfec5624c7712d29a879199565f23dc5634484",
+      "sha256": "65e32cc872e359037d71830b01efdd0dad15e0d8db408abd3d01c6ddac617f89",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGBA",
+      "status": "MASTER_CANDIDATE",
+      "runtimeFile": null
+    },
+    {
+      "name": "croton-master.png",
+      "gitBlob": "8853539b398db30580077bfbb53258f09f02acdf",
+      "sha256": "e9234a5ab9786f8ef48024e9a6c7d4d8e81655a0315480c9a49f3b63a224d1a8",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "status": "MASTER_CANDIDATE",
+      "runtimeFile": null
+    }
+  ],
+  "limitations": [
+    "Grass and path edge continuity and repetition need measured and visual checks.",
+    "Mango and banana contain decorative ground vegetation and rocks; atomic ownership review required before runtime admission. No slicing.",
+    "Object pivots, scale, placement, provenance review, visual approval and browser QA pending.",
+    "These are masters outside the public runtime package, not replacements for existing assets. No deployment."
+  ]
+}
