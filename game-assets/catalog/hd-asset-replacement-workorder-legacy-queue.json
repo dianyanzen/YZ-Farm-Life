@@ -62,6 +62,23 @@
       ],
       "provenance": "Existing Yanzen interior v7 runtime catalog and src/lib/game/yanzen-room-layout.json.",
       "auditNotes": "The only owner-linked source is a 10x198 vertical trim, not a complete left-wall surface. No high-resolution side-wall master found. A distinct wall-plane blueprint/footprint and layering contract are needed before generating a replacement; no duplicate or unverified geometry created."
+    },
+    {
+      "workOrderNumber": 213,
+      "assetId": "INT-213",
+      "name": "Dinding kanan rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "BLOCKED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/home-right-trim.png",
+      "existingRuntimeSHA256": "a6e31dd8917c4d33f094453b7da2c88ab442926317fac226520dc049058093cd",
+      "existingRuntimeCanvasSize": [
+        10,
+        198
+      ],
+      "provenance": "Existing Yanzen interior v7 runtime catalog and src/lib/game/yanzen-room-layout.json.",
+      "auditNotes": "The owner-linked source is a 10x198 vertical trim, not a complete right-wall surface. No high-resolution side-wall master found. A distinct wall-plane blueprint, footprint, and layering contract are needed before generating replacement geometry; no duplicated left-wall art or unverified geometry created."
     }
   ]
 }
