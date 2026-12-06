@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "scope": "Tester only, visual review; no new colliders or gameplay",
+  "sourceRevision": "953e41c786b038cce809b75b13d020d68e720e2a",
+  "mainArtRevision": "b4b14db8ca8402e4fcaecb964b1eb29c3b3793f3",
+  "world": {
+    "tiles": [
+      48,
+      24
+    ],
+    "worldTile": 40,
+    "internalTile": 20,
+    "bodyWorld": 58
+  },
+  "rows": [
+    {
+      "owner": "nursery",
+      "id": "FRM-09",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-09-seedling-nursery.png",
+      "sha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "bounds": [
+        177,
+        212,
+        1082,
+        1072
+      ],
+      "maxW": 18,
+      "maxH": 17,
+      "at": null
+    },
+    {
+      "owner": "faucet",
+      "id": "W02",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/ywis-hd/masters/W02-faucet.png",
+      "sha256": "fef561701b930331920457611f02dce9b36758e8ca8cc67d1a4395186ec17367",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bounds": [
+        128,
+        140,
+        1155,
+        1118
+      ],
+      "maxW": 18,
+      "maxH": 20,
+      "at": null,
+      "stream": [
+        [
+          0.46,
+          0.33
+        ],
+        [
+          0.46,
+          0.62
+        ]
+      ]
+    },
+    {
+      "owner": "tank",
+      "id": "W01",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/ywis-hd/masters/W01-water-tank.png",
+      "sha256": "7cc926b2624bf345bd8342df5977a95965aabfc93db9c0863352a8566410e147",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bounds": [
+        299,
+        103,
+        1002,
+        1128
+      ],
+      "maxW": 18,
+      "maxH": 24,
+      "at": null
+    },
+    {
+      "owner": "compost",
+      "id": "LST-13",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/LST-13-contained-compost-bin.png",
+      "sha256": "4bc385e9066c89fed646973d45a80872b09431416256c254830a448ee91057bb",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "bounds": [
+        423,
+        50,
+        1113,
+        963
+      ],
+      "maxW": 18,
+      "maxH": 21,
+      "at": null
+    },
+    {
+      "owner": "banana",
+      "id": "MAIN-BANANA",
+      "sourceRef": "b4b14db8ca8402e4fcaecb964b1eb29c3b3793f3",
+      "path": "game-assets/masters/psl02/candidates/banana-01.png",
+      "sha256": "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bounds": [
+        37,
+        12,
+        1275,
+        1183
+      ],
+      "maxW": 42,
+      "maxH": 44,
+      "at": null
+    },
+    {
+      "owner": "tree1",
+      "id": "MAIN-MANGO",
+      "sourceRef": "b4b14db8ca8402e4fcaecb964b1eb29c3b3793f3",
+      "path": "game-assets/masters/psl02/candidates/tree-01.png",
+      "sha256": "d9a87625e9943c6ecee328e8c76ca397b5705ef3332b8bd18e8ae9440db081a6",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bounds": [
+        75,
+        25,
+        1241,
+        1182
+      ],
+      "maxW": 63,
+      "maxH": 64,
+      "at": null
+    },
+    {
+      "owner": "tree2",
+      "id": "VEG-04",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-04-guava-tree.png",
+      "sha256": "91ff419449484e820f35c964fc0eb9503b8c91ca86863869b2ac1350ae8ea7b5",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bounds": [
+        27,
+        11,
+        1286,
+        1186
+      ],
+      "maxW": 48,
+      "maxH": 53,
+      "at": null
+    },
+    {
+      "owner": "tree3",
+      "id": "VEG-08",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-08-jackfruit-tree.png",
+      "sha256": "7c468f67cbb4dd79b2aa52a8ebdd3b1c5ef5ca03dd5749197ec5eadede1d96ac",
+      "canvas": [
+        1191,
+        1321
+      ],
+      "bounds": [
+        149,
+        180,
+        1051,
+        1167
+      ],
+      "maxW": 51,
+      "maxH": 54,
+      "at": null
+    },
+    {
+      "owner": "tree4",
+      "id": "VEG-05",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-05-coconut-palm.png",
+      "sha256": "cc69fda0bce5b647a7b6ee37ca59e455d61e2fd1f31036b26a7330f256390299",
+      "canvas": [
+        1086,
+        1448
+      ],
+      "bounds": [
+        120,
+        133,
+        972,
+        1302
+      ],
+      "maxW": 35,
+      "maxH": 66,
+      "at": null
+    },
+    {
+      "owner": "home-pot",
+      "id": "HOM-13",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-13-terracotta-flower-pot.png",
+      "sha256": "8815d58c7a12b93892d1cf45b3b7e02c481c84f70d2ec8c5879a2bfb8bdd20d7",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bounds": [
+        242,
+        94,
+        1030,
+        1113
+      ],
+      "maxW": 10,
+      "maxH": 15,
+      "at": null
+    },
+    {
+      "owner": "shed-woodpile",
+      "id": "SHD-07",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-07-stacked-firewood.png",
+      "sha256": "89f678e6282c35223208ea11dffab286009dbc42eac6ec5bd2f5a638eec79c75",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "bounds": [
+        59,
+        210,
+        1472,
+        872
+      ],
+      "maxW": 17,
+      "maxH": 12,
+      "at": null
+    },
+    {
+      "owner": "yard-banana",
+      "id": "VEG-02",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-02-young-banana-plant.png",
+      "sha256": "7b655ebcc2a517b9c664f06db3cd0b4450c41dbad08c32ad4313074cb0080365",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "bounds": [
+        93,
+        140,
+        1060,
+        1169
+      ],
+      "maxW": 27,
+      "maxH": 32,
+      "at": null
+    },
+    {
+      "owner": "yard-fence",
+      "id": "HOM-15",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-15-bamboo-yard-fence-segment.png",
+      "sha256": "22006682bbea70c09ce42d08c244ec48174dd47baf042fc40667b0caa8a567da",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "bounds": [
+        177,
+        76,
+        1364,
+        982
+      ],
+      "maxW": 26,
+      "maxH": 16,
+      "at": null
+    },
+    {
+      "owner": "river-rock",
+      "id": "DEC-01",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-01-small-river-stone.png",
+      "sha256": "f60071fa09cb0316ef0c2e96e5096ffe8cdbd643c7ac09e46a87dbeab8181e8d",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "bounds": [
+        348,
+        229,
+        1181,
+        798
+      ],
+      "maxW": 13,
+      "maxH": 8,
+      "at": null
+    },
+    {
+      "owner": "garden-shrub",
+      "id": "VEG-11",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-11-low-tropical-shrub.png",
+      "sha256": "b17ddc6dccd9e0b6a542a2c685265ec845216674df9c4438563ffd8b556783ef",
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        122,
+        134,
+        1324,
+        909
+      ],
+      "maxW": 20,
+      "maxH": 13,
+      "at": [
+        7.5,
+        2.5
+      ]
+    },
+    {
+      "owner": "garden-hibiscus",
+      "id": "VEG-19",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-19-hibiscus-shrub.png",
+      "sha256": "d6cd6a273d01db701354111ab3a6072311b7e3fe485f14fff1b7e64df3116561",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "bounds": [
+        30,
+        55,
+        1172,
+        1246
+      ],
+      "maxW": 19,
+      "maxH": 24,
+      "at": [
+        1.5,
+        5.5
+      ]
+    },
+    {
+      "owner": "orchard-papaya",
+      "id": "VEG-06",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-06-papaya-tree.png",
+      "sha256": "aadd7aed942bc720cf5ef8fdb129521123edfc9259112fd4b56451874bc534e1",
+      "canvas": [
+        1086,
+        1448
+      ],
+      "bounds": [
+        135,
+        150,
+        962,
+        1312
+      ],
+      "maxW": 31,
+      "maxH": 45,
+      "at": [
+        40.5,
+        3.5
+      ]
+    },
+    {
+      "owner": "orchard-bamboo",
+      "id": "VEG-09",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-09-bamboo-clump.png",
+      "sha256": "9677d96a9e03c3e63398531df524e1fcdb0699e84d4ee660d8aabbb8654b5af7",
+      "canvas": [
+        1086,
+        1448
+      ],
+      "bounds": [
+        153,
+        181,
+        929,
+        1231
+      ],
+      "maxW": 32,
+      "maxH": 50,
+      "at": [
+        37.5,
+        2.5
+      ]
+    },
+    {
+      "owner": "east-flowering-shrub",
+      "id": "VEG-13",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-13-flowering-shrub.png",
+      "sha256": "d31780d0eea61ad75844f2f1fabbcdf41c732cf8c125e33fe49aba7de9201ba9",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "bounds": [
+        40,
+        92,
+        1163,
+        1160
+      ],
+      "maxW": 19,
+      "maxH": 17,
+      "at": [
+        45.5,
+        7.5
+      ]
+    },
+    {
+      "owner": "farm-wheelbarrow",
+      "id": "FRM-18",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-18-empty-wooden-wheelbarrow.png",
+      "sha256": "4d7678f2c17fda449f8782328ac43c65133d549a942066533b2ebeeb69de78fa",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "bounds": [
+        132,
+        79,
+        1502,
+        989
+      ],
+      "maxW": 20,
+      "maxH": 15,
+      "at": [
+        13.5,
+        5.5
+      ]
+    },
+    {
+      "owner": "poultry-rooster",
+      "id": "LST-08",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/LST-08-kampung-rooster.png",
+      "sha256": "cc4fe0628373f123f988733b76e09d8323d715f9d1edb8811a449ff9508f8c6d",
+      "canvas": [
+        1342,
+        1172
+      ],
+      "bounds": [
+        135,
+        24,
+        1072,
+        1152
+      ],
+      "maxW": 12,
+      "maxH": 15,
+      "at": [
+        39.5,
+        16.5
+      ]
+    },
+    {
+      "owner": "poultry-hen",
+      "id": "LST-09",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/LST-09-kampung-hen.png",
+      "sha256": "7163723ba42bcac587b07a2444d88ab07a9c0a060ea456c27e877a7090e6557b",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bounds": [
+        234,
+        45,
+        1100,
+        1152
+      ],
+      "maxW": 13,
+      "maxH": 12,
+      "at": [
+        42.5,
+        14.5
+      ]
+    },
+    {
+      "owner": "poultry-chick",
+      "id": "LST-10",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/LST-10-kampung-chick.png",
+      "sha256": "ed896a031367f13599f9e61522ace1a4dee75d0b6aa12c715aaba06d2aed46cc",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "bounds": [
+        324,
+        113,
+        941,
+        1052
+      ],
+      "maxW": 7,
+      "maxH": 7,
+      "at": [
+        41.5,
+        17.5
+      ]
+    },
+    {
+      "owner": "community-cat",
+      "id": "ANI-06",
+      "sourceRef": "953e41c786b038cce809b75b13d020d68e720e2a",
+      "path": "game-assets/candidates/environments/psl02/production-masters/masters/ANI-06-kampung-cat.png",
+      "sha256": "2949366c9d8f4fef7b4e782330cf88ee7b68d9b32811621413ef0e56566006e7",
+      "canvas": [
+        1217,
+        1292
+      ],
+      "bounds": [
+        253,
+        9,
+        961,
+        1243
+      ],
+      "maxW": 13,
+      "maxH": 13,
+      "at": [
+        30.5,
+        8.5
+      ]
+    }
+  ]
+}
