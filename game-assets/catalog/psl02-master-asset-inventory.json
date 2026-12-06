@@ -5116,9 +5116,10 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "BLOCKED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "auditNotes": "No wind-driven grass effect or target grass owner/region was found in the current runtime/assets. Grass is presently supplied by static terrain masters; animation would require an approved CPU motion contract, wind direction/amplitude, and per-owner grass/clump states. No generic effect was fabricated or integrated."
     },
     {
       "id": "FX-07",
