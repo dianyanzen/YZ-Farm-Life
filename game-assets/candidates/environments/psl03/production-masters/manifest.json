@@ -1466,6 +1466,93 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-306",
+      "workOrderNumber": 306,
+      "ownerId": "psl03-gang-public-communications",
+      "objectId": "psl03-community-notice-board-01",
+      "name": "Papan informasi warga ? bidang kosong beratap",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-306-gang-community-notice-board-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single freestanding teak/bamboo community board with small woven-bamboo rain canopy and blank cream panel",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        298,
+        25,
+        1239,
+        1006
+      ],
+      "sourceSHA256": "9479203c99fdee5a94eb5660d1735d41380cbf0094f9b9f5a2079e308a99ed2a",
+      "gitBlob": "5c42bc017a3a18023c89fcb3d20ce1a11ffffcf2",
+      "provenance": "Native Codex ImageGen call exec-1711f261-0906-4e00-9220-8986a643382c; generated 2026-12-07; PSL-02 DEC-12 was a style reference only; new PSL-03 artwork.",
+      "generationPrompt": "One standalone public village information board for PSL-03 Gang Pasirluyu, teak/bamboo posts, small pitched woven-bamboo rain cap, one large blank cream board face and low stone footing, 25-degree elevated three-quarter view, true transparent background, no writing/letters/symbols/posters/icons, no scene or extra props.",
+      "consumer": "PSL-03 community-information candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public community communications, object instance 01",
+        "function": "Static notice surface for future approved local-language content; this asset contains no text.",
+        "intendedLocation": "A clear shared neighborhood margin or meeting point in Gang Pasirluyu; exact tile and sightline pending.",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": null,
+        "scale": "Not calibrated to 58px character; panel readability at phone scale not tested.",
+        "perspective": "Three-quarter orthographic intended for 25-degree camera; fit pending.",
+        "anchor": "Bottom center between stone footings; exact alpha-derived anchor pending.",
+        "interaction": "No read/post/quest interaction defined.",
+        "collisionRoute": "Keep outside player path; route clearance unverified.",
+        "zDepth": "Public prop; player occlusion not tested.",
+        "textHandling": "Panel remains blank; real approved Indonesian text must be rendered separately after localization approval, never inferred from image text."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 shared neighborhood margin, exact location/sightline pending",
+        "displaySizeWorldPx": null,
+        "depth": "PUBLIC_DECOR",
+        "scale": "NOT_VALIDATED",
+        "reason": "No canonical board location, message surface implementation, player clearance, or mobile reading scale validated."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-12-community-notice-board.png",
+          "sourceSHA256": "872ce1606f78c8293e87c07a5fc34545659429128a58cc2f9a8443d23a8a3112",
+          "gitBlob": "ff20386679208f9336a26a6964041cc0d11d3014",
+          "status": "Yanzen personal-decor owner; style reference only."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No PSL-03 public information-board placement/consumer found."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          298,
+          25,
+          1239,
+          1006
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "singleBoard": "PASS by visual inspection",
+        "blankPanel": "PASS by visual inspection",
+        "fabricatedText": "NONE",
+        "runtimeScale": "NOT_RUN",
+        "phoneReadability": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

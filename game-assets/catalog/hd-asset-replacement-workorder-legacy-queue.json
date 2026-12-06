@@ -1988,6 +1988,26 @@
     "qa": "1024x1536 RGBA; alpha bounds threshold 8 [234,100,782,1456]; transparent corners/background; one post; no halo outside object; scale and lighting behavior not tested.",
     "auditNotes": "No PSL-03 streetlamp master found. Existing INF-15 is PSL-02-owned and DEC-11 is a garden lamp; neither shared. Candidate is one public alley lamp post only. Exact placement, spacing, 58px character scale, collision and dynamic lighting are unverified.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 306,
+    "assetId": "TER-306",
+    "name": "Papan informasi warga",
+    "location": "PSL-03 Gang Pasirluyu / shared neighborhood margin, exact sightline pending",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/DEC-12-community-notice-board.png",
+      "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "872ce1606f78c8293e87c07a5fc34545659429128a58cc2f9a8443d23a8a3112",
+    "referenceGitBlob": "ff20386679208f9336a26a6964041cc0d11d3014",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-306-gang-community-notice-board-imagegen.png",
+    "candidateSHA256": "9479203c99fdee5a94eb5660d1735d41380cbf0094f9b9f5a2079e308a99ed2a",
+    "gitBlob": "5c42bc017a3a18023c89fcb3d20ce1a11ffffcf2",
+    "provenance": "Native Codex ImageGen call exec-1711f261-0906-4e00-9220-8986a643382c; generated 2026-12-07; DEC-12 style reference only.",
+    "qa": "1536x1024 RGBA; alpha bounds threshold 8 [298,25,1239,1006]; transparent corners; one board with blank panel; no fake text; scale/sightline not tested.",
+    "auditNotes": "No PSL-03 public board master found. Existing DEC-12 is personal Yanzen decoration and is not shared. Candidate is a blank public board. Exact placement, sightline, route clearance, mobile legibility and content localization require review.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
