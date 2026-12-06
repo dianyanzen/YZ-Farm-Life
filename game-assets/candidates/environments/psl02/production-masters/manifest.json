@@ -6916,6 +6916,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INF-06",
+                       "ownerId": "psl02-road-center-marking-dash",
+                       "name": "Marka jalan",
+                       "sourceFile": "masters/INF-06-road-center-marking-imagegen.png",
+                       "candidateFile": "derived/INF-06-road-center-marking-alpha-clean-v1.png",
+                       "runtimeFile": null,
+                       "variant": "single-horizontal-white-dash",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "54e5d189dbb2a2365f559e5bfebad64fe249287cbdb94866da7e381b8bcdeac8",
+                       "sourceGitBlob": "40c6494aef4d023bde11142532bd45937a7c0e0c",
+                       "candidateSHA256": "a971ff12538b13cece8cb5ef15375db7bb740dacb011f9a20a2549bf2101b7a5",
+                       "candidateGitBlob": "0cf51b2734e2f87be5860ace0b209ebc7faa43ee",
+                       "gitBlob": "40c6494aef4d023bde11142532bd45937a7c0e0c",
+                       "provenance": "Native Codex ImageGen call exec-5b93589b-5320-4c50-8291-1f298f4ba6c8; generated 2026-12-06. Separate CPU candidate sets alpha below 16 to zero to remove faint glow; source unchanged.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/INF-01-main-road-asphalt-imagegen.png",
+                       "generationPrompt": "Single short white horizontal dashed-centerline paint segment on true transparent background, top-down and centered; no road, second dash, arrows, crossing or text.",
+                       "consumer": "Audited existing road-0..road-4.svg palette and geometry; no road marking visible and no HD marking master found. Candidate is one dash only, no crossing geometry, not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "orientation": "horizontal",
+                           "location": "PSL-02 main road only if route marking plan confirms; no crossing placement",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "center",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1536,
+                               1024
+                           ],
+                           "colorMode": "RGBA",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               364,
+                               465,
+                               1169,
+                               572
+                           ],
+                           "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+                           "visualReview": "PASS as one isolated road-marking dash",
+                           "consumer": "NOT_FOUND_IN_EXISTING_ROAD_TILES",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

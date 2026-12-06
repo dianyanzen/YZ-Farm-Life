@@ -748,10 +748,45 @@
       "name": "Marka jalan",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-06-road-center-marking-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-06-road-center-marking-alpha-clean-v1.png"
+      ],
+      "consumerPaths": [
+        "public/game/assets/terrain/field/road-0.svg",
+        "src/lib/game/terrain-art.ts",
+        "src/lib/game/modular-outdoor.ts"
+      ],
+      "sourceSHA256": "54e5d189dbb2a2365f559e5bfebad64fe249287cbdb94866da7e381b8bcdeac8",
+      "candidateSHA256": "a971ff12538b13cece8cb5ef15375db7bb740dacb011f9a20a2549bf2101b7a5",
+      "provenance": "Native Codex ImageGen exec-5b93589b-5320-4c50-8291-1f298f4ba6c8; CPU alpha cleanup removed alpha values below 16 from separate derived candidate; original preserved byte-for-byte; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          364,
+          465,
+          1169,
+          572
+        ],
+        "boundaryCheck": "PASS: no alpha >=32 touches canvas edge",
+        "visualReview": "PASS: one horizontal white worn lane dash only; no crossing or sequence",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-07",
