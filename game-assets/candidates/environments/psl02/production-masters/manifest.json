@@ -6975,6 +6975,64 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INF-07",
+                       "ownerId": "psl02-road-curb-segment",
+                       "name": "Kerb jalan",
+                       "sourceFile": "masters/INF-07-road-curb-segment-imagegen.png",
+                       "candidateFile": "derived/INF-07-road-curb-segment-alpha-clean-v1.png",
+                       "runtimeFile": null,
+                       "variant": "straight-single-segment",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "35ef2e3be03ac95aa5bb58ecd3ded6270068ac192f8d7f9946598a1776e9b0ae",
+                       "sourceGitBlob": "92cd8063fe96d3b37f7d53d6df5623542a3d411c",
+                       "candidateSHA256": "26cac6b868abd3c196611d82a975772d0b432c03872b74663e9ec23d11d5ac80",
+                       "candidateGitBlob": "fa8fb3ec94199bdbc490c338379d57ccfac4955d",
+                       "gitBlob": "92cd8063fe96d3b37f7d53d6df5623542a3d411c",
+                       "provenance": "Native Codex ImageGen call exec-18b7123f-f36b-49e6-b1b9-775eb8ac2084; generated 2026-12-06. Separate CPU alpha cleanup sets alpha below 16 to zero; original unchanged.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/INF-01-main-road-asphalt-imagegen.png; game-assets/candidates/environments/psl02/production-masters/masters/INF-03-village-paving-imagegen.png",
+                       "generationPrompt": "One short matte gray-beige cast-concrete curb segment, shallow beveled top, orthographic three-quarter view from 25 degrees, isolated on transparent RGBA, no road, corner, ramp, extra pieces or outline.",
+                       "consumer": "No existing dedicated HD road curb candidate found. Candidate is a single independent segment; existing route geometry and collision remain unchanged and it is not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 road margin only if existing route plan allows; exact position not verified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "bottom-center",
+                           "depth": "ground-prop",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGBA",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               80,
+                               359,
+                               1175,
+                               937
+                           ],
+                           "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+                           "visualReview": "PASS as isolated matte curb segment",
+                           "consumer": "NOT_FOUND",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

@@ -793,10 +793,44 @@
       "name": "Kerb jalan",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-07-road-curb-segment-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-07-road-curb-segment-alpha-clean-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/modular-outdoor.ts",
+        "src/lib/game/terrain-art.ts"
+      ],
+      "sourceSHA256": "35ef2e3be03ac95aa5bb58ecd3ded6270068ac192f8d7f9946598a1776e9b0ae",
+      "candidateSHA256": "26cac6b868abd3c196611d82a975772d0b432c03872b74663e9ec23d11d5ac80",
+      "provenance": "Native Codex ImageGen exec-18b7123f-f36b-49e6-b1b9-775eb8ac2084; CPU alpha cleanup sets values below 16 to zero on a separate derivative; original preserved; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          80,
+          359,
+          1175,
+          937
+        ],
+        "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+        "visualReview": "PASS as one matte concrete curb segment on neutral background",
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-08",
