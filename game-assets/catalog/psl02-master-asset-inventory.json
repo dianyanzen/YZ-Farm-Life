@@ -4393,15 +4393,21 @@
         "auditNotes": "Standalone flowering shrub; blooms are attached to the plant and no separate props are present. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, seasonal variation, and owner review remain pending."
       },
     {
-      "id": "VEG-14",
-      "name": "Pakis",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
-    },
+        "id": "VEG-14",
+        "name": "Pakis",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-14-tropical-fern-clump-imagegen.png"
+        ],
+        "sourceSHA256": "d5b8ae9a20917700d940d1e763bc733598e1b30bd37b56ac4e2fb01c3abfab9c",
+        "provenance": "Native Codex ImageGen call exec-5ca43a34-906b-4706-93cf-15e9a7d9e40d; generated 2026-12-06 after repository search found no existing fern master",
+        "auditNotes": "No existing fern master was found. Native ImageGen created one standalone tropical fern clump. Hash, Git blob, RGBA decode, and alpha bounds verified; transparent corners confirmed on neutral-background preview. Placement and owner approval pending."
+      },
     {
       "id": "VEG-15",
       "name": "Tanaman talas",

@@ -10300,6 +10300,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+{
+                       "assetId": "VEG-14",
+                       "ownerId": "yanzen-vegetation-tropical-fern",
+                       "name": "Pakis",
+                       "sourceFile": "masters/VEG-14-tropical-fern-clump-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-tropical-fern-clump-layered-arching-fronds",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           50,
+                           41,
+                           1466,
+                           1008
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "d5b8ae9a20917700d940d1e763bc733598e1b30bd37b56ac4e2fb01c3abfab9c",
+                       "gitBlob": "2bdf587e23aab895285563f66277d70a5d756678",
+                       "provenance": "Native Codex ImageGen call exec-5ca43a34-906b-4706-93cf-15e9a7d9e40d; generated 2026-12-06 after repository search found no existing fern master",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-11-low-tropical-shrub.png",
+                       "generationPrompt": "Create one original standalone HD game asset for YZ Farm Life PSL-02: a single tropical Indonesian fern clump (pakis), one independently placeable plant. Match YFL's premium warm hand-painted 3D chibi farming-game botanical style with detailed layered foliage and soft natural light, fixed 25-degree orthographic three-quarter view. Several graceful arching feathered fern fronds grow from one compact central crown, lush varied deep and fresh green leaflets with crisp natural structure. Full plant from frond tips to base visible. No flower, pot, soil mound, rocks, grass, other plants, props, text, watermark, border, collage, or background. Centered with clear generous transparent padding, true RGBA transparency.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Pasirluyu understory foliage; tile footprint and overlap clearance pending",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": null,
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 tropical fern HD master candidate only; not integrated",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               50,
+                               41,
+                               1466,
+                               1008
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS after neutral-background alpha preview; one fern clump, no backdrop retained",
+                           "clearance": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
