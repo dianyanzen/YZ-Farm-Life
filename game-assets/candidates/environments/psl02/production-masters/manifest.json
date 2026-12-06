@@ -5232,6 +5232,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-10",
+                       "ownerId":  "yanzen-decor-bamboo-bench",
+                       "name":  "Bangku bambu",
+                       "sourceFile":  "masters/DEC-10-bamboo-bench.png",
+                       "runtimeFile":  null,
+                       "variant":  "low-backless-four-leg-bamboo-bench-with-cross-braces",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             172,
+                                                             257,
+                                                             1364,
+                                                             818
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "48b09cd0444cc33077e881c321b36b47a2f426eef5ed9909dbfaf5c67d14c2c7",
+                       "gitBlob":  "b0979c6c33aebee2eabd6a96174fe5221a57cbaf",
+                       "provenance":  "Native Codex ImageGen call exec-79003cfd-7d14-43b2-99c5-360cf35409c1; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/FRM-10-bamboo-seedling-rack.png",
+                       "generationPrompt":  "One low simple backless bamboo bench with flat rectangular slatted seat, four short sturdy legs and cross braces, golden bamboo with bindings, isolated transparent cutout, warm painterly 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Village yard resting place distinct from porch bench HOM-10; location and scale pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 standalone bamboo bench HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 172,
+                                                                 257,
+                                                                 1364,
+                                                                 818
+                                                             ],
+                                  "boundaryCheck":  "PASS: alpha \u003e32 silhouette clears all edges",
+                                  "visualReview":  "PASS as a low backless bamboo bench with four legs, braces and slatted seat",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
