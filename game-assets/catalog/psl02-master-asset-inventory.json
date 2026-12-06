@@ -1936,14 +1936,34 @@
       "category": "Water and irrigation",
       "priority": "P0",
       "method": "IG",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
+      "status": "KEEP_EXISTING_HD_STRAIGHT_PIPE_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "candidatePaths": [
         "game-assets/candidates/environments/psl02/ywis-hd/masters/W07-pipe-straight.png"
       ],
       "imagegenLane": "REUSE_REVIEW",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "sourceSHA256": "cfba98f3538d40cdcaf865186a9b66f653a7158fed09051249f31b4a89a522e3",
+      "provenance": "Native Codex ImageGen exec-fa11adfa-25fa-4a56-8268-d6fafef45aff.png",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBounds": [
+          215,
+          353,
+          1321,
+          681
+        ],
+        "visualReview": "PASS as one straight pipe module candidate; current W07 is specifically a buried crossing pipe with integrated couplers",
+        "connectionGeometry": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-18",
