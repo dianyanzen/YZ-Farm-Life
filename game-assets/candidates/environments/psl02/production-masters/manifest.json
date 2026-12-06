@@ -1424,6 +1424,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "HOM-13",
+                       "ownerId":  "yanzen-home-flower-pot",
+                       "name":  "Pot bunga",
+                       "sourceFile":  "masters/HOM-13-terracotta-flower-pot.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-terracotta-pot-pink-white-flowers",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             242,
+                                                             94,
+                                                             1030,
+                                                             1113
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "8815d58c7a12b93892d1cf45b3b7e02c481c84f70d2ec8c5879a2bfb8bdd20d7",
+                       "gitBlob":  "9d5f0c46310699090842e3e1ae2373141cf66927",
+                       "provenance":  "Native Codex ImageGen call exec-b2a19d98-6069-4b73-9483-cca85086a4b2; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD game asset candidate HOM-13: a single modest terracotta flower pot with a healthy small cluster of pink and white Indonesian garden flowers and rich green leaves, for the porch of a rural Sundanese home in YZ Farm Life. Cohesive warm hand-painted 3D chibi world asset style, fixed 25-degree orthographic three-quarter view, crafted material detail and readable silhouette. One complete medium-small pot with all foliage fully visible. No second pot, table, wall, ground plane, extra props, text, watermark, collage or dramatic studio background. Center isolated object with generous transparent padding and true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Yanzen home terrace; side and clearance not assigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 flower pot master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 242,
+                                                                 94,
+                                                                 1030,
+                                                                 1113
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one terracotta pot with pink and white flowers",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
