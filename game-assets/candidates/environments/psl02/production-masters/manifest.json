@@ -5568,6 +5568,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "ANI-03",
+                       "ownerId":  "yanzen-fauna-bee",
+                       "name":  "Lebah",
+                       "sourceFile":  "masters/ANI-03-honeybee.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-fuzzy-amber-and-brown-honeybee-with-veined-wings",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             188,
+                                                             55,
+                                                             1339,
+                                                             919
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "27184673745cd6623d5726523883d32541a15a95981247f23486b9bf04d92417",
+                       "gitBlob":  "c9ec665b86d2d935a1c1317a8d0caabcb2c87c3a",
+                       "provenance":  "Native Codex ImageGen call exec-45ee69cb-a0ec-4881-bdd3-5c37ff1629b3; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/ANI-02-dragonfly.png",
+                       "generationPrompt":  "One friendly natural Indonesian honeybee in side view, fuzzy amber/dark brown striped abdomen, six legs, translucent veined wings, small natural eyes, isolated transparent RGBA sprite, painterly 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Flowering garden ambient life; scale, pollination behavior and animation contract pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 bee HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 188,
+                                                                 55,
+                                                                 1339,
+                                                                 919
+                                                             ],
+                                  "boundaryCheck":  "PASS: alpha \u003e32 insect silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one fuzzy striped bee with wings and six legs visible",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
