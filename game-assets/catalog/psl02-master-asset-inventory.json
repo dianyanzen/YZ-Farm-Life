@@ -5255,9 +5255,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "CPU",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "src/lib/game/draw-world.ts",
+        "src/lib/game/phaser-world.ts"
+      ],
+      "provenance": "Existing Canvas/Phaser time-of-day renderers; source hashes: src/lib/game/draw-world.ts=299b2dfd4487d157f13eec1b57b1cab4f7348c4fb2baa6d0ce50249f2f6784da; src/lib/game/phaser-world.ts=5592c55077ff338631e8ae0522267a115544abb65e934a2a425551481f12382f",
+      "auditNotes": "No standalone morning-sunlight asset or effect was found. Existing renderers implement dusk/night overlays, not a morning sunlight pass. Treat as a CPU lighting-system task; exact sun vector, morning time window, intensity and target zones are unverified, so no fabricated overlay was added."
     },
     {
       "id": "FX-16",
