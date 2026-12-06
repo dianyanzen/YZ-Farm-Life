@@ -12557,6 +12557,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INT-254",
+                       "workOrderNumber": 254,
+                       "ownerId": "yanzen-shed-small-box-rack",
+                       "name": "Rak penyimpanan kotak kecil gudang Yanzen",
+                       "sourceFile": "masters/INT-254-shed-small-box-rack-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "three-tier-open-bamboo-cubby-rack-empty",
+                       "canvasSize": [
+                           1144,
+                           1375
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           242,
+                           14,
+                           877,
+                           1328
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "41faf837dd0de2d454287f1d5b30accd81be4cd2be4de5818b406e2cdc4d26b0",
+                       "gitBlob": "e5820b094264c026bda0d38a70adf71a5a344056",
+                       "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-supply-cubby.png",
+                       "existingRuntimeSHA256": "3c0fd3bf10b82e5abe183c11e409d11f53782919d39c47f45abda64b01b3c3e7",
+                       "provenance": "Native Codex ImageGen call exec-7ed31972-9423-4aa7-8120-bd5e5909c5e4; detached artifact removed using native ImageGen edit exec-14de7066-2f60-470e-a59e-f534eeac9ef1; output copied byte-for-byte; no CPU alteration.",
+                       "styleReference": "public/game/assets/locations/yanzen/v7/shed-supply-cubby.png",
+                       "generationPrompt": "One narrow freestanding teak-and-bamboo storage cubby with exactly three empty built-in open compartments, matching Yanzen shed supply cubby; 25-degree 3/4 view; warm painterly 2.5D; isolated transparent background; no loose boxes or props.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Yanzen shed interior at existing shedSupplyCubby anchor",
+                           "scale": "NOT_PROPOSED",
+                           "runtimeScale": "NOT_VALIDATED",
+                           "reason": "Existing 26x43 cubby icon retained. Full-size footprint, height, shelf capacity appearance, and depth require validation."
+                       },
+                       "consumer": "Yanzen shed small-box storage rack HD candidate only; distinct from SHD-06 tool rack and SHD-12 cabinet; not integrated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               242,
+                               14,
+                               877,
+                               1328
+                           ],
+                           "boundaryCheck": "PASS: complete rack and feet contained with padding",
+                           "visualReview": "PASS: three empty built-in compartments, no loose boxes; stray generated red dot removed by ImageGen edit",
+                           "atomicity": "PASS: one independent rack structure",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

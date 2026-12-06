@@ -932,6 +932,27 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [270, 234, 1275, 797]; one tied bundle of short cords visually reviewed.",
     "auditNotes": "No crop-tie bundle asset/runtime found. INT-248 is full rope coil with a distinct owner/function and not reused. Storage anchor/scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 254,
+    "assetId": "INT-254",
+    "name": "Rak penyimpanan kotak kecil",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "public/game/assets/locations/yanzen/v7/shed-supply-cubby.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/SHD-06-bamboo-shed-tool-rack.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/SHD-12-woven-tool-storage-cabinet.png"
+    ],
+    "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-supply-cubby.png",
+    "existingRuntimeSHA256": "3c0fd3bf10b82e5abe183c11e409d11f53782919d39c47f45abda64b01b3c3e7",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-254-shed-small-box-rack-imagegen.png",
+    "candidateSHA256": "41faf837dd0de2d454287f1d5b30accd81be4cd2be4de5818b406e2cdc4d26b0",
+    "gitBlob": "e5820b094264c026bda0d38a70adf71a5a344056",
+    "provenance": "Native ImageGen base exec-7ed31972-9423-4aa7-8120-bd5e5909c5e4 with detached artifact removed by ImageGen edit exec-14de7066-2f60-470e-a59e-f534eeac9ef1; final PNG copied byte-for-byte.",
+    "qa": "1144x1375 RGBA; alpha [0, 255]; alpha-32 bounds [242, 14, 877, 1328]; three-compartment rack visually reviewed.",
+    "auditNotes": "Existing runtime 26x43 cubby retained. SHD-06 is a tool rack and SHD-12 is a woven tool cabinet, distinct functions. Final edited image removes stray generation dot; candidate placement/scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
