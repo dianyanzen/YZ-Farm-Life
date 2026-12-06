@@ -9892,6 +9892,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-10",
+                       "ownerId": "inggit-warung-visitor-bench",
+                       "name": "Bangku pengunjung warung Inggit",
+                       "sourceFile": "masters/WRG-10-inggit-warung-visitor-bench-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-bamboo-two-person-warung-bench-with-backrest",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           214,
+                           92,
+                           1324,
+                           963
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "5247a280160cbc459dfa4eb461d0b6621b6045bce18a55cb2e02f9bd87c193c7",
+                       "gitBlob": "266c7d24832b7e337f2e6c0333b430a467e94c55",
+                       "provenance": "Native Codex ImageGen built-in call exec-fab9e8c5-69ec-48cf-a924-2e73cb81a5c0; generated 2026-12-06 with transparent background, referenced DEC-10 for bamboo craft style only. HOM-10 and DEC-10 have distinct owners and were not reused. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-10-bamboo-bench.png",
+                       "generationPrompt": "Create one standalone two-person visitor bench for Inggit's Sundanese village warung, distinct from the low backless bamboo bench in the reference while matching its bamboo craft and warm hand-painted pixel-inspired YFL style. Show a sturdy waist-height seat with a simple supportive curved bamboo backrest, dark teak end posts, woven bamboo seat slats, four stable feet, 25-degree orthographic three-quarter view. Bench only: no table, cushion, people, wall, roof, sign, food or other props. Complete independent silhouette centered with transparent padding, warm natural materials, no glow, cast shadow, background, checkerboard, collage, frame or watermark. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Visitor seating for Inggit warung; NPC interaction anchor, approach clearance, footprint and display scale not assigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Seat base/floor contacts; collision and sit anchor unvalidated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone Inggit warung visitor bench candidate; distinct owner from Yanzen porch HOM-10 and generic village DEC-10; no sit interaction or runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               214,
+                               92,
+                               1324,
+                               963
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one sturdy bamboo visitor bench with backrest",
+                           "runtimeScale": "NOT_RUN",
+                           "interactionFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

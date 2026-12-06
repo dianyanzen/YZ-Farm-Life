@@ -3694,10 +3694,16 @@
       "name": "Bangku pengunjung",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-10-inggit-warung-visitor-bench-imagegen.png"
+      ],
+      "sourceSHA256": "5247a280160cbc459dfa4eb461d0b6621b6045bce18a55cb2e02f9bd87c193c7",
+      "provenance": "Native Codex ImageGen call exec-fab9e8c5-69ec-48cf-a924-2e73cb81a5c0",
+      "auditNotes": "Existing HOM-10 porch bench and DEC-10 generic village bench belong to different owners; no dedicated warung visitor bench master found."
     },
     {
       "id": "WRG-11",
