@@ -7836,6 +7836,60 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "SHD-02",
+                       "ownerId": "yanzen-shed-front-facade",
+                       "name": "Fasad gudang",
+                       "sourceFile": "masters/SHD-02-bamboo-shed-facade-imagegen.png",
+                       "candidateFile": "derived/SHD-02-bamboo-shed-facade-alpha-clean-v1.png",
+                       "candidateSHA256": "8c6853bb239e332c6a45f6d9337658d66fdf630495f2e7ed7bf0349723a4fe9e",
+                       "candidateGitBlob": "6192d30a22eca383ac8ab689524f9a8e1a5165e9",
+                       "runtimeFile": null,
+                       "variant": "front-facade-with-door-opening",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "7d4b492dcb0ea8684098da264e2711725e77a84278edce040a3a402152862f71",
+                       "sourceGitBlob": "89ee951d0ca6a4e8f32facc0378045d593b41f90",
+                       "provenance": "Native Codex ImageGen call exec-ca0b9dea-dfda-4140-b6e1-4139e99c1a93; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; source preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-03-bamboo-shed-side-wall.png; game-assets/candidates/environments/psl02/production-masters/masters/SHD-01-sundanese-shed-roof-imagegen.png",
+                       "generationPrompt": "Front facade of modest bamboo tool shed: vertical warm bamboo slats, dark timber framing, low local-stone base, exactly one empty transparent centered doorway opening, no door or roof, fixed 25-degree view and true transparent RGBA.",
+                       "consumer": "Standalone shed front facade candidate with doorway opening for separate SHD-04/05 states. Existing runtime shed backwall SVG remains untouched; exact alignment and assembly unverified.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "YanZen shed front; roof, doorway and base alignment unresolved",
+                           "doorOpening": "center",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "anchor": "NOT_VALIDATED",
+                           "zDepth": null
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               173,
+                               52,
+                               1358,
+                               976
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup",
+                           "doorwayTransparency": "PASS: central opening transparent in green preview",
+                           "visualReview": "PASS as isolated bamboo shed facade candidate",
+                           "roofFit": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

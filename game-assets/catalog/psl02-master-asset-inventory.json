@@ -7,14 +7,14 @@
   "status": "PLANNING_INVENTORY_NOT_ADMITTED",
   "count": 209,
   "methodCounts": {
-    "EX": 27,
+    "EX": 26,
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 95,
-    "IG+PY": 28,
+    "IG+PY": 29,
     "PY": 49
   },
-  "imagegenCount": 128,
+  "imagegenCount": 129,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -2701,10 +2701,36 @@
       "name": "Fasad gudang",
       "category": "Tool shed",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_FACADE_WITH_DOOR_OPENING_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-02-bamboo-shed-facade-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/SHD-02-bamboo-shed-facade-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "7d4b492dcb0ea8684098da264e2711725e77a84278edce040a3a402152862f71",
+      "candidateSHA256": "8c6853bb239e332c6a45f6d9337658d66fdf630495f2e7ed7bf0349723a4fe9e",
+      "provenance": "Native Codex ImageGen call exec-ca0b9dea-dfda-4140-b6e1-4139e99c1a93; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; source preserved byte-for-byte.",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          173,
+          52,
+          1358,
+          976
+        ],
+        "doorwayTransparency": "PASS",
+        "visualReview": "PASS as shed facade candidate",
+        "doorAndRoofFit": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "SHD-03",
