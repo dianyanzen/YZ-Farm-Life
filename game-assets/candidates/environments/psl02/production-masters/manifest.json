@@ -8476,6 +8476,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "FRM-20",
+                       "ownerId": "yanzen-psl02-farm-weed-clump",
+                       "name": "Gulma",
+                       "sourceFile": "masters/FRM-20-weed-clump-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-irregular-field-weed-tuft",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           316,
+                           48,
+                           1197,
+                           862
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "edc0677d30e2b6c33804edf70a2d022d3669d54325301818461ba77e74b2cd43",
+                       "gitBlob": "a3e79a4fe0616b19f81a89de9c590606a503537b",
+                       "provenance": "Native Codex ImageGen built-in call exec-a636e6d4-cf5a-40ee-928a-ec0a3bf42213; generated 2026-12-06 with transparent background. FRM-03 foliage used for style reference only. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-03-cucumber-leafy-growth-imagegen.png",
+                       "generationPrompt": "One small irregular tuft of young field weeds for the edge of a farm plot: several narrow grasses and two or three broadleaf volunteer weeds emerging from one compact base, wild and less orderly than a crop. Original high-resolution stylized cozy farming RPG art, soft painted pixel-inspired finish consistent with FRM-03 leaf materials/natural greens only. Compact low tuft, 25-degree orthographic three-quarter view, base at bottom-center ground anchor, transparent margin. Warm soft daylight, no glow or cast shadow. Genuine transparent background; one weed clump; no soil, crop rows, cucumber, pot, potting bed, tools, insects, text, watermark, frame, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 farm plot edge; exact plot slot, scale and seasonal behavior unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Plant base; exact runtime pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 weed clump master candidate only; no runtime placement or crop behavior changed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               316,
+                               48,
+                               1197,
+                               862
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one mixed wild grass/broadleaf weed clump",
+                           "runtimeScale": "NOT_RUN",
+                           "consumerFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
