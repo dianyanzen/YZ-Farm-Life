@@ -1971,11 +1971,34 @@
       "category": "Water and irrigation",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-18-pipe-elbow.png"
+      ],
+      "sourceSHA256": "a14a439821a953d797bd26cfa3634680930f4d75ce15d17578e7201167ec2c53",
+      "provenance": "Native Codex ImageGen call exec-7ea9ddb7-8817-4a03-a7df-a9fa9dd1afbd; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          334,
+          106,
+          1134,
+          908
+        ],
+        "visualReview": "PASS; visual match to existing straight pipe material",
+        "hydraulicConnection": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-19",
