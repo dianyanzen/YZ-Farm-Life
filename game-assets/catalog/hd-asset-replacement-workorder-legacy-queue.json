@@ -2070,6 +2070,25 @@
     "qa": "1402x1122 RGBA; alpha bounds threshold 8 [117,154,1287,983]; transparent corners; one yellow flower clump; scale and placement not tested.",
     "auditNotes": "No PSL-03 flower-clump master found. VEG-21 belongs to Yanzen vegetation; the farm-kit file is low-resolution legacy art. New single-species clump is a candidate only; location and route clearance pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 310,
+    "assetId": "TER-310",
+    "name": "Batu pembatas gang",
+    "location": "PSL-03 Gang Pasirluyu",
+    "method": "BLOCKED / function and owner boundary unclear",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-07-road-curb-segment-imagegen.png",
+      "src/lib/game/pasirluyu-areas.ts",
+      "src/lib/game/pasirluyu-master-map.ts"
+    ],
+    "referenceSHA256": "35ef2e3be03ac95aa5bb58ecd3ded6270068ac192f8d7f9946598a1776e9b0ae",
+    "referenceGitBlob": "92cd8063fe96d3b37f7d53d6df5623542a3d411c",
+    "auditNotes": "The work-order label ?batu pembatas gang? does not specify whether this is a road kerb, isolated boundary stone, or bollard, or where it sits. A PSL-02 concrete road-curb master already exists and is a plausible functional equivalent, but it is owned by another area; strict asset ownership prevents silently sharing it. Need owner confirmation of intended geometry/placement or explicit shared-asset policy before generating a duplicate.",
+    "candidateMasterFile": null,
+    "candidateSHA256": null,
+    "provenance": null,
+    "status": "BLOCKED_DESIGN_SPEC"
   }
   ]
 }
