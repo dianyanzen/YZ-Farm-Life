@@ -11389,6 +11389,65 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-223",
+                     "workOrderNumber": 223,
+                     "ownerId": "yanzen-home-interior-low-shelf",
+                     "name": "Rak rendah rumah Yanzen",
+                     "sourceFile": "masters/INT-223-home-low-shelf-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-low-teak-and-woven-cabinet-with-open-shelf",
+                     "canvasSize": [
+                       1536,
+                       1024
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       212,
+                       193,
+                       1326,
+                       859
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "a240fdd156f17cd34780addb17bafdacc5912ae2896ba374104daa2b423a4e59",
+                     "gitBlob": "859c17a7de207110ae3154401185ae17c598198b",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/home-low-shelf.png",
+                     "existingRuntimeSHA256": "25c880a8695ba22bfb8630e24a38ae1419b6e788f90954d3f687cf6aeb7288ea",
+                     "provenance": "Native Codex ImageGen call exec-136bd5ac-56c8-485e-8610-9da87f5d2c10; generated 2026-12-06; no independent HD low-shelf master found; existing home cabinet master used as style reference",
+                     "styleReference": "game-assets/masters/locations/yanzen/v2/home-cabinet.png",
+                     "generationPrompt": "Create one standalone HD candidate master for YZ Farm Life work-order item 223, a low shelf for the existing Yanzen home interior. Match the existing home master?s warm honey-brown teak frame, woven bamboo/rattan panels, cozy pixel-textured 2.5D hand-painted finish and fixed 25-degree orthographic three-quarter view. One short low cabinet shelf, clearly lower and wider than a wardrobe, with an open top shelf and two compact woven-front cubbies below. Transparent background, one piece only; no contents, room, wall, people, text, watermark or scene.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home interior at existing homeShelf anchor",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Existing runtime footprint is only 22x24 world pixels; candidate fit and collision require review."
+                     },
+                     "consumer": "Yanzen home low-shelf HD master candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         212,
+                         193,
+                         1326,
+                         859
+                       ],
+                       "boundaryCheck": "PASS: shelf silhouette clears canvas edges",
+                       "visualReview": "PASS: one low broad teak shelf with woven front compartments on neutral green",
+                       "atomicity": "PASS: one shelf only, no contents or room",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
