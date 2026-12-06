@@ -2548,6 +2548,27 @@
     "qa": "Source candidate and manifest hash verified; PSL-04 coverage, scale, runtime effect and owner review remain pending.",
     "auditNotes": "existing wild-grass tuft; river-edge coverage, density and tile fit pending No runtime integration or deployment.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 334,
+    "assetId": "VEG-17",
+    "name": "Ilalang",
+    "location": "PSL-04 Bantaran Sungai; exact coverage or effect position pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/VEG-17-imperata-reed-clump-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+        "src/lib/game/model.ts"
+    ],
+    "referenceSHA256": "fe57707186e941c7e82dd1abf27712a3173355dea3af0e1947cd78f9b5d3e669",
+    "referenceGitBlob": "7f04846200b600107d55a16fa4ec523d3fa3d959",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-17-imperata-reed-clump-imagegen.png",
+    "candidateSHA256": "fe57707186e941c7e82dd1abf27712a3173355dea3af0e1947cd78f9b5d3e669",
+    "gitBlob": "7f04846200b600107d55a16fa4ec523d3fa3d959",
+    "provenance": "Existing ImageGen VEG-17 master; no new image generated.",
+    "qa": "Source candidate and manifest hash verified; PSL-04 coverage, scale, runtime effect and owner review remain pending.",
+    "auditNotes": "existing alang-alang reed clump; shoreline habitat and placement pending No runtime integration or deployment.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
