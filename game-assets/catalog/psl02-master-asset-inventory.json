@@ -3224,11 +3224,16 @@
       "category": "Farming",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-10-bamboo-seedling-rack.png"
+      ],
+      "sourceSHA256": "dabc9dee5f544ad1b4b4819b062940f324d348425ec48a0a5962931ff6fc9985",
+      "provenance": "Native Codex ImageGen call exec-2171cfc8-6c31-459d-aa40-6f30b62d6597; generated 2026-12-06"
     },
     {
       "id": "FRM-11",
