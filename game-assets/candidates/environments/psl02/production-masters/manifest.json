@@ -4952,6 +4952,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-04",
+                       "ownerId":  "yanzen-decor-stone-pile",
+                       "name":  "Tumpukan batu",
+                       "sourceFile":  "masters/DEC-04-stone-pile.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-cohesive-stack-of-five-mixed-river-stones",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             220,
+                                                             121,
+                                                             1271,
+                                                             936
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "b7fd11696b3a2128a29e72ab563c7b748c5d5ba5b12a93cbc4d10b2b32312749",
+                       "gitBlob":  "4a47102cadec3af94e2d9e1c9055cdcec1dff43c",
+                       "provenance":  "Native Codex ImageGen call exec-d11a3b9b-8f36-4935-ab94-37f33065a05a; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/DEC-02-medium-river-stone.png",
+                       "generationPrompt":  "One cohesive stack of five naturally varied river stones with warm gray/brown surfaces and tiny moss in cracks, isolated transparent cutout, painterly YFL 2.5D art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu landscape edge; stability, scale and placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 stone pile HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 220,
+                                                                 121,
+                                                                 1271,
+                                                                 936
+                                                             ],
+                                  "boundaryCheck":  "PASS: transparent canvas edges; alpha \u003e32 silhouette clears edges",
+                                  "visualReview":  "PASS as one cohesive pile of five varied stones, faint low-alpha edge preserved",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
