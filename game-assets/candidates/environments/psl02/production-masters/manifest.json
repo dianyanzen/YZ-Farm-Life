@@ -303,6 +303,7 @@
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
+                                  "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "visualReview":  "PASS as isolated stone footing candidate",
                                   "structuralGeometry":  "NOT_VALIDATED",
                                   "runtimeScale":  "NOT_RUN",
@@ -555,6 +556,9 @@
                        "ownerId":  "psl02-road-lamp",
                        "name":  "Tiang penerangan jalan",
                        "sourceFile":  "masters/INF-15-road-lamp-post.png",
+                       "candidateFile":  "derived/INF-15-road-lamp-post-alpha-clean-v1.png",
+                       "candidateSHA256":  "605ce03679c1841d41735b32f8f210d73d3c685156b3011c3fd606c7ed1847b3",
+                       "candidateGitBlob":  "68247d169eac7697bc51653ec6c1e6504dd1e00d",
                        "runtimeFile":  null,
                        "variant":  "single-unlit-lantern-post",
                        "canvasSize":  [

@@ -1175,12 +1175,49 @@
       "name": "Tiang penerangan jalan",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "KEEP_MASTER_CPU_DERIVATIVE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-15-road-lamp-post.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-15-road-lamp-post-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "0771d9ad131c477e72f2c27ad6bb7ed8eaf8043f6da9719c9138f01a2421056d",
+      "candidateSHA256": "605ce03679c1841d41735b32f8f210d73d3c685156b3011c3fd606c7ed1847b3",
+      "provenance": "Existing Native Codex ImageGen exec-3188ebae-8c55-4371-b064-18fb691d305b preserved unchanged; separate CPU alpha cleanup removes values below 32; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "sourceDimensions": [
+          1024,
+          1536
+        ],
+        "candidateDimensions": [
+          1024,
+          1536
+        ],
+        "sourceAlphaBoundsThreshold32": [
+          246,
+          128,
+          765,
+          1421
+        ],
+        "candidateAlphaBoundsThreshold32": [
+          246,
+          128,
+          765,
+          1421
+        ],
+        "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+        "visualReview": "PASS: isolated wooden lamp post, unlit lantern, stone footing on neutral background",
+        "lightingCoverage": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-16",
