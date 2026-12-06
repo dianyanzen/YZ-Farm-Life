@@ -3946,6 +3946,25 @@
       "qa": "RGBA true alpha; threshold8 bounds [42, 24, 1484, 1014]; corners all zero; canopy-only and shaded palette visually checked.",
       "auditNotes": "No existing owner-specific shaded canopy master found; isolated candidate only.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 409,
+      "assetId": "FRM-16",
+      "ownerId": "yanzen-farm-bamboo-garden-gate",
+      "name": "Gerbang kayu kebun",
+      "location": "PSL-02 garden instance",
+      "method": "KEEP_EXISTING_CANDIDATE",
+      "existingAssetsReviewed": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/FRM-16-bamboo-garden-gate.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-16-bamboo-garden-gate.png",
+      "candidateSHA256": "4b3295ae4ab2205248acf520538475925d7116e163e263982f0c9f053f999179",
+      "gitBlob": "d82d4d4b28edfe67fed7c111738fa61bc0e3c6fa",
+      "provenance": "Existing registered FRM-16 master owned by yanzen-farm-bamboo-garden-gate; no asset generated or copied.",
+      "qa": "Existing manifest owner, source SHA-256, and Git blob verified.",
+      "auditNotes": "Work-order instance matches prior owner candidate FRM-16 (Pintu pagar kebun); no cross-owner reuse.",
+      "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
