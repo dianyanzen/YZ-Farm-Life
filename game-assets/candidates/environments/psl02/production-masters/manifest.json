@@ -916,6 +916,64 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WAT-18",
+                       "ownerId":  "PSL02-clean-water-pipe-elbow",
+                       "name":  "Sambungan pipa siku",
+                       "sourceFile":  "masters/WAT-18-pipe-elbow.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-90-degree-connector",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             334,
+                                                             106,
+                                                             1134,
+                                                             908
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "a14a439821a953d797bd26cfa3634680930f4d75ce15d17578e7201167ec2c53",
+                       "gitBlob":  "4eab4435f062f4989eb44706f5fe04727aaf4178",
+                       "provenance":  "Native Codex ImageGen call exec-7ea9ddb7-8817-4a03-a7df-a9fa9dd1afbd; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W07-pipe-straight.png",
+                       "generationPrompt":  "One original standalone HD candidate WAT-18: a single 90-degree elbow connector matching the existing straight pipe master charcoal aged-metal body and muted brass coupling rings. Fixed 25-degree orthographic three-quarter view. One continuous L-shaped fitting with two open round ends at right angles, smooth bend and matched diameter. Compact plumbing connector, not valve. Centered complete silhouette with transparent padding, true RGBA. No water, droplets, extra pipe lengths, tank, faucet, valve handle, scene, background, text, watermark or collage. Visual candidate only; no verified pressure or route claim.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing water pipe network; elbow connection points not assigned",
+                                                  "waterType":  "CLEAN_WATER_CANDIDATE",
+                                                  "connectionGeometry":  "NOT_VALIDATED",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 pipe elbow master candidate only; no connection or runtime integration",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 334,
+                                                                 106,
+                                                                 1134,
+                                                                 908
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS; visual match to existing straight pipe material",
+                                  "hydraulicConnection":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
