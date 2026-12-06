@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "candidate": "/lab/psl02/",
+  "npcActors": 0,
+  "externalRequests": 0,
+  "consoleErrors": 0,
+  "game": {
+    "coreChecks": 71,
+    "plots": 48,
+    "reachablePlots": 48,
+    "reachableTiles": 814,
+    "newNpcs": 0
+  },
+  "desktop": {
+    "status": "PASS",
+    "loop": "hoe → plant → water → rest ×3 → ripe → harvest",
+    "harvest": 1
+  },
+  "mobile": {
+    "status": "PASS",
+    "viewport": "390x844",
+    "joystick": "movement event observed",
+    "overflow": false
+  },
+  "completedAt": "2026-12-06T23:42:51.314Z"
+}
