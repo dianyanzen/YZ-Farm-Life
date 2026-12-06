@@ -5319,9 +5319,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FX-19-warung-coffee-steam-imagegen.png"
+      ],
+      "sourceSHA256": "36ac3b32db49b2445d690f9af0a99629864803a7550397e91e3c010799a38ab5",
+      "provenance": "Native Codex ImageGen call exec-0541afae-6817-4099-99dc-8dc2511eba23; generated 2026-12-06; no steam effect master or renderer found",
+      "auditNotes": "No steam master or renderer was found. Added one native ImageGen RGBA candidate; exact source hash, dimensions, alpha bounds, and provenance recorded. The isolated plume passes visual check over neutral brown, but cup anchoring, emission state, animation, scale, and owner approval remain pending."
     },
     {
       "id": "FX-20",

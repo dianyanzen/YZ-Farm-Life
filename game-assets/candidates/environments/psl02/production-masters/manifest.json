@@ -10972,6 +10972,63 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "FX-19",
+                     "ownerId": "psl02-warung-coffee-steam",
+                     "name": "Uap kopi warung",
+                     "sourceFile": "masters/FX-19-warung-coffee-steam-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-soft-warm-coffee-steam-plume",
+                     "canvasSize": [
+                       1199,
+                       1312
+                     ],
+                     "visibleAlphaBoundsThreshold32": [
+                       461,
+                       236,
+                       751,
+                       1082
+                     ],
+                     "alphaRange": [
+                       0,
+                       251
+                     ],
+                     "sourceSHA256": "36ac3b32db49b2445d690f9af0a99629864803a7550397e91e3c010799a38ab5",
+                     "gitBlob": "a76fd5e66b99a60296a09cf06013d657e5bb1a77",
+                     "provenance": "Native Codex ImageGen call exec-0541afae-6817-4099-99dc-8dc2511eba23; generated 2026-12-06; no steam effect master or renderer found",
+                     "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-18-teak-brass-hanging-lantern.png; game-assets/candidates/environments/psl02/production-masters/masters/WRG-12-tumbler-kopi-tubruk.png",
+                     "generationPrompt": "Create one standalone HD visual-effect master for YZ Farm Life: a single gentle wisp of steam rising from hot Sundanese black coffee, premium hand-painted 2.5D cozy farming RPG style consistent with PSL-02 assets. Three delicate translucent warm cream wisps with subtle soft edges, natural curling upward, very low opacity and no strong glow, designed to remain visible but unobtrusive over a brown coffee cup and indoor wood background. Fixed 25-degree orthographic visual language. One steam plume only, isolated true transparent RGBA, centered with generous clear padding. No cup, no table, no hands, no scenery, no droplets, no text, no border, no sheet.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "PSL-02 warung coffee cups only; cup anchors and emission state not assigned",
+                       "footprintTiles": null,
+                       "displaySizeWorldPx": null,
+                       "groundAnchor": "cup-center",
+                       "zDepth": "above-cup",
+                       "scale": "NOT_VALIDATED"
+                     },
+                     "consumer": "PSL-02 warung coffee steam HD effect candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         251
+                       ],
+                       "alphaBoundsThreshold32": [
+                         461,
+                         236,
+                         751,
+                         1082
+                       ],
+                       "boundaryCheck": "PASS: threshold-32 plume clears canvas edges",
+                       "visualReview": "PASS as one soft rising steam plume over warm brown neutral preview; exact opacity and cup fit pending",
+                       "animation": "NOT_IMPLEMENTED",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
