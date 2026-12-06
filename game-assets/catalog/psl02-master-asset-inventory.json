@@ -1126,12 +1126,49 @@
       "name": "Papan penunjuk arah",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "KEEP_MASTER_CPU_DERIVATIVE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-14-direction-signpost.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-14-direction-signpost-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "52c64c0665388ccedcafd94c5ede21c2b59bc4bb06c282e849f510a65bdae061",
+      "candidateSHA256": "ccd8f905861bd396229a047b40472e1ebaff297d191fcac7b4add1f5ad3cbc18",
+      "provenance": "Existing Native Codex ImageGen exec-a8ad322b-cd7d-40a0-887e-1e1961b967b8 preserved unchanged; separate CPU alpha cleanup removes values below 32; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "sourceDimensions": [
+          1024,
+          1536
+        ],
+        "candidateDimensions": [
+          1024,
+          1536
+        ],
+        "sourceAlphaBoundsThreshold32": [
+          218,
+          113,
+          812,
+          1427
+        ],
+        "candidateAlphaBoundsThreshold32": [
+          218,
+          113,
+          812,
+          1427
+        ],
+        "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+        "visualReview": "PASS: one post and two intentionally blank timber boards on neutral background",
+        "routeText": "NOT_SPECIFIED",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-15",

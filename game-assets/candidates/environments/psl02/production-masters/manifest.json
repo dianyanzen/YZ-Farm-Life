@@ -302,6 +302,7 @@
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
+                                  "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "visualReview":  "PASS as isolated stone footing candidate",
                                   "structuralGeometry":  "NOT_VALIDATED",
                                   "runtimeScale":  "NOT_RUN",
@@ -495,6 +496,9 @@
                        "ownerId":  "psl02-roadside-sign",
                        "name":  "Papan penunjuk arah",
                        "sourceFile":  "masters/INF-14-direction-signpost.png",
+                       "candidateFile":  "derived/INF-14-direction-signpost-alpha-clean-v1.png",
+                       "candidateSHA256":  "ccd8f905861bd396229a047b40472e1ebaff297d191fcac7b4add1f5ad3cbc18",
+                       "candidateGitBlob":  "1afca42634b0273a42ad51e8e820243a91a0e4c8",
                        "runtimeFile":  null,
                        "variant":  "blank-two-board-signpost",
                        "canvasSize":  [
