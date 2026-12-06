@@ -4504,6 +4504,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-18",
+                       "ownerId":  "yanzen-flora-jasmine",
+                       "name":  "Bunga melati",
+                       "sourceFile":  "masters/VEG-18-jasmine-shrub.png",
+                       "runtimeFile":  null,
+                       "variant":  "indonesian-jasmine-shrub-with-white-flowers-and-buds",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             20,
+                                                             19,
+                                                             1295,
+                                                             1179
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "c00fca8d66314d50b3a1447a59ae60e04ce2ccd993f12f9203f597fcd4ff4779",
+                       "gitBlob":  "53adbada5e7e31cb6e574db789fe0bdc5a31da4a",
+                       "provenance":  "Native Codex ImageGen call exec-7a56308f-674e-4fd7-b03c-fdc113742527; generated 2026-12-06",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "One Indonesian jasmine flowering shrub with glossy green leaves, white star-shaped jasmine blossoms and unopened buds, isolated transparent PNG sprite, warm painterly Sundanese storybook 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu home garden or ceremonial planting; placement and footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 jasmine HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 20,
+                                                                 19,
+                                                                 1295,
+                                                                 1179
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one jasmine flowering shrub with transparent background and visible blossoms",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
