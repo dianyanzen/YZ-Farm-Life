@@ -4759,17 +4759,23 @@
         "auditNotes": "One empty round woven tampah/winnowing tray; no grain or produce is baked in. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Use-case, placement, scale, and owner review pending."
       },
     {
-      "id": "DEC-10",
-      "name": "Bangku bambu",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-10",
+        "name": "Bangku bambu",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-10-bamboo-bench.png"
+        ],
+        "sourceSHA256": "48b09cd0444cc33077e881c321b36b47a2f426eef5ed9909dbfaf5c67d14c2c7",
+        "provenance": "Native Codex ImageGen call exec-79003cfd-7d14-43b2-99c5-360cf35409c1; generated 2026-12-06",
+        "auditNotes": "One assembled bamboo bench with integral seat, legs, and bracing; no unrelated props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Footprint, placement, scale, and owner review pending."
+      },
     {
       "id": "DEC-11",
       "name": "Lampu taman",
