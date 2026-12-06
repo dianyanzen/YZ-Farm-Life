@@ -3720,6 +3720,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-14",
+                       "ownerId":  "yanzen-livestock-mature-compost-heap",
+                       "name":  "Tumpukan kompos",
+                       "sourceFile":  "masters/LST-14-mature-compost-heap.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-contained-dark-brown-mature-compost-mound",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             67,
+                                                             107,
+                                                             1472,
+                                                             920
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "5bc17cb54d0c6f5bfedd054073ea4d3afff0bdca2c61891fd65f7e11f6c593a9",
+                       "gitBlob":  "0b0d714e61df641db859c8ea058fa83d7197b7fe",
+                       "provenance":  "Native Codex ImageGen call exec-2089a59c-eedb-4b1f-92dc-05748af1b525; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate LST-14: small neat mound of mature dark compost for PSL-02 farm. Warm hand-painted 3D chibi Indonesian rural art, fixed 25-degree orthographic three-quarter view. One compact rich dark-brown compost heap with crumbly organic texture, few dry leaves and tiny pale rice-husk flecks, moist but not dripping, gently domed and contained as one mound. No bin, shovel, plants, produce, worms, ground plane, bag, people, text, watermark, collage or background. Isolated with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Compost processing zone beside contained bin; runoff setback and access pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 mature compost heap master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 67,
+                                                                 107,
+                                                                 1472,
+                                                                 920
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one compact mature compost mound with dry leaf and rice-husk flecks",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
