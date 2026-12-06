@@ -6357,6 +6357,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TER-07",
+                       "ownerId": "psl02-ground-hoed-farmland-soil",
+                       "name": "Tanah dicangkul",
+                       "sourceFile": "masters/TER-07-hoed-farmland-soil-imagegen.png",
+                       "candidateFile": "derived/TER-07-hoed-farmland-soil-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "042566c364f5b969d94483efa63294e71649ca88efa09d5af5080e519c2f2297",
+                       "sourceGitBlob": "c3b32b8ed0cd782caeb2b76635d0270d458847c7",
+                       "candidateSHA256": "ecad2c3eed9c4bd168e4dedadb83057078d1f9028caa5e5683dc94f0c86c8cc0",
+                       "candidateGitBlob": "09b127029f9ddc174f7c25fe85fc5bdfab20766f",
+                       "gitBlob": "c3b32b8ed0cd782caeb2b76635d0270d458847c7",
+                       "provenance": "Native Codex ImageGen call exec-c984317e-edc0-427b-be60-83404244ff91; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TER-06-natural-farmland-soil-imagegen.png; game-assets/candidates/environments/psl02/production-masters/derived/TER-05-packed-yard-earth-seamless-v1.png",
+                       "generationPrompt": "Square seamless full-bleed tilled dry farmland soil, medium warm umber earth, soft repeated short parallel hoe furrows with small clods and gentle painterly shading; distinct from unworked earth; no seeds, crops, grass, water, mud gloss, stones, footprints, tools, objects, shadows or text.",
+                       "consumer": "Existing public/game/assets/tiles/farm-kit/kebun/petak-kering.svg (20x20) is the active dry plot material selected in src/lib/game/modular-outdoor.ts; it remains untouched. HD candidate isolated, not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 cultivated plot before sowing; exact integration not verified",
+                           "surface": "repeatable full-bleed tilled soil material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: derivative opposing edges match exactly",
+                           "visualReview": "PASS as isolated hoed soil master candidate",
+                           "consumer": "EXISTING_LOW_RESOLUTION_SVG_RETAINED",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

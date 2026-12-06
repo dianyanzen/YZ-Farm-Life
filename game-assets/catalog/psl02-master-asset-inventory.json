@@ -355,10 +355,37 @@
       "name": "Tanah dicangkul",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-07-hoed-farmland-soil-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-07-hoed-farmland-soil-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "public/game/assets/tiles/farm-kit/kebun/petak-kering.svg",
+        "src/lib/game/modular-outdoor.ts"
+      ],
+      "sourceSHA256": "042566c364f5b969d94483efa63294e71649ca88efa09d5af5080e519c2f2297",
+      "candidateSHA256": "ecad2c3eed9c4bd168e4dedadb83057078d1f9028caa5e5683dc94f0c86c8cc0",
+      "existingSourceSHA256": "71e4ca6d1cf796b0c8e2a57048ec545b6680cdd96f500e2cc52acd8ef8eced8f",
+      "provenance": "Native Codex ImageGen exec-c984317e-edc0-427b-be60-83404244ff91; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06. Existing 20x20 SVG preserved.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: distinct parallel hoe furrows and small soil clods; no crop or water; 20x20 SVG placeholder retained",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-08",
