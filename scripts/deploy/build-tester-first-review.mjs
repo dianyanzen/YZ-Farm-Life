@@ -132,6 +132,154 @@ function productionClient(){
  return {load,paintFaucet,paintAttachments,loaded,errors,drawn,get lastFaucet(){return lastFaucet}};
 }
 
+function standaloneAdapter(model,mapped,core){
+ const byHD=new Map(mapped.map(p=>[p.x+','+p.y,p])),byCanonical=new Map(mapped.map(p=>[p.legacyX+','+p.legacyY,p]));
+ if(byHD.size!==48||byCanonical.size!==48)throw Error('Invalid farm identity map');
+ const project=(view,game)=>{
+  const plots={};for(const p of game.plots){const cell=byCanonical.get(p.x+','+p.y);if(!cell)throw Error('Unknown canonical plot');plots[cell.x+','+cell.y]={stage:p.stage,wet:p.watered,yields:p.harvests??0}}
+  return {...view,game,day:game.day,seeds:game.seeds,harvest:game.harvested,irrigation:!!game.irrigationOpen,plots};
+ };
+ const initial=()=>project(core.initial(),model.newGame());
+ function move(view,dir){
+  const next=core.move(view,dir);if(next.x===view.x&&next.y===view.y)return next;
+  // Same four successful outdoor tile steps per minute as Legacy movePlayer.
+  const g=view.game,steps=(g.walkingSteps??0)+1;
+  return project(next,{...g,walkingSteps:steps%4,minutes:Math.min(1320,g.minutes+Math.floor(steps/4))});
+ }
+ function equip(view,tool){
+  const g=view.game,n=tool==='hand'?{...g,equippedTool:null}:model.equipFarmTool(g,tool);
+  return project(view,n);
+ }
+ function interact(view,x,y,kind){
+  if(Math.abs(view.x-x)+Math.abs(view.y-y)!==1)return {view,message:'Dekati objek terlebih dahulu.'};
+  const g=view.game;
+  if(kind==='faucet'){
+   const f=core.D.objects.find(o=>o[0]==='faucet');
+   if(!f||x!==f[2]||y!==f[3])return {view,message:'Dekati keran terlebih dahulu.'};
+   const r=model.irrigateGarden({...g,player:{x:1,y:8,dir:'right'}});
+   return {view:project(view,{...r.state,player:g.player}),message:r.message};
+  }
+  if(kind==='Bibit'){
+   const n=core.D.objects.find(o=>o[0]==='nursery');
+   if(!n||x!==n[2]||y!==n[3])return {view,message:'Dekati meja semai.'};
+   return {view:project(view,{...g,nurseryChecked:true}),message:'Meja semai diperiksa. Bibit tersedia: '+g.seeds+'.'};
+  }
+  if(kind!=='farm')return {view,message:'Interaksi belum tersedia: '+kind};
+  const cell=byHD.get(x+','+y);if(!cell||!core.farm(x,y))return {view,message:'Bukan petak kebun.'};
+  const p=g.plots.find(p=>p.x===cell.legacyX&&p.y===cell.legacyY);
+  let tool;
+  // Legacy selects hand actions automatically without requiring a different equipped tool.
+  if(p?.stage===3)tool='harvest';else if(p?.stage===-1)tool='seed';
+  else if(p?.watered)return {view,message:'Sudah disiram · Tunggu hari berikutnya'};
+  else if(p&&p.stage>=0&&g.equippedTool==='water')tool='water';
+  else if(!p&&g.equippedTool==='hoe')tool='hoe';
+  else return {view,message:p?'Perlu Gembor Penyiram':'Perlu Cangkul'};
+  const r=model.applyFarmTool({...g,player:{x:cell.legacyX-1,y:cell.legacyY,dir:'right'}},tool);
+  return {view:project(view,{...r.state,player:g.player}),message:r.message};
+ }
+ function qaDay(view){
+  // QA only: do not invent a playable bed/room or expose this as normal sleep.
+  const g=view.game,n=model.nextDay({...g,location:'home',player:{x:9,y:8,dir:'up'}});
+  if(n.day!==g.day+1)throw Error('Legacy bed fixture no longer valid');
+  return project(view,{...n,location:g.location,player:g.player});
+ }
+ const weather=view=>model.weatherForDay(view.game.day);
+ const money=view=>model.formatGameRupiah(view.game.coins);
+ const overview=view=>model.farmOverview(view.game);
+ const level=view=>model.playerLevel(view.game);
+ return {initial,move,equip,interact,qaDay,weather,money,overview,level};
+}
+function compileLegacyModel(ts,modelSource,cast,rooms){
+ // Only repository-public fictional cast and room geometry are allowed dependencies.
+ // No private residents, game client, auth, DB, network or actual player records.
+ const js=ts.transpileModule(modelSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true},reportDiagnostics:true});
+ if(js.diagnostics?.some(d=>d.category===ts.DiagnosticCategory.Error))throw Error('Legacy model transpilation failed');
+ const json=JSON.stringify({'../../../game-assets/catalog/cast.json':cast,'./yanzen-room-layout.json':rooms});
+ return 'const legacyModel=(()=>{const exports={};const data='+json+';const require=id=>{if(!Object.hasOwn(data,id))throw Error("Unexpected model dependency");return data[id]};\n'+js.outputText+'\nreturn Object.freeze({newGame:exports.newGame,equipFarmTool:exports.equipFarmTool,applyFarmTool:exports.applyFarmTool,irrigateGarden:exports.irrigateGarden,nextDay:exports.nextDay,weatherForDay:exports.weatherForDay,formatGameRupiah:exports.formatGameRupiah,farmOverview:exports.farmOverview,playerLevel:exports.playerLevel});})();\n';
+}
+function transformStandalone(html,modelCode,mapped){
+ const replace=(from,to)=>{if(html.split(from).length!==2)throw Error('Standalone source marker changed: '+from);html=html.replace(from,to)};
+ const code=modelCode+'\n'+standaloneAdapter.toString()+'\nconst life=standaloneAdapter(legacyModel,'+JSON.stringify(mapped)+',core);\n';
+ replace('const $=id=>document.getElementById(id)',code.replace(/<\/script/gi,'<\\/script')+'const $=id=>document.getElementById(id)');
+ replace('let s=core.initial(),imgs=', 'let s=life.initial(),imgs=');
+ replace('s=core.initial();pos=', 's=life.initial();$("tool").value=s.game.equippedTool??"hand";syncTools();pos=');
+ replace('s=core.nextDay(s);status("Hari berikutnya")','s=life.qaDay(s);status("Hari berikutnya (fixture QA)")');
+ if(html.split('s=core.move(s,d)').length!==3)throw Error('Movement consumers changed');
+ html=html.replaceAll('s=core.move(s,d)','s=life.move(s,d)');
+ const start=html.indexOf(' if(kind==="faucet"){s=core.action(s,"irrigation")'),end=html.indexOf('\n function target(',start);
+ if(start<0||end<0)throw Error('Action source changed');
+ html=html.slice(0,start)+' const result=life.interact(s,x,y,kind);s=result.view;status(result.message)}'+html.slice(end);
+ replace('function syncTools(){for(const b of toolButtons)b.setAttribute("aria-pressed",String(b.dataset.tool===$("tool").value))}', 'function syncTools(){s=life.equip(s,$("tool").value);$("tool").value=s.game.equippedTool??"hand";for(const b of toolButtons){b.disabled=b.dataset.tool!=="hand"&&!s.game.carriedTools.includes(b.dataset.tool);b.setAttribute("aria-pressed",String(b.dataset.tool===$("tool").value))}}');
+ // Dedicated status row before the canvas, and menu access alongside the tool buttons.
+ const h0=html.indexOf('<div id="psl-hud">'),h1=html.indexOf('<div id="mobile-controls"',h0);
+ if(h0<0||h1<0)throw Error('HUD source changed');
+ html=html.slice(0,h0)+html.slice(h1);
+ replace('<canvas hidden id="world"', '<div id="psl-status-strip" aria-label="Status permainan"><span>Hari <b id="psl-day">1</b> · <b id="psl-clock">06:20</b> · <span id="psl-weather">cerah</span></span><span id="psl-money">Rp28.000</span><span>Lab</span></div><canvas hidden id="world"');
+ replace('<button type="button" data-tool="water" aria-pressed="false">Gembor</button>', '<button type="button" data-tool="water" aria-pressed="false">Gembor</button><button type="button" id="game-menu-button" aria-label="Menu permainan" aria-haspopup="dialog">Menu</button>');
+ replace('<p id="interaction" role="status">','<span id="psl-stock">Bibit <b id="psl-seeds">12</b> · Panen <b id="psl-harvest">0</b></span><p id="interaction" role="status">');
+ replace('Hari berikutnya (dummy)','Hari berikutnya (fixture QA)');
+ replace('<p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p>','<section aria-label="Ringkasan kebun"><p id="standalone-summary"></p><p>Peralatan dibawa: <span id="standalone-tools"></span></p><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini. Tidur di rumah, penyimpanan alat, penjualan dan pembelian belum tersedia.</p></section>');
+ const j=html.indexOf('const refreshPslHud = (() => {'),k=html.indexOf(' async function v3Fetch(',j);
+ if(j<0||k<0)throw Error('HUD refresh source changed');
+ html=html.slice(0,j)+`function refreshPslHud(){
+  const g=s.game,values={ "psl-day":s.day,"psl-clock":String(Math.floor(g.minutes/60)).padStart(2,"0")+":"+String(g.minutes%60).padStart(2,"0"),"psl-weather":life.weather(s),"psl-money":life.money(s),"psl-seeds":s.seeds,"psl-harvest":s.harvest};
+  if(gameMenu.open){values["standalone-summary"]="Level "+life.level(s)+" · XP "+g.stats.xp+" · Aktivitas "+g.stats.actions+" · "+life.overview(s).next;values["standalone-tools"]=g.carriedTools.map(t=>t==="hoe"?"Cangkul":t==="water"?"Gembor":t).join(", ");}
+  for(const [id,value] of Object.entries(values)){const el=$(id),v=String(value);if(el.textContent!==v)el.textContent=v}
+ }\n`+html.slice(k);
+ const css=`
+ /* Owner-approved clean Legacy-inspired HUD. All persistent controls are outside the world. */
+ #psl-status-strip{display:flex;flex:0 0 auto;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;padding:5px 8px;background:#263d2c;color:#fff1cf;font:600 12px/1.35 system-ui,sans-serif;box-sizing:border-box}
+ .hud-ready #mobile-controls{display:flex;position:static;transform:none;left:auto;right:auto;bottom:auto;flex:none;flex-direction:column;gap:4px;padding:4px 8px;background:#34291c;border:0;border-radius:0;pointer-events:auto}
+ .hud-ready #hotbar{position:static;transform:none;display:flex;justify-content:center;flex-wrap:wrap;gap:4px;background:none;border:0;padding:0;pointer-events:auto}
+ .hud-ready #hotbar button,#game-menu-button{position:static;inset:auto;min-height:44px;min-width:44px;margin:0;padding:5px 9px;touch-action:manipulation}
+ .hud-ready #psl-controls{position:static;transform:none;max-width:none;pointer-events:auto;border-radius:0;background:#34291c;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 10px}
+ #psl-stock{white-space:nowrap;font-size:12px}
+ .hud-ready #action-row{display:flex;align-items:center;justify-content:space-between;pointer-events:auto}
+ @media (hover:hover) and (pointer:fine) and (min-width:601px){.hud-ready #action-row{display:none}}
+ @media (orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (max-width:600px){
+ .hud-ready #mobile-controls{flex-direction:row;justify-content:space-between;align-items:center}
+ .hud-ready #hotbar{flex:1 1 auto}
+ .hud-ready #action-row{flex:0 0 auto;gap:8px}
+ .hud-ready #stick{width:72px;height:72px}
+ .hud-ready #mobile-controls #action-button{width:52px;height:52px}
+ .hud-ready #mobile-controls #run-button{width:44px;height:44px}
+ }
+ `;
+ replace('</style>',css+'</style>');
+ // Subtle ambient light only; rain watering is the actual Legacy model behavior.
+ replace('livingInsects();\n if($("grid").checked)', 'livingInsects();if(!$("blueprint-only").checked){const m=s.game.minutes,w=life.weather(s);let tint=m>=1140?"#182a5550":m>=1020?"#9a603020":w==="hujan"?"#29496b18":w==="berawan"?"#42546b0d":null;if(tint){ctx.fillStyle=tint;ctx.fillRect(camera.x,camera.y,camera.w,camera.h)}}\n if($("grid").checked)');
+ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];if(scripts.length!==1)throw Error('Unexpected script count');new Function(scripts[0][1]);return html;
+}
+function standaloneChecks(model,mapped,core){
+ const life=standaloneAdapter(model,mapped,core);let n=0;const check=(v,label)=>{if(!v)throw Error(label);n++};
+ let s=life.initial();check(s.day===1&&s.seeds===12&&s.game.minutes===380&&s.game.coins===280,'initial Legacy defaults');
+ for(const p of mapped){
+  let a={...life.initial(),x:p.x-1,y:p.y,dir:'right'};
+  a=life.interact(a,p.x,p.y,'farm').view;
+  check(a.game.plots.length===1&&a.game.plots[0].x===p.legacyX&&a.game.plots[0].y===p.legacyY,'48 canonical hoe slots');
+  a=life.interact(a,p.x,p.y,'farm').view;check(a.seeds===11&&a.plots[p.x+','+p.y].stage===0,'48 canonical plant slots');
+  a=life.equip(a,'water');a=life.interact(a,p.x,p.y,'farm').view;check(a.game.plots[0].watered,'48 canonical water slots');
+ }
+ let p=mapped[0];s={...s,x:p.x-1,y:p.y};s=life.equip(s,'hand');check(life.interact(s,p.x,p.y,'farm').view===s,'hand cannot till');
+ s=life.equip(s,'hoe');s=life.interact(s,p.x,p.y,'farm').view;s=life.interact(s,p.x,p.y,'farm').view;
+ check(s.game.minutes===386&&s.game.stats.xp===10,'Legacy action clock and XP');
+ s=life.equip(s,'water');s=life.interact(s,p.x,p.y,'farm').view;
+ let wet=s;check(life.interact(wet,p.x,p.y,'farm').view===wet,'repeat water no extra cost');
+ for(let i=0;i<3;i++){s=life.qaDay(s);if(i<2)s=life.interact(s,p.x,p.y,'farm').view}
+ check(s.plots[p.x+','+p.y].stage===3,'Legacy next-day growth');s=life.interact(s,p.x,p.y,'farm').view;
+ check(s.harvest===1&&s.game.coins===280&&s.game.plots[0].harvests===1,'harvest not a sale');
+ check(s.day===4&&s.game.minutes===383,'day reset plus harvest time');
+ let f=core.D.objects.find(o=>o[0]==='faucet');let a={...s,x:f[2]-1,y:f[3]};a=life.interact(a,f[2],f[3],'faucet').view;check(a.irrigation&&a.game.plots[0].watered,'irrigation supplies planted crop');
+ a=life.interact(a,f[2],f[3],'faucet').view;check(!a.irrigation&&a.game.plots[0].watered,'closing preserves watering');
+ a=life.qaDay(a);check(a.day===5&&life.weather(a)==='hujan'&&a.game.plots[0].watered,'rain day supplies crop');
+ let b=life.initial(),steps=core.route(b,[[b.x+1,b.y]]);check(steps?.length>0,'clock route fixture');const start=b.game.minutes;
+ for(let i=0;i<4;i++){const d=i%2? 'left':'right';b=life.move(b,d)}check(b.game.minutes===start+1,'four successful steps one minute');
+ let blocked={...b,x:1,y:1};check(life.move(blocked,'left').game.minutes===blocked.game.minutes,'blocked move no time');
+ check(life.interact(s,p.x+5,p.y,'farm').view===s,'reject remote action');
+ check(life.initial().game.plots.length===0,'isolated reset');
+ return n;
+}
+
 mkdirSync(source);
 try{
  run('git',['init','-q']);run('git',['remote','add','origin','https://github.com/dianyanzen/YZ-Farm-Life.git']);
@@ -144,6 +292,9 @@ try{
  run(process.execPath,['tests/game-farm-projection.mjs']);
  run(process.execPath,['--test','scripts/migration/psl02-farm-projection.test.mjs']);
  const {farmRenderCells,resolveFarmTile}=await import('file://'+join(source,'src/lib/game/farm-projection.mjs'));
+ const modelSource=readFileSync(join(source,'src/lib/game/model.ts'),'utf8'),cast=JSON.parse(readFileSync(join(source,'game-assets/catalog/cast.json'),'utf8')),rooms=JSON.parse(readFileSync(join(source,'src/lib/game/yanzen-room-layout.json'),'utf8'));
+ const modelCode=compileLegacyModel(require('typescript'),modelSource,cast,rooms);
+ const legacyModel=new Function(modelCode+';return legacyModel')();
  const mapped=farmRenderCells([],'hd').map(p=>({id:p.index+1,x:p.x,y:p.y,legacyX:p.canonicalX,legacyY:p.canonicalY}));
  assert.equal(mapped.length,48);for(const p of mapped)assert.deepEqual(resolveFarmTile('field','hd',p),{x:p.legacyX,y:p.legacyY});
  run('git',['checkout','--detach',base]);
@@ -183,9 +334,11 @@ try{
  assert.equal(bindings.length,bindingSpecs.length);assert.equal(new Set(bindings.map(b=>b.sha256)).size,bindings.length);
  const pair=bindings.filter(b=>b.state);assert.equal(pair.length,2);assert.equal(pair[0].width,pair[1].width);assert.equal(pair[0].height,pair[1].height);
  const playable=join(release,'lab/psl02/index.html');
- const baseline=readFileSync(playable,'utf8'),integrated=transformProductionBindings(baseline,bindings);
+ const baseline=readFileSync(playable,'utf8'),integrated=transformStandalone(transformProductionBindings(baseline,bindings),modelCode,mapped);
  const coreBlock=t=>t.slice(t.indexOf('const core='),t.indexOf('})();const manifest=')+4);
- assert.equal(coreBlock(integrated),coreBlock(baseline));writeFileSync(playable,integrated);
+ assert.equal(coreBlock(integrated),coreBlock(baseline));
+ const coreForTests=new Function(coreBlock(integrated)+';return core')();const standaloneAssertions=standaloneChecks(legacyModel,mapped,coreForTests);assert.ok(standaloneAssertions>=155);console.log('STANDALONE_LEGACY_MODEL_PASS '+standaloneAssertions);
+ writeFileSync(playable,integrated);
  const cards=rows.map(r=>'<article><img loading="lazy" src="masters/'+esc(r.file)+'" alt="'+esc(r.name)+'"><h2>'+esc(r.id)+' · '+esc(r.name)+'</h2><p>'+esc(r.owner)+' · '+r.sourceWidth+' × '+r.sourceHeight+'</p></article>').join('');
  const points=mapped.map(p=>'<div class="cell" style="grid-column:'+(p.x+1)+';grid-row:'+(p.y+1)+'" title="Legacy '+p.legacyX+','+p.legacyY+'">'+p.id+'</div>').join('');
  const html='<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PSL-02 — Review aset terbaru</title><style>body{font:15px system-ui;margin:0;padding:16px;background:#233229;color:#f9efd7}main{max-width:1200px;margin:auto}a{color:#ffe4a4}p{line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}article{padding:9px;background:#354b3a;border-radius:10px;overflow-wrap:anywhere}img{width:100%;aspect-ratio:1;object-fit:contain;background:#6d945e;border-radius:6px}h2{font-size:14px;margin:8px 0}article p{font-size:12px;margin:4px 0}.map{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(16,20px);max-width:440px;gap:2px}.cell{display:grid;place-items:center;background:#876849;color:white;border-radius:2px;font-size:11px}</style><main><h1>Review aset PSL-02</h1><p><a href="/lab/psl02/">Mainkan lab PSL-02</a> · <a href="/lab/psl02-review/">Bukti visual</a> · <a href="/lab/psl02-review/masters.json">Manifest QA</a></p><p>136 kandidat artwork terbaru. '+bindings.length+' file kandidat terhubung ke lab (dua state keran dan detail bangunan/meja/kandang); skala, penempatan dan persetujuan visual masih diperlukan. Penyangga keran bersifat dummy.</p><p>Artwork: '+art.slice(0,12)+' · Engineering: '+engineering.slice(0,12)+'</p><div class="cards">'+cards+'</div><h2>48 identitas petak legacy → HD</h2><p>Pemetaan dari modul runtime yang sama; ini bukan aktivasi navigasi atau save HD.</p><div class="map">'+points+'</div></main></html>';
@@ -225,6 +378,22 @@ try{
    assert.equal(await page.evaluate(()=>production.loaded.size),bindings.length);
    await page.waitForFunction(n=>production.drawn.size===n&&production.lastFaucet==='WAT-14-CLOSED',bindings.length-1);
    assert.equal(await page.evaluate(()=>core.selfTest()),69);
+   assert.equal(await page.locator('#psl-map,#psl-hud,.psl-farm-card').count(),0);
+   assert.equal(await page.locator('#hotbar #game-menu-button').count(),1);
+   assert.equal(await page.evaluate(()=>{const c=document.getElementById('world').getBoundingClientRect(),a=document.getElementById('psl-status-strip').getBoundingClientRect(),b=document.getElementById('mobile-controls').getBoundingClientRect();return a.bottom<=c.top+1&&b.top>=c.bottom-1}),true);
+   await page.locator('#game-menu-button').click();assert.equal(await page.locator('#game-menu').evaluate(e=>e.open),true);
+   await page.locator('#resume-game').click();assert.equal(await page.locator('#game-menu').evaluate(e=>e.open),false);
+   // Drive actual lab action dispatch against a canonical plot; no production account/save.
+   await page.evaluate(()=>{s={...life.initial(),x:2,y:7,dir:'front'};pos={x:s.x,y:s.y};$("tool").value="hoe";syncTools();act(2,8,"farm");act(2,8,"farm");$("tool").value="water";syncTools();act(2,8,"farm")});
+   assert.equal(await page.evaluate(()=>s.game.plots[0].x===3&&s.game.plots[0].y===8&&s.game.plots[0].watered&&s.seeds===11&&s.game.minutes===389),true);
+   await page.screenshot({path:join(release,'lab/psl02-review/standalone-farm-'+device+'.png')});
+   await page.evaluate(()=>{s=life.initial();pos={x:s.x,y:s.y};$("tool").value="hoe";syncTools();follow(true)});
+   if(device==='mobile'){
+    await page.setViewportSize({width:844,height:390});
+    await page.waitForFunction(()=>{const c=$("world").getBoundingClientRect(),a=$("psl-status-strip").getBoundingClientRect(),b=$("mobile-controls").getBoundingClientRect();return a.bottom<=c.top+1&&b.top>=c.bottom-1&&c.height>100});
+    await page.screenshot({path:join(release,'lab/psl02-review/standalone-landscape.png')});
+    await page.setViewportSize(viewport);
+   }
    // Actual existing target/approach/action path, not a forced state assignment.
    await page.evaluate(()=>{const o=core.D.objects.find(o=>o[0]==='faucet');target(o[2],o[3])});
    await page.waitForFunction(()=>s.irrigation&&production.lastFaucet==='WAT-14-OPEN',null,{timeout:30000});
@@ -244,7 +413,7 @@ try{
    await page.waitForFunction(()=>s.x===core.D.targets.warung[0]&&s.y===core.D.targets.warung[1]&&pos.x===s.x&&pos.y===s.y,null,{timeout:30000});
    await page.screenshot({path:join(release,'lab/psl02-review/production-east-'+device+'.png')});
    assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
-   results.push({device,decoded,productionBindings:bindings.length,faucetToggle:'PASS',fallbackToggle:'PASS',eastRoute:'PASS',status:'PASS',externalRequests:0,pageErrors:0});
+   results.push({device,decoded,productionBindings:bindings.length,faucetToggle:'PASS',fallbackToggle:'PASS',eastRoute:'PASS',standaloneLegacy:'PASS',cleanHud:'PASS',status:'PASS',externalRequests:0,pageErrors:0});
    await page.close();
   }
   const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[],outbound=[];
@@ -262,8 +431,8 @@ try{
    results.push({device:'desktop-missing-assets-fixture',missing:2,gameplay:'PASS',baselineFaucet:'PASS',status:'PASS'});
   }finally{await page.close()}
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
- const report={status:'SCOPED_REVIEW_PASS',base,engineering,art,assets:rows.length,results,rows,plotMapping:mapped,productionBindings:bindings,visualApproval:'PENDING',runtimeAdmission:'NOT_GRANTED',officialRelease:'NOT_GRANTED'};
+ const report={status:'SCOPED_REVIEW_PASS',base,engineering,art,assets:rows.length,standaloneAssertions,results,rows,plotMapping:mapped,productionBindings:bindings,visualApproval:'PENDING',runtimeAdmission:'NOT_GRANTED',officialRelease:'NOT_GRANTED'};
  writeFileSync(join(release,'lab/psl02-review/masters.json'),JSON.stringify(report,null,2));
  const out=join(tools,'dist');assert.ok(!existsSync(out));cpSync(release,out,{recursive:true});
- console.log('TESTER_REVIEW_BUILD_PASS '+JSON.stringify({base,engineering,art,assets:rows.length,results,visualApproval:'PENDING'}));
+ console.log('TESTER_REVIEW_BUILD_PASS '+JSON.stringify({base,engineering,art,assets:rows.length,standaloneAssertions,results,visualApproval:'PENDING'}));
 }finally{rmSync(root,{recursive:true,force:true})}
