@@ -11741,6 +11741,66 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-233",
+                     "workOrderNumber": 233,
+                     "ownerId": "yanzen-shed-interior-floor",
+                     "name": "Lantai interior gudang Yanzen",
+                     "sourceFile": "masters/INT-233-shed-floor-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-complete-honey-brown-teak-plank-floor-panel",
+                     "canvasSize": [
+                       1536,
+                       1024
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       413,
+                       211,
+                       1121,
+                       840
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "95516859abc4cbac85977c4e8f59817552ab812de914c50fa04a4b44bfdcef0d",
+                     "gitBlob": "e586339ab4478ba21fa69c304fd3ee212ca52880",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-floor.png",
+                     "existingRuntimeSHA256": "3ff70f412aed960fc12d795c9eabfea6f23fb96c2568ad308b88fb5955126af2",
+                     "provenance": "Native Codex ImageGen call exec-1b666db0-687d-48d9-9be8-4e3705640089; generated 2026-12-06; runtime shed floor PNG/SVG used as footprint and wood style references; no HD master found",
+                     "styleReference": "public/game/assets/locations/yanzen/v7/shed-floor.png",
+                     "generationPrompt": "Create one complete non-repeating floor panel for work-order item 233, interior floor of Yanzen small tool shed. Warm aged honey-brown teak planks, fixed 25-degree orthographic top-down view, clean simple rectangular silhouette, subtle beveled plank edges and restrained grain, cozy hand-painted 2.5D YFL style. Transparent background outside the floor plane. One complete surface, not seamless tile. No walls, furniture, tools, people, text, watermark or scene.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen shed interior floor; existing shed-floor surface",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Current runtime image is a 480x320 RGBA plane; image-to-world mapping and alpha footprint require layout validation."
+                     },
+                     "consumer": "Yanzen shed floor HD candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         413,
+                         211,
+                         1121,
+                         840
+                       ],
+                       "boundaryCheck": "PASS: complete floor panel clears canvas edges",
+                       "visualReview": "PASS: single plank floor panel on neutral green",
+                       "atomicity": "PASS: floor surface only; no furniture or room components",
+                       "tiling": "NOT_APPLICABLE: intentionally a complete single panel, not seamless",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

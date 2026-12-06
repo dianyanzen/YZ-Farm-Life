@@ -493,6 +493,26 @@
       "provenance": "Native Codex ImageGen call exec-1c65d31e-0432-4ef9-90c8-6394942e52d8; generated 2026-12-06; no interior door source or layout anchor found",
       "qa": "1024x1536 RGBA; alpha-32 bounds [173,106,852,1427]; one door assembly with frame; visual review PASS.",
       "auditNotes": "Candidate master only; existing runtime layout has no interior door key. Direction, opening size, access/collision role and placement remain unresolved; no runtime changes."
+    },
+    {
+      "workOrderNumber": 233,
+      "assetId": "INT-233",
+      "name": "Lantai interior gudang Yanzen",
+      "location": "PSL-02 / Yanzen shed interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/shed-floor.png",
+      "existingRuntimeSHA256": "3ff70f412aed960fc12d795c9eabfea6f23fb96c2568ad308b88fb5955126af2",
+      "existingRuntimeCanvasSize": [
+        480,
+        320
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-233-shed-floor-imagegen.png",
+      "candidateSHA256": "95516859abc4cbac85977c4e8f59817552ab812de914c50fa04a4b44bfdcef0d",
+      "provenance": "Native Codex ImageGen call exec-1b666db0-687d-48d9-9be8-4e3705640089; generated 2026-12-06; no HD floor master found",
+      "qa": "1536x1024 RGBA; alpha-32 bounds [413,211,1121,840]; one complete plank panel, intentionally non-seamless.",
+      "auditNotes": "Existing v7 runtime floor PNG (480x320) and SVG remain unchanged. Candidate requires world-map fit and transparent-edge/coverage validation before any integration."
     }
   ]
 }
