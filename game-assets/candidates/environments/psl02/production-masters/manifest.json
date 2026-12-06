@@ -9420,6 +9420,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-02",
+                       "ownerId": "inggit-warung-open-front-facade",
+                       "name": "Fasad warung Inggit",
+                       "sourceFile": "masters/WRG-02-warung-open-front-facade-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-woven-bamboo-warung-facade-with-broad-service-opening",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           87,
+                           47,
+                           1451,
+                           982
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "40f6a363850d98c64edeb5f061842ba583f96619e9a58634b8521734c7f64333",
+                       "gitBlob": "c62266312a371e76612e9b6f097677e52338d151",
+                       "provenance": "Native Codex ImageGen built-in call exec-7fcb22cd-817e-4c4a-997f-ef554ec8d2cf; generated 2026-12-06 with transparent background, referenced HOM-02 for woven-bamboo and timber style only. Existing warung.png is a tiny legacy whole-building sprite, not repurposed. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-02-bamboo-house-facade-imagegen.png",
+                       "generationPrompt": "Create one standalone front facade master for Inggit's modest Sundanese village warung, visually distinct from the Yanzen home facade in the reference but matching the same high-quality woven bamboo and dark teak hand-painted pixel-inspired YFL art style and 25-degree orthographic perspective. Show an open-front roadside food stall facade: sturdy bamboo-weave wall panels, structural timber posts and lintel, one broad unobstructed service opening across the front, low half-wall sections at the sides, and a simple raised sill frame. This is facade only, with no roof, no awning, no signboard, no text, no counter or shelves, no lantern, no food/display props, no door, no person, no ground, no cast shadow, no glow. Complete clean silhouette on transparent canvas with margins; structurally plausible, warm Sundanese rural identity. Genuine transparent background; no checkerboard, collage, border or watermark.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Standalone Inggit warung front facade; fit with WRG-01 roof and interaction openings uncalibrated",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Wall baseline and service sill anchor not calibrated",
+                           "zDepth": null
+                       },
+                       "consumer": "HD open-front facade candidate only; WRG-01 roof, WRG-04 counter, WRG-03 sign and other props remain separate. Not integrated into runtime.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               87,
+                               47,
+                               1451,
+                               982
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one facade with a broad open service aperture; roof/counter assembly fit pending",
+                           "runtimeScale": "NOT_RUN",
+                           "assemblyFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

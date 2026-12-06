@@ -3566,10 +3566,16 @@
       "name": "Fasad warung",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-02-warung-open-front-facade-imagegen.png"
+      ],
+      "sourceSHA256": "40f6a363850d98c64edeb5f061842ba583f96619e9a58634b8521734c7f64333",
+      "provenance": "Native Codex ImageGen call exec-7fcb22cd-817e-4c4a-997f-ef554ec8d2cf",
+      "auditNotes": "Existing aset/properti/warung.png is a tiny legacy whole-building sprite, not an independent HD woven-bamboo facade; separate roof, signboard, service counter and canopy owners retained."
     },
     {
       "id": "WRG-03",
