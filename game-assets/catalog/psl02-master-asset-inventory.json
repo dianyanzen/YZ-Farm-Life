@@ -3996,11 +3996,17 @@
       "category": "Poultry and compost",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-07-translucent-chicken-waterer.png"
+      ],
+      "sourceSHA256": "96e2b3cdff0392faa0cd3c2bd0f0c758b6223c936df2279965fbff99a5d69532",
+      "provenance": "Native Codex ImageGen call exec-72c02b5e-4fce-44f5-b25d-6e76ef9050ae; generated 2026-12-06",
+      "auditNotes": "Existing individual poultry waterer master verified against manifest SHA-256 and Git blob; clean-water fill, coop fit and access remain unvalidated. Distinct from LST-06 feed trough."
     },
     {
       "id": "LST-08",
