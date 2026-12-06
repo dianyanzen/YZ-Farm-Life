@@ -1509,11 +1509,35 @@
       "category": "Water and irrigation",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-07-large-river-boulder.png"
+      ],
+      "sourceSHA256": "d42b044474d3a7ee36888fb375e534d39ccb91d8af9afe86ed8177bc32d1981f",
+      "provenance": "Native Codex ImageGen call exec-3de41889-b9f0-4214-9bee-1e0aad6d5528; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          57,
+          216,
+          1215,
+          1059
+        ],
+        "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+        "visualReview": "PASS as distinct single boulder, not a pile",
+        "displayScale": "NOT_RUN",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-08",
