@@ -3790,6 +3790,26 @@
       "qa": "RGBA true alpha; bounds threshold8 [203, 225, 1331, 846]; corner alpha all zero; single table visually reviewed.",
       "auditNotes": "Legacy source sprite is 29x24. WRG-11 is another owner and was not reused.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 401,
+      "assetId": "PSL02-WO-401",
+      "ownerId": "Tree-01",
+      "name": "Pohon owner Tree-01",
+      "location": "PSL-02 tree owner Tree-01",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-401-tree-owner-01-imagegen.png",
+      "candidateSHA256": "681503ab45906a2f9c2b66d882068520d0cecd6df4faecf43b5128ebb41c0628",
+      "gitBlob": "55c5b09cc505f7b2303822445e7b962cfc6d97b7",
+      "canvasSize": [
+          1312,
+          1199
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen call exec-c24dc3d0-eb64-4221-937e-4274091898e3; generated 2026-12-07; no matching Tree-01 candidate source found; copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold8 bounds [17, 11, 1295, 1184]; corners all 0; one tree visually reviewed.",
+      "auditNotes": "No matching Tree-01 master was found. Species/owner visual mapping remains pending; no other owner file reused.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

@@ -13627,6 +13627,55 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-401",
+                       "workOrderNumber": 401,
+                       "ownerId": "Tree-01",
+                       "name": "Pohon owner Tree-01",
+                       "sourceFile": "masters/PSL02-WO-401-tree-owner-01-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "independent tropical village shade tree, broad asymmetrical deep-green canopy, branching brown trunk and visible roots",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "681503ab45906a2f9c2b66d882068520d0cecd6df4faecf43b5128ebb41c0628",
+                       "gitBlob": "55c5b09cc505f7b2303822445e7b962cfc6d97b7",
+                       "provenance": "Native Codex ImageGen call exec-c24dc3d0-eb64-4221-937e-4274091898e3; generated 2026-12-07; no matching Tree-01 candidate source found; copied byte-for-byte.",
+                       "generationPrompt": "Original owner-specific Tree-01 HD environment master: graceful tropical Indonesian village shade tree, gently branching brown trunk, broad asymmetrical deep-green canopy and visible base roots, premium hand-painted 3D chibi art, fixed 25-degree orthographic three-quarter camera, isolated transparent RGBA. Do not reuse another owner?s tree file.",
+                       "consumer": "Owner Tree-01 PSL-02 candidate only; species identity, runtime integration and owner visual approval pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 owner Tree-01 instance",
+                           "displaySizeWorldPx": null,
+                           "depth": "ENVIRONMENT_PROP",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Owner record gives Tree-01 but not a species or final placement contract."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               17,
+                               11,
+                               1295,
+                               1184
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "singleIndependentTree": "PASS",
+                           "visualReview": "PASS as a standalone tropical shade tree candidate",
+                           "runtimeScale": "NOT_RUN",
+                           "speciesApproval": "PENDING",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
