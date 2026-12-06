@@ -3048,6 +3048,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WRG-19",
+                       "ownerId":  "inggit-warung-add-on-awning",
+                       "name":  "Kanopi tambahan",
+                       "sourceFile":  "masters/WRG-19-woven-bamboo-warung-awning.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-sloped-woven-bamboo-thatch-awning-with-brackets",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             61,
+                                                             98,
+                                                             1488,
+                                                             904
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "257552e879f66dbfc80c826c1782f372af7613cad27d80479ba7812199e44d10",
+                       "gitBlob":  "7608a74ec6d7293c415944dfec092a5721f44994",
+                       "provenance":  "Native Codex ImageGen call exec-0b5e25f6-a3e2-44a9-ad49-57a11df9997d; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate WRG-19: small add-on bamboo awning canopy for Inggit village warung in PSL-02, modular extension to existing stall. Warm hand-painted 3D chibi Indonesian rural architecture art, fixed 25-degree orthographic three-quarter view. One gently sloped woven bamboo and palm-thatch shade roof with dark teak edge beams and two simple support brackets; no walls, posts down to ground or building attached. Natural crafted texture, complete silhouette. No signage, furniture, people, ground plane, text, watermark, collage or background. Isolated with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Inggit warung side extension; attachment points, clearance and weather coverage unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 warung awning master candidate only; not attached",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 61,
+                                                                 98,
+                                                                 1488,
+                                                                 904
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one woven bamboo and palm-thatch awning with teak brackets",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
