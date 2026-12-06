@@ -4339,17 +4339,23 @@
         "auditNotes": "Standalone village shade tree with one trunk and connected canopy; no unrelated props or ground clutter. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, canopy clearance, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-11",
-      "name": "Semak hijau rendah",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-11",
+        "name": "Semak hijau rendah",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "HYBRID_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-11-low-tropical-shrub.png"
+        ],
+        "sourceSHA256": "b17ddc6dccd9e0b6a542a2c685265ec845216674df9c4438563ffd8b556783ef",
+        "provenance": "Native Codex ImageGen call exec-c80a20a8-4108-4511-b2c7-1090d5250321; generated 2026-12-06",
+        "auditNotes": "Standalone low tropical shrub cluster, independently placeable as one vegetation group; no unrelated props or ground base. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-12",
       "name": "Semak hijau tinggi",
