@@ -2936,6 +2936,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WRG-17",
+                       "ownerId":  "inggit-warung-menu-board",
+                       "name":  "Papan menu",
+                       "sourceFile":  "masters/WRG-17-blank-warung-menu-board.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-blank-chalkboard-aframe-bamboo-brace",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             158,
+                                                             28,
+                                                             1135,
+                                                             1160
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "02a316e0d4bcb95fe6ad06b8d614a14d7ba1edb6e482bcd555da98def92590ed",
+                       "gitBlob":  "fdb5162d8dc2842a5c0fe4b4b22ea053691a4201",
+                       "provenance":  "Native Codex ImageGen call exec-0580135f-11fb-4a44-81ab-453fda900b10; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate WRG-17: small blank menu board for Inggit rural Sundanese warung in PSL-02. Warm hand-painted 3D chibi Indonesian prop art, fixed 25-degree orthographic three-quarter view. One freestanding dark teak A-frame sign with clean empty charcoal-black chalkboard surface, simple bamboo braces and tiny chalk ledge; no letters or symbols so Indonesian menu text can be added later in game. No chalk, writing, food, people, second sign, floor, wall, watermark, collage or background. Complete isolated board with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Inggit warung entrance or counter; placement and readability pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 blank menu board master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 158,
+                                                                 28,
+                                                                 1135,
+                                                                 1160
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one blank freestanding menu chalkboard",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
