@@ -577,6 +577,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "INF-16",
+                       "ownerId":  "psl02-roadside-boundary",
+                       "name":  "Pagar pembatas jalan",
+                       "sourceFile":  "masters/INF-16-roadside-barrier.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-low-road-edge-segment",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             302,
+                                                             251,
+                                                             1234,
+                                                             804
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "25eef8d985e41549391cf2e922477960b4f1b3a8f2dc39efa64e57e676ae7785",
+                       "gitBlob":  "aeb558a5850f24128b41eb9e70948b7340e64e6c",
+                       "provenance":  "Native Codex ImageGen call exec-0a46156b-6e8b-4e86-9c4c-2fcac7563e06; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One original standalone HD candidate INF-16, a low PSL-02 roadside boundary barrier distinct from a tall bridge handrail. Warm hand-painted Sundanese village wood and stone, fixed 25-degree orthographic three-quarter view. One compact low panel with two squat beige-gray stone end posts, one broad weathered teak beam and one lower timber rail. Complete isolated segment, centered with generous true-transparent RGBA padding. No signs, text, reflective paint, traffic, road, bridge, river, scenery, people, other fence, external shadow, watermark or collage. Visual game asset only, no real-world safety claim.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "PSL-02 road edge; exact route and segments undecided",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "footAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 roadside boundary candidate only; not installed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 302,
+                                                                 251,
+                                                                 1234,
+                                                                 804
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as single low barrier segment",
+                                  "roadClearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
