@@ -3023,6 +3023,21 @@
     "qa": "Existing transparent master and registered source hash verified; state alignment across future partial/empty variants requires comparative review.",
     "auditNotes": "existing glass of sweet tea is the full serving state No serving or consumption code changed; owner approval and UI scale pending.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 359,
+    "assetId": "PSL02-WO-359",
+    "name": "Piring makanan sebagian",
+    "location": "Warung consumption state candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-359-meal-plate-partial-imagegen.png",
+    "candidateSHA256": "9778df79f39f8267172ff0aa87e075cfe9071d3d76ec3a3a00c0c48902150052",
+    "gitBlob": "4240d4f489f0b29c07ba9ee045dc084952b34f6c",
+    "manifestFile": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen edit call exec-a3a4c863-3b03-46e6-9a49-b7a937c180c3; referenced WRG-14 full-serving master.",
+    "qa": "RGBA 1536x1024; corner alpha [0, 0, 0, 0]; one patterned plate, same meal, visibly partial serving.",
+    "auditNotes": "WRG-14 already supplies the full serving state; no partial-consumption asset found. No consumption-state runtime changes.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }

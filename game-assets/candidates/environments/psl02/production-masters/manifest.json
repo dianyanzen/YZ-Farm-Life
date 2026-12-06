@@ -13170,6 +13170,59 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-359",
+                       "workOrderNumber": 359,
+                       "ownerId": "inggit-warung-meal-plate",
+                       "name": "Piring makanan sebagian",
+                       "sourceFile": "masters/PSL02-WO-359-meal-plate-partial-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "same patterned ceramic plate and Sundanese meal as WRG-14 with approximately half serving remaining and clean empty area",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "9778df79f39f8267172ff0aa87e075cfe9071d3d76ec3a3a00c0c48902150052",
+                       "gitBlob": "4240d4f489f0b29c07ba9ee045dc084952b34f6c",
+                       "provenance": "Native Codex ImageGen edit call exec-a3a4c863-3b03-46e6-9a49-b7a937c180c3; generated 2026-12-07 from WRG-14 full meal master; source PNG preserved byte-for-byte.",
+                       "generationPrompt": "Create the PARTIALLY EATEN state of this exact YZ Farm Life Sundanese meal serving. Preserve the same cream ceramic plate, camera, perspective, lighting and food identity. Remove about half of the original serving so a moderate portion of rice, fried tempeh and cucumber/leafy lalapan remains on one side; the other side of the plate is visibly clean and empty. Keep it appetizing and tidy, with no cutlery, hands or extra crumbs. One plate only, same isolated transparent cutout, genuine RGBA. No second plate, table, drink, people, text, logo, shadow, glow, background or collage. This is a state variant of the same WRG-14 meal; do not change recipe identity.",
+                       "consumer": "Partial consumption display state paired with WRG-14 full plate and future WO-360 empty plate; no runtime integration.",
+                       "pairedStateCandidates": [
+                           "WRG-14",
+                           "PSL02-WO-360"
+                       ],
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Warung meal serving consumption states",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No code currently transitions the meal plate across serving states."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               178,
+                               76,
+                               1358,
+                               960
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "samePlateAndMealIdentity": "PASS by visual inspection",
+                           "partialServing": "PASS; approximately half meal remains",
+                           "noCutleryOrCrumbs": "PASS",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
