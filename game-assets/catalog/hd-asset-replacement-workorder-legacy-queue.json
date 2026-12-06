@@ -1747,5 +1747,38 @@
     "auditNotes": "Existing road-0..7 are independent 96x96 full-surface SVG tiles, not geometric intersection pieces; canonical Git blobs match migration catalog. First ImageGen output did not meet connector threshold and was not retained as candidate; corrected image was tested across all four edges. Placement/scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 295,
+    "assetId": "TER-295",
+    "name": "Paving gang",
+    "location": "PSL-03 Gang Pasirluyu / paved alley segments",
+    "method": "IG+CPU",
+    "existingAssetsReviewed": [
+      "public/game/assets/terrain/gang/road-0.svg",
+      "public/game/assets/terrain/gang/road-1.svg",
+      "public/game/assets/terrain/gang/road-2.svg",
+      "public/game/assets/terrain/gang/road-3.svg",
+      "public/game/assets/terrain/gang/road-4.svg",
+      "public/game/assets/terrain/gang/road-5.svg",
+      "public/game/assets/terrain/gang/road-6.svg",
+      "public/game/assets/terrain/gang/road-7.svg",
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-03-village-paving-imagegen.png",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+      "scripts/game-assets/seamless-material.py"
+    ],
+    "referenceSHA256": "c4eb900ba4e340b58443127ea0e3ac646ebc6f01cf3836d3c36afadace949bed",
+    "referenceGitBlob": "8696989745d015d4e657bcf4b8c2259ebdc2d189",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-295-alley-paving-imagegen.png",
+    "candidateSHA256": "4a27579e9e7020e2fdb805840184197a440b3557cdc4d8d127d5e19acba555c8",
+    "gitBlob": "4aa70ad263db4102684f0e46be75ccc772bfab4f",
+    "derivativeFile": "game-assets/candidates/environments/psl03/production-masters/derived/TER-295-alley-paving-seamless-cpu.png",
+    "derivativeSHA256": "f1e6647ca9ad86cee32bc3065b36ab6038069389ce4732ae42c02c1a715b2d36",
+    "derivativeGitBlob": "afa7c6ad5497afe10f6fee5124e894a112b00da6",
+    "provenance": "Native Codex ImageGen call exec-60279be9-6ef4-42dc-9fc6-9299c9c9682f; generated 2026-12-07; source PNG preserved byte-for-byte. Seamless derivative produced by scripts/game-assets/seamless-material.py --blend-px 64.",
+    "qa": "[1254, 1254] RGB; derivative [1254, 1254] RGB; source edge mean abs deltas 10.6526/5.5258; derivative opposing-edge max 0/0.",
+    "auditNotes": "No PSL-03 paving master or paving runtime file was found; gang road-0..7 are beige material tiles, not distinct pavers. Existing INF-03 is a seamless village-paving master owned by PSL-02 and is referenced for style only, not shared. Paving scale and transition pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }
