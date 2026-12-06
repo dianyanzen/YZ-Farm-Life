@@ -1901,14 +1901,34 @@
       "category": "Water and irrigation",
       "priority": "P0",
       "method": "IG",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "candidatePaths": [
         "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png"
       ],
       "imagegenLane": "REUSE_REVIEW",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "sourceSHA256": "4080a1bbed63d46c1030c3901740901a8cc26cee25ee4be9e53b0c6d3401ec4a",
+      "provenance": "Native Codex ImageGen exec-ff07f9c9-115e-4f48-bd0c-bfbdff5d9621.png",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBounds": [
+          405,
+          211,
+          1129,
+          890
+        ],
+        "visualReview": "PASS as separate empty water tank stand candidate",
+        "runtimeScale": "NOT_RUN",
+        "tankFit": "NOT_VALIDATED",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-17",
