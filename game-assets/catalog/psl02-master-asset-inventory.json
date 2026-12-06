@@ -3305,11 +3305,16 @@
       "category": "Farming",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-15-bamboo-fence-post.png"
+      ],
+      "sourceSHA256": "0aa7fc69aa97468ef06641de0ae45d474d7d537eb7d5e53427cfac1e162cff3c",
+      "provenance": "Native Codex ImageGen call exec-0600791f-c070-4737-a6e4-ab90cb142bb3; generated 2026-12-06"
     },
     {
       "id": "FRM-16",
