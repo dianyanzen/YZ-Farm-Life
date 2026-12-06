@@ -4616,6 +4616,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-20",
+                       "ownerId":  "yanzen-flora-bougainvillea",
+                       "name":  "Bunga kertas",
+                       "sourceFile":  "masters/VEG-20-bougainvillea-shrub.png",
+                       "runtimeFile":  null,
+                       "variant":  "woody-bougainvillea-with-magenta-pink-bract-clusters",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             25,
+                                                             41,
+                                                             1259,
+                                                             1133
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "640d12bc26c1eb5ebe968cfec93ec08d8f039a5cb0535bceba9bbf381fcdb743",
+                       "gitBlob":  "c28c9c20bfb3e5e22259e903d6b9b9433c0f54d8",
+                       "provenance":  "Native Codex ImageGen call exec-a9a7fa39-29d7-4fbc-8b14-78a65520aae6; generated 2026-12-06",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "Single Indonesian bougainvillea shrub with twisting woody branches, small green leaves, vivid magenta-pink papery bracts and tiny pale centers, full isolated transparent cutout, painterly tropical Sundanese 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu yard boundary or trellis-edge planting; location and footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 bougainvillea HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 25,
+                                                                 41,
+                                                                 1259,
+                                                                 1133
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as a single magenta bougainvillea with woody stems and visible leaves",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
