@@ -1287,6 +1287,24 @@
     "qa": "1536x1024 RGBA; alpha range [0, 254]; alpha-32 bounds [276, 84, 1187, 1007]; closed tied sack verified; low-alpha halo removed with threshold 8.",
     "auditNotes": "SHD-08 chicken-feed sack and MKT-271 bran sack are different owners/products and remain separate. Candidate includes muted green non-text stripe, no logo/text. Placement/scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 273,
+    "assetId": "MKT-273",
+    "name": "Timbangan dagang",
+    "location": "PSL-01 Pasar Warga",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-273-market-balance-scale-imagegen.png",
+    "candidateSHA256": "85ead70e71f62b2a8c99087d47c79f9cbd5f28af386d671783e822fda284c63e",
+    "gitBlob": "02fb3be164d158dd7c7fa7fdcfaf505c0118fe78",
+    "provenance": "Native Codex ImageGen call exec-01c48138-e31d-4280-acae-c6ca642b94e1; generated 2026-12-07; copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [175, 10, 1352, 1014]; one double-pan market scale visually reviewed.",
+    "auditNotes": "No existing market scale candidate found. Candidate has two empty pans and central gauge with no numerals; position, scale, and trade interaction remain pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

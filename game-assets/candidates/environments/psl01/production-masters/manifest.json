@@ -685,6 +685,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-273",
+      "workOrderNumber": 273,
+      "ownerId": "psl01-market-weighing-scale",
+      "name": "Timbangan dagang",
+      "sourceFile": "masters/MKT-273-market-balance-scale-imagegen.png",
+      "runtimeFile": null,
+      "variant": "brass-two-pan-beam-scale-with-wood-base-and-central-indicator",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        175,
+        10,
+        1352,
+        1014
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "85ead70e71f62b2a8c99087d47c79f9cbd5f28af386d671783e822fda284c63e",
+      "gitBlob": "02fb3be164d158dd7c7fa7fdcfaf505c0118fe78",
+      "provenance": "Native Codex ImageGen call exec-01c48138-e31d-4280-acae-c6ca642b94e1; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One tabletop traditional market balance scale: dark teak base, brass center post and beam, two empty shallow pans on chains, simple central indicator; no goods/weights/text; 25-degree view; premium painterly 2.5D; isolated transparent background.",
+      "consumer": "PSL-01 market weighing-scale HD candidate; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 produce/feed market service counter area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Countertop/freestanding placement, pan clearance, weighing interaction, and scale remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          175,
+          10,
+          1352,
+          1014
+        ],
+        "boundaryCheck": "PASS: beam and both pans contained with margin",
+        "visualReview": "PASS: single assembled tabletop balance scale with two empty pans; no generated text or weights",
+        "atomicity": "PASS: one scale apparatus",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
