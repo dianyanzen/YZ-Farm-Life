@@ -2488,6 +2488,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "FRM-17",
+                       "ownerId":  "yanzen-farm-batik-scarecrow",
+                       "name":  "Orang-orangan sawah",
+                       "sourceFile":  "masters/FRM-17-friendly-batik-scarecrow.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-friendly-scarecrow-bamboo-pole-indigo-hat-batik-patch",
+                       "canvasSize":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             67,
+                                                             13,
+                                                             955,
+                                                             1523
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "690cf9e9b56657dbf58c8b7837999ca779c0a3256bb8ad1e43bfc18c98c50ad4",
+                       "gitBlob":  "8c9557bf5a9fa3375bbb683db2be51e47198afc9",
+                       "provenance":  "Native Codex ImageGen call exec-bbecf5f2-4c91-4017-a850-21c296aeb751; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate FRM-17: friendly handmade scarecrow for PSL-02 rice and vegetable fields in YZ Farm Life. Warm hand-painted 3D chibi Indonesian rural aesthetic, fixed 25-degree orthographic three-quarter view. One simple cross-shaped bamboo frame wearing small dark indigo conical farmers hat, weathered cream long-sleeve shirt with subtle batik patch, loose dark trousers, straw hands and softly stitched friendly burlap face, straw ends at cuffs. Entire figure on one pole, upright, fully visible. No birds, field, ground, tools, text, watermark, collage or background. Isolated with padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Field boundary or garden bed; crop sightlines and pole placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 scarecrow master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 67,
+                                                                 13,
+                                                                 955,
+                                                                 1523
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one friendly scarecrow wearing a batik-patched shirt and indigo hat",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
