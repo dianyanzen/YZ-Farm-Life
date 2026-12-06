@@ -1284,6 +1284,98 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-304",
+      "workOrderNumber": 304,
+      "ownerId": "psl03-gang-public-furniture",
+      "objectId": "psl03-neighborhood-bench-01",
+      "name": "Bangku warga ? bangku publik bambu dan jati",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-304-gang-public-bench-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one compact public bench with dark teak seat, woven-bamboo backrest and tied joints",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        260,
+        9,
+        1462,
+        871
+      ],
+      "sourceSHA256": "ac2678e1ffb308bca3c244bf4d6ffaf9a16e6c3d0f74861f8b8a2b05c9516d29",
+      "gitBlob": "bf9ac1dc5d1cdb66642d7ed9d4df70691cd4fcb9",
+      "provenance": "Native Codex ImageGen call exec-0ed0fd45-3362-4756-867c-5638f848f36b; generated 2026-12-07; new PSL-03 master. PSL-01 public market bench supplied as visual reference only.",
+      "generationPrompt": "One original compact neighborhood bench for PSL-03: dark teak seat slats, low woven-bamboo backrest, sturdy teak legs and subtle natural ties; public street furniture, premium cozy chibi farming RPG painterly 3D, 25-degree orthographic three-quarter camera, true transparent background; no table/person/scene. New silhouette, not a reuse of the PSL-01 public market bench.",
+      "consumer": "PSL-03 Gang Pasirluyu public-furniture candidate; not integrated.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public neighborhood furniture, object instance 01",
+        "function": "Standalone sit-able public rest bench; interaction is not implied by art.",
+        "intendedLocation": "A clear house-front or neighborhood margin away from the central road and player path; exact position pending.",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          40,
+          30
+        ],
+        "scale": "Reference only; seat height and chibi fit unmeasured.",
+        "perspective": "Three-quarter orthographic intended for 25-degree world camera; fit pending.",
+        "anchor": "Bottom center at foot-contact line; alpha-derived anchor not calibrated.",
+        "collisionInteraction": "No collision, seating hotspot, or interaction behavior authored.",
+        "zDepth": "Public prop; front/back occlusion not tested.",
+        "fallback": "No runtime use; current gameplay remains unchanged."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 neighborhood margin, exact coordinates pending",
+        "displaySizeWorldPx": null,
+        "depth": "PUBLIC_DECOR",
+        "scale": "NOT_VALIDATED",
+        "reason": "No exact placement, seating behavior, player route clearance, or mobile readability has been tested."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-279-market-bench-imagegen.png",
+          "sourceSHA256": "d86faf7a5713b9cb0c60e3f55f3b09c09befadef67aa65281a7333bad220d0bd",
+          "gitBlob": "a8dcc1978b69247fe03043e1f10206044ca4d8f3",
+          "status": "Public market owner PSL-01, distinct area; style reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-10-bamboo-bench.png",
+          "status": "Yanzen decoration owner, not reused."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-10-bamboo-porch-bench.png",
+          "status": "Yanzen home porch owner, not reused."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          260,
+          9,
+          1462,
+          871
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneCompleteBench": "PASS by visual inspection",
+        "noExtraProps": "PASS by visual inspection",
+        "runtimeScale": "NOT_RUN",
+        "sittingInteraction": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

@@ -1946,6 +1946,27 @@
     "qa": "1312x1199 RGBA; alpha bounds threshold 8 [203,241,1089,1058]; all corners transparent; one empty pot, no plant; scale and placement not tested.",
     "auditNotes": "No PSL-03-owned public alley pot master exists. Existing HOM-13/DEC-05/DEC-06 are Yanzen-specific owners, not shared. Pot is an independent object with soil only; plants are separate. Specific location and player clearance are pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 304,
+    "assetId": "TER-304",
+    "name": "Bangku warga",
+    "location": "PSL-03 Gang Pasirluyu / clear neighborhood margin, exact placement pending",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-279-market-bench-imagegen.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/DEC-10-bamboo-bench.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/HOM-10-bamboo-porch-bench.png"
+    ],
+    "referenceSHA256": "d86faf7a5713b9cb0c60e3f55f3b09c09befadef67aa65281a7333bad220d0bd",
+    "referenceGitBlob": "a8dcc1978b69247fe03043e1f10206044ca4d8f3",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-304-gang-public-bench-imagegen.png",
+    "candidateSHA256": "ac2678e1ffb308bca3c244bf4d6ffaf9a16e6c3d0f74861f8b8a2b05c9516d29",
+    "gitBlob": "bf9ac1dc5d1cdb66642d7ed9d4df70691cd4fcb9",
+    "provenance": "Native Codex ImageGen call exec-0ed0fd45-3362-4756-867c-5638f848f36b; generated 2026-12-07; original RGBA master retained; PSL-01/02 benches style references only.",
+    "qa": "1774x887 RGBA; alpha bounds threshold 8 [260,9,1462,871]; corners transparent; one bench only; placement and seat scale not tested.",
+    "auditNotes": "No PSL-03 public bench master found. MKT-279 is a distinct PSL-01 market asset; DEC-10/HOM-10 are Yanzen-owned. New bench is an independent public-alley candidate. Exact coordinates, player clearance, collision and seating interaction remain pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
