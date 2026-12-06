@@ -2264,6 +2264,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "FRM-13",
+                       "ownerId":  "yanzen-farm-straight-bamboo-fence",
+                       "name":  "Pagar bambu lurus",
+                       "sourceFile":  "masters/FRM-13-straight-bamboo-crop-fence.png",
+                       "runtimeFile":  null,
+                       "variant":  "straight-modular-five-rail-garden-edge-panel",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             302,
+                                                             99,
+                                                             1249,
+                                                             942
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "ac852f8fbf4b11fda794378a733188e0291c348c21265b290f90bcde7ba91359",
+                       "gitBlob":  "71314ccbc3fd5a76345acbbb83d931ef05b02c71",
+                       "provenance":  "Native Codex ImageGen call exec-f82a667c-9ec0-474d-9584-0d1ffc061a4c; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate FRM-13: short straight modular bamboo fence segment for PSL-02 farm crop plots in YZ Farm Life, visually lighter than home-yard teak fence. Fixed 25-degree orthographic three-quarter view, warm hand-painted 3D chibi Indonesian rural art. One panel with two slim weathered bamboo stakes and five close-set horizontal split-bamboo slats, tied with simple natural fiber, low garden-bed edging. No gate, extra posts beyond segment, plants, soil, ground plane, house, people, text, watermark, collage or background. Whole isolated segment centered with padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Crop-bed boundary; exact bed perimeter and walkways unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 straight crop-fence master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 302,
+                                                                 99,
+                                                                 1249,
+                                                                 942
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one five-rail modular garden fence segment",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
