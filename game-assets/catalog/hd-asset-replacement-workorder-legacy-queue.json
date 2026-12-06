@@ -2677,6 +2677,21 @@
     "qa": "RGBA 1536x1024; corners alpha [0, 0, 0, 0]; one J-hook with visible point and eye; no line or bait.",
     "auditNotes": "No separate fishing-hook master found; existing rod does not include hook. Attachment and inventory integration remain pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 341,
+    "assetId": "PSL04-WO-341",
+    "name": "Umpan pancing",
+    "location": "PSL-04 Bantaran Sungai / fishing gear candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl04/production-masters/masters/PSL04-WO-341-fishing-bait-pellet-imagegen.png",
+    "candidateSHA256": "2d395921966223aec5ad5d61ae3ac53ccede6902da7a8e62160c91ee917d3aaf",
+    "gitBlob": "86382f1c5672a92775aefe5cf09542da756ab842",
+    "manifestFile": "game-assets/candidates/environments/psl04/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-de21bcc5-693d-47b4-8a22-fea69d12d8f6; source PNG retained byte-for-byte.",
+    "qa": "RGBA 1536x1024; corner alpha [0, 0, 0, 0]; one pellet visually verified, distinct from its future pack/container.",
+    "auditNotes": "No standalone bait-pellet master found; runtime has a bait count and cast consumes one pellet, but no asset integration was made.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }

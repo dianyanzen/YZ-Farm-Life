@@ -319,6 +319,54 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-341",
+      "workOrderNumber": 341,
+      "ownerId": "psl04-fishing-bait-pellet",
+      "name": "Umpan pancing",
+      "sourceFile": "masters/PSL04-WO-341-fishing-bait-pellet-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single compact rough brown compressed fishing-bait pellet",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "2d395921966223aec5ad5d61ae3ac53ccede6902da7a8e62160c91ee917d3aaf",
+      "gitBlob": "86382f1c5672a92775aefe5cf09542da756ab842",
+      "provenance": "Native Codex ImageGen call exec-de21bcc5-693d-47b4-8a22-fea69d12d8f6; generated 2026-12-07; source PNG preserved byte-for-byte.",
+      "generationPrompt": "One original standalone fishing-bait pellet (umpan pancing) for YZ Farm Life, premium warm hand-painted cozy Sundanese farming RPG item art, fixed 25-degree orthographic three-quarter close-up. A single small compact round-cylindrical brown compressed fish-bait pellet, slightly rough grain texture, warm umber and ochre specks, readable at small inventory scale. One pellet only; no bucket, bag, packaging, hook, line, float, rod, fish, hand, water, UI, label, text, logo, watermark, shadow, glow, background, frame or collage. Complete centered isolated silhouette with generous transparent padding, genuine transparent RGBA. Decorative game asset only.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Fishing inventory and casting payload candidate; exact icon/runtime role pending",
+        "displaySizeWorldPx": null,
+        "depth": "FISHING_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "Runtime fishing consumes a bait count; this visual candidate has no inventory integration or animation attachment."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          423,
+          186,
+          1086,
+          843
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "onePelletOnly": "PASS by visual inspection",
+        "noPackagingOrTackle": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
