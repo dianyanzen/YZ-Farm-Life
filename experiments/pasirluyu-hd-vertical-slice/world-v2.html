@@ -73,7 +73,7 @@ function paintEnvironmentObject(o){if($("blueprint-only").checked)return false;c
  for(const r of parts){const p=environmentPlacement(r,o);ctx.imageSmoothingEnabled=r.w>150;ctx.drawImage(environmentImages.get(r.path),p.left,p.top,p.width,p.height)}return true}
 
  // Experimental, pinned individual masters. Display heights and widths are world pixels.
- const LIVING_ASSETS=[{"owner":"nursery","name":"nursery-01.png","blob":"e216681f3053a8ff89d814d8c113708003875c87","bytes":1269327,"height":30,"width":36},{"owner":"faucet","name":"faucet-01.png","blob":"4c3fdb7b19e3304b2e7ddf88165e3ef3b2eff365","bytes":627194,"height":40,"width":30},{"owner":"tank","name":"tank-stand-01.png","blob":"de878e58d08fea7558e34e865e7a3828c18ca58e","bytes":1327658,"height":42,"width":38,"part":"stand"},{"owner":"tank","name":"water-tank-01.png","blob":"89c707264ab1261cb79abb32cf51b18a6d1e486e","bytes":1145575,"height":48,"width":36,"part":"vessel"},{"owner":"compost","name":"compost-01.png","blob":"62f398822356f123bcd9a153dd2179a2b5b48d5e","bytes":2041505,"height":36,"width":36},{"owner":"banana","name":"banana-01.png","blob":"2c9e6bbacc1fe8fbf25f5d7ff6c04a03284e3c1d","bytes":1251101,"height":82,"width":96},{"owner":"tree1","name":"tree-01.png","blob":"a66577ad16b0fa76c6d92358a51904406c0c1544","bytes":1393927,"height":112,"width":120},{"owner":"tree2","name":"tree-02.png","blob":"0489b293efb1c2ac71d34c2b669e5dc0de5a877e","bytes":1389104,"height":96,"width":112},{"owner":"tree3","name":"tree-03.png","blob":"39d0a35b43b94b503b7e6c3d6b418b090f80102d","bytes":1353209,"height":108,"width":120},{"owner":"tree4","name":"tree-04.png","blob":"6c36dcc37e42fd79dbb21f54ca299d624bc6a1f0","bytes":1471970,"height":126,"width":112}];
+ const LIVING_ASSETS=[{"owner":"nursery","name":"nursery-01.png","blob":"e216681f3053a8ff89d814d8c113708003875c87","bytes":1269327,"height":30,"width":36,"bounds":[187, 112, 1351, 947]},{"owner":"faucet","name":"faucet-01.png","blob":"4c3fdb7b19e3304b2e7ddf88165e3ef3b2eff365","bytes":627194,"height":40,"width":30,"bounds":[206, 124, 916, 1261]},{"owner":"tank","name":"tank-stand-01.png","blob":"de878e58d08fea7558e34e865e7a3828c18ca58e","bytes":1327658,"height":42,"width":38,"part":"stand","bounds":[71, 118, 1186, 1185]},{"owner":"tank","name":"water-tank-01.png","blob":"89c707264ab1261cb79abb32cf51b18a6d1e486e","bytes":1145575,"height":48,"width":36,"part":"vessel","bounds":[155, 112, 977, 1285]},{"owner":"compost","name":"compost-01.png","blob":"62f398822356f123bcd9a153dd2179a2b5b48d5e","bytes":2041505,"height":36,"width":36,"bounds":[60, 45, 1191, 1236]},{"owner":"banana","name":"banana-01.png","blob":"2c9e6bbacc1fe8fbf25f5d7ff6c04a03284e3c1d","bytes":1251101,"height":82,"width":96,"bounds":[37, 12, 1275, 1183]},{"owner":"tree1","name":"tree-01.png","blob":"a66577ad16b0fa76c6d92358a51904406c0c1544","bytes":1393927,"height":112,"width":120,"bounds":[75, 25, 1241, 1182]},{"owner":"tree2","name":"tree-02.png","blob":"0489b293efb1c2ac71d34c2b669e5dc0de5a877e","bytes":1389104,"height":96,"width":112,"bounds":[30, 15, 1254, 1143]},{"owner":"tree3","name":"tree-03.png","blob":"39d0a35b43b94b503b7e6c3d6b418b090f80102d","bytes":1353209,"height":108,"width":120,"bounds":[90, 22, 1221, 1179]},{"owner":"tree4","name":"tree-04.png","blob":"6c36dcc37e42fd79dbb21f54ca299d624bc6a1f0","bytes":1471970,"height":126,"width":112,"bounds":[76, 9, 1195, 1262]}];
  let livingImages=new Map(),livingBusy=false;
  const LIVING_PATHS=[[[3,4],[3,6],[9,6],[9,4],[13,4]],[[13,4],[13,20],[12,20]],[[33,7],[33,8],[35,8],[35,15],[39,15],[42,15],[42,17],[45,17],[45,20]],[[33,7],[37,7],[37,10]]];
  function livingPathCheck(){
@@ -82,28 +82,25 @@ function paintEnvironmentObject(o){if($("blueprint-only").checked)return false;c
    const connected=new Set(["3,4"]),queue=["3,4"];for(let i=0;i<queue.length;i++){const [x,y]=queue[i].split(",").map(Number);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+dx)+","+(y+dy);if(pathTiles.has(k)&&!connected.has(k)){connected.add(k);queue.push(k)}}}fail(connected.has("12,20"),"House footpath is disconnected from the riverside road");
    fail(!core.blocked(12,20)&&Math.abs((12.5/48)-.26)<.02&&Math.abs((20.5/24)-.86)<.02,"Footpath terminus is not on the riverside road");return tiles;
  }
- function livingBounds(bitmap){
-   const c=document.createElement("canvas");c.width=bitmap.width;c.height=bitmap.height;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(bitmap,0,0);const data=g.getImageData(0,0,c.width,c.height).data;let l=c.width,t=c.height,r=0,b=0,transparent=false;
-   for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const a=data[(y*c.width+x)*4+3];if(a===0)transparent=true;if(a>=16){l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x+1);b=Math.max(b,y+1)}}
-   fail(transparent&&r>l&&b>t,"Alpha atau siluet tidak valid");return [l,t,r,b];
- }
+ // Alpha bounds are measured and pinned in WORLD_V2.md; scanning ~15M pixels
+ // on every page load blocked the main thread without adding runtime integrity.
  async function loadLivingCandidates(selection){
    if(livingBusy)return;livingBusy=true;const input=$("living-files"),next=new Map();input.disabled=true;
    try{
      fail(crypto.subtle,"SHA verification unavailable");const files=new Map();
      for(const f of (Array.isArray(selection)?selection:input.files)){fail(!files.has(f.name),"Nama file duplikat");files.set(f.name,f)}
      fail(files.size===LIVING_ASSETS.length,"Pilih tepat 10 PNG kandidat");
-     for(const row of LIVING_ASSETS){
+     let checked=0;for(const row of LIVING_ASSETS){
        const file=files.get(row.name);fail(file&&file.size===row.bytes,"Ukuran/file salah: "+row.name);
        const raw=new Uint8Array(await file.arrayBuffer()),view=new DataView(raw.buffer);
        fail(raw.length>=33&&[137,80,78,71,13,10,26,10].every((n,i)=>raw[i]===n)&&view.getUint32(8)===13&&String.fromCharCode(...raw.slice(12,16))==="IHDR","PNG invalid: "+row.name);
        const w=view.getUint32(16),h=view.getUint32(20);fail(w>0&&h>0&&w<=2048&&h<=2048&&raw[24]===8&&raw[25]===6,"PNG RGBA dimensions: "+row.name);
        const header=new TextEncoder().encode("blob "+raw.length+String.fromCharCode(0)),bytes=new Uint8Array(header.length+raw.length);bytes.set(header);bytes.set(raw,header.length);
        fail(hex(await crypto.subtle.digest("SHA-1",bytes))===row.blob,"Git blob mismatch: "+row.name);
-       const bitmap=await createImageBitmap(file);try{fail(bitmap.width===w&&bitmap.height===h,"Decode dimensions: "+row.name);const bounds=livingBounds(bitmap);next.set(row.name,{bitmap,bounds})}catch(error){bitmap.close();throw error}
+       const source=await createImageBitmap(file);try{fail(source.width===w&&source.height===h,"Decode dimensions: "+row.name);const ratio=Math.min(1,Math.min(row.width*2/w,row.height*2/h)),width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio));const bitmap=ratio<1?await createImageBitmap(source,{resizeWidth:width,resizeHeight:height,resizeQuality:"high"}):source;if(bitmap!==source)source.close();const b=row.bounds,scaleX=bitmap.width/w,scaleY=bitmap.height/h,bounds=[Math.floor(b[0]*scaleX),Math.floor(b[1]*scaleY),Math.ceil(b[2]*scaleX),Math.ceil(b[3]*scaleY)];next.set(row.name,{bitmap,bounds,sourceWidth:w,sourceHeight:h});checked++;$("living-status").textContent=checked+"/10 kandidat diperiksa…"}catch(error){source.close();throw error}
      }
      for(const entry of livingImages.values())entry.bitmap.close();livingImages=next;
-     $("living-status").textContent="10/10 kandidat · Git blob, PNG dan alpha PASS · skala/pivot sementara";
+     $("living-status").textContent="10/10 kandidat · Git blob, PNG dan batas siluet terverifikasi · skala/pivot sementara";
    }catch(error){for(const entry of next.values())entry.bitmap.close();$("living-status").textContent="Gagal: "+error.message+" · set sebelumnya dipertahankan ("+livingImages.size+"/10)"}
    finally{livingBusy=false;input.disabled=false}
  }
@@ -190,10 +187,7 @@ async function loadFrames(){
    const im=await createImageBitmap(f);
    try{
     fail(im.width===512&&im.height===512,"Dimensions "+entry.file);
-    const tmp=document.createElement("canvas");tmp.width=tmp.height=512;const t=tmp.getContext("2d",{willReadFrequently:true});t.drawImage(im,0,0);const rgba=t.getImageData(0,0,512,512).data;
-    let x0=512,y0=512,x1=0,y1=0;
-    for(let j=0;j<512*512;j++)if(rgba[j*4+3]){const x=j%512,y=j>>9;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+1);y1=Math.max(y1,y+1)}
-    fail(JSON.stringify([x0,y0,x1,y1])===JSON.stringify(entry.alpha_bounds),"Alpha bounds "+entry.file);
+    // Exact SHA-256 pins the reviewed frame bytes; alpha bounds were measured offline.
     const scaled=document.createElement("canvas");scaled.width=scaled.height=128;scaled.getContext("2d").drawImage(im,0,0,128,128);
     next.set(entry.file.split("/").at(-1),scaled);
    }finally{im.close()}

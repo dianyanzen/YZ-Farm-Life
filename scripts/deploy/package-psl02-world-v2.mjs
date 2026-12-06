@@ -31,11 +31,14 @@ function transform(html,frames,environment,living){
  ' if(!response.ok)throw Error("Aset tidak tersedia");const file=new File([await response.arrayBuffer()],path.split("/").at(-1));',
  ' Object.defineProperty(file,"yzPath",{value:path});return file;}));result.push(...batch)}return result;',
  '}',
+ ' (function(){const n=$("tester-ready");n.textContent="PLAYER_READY • Kebun dapat dimainkan sambil aset dimuat"})();',
  '(async()=>{try{',
  ' await loadFrames(await testerFetch("frames",'+JSON.stringify(frames)+'));',
  ' if(imgs.size!==128||loadedLabel!=="contact-calibrated / kamera 25°")throw Error("Validasi animasi gagal");',
+ ' $("tester-ready").textContent="Animasi siap • memuat bangunan dan lingkungan…";',
  ' await loadEnvironment(await testerFetch("environment",'+JSON.stringify(environment)+'));',
  ' if(environmentImages.size!==22)throw Error("Validasi lingkungan gagal");',
+ ' $("tester-ready").textContent="Lingkungan siap • memuat vegetasi dan aset baru…";',
  ' await loadLivingCandidates(await testerFetch("living",'+JSON.stringify(living)+'));',
  ' if(livingImages.size!==10)throw Error("Validasi kandidat lingkungan baru gagal");',
  ' $("tester-ready").textContent="TESTER_READY • Experimental • 128 frame + 32 komponen aset • tanpa login/DB";',
@@ -97,9 +100,12 @@ try{
   const page=await browser.newPage(opts),errors=[],bad=[],seen=new Set();
   try{
    page.on('pageerror',e=>errors.push(e.message));
-   await page.route('**/*',async r=>{const u=new URL(r.request().url());const p=u.pathname===entry?entry+'index.html':u.pathname;if(u.origin!==origin||r.request().method()!=='GET'||!files.has(p)){bad.push(u.pathname);return r.abort()}seen.add(p);return r.continue()});
-   await page.goto(origin+entry);
+   await page.route('**/*',async r=>{const u=new URL(r.request().url());const p=u.pathname===entry?entry+'index.html':u.pathname;if(u.origin!==origin||r.request().method()!=='GET'||!files.has(p)){bad.push(u.pathname);return r.abort()}seen.add(p);if(p.includes('/assets/environment/'))await new Promise(resolve=>setTimeout(resolve,750));return r.continue()});
+   await page.goto(origin+entry,{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>document.querySelector('#tester-ready')?.textContent.startsWith('PLAYER_READY'),null,{timeout:5000});
+   await page.keyboard.press('ArrowRight');await page.waitForFunction(()=>s.x===10,{timeout:3000});
    await page.waitForFunction(()=>document.querySelector('#tester-ready')?.textContent.startsWith('TESTER_READY'),null,{timeout:120000});
+   await page.locator('#reset').click();
    assert.deepEqual(await page.evaluate(()=>({w:core.W,h:core.H,t:core.T,body:BODY,frames:imgs.size,env:environmentImages.size,living:livingImages.size,anchor:anchorY,reference:bodyReference})),{w:48,h:24,t:40,body:58,frames:128,env:22,living:10,anchor:448,reference:375});
    assert.equal([...seen].filter(p=>p.startsWith(entry+'assets/')).length,161);
    assert.ok(await page.evaluate(()=>livingPathCheck()>0));
