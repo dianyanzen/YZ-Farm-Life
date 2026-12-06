@@ -429,10 +429,36 @@
       "name": "Tanah berlumpur",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-09-muddy-farm-earth-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-09-muddy-farm-earth-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/modular-outdoor.ts",
+        "src/lib/game/terrain-art.ts"
+      ],
+      "sourceSHA256": "611345f79381d3b1ea3ac5873b6dfd562128d308efff65f6654f42221974c8cb",
+      "candidateSHA256": "5626a44ce4ca55fed8ed81ff3718e5911a67189610044def819c17fd566f8ef1",
+      "provenance": "Native Codex ImageGen exec-4c33fd45-a05c-4af9-93fe-3a9f4ea74a97; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: irregular wet mud patches and muted shallow glints, without crop furrows",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-10",

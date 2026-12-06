@@ -6469,6 +6469,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TER-09",
+                       "ownerId": "psl02-ground-muddy-farm-earth",
+                       "name": "Tanah berlumpur",
+                       "sourceFile": "masters/TER-09-muddy-farm-earth-imagegen.png",
+                       "candidateFile": "derived/TER-09-muddy-farm-earth-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "611345f79381d3b1ea3ac5873b6dfd562128d308efff65f6654f42221974c8cb",
+                       "sourceGitBlob": "d30babe9de95cf8f17d19d16a35c4fd29d6f095a",
+                       "candidateSHA256": "5626a44ce4ca55fed8ed81ff3718e5911a67189610044def819c17fd566f8ef1",
+                       "candidateGitBlob": "8744f5782403c1432ae4830f73f139bb824eb3fb",
+                       "gitBlob": "d30babe9de95cf8f17d19d16a35c4fd29d6f095a",
+                       "provenance": "Native Codex ImageGen call exec-4c33fd45-a05c-4af9-93fe-3a9f4ea74a97; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TER-08-wet-hoed-farmland-soil-imagegen.png; game-assets/candidates/environments/psl02/production-masters/masters/TER-05-packed-yard-earth-imagegen.png",
+                       "generationPrompt": "Square seamless muddy farm ground in dark chocolate brown with irregular smoothed wet-earth patches, subtle muted blue-gray shallow water glimmers, broad low-contrast variation; no regular crop furrows, plants, large puddles, footprints, tools, objects, shadow or text.",
+                       "consumer": "No dedicated muddy farm earth master found in the audited PSL-02 candidate set; surface candidate is isolated and not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 muddy ground zone; exact placement not verified",
+                           "surface": "repeatable full-bleed terrain material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: opposing edges match exactly after seam blend",
+                           "visualReview": "PASS as isolated muddy ground candidate",
+                           "consumer": "NOT_FOUND",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
