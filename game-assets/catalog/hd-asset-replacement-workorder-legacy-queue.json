@@ -1342,5 +1342,24 @@
     "auditNotes": "DEC-08 empty woven basket and FRM-11 carrying basket are different owners/functions. This is a market display basket with contents contained and remains isolated. Gameplay/scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 276,
+    "assetId": "MKT-276",
+    "name": "Papan nama pasar",
+    "location": "PSL-01 Pasar Warga / entrance",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json",
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-14-village-direction-signpost-imagegen.png"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-276-market-name-sign-imagegen.png",
+    "candidateSHA256": "32c4c5da322a57e16c37287d105133069ac5e0901ff12b1a90ed1e26ce89e524",
+    "gitBlob": "e92fabd6309171546660565d1bf2a9efde5531a4",
+    "provenance": "Native Codex ImageGen base call exec-82b529f7-8905-4b5c-a21c-9e864492cda5; transparency correction/edit call exec-79f2440e-14c2-40a7-b41a-2e80db050ff3; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [192, 13, 1346, 1011]; corners and sign opening alpha=0; blank market sign reviewed.",
+    "auditNotes": "Existing INF-14 is a directional signpost, not this market entrance nameboard. Wording remains blank pending owner-approved text. Placement, scale, and runtime use are pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

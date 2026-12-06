@@ -862,6 +862,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-276",
+      "workOrderNumber": 276,
+      "ownerId": "psl01-market-entrance-name-sign",
+      "name": "Papan nama pasar",
+      "sourceFile": "masters/MKT-276-market-name-sign-imagegen.png",
+      "runtimeFile": null,
+      "variant": "freestanding-paired-teak-posts-bamboo-nameboard-with-small-rain-cap",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        192,
+        13,
+        1346,
+        1011
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "32c4c5da322a57e16c37287d105133069ac5e0901ff12b1a90ed1e26ce89e524",
+      "gitBlob": "e92fabd6309171546660565d1bf2a9efde5531a4",
+      "provenance": "Native Codex ImageGen base call exec-82b529f7-8905-4b5c-a21c-9e864492cda5; transparency correction/edit call exec-79f2440e-14c2-40a7-b41a-2e80db050ff3; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "Freestanding PSL-01 market entrance name sign: paired dark teak posts, broad blank bamboo-faced wooden signboard, small wooden rain cap, 25-degree three-quarter game-prop view; no lettering, logos, arrows, people, or ground. Transparent cutout.",
+      "consumer": "PSL-01 Pasar Warga entrance sign candidate; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga entrance",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Exact entrance location, sign wording, clearance, scale, and depth order remain unapproved."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          192,
+          13,
+          1346,
+          1011
+        ],
+        "boundaryCheck": "PASS: complete sign remains within canvas; outer corners and frame opening are transparent",
+        "visualReview": "PASS: one blank freestanding bamboo-and-teak market name sign; no lettering or extra props",
+        "atomicity": "PASS: one entrance sign assembly",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
