@@ -10468,6 +10468,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+{
+                       "assetId": "VEG-21",
+                       "ownerId": "yanzen-vegetation-wildflower-clump",
+                       "name": "Bunga liar",
+                       "sourceFile": "masters/VEG-21-wildflower-clump-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-natural-clump-of-white-and-pale-yellow-wildflowers",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           40,
+                           33,
+                           1268,
+                           1174
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "045286f0106b3df0f0f777df0b566fbb0ba53eb42311028c141b67836ccf85fe",
+                       "gitBlob": "caf2278c1eea21f3ddf3d52582b0aae4584789ee",
+                       "provenance": "Native Codex ImageGen call exec-2964fcc9-6232-4828-8dc3-d3d12ab0031c; generated 2026-12-06; no existing wildflower object master found",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-18-jasmine-shrub.png",
+                       "generationPrompt": "Create one original standalone HD game asset for YZ Farm Life PSL-02: one small natural clump of Indonesian tropical wildflowers, an independently placeable flower patch. Match premium warm hand-painted 3D chibi farming-game botanical style, fixed 25-degree orthographic three-quarter view. A compact group of delicate small white and pale yellow wild blooms on fine green stems with varied leaves, organic uneven heights, charming and natural, distinct from jasmine, hibiscus, and bougainvillea shrubs. All flowers and leaves belong to this single clump. No pot, soil mound, rocks, grass base, other plants, props, text, watermark, border, collage, shadow, glow, haze or background. Clean true RGBA transparency, clear alpha edges, centered with transparent padding.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Pasirluyu field edges and home garden accents; footprint and density pending",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": null,
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 wildflower HD master candidate only; not integrated",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               40,
+                               33,
+                               1268,
+                               1174
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one mixed wildflower clump with blooms attached to stems",
+                           "clearance": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

@@ -4513,15 +4513,21 @@
         "auditNotes": "Standalone bougainvillea shrub with pink bracts and small flowers attached to the plant; no unrelated props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-21",
-      "name": "Bunga liar",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
-    },
+        "id": "VEG-21",
+        "name": "Bunga liar",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-21-wildflower-clump-imagegen.png"
+        ],
+        "sourceSHA256": "045286f0106b3df0f0f777df0b566fbb0ba53eb42311028c141b67836ccf85fe",
+        "provenance": "Native Codex ImageGen call exec-2964fcc9-6232-4828-8dc3-d3d12ab0031c; generated 2026-12-06; no existing wildflower object master found",
+        "auditNotes": "No existing wildflower object master was found. Generated one standalone mixed white/yellow flower clump; SHA-256, Git blob, RGBA PNG, and alpha bounds verified. Placement and owner approval pending."
+      },
     {
       "id": "VEG-22",
       "name": "Lumut",
