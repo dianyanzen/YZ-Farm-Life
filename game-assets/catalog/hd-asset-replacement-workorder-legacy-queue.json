@@ -1495,5 +1495,24 @@
     "auditNotes": "Existing WRG-18 is Inggit warung hanging lantern; DEC-11 is a freestanding garden lamp. Distinct owners/mount types; no reuse. Market beam fit and lighting behavior pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 284,
+    "assetId": "MKT-284",
+    "name": "Pot tanaman pasar",
+    "location": "PSL-01 Pasar Warga / stall accents",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/DEC-05-painted-flower-pot.png",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-284-market-potted-hibiscus-imagegen.png",
+    "candidateSHA256": "fc8ff3be04db885412c79ef2cbdaf4108e42f0aff70fc068987783b9b52802d8",
+    "gitBlob": "25e522627d969cfc09315cf89921190ecafe6c7d",
+    "provenance": "Native Codex ImageGen call exec-c872825f-57a1-45d0-b5e2-537e47c80c17; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1254x1254 RGBA; alpha [0, 255]; alpha-32 bounds [221, 3, 1003, 1253]; single potted hibiscus plant visual review pass.",
+    "auditNotes": "Existing PSL-02 flower pot/decor planter belongs to other scene owners and remains separate. PSL-01 candidate is one potted ornament; placement and owner approval pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

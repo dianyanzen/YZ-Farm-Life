@@ -1334,6 +1334,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-284",
+      "workOrderNumber": 284,
+      "ownerId": "psl01-market-potted-ornamental-hibiscus",
+      "name": "Pot tanaman pasar",
+      "sourceFile": "masters/MKT-284-market-potted-hibiscus-imagegen.png",
+      "runtimeFile": null,
+      "variant": "ornamental-red-hibiscus-in-patterned-terracotta-pot",
+      "canvasSize": [
+        1254,
+        1254
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        221,
+        3,
+        1003,
+        1253
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "fc8ff3be04db885412c79ef2cbdaf4108e42f0aff70fc068987783b9b52802d8",
+      "gitBlob": "25e522627d969cfc09315cf89921190ecafe6c7d",
+      "provenance": "Native Codex ImageGen call exec-c872825f-57a1-45d0-b5e2-537e47c80c17; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One market decorative potted plant: single broad handmade terracotta pot with restrained geometric bands, rooted compact green ornamental foliage and several red hibiscus blossoms; no additional pots, detached flowers, stand, people, or scenery; 25-degree view; painterly 2.5D YFL; transparent RGBA.",
+      "consumer": "PSL-01 Pasar Warga decorative plant candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga edges or stall accents",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Plant variety, placement, walkable clearance, pot scale, and market visual balance remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          221,
+          3,
+          1003,
+          1253
+        ],
+        "boundaryCheck": "PASS: pot and foliage remain within canvas with transparent exterior",
+        "visualReview": "PASS: one integrated terracotta pot with rooted hibiscus plant; no extra props",
+        "atomicity": "PASS: one potted market ornament",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
