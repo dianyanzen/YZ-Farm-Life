@@ -2294,6 +2294,27 @@
     "qa": "Existing master and seamless derivative are in the PSL-02 manifest; PSL-04 dimensions, width, supports, portal alignment and walkability are unverified.",
     "auditNotes": "Keep existing bridge-deck master to avoid duplication. Candidate is a surface material, not a complete bridge structure. The exact fixed PSL-04 crossing geometry and relation to the locked south portal must be reviewed before assembly or runtime integration.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 321,
+    "assetId": "INF-09",
+    "name": "Pagar jembatan",
+    "location": "PSL-04 Bantaran Sungai; locked bridge crossing side-edge candidate",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-09-bridge-guardrail-segment.png",
+        "src/lib/game/model.ts",
+        "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "305bb25f0307800739870cfd108e81a37aabae8e8515504c57328b83a0a5e476",
+    "referenceGitBlob": "542969f8a3a66ae259e5b1ae321634501fd409d5",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INF-09-bridge-guardrail-segment.png",
+    "candidateSHA256": "305bb25f0307800739870cfd108e81a37aabae8e8515504c57328b83a0a5e476",
+    "gitBlob": "542969f8a3a66ae259e5b1ae321634501fd409d5",
+    "provenance": "Existing ImageGen INF-09 single guardrail-segment master; no new image generated.",
+    "qa": "Complete transparent segment is present and registered; PSL-04 fit, clear width, post spacing, edge safety and portal clearance are unverified.",
+    "auditNotes": "Keep existing guardrail candidate, not a full fence run. Apply only after checking against INF-08 deck width and the locked crossing/portal geometry; no real-world structural-safety claim and no runtime integration.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
