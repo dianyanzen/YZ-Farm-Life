@@ -10580,6 +10580,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+{
+                       "assetId": "VEG-23",
+                       "ownerId": "yanzen-vegetation-fallen-leaf",
+                       "name": "Daun jatuh",
+                       "sourceFile": "masters/VEG-23-single-fallen-leaf-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-dry-tropical-leaf-ochre-rust",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           194,
+                           130,
+                           1343,
+                           874
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "1c31178f498289d3e260f91a91acdbd987691e2a2fc05660614b9ac229d4129d",
+                       "gitBlob": "8c16b196eeeaf4338799fe4631046c29d2d67b9e",
+                       "provenance": "Native Codex ImageGen call exec-c402f7c3-b31e-431a-9dfd-d743180a4a5d; generated 2026-12-06; no standalone fallen-leaf object was found",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-22-tropical-moss-patch-imagegen.png",
+                       "generationPrompt": "Create one original standalone HD game asset for YZ Farm Life PSL-02: a single fallen tropical tree leaf for ground decoration, one independently placeable leaf only. Premium warm hand-painted 3D chibi farming-game art matching YFL foliage, fixed 25-degree orthographic three-quarter view. A naturally curled broad oval leaf with clear central vein and delicate branching veins, warm golden ochre, muted rusty orange and brown autumnal color, slight dry edge, recognizable Indonesian tropical leaf shape. Entire single leaf visible with transparent padding. No cluster, grass, soil, stone, stem bundle, other props, text, watermark, shadow, glow, haze, border, collage or background. True RGBA transparency and clean alpha silhouette.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Pasirluyu path margins and tree shade areas; orientation and scale variation pending",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": null,
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 fallen leaf HD master candidate only; not integrated",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               194,
+                               130,
+                               1343,
+                               874
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS after neutral-background alpha preview; exactly one leaf, no background",
+                           "clearance": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

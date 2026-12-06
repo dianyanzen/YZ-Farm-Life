@@ -4545,15 +4545,21 @@
         "auditNotes": "No independent moss master was found. Generated a moss-only patch with no stone or substrate. SHA-256, Git blob, RGBA decode, and neutral-background alpha preview verified; scene placement and scale pending."
       },
     {
-      "id": "VEG-23",
-      "name": "Daun jatuh",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
-    },
+        "id": "VEG-23",
+        "name": "Daun jatuh",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-23-single-fallen-leaf-imagegen.png"
+        ],
+        "sourceSHA256": "1c31178f498289d3e260f91a91acdbd987691e2a2fc05660614b9ac229d4129d",
+        "provenance": "Native Codex ImageGen call exec-c402f7c3-b31e-431a-9dfd-d743180a4a5d; generated 2026-12-06; no standalone fallen-leaf object was found",
+        "auditNotes": "No separate fallen-leaf object master was found. Generated a single leaf; SHA-256, Git blob, RGBA decode, and neutral-background alpha preview verified. Ground placement and owner approval pending."
+      },
     {
       "id": "VEG-24",
       "name": "Tunggul pohon",
