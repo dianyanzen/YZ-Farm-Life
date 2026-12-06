@@ -1157,6 +1157,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-281",
+      "workOrderNumber": 281,
+      "ownerId": "psl01-market-pedestrian-boundary-railing",
+      "name": "Pagar pembatas pasar",
+      "sourceFile": "masters/MKT-281-market-boundary-railing-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single-low-bamboo-railing-bay-between-capped-teak-posts",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        120,
+        62,
+        1423,
+        990
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "ea30db95b7882be04c96440c8637eb44c967e4803bd6add096850961a85ce127",
+      "gitBlob": "b69fdbf2a8092cf2045fd380468fb545f2803adf",
+      "provenance": "Native Codex ImageGen call exec-268a429e-3b30-4469-975a-fda565bcf42b; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One short modular low pedestrian boundary railing for PSL-01 market: two capped dark teak posts joined by two horizontal honey-brown bamboo rails with woven lashings; one segment only, not road safety barrier, farm fence, gate, or sign; 25-degree three-quarter view, hand-painted 2.5D YFL style, transparent background.",
+      "consumer": "PSL-01 Pasar Warga pedestrian boundary candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga pedestrian boundary",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Boundary route, segment repetition, collision behavior, and scale require layout review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          120,
+          62,
+          1423,
+          990
+        ],
+        "boundaryCheck": "PASS: both posts and rails within canvas; transparent outside silhouette",
+        "visualReview": "PASS: one low two-rail bamboo market boundary segment; not road barrier or farm fence",
+        "atomicity": "PASS: one modular railing segment",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

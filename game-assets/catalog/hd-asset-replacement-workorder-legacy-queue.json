@@ -1438,5 +1438,24 @@
     "auditNotes": "Existing display racks found are integrated into other owner assets (fishing kiosk, warung), not a separate market rack. This candidate remains empty so item stock can be separate. Placement and stock mechanics pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 281,
+    "assetId": "MKT-281",
+    "name": "Pagar pembatas pasar",
+    "location": "PSL-01 Pasar Warga / pedestrian boundary",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-16-roadside-boundary-barrier-imagegen.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/FRM-13-straight-bamboo-crop-fence.png"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-281-market-boundary-railing-imagegen.png",
+    "candidateSHA256": "ea30db95b7882be04c96440c8637eb44c967e4803bd6add096850961a85ce127",
+    "gitBlob": "b69fdbf2a8092cf2045fd380468fb545f2803adf",
+    "provenance": "Native Codex ImageGen call exec-268a429e-3b30-4469-975a-fda565bcf42b; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [120, 62, 1423, 990]; single low pedestrian railing bay reviewed.",
+    "auditNotes": "Existing INF-16 is a roadside vehicle boundary barrier; FRM-13 is a crop fence. Distinct functions; neither reused. Market route, modular connections, and collision/placement pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }
