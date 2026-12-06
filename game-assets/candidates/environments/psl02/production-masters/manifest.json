@@ -13531,6 +13531,54 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-399",
+                       "workOrderNumber": 399,
+                       "ownerId": "psl02-south-bench",
+                       "name": "Bangku selatan PSL-02",
+                       "sourceFile": "masters/PSL02-WO-399-south-bench-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "distinct south-side PSL-02 honey-bamboo bench with three rounded split-bamboo seat rails, fiber lashings and crossbars",
+                       "canvasSize": [
+                           1888,
+                           833
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "06b4d88ea3f8b4dded2dacf9657e6082707732f4550c519d4e1bfa1ea07d6556",
+                       "gitBlob": "92d4a0c0498b7df3860ae12bcad18da75bbce5ee",
+                       "provenance": "Native Codex ImageGen call exec-31079a80-3761-4805-a08e-81bb8d6ea84a; generated 2026-12-07 from the 34x15 runtime south-bench sprite for identity/placement reference; copied byte-for-byte.",
+                       "generationPrompt": "Create a distinct HD south-side Pasirluyu bench; three rounded honey-bamboo seat rails with natural-fiber lashings and crossbars, warm hand-painted chibi PSL-02 environment art, fixed 25-degree orthographic three-quarter camera, one transparent isolated object. Do not reuse north bench or another owner?s asset.",
+                       "consumer": "PSL-02 south bench candidate only; runtime integration and owner visual review pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 south-side bench instance",
+                           "displaySizeWorldPx": null,
+                           "depth": "ENVIRONMENT_PROP",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No runtime integration; world-scale comparison pending."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               235,
+                               80,
+                               1641,
+                               769
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               1,
+                               0
+                           ],
+                           "singleIndependentObject": "PASS",
+                           "distinctFromNorthBench": "PASS; bamboo rails and lashings contrast with timber bench",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

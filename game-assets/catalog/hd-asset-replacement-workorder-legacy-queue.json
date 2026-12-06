@@ -3744,6 +3744,29 @@
       "qa": "RGBA true alpha; bounds threshold8 [65, 74, 1817, 796]; corners alpha [0, 0, 1, 0]; single bench visually reviewed.",
       "auditNotes": "Existing runtime sprite is only 34x15; WRG-10 and DEC-10 are different owners and were not shared. Image was committed separately before metadata validation due shell error; this commit completes registration.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 399,
+      "assetId": "PSL02-WO-399",
+      "name": "Bangku selatan PSL-02",
+      "location": "PSL-02 south-side yard",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "existingAssetsReviewed": [
+          "public/game/assets/locations/inggit/sunda/south-bench.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-399-south-bench-imagegen.png",
+      "candidateSHA256": "06b4d88ea3f8b4dded2dacf9657e6082707732f4550c519d4e1bfa1ea07d6556",
+      "gitBlob": "92d4a0c0498b7df3860ae12bcad18da75bbce5ee",
+      "canvasSize": [
+          1888,
+          833
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen call exec-31079a80-3761-4805-a08e-81bb8d6ea84a; generated 2026-12-07 from the 34x15 runtime south-bench sprite for identity/placement reference; copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold8 bounds [235, 80, 1641, 769]; corner alpha [0, 0, 1, 0]; distinct bamboo bench visually reviewed.",
+      "auditNotes": "Source runtime image is 34x15. North bench is a separately owned master; no file shared.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
