@@ -5078,9 +5078,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "BLOCKED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "public/game/assets/locations/yanzen/exterior/shed-entry-shadow.png"
+      ],
+      "sourceSHA256": "379c1514364dbdee951510fa1547b9c68af7b6010df9b57a80d71d1388087d32",
+      "provenance": "Existing legacy shed-entry image referenced by src/lib/game/modular-outdoor.ts; no general building-shadow master found.",
+      "auditNotes": "The only existing shadow-named file is a 104x108 fully opaque shed-entry asset, owner-specific and unsuitable as a general building shadow. A valid CPU candidate requires a selected building owner/footprint and approved environmental light direction; no generic file was duplicated or generated."
     },
     {
       "id": "FX-04",
