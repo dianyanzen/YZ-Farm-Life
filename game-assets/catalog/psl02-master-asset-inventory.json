@@ -2843,11 +2843,34 @@
       "category": "Tool shed",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-06-bamboo-shed-tool-rack.png"
+      ],
+      "sourceSHA256": "d9b871f1ceecfcd25df589c15945809c798744d54027932868ba88f04439fcd7",
+      "provenance": "Native Codex ImageGen call exec-6b6cc5a4-eddf-4ea1-b121-62cc88e9318f; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          137,
+          18,
+          1168,
+          1186
+        ],
+        "visualReview": "PASS as one freestanding rack with hoe, rake, sickle and shovel",
+        "toolClearance": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "SHD-07",
