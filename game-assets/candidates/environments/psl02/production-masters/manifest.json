@@ -1816,6 +1816,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "SHD-07",
+                       "ownerId":  "yanzen-tool-shed-firewood-stack",
+                       "name":  "Tumpukan kayu bakar",
+                       "sourceFile":  "masters/SHD-07-stacked-firewood.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-neat-two-row-split-log-stack",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             59,
+                                                             210,
+                                                             1472,
+                                                             872
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "89f678e6282c35223208ea11dffab286009dbc42eac6ec5bd2f5a638eec79c75",
+                       "gitBlob":  "eeb2705df6743562063991f32fcc1ee223748291",
+                       "provenance":  "Native Codex ImageGen call exec-3cec859f-6059-42ae-a914-f7ae42b1ae1a; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate SHD-07: compact neatly stacked split firewood pile stored beside small rural Sundanese tool shed in PSL-02, YZ Farm Life. Warm crafted hand-painted 3D chibi environment art, fixed 25-degree orthographic three-quarter view. One tidy low stack of varied real cut logs, bark texture and clearly visible pale cut ends, arranged in two stable rows with no rack. Entire pile self-contained and fully visible. No shed, wall, ground plane, flame, axe, basket, person, text, watermark, collage or studio setting. Center with transparent padding and true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Tool-shed exterior wood storage; offset and fire-safety clearance unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 firewood stack master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 59,
+                                                                 210,
+                                                                 1472,
+                                                                 872
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one neat stack of split logs",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
