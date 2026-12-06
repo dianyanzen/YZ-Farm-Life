@@ -2933,6 +2933,21 @@
     "qa": "RGBA 2172x724; corners alpha [0, 0, 0, 0]; one deep-bodied silver barramundi candidate.",
     "auditNotes": "ANI-08 is generic and not a species match. Existing kakap putih price=65, frame=1 unchanged; no river catch eligibility added.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 356,
+    "assetId": "PSL02-WO-356",
+    "name": "Ikan lele",
+    "location": "Freshwater fish inventory and existing river catch candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-356-lele-imagegen.png",
+    "candidateSHA256": "fb1c7415d2afc3d72265274af3e820db3723a375e3019d8359bf89529a43c387",
+    "gitBlob": "0c4fab6339cd9056bd4589c4bbb924f029676273",
+    "manifestFile": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-77ad3f83-bac9-4bbc-8567-14b101ab2ee8; source PNG retained byte-for-byte.",
+    "qa": "RGBA 2172x724; corners alpha [0, 0, 0, 0]; one smooth scaleless whiskered catfish.",
+    "auditNotes": "ANI-08 is generic; species-specific lele master was missing. Existing fish ID, price=28, frame=3 and river catch eligibility unchanged.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }

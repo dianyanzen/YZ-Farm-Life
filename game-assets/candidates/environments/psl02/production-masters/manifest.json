@@ -13072,6 +13072,55 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-356",
+                       "workOrderNumber": 356,
+                       "ownerId": "gameplay-fish-lele",
+                       "name": "Ikan lele",
+                       "sourceFile": "masters/PSL02-WO-356-lele-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "one complete dark olive-brown smooth scaleless catfish with flattened head and visible barbels",
+                       "canvasSize": [
+                           2172,
+                           724
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "fb1c7415d2afc3d72265274af3e820db3723a375e3019d8359bf89529a43c387",
+                       "gitBlob": "0c4fab6339cd9056bd4589c4bbb924f029676273",
+                       "provenance": "Native Codex ImageGen call exec-77ad3f83-bac9-4bbc-8567-14b101ab2ee8; generated 2026-12-07; source PNG preserved byte-for-byte.",
+                       "generationPrompt": "One complete freshwater walking catfish (ikan lele / Clarias species) inventory-art master for YZ Farm Life, premium warm hand-painted cozy farming RPG fish style, fixed 25-degree orthographic three-quarter horizontal view. Exactly one lele with a distinctive long smooth scaleless dark brown-olive body, flattened broad head, four pairs of clearly visible short whisker-like barbels around the mouth, small eyes, rounded pectoral fins and a long continuous dorsal fin. Keep the body distinctly elongated and whiskered, not a scaled silver fish. One fish only, no water, river, ice, plate, basket, tackle, hands, package, text, label, logo, watermark, shadow, glow, background, frame or collage. Full uncut silhouette with transparent padding, genuine RGBA. This species is in the existing Pasirluyu river catch list; do not change catch logic.",
+                       "consumer": "FISH_MARKET lele; existing price=28, frame=3; one of two current river-catch species.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Fish inventory and existing river-catch result candidate",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Catch ID and pricing remain unchanged; no runtime frame registration or encounter change."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               12,
+                               24,
+                               2156,
+                               709
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "oneCompleteCatfish": "PASS by visual inspection",
+                           "visibleBarbels": "PASS",
+                           "riverCatchSpecies": "PASS by existing RIVER_FISH_IDS",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
