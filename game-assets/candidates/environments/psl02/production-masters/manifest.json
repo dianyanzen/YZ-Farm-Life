@@ -2768,6 +2768,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WRG-14",
+                       "ownerId":  "inggit-warung-meal-plate",
+                       "name":  "Piring makanan",
+                       "sourceFile":  "masters/WRG-14-sundanese-warung-meal-plate.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-ceramic-plate-rice-tempeh-lalapan-sambal",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             179,
+                                                             47,
+                                                             1357,
+                                                             960
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "4e402a4340fc50f5e1336ff4acb3e82d977c44086bb51343e6da814ccfbffc8a",
+                       "gitBlob":  "637c5195acfd3b692ca4df2e24b2a95160f1ab33",
+                       "provenance":  "Native Codex ImageGen call exec-350a2381-23c6-48d4-a4e0-0273a0939d07; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate WRG-14: modest single serving on handmade ceramic plate for Inggit Sundanese warung in PSL-02, YZ Farm Life. Warm hand-painted 3D chibi food art, fixed 25-degree orthographic three-quarter view. One shallow cream stoneware plate with neat portion white rice, piece golden fried tempeh, fresh cucumber and leafy lalapan, small dab sambal. No banana leaf, cutlery, drink, second plate, table, hands, text, watermark, collage or background. Entire plate isolated with padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Inggit warung food service; serving counter and interaction mapping pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 warung meal plate master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 179,
+                                                                 47,
+                                                                 1357,
+                                                                 960
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one Sundanese meal plate with rice, tempeh, cucumber, greens and sambal",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
