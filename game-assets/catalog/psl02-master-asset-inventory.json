@@ -4777,17 +4777,23 @@
         "auditNotes": "One assembled bamboo bench with integral seat, legs, and bracing; no unrelated props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Footprint, placement, scale, and owner review pending."
       },
     {
-      "id": "DEC-11",
-      "name": "Lampu taman",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-11",
+        "name": "Lampu taman",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-11-garden-lamp-post.png"
+        ],
+        "sourceSHA256": "cce160f861c88e421cbeccb583a6746dbc668db7c07f9e2dd637a8d9c741a31d",
+        "provenance": "Native Codex ImageGen call exec-92ca0450-888f-425a-bd5c-d9f68ee90954; generated 2026-12-06",
+        "auditNotes": "Single assembled Sundanese-inspired garden lamp post with integral base, pole, lantern, and roof; no detached parts. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Lighting behavior, collision, height, and placement remain pending."
+      },
     {
       "id": "DEC-12",
       "name": "Papan informasi warga",
