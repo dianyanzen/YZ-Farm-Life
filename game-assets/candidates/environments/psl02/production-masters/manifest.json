@@ -13275,6 +13275,58 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-362",
+                       "workOrderNumber": 362,
+                       "ownerId": "inggit-warung-coffee-glass",
+                       "name": "Gelas kopi sebagian",
+                       "sourceFile": "masters/PSL02-WO-362-coffee-partial-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "same WRG-12 tumbler with approximately half the kopi tubruk remaining; same scale and glass shape",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "50f209b83b2f74d5bc1a43cfcda212ea72e0c60e218e8b3bc4bb5e02ba3f2b78",
+                       "gitBlob": "e58212a9ed8de59e09ddc619013792ccc9357f67",
+                       "provenance": "Native Codex ImageGen edit call exec-81bfd712-6207-4a73-8fd3-7c7d50170d23; generated 2026-12-07 from WRG-12 full coffee master; PNG copied byte-for-byte.",
+                       "generationPrompt": "Change only the drink level in the exact WRG-12 coffee glass to show about half the black coffee remaining; preserve glass, grounds, camera, perspective, scale and light; one glass on transparent RGBA.",
+                       "consumer": "Partial drink state candidate paired with WRG-12 full coffee and future PSL02-WO-363 empty glass; no runtime integration.",
+                       "pairedStateCandidates": [
+                           "WRG-12",
+                           "PSL02-WO-363"
+                       ],
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Inggit warung coffee serving states",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No code currently transitions the coffee glass across serving states."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold32Px": [
+                               407,
+                               82,
+                               1102,
+                               958
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "sameGlassScale": "PASS; threshold-32 bounds match WRG-12",
+                           "partialDrink": "PASS by visual inspection; approximately half remains",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
