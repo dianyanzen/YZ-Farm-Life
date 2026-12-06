@@ -2152,6 +2152,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "FRM-08",
+                       "ownerId":  "yanzen-farm-climbing-trellis",
+                       "name":  "Rambatan tanaman",
+                       "sourceFile":  "masters/FRM-08-bamboo-climbing-trellis.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-freestanding-bamboo-trellis-sparse-vine",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             317,
+                                                             10,
+                                                             1165,
+                                                             1014
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "fb0d8bb52b52887f55a4f37224b90564ac7341246c2cfebd988e182d07d1bad9",
+                       "gitBlob":  "94226727b3bd3b50a34442aff8780e9bf529dd3f",
+                       "provenance":  "Native Codex ImageGen call exec-2b122930-8164-44b9-be63-9233ce9ea78d; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate FRM-08: simple freestanding bamboo plant trellis for small PSL-02 Indonesian home garden in YZ Farm Life. Warm hand-painted 3D chibi asset, fixed 25-degree orthographic three-quarter view. One compact A-frame trellis from weathered honey-brown bamboo poles with diagonal cross-bracing and natural-fiber lashings; a few tender green climbing bean tendrils wind around frame but leave structure readable. No crop bed, soil, ground plane, vegetables, second trellis, person, text, watermark, collage or background. Entire prop centered with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Farm crop plot edge; orientation and vine/crop compatibility unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 climbing trellis master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 317,
+                                                                 10,
+                                                                 1165,
+                                                                 1014
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one bamboo A-frame trellis with sparse bean vine",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
