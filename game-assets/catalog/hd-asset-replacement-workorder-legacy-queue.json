@@ -695,6 +695,27 @@
       "provenance": "Existing SHD-09 manifest candidate, native ImageGen provenance recorded there; current shedSeedSack runtime alias is in yanzen-interior-art.ts.",
       "qa": "Existing candidate RGBA/hash/blob match; one closed tied seed sack confirmed; runtime file decodes; HD candidate placement remains pending.",
       "auditNotes": "The HD single-sack candidate already serves the same tool-shed seed-sack owner. Link work-order alias; do not duplicate-generate or declare runtime approved. Existing runtime sack bundle is retained."
+    },
+    {
+      "workOrderNumber": 242,
+      "assetId": "INT-242",
+      "name": "Karung pupuk bagian bawah Yanzen",
+      "location": "PSL-02 / Yanzen shed interior / fertilizer stack base",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v8/shed-fertilizer-base.png",
+      "existingRuntimeSHA256": "17db685b6b60ee51e9622572979c2b5bae053f7cd6c8f8c1f992e65e5fe9ce6b",
+      "existingRuntimeCanvasSize": [
+        19,
+        17
+      ],
+      "relatedMasterReference": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-08-tied-fertilizer-sack.png",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-242-shed-fertilizer-base-imagegen.png",
+      "candidateSHA256": "9bfd77e208fe56664877e29dd4a148fef12b626c86d1e01917234c68da4e42ae",
+      "provenance": "Native Codex ImageGen call exec-5ecd56fb-efc5-452a-ab2c-3b0130712d0d; generated 2026-12-06; SHD-08 style only",
+      "qa": "1536x1024 RGBA; alpha-32 bounds [121,60,1411,964]; one stable broad fertilizer sack on neutral background.",
+      "auditNotes": "A separate wide lower-stack variant; preserve existing 19x17 runtime base. Candidate scale and relation to upper item 243 remain pending; SHD-08 is a reference only."
     }
   ]
 }
