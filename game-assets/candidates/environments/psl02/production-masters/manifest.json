@@ -4560,6 +4560,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-19",
+                       "ownerId":  "yanzen-flora-hibiscus",
+                       "name":  "Bunga sepatu",
+                       "sourceFile":  "masters/VEG-19-hibiscus-shrub.png",
+                       "runtimeFile":  null,
+                       "variant":  "hibiscus-shrub-with-large-red-flowers-and-buds",
+                       "canvasSize":  [
+                                          1199,
+                                          1312
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             30,
+                                                             55,
+                                                             1172,
+                                                             1246
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "d6cd6a273d01db701354111ab3a6072311b7e3fe485f14fff1b7e64df3116561",
+                       "gitBlob":  "ebd078f76fea21651c6935253aa00089324308ce",
+                       "provenance":  "Native Codex ImageGen call exec-52b9205e-4e70-4897-bf14-89489c336529; generated 2026-12-06",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "Single Indonesian hibiscus shrub with green leaves, several bright red five-petaled trumpet flowers showing their characteristic central stamens and a few buds, full cutout with genuine transparency, warm painterly Sundanese 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu yard or public garden; placement and footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 hibiscus HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 30,
+                                                                 55,
+                                                                 1172,
+                                                                 1246
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one red hibiscus shrub with diagnostic blossoms and buds",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
