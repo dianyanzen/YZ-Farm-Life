@@ -3871,11 +3871,17 @@
       "category": "Inggit warung",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-20-lidded-woven-bamboo-waste-bin.png"
+      ],
+      "sourceSHA256": "d77d0b0f28582eac8e9ff8335efe1365c927f665d8e35d27dd81ebb2885e4bfc",
+      "provenance": "Native Codex ImageGen call exec-459d33dd-a856-44a4-a0d6-096671326b60; generated 2026-12-06",
+      "auditNotes": "Existing lidded woven-bamboo waste-bin master verified against manifest SHA-256 and Git blob; customer-path placement and collection access remain unvalidated."
     },
     {
       "id": "LST-01",
