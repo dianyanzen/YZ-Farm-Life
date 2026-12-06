@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "title": "YZ Farm Life HD candidate masters ? PSL-04 Bantaran Sungai",
+  "date": "2026-12-07",
+  "scope": "Isolated HD master candidates for PSL-04; no runtime integration or deployment.",
+  "assets": [
+    {
+      "assetId": "PSL04-WO-323",
+      "workOrderNumber": 323,
+      "ownerId": "psl04-double-gate-weir-open",
+      "name": "Bendung dua pintu terbuka",
+      "sourceFile": "masters/PSL04-WO-323-double-gate-weir-open-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one compact stone weir frame with two empty open bays and timber lifting guides",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "0b160bff883f2636b2ff9b0b94599c827cbbe671bfe6d7474cbeb707389f0238",
+      "gitBlob": "46687379bcd01ec9db6c31438427a156cba5a407",
+      "provenance": "Native Codex ImageGen call exec-828706ef-f5a9-4651-9f09-976bcb79180e; generated 2026-12-07; source PNG preserved byte-for-byte. Two earlier ImageGen attempts for this item still depicted closed gate panels and were rejected, not registered.",
+      "generationPrompt": "Standalone cutout game asset, two-bay village weir in OPEN state. Critical silhouette rule: each of the two side-by-side gate openings must be completely empty and unobstructed. There are NO wooden panels, NO boards and NO gate leaves anywhere in the image. Show only a compact low stone divider structure with two wide rectangular empty apertures and simple timber guide posts plus small lift crossbars above each aperture, indicating that both missing gate panels have been lifted completely out of view. Fixed 25-degree orthographic three-quarter camera, premium warm hand-painted YZ Farm Life Sundanese village style, fitted beige-gray local stone, teak guides, restrained moss. One independent complete object, centered with transparent margin, true RGBA. No water, river, bank, channel, flow, splash, plants, bridge, people, text, props, background, vignette, ground plane, shadow, logo or watermark. Decorative game-art candidate only, not engineering guidance. Must read unmistakably as TWO OPEN EMPTY WATERWAYS, not closed gates.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-04 Bantaran Sungai; placement and side remain unassigned",
+        "displaySizeWorldPx": null,
+        "depth": "WATER_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Hydrology layout, gate footprint, flow relation, collision, and portal clearance have not been verified."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-13-manual-sluice-gate.png",
+          "sourceSHA256": "38a5585baaf4df1c42616e11553197e54d7587518e42085733ebb489ff488718",
+          "gitBlob": "d557669d22e9761afc530858b281c884cfa1413e",
+          "status": "Single closed gate, different function/geometry; not a duplicate of two-bay open weir."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA genuine alpha",
+        "alphaBoundsThreshold8Px": [
+          13,
+          89,
+          1761,
+          794
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "twoOpenApertures": "PASS by visual inspection",
+        "noWaterOrScene": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "hydrologyFit": "NOT_RUN",
+        "ownerVisualApproval": "PENDING",
+        "edgeQuality": "PENDING visual review; candidate retains ImageGen soft edge pixels."
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    }
+  ]
+}

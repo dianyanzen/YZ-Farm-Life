@@ -2336,6 +2336,21 @@
     "qa": "Isolated footing master is present and registered; number, spacing, load capacity, soil condition, water clearance and alignment are unverified.",
     "auditNotes": "Retain the existing candidate without duplicating. It is a visual support component only, not structural engineering evidence; placement and fit to the PSL-04 bridge/portal blueprint require review. No runtime integration.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 323,
+    "assetId": "PSL04-WO-323",
+    "name": "Bendung dua pintu terbuka",
+    "location": "PSL-04 Bantaran Sungai; exact hydraulic placement pending",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl04/production-masters/masters/PSL04-WO-323-double-gate-weir-open-imagegen.png",
+    "candidateSHA256": "0b160bff883f2636b2ff9b0b94599c827cbbe671bfe6d7474cbeb707389f0238",
+    "gitBlob": "46687379bcd01ec9db6c31438427a156cba5a407",
+    "manifestFile": "game-assets/candidates/environments/psl04/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-828706ef-f5a9-4651-9f09-976bcb79180e; source PNG retained byte-for-byte. Two prior generations were rejected because they showed closed gate leaves.",
+    "qa": "RGBA 1774x887; all four corners alpha 0; two open empty apertures visually verified. Geometry is decorative only; hydrology fit, placement, edge quality and owner approval pending.",
+    "auditNotes": "No matching two-bay open weir master found. Existing WAT-13 is a single closed sluice gate and was not substituted. No runtime integration or deployment.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }
