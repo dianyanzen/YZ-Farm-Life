@@ -2527,11 +2527,34 @@
       "category": "Yanzen home",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-13-terracotta-flower-pot.png"
+      ],
+      "sourceSHA256": "8815d58c7a12b93892d1cf45b3b7e02c481c84f70d2ec8c5879a2bfb8bdd20d7",
+      "provenance": "Native Codex ImageGen call exec-b2a19d98-6069-4b73-9483-cca85086a4b2; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          242,
+          94,
+          1030,
+          1113
+        ],
+        "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+        "visualReview": "PASS as one terracotta pot with pink and white flowers",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "HOM-14",
