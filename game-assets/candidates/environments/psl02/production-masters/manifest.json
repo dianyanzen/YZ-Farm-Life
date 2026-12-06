@@ -4672,6 +4672,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-24",
+                       "ownerId":  "yanzen-vegetation-stump",
+                       "name":  "Tunggul pohon",
+                       "sourceFile":  "masters/VEG-24-tree-stump.png",
+                       "runtimeFile":  null,
+                       "variant":  "weathered-cut-stump-with-visible-growth-rings",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             140,
+                                                             146,
+                                                             1164,
+                                                             1023
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "5a99994e0f4de5c7506bcf90a6f343bc4de822b5f2c181431b6ef7014b5095a7",
+                       "gitBlob":  "63813643ebaa7301dee8c03a58459f68b210eceb",
+                       "provenance":  "Native Codex ImageGen call exec-fe1cb6cd-bca5-49cc-81a1-e51e4451b87a; generated 2026-12-06",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "Single weathered tropical tree stump with visible cut surface and growth rings, textured brown bark and subtle moss, compact isolated object, warm painterly Sundanese 2.5D style, transparent background.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu clearing; ground anchor and placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 tree stump HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 140,
+                                                                 146,
+                                                                 1164,
+                                                                 1023
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one stump with visible cut rings, bark and restrained moss",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
