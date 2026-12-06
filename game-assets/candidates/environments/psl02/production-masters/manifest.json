@@ -13023,6 +13023,55 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-355",
+                       "workOrderNumber": 355,
+                       "ownerId": "gameplay-fish-kakap-putih",
+                       "name": "Ikan kakap putih",
+                       "sourceFile": "masters/PSL02-WO-355-kakap-putih-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "one complete deeper silver barramundi with broad head, large mouth and forked tail",
+                       "canvasSize": [
+                           2172,
+                           724
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "c0ebe21ecb8875ea51b9b2b7b57d6d46d0e802fe55b7002629c7a39e03216611",
+                       "gitBlob": "8c88abf7fc24779d5630419749421022299302ba",
+                       "provenance": "Native Codex ImageGen edit call exec-88b13273-f696-4f9d-8d74-1ffb8b135038; generated 2026-12-07 from bandeng style reference; source PNG preserved byte-for-byte.",
+                       "generationPrompt": "Create a distinct one-fish inventory-art master for white seabass / barramundi (ikan kakap putih, Lates calcarifer), using this image only as style and lighting reference. Make the fish visibly different from the slender milkfish: deeper laterally compressed silver body, broad head and larger mouth, gently sloped forehead, rounded dorsal profile and strong forked tail. One complete fish, horizontal side view at the same 25-degree three-quarter camera, warm hand-painted cozy YZ Farm Life style, realistic silver scales with muted gray-blue back. No water, river, ice, plate, basket, tackle, hand, package, text, label, shadow, glow, background, frame or collage. Complete uncut silhouette with transparent padding, genuine RGBA. Inventory candidate only; do not imply it is a Pasirluyu river catch.",
+                       "consumer": "FISH_MARKET kakap_putih; existing price=65, frame=1; historical marine inventory remains sellable; not in river catch list.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Fish inventory/market candidate only",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Existing fish ID and price remain unchanged; no runtime asset binding."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               97,
+                               11,
+                               2050,
+                               716
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "oneCompleteKakapPutih": "PASS by visual inspection",
+                           "bodyAndMouthDifferFromBandeng": "PASS visual review; owner art review pending",
+                           "notRiverCatch": "PASS by metadata note",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

@@ -2918,6 +2918,21 @@
     "qa": "RGBA 2172x724; corners alpha [0, 0, 0, 0]; one striped silver belanak, distinct from generic river fish.",
     "auditNotes": "ANI-08 is generic and not species-specific. Existing belanak price=24, frame=2 unchanged; this marine-market candidate is not added to river catches.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 355,
+    "assetId": "PSL02-WO-355",
+    "name": "Ikan kakap putih",
+    "location": "Fish inventory/market candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-355-kakap-putih-imagegen.png",
+    "candidateSHA256": "c0ebe21ecb8875ea51b9b2b7b57d6d46d0e802fe55b7002629c7a39e03216611",
+    "gitBlob": "8c88abf7fc24779d5630419749421022299302ba",
+    "manifestFile": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen edit call exec-88b13273-f696-4f9d-8d74-1ffb8b135038; source PNG preserved byte-for-byte.",
+    "qa": "RGBA 2172x724; corners alpha [0, 0, 0, 0]; one deep-bodied silver barramundi candidate.",
+    "auditNotes": "ANI-08 is generic and not a species match. Existing kakap putih price=65, frame=1 unchanged; no river catch eligibility added.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }
