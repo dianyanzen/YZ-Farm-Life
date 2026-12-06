@@ -1393,6 +1393,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-285",
+      "workOrderNumber": 285,
+      "ownerId": "psl01-market-warung-primary-roof",
+      "name": "Atap warung pasar",
+      "sourceFile": "masters/MKT-285-market-warung-roof-imagegen.png",
+      "runtimeFile": null,
+      "variant": "low-hip-terracotta-tile-roof-with-teak-ridge-and-eaves",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        31,
+        259,
+        1497,
+        852
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "9bba3a8af7203e6f9bc458c482c59c2f11f0e822eb91c8bd64994bb272119a64",
+      "gitBlob": "b83ec6c7bb94b9dcf99edd66b8c20afe79737354",
+      "provenance": "Native Codex ImageGen call exec-28e66728-74f0-4497-9338-11b7cb58f631; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One standalone primary hip roof for a small PSL-01 Sundanese market warung: weathered red-orange terracotta tiles, dark teak ridge/fascia, generous eaves; roof only, no walls, facade, posts, counter, separate awning, sign, lantern or props; 25-degree orthographic 3/4, hand-painted 2.5D YFL, transparent RGBA.",
+      "consumer": "PSL-01 market warung primary roof candidate only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga warung shell",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Roof fit with separate facade, pitch, span, attachment anchors, and tile scale remain unvalidated."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          31,
+          259,
+          1497,
+          852
+        ],
+        "boundaryCheck": "PASS: complete roof and eaves within canvas; transparent exterior",
+        "visualReview": "PASS: single terracotta hip roof assembly; no walls or separate stall pieces",
+        "atomicity": "PASS: one roof component",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

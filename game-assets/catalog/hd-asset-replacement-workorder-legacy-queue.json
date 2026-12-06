@@ -1514,5 +1514,24 @@
     "auditNotes": "Existing PSL-02 flower pot/decor planter belongs to other scene owners and remains separate. PSL-01 candidate is one potted ornament; placement and owner approval pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 285,
+    "assetId": "MKT-285",
+    "name": "Atap warung pasar",
+    "location": "PSL-01 Pasar Warga / warung shell",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/WRG-01-warung-primary-roof.png",
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-285-market-warung-roof-imagegen.png",
+    "candidateSHA256": "9bba3a8af7203e6f9bc458c482c59c2f11f0e822eb91c8bd64994bb272119a64",
+    "gitBlob": "b83ec6c7bb94b9dcf99edd66b8c20afe79737354",
+    "provenance": "Native Codex ImageGen call exec-28e66728-74f0-4497-9338-11b7cb58f631; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [31, 259, 1497, 852]; one terracotta hip roof visually reviewed.",
+    "auditNotes": "WRG-01 is the separate Inggit warung roof owner. Existing market kiosks have their own attached roofs; this candidate represents the distinct modular market warung roof. Fit and integration pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }
