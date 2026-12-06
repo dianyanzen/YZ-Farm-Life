@@ -3356,11 +3356,16 @@
       "category": "Farming",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-18-empty-wooden-wheelbarrow.png"
+      ],
+      "sourceSHA256": "4d7678f2c17fda449f8782328ac43c65133d549a942066533b2ebeeb69de78fa",
+      "provenance": "Native Codex ImageGen call exec-d4ead32e-9f9c-49e1-a9d0-eeb086671a69; generated 2026-12-06"
     },
     {
       "id": "FRM-19",
