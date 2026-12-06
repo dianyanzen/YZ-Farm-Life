@@ -4633,17 +4633,23 @@
         "auditNotes": "Standalone elongated medium river stone visually reviewed and distinct in dimensions from DEC-01 small stone; manifest SHA-256, Git blob, and RGBA PNG decode verified. Waterline, scale, and placement remain pending."
       },
     {
-      "id": "DEC-03",
-      "name": "Batu besar",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-03",
+        "name": "Batu besar",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-03-large-boulder.png"
+        ],
+        "sourceSHA256": "e3c72fcdcf6ba2ed6d42094989f0f3edccf0a2db1702ed4720ab079dca619ea9",
+        "provenance": "Native Codex ImageGen call exec-cdf89a7d-886a-4cfe-822e-ed203d9fe8ad; generated 2026-12-06",
+        "auditNotes": "One large angular boulder, visually distinct from the rounded river stones; manifest SHA-256, Git blob, and RGBA PNG decode verified. Terrain fit, collision footprint, scale, and owner review pending."
+      },
     {
       "id": "DEC-04",
       "name": "Tumpukan batu",
