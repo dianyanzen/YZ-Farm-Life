@@ -1252,6 +1252,23 @@
     "qa": "1774x887 RGBA; alpha [0, 255]; alpha-32 bounds [48, 95, 1723, 821]; single sloped roof cover visually reviewed.",
     "auditNotes": "No standalone feed-kiosk cover master found. Kept separate from MKT-267 body and MKT-268 counter and MKT-269 sign. Mounting fit not validated.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 271,
+    "assetId": "MKT-271",
+    "name": "Karung dedak",
+    "location": "PSL-01 Pasar Warga / kios pakan ternak",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-271-bran-sack-imagegen.png",
+    "candidateSHA256": "1fba1c35113a8c64dcc264357028aade855542b5dd91c9b8f06849f48db095f0",
+    "gitBlob": "ff97b06865590f8354def1a3e79e54707c016d31",
+    "provenance": "Native ImageGen exec-c3c18b81-e74a-43ab-930f-9b2ae3359bef; closed-mouth correction exec-31a3f3b8-8b6d-4ecf-b6d8-1b253d15c743; final file copied byte-for-byte.",
+    "qa": "1312x1199 RGBA; alpha [0, 255]; alpha-32 bounds [164, 74, 1105, 1150]; closed sack and no loose bran verified visually.",
+    "auditNotes": "Existing SHD-08 chicken-feed sack is for another scene/owner and cannot be reused. Bran sack remains distinct from general feed sack item 272. No text or product spill invented.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

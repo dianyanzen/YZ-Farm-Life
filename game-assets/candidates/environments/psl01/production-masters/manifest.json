@@ -567,6 +567,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-271",
+      "workOrderNumber": 271,
+      "ownerId": "psl01-market-bran-sack",
+      "name": "Karung dedak",
+      "sourceFile": "masters/MKT-271-bran-sack-imagegen.png",
+      "runtimeFile": null,
+      "variant": "filled-tan-jute-sack-tied-neck-with-subtle-bran-dust-mark",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        164,
+        74,
+        1105,
+        1150
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "1fba1c35113a8c64dcc264357028aade855542b5dd91c9b8f06849f48db095f0",
+      "gitBlob": "ff97b06865590f8354def1a3e79e54707c016d31",
+      "provenance": "Native Codex ImageGen base exec-c3c18b81-e74a-43ab-930f-9b2ae3359bef corrected to closed sack by ImageGen edit exec-31a3f3b8-8b6d-4ecf-b6d8-1b253d15c743; final file copied byte-for-byte.",
+      "generationPrompt": "One filled tan jute rice-bran sack, gathered closed neck tied with natural fiber, stout stable base, coarse weave, subtle bran dust smear on fabric only; no readable label or spillage; 25-degree view; transparent background.",
+      "consumer": "PSL-01 market bran sack candidate; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 feed kiosk MKT-267 inventory/storage near service counter",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Product display, stable pile count, trade interaction, and shelf/counter clearance are unassigned."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          164,
+          74,
+          1105,
+          1150
+        ],
+        "boundaryCheck": "PASS: closed sack silhouette contained with clear margin",
+        "visualReview": "PASS: one closed, tied burlap sack with subtle bran dust mark; initial open top corrected by ImageGen edit",
+        "atomicity": "PASS: one sack only",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
