@@ -533,6 +533,24 @@
       "provenance": "Native Codex ImageGen call exec-dc99e312-c108-4fc8-8f34-06983da49d4a; generated 2026-12-06; no HD master found",
       "qa": "2172x724 RGBA; alpha-32 bounds [10,263,2162,456]; one long bamboo wall strip visually reviewed on neutral green.",
       "auditNotes": "Existing v7 strip remains unchanged. Candidate is standalone; check exact world coverage and overlap with shelf, vent, lamp and other wall-mounted assets before runtime use."
+    },
+    {
+      "workOrderNumber": 235,
+      "assetId": "INT-235",
+      "name": "Dinding kiri gudang Yanzen",
+      "location": "PSL-02 / Yanzen shed interior",
+      "method": "EX",
+      "status": "BLOCKED_MISSING_WALL_PLANE_CONTRACT",
+      "runtimeApproved": false,
+      "existingTrimFile": "public/game/assets/locations/yanzen/v7/shed-left-trim.png",
+      "existingTrimSHA256": "8950b70e87472e02b3dd9e11d9c284c998dd3c25d6ea1e4fe19ee2fa7cfa7ff3",
+      "existingTrimCanvasSize": [
+        10,
+        188
+      ],
+      "provenance": "Existing shedLeftWall alias in src/lib/game/yanzen-interior-art.ts and 10x188 trim slot in src/lib/game/yanzen-room-layout.json.",
+      "qa": "Existing trim PNG decodes RGBA; verified 10x188 canvas; visual review confirms edge trim only, not a full side-wall surface.",
+      "auditNotes": "Do not treat the trim as a wall master. Full wall plane geometry, surface texture, joining edges to floor/back wall, and occlusion against fixtures are undefined. No ImageGen candidate created until these dimensions and contract are established; preserve trim/runtime."
     }
   ]
 }
