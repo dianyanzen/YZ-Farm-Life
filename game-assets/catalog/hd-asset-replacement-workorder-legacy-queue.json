@@ -219,6 +219,34 @@
       "layoutReference": "src/lib/game/yanzen-room-layout.json; homeTable at x292,y179 sized 48x32, furniture depth 211.",
       "qa": "Master/runtime PNG decode PASS; 1536x1024 RGBA master and 224x149 RGBA runtime; uniform aspect ratio preserved; runtime export catalog confirms 48x32 world-px display; visual review PASS as one low teak work table with woven apron.",
       "auditNotes": "Existing original master and integrated homeTable placement satisfy this interior furniture item. Keep; no duplicate generation. No owner visual approval inferred."
+    },
+    {
+      "workOrderNumber": 220,
+      "assetId": "INT-220",
+      "name": "Jendela interior rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "EX",
+      "status": "KEEP_EXISTING_MASTER_AND_RUNTIME",
+      "runtimeApproved": false,
+      "sourceMasterPath": "game-assets/masters/locations/yanzen/v2/home-window.png",
+      "sourceMasterSHA256": "c3e9217abd2b29b802b46ef4387083bed7b53734b8fea6736a14ea2418d3162e",
+      "sourceMasterCanvasSize": [
+        1536,
+        1024
+      ],
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v2/home-window-runtime.png",
+      "existingRuntimeSHA256": "19f451b2b2874228d6c33abe26669eafaf44ddf4b798d7fabf1af86f525a64ca",
+      "existingRuntimeCanvasSize": [
+        160,
+        107
+      ],
+      "runtimeDisplaySizeWorldPx": [
+        36,
+        24
+      ],
+      "provenance": "Existing homeWindow entry in game-assets/catalog/runtime-raster-exports.json; original YZ Farm Life artwork resized preserving transparency.",
+      "qa": "Master/runtime PNG decode PASS; master/runtime aspect ratio preserved at uniform scale; runtime export catalog confirms 36x24 world-px display; visual review PASS as one four-pane teak interior window.",
+      "auditNotes": "Existing integrated homeWindow source master and runtime export satisfy the interior window item. Keep; do not generate a duplicate. Owner visual approval is not inferred."
     }
   ]
 }
