@@ -878,6 +878,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [219, 116, 1310, 932]; single closed toolbox reviewed.",
     "auditNotes": "No exact toolbox master or runtime asset found. Existing storage rack, cabinet, bench, and crate have distinct functions and were not reused. Candidate placement/scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 251,
+    "assetId": "INT-251",
+    "name": "Sekop penyimpanan",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/SHD-06-bamboo-shed-tool-rack.png",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-251-shed-storage-shovel-imagegen.png",
+    "candidateSHA256": "925624a424621c527a6f66f04b785e459c542688b5a43b490d6a225928c46fb4",
+    "gitBlob": "a0d4deab1ae0e08e58c2467e0948d5be2ae17285",
+    "provenance": "Native Codex ImageGen call exec-9b76c7a8-0ec2-4485-a9fd-cb4186b54d2c; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1024x1536 RGBA; alpha [0, 254]; alpha-32 bounds [362, 15, 667, 1522]; one full-length shovel reviewed.",
+    "auditNotes": "SHD-06 includes a shovel as one component of a rack but is a separate owner and cannot replace the standalone stored shovel. LST-15 is a short compost spade and distinct owner. Candidate placement pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

@@ -12389,6 +12389,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INT-251",
+                       "workOrderNumber": 251,
+                       "ownerId": "yanzen-shed-storage-shovel",
+                       "name": "Sekop penyimpanan gudang Yanzen",
+                       "sourceFile": "masters/INT-251-shed-storage-shovel-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "full-length-teak-shaft-steel-spade-with-d-grip",
+                       "canvasSize": [
+                           1024,
+                           1536
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           362,
+                           15,
+                           667,
+                           1522
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "925624a424621c527a6f66f04b785e459c542688b5a43b490d6a225928c46fb4",
+                       "gitBlob": "a0d4deab1ae0e08e58c2467e0948d5be2ae17285",
+                       "provenance": "Native Codex ImageGen call exec-9b76c7a8-0ec2-4485-a9fd-cb4186b54d2c; generated 2026-12-07; original PNG copied byte-for-byte; no post-processing.",
+                       "generationPrompt": "One standalone full-length shed storage shovel with long teak shaft, D-grip, broad worn steel blade; distinct from a short compost scoop; 25-degree view; transparent background; no rack or other objects.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Yanzen shed interior tool storage at/near tool-rack system",
+                           "scale": "NOT_PROPOSED",
+                           "runtimeScale": "NOT_VALIDATED",
+                           "reason": "Tool rack candidate includes a shovel but no standalone runtime asset/anchor exists; display size and exact hanging/leaning contact remain unvalidated."
+                       },
+                       "consumer": "Yanzen shed standalone storage shovel HD candidate; distinct from LST-15 compost spade and SHD-06 mixed tool rack; not integrated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               362,
+                               15,
+                               667,
+                               1522
+                           ],
+                           "boundaryCheck": "PASS: full D-grip and blade inside transparent canvas",
+                           "visualReview": "PASS: one full-length shovel with readable separate shaft and blade",
+                           "atomicity": "PASS: one independent tool master",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
