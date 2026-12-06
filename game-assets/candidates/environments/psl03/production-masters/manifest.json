@@ -1734,6 +1734,99 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-309",
+      "workOrderNumber": 309,
+      "ownerId": "psl03-gang-edge-flora",
+      "objectId": "psl03-gang-yellow-flower-clump-01",
+      "name": "Rumpun bunga gang ? satu rumpun bunga kuning",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-309-gang-yellow-flower-clump-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one low clump of golden five-petal flowers with green leaves; no pot or ground",
+      "canvasSize": [
+        1402,
+        1122
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        117,
+        154,
+        1287,
+        983
+      ],
+      "sourceSHA256": "a86dbdf2d20cb3da2da406b35dba0eabd8ac3c246a0ed7a52d08110e63964b73",
+      "gitBlob": "da8ac64d126d137b4030eb0f05af883964f2a4c0",
+      "provenance": "Native Codex ImageGen call exec-6a55d062-ba88-41a9-a170-dc448c65b1ff; generated 2026-12-07; PSL-02 VEG-21 used as style reference only.",
+      "generationPrompt": "One original low public-alley flower clump in PSL-03, one species of golden-yellow five-petal flowers, dark-green leaves, no soil/pot or other species, 25-degree elevated 3/4 view, true transparent background, cozy premium chibi farming RPG painting.",
+      "consumer": "PSL-03 Gang Pasirluyu edge-flora candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 alley-edge flora, object instance 01",
+        "function": "One ornamental flowering plant clump; not an edible crop or interaction asset.",
+        "intendedLocation": "Small clear verge or shared public-margin patch along the Gang Pasirluyu lane; exact tile pending.",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          32,
+          20
+        ],
+        "scale": "Reference only, not calibrated against nearby character or other flora.",
+        "perspective": "Three-quarter orthographic intended for 25-degree view; fit pending.",
+        "anchor": "Bottom-center plant base; alpha anchor pending.",
+        "composition": "One clump of one flower type; no pot/soil/second species.",
+        "collisionRoute": "No collider; place outside road and walkable route until validated.",
+        "zDepth": "Ground vegetation; overlap behavior untested."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 clear roadside margin, exact tile pending",
+        "displaySizeWorldPx": null,
+        "depth": "EDGE_FLORA",
+        "scale": "NOT_VALIDATED",
+        "reason": "Exact position, silhouette scale, route clearance and mobile readability not tested."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-21-wildflower-clump-imagegen.png",
+          "sourceSHA256": "045286f0106b3df0f0f777df0b566fbb0ba53eb42311028c141b67836ccf85fe",
+          "gitBlob": "caf2278c1eea21f3ddf3d52582b0aae4584789ee",
+          "status": "Yanzen vegetation owner, style reference only; not reused."
+        },
+        {
+          "file": "public/game/assets/tiles/farm-kit/kebun-luas/rumpun-bunga-tepi-jalan.png",
+          "status": "Legacy low-resolution file; not suitable as HD master."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No PSL-03 public flower-clump placement found."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          117,
+          154,
+          1287,
+          983
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneFlowerClump": "PASS by visual inspection",
+        "singleFlowerType": "PASS",
+        "potOrGround": "NONE",
+        "runtimeScale": "NOT_RUN",
+        "mobileReadability": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

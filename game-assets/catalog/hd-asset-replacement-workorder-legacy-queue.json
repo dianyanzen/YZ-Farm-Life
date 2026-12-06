@@ -2049,6 +2049,27 @@
     "qa": "1536x1024 RGBA; alpha bounds threshold 8 [92,11,1496,1012]; alpha corners <=1; one asymmetrical shade tree; no ground shadow; scale/occlusion not tested.",
     "auditNotes": "Existing VEG-10 is a Yanzen-owned shade-tree master; not reused. Initial referenced draft was rejected for near-duplicate silhouette. Final master was generated independently with a distinct airy, right-spreading crown. Placement, clearance, trunk collision and scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 309,
+    "assetId": "TER-309",
+    "name": "Rumpun bunga gang",
+    "location": "PSL-03 Gang Pasirluyu / clear road-edge margin, exact tile pending",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/VEG-21-wildflower-clump-imagegen.png",
+      "public/game/assets/tiles/farm-kit/kebun-luas/rumpun-bunga-tepi-jalan.png",
+      "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "045286f0106b3df0f0f777df0b566fbb0ba53eb42311028c141b67836ccf85fe",
+    "referenceGitBlob": "caf2278c1eea21f3ddf3d52582b0aae4584789ee",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-309-gang-yellow-flower-clump-imagegen.png",
+    "candidateSHA256": "a86dbdf2d20cb3da2da406b35dba0eabd8ac3c246a0ed7a52d08110e63964b73",
+    "gitBlob": "da8ac64d126d137b4030eb0f05af883964f2a4c0",
+    "provenance": "Native Codex ImageGen call exec-6a55d062-ba88-41a9-a170-dc448c65b1ff; generated 2026-12-07; VEG-21 style reference only.",
+    "qa": "1402x1122 RGBA; alpha bounds threshold 8 [117,154,1287,983]; transparent corners; one yellow flower clump; scale and placement not tested.",
+    "auditNotes": "No PSL-03 flower-clump master found. VEG-21 belongs to Yanzen vegetation; the farm-kit file is low-resolution legacy art. New single-species clump is a candidate only; location and route clearance pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
