@@ -3923,11 +3923,17 @@
       "category": "Poultry and compost",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-03-coop-bamboo-wire-fence-panel.png"
+      ],
+      "sourceSHA256": "ceb26520a0d6df786f664065304fecb219637ece188bc56cf822267119f1f294",
+      "provenance": "Native Codex ImageGen call exec-93c9f193-18ea-4974-a633-7c7fcb745c62; generated 2026-12-06",
+      "auditNotes": "Existing independent low bamboo-and-wire coop fence panel verified against manifest SHA-256 and Git blob; fit to LST-01 perimeter and predator safety not validated."
     },
     {
       "id": "LST-04",
