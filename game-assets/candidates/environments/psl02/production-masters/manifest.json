@@ -1928,6 +1928,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "SHD-09",
+                       "ownerId":  "yanzen-tool-shed-seed-sack",
+                       "name":  "Karung benih",
+                       "sourceFile":  "masters/SHD-09-tied-seed-sack.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-closed-cream-canvas-sack-blue-band",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             276,
+                                                             204,
+                                                             1007,
+                                                             1070
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "0e7df8d4730ed261bbbcdc780978525257f7b1f5e396d92274826f2c3a5fb220",
+                       "gitBlob":  "be5057e03146160cb0d202cf0c73f74f80c065b5",
+                       "provenance":  "Native Codex ImageGen edit call exec-54d50ac6-4903-430c-9bb7-1d3c68daf74f; generated 2026-12-06; initial open-mouth candidate rejected",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "Corrected seed storage sack with mouth fully closed and gathered into one sealed knot, no open cavity. Pale cream woven canvas, subtle blue band, warm hand-painted 3D YZ Farm Life style, fixed 25-degree three-quarter view. Exactly one compact isolated sack on true transparent RGBA with generous padding. No lettering, logo, spills, second sack, props or background.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Tool shed seed storage; precise shelf and spacing unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 seed sack master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 276,
+                                                                 204,
+                                                                 1007,
+                                                                 1070
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS: one tied closed cream sack with blue band",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
