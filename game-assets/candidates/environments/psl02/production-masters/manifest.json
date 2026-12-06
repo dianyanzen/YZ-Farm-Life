@@ -8653,6 +8653,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-03",
+                       "ownerId": "yanzen-farm-sickle-tool",
+                       "name": "Sabit",
+                       "sourceFile": "masters/TLS-03-sickle-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-crescent-forged-steel-blade-with-short-wood-grip",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           101,
+                           40,
+                           1443,
+                           963
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "f56a21acc542650a8c75a576fd1f8d7fc0078883d6b171e05320a07726682f7a",
+                       "gitBlob": "2f7d62dddee0cddf95c5f1eca52b072458728d58",
+                       "provenance": "Native Codex ImageGen built-in call exec-b06a5be4-c955-45d8-bd27-3cf70d078c22; generated 2026-12-06 with transparent background. TLS-01 referenced for materials/style only. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TLS-01-hand-hoe-imagegen.png",
+                       "generationPrompt": "One traditional Indonesian hand sickle (sabit): short carved hardwood grip and single thin crescent-curved steel blade with inward-facing sharp edge, small brass-colored ferrule; clearly a sickle distinct from hoe or axe. Use TLS-01 only for warm hardwood, forged-metal texture and painted shading, do not copy the hoe. Original high-resolution stylized cozy farming RPG art. Full tool visible, diagonal 25-degree orthographic three-quarter view, transparent margin, soft daylight, restrained highlights, no glow or shadow. Genuine transparent background; one tool only, no hands, character, crops, grass, other tools, particles, text, watermark, frame, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 sickle master; world/held/inventory role and scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Tool placement/grip pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone sickle master candidate only. Existing runtime integration not found in scoped assets; no runtime changes made. Inventory icon/held variant not validated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               101,
+                               40,
+                               1443,
+                               963
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as a single crescent blade with grip",
+                           "runtimeScale": "NOT_RUN",
+                           "gripAlignment": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

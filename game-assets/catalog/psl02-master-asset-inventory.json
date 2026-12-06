@@ -3434,10 +3434,15 @@
       "name": "Sabit",
       "category": "Tools",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TLS-03-sickle-imagegen.png"
+      ],
+      "sourceSHA256": "f56a21acc542650a8c75a576fd1f8d7fc0078883d6b171e05320a07726682f7a",
+      "provenance": "Native Codex ImageGen call exec-b06a5be4-c955-45d8-bd27-3cf70d078c22"
     },
     {
       "id": "TLS-04",
