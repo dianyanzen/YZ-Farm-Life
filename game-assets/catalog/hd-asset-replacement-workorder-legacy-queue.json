@@ -1305,6 +1305,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [175, 10, 1352, 1014]; one double-pan market scale visually reviewed.",
     "auditNotes": "No existing market scale candidate found. Candidate has two empty pans and central gauge with no numerals; position, scale, and trade interaction remain pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 274,
+    "assetId": "MKT-274",
+    "name": "Peti dagangan sayur",
+    "location": "PSL-01 Pasar Warga / vegetable stalls",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/INT-244-shed-harvest-produce-crate-imagegen.png",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-274-vegetable-market-crate-imagegen.png",
+    "candidateSHA256": "825d5303aef5b65be72a91596d93eab38810471990f091a3c734fe96de194bcc",
+    "gitBlob": "d83ec9896e8057a3429c4b4c6db7123cdfe3d772",
+    "provenance": "Native Codex ImageGen call exec-2bb7703f-6594-41e7-a631-2d1c75f70aa1; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [142, 38, 1373, 993]; one vegetable crate with all products contained reviewed.",
+    "auditNotes": "Existing INT-244 is a separate PSL-02 shed produce crate owner and not reused. Market candidate uses crop types already present, with no text or loose products. Display/gameplay pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

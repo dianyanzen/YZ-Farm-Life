@@ -744,6 +744,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-274",
+      "workOrderNumber": 274,
+      "ownerId": "psl01-market-vegetable-display-crate",
+      "name": "Peti dagangan sayur",
+      "sourceFile": "masters/MKT-274-vegetable-market-crate-imagegen.png",
+      "runtimeFile": null,
+      "variant": "low-open-teak-crate-with-tomatoes-eggplants-and-leafy-greens",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        142,
+        38,
+        1373,
+        993
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "825d5303aef5b65be72a91596d93eab38810471990f091a3c734fe96de194bcc",
+      "gitBlob": "d83ec9896e8057a3429c4b4c6db7123cdfe3d772",
+      "provenance": "Native Codex ImageGen call exec-2bb7703f-6594-41e7-a631-2d1c75f70aa1; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One open slatted teak market vegetable crate filled below rim with tomatoes, purple eggplants, and leafy greens, all contained; 25-degree three-quarter view; painterly 2.5D; transparent background; no loose produce/labels/people.",
+      "consumer": "PSL-01 vegetable stall product-display candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 open or closed vegetable kiosk MKT-262/263 display area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Inventory ownership, product restocking mechanics, display footprint, and market counter clearance are unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          142,
+          38,
+          1373,
+          993
+        ],
+        "boundaryCheck": "PASS: crate and all vegetables remain inside canvas",
+        "visualReview": "PASS: one assembled crate with vegetables contained below/around rim; no loose product or labels",
+        "atomicity": "PASS: one market produce crate display asset",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
