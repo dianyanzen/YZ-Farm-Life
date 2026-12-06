@@ -10692,6 +10692,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+{
+                       "assetId": "ANI-01",
+                       "ownerId": "yanzen-wildlife-orange-butterfly",
+                       "name": "Kupu-kupu",
+                       "sourceFile": "masters/ANI-01-orange-tropical-butterfly-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-orange-and-cream-butterfly-wings-open",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           231,
+                           115,
+                           1207,
+                           873
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "6de19fe4b1a2956d22f14ac8e34d34c0d1b18ec3bbe90f0ab81673aa3ae73d55",
+                       "gitBlob": "be910d50ce7455f6a780eaffe474a5ce152dd74d",
+                       "provenance": "Native Codex ImageGen call exec-c36f768c-fd3e-4b82-b97b-48e8cb06c5b2; generated 2026-12-06; no standalone butterfly master found",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/ANI-02-dragonfly.png",
+                       "generationPrompt": "Create one original standalone HD game asset for YZ Farm Life PSL-02: one small Indonesian tropical butterfly in a natural resting pose with wings open, independently placeable ambient wildlife. Premium hand-painted 3D chibi farming-game style consistent with YFL fauna, fixed 25-degree orthographic three-quarter view. Delicate orange and cream patterned wings, slender dark body, fine antennae, four pairs of legs not prominent, clear readable silhouette at small gameplay scale. One insect only, no flowers, plants, ground, sky, shadow, glow, haze, props, text, watermark, border, collage, or background. True transparent RGBA, clean alpha edge, centered with generous padding.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Pasirluyu gardens and flower beds as ambient fauna; scale and animation pending",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": null,
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 butterfly HD master candidate only; not integrated",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               231,
+                               115,
+                               1207,
+                               873
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS after neutral-background alpha preview; single butterfly, no backdrop",
+                           "clearance": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

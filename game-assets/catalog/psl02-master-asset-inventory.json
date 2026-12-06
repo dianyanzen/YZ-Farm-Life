@@ -4865,15 +4865,21 @@
         "auditNotes": "Existing generic fallen leaf is not a banana leaf. New single banana leaf generated separately; SHA-256, Git blob, RGBA decode, and alpha bounds verified. Placement and owner approval pending."
       },
     {
-      "id": "ANI-01",
-      "name": "Kupu-kupu",
-      "category": "Ambient wildlife",
-      "priority": "P1",
-      "method": "EX+PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
-    },
+        "id": "ANI-01",
+        "name": "Kupu-kupu",
+        "category": "Ambient wildlife",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/ANI-01-orange-tropical-butterfly-imagegen.png"
+        ],
+        "sourceSHA256": "6de19fe4b1a2956d22f14ac8e34d34c0d1b18ec3bbe90f0ab81673aa3ae73d55",
+        "provenance": "Native Codex ImageGen call exec-c36f768c-fd3e-4b82-b97b-48e8cb06c5b2; generated 2026-12-06; no standalone butterfly master found",
+        "auditNotes": "No standalone butterfly master was found; lower-resolution exploration fauna is not equivalent. Generated one isolated butterfly, verified SHA-256, Git blob, RGBA decode, and neutral-background alpha. Animation and scene scale pending."
+      },
     {
       "id": "ANI-02",
       "name": "Capung",
