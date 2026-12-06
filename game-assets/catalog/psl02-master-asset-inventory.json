@@ -7,14 +7,14 @@
   "status": "PLANNING_INVENTORY_NOT_ADMITTED",
   "count": 209,
   "methodCounts": {
-    "EX": 28,
+    "EX": 27,
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 95,
-    "IG+PY": 27,
+    "IG+PY": 28,
     "PY": 49
   },
-  "imagegenCount": 127,
+  "imagegenCount": 128,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -2666,10 +2666,35 @@
       "name": "Atap gudang",
       "category": "Tool shed",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_CPU_ALPHA_CLEAN_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-01-sundanese-shed-roof-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/SHD-01-sundanese-shed-roof-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "23d021012fb780e2998a722f507bba94d3d0121848709b780d9160e95f8ea38c",
+      "candidateSHA256": "312006a805fd5abd261030e3015396fa6510f07c207fee27a5c2c5567bd248f9",
+      "provenance": "Native Codex ImageGen call exec-7ff68407-4e08-453e-88d3-9a85be035c61; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; original unchanged.",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          149,
+          143,
+          1625,
+          758
+        ],
+        "visualReview": "PASS as standalone terracotta shed roof",
+        "facadeFit": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "SHD-02",

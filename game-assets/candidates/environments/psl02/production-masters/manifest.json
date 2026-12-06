@@ -7784,6 +7784,58 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "SHD-01",
+                       "ownerId": "yanzen-shed-roof",
+                       "name": "Atap gudang",
+                       "sourceFile": "masters/SHD-01-sundanese-shed-roof-imagegen.png",
+                       "candidateFile": "derived/SHD-01-sundanese-shed-roof-alpha-clean-v1.png",
+                       "candidateSHA256": "312006a805fd5abd261030e3015396fa6510f07c207fee27a5c2c5567bd248f9",
+                       "candidateGitBlob": "a9805b8c3ba23d50ecec04a394a7e33aa2e5a14e",
+                       "runtimeFile": null,
+                       "variant": "single-pitched-shed-roof",
+                       "canvasSize": [
+                           1774,
+                           887
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "23d021012fb780e2998a722f507bba94d3d0121848709b780d9160e95f8ea38c",
+                       "sourceGitBlob": "920a085d1dab884d75eb9dcd745a73e9c11a0d1e",
+                       "provenance": "Native Codex ImageGen call exec-7ff68407-4e08-453e-88d3-9a85be035c61; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; original unchanged.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-03-bamboo-shed-side-wall.png; game-assets/candidates/environments/psl02/production-masters/masters/HOM-01-sundanese-terracotta-roof-imagegen.png",
+                       "generationPrompt": "Compact simple pitched gable roof for the existing bamboo-and-stone shed, two weathered terracotta tile slopes and one straight ridge cap; warm hand-painted YFL style, 25-degree orthographic view, isolated true transparent RGBA. No building walls or scene.",
+                       "consumer": "Standalone shed roof master candidate; shed facade dimensions and roof span are not validated. No reuse of home roof file.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "YanZen shed; roof span and attachment to SHD facade unresolved",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "anchor": "NOT_VALIDATED",
+                           "zDepth": null
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1774,
+                               887
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               149,
+                               143,
+                               1625,
+                               758
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup",
+                           "visualReview": "PASS as standalone pitched terracotta shed roof on green preview",
+                           "facadeFit": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
