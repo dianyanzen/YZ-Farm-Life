@@ -2109,6 +2109,26 @@
     "qa": "1312x1199 RGBA; alpha bounds threshold 8 [268,37,1008,1169]; transparent corners; one empty covered bin; scale/placement not tested.",
     "auditNotes": "No PSL-03 public bin found. Existing market bin and warung bin belong to different area/owner identities and are not shared. New woven-bamboo covered receptacle is a candidate; location, route/drain clearance and interaction remain pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 312,
+    "assetId": "TER-12",
+    "name": "Permukaan tanah bantaran",
+    "location": "PSL-04 Bantaran Sungai / existing riverbank soil material candidate",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/TER-12-riverbank-ground-soil-imagegen.png",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "referenceSHA256": "16da1aaa23a2b894ce9c54edb55e740372c64b8bcf9de18c05aac427b007b54b",
+    "referenceGitBlob": "ba1ca138f3414fc6ea0a2bf78b0b85e4588032dd",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/TER-12-riverbank-ground-soil-imagegen.png",
+    "candidateSHA256": "16da1aaa23a2b894ce9c54edb55e740372c64b8bcf9de18c05aac427b007b54b",
+    "gitBlob": "ba1ca138f3414fc6ea0a2bf78b0b85e4588032dd",
+    "provenance": "Existing verified native ImageGen master TER-12; no new image generated.",
+    "qa": "1254x1254 RGB; exact repeat-edge continuity recorded by source manifest; runtime/PSL-04 scale not tested.",
+    "auditNotes": "An existing high-resolution riverbank-ground master matches the requested material role, so it was kept rather than duplicated. Its registered owner/placement is PSL-02 and runtime use is not approved; PSL-04-specific ownership/use/scale requires later review.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
