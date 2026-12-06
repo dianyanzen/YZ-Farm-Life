@@ -13676,6 +13676,55 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-402",
+                       "workOrderNumber": 402,
+                       "ownerId": "Tree-02",
+                       "name": "Pohon owner Tree-02",
+                       "sourceFile": "masters/PSL02-WO-402-tree-owner-02-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "independent upright tropical tree with curved narrow trunk, layered compact oval green crown and exposed roots; distinct from Tree-01",
+                       "canvasSize": [
+                           1219,
+                           1290
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "7e98952c5379b70f70ec6d6ae5ceca35e887bf7846eada5ad6226a3f1d6c54b5",
+                       "gitBlob": "02b6bffb10fa1722f4edb0fa8e37b9caa0b6ed09",
+                       "provenance": "Native Codex ImageGen call exec-0d8ab019-ad3f-4685-9fa0-7df6020b8cdb; generated 2026-12-07; no matching Tree-02 candidate source found; copied byte-for-byte.",
+                       "generationPrompt": "Original Tree-02 HD candidate, distinct from Tree-01: slender upright tropical village tree, gently curved narrow trunk, delicate branches, compact layered medium-green foliage and visible natural roots; no fruit/flowers because species is undocumented. Hand-painted 3D chibi PSL-02 art, 25-degree orthographic three-quarter view, isolated transparent RGBA.",
+                       "consumer": "Owner Tree-02 PSL-02 candidate only; species identity, integration, scale and owner approval pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 owner Tree-02 instance",
+                           "displaySizeWorldPx": null,
+                           "depth": "ENVIRONMENT_PROP",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Owner record has no species or placement contract."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               270,
+                               48,
+                               910,
+                               1253
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "singleIndependentTree": "PASS",
+                           "distinctFromTree01": "PASS; narrower upright silhouette and curved trunk",
+                           "runtimeScale": "NOT_RUN",
+                           "speciesApproval": "PENDING",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

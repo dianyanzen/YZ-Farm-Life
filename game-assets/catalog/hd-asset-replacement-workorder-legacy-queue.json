@@ -3810,6 +3810,26 @@
       "qa": "RGBA true alpha; threshold8 bounds [17, 11, 1295, 1184]; corners all 0; one tree visually reviewed.",
       "auditNotes": "No matching Tree-01 master was found. Species/owner visual mapping remains pending; no other owner file reused.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 402,
+      "assetId": "PSL02-WO-402",
+      "ownerId": "Tree-02",
+      "name": "Pohon owner Tree-02",
+      "location": "PSL-02 tree owner Tree-02",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-402-tree-owner-02-imagegen.png",
+      "candidateSHA256": "7e98952c5379b70f70ec6d6ae5ceca35e887bf7846eada5ad6226a3f1d6c54b5",
+      "gitBlob": "02b6bffb10fa1722f4edb0fa8e37b9caa0b6ed09",
+      "canvasSize": [
+          1219,
+          1290
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen call exec-0d8ab019-ad3f-4685-9fa0-7df6020b8cdb; generated 2026-12-07; no matching Tree-02 candidate source found; copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold8 bounds [270, 48, 910, 1253]; corner alpha all 0; distinct upright tree visually reviewed.",
+      "auditNotes": "No matching Tree-02 master found; species remains undocumented, no other owner file shared.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
