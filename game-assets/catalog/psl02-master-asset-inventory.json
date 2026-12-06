@@ -247,10 +247,36 @@
       "name": "Rumput dengan tanah terbuka",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-04-grass-exposed-soil-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-04-grass-exposed-soil-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/modular-outdoor.ts",
+        "src/lib/game/terrain-art.ts"
+      ],
+      "sourceSHA256": "c377c0933e9f952aad8c8431dec8af7e6856f1db0320ec6ff0c822f9f379f045",
+      "candidateSHA256": "6c5e8fc3a0ea16873e50bc3386fc362e00e11537ec8b858209397a745980b056",
+      "provenance": "Native Codex ImageGen exec-56d586cf-c275-4961-8de0-b0b02cdf883f; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: grass/soil surface with 2x2 repeat inspected",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-05",

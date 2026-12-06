@@ -6189,6 +6189,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "TER-04",
+                       "ownerId":  "psl02-ground-grass-exposed-soil",
+                       "name":  "Rumput dengan tanah terbuka",
+                       "sourceFile":  "masters/TER-04-grass-exposed-soil-imagegen.png",
+                       "candidateFile":  "derived/TER-04-grass-exposed-soil-seamless-v1.png",
+                       "runtimeFile":  null,
+                       "variant":  "seamless-surface-v1",
+                       "canvasSize":  [
+                                          1254,
+                                          1254
+                                      ],
+                       "colorMode":  "RGB",
+                       "sourceSHA256":  "c377c0933e9f952aad8c8431dec8af7e6856f1db0320ec6ff0c822f9f379f045",
+                       "sourceGitBlob":  "dc80a8dd68fe32a611206cdfef5958d4c7ad1702",
+                       "candidateSHA256":  "6c5e8fc3a0ea16873e50bc3386fc362e00e11537ec8b858209397a745980b056",
+                       "candidateGitBlob":  "47b24d913332f51589897e39c3120be28e7cc7a8",
+                       "gitBlob":  "dc80a8dd68fe32a611206cdfef5958d4c7ad1702",
+                       "provenance":  "Native Codex ImageGen call exec-56d586cf-c275-4961-8de0-b0b02cdf883f; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/TER-01-short-tropical-grass-imagegen.png; game-assets/candidates/environments/psl02/production-masters/derived/TER-03-dry-grass-seamless-v1.png",
+                       "generationPrompt":  "Square seamless ground material with a natural mosaic of short green grass and small exposed warm brown soil patches, painterly and low contrast.",
+                       "consumer":  "Current baseline has generic meadow and separate cultivated garden soil (public/game/assets/terrain/field/garden-soil-surface.svg, src/lib/game/modular-outdoor.ts); no grass-plus-exposed-soil texture found; candidate not integrated.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "location":  "PSL-02 yard/field margin transition; exact placement not verified",
+                                                  "surface":  "repeatable full-bleed terrain material",
+                                                  "provisionalDisplayWorldPx":  [
+                                                                                    20,
+                                                                                    20
+                                                                                ],
+                                                  "repeatMode":  "repeat",
+                                                  "anchor":  "NOT_APPLICABLE",
+                                                  "depth":  "ground",
+                                                  "scale":  "NOT_VALIDATED"
+                                              },
+                       "qa":  {
+                                  "sourceImageDecode":  "PASS",
+                                  "candidateImageDecode":  "PASS",
+                                  "sourceBytesPreserved":  "PASS",
+                                  "candidateDimensions":  [
+                                                              1254,
+                                                              1254
+                                                          ],
+                                  "colorMode":  "RGB",
+                                  "edgeSeamMAE":  [
+                                                      0,
+                                                      0
+                                                  ],
+                                  "repeatPreview":  "PASS: 2x2 repeat preview visually reviewed",
+                                  "visualReview":  "PASS as grass-soil transition surface candidate",
+                                  "consumer":  "NOT_FOUND",
+                                  "runtime":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
