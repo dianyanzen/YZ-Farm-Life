@@ -2527,6 +2527,27 @@
     "qa": "Existing isolated candidate and source hash verified; exact PSL-04 scale, placement, bank stability, route clearance and owner review pending.",
     "auditNotes": "existing moss patch; attachment to a specific rock is not part of this independent master No runtime integration or deployment.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 333,
+    "assetId": "VEG-16",
+    "name": "Rumput tepian sungai",
+    "location": "PSL-04 Bantaran Sungai; exact coverage or effect position pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/VEG-16-wild-grass-tuft-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+        "src/lib/game/model.ts"
+    ],
+    "referenceSHA256": "f16c8ddfe4d8d7421536aea118e00e819648bd7c91de7453fba7d56173e3a6db",
+    "referenceGitBlob": "95b76a7c619f7bcc34a3c1a7bb8b789cd5c400b5",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-16-wild-grass-tuft-imagegen.png",
+    "candidateSHA256": "f16c8ddfe4d8d7421536aea118e00e819648bd7c91de7453fba7d56173e3a6db",
+    "gitBlob": "95b76a7c619f7bcc34a3c1a7bb8b789cd5c400b5",
+    "provenance": "Existing ImageGen VEG-16 master; no new image generated.",
+    "qa": "Source candidate and manifest hash verified; PSL-04 coverage, scale, runtime effect and owner review remain pending.",
+    "auditNotes": "existing wild-grass tuft; river-edge coverage, density and tile fit pending No runtime integration or deployment.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
