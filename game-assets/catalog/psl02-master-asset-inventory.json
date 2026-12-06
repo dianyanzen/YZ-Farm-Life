@@ -5139,9 +5139,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/derived/WAT-08-water-ripple-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "d83292819125bdb9e7e0aee74d0d0b4244a8b80d8e728aa08468bdde26c5bef8",
+      "provenance": "Reuse the existing WAT-08 water-ripple candidate after its manifest decode, alpha, and dark-water visual review; source and derivative remain distinct and unchanged.",
+      "auditNotes": "Existing WAT-08 is a single static three-ring water ripple from the same PSL-02 water-effect owner, suitable as a source master for this water-contact effect. Animation timing, actual foot-contact spawn placement, scale, and runtime remain unvalidated; no duplicate image created."
     },
     {
       "id": "FX-09",
