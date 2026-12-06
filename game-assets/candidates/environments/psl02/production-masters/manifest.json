@@ -6413,6 +6413,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TER-08",
+                       "ownerId": "psl02-ground-wet-hoed-farmland-soil",
+                       "name": "Tanah pertanian basah",
+                       "sourceFile": "masters/TER-08-wet-hoed-farmland-soil-imagegen.png",
+                       "candidateFile": "derived/TER-08-wet-hoed-farmland-soil-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "7f4ea5fb6254587751d604c99c3296d077a783979fec976f3c33bd93923626c2",
+                       "sourceGitBlob": "4f58f862358dcca787ee902fb3bd45c2e732d356",
+                       "candidateSHA256": "598a1c374bc6f29a4f1793f4dae4fa4d8fecbfc6190b1b1b6144cda6bd3c6151",
+                       "candidateGitBlob": "c1079a704acef533c32d8be051045955c793fd99",
+                       "gitBlob": "4f58f862358dcca787ee902fb3bd45c2e732d356",
+                       "provenance": "Native Codex ImageGen call exec-1b8eea4a-feab-4f44-94e4-7fa2db649450; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TER-07-hoed-farmland-soil-imagegen.png; game-assets/candidates/environments/psl02/production-masters/derived/TER-06-natural-farmland-soil-seamless-v1.png",
+                       "generationPrompt": "Square seamless wet hoed farmland soil with dark brown parallel soft furrows, damp earth, sparse shallow water traces and muted teal-gray glints limited to furrow bottoms; no standing water field, plants, seeds, grass, stones, footprints, tools, objects, shadows or text.",
+                       "consumer": "Existing public/game/assets/tiles/farm-kit/kebun/petak-basah.svg (20x20) is the active wet plot material selected in src/lib/game/modular-outdoor.ts; it remains untouched. HD candidate isolated, not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 cultivated plot after irrigation and before seedlings; hydraulic timing not authored in this task",
+                           "surface": "repeatable full-bleed wet tilled soil material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: seam derivative opposing edges match exactly",
+                           "visualReview": "PASS as isolated wet furrow soil candidate; gameplay-scale repetition NOT_RUN",
+                           "consumer": "EXISTING_LOW_RESOLUTION_SVG_RETAINED",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

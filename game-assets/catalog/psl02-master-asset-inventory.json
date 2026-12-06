@@ -392,10 +392,37 @@
       "name": "Tanah pertanian basah",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-08-wet-hoed-farmland-soil-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-08-wet-hoed-farmland-soil-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "public/game/assets/tiles/farm-kit/kebun/petak-basah.svg",
+        "src/lib/game/modular-outdoor.ts"
+      ],
+      "sourceSHA256": "7f4ea5fb6254587751d604c99c3296d077a783979fec976f3c33bd93923626c2",
+      "candidateSHA256": "598a1c374bc6f29a4f1793f4dae4fa4d8fecbfc6190b1b1b6144cda6bd3c6151",
+      "existingSourceSHA256": "d58c2769696957ecdceff958986d9085415c3ce60c27bbce0acb66de6e980edb",
+      "provenance": "Native Codex ImageGen exec-1b8eea4a-feab-4f44-94e4-7fa2db649450; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06. Existing 20x20 SVG preserved.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: wet furrowed soil with narrow shallow water traces; repetition visibility at final gameplay scale NOT_RUN",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-09",
