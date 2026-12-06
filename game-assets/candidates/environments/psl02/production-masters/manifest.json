@@ -1143,6 +1143,63 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "HOM-08",
+                       "ownerId":  "yanzen-home-front-terrace",
+                       "name":  "Teras rumah",
+                       "sourceFile":  "masters/HOM-08-home-terrace.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-small-raised-entrance-platform",
+                       "canvasSize":  [
+                                          1774,
+                                          887
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             246,
+                                                             286,
+                                                             1530,
+                                                             675
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "2a5d7927fe538a75b44b5425a687ddc55b44ba725db9c538f59b6d5a2ac26247",
+                       "gitBlob":  "d712c9ec24511cc3ee8be2d28ca39c79f38c4192",
+                       "provenance":  "Native Codex ImageGen call exec-ba636cd9-debb-4259-abaa-f9a505cfaa07; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate HOM-08, compact front terrace platform for the existing PSL-02 Sundanese bamboo home. Match the warm hand-painted home materials in the attached screenshot. Fixed 25-degree orthographic three-quarter view. One modest low raised rectangular terrace deck with clean teak surface and simple stone front edge, small entrance landing; keep central doorway approach open. No stairs, door, wall, roof, rail, furniture, pot, mat or people. Complete isolated platform, transparent RGBA and generous padding. No scenery, text, watermark, collage or extra decoration.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Yanzen home entrance; exact dimensions and approach overlap not resolved",
+                                                  "approachClearance":  "NOT_VALIDATED",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 terrace master candidate only; no door/approach integration",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 246,
+                                                                 286,
+                                                                 1530,
+                                                                 675
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one clean terrace platform",
+                                  "doorApproach":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
