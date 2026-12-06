@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "project": "YZ Farm Life",
+  "scope": "HD HUD asset candidates; no runtime integration",
+  "assets": [
+    {
+      "assetId": "PSL02-WO-367",
+      "workOrderNumber": 367,
+      "ownerId": "hud-inventory-icon",
+      "name": "Ikon inventory",
+      "sourceFile": "masters/PSL02-WO-367-inventory-icon.svg",
+      "runtimeFile": null,
+      "variant": "standalone vector inventory backpack icon with cream body, forest-green outline and warm-gold pocket",
+      "canvasSize": [
+        128,
+        128
+      ],
+      "viewBox": "0 0 32 32",
+      "colorMode": "SVG vector",
+      "sourceSHA256": "6fc81d652293f587ca110a3d2c300af91d6eb1e3dafa3ff16663aef04136ba86",
+      "gitBlob": "71dc90575901ed85d581ad84300505dd079da4d4",
+      "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+      "consumer": "HUD inventory control icon candidate only; runtime integration and size review pending.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "HUD inventory control",
+        "displaySizeWorldPx": null,
+        "depth": "SCREEN_SPACE_UI",
+        "scale": "NOT_VALIDATED",
+        "reason": "Candidate master only; not integrated."
+      },
+      "qa": {
+        "xmlParse": "PASS",
+        "singleIndependentIcon": "PASS",
+        "viewBox": "0 0 32 32",
+        "background": "transparent",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    }
+  ]
+}

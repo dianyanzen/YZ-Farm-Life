@@ -3133,6 +3133,25 @@
       "qa": "RGBA true alpha; threshold-32 bounds [288, 138, 1013, 1056] within 3 px of WRG-13; corners [0,0,0,0]; empty glass visually reviewed.",
       "auditNotes": "State variant paired with WRG-13 full and WO-365 partial; no runtime integration.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 367,
+      "assetId": "PSL02-WO-367",
+      "name": "Ikon inventory",
+      "location": "Game HUD inventory control",
+      "method": "CPU_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/ui/hud-20261207/masters/PSL02-WO-367-inventory-icon.svg",
+      "candidateSHA256": "6fc81d652293f587ca110a3d2c300af91d6eb1e3dafa3ff16663aef04136ba86",
+      "gitBlob": "71dc90575901ed85d581ad84300505dd079da4d4",
+      "canvasSize": [
+          128,
+          128
+      ],
+      "colorMode": "SVG vector",
+      "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+      "qa": "XML parse PASS; standalone 32x32 viewBox; transparent vector; runtime scale not tested.",
+      "auditNotes": "No dedicated standalone inventory icon candidate found; FarmIcon is general runtime code and remains unchanged.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
