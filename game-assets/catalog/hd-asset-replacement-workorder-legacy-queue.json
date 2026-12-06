@@ -2213,6 +2213,26 @@
     "qa": "Existing asset decode/alpha/visual candidate record retained; segment direction, footprint and PSL-04 seam are not validated.",
     "auditNotes": "An existing natural riverbank-edge master matches the requested edge role, so no duplicate was produced. Its existing owner is PSL-02; exact transition placement, orientation and continuity with PSL-04 river surface remain review gates.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+  },
+  {
+    "workOrderNumber": 317,
+    "assetId": "WAT-04",
+    "name": "Tepian sungai berbatu",
+    "location": "PSL-04 Bantaran Sungai / CIK riparian edge candidate",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/WAT-04-natural-riverbank-edge.png",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "referenceSHA256": "0c00b448dda78a24516d1a3dab4e3dd940c7d253c3ab1eff69899dba5aee9216",
+    "referenceGitBlob": "662724b6e843df166cdd8f4e9d5757f66840e122",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-04-natural-riverbank-edge.png",
+    "candidateSHA256": "0c00b448dda78a24516d1a3dab4e3dd940c7d253c3ab1eff69899dba5aee9216",
+    "gitBlob": "662724b6e843df166cdd8f4e9d5757f66840e122",
+    "provenance": "Existing native ImageGen WAT-04 rocky bank master, owner CIK-natural-riverbank-edge; no new image generated.",
+    "qa": "Existing source decode and transparency candidate record retained; footprint, flow direction, placement and runtime seam not run.",
+    "auditNotes": "Existing rocky riverbank edge is explicitly owned by the CIK riparian corridor and closely matches PSL-04 Bantaran Sungai. Kept without duplication; exact segment placement, current continuity and runtime approval remain pending.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
