@@ -3152,6 +3152,25 @@
       "qa": "XML parse PASS; standalone 32x32 viewBox; transparent vector; runtime scale not tested.",
       "auditNotes": "No dedicated standalone inventory icon candidate found; FarmIcon is general runtime code and remains unchanged.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 368,
+      "assetId": "PSL02-WO-368",
+      "name": "Ikon gudang",
+      "location": "Game HUD / player feedback",
+      "method": "CPU_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/ui/hud-20261207/masters/PSL02-WO-368-warehouse-icon.svg",
+      "candidateSHA256": "d24008241104fbf6d2d686efb1cbc154ddab4361307656c600359711bb43471d",
+      "gitBlob": "7eebe6b88f726cff17125ab4408bed34fe7fbc54",
+      "canvasSize": [
+          128,
+          128
+      ],
+      "colorMode": "SVG vector",
+      "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+      "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
+      "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
