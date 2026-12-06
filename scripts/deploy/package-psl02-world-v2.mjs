@@ -105,7 +105,16 @@ try{
    assert.ok(await page.evaluate(()=>livingPathCheck()>0));
    assert.equal(await page.evaluate(()=>core.D.objects.filter(o=>LIVING_ASSETS.some(r=>r.owner===o[0])).length),9);
    assert.equal(await page.evaluate(()=>[...livingImages.values()].every(e=>e.bounds.length===4)),true);
-   await page.evaluate(async()=>{const original=livingImages;await loadLivingCandidates([]);if(original!==livingImages||livingImages.size!==10)throw Error('Failed import changed accepted candidate set')});
+   // Regression: real decoded alpha bounds of the tank assembly must not obscure the faucet.
+   assert.equal(await page.evaluate(()=>{
+     const box=(row,o,elevation=0)=>{const entry=livingImages.get(row.name),p=livingPlacement(row,o,entry,elevation),[l,t,r,b]=entry.bounds,k=p.width/entry.bitmap.width;return {left:p.left+l*k,right:p.left+r*k,top:p.top+t*k,bottom:p.top+b*k,height:(b-t)*k}};
+     const faucet=core.D.objects.find(o=>o[0]==="faucet"),tank=core.D.objects.find(o=>o[0]==="tank");
+     const a=box(LIVING_ASSETS.find(r=>r.owner==="faucet"),faucet),stand=box(LIVING_ASSETS.find(r=>r.part==="stand"),tank),vessel=box(LIVING_ASSETS.find(r=>r.part==="vessel"),tank,stand.height*.83);
+     const overlap=(b,c)=>Math.min(b.right,c.right)>Math.max(b.left,c.left)&&Math.min(b.bottom,c.bottom)>Math.max(b.top,c.top);
+     return !overlap(a,stand)&&!overlap(a,vessel);
+   }),true,"Tank must not visually obstruct faucet");
+
+   await page.evaluate(async()=>{const original=livingImages,status=$("living-status").textContent;await loadLivingCandidates([]);if(original!==livingImages||livingImages.size!==10||!$("living-status").textContent.startsWith("Gagal:"))throw Error('Failed import changed accepted candidate set or hid failure');$("living-status").textContent=status});
    assert.deepEqual(await page.evaluate(()=>core.audit()),{footprints:19,clear:19,overlaps:0,plots:48,reachablePlots:48,targets:13,reachable:814});
    assert.equal(await page.locator('[data-dir], [data-action]').count(),0);
    await page.locator('#world').scrollIntoViewIfNeeded();
