@@ -2172,6 +2172,27 @@
     "qa": "1254x1254 RGB seamless material; repeat-edge QA recorded PASS; runtime/PSL-04 mapping and mobile readability not run.",
     "auditNotes": "An existing HD stone footpath material matches the pedestrian-path surface role. Keep it as a candidate rather than duplicate; actual PSL-04 corridor, width, adjacency to river/road and player collision remain unverified. Existing owner remains PSL-02 until cross-chunk asset policy is approved.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+  },
+  {
+    "workOrderNumber": 315,
+    "assetId": "WAT-02",
+    "name": "Permukaan sungai bantaran",
+    "location": "PSL-04 Bantaran Sungai / connected river surface",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/WAT-02-deep-river-water-imagegen.png",
+      "src/lib/game/pasirluyu-areas.ts",
+      "src/lib/game/model.ts"
+    ],
+    "referenceSHA256": "eee82598e74f4f91039fdc107c6412c180045c66a773db23bb1ecafffc591b5e",
+    "referenceGitBlob": "416a20fb9bfe579acc971ff7855e119194189036",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-02-deep-river-water-imagegen.png",
+    "candidateSHA256": "eee82598e74f4f91039fdc107c6412c180045c66a773db23bb1ecafffc591b5e",
+    "gitBlob": "416a20fb9bfe579acc971ff7855e119194189036",
+    "provenance": "Existing native ImageGen WAT-02 river-water master; no new artwork generated.",
+    "qa": "Existing master record includes repeatable water material; PSL-04 river-edge flow, level, lighting and runtime map are not validated.",
+    "auditNotes": "A river-water surface master already exists and the river is continuous across the locked chunk portals, so no duplicate was generated. Existing owner remains psl02-deep-river-surface; suitability and scale at PSL-04 require cross-chunk visual review.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
