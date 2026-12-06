@@ -3835,11 +3835,17 @@
       "category": "Inggit warung",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-18-teak-brass-hanging-lantern.png"
+      ],
+      "sourceSHA256": "df691ce92e0ebe41f04dbc11f276d52f2458b29ea96a40dbf576c88202ff1c4d",
+      "provenance": "Native Codex ImageGen edit call exec-caa95d53-7724-40ca-8ba6-719746f47772; generated 2026-12-06; initial chain-clipped candidate rejected",
+      "auditNotes": "Existing standalone teak-and-brass hanging lantern master verified against manifest SHA-256 and Git blob; ceiling mount and lighting safety/runtime remain unvalidated."
     },
     {
       "id": "WRG-19",
