@@ -4615,17 +4615,23 @@
         "auditNotes": "Standalone single smooth river stone visually reviewed; manifest SHA-256, Git blob, and RGBA PNG decode verified. Water contact, scale, and placement remain pending."
       },
     {
-      "id": "DEC-02",
-      "name": "Batu sedang",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-02",
+        "name": "Batu sedang",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "HYBRID_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-02-medium-river-stone.png"
+        ],
+        "sourceSHA256": "7f579e161e2a6cf084c6b72815d9cfd91ba35d2e08903121c5c91fe9ac059fd3",
+        "provenance": "Native Codex ImageGen call exec-fab79707-4244-43e3-9a81-432939f2590b; generated 2026-12-06",
+        "auditNotes": "Standalone elongated medium river stone visually reviewed and distinct in dimensions from DEC-01 small stone; manifest SHA-256, Git blob, and RGBA PNG decode verified. Waterline, scale, and placement remain pending."
+      },
     {
       "id": "DEC-03",
       "name": "Batu besar",
