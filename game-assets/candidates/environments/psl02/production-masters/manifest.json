@@ -408,6 +408,63 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "INF-13",
+                       "ownerId":  "road-culvert",
+                       "name":  "Gorong-gorong",
+                       "sourceFile":  "masters/INF-13-road-culvert.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-stone-headwall-and-barrel",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             379,
+                                                             223,
+                                                             1186,
+                                                             858
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "863abc0eacf24cb25e109abf5f78323e8673972b40f96772a6ba21f4828f5032",
+                       "gitBlob":  "3df25c87618943489fbc32ae7a9f9a2928e6bb28",
+                       "provenance":  "Native Codex ImageGen call exec-c2ee896a-6aad-4e2e-ad32-5f3bf880d7cd; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One original standalone HD visual candidate for INF-13, a short stone-lined road culvert module. Warm hand-painted local stone, 25-degree orthographic three-quarter camera; one compact masonry headwall and short conduit barrel with a clearly open circular mouth, fitted beige-gray stone and restrained moss. Isolated component, true transparent RGBA and complete margin. No flowing water, outfall location, road, embankment, river, irrigation, second structure, scenery, text or props. Not an engineering specification.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "PSL-02 road crossing; exact route and hydraulic connection undecided",
+                                                  "flowDirection":  null,
+                                                  "geometryAltered":  false,
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 culvert candidate only; no water path or runtime integration",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 379,
+                                                                 223,
+                                                                 1186,
+                                                                 858
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as isolated stone culvert candidate",
+                                  "hydrology":  "NOT_VALIDATED; no water path represented",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
