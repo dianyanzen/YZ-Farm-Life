@@ -3247,6 +3247,25 @@
       "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
       "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 373,
+      "assetId": "PSL02-WO-373",
+      "name": "Ikon interaksi",
+      "location": "Game HUD / player feedback",
+      "method": "CPU_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/ui/hud-20261207/masters/PSL02-WO-373-interaction-icon.svg",
+      "candidateSHA256": "514e2489f9fd7363d8b33581c448f51504c4738130ad48f22b390e6c465bb785",
+      "gitBlob": "1939647369423f828f2df0d0c11aec1bb2a5628b",
+      "canvasSize": [
+          128,
+          128
+      ],
+      "colorMode": "SVG vector",
+      "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+      "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
+      "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
