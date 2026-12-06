@@ -5189,9 +5189,17 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "CPU",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "public/game/assets/effects/farm/hoe-0.svg",
+        "public/game/assets/effects/farm/hoe-1.svg",
+        "public/game/assets/effects/farm/hoe-2.svg",
+        "public/game/assets/effects/farm/hoe-3.svg"
+      ],
+      "provenance": "Existing four-frame hoe effect mapped by src/lib/game/farm-effect-art.ts and rendered by Phaser; frame SHA-256: 0:8dd5babb78953b1862d944e2683a09a7fd677884dd8f93f27df799c8dcd7eafa; 1:8428fa761258079e6848ebae13b181ce0bd137e5cccb202a2f801ef031d8754a; 2:a1820eb6c45e1c1b5d8f26959b60aa2dcf7550ea391cf470478ac470087f80c7; 3:f23b686edf3e67ef8d60f225aa2e992000bd63368b2cf50d2b38fcdea5299fa9",
+      "auditNotes": "Existing deterministic 16x16 SVG hoe/action effect frames are functional CPU-rendered primitives. They may cover digging action feedback but do not establish a high-resolution standalone particle master. Preserve current effect; HD fidelity and scene-scale review pending. No duplicate art created."
     },
     {
       "id": "FX-12",
