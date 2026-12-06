@@ -2376,6 +2376,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "FRM-15",
+                       "ownerId":  "yanzen-farm-bamboo-fence-post",
+                       "name":  "Tiang pagar bambu",
+                       "sourceFile":  "masters/FRM-15-bamboo-fence-post.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-upright-bamboo-stake-two-tie-cords",
+                       "canvasSize":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             407,
+                                                             53,
+                                                             621,
+                                                             1503
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "0aa7fc69aa97468ef06641de0ae45d474d7d537eb7d5e53427cfac1e162cff3c",
+                       "gitBlob":  "c9dd2eafa3968fb38cef8cb6e526c4018feacee8",
+                       "provenance":  "Native Codex ImageGen call exec-0600791f-c070-4737-a6e4-ab90cb142bb3; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate FRM-15: one reusable bamboo fence post for assembling PSL-02 farm garden boundaries. Warm hand-painted 3D chibi Indonesian rural asset style, fixed 25-degree orthographic three-quarter view. One straight upright weathered green-gold bamboo pole with natural nodes, neatly cut slightly pointed base and flat capped top, two small coils of natural-fiber tie cord attached near likely rail heights. No horizontal rails, other posts, fence panel, ground, plants, tools, people, text, watermark, collage or background. Entire single pole isolated with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Modular crop-fence system; spacing, insertion depth and rail heights pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 bamboo fence-post master candidate only; not assembled",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 407,
+                                                                 53,
+                                                                 621,
+                                                                 1503
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one upright bamboo post with two tie loops",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
