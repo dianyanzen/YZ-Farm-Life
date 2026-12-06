@@ -56,3 +56,12 @@ The QA-only Vercel previews contained an inert page and had no game payload; the
 ## Next action
 
 Use the stable Tester game and artwork gallery for Founder visual review. Resolve scene scale, ground anchors and environmental balance before granting visual approval. Then continue the existing FieldEngine/GameState projection work, complete PSL-02’s independent gameplay scope and update the parity matrix from tested runtime evidence. Run the browser suites in an environment that provides Chromium’s Linux dependencies before treating `qa:check` as passed. Define a Tester-specific anonymous route build within the 12-function plan limit, with no production credentials, before publishing a full-source runtime candidate.
+
+
+## PSL-02 path audit follow-up — 6 December 2026
+
+The owner identified that the home footpath did not provide a deliberate, continuous frontage route past the tool shed to the riverside road. The previous spatial audit checked collisions and general reachability, but did not assert this required destination-to-destination route. On the existing PR #23 branch, the candidate path now leaves the south home door at (3,4), joins at (9,6), passes the shed access/frontage at (11,4), rounds the shed east edge at (13,4), and reaches the southern road at (12,20). Locked road, water, bridge, building and save coordinates were not moved.
+
+**Verified from candidate source:** all inline JavaScript parses; the exact lab `livingPathCheck()` was executed with the candidate map's collision/farm geometry and returned 79 segment samples with no failure. The candidate core self-test returned 69 checks. Its spatial audit still reports 19 clear footprints, zero footprint overlaps, 48/48 reachable farm tiles, 13 accessible targets, and 814 reachable tiles. The required route tiles are walkable and outside farm beds. These are deterministic source-level results, not browser or visual approval.
+
+**Still outstanding:** native Playwright desktop/mobile smoke has not run in this environment; no Vercel deployment exists for commit `2a4430364fd47a145f4057c23292b1f06836398e`; actual device screenshot review, visual scale/anchor QA, and visual approval remain pending. The stable Tester alias was not changed. Do not treat the route correction as completion of full PSL-02 visual placement/scale approval.
