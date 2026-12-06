@@ -3339,11 +3339,16 @@
       "category": "Farming",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-17-friendly-batik-scarecrow.png"
+      ],
+      "sourceSHA256": "690cf9e9b56657dbf58c8b7837999ca779c0a3256bb8ad1e43bfc18c98c50ad4",
+      "provenance": "Native Codex ImageGen call exec-bbecf5f2-4c91-4017-a850-21c296aeb751; generated 2026-12-06"
     },
     {
       "id": "FRM-18",
