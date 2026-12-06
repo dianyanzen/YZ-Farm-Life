@@ -162,6 +162,34 @@
       "provenance": "Native Codex ImageGen call exec-824df35a-859c-4cd8-be49-19c4660b4ff4; generated 2026-12-06; no standalone blanket master found; existing bed assembly includes a batik blanket",
       "qa": "1536x1024 RGBA; alpha-32 bounds [308,131,1226,891]; single folded blanket over neutral background; separate scale and placement not proposed.",
       "auditNotes": "Existing bed master already contains an assembled batik blanket. Candidate is kept independent and isolated; do not crop the bed source or overlay this candidate into runtime until the bed assembly is formally disassembled and an approved placement contract exists."
+    },
+    {
+      "workOrderNumber": 218,
+      "assetId": "INT-218",
+      "name": "Lemari pakaian anyaman",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "EX",
+      "status": "KEEP_EXISTING_MASTER_AND_RUNTIME",
+      "runtimeApproved": false,
+      "sourceMasterPath": "game-assets/masters/locations/yanzen/v2/home-cabinet.png",
+      "sourceMasterSHA256": "bd1a3a878118c56db274dae5b4e03658b82dd58a580f7155504a77b91a4b8f43",
+      "sourceMasterCanvasSize": [
+        1024,
+        1536
+      ],
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v2/home-cabinet-runtime.png",
+      "existingRuntimeSHA256": "0b568af8dc52db6457e04c20e49f23461bcb8307aa47de3c4f5d41fe63a6558c",
+      "existingRuntimeCanvasSize": [
+        192,
+        288
+      ],
+      "runtimeDisplaySizeWorldPx": [
+        40,
+        60
+      ],
+      "provenance": "Existing homeCabinet entry in game-assets/catalog/runtime-raster-exports.json; source is original YZ Farm Life artwork, runtime resized preserving transparency.",
+      "qa": "Master/runtime PNG decode PASS; master 1024x1536 RGBA, runtime 192x288 RGBA; uniform aspect ratio preserved; runtime catalog confirms 40x60 world-px display; visual review PASS as one tall woven-front wardrobe.",
+      "auditNotes": "Existing integrated cabinet has woven rattan doors and functions as Yanzen home wardrobe. Keep; do not generate a duplicate. No owner visual approval inferred; runtime integration is already present."
     }
   ]
 }
