@@ -3965,6 +3965,25 @@
       "qa": "Existing manifest owner, source SHA-256, and Git blob verified.",
       "auditNotes": "Work-order instance matches prior owner candidate FRM-16 (Pintu pagar kebun); no cross-owner reuse.",
       "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+  },
+    {
+      "workOrderNumber": 410,
+      "assetId": "FRM-14",
+      "ownerId": "yanzen-farm-bamboo-fence-corner",
+      "name": "Pagar serong kebun",
+      "location": "PSL-02 garden instance",
+      "method": "KEEP_EXISTING_CANDIDATE",
+      "existingAssetsReviewed": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/FRM-14-bamboo-crop-fence-corner.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-14-bamboo-crop-fence-corner.png",
+      "candidateSHA256": "9692f1c65b7453589b34c1ffb256f571172f2d4acaf2746ce586fe52f21b0411",
+      "gitBlob": "2a676db85fdc63c8e067ce1e6356988ae575dbd9",
+      "provenance": "Existing registered FRM-14 master owned by yanzen-farm-bamboo-fence-corner; no asset generated or copied.",
+      "qa": "Existing manifest owner, source SHA-256, and Git blob verified.",
+      "auditNotes": "Work-order instance matches prior owner candidate FRM-14 (Pagar bambu sudut); no cross-owner reuse.",
+      "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
