@@ -2096,6 +2096,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "SHD-12",
+                       "ownerId":  "yanzen-tool-shed-tool-storage-cabinet",
+                       "name":  "Tempat penyimpanan alat",
+                       "sourceFile":  "masters/SHD-12-woven-tool-storage-cabinet.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-closed-upright-bamboo-woven-storage-cabinet",
+                       "canvasSize":  [
+                                          1199,
+                                          1312
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             229,
+                                                             30,
+                                                             949,
+                                                             1292
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "84a121d5d5b9440171f19e489659de55cec93f5cb3ad523b9f7f08afb46fc646",
+                       "gitBlob":  "f1e4aef28787434512d4c21c2e633206990902c6",
+                       "provenance":  "Native Codex ImageGen call exec-b898a886-adb1-4d9d-9da3-df88fb362d99; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate SHD-12: compact vertical tool-storage stand for small rural Sundanese tool shed in PSL-02, distinct from freestanding hand-tool display rack. One closed lidded woven bamboo-and-teak storage cabinet with narrow upright profile, two simple doors and small carved wooden pulls, sturdy humble practical. Warm hand-painted 3D chibi style, fixed 25-degree orthographic three-quarter view. No tools protruding, labels, second furniture, wall, floor, shed, people, text, watermark, collage or background. Isolated centered with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Tool shed interior storage; wall face and clearance unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 woven storage cabinet master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 229,
+                                                                 30,
+                                                                 949,
+                                                                 1292
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one upright woven-bamboo cabinet with shut doors",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
