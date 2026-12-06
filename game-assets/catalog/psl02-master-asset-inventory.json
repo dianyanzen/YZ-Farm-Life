@@ -3853,11 +3853,17 @@
       "category": "Inggit warung",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-19-woven-bamboo-warung-awning.png"
+      ],
+      "sourceSHA256": "257552e879f66dbfc80c826c1782f372af7613cad27d80479ba7812199e44d10",
+      "provenance": "Native Codex ImageGen call exec-0b5e25f6-a3e2-44a9-ad49-57a11df9997d; generated 2026-12-06",
+      "auditNotes": "Existing woven bamboo warung awning master verified against manifest SHA-256 and Git blob; attachment points and fit with WRG-01/02 remain unvalidated."
     },
     {
       "id": "WRG-20",
