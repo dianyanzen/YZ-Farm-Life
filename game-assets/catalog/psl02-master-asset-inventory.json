@@ -4321,17 +4321,23 @@
         "auditNotes": "Standalone bamboo clump treated as one independently placeable vegetation group; culms and foliage form one natural cluster with no ground props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-10",
-      "name": "Pohon peneduh",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-10",
+        "name": "Pohon peneduh",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-10-village-shade-tree.png"
+        ],
+        "sourceSHA256": "b7abc9bce5878fcc8812c07e15374be53cd1392367bb0b8500c7b0bc8e61c831",
+        "provenance": "Native Codex ImageGen call exec-35cbba11-ce50-482d-8889-92c41452173c; generated 2026-12-06; framing edit from call exec-d0f96c51-b2c5-4616-a98a-f1e2e88b4113",
+        "auditNotes": "Standalone village shade tree with one trunk and connected canopy; no unrelated props or ground clutter. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, canopy clearance, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-11",
       "name": "Semak hijau rendah",
