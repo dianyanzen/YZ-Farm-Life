@@ -3216,6 +3216,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-03",
+                       "ownerId":  "yanzen-livestock-coop-fence",
+                       "name":  "Pagar kandang ayam",
+                       "sourceFile":  "masters/LST-03-coop-bamboo-wire-fence-panel.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-low-bamboo-frame-fine-dark-wire-panel",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             187,
+                                                             119,
+                                                             1349,
+                                                             930
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "ceb26520a0d6df786f664065304fecb219637ece188bc56cf822267119f1f294",
+                       "gitBlob":  "2d19fcbfa6437d5932c0596f5fdc0fe8888cd1cd",
+                       "provenance":  "Native Codex ImageGen call exec-93c9f193-18ea-4974-a633-7c7fcb745c62; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate LST-03: short low chicken-coop fence segment for PSL-02. Warm hand-painted 3D chibi Indonesian rural farm art, fixed 25-degree orthographic three-quarter view. One modular panel with two solid dark teak posts, low bamboo rail frame and neatly tensioned fine dark woven wire mesh so chickens stay contained while enclosure remains light. No chickens, gate, coop wall, ground, straw, eggs, feeder, people, text, watermark, collage or background. Complete isolated panel with padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Chicken enclosure perimeter; panel length, predator safety and coop access pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 coop fence master candidate only; not installed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 187,
+                                                                 119,
+                                                                 1349,
+                                                                 930
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one low bamboo-framed fine-wire coop panel",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
