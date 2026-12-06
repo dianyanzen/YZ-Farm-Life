@@ -82,3 +82,10 @@ The original tank vessel's projected visible bounding box overlapped 95.5% of th
 ### Remaining gate
 
 Native Git checkout failed with DNS resolution for github.com in container. Real browser visual, actual tank deck contact, crop/vegetation depth, touch hit region of tall art versus tile footprint, payload and memory profiling, complete native package output/digest, remote anonymous HTTP smoke and visual approval remain unverified. Vercel Tester deployment metadata returned READY for deployment `dpl_J6R9rpU2hF3bv3wn7x8zM4eWdEfQ`; no linked Git SHA was supplied, so it cannot certify this PR. No merge, deployment or database change. Keep PR #22 draft until required native/visual gates pass.
+
+
+## House-to-riverside footpath correction (6 December 2026)
+
+The house route now leaves the south door at tile (3,4), joins the shared path at (9,6), runs along the south frontage of the tool shed through its access tile (11,4), rounds its east edge at (13,4), and descends to tile (12,20) on the riverside road. The east-side leg stays outside the shed footprint and outside both farm beds. The road endpoint is aligned to the existing southern road geometry; road, river, bridge, building and save coordinates remain unchanged.
+
+The lab's `livingPathCheck()` now verifies every footpath tile against collision and farm masks, requires the house, shed-frontage, shed-east-side and road-junction tiles, checks orthogonal graph connectivity from the house door to the road, and confirms the endpoint is on the existing road. The native browser smoke already calls this checker on desktop and mobile. A deterministic geometry replay of the proposed route found zero blocked or farm-overlapping cells across 79 segment samples; the terminus is walkable and within the road envelope. This validates tile metadata only. PNG alpha anchors, perceived scale, scene composition, actual device rendering and visual approval still require native browser review.
