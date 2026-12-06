@@ -11029,6 +11029,60 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-210",
+                     "workOrderNumber": 210,
+                     "ownerId": "yanzen-home-interior-floor",
+                     "name": "Lantai rumah Yanzen",
+                     "sourceFile": "masters/INT-210-home-floor-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "warm-honey-brown-staggered-plank-floor-surface",
+                     "canvasSize": [
+                       1254,
+                       1254
+                     ],
+                     "colorMode": "RGB",
+                     "sourceSHA256": "d46fa51e74c48d5e4208c30d729e1ff4bdb0147fec6910f0299be28cea4754e0",
+                     "gitBlob": "0d30e6109365c751d8973721600ec313046e0772",
+                     "legacyRuntimeFile": "public/game/assets/locations/yanzen/v7/home-floor.png",
+                     "legacyRuntimeSHA256": "a4afc1c92b46507302f4bcfa8225395c1df05ffe24b22c1545c3790a42fa3457",
+                     "legacyRuntimeCanvasSize": [
+                       480,
+                       320
+                     ],
+                     "legacyVisibleAlphaBounds": [
+                       160,
+                       120,
+                       340,
+                       280
+                     ],
+                     "provenance": "Native Codex ImageGen call exec-cfa5dbf0-baab-4a27-8b9b-addf79918e55; generated 2026-12-06; replaces low-resolution pixel-art floor as an isolated review candidate only",
+                     "styleReference": "public/game/assets/locations/yanzen/v7/home-floor.png; game-assets/catalog/yanzen-interior-v7.json",
+                     "generationPrompt": "Create one original HD material master for YZ Farm Life work-order asset 210, the interior wooden floor of Yanzen's modest Sundanese home. Seamless square repeatable texture, warm honey-brown timber planks with subtle hand-painted grain, narrow horizontal boards and staggered joints, simple clean joinery, cozy and well kept, coherent with a high-resolution stylized 2.5D farming RPG. Fixed 25-degree orthographic surface reference with no perspective convergence; even soft daylight, low contrast suitable for gameplay. Fill the full square image edge to edge and make all four edges tile seamlessly. No room walls, no furniture, no door, no rug, no objects, no shadows, no text, no border, no atlas, no scene.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home interior, PSL-02; room mapping and exact displayed area follow existing yanzen-room-layout.json",
+                       "displaySizeWorldPx": null,
+                       "tileFootprint": null,
+                       "surfaceMapping": "Single full floor material candidate; do not tile-repeat until seam review",
+                       "scale": "NOT_VALIDATED"
+                     },
+                     "consumer": "Yanzen home interior floor candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "colorMode": "PASS_RGB_OPAQUE",
+                       "visualReview": "PASS for warm hand-painted plank floor surface",
+                       "edgeMeanAbsoluteDifferenceRGB": {
+                         "topBottom": 9.646,
+                         "leftRight": 4.922
+                       },
+                       "seamlessRepeat": "NOT_VERIFIED; edge difference is nonzero, so candidate is not approved for tile repetition",
+                       "runtimeFit": "NOT_RUN",
+                       "worldScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
