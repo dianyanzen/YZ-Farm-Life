@@ -1533,5 +1533,24 @@
     "auditNotes": "WRG-01 is the separate Inggit warung roof owner. Existing market kiosks have their own attached roofs; this candidate represents the distinct modular market warung roof. Fit and integration pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 286,
+    "assetId": "MKT-286",
+    "name": "Fasad warung pasar",
+    "location": "PSL-01 Pasar Warga / market warung shell",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/WRG-02-warung-front-facade.png",
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-286-market-warung-facade-imagegen.png",
+    "candidateSHA256": "6a43969c5741a916db8bb57bf59fd231c3d20e6da656a40e4904a1998a417a7e",
+    "gitBlob": "afa8cf848eaf1f1e705cafc58d12588b737286cc",
+    "provenance": "Native Codex ImageGen call exec-c70abfec-a5c0-464e-9ff8-a213af7196b2; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [240, 31, 1301, 997]; door and window apertures alpha=0; facade only reviewed.",
+    "auditNotes": "WRG-02 belongs to the Inggit warung; PSL-01 market warung is a separate owner. Door leaf, counter, awning, and sign remain separate work-order components. Assembly alignment pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

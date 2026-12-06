@@ -1452,6 +1452,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-286",
+      "workOrderNumber": 286,
+      "ownerId": "psl01-market-warung-front-facade",
+      "name": "Fasad warung pasar",
+      "sourceFile": "masters/MKT-286-market-warung-facade-imagegen.png",
+      "runtimeFile": null,
+      "variant": "woven-bamboo-and-teak-front-with-open-door-and-service-window-apertures",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        240,
+        31,
+        1301,
+        997
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "6a43969c5741a916db8bb57bf59fd231c3d20e6da656a40e4904a1998a417a7e",
+      "gitBlob": "afa8cf848eaf1f1e705cafc58d12588b737286cc",
+      "provenance": "Native Codex ImageGen call exec-c70abfec-a5c0-464e-9ff8-a213af7196b2; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "Standalone modular front facade shell for a PSL-01 market warung: dark teak frame, woven bamboo panels, one open doorway aperture and one open service-window aperture; no roof, door leaf, counter, awning, sign, goods, person or ground; 25-degree three-quarter view, hand-painted 2.5D YFL, transparent RGBA.",
+      "consumer": "PSL-01 market warung facade shell candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga market warung shell",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Door/window dimensions and alignment with separate roof, door, and counter components require review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          240,
+          31,
+          1301,
+          997
+        ],
+        "boundaryCheck": "PASS: facade frame within canvas; door and service apertures transparent",
+        "visualReview": "PASS: one bamboo-and-teak facade module with distinct open apertures; no roof/door/counter",
+        "atomicity": "PASS: one facade component",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
