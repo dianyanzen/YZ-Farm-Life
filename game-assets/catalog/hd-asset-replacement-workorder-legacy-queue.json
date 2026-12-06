@@ -2029,6 +2029,26 @@
     "qa": "1536x1024 RGBA; alpha bounds threshold 8 [31,97,1503,967]; transparent corners; one fern clump; scale and road clearance not tested.",
     "auditNotes": "No PSL-03 vegetation master found. Existing VEG-14/VEG-11 belong to Yanzen vegetation owners and are not reused. New candidate is one plant only. Location on verge and route clearance require runtime review.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 308,
+    "assetId": "TER-308",
+    "name": "Pohon peneduh gang",
+    "location": "PSL-03 Gang Pasirluyu / open public margin, exact tile pending",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/VEG-10-village-shade-tree.png",
+      "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "b7abc9bce5878fcc8812c07e15374be53cd1392367bb0b8500c7b0bc8e61c831",
+    "referenceGitBlob": "01dcd09218903d2175b35fc7d88ff8a12189ac21",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-308-gang-shade-tree-imagegen.png",
+    "candidateSHA256": "ad39a5d8d6b40e4f9cc1630b8d393043039bb49cb832ac86809ac1ee33ecf831",
+    "gitBlob": "2c2744fdd4463f1ba647ef6c50ee1a2b1896e140",
+    "provenance": "Native Codex ImageGen call exec-3b2c3324-1041-49f1-8152-18ac1c4cbc17; generated 2026-12-07; first similar draft rejected; final generated without reference image.",
+    "qa": "1536x1024 RGBA; alpha bounds threshold 8 [92,11,1496,1012]; alpha corners <=1; one asymmetrical shade tree; no ground shadow; scale/occlusion not tested.",
+    "auditNotes": "Existing VEG-10 is a Yanzen-owned shade-tree master; not reused. Initial referenced draft was rejected for near-duplicate silhouette. Final master was generated independently with a distinct airy, right-spreading crown. Placement, clearance, trunk collision and scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

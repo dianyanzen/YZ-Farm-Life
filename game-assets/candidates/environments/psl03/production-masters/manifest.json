@@ -1647,6 +1647,93 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-308",
+      "workOrderNumber": 308,
+      "ownerId": "psl03-gang-street-tree",
+      "objectId": "psl03-shade-tree-01",
+      "name": "Pohon peneduh gang ? tajuk payung asimetris",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-308-gang-shade-tree-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one mature high-fork tropical shade tree with airy right-spreading asymmetrical canopy; no fruit/flowers",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        92,
+        11,
+        1496,
+        1012
+      ],
+      "sourceSHA256": "ad39a5d8d6b40e4f9cc1630b8d393043039bb49cb832ac86809ac1ee33ecf831",
+      "gitBlob": "2c2744fdd4463f1ba647ef6c50ee1a2b1896e140",
+      "provenance": "Native Codex ImageGen call exec-3b2c3324-1041-49f1-8152-18ac1c4cbc17; generated 2026-12-07 without image reference after rejecting a visually duplicated draft. PSL-02 VEG-10 inspected for comparison only.",
+      "generationPrompt": "Original PSL-03 shade tree with a slightly leaning dark trunk that forks high into long horizontal limbs and an airy asymmetric umbrella canopy spreading farther right, small matte deep-emerald oval leaves, visible gaps, no spherical layered crown/yellow highlights/fruit/flowers; 25-degree elevated 3/4, true transparent background, one tree only.",
+      "consumer": "PSL-03 Gang Pasirluyu shade-tree candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public street tree, instance 01",
+        "function": "One mature shade tree, ornamental/canopy role only; no species-specific yield or interaction implied.",
+        "intendedLocation": "An open roadside margin or shared neighborhood spot in Gang Pasirluyu, not the road/path; exact coordinates pending.",
+        "candidateFootprintReferenceTiles": [
+          3,
+          3
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": null,
+        "scale": "Not calibrated to 58px chibi reference, alley clearance or existing tree heights.",
+        "perspective": "Three-quarter orthographic intended for 25-degree camera; fit pending.",
+        "anchor": "Trunk base center; alpha-derived anchor pending.",
+        "canopyOcclusion": "Broad canopy may overlap characters and buildings; renderer depth/occlusion not tested.",
+        "collision": "No trunk/root collider or canopy block defined.",
+        "shadow": "Separate ground shadow not included.",
+        "source": "Work-order item 308, shade tree; no exact placement design found."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 public margin, exact tile pending",
+        "displaySizeWorldPx": null,
+        "depth": "STREET_VEGETATION",
+        "scale": "NOT_VALIDATED",
+        "reason": "Canopy obstruction, trunk collision, route clearance, character scale and mobile readability not validated."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-10-village-shade-tree.png",
+          "sourceSHA256": "b7abc9bce5878fcc8812c07e15374be53cd1392367bb0b8500c7b0bc8e61c831",
+          "gitBlob": "01dcd09218903d2175b35fc7d88ff8a12189ac21",
+          "status": "Yanzen shade-tree owner, not shared; compared against early draft. Final silhouette generated without reference."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No separate public shade-tree placement in current renderer."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          92,
+          11,
+          1496,
+          1012
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "oneTree": "PASS by visual inspection",
+        "distinctSilhouette": "PASS by comparison against VEG-10",
+        "externalGroundShadow": "NONE",
+        "runtimeScale": "NOT_RUN",
+        "canopyOcclusion": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
