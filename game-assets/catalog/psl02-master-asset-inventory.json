@@ -3084,10 +3084,15 @@
       "name": "Bibit timun",
       "category": "Farming",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-01-cucumber-seed-imagegen.png"
+      ],
+      "sourceSHA256": "8595fdb0b6654afedbe4fde57350462c76f4eb3ca29f96e159d54c40a833072f",
+      "provenance": "Native Codex ImageGen call exec-c1555a92-ff4c-48c7-abf4-520c19c44b0d"
     },
     {
       "id": "FRM-02",
