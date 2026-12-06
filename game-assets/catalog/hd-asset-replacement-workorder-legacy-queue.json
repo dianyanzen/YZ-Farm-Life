@@ -2506,6 +2506,27 @@
     "qa": "Existing isolated candidate and source hash verified; exact PSL-04 scale, placement, bank stability, route clearance and owner review pending.",
     "auditNotes": "existing small river stone; cluster count and safe route clearance pending No runtime integration or deployment.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 332,
+    "assetId": "VEG-22",
+    "name": "Lumut batu",
+    "location": "PSL-04 Bantaran Sungai; positions and quantities pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/VEG-22-tropical-moss-patch-imagegen.png",
+        "src/lib/game/pasirluyu-areas.ts",
+        "docs/game-dev/world-geography/WORLD_ATLAS_V3_2_HYDROLOGY_REVIEW.md"
+    ],
+    "referenceSHA256": "58da1d60be5a76f6c94d9420d2a786b3e50620d60d5d835d582edcd90904a715",
+    "referenceGitBlob": "99ba692c36cc87861d1c6da6bf663f195add36c8",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-22-tropical-moss-patch-imagegen.png",
+    "candidateSHA256": "58da1d60be5a76f6c94d9420d2a786b3e50620d60d5d835d582edcd90904a715",
+    "gitBlob": "99ba692c36cc87861d1c6da6bf663f195add36c8",
+    "provenance": "Existing ImageGen VEG-22 master; no new image generated.",
+    "qa": "Existing isolated candidate and source hash verified; exact PSL-04 scale, placement, bank stability, route clearance and owner review pending.",
+    "auditNotes": "existing moss patch; attachment to a specific rock is not part of this independent master No runtime integration or deployment.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
