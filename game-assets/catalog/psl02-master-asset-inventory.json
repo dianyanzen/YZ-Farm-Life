@@ -4669,17 +4669,23 @@
         "auditNotes": "A deliberately grouped stone pile of distinct sizes, one independently placeable decoration; moss is surface detail and not a separate object. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Terrain fit and scale pending."
       },
     {
-      "id": "DEC-05",
-      "name": "Pot tanah liat",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-05",
+        "name": "Pot tanah liat",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-05-empty-terracotta-pot.png"
+        ],
+        "sourceSHA256": "bab9c4a111959c187c50f59374ea94112ec536340cc13729f86e47354cfd28dc",
+        "provenance": "Native Codex ImageGen call exec-aa713dd8-279d-4b69-9352-79f0a02e3538; generated 2026-12-06",
+        "auditNotes": "One empty traditional terracotta pot; no plant or soil is baked in, so contents remain separately placeable. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "DEC-06",
       "name": "Pot semen",
