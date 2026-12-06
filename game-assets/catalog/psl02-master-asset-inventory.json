@@ -5207,9 +5207,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "status": "CPU",
+      "placement": "EXISTING_OUTDOOR_RUNTIME_EFFECT",
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "src/lib/game/draw-world.ts",
+        "src/lib/game/phaser-world.ts"
+      ],
+      "provenance": "Existing deterministic rain layers in draw-world.ts (SHA-256 299b2dfd4487d157f13eec1b57b1cab4f7348c4fb2baa6d0ce50249f2f6784da) and phaser-world.ts (SHA-256 5592c55077ff338631e8ae0522267a115544abb65e934a2a425551481f12382f).",
+      "auditNotes": "Rain already renders in both Canvas and Phaser as 44 deterministic 1x5 streaks on outdoor scenes. This is a CPU effect, not an HD image master; preserve the current implementation. Cross-renderer visual parity, device-scale QA, and owner approval remain pending."
     },
     {
       "id": "FX-13",
