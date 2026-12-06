@@ -5105,9 +5105,10 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "BLOCKED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "auditNotes": "No leaf-sway animation source, owner-specific plant, frame count, or motion contract was found in the current PSL-02 runtime/assets. Existing leaf masters are static and must not be stretched or duplicated into unverified animation frames. Requires a named owner asset and approved per-frame/CPU motion contract; no runtime change made."
     },
     {
       "id": "FX-06",
