@@ -1077,12 +1077,49 @@
       "name": "Gorong-gorong",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "KEEP_MASTER_CPU_DERIVATIVE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-13-road-culvert.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-13-road-culvert-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "863abc0eacf24cb25e109abf5f78323e8673972b40f96772a6ba21f4828f5032",
+      "candidateSHA256": "367898cfc82c44e1528eb421f960c1d803826c895f6a805eacf15aa747c771d7",
+      "provenance": "Existing Native Codex ImageGen exec-c2ee896a-6aad-4e2e-ad32-5f3bf880d7cd preserved unchanged; separate CPU alpha cleanup removes values below 32; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "sourceDimensions": [
+          1536,
+          1024
+        ],
+        "candidateDimensions": [
+          1536,
+          1024
+        ],
+        "sourceAlphaBoundsThreshold32": [
+          379,
+          223,
+          1186,
+          858
+        ],
+        "candidateAlphaBoundsThreshold32": [
+          379,
+          223,
+          1186,
+          858
+        ],
+        "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+        "visualReview": "PASS: isolated stone culvert headwall and open barrel on neutral background",
+        "hydrology": "NOT_VALIDATED; no route, flow or discharge claim",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-14",

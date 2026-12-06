@@ -301,6 +301,7 @@
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
+                                  "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "visualReview":  "PASS as isolated stone footing candidate",
                                   "structuralGeometry":  "NOT_VALIDATED",
                                   "runtimeScale":  "NOT_RUN",
@@ -434,6 +435,9 @@
                        "ownerId":  "road-culvert",
                        "name":  "Gorong-gorong",
                        "sourceFile":  "masters/INF-13-road-culvert.png",
+                       "candidateFile":  "derived/INF-13-road-culvert-alpha-clean-v1.png",
+                       "candidateSHA256":  "367898cfc82c44e1528eb421f960c1d803826c895f6a805eacf15aa747c771d7",
+                       "candidateGitBlob":  "f4576b803259bdc55126da0c14b699821befa7f7",
                        "runtimeFile":  null,
                        "variant":  "single-stone-headwall-and-barrel",
                        "canvasSize":  [
