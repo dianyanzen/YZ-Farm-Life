@@ -551,6 +551,24 @@
       "provenance": "Existing shedLeftWall alias in src/lib/game/yanzen-interior-art.ts and 10x188 trim slot in src/lib/game/yanzen-room-layout.json.",
       "qa": "Existing trim PNG decodes RGBA; verified 10x188 canvas; visual review confirms edge trim only, not a full side-wall surface.",
       "auditNotes": "Do not treat the trim as a wall master. Full wall plane geometry, surface texture, joining edges to floor/back wall, and occlusion against fixtures are undefined. No ImageGen candidate created until these dimensions and contract are established; preserve trim/runtime."
+    },
+    {
+      "workOrderNumber": 236,
+      "assetId": "INT-236",
+      "name": "Dinding kanan gudang Yanzen",
+      "location": "PSL-02 / Yanzen shed interior",
+      "method": "EX",
+      "status": "BLOCKED_MISSING_WALL_PLANE_CONTRACT",
+      "runtimeApproved": false,
+      "existingTrimFile": "public/game/assets/locations/yanzen/v7/shed-right-trim.png",
+      "existingTrimSHA256": "064f60c8e1865c8885706635ecb3667fe54b9e630023df37846fd1d245562cd6",
+      "existingTrimCanvasSize": [
+        10,
+        188
+      ],
+      "provenance": "Existing shedRightWall alias in src/lib/game/yanzen-interior-art.ts and 10x188 trim slot in src/lib/game/yanzen-room-layout.json.",
+      "qa": "Existing trim PNG decodes RGBA; verified 10x188 canvas; visual review confirms edge trim only, not a full side-wall surface.",
+      "auditNotes": "Do not treat the trim as a wall master or reuse left-side geometry. Full right-wall plane, surface texture, join edges and fixture occlusion are undefined. No ImageGen candidate created until the side-wall blueprint and dimensions are approved; preserve runtime trim."
     }
   ]
 }
