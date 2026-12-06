@@ -1033,6 +1033,61 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "HOM-03",
+                       "ownerId":  "yanzen-home-side-wall",
+                       "name":  "Dinding samping rumah",
+                       "sourceFile":  "masters/HOM-03-bamboo-side-wall.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-woven-bamboo-wall-panel",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             283,
+                                                             58,
+                                                             1254,
+                                                             972
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "66d78e572fbb93bdeee2f6a74b3125f574779b860fce2c699ca564d0e4f5d847",
+                       "gitBlob":  "ee0f1c9374c9f0a86a9b08407a5e210a515a329b",
+                       "provenance":  "Native Codex ImageGen call exec-ebc0d6ca-60de-494b-97d3-fa6d8ace58aa; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD master candidate HOM-03, a side-wall section for the existing PSL-02 Sundanese bamboo house. Use the attached house screenshot only for woven-bamboo, dark teak, terracotta and earthy material reference. Fixed 25-degree orthographic three-quarter view. One independent rectangular woven-bamboo wall panel with diagonal infill and sturdy dark timber framing, warm weathered finish. No door, window, roof, stone base, porch, flowers or other house parts. Complete panel, transparent RGBA and clear margins. No scene, character, ground, text, watermark or collage.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing Yanzen home side wall; exact house-side orientation and dimensions not assigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "attachmentAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 home side-wall master candidate only; not assembled into building",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 283,
+                                                                 58,
+                                                                 1254,
+                                                                 972
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one woven-bamboo wall panel matched to current house material",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
