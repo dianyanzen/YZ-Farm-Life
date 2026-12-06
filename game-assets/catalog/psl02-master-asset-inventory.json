@@ -609,13 +609,28 @@
       "name": "Jalan tanah kampung",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "PY",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
+      "method": "EX",
+      "status": "KEEP_HD_MASTER_CANDIDATE_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "candidatePaths": [
         "game-assets/masters/terrain/psl-02/revitalization-v2/footpath-master.png"
-      ]
+      ],
+      "candidateSHA256": "9b0837e71598eef69f541789376d9416c96fefb6e44ca9fbb820be872b7aa7ef",
+      "candidateGitBlob": "c51a9d19c4021800431f1bf6a849f05f55f92f87",
+      "provenance": "Existing native ImageGen master, transferred unchanged 2026-12-05; recorded in game-assets/masters/terrain/psl-02/revitalization-v2/manifest.json.",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "visualReview": "PASS as a high-resolution village dirt footpath candidate; retains grassy/flowered margins",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-03",
