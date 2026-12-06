@@ -7,14 +7,14 @@
   "status": "PLANNING_INVENTORY_NOT_ADMITTED",
   "count": 209,
   "methodCounts": {
-    "EX": 31,
+    "EX": 30,
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 95,
-    "IG+PY": 24,
+    "IG+PY": 25,
     "PY": 49
   },
-  "imagegenCount": 124,
+  "imagegenCount": 125,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -2209,10 +2209,35 @@
       "name": "Pintu kayu",
       "category": "Yanzen home",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_CPU_ALPHA_CLEAN_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-04-wooden-home-door-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/HOM-04-wooden-home-door-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "99121cd38399726cc84c0a452becb27ec3479817196d8f7f84b932115b951470",
+      "candidateSHA256": "faefc1f85db5e2e65b9858dcfaf37b6b754680e32abc2c124b4ea52de7683c10",
+      "provenance": "Native Codex ImageGen call exec-874f094b-c8c8-4b31-8a84-c72bb4848491; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; master unchanged.",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          190,
+          82,
+          825,
+          1451
+        ],
+        "visualReview": "PASS as isolated wooden door",
+        "facadeFit": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "HOM-05",

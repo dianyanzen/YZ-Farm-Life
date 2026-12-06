@@ -7624,6 +7624,58 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "HOM-04",
+                       "ownerId": "yanzen-home-front-door",
+                       "name": "Pintu kayu",
+                       "sourceFile": "masters/HOM-04-wooden-home-door-imagegen.png",
+                       "candidateFile": "derived/HOM-04-wooden-home-door-alpha-clean-v1.png",
+                       "candidateSHA256": "faefc1f85db5e2e65b9858dcfaf37b6b754680e32abc2c124b4ea52de7683c10",
+                       "candidateGitBlob": "003bfa7bb27c7f907dc8d70d7675b6e80744f1e5",
+                       "runtimeFile": null,
+                       "variant": "closed-single-leaf",
+                       "canvasSize": [
+                           1024,
+                           1536
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "99121cd38399726cc84c0a452becb27ec3479817196d8f7f84b932115b951470",
+                       "sourceGitBlob": "a04b7cf5933cf867153d1accd6d72cb7d767887e",
+                       "provenance": "Native Codex ImageGen call exec-874f094b-c8c8-4b31-8a84-c72bb4848491; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; master unchanged.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-02-bamboo-house-facade-imagegen.png",
+                       "generationPrompt": "One closed single-leaf teak door with simple inset planks and modest brass latch/handle, warm hand-painted rural YFL style, fixed 25-degree view, transparent RGBA, no wall or scene.",
+                       "consumer": "Standalone closed door master candidate; frame/opening alignment with HOM-02 facade not validated. Legacy 32x32 house placeholder retained unchanged.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Center doorway of HOM-02 facade",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "anchor": "NOT_VALIDATED",
+                           "zDepth": null
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1024,
+                               1536
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               190,
+                               82,
+                               825,
+                               1451
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup",
+                           "visualReview": "PASS as isolated closed home door on green preview",
+                           "facadeFit": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
