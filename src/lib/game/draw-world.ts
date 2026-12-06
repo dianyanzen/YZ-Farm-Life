@@ -264,7 +264,7 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
   // Player and their current tile target.
   const target=facing(state.player);
   if(state.location==="field" && isFarm(target.x,target.y)){
-    const plot=byTile.get(target.x+","+target.y);
+    const plot=plots.find(p=>p.x===target.x&&p.y===target.y);
     ctx.strokeStyle=plot?.stage===3?"#ffd46e":plot?.watered?"#89dbe8":"#f9e5b3";
     ctx.lineWidth=1;
     ctx.strokeRect(target.x*T+1,target.y*T+1,T-2,T-2);
