@@ -990,6 +990,23 @@
     "qa": "40x50 RGBA; alpha range [0, 56]; alpha-32 bounds [6, 7, 31, 26]; existing narrow light-beam effect preserved.",
     "auditNotes": "Existing runtime effect is specifically shed-vent-light.png (catalog alias shedWindowLight); it is an effect layer, not a physical vent panel. Keep unchanged; no duplicate master created.",
     "status": "KEEP_EXISTING_RUNTIME_EFFECT"
+  },
+  {
+    "workOrderNumber": 257,
+    "assetId": "INT-257",
+    "name": "Cahaya lampu gudang",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "KEEP",
+    "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-lantern-light.png",
+    "existingRuntimeSHA256": "2255d8ac3c0fd4840a84fa38fbf97b5971072d38ac33c7b866ba92547929db41",
+    "gitBlob": "86a45eeffbb407d0fc1e0ae0ca7fa03e1420e891",
+    "existingAssetsReviewed": [
+      "game-assets/catalog/yanzen-interior-v7.json"
+    ],
+    "provenance": "Original project pixel-art runtime glow/effect; no artwork generated.",
+    "qa": "69x53 RGBA; alpha [0, 91]; alpha-32 bounds [13, 4, 57, 43]; existing lamp light effect retained.",
+    "auditNotes": "Existing shed lantern light effect is separate from INT-249 physical wall lantern. Keep unchanged; confirm placement/compositing at runtime review.",
+    "status": "KEEP_EXISTING_RUNTIME_EFFECT"
   }
   ]
 }
