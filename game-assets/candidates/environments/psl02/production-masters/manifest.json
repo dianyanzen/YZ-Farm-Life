@@ -2880,6 +2880,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WRG-16",
+                       "ownerId":  "inggit-warung-food-display-case",
+                       "name":  "Etalase makanan",
+                       "sourceFile":  "masters/WRG-16-warung-glass-food-display-case.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-teak-glass-case-two-shelves-assorted-sundanese-snacks",
+                       "canvasSize":  [
+                                          1402,
+                                          1122
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             231,
+                                                             32,
+                                                             1134,
+                                                             1103
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "479b869149eca9828e774486a42218d23d4e2cd01eb3b52a42b610fb82e44ba5",
+                       "gitBlob":  "0356fac728172f7a93a2eff845916a7386da9556",
+                       "provenance":  "Native Codex ImageGen call exec-34ff6398-521d-4a58-882e-dbf68c165ee2; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate WRG-16: compact glass-front food display case for Inggit village warung in PSL-02. Warm hand-painted 3D chibi Indonesian prop art, fixed 25-degree orthographic three-quarter view. One small dark teak counter cabinet with clear glass display front and two interior shelves holding neatly arranged banana-leaf snacks, fried tempeh pieces and pastel cakes; readable transparent glass and warm wood frame. No signage, text, people, counter extension, second case, floor, wall, watermark, collage or background. Entire cabinet isolated with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Inggit warung service zone; counter relation and interaction access unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 food display case master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 231,
+                                                                 32,
+                                                                 1134,
+                                                                 1103
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one teak glass-front case with two shelves of snacks",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
