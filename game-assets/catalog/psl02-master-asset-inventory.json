@@ -5287,9 +5287,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "CPU",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "src/lib/game/draw-world.ts",
+        "src/lib/game/phaser-world.ts"
+      ],
+      "provenance": "Existing Canvas/Phaser day-night renderers; source hashes: src/lib/game/draw-world.ts=299b2dfd4487d157f13eec1b57b1cab4f7348c4fb2baa6d0ce50249f2f6784da; src/lib/game/phaser-world.ts=5592c55077ff338631e8ae0522267a115544abb65e934a2a425551481f12382f",
+      "auditNotes": "No dedicated moonlight effect or master was found; existing night overlay does not define moon illumination, cast direction, or reflective response. Treat as CPU lighting-system work and keep separate from the generic darkening pass. Moon direction/intensity and scene QA are pending."
     },
     {
       "id": "FX-18",
