@@ -3763,11 +3763,17 @@
       "category": "Inggit warung",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-14-sundanese-warung-meal-plate.png"
+      ],
+      "sourceSHA256": "4e402a4340fc50f5e1336ff4acb3e82d977c44086bb51343e6da814ccfbffc8a",
+      "provenance": "Native Codex ImageGen call exec-350a2381-23c6-48d4-a4e0-0273a0939d07; generated 2026-12-06",
+      "auditNotes": "Existing standalone ImageGen meal-plate master verified against manifest hash and Git blob; no regeneration needed. Serving-counter placement remains unvalidated."
     },
     {
       "id": "WRG-15",
