@@ -1480,6 +1480,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "HOM-14",
+                       "ownerId":  "yanzen-home-laundry-rack",
+                       "name":  "Jemuran pakaian",
+                       "sourceFile":  "masters/HOM-14-bamboo-clothes-drying-rack.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-bamboo-rack-three-garments",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             126,
+                                                             69,
+                                                             1416,
+                                                             983
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "5959fb3cbd2cbfdf016eb70860990b4619d04d36c6e75dc84875bcdf5a082ac0",
+                       "gitBlob":  "60dfad9d98b5716907e6aaaa887523d5b0bf1ff6",
+                       "provenance":  "Native Codex ImageGen call exec-f50d3bdb-a16c-4c75-8d21-6a278bf67ced; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate HOM-14: compact freestanding Indonesian rural laundry drying rack for side yard of modest Sundanese home in YZ Farm Life. Fixed 25-degree orthographic three-quarter view, warm hand-painted 3D chibi world art, coherent bamboo and teak. One simple bamboo crossbar rack on two stable wooden supports with exactly three small everyday garments hanging neatly (muted indigo batik cloth, cream shirt, rust-brown sarong), subtle folds, no people. Rack and clothes form one cohesive prop, fully visible. No house, fence, ground plane, wash basin, laundry basket, text, watermark, collage or backdrop. Center with padding on true transparent RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Yanzen home yard side; placement and drying clearance unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 laundry rack master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 126,
+                                                                 69,
+                                                                 1416,
+                                                                 983
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one bamboo drying rack with three garments",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
