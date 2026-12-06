@@ -4392,6 +4392,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-13",
+                       "ownerId":  "yanzen-vegetation-flowering-shrub",
+                       "name":  "Semak berbunga",
+                       "sourceFile":  "masters/VEG-13-flowering-shrub.png",
+                       "runtimeFile":  null,
+                       "variant":  "rounded-green-shrub-with-coral-ixora-like-flower-clusters",
+                       "canvasSize":  [
+                                          1199,
+                                          1312
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             40,
+                                                             92,
+                                                             1163,
+                                                             1160
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "d31780d0eea61ad75844f2f1fabbcdf41c732cf8c125e33fe49aba7de9201ba9",
+                       "gitBlob":  "c03a73a73132a472ceed701257945d54d204801e",
+                       "provenance":  "Native Codex ImageGen call exec-4a53109c-31c1-48fb-9d17-4a023b94b9fb; generated 2026-12-06",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "One rounded compact green shrub with clusters of coral-red ixora-like flowers and tiny yellow centers, detailed hand-painted tropical Sundanese 2.5D asset, transparent background, no pot or ground.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu garden boundaries; spacing and footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 flowering shrub HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 40,
+                                                                 92,
+                                                                 1163,
+                                                                 1160
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one coral-flowering tropical shrub with clear margins",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
