@@ -3207,11 +3207,16 @@
       "category": "Farming",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PILOT_AUDIT_FIRST"
+      "executionGate": "PILOT_AUDIT_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-09-seedling-nursery.png"
+      ],
+      "sourceSHA256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+      "provenance": "Native Codex ImageGen call exec-4b84b21a-ae8d-4708-a07f-2ac4885e313d; generated 2026-12-06"
     },
     {
       "id": "FRM-10",
