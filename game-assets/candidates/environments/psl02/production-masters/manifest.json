@@ -1536,6 +1536,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "HOM-15",
+                       "ownerId":  "yanzen-home-yard-fence",
+                       "name":  "Pagar pekarangan",
+                       "sourceFile":  "masters/HOM-15-bamboo-yard-fence-segment.png",
+                       "runtimeFile":  null,
+                       "variant":  "straight-low-bamboo-fence-two-post-four-rail",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             177,
+                                                             76,
+                                                             1364,
+                                                             982
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "22006682bbea70c09ce42d08c244ec48174dd47baf042fc40667b0caa8a567da",
+                       "gitBlob":  "1de5ca7d5e9a16b3554340e039c115a4d727619e",
+                       "provenance":  "Native Codex ImageGen call exec-5667d6f8-a96f-4391-be0a-c50f0e81e4a3; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate HOM-15: short straight segment rustic Indonesian home-yard fence for PSL-02. Fixed 25-degree orthographic three-quarter camera, warm hand-painted 3D chibi rural Sundanese art, aged honey-brown bamboo and teak. One low fence section with two sturdy posts and four horizontal bamboo rails, simple hand-tied joints, believable handmade texture, open spaces between rails. No gate, wall, house, ground plane, flowers, plants, text, watermark, collage or backdrop. Entire segment with transparent padding, isolated prop, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Yanzen home-yard boundary; run, height and openings not assigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 yard fence segment master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 177,
+                                                                 76,
+                                                                 1364,
+                                                                 982
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one low woven bamboo fence segment",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
