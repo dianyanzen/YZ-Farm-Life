@@ -5012,9 +5012,15 @@
       "category": "Ambient wildlife",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/ANI-09-firefly-imagegen.png"
+      ],
+      "sourceSHA256": "5952b8997ab0b74a09ad70268d6980c0f998ce0d8211db1d6b4fbac4b7542775",
+      "provenance": "Native Codex ImageGen call exec-58aaaf5c-5050-45fd-86c2-344b3e6bc829; generated 2026-12-06; replaces incompatible 159x160 RGB legacy sprite as isolated HD candidate",
+      "auditNotes": "Replaced incompatible 159x160 RGB legacy sprite (solid background, no alpha) with native ImageGen 1536x1024 RGBA standalone master. Source SHA-256 and Git blob recorded; threshold-32 alpha silhouette and single-firefly visual review pass. CPU flight/glow behavior, habitat scale, and owner visual approval pending."
     },
     {
       "id": "ANI-10",
