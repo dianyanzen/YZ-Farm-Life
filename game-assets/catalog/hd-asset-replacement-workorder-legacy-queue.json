@@ -96,6 +96,40 @@
       ],
       "provenance": "Existing Yanzen interior v7 runtime catalog and src/lib/game/yanzen-room-layout.json; foreground strip at x150,y278.",
       "auditNotes": "Existing source is a 200x12 foreground trim only, not a full front-wall surface. A full front wall may alter the current open-room presentation, door access, and occlusion. Requires an approved interior blueprint before generating replacement geometry; preserve the trim and runtime unchanged."
+    },
+    {
+      "workOrderNumber": 215,
+      "assetId": "INT-215",
+      "name": "Tempat tidur Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "EX",
+      "status": "KEEP",
+      "runtimeApproved": false,
+      "sourceMasterPath": "game-assets/masters/locations/yanzen/v2/home-bed.png",
+      "sourceMasterSHA256": "d2856380bd642b714f63a9d674d95ac195bf7ecc9fa1607c279271f1bdd12c56",
+      "sourceMasterCanvasSize": [
+        887,
+        1774
+      ],
+      "sourceMasterAlphaBounds": [
+        73,
+        69,
+        873,
+        1734
+      ],
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v2/home-bed-runtime.png",
+      "existingRuntimeSHA256": "b64d31f6d3d041df82a9ed3e33d0c09981cad8662d9f2e58a88e0ee148772eab",
+      "existingRuntimeCanvasSize": [
+        160,
+        320
+      ],
+      "runtimeDisplaySizeWorldPx": [
+        36,
+        72
+      ],
+      "provenance": "Existing original project HD master and its runtime export; no regeneration performed.",
+      "qa": "RGBA decode PASS; source/runtime aspect ratio and uniform displayed scale match; visual review PASS as single bed assembly.",
+      "auditNotes": "KEEP the high-resolution master; preserve owner identity and do not recreate. Current bed master includes a pillow and batik blanket in the assembled bed image, while work-order items 216 and 217 request separate assets. Keep those requests isolated for their own audit; do not crop components out of this bed master or promote duplicates into the same placement."
     }
   ]
 }
