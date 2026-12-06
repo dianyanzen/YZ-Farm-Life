@@ -171,6 +171,56 @@
         "edgeQuality": "PENDING visual review; true alpha verified after background removal."
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-336",
+      "workOrderNumber": 336,
+      "ownerId": "psl04-fishing-foothold-stone",
+      "name": "Titik pijakan memancing",
+      "sourceFile": "masters/PSL04-WO-336-stone-fishing-foothold-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single broad low natural stone slab forming an isolated fishing foothold",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "3add5e2dd73411693589886b531e4a2178e2b692fad1a920bb6d3fc6a786b518",
+      "gitBlob": "f36ef3e009ec3122d889ee29e9e5d92667604720",
+      "provenance": "Native Codex ImageGen call exec-b88b7d01-9742-4954-b309-da1ec11347a4; generated 2026-12-07; source PNG preserved byte-for-byte.",
+      "generationPrompt": "Create one premium original isolated HD game-art candidate for YZ Farm Life PSL-04: a single broad flat stone fishing foothold, one compact natural stone slab platform that a villager could stand on at a river margin. Fixed 25-degree orthographic three-quarter view, warm hand-painted local gray-beige river stone with slight weathering and tiny moss in cracks, low and stable-looking visual silhouette, single complete object only. It must read as one broad flat stone landing pad, distinct from a row of stepping stones, a bridge, stairs or a retaining wall. No water, river, bank, other stones, ground plane, fishing rod, person, bait, fish, plants, structures, text, label, shadow, glow, background, frame, collage or watermark. Center with generous margin and true transparent RGBA. Decorative game artwork only, not engineering or load-bearing guidance.",
+      "consumer": "PSL-04 candidate master only; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-04 water access area; exact tile and side unassigned",
+        "displaySizeWorldPx": null,
+        "depth": "RIVERBANK_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "The runtime enables fishing by facing water tiles; no dedicated foothold coordinate or collision specification exists. Keep clear of shoreline, roads and portals until mapped."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          97,
+          239,
+          1438,
+          812
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "singleFootholdSlab": "PASS by visual inspection",
+        "noWaterOrFishingGear": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "collision": "NOT_RUN",
+        "ownerVisualApproval": "PENDING",
+        "edgeQuality": "PENDING visual review; full alpha extent includes soft edge pixels."
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

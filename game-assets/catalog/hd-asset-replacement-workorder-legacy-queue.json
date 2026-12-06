@@ -2590,6 +2590,21 @@
     "qa": "Source candidate and manifest hash verified; PSL-04 coverage, scale, runtime effect and owner review remain pending.",
     "auditNotes": "existing water-ripple effect master; spawning position, timing and runtime blend pending No runtime integration or deployment.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 336,
+    "assetId": "PSL04-WO-336",
+    "name": "Titik pijakan memancing",
+    "location": "PSL-04 Bantaran Sungai; exact tile and side pending",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl04/production-masters/masters/PSL04-WO-336-stone-fishing-foothold-imagegen.png",
+    "candidateSHA256": "3add5e2dd73411693589886b531e4a2178e2b692fad1a920bb6d3fc6a786b518",
+    "gitBlob": "f36ef3e009ec3122d889ee29e9e5d92667604720",
+    "manifestFile": "game-assets/candidates/environments/psl04/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-b88b7d01-9742-4954-b309-da1ec11347a4; source PNG preserved byte-for-byte.",
+    "qa": "RGBA 1536x1024; corner alpha [0, 0, 0, 0]; isolated single stone foothold visually verified. Placement, collision, scale, edge quality and owner approval pending.",
+    "auditNotes": "No existing master matching a single flat fishing foothold found; DEC-13 is a row of four stepping stones, not substituted. Fishing runtime currently targets water tiles; this candidate does not add an interaction or new tile.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }
