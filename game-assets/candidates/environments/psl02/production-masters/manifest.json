@@ -3776,6 +3776,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-15",
+                       "ownerId":  "yanzen-livestock-compost-shovel",
+                       "name":  "Sekop kompos",
+                       "sourceFile":  "masters/LST-15-short-handled-compost-shovel.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-short-teak-grip-weathered-steel-compost-spade",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             339,
+                                                             32,
+                                                             1291,
+                                                             986
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "61eca301e42a33cf829ea05e19f64823caee2ec32e3b241fbac8bc6d26ecd7d6",
+                       "gitBlob":  "bdf1e25af96b4b33bf7f68de2227abab1c9f383f",
+                       "provenance":  "Native Codex ImageGen call exec-f52624f6-8efc-46b3-9440-e0e3fd5e56b2; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate LST-15: small hand shovel for turning and moving compost on PSL-02 farm. Warm hand-painted 3D chibi Indonesian rural prop art, fixed 25-degree orthographic three-quarter view. One complete short-handled compost spade with dark teak grip and weathered steel scoop blade, blade lightly soil-stained along edge only, simple sturdy construction and readable silhouette. No compost pile, bin, ground, other tools, gloves, people, text, watermark, collage or background. Isolated with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Compost work zone; safe tool storage and reachability pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 compost spade master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 339,
+                                                                 32,
+                                                                 1291,
+                                                                 986
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one short-handled teak and steel compost spade",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
