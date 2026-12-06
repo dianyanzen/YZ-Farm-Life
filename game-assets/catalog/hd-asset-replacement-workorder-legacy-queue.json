@@ -1801,6 +1801,27 @@
     "qa": "1536x1024 RGBA true alpha; alpha bounds threshold 8: [115,107,1412,962]; four corner alpha values 0; one roofless facade module; runtime scale and placement not tested.",
     "auditNotes": "Existing generic residence is procedurally drawn by house() in src/lib/game/pasirluyu-areas.ts, called at world origin (320,100), width 100px on a 20px grid; it is not a separate HD master. Its legacy door is on the south facade near 81% width. Current road starts y=200px; no intervening access path is established. Personal/NPC house assets were not reused. New facade is a candidate only; roof item 297 is separate; route, scale, collisions, z-depth and roof pairing require review.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 297,
+    "assetId": "TER-297",
+    "name": "Atap rumah warga generik",
+    "location": "PSL-03 Gang Pasirluyu / generic resident house roof module",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "src/lib/game/pasirluyu-areas.ts",
+      "game-assets/candidates/environments/psl02/production-masters/masters/HOM-01-sundanese-terracotta-roof-imagegen.png",
+      "game-assets/candidates/environments/psl03/production-masters/masters/TER-296-generic-residence-facade-imagegen.png"
+    ],
+    "referenceSHA256": "bf6af2205ea97dfbd9038f5c8a8bc5a66a1d1f82e093842674c8e64b17ea2b5c",
+    "referenceGitBlob": "25d6b336998584d8668dbd62a31c8627098599dc",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-297-generic-residence-terracotta-roof-imagegen.png",
+    "candidateSHA256": "04a573ae9a973e813356499a0d03a41f11a73c1d16873162aaeab9869f5c41a0",
+    "gitBlob": "ff5dcb40718471053e50ca2fb2fe0c42f47c0206",
+    "provenance": "Native Codex ImageGen call exec-49a8f11c-7060-45c8-ad13-8e4f6de95faa; 2026-12-07; original RGBA master. PSL-02 HOM-01 and PSL-03 TER-296 supplied as references only.",
+    "qa": "1536x1024 RGBA true alpha; alpha bounds threshold 8 [77,293,1464,738]; corners 0; one complete standalone roof; fit not tested.",
+    "auditNotes": "No PSL-03 owned independent roof master found. Existing generic roof is painted inline by the legacy house() painter; PSL-02 HOM-01 belongs to another area and is style reference only. This separately generated roof is intended for TER-296, but scale, roof-wall alignment, occlusion and readability remain pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

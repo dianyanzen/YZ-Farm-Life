@@ -695,6 +695,117 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-297",
+      "workOrderNumber": 297,
+      "ownerId": "psl03-generic-residence-01",
+      "objectId": "psl03-generic-residence-01-roof",
+      "name": "Atap rumah warga generik",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-297-generic-residence-terracotta-roof-imagegen.png",
+      "runtimeFile": null,
+      "variant": "compact low-pitch terracotta-clay hipped roof with dark teak eaves",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        77,
+        293,
+        1464,
+        738
+      ],
+      "sourceSHA256": "04a573ae9a973e813356499a0d03a41f11a73c1d16873162aaeab9869f5c41a0",
+      "gitBlob": "ff5dcb40718471053e50ca2fb2fe0c42f47c0206",
+      "provenance": "Native Codex ImageGen call exec-49a8f11c-7060-45c8-ad13-8e4f6de95faa; generated 2026-12-07. PSL-02 HOM-01 roof and TER-296 facade were supplied as style/pairing references only; this is a newly generated independent PSL-03 candidate, not a reused or cropped source.",
+      "generationPrompt": "Original independent compact low-pitch terracotta hipped roof module, in YFL warm painterly game-art style; roof only, front eave faces viewer, ridge horizontal, 25-degree elevated orthographic three-quarter view, true transparent background; no facade/walls, posts, windows, door, accessories, ground, shadow, scenery, text, border or watermark.",
+      "consumer": "PSL-03 generic resident-home roof candidate paired conceptually with TER-296; not integrated.",
+      "buildingBlueprint": {
+        "buildingId": "psl03-generic-residence-01",
+        "component": "roof",
+        "purpose": "Independent roof/occluder module for the generic resident facade; no NPC identity.",
+        "pairedFacadeCandidate": "TER-296",
+        "legacyReference": {
+          "source": "src/lib/game/pasirluyu-areas.ts#house",
+          "gridTileWorldPx": 20,
+          "legacyRoofBoundsWorldPx": [
+            100,
+            21
+          ],
+          "legacyRoofExtent": "x through x+100; y-3 through y+18",
+          "legacyOriginWorldPx": [
+            320,
+            100
+          ]
+        },
+        "styleMaterials": [
+          "handmade burnt-orange terracotta tiles",
+          "dark teak eaves/fascia"
+        ],
+        "perspective": "Three-quarter orthographic, intended for 25-degree elevated camera; matching facade fit pending.",
+        "orientation": "Front eave faces south/viewer; ridge runs laterally across facade width.",
+        "anchor": "South/front eave center; normalized anchor pending due candidate pixel composition.",
+        "legacyFootprintReferenceTiles": [
+          5,
+          1
+        ],
+        "candidateDisplaySizeWorldPx": null,
+        "scale": "NOT_VALIDATED; legacy painter roof footprint approx 100x21px but candidate roof depth is visually larger and needs pairing review.",
+        "overlapWithFacade": "Not registered; determine only during approved integration after roof-to-wall alignment review.",
+        "depth": "ROOF_OCCLUDER; runtime depth and occlusion unverified.",
+        "fallback": "Existing procedural roof painter stays unchanged.",
+        "routesCollisionHotspots": "Roof is non-interactive; no collision or hotspot authored.",
+        "blueprintSource": "Legacy extents derived from src/lib/game/pasirluyu-areas.ts; candidate fit unvalidated."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 generic residence, paired only with TER-296 candidate",
+        "displaySizeWorldPx": null,
+        "depth": "ROOF_OCCLUDER",
+        "scale": "NOT_VALIDATED",
+        "reason": "Candidate-to-facade fit, eave alignment, apparent height, occlusion, camera perspective, and mobile readability not validated."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts#house",
+          "status": "Procedural generic roof drawing; no separate HD master."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-01-sundanese-terracotta-roof-imagegen.png",
+          "status": "Other PSL-02 owner; style reference only, not shared or copied."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl03/production-masters/masters/TER-296-generic-residence-facade-imagegen.png",
+          "status": "PSL-03 pair candidate; not yet runtime approved."
+        }
+      ],
+      "existingRuntimeAsset": {
+        "file": "src/lib/game/pasirluyu-areas.ts#house",
+        "gitBlob": "25d6b336998584d8668dbd62a31c8627098599dc",
+        "status": "Legacy roof is painted inline with house facade; retained unchanged."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          77,
+          293,
+          1464,
+          738
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneIndependentRoofModule": "PASS by visual inspection",
+        "noFacadeOrScene": "PASS by visual inspection",
+        "runtimeFit": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
