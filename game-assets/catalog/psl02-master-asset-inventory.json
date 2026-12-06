@@ -2878,11 +2878,33 @@
       "category": "Tool shed",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-07-stacked-firewood.png"
+      ],
+      "sourceSHA256": "89f678e6282c35223208ea11dffab286009dbc42eac6ec5bd2f5a638eec79c75",
+      "provenance": "Native Codex ImageGen call exec-3cec859f-6059-42ae-a914-f7ae42b1ae1a; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          59,
+          210,
+          1472,
+          872
+        ],
+        "visualReview": "PASS as one neat stack of split logs",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "SHD-08",
