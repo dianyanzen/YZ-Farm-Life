@@ -1010,6 +1010,42 @@
       "ownerVisualApproval": "PENDING"
     },
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-395",
+    "workOrderNumber": 395,
+    "ownerId": "hud-farming-target-indicator",
+    "name": "Visual indikator target farming",
+    "sourceFile": "masters/PSL02-WO-395-farming-target-indicator.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector farming-target-indicator in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "9df65215a26844e02e4028143ba00f87bc15d0922e25a6d3a44ca90690e0e6f4",
+    "gitBlob": "e8d8f903c37bb52df5eb3f3ace2a675adfe01e34",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Visual indikator target farming HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
