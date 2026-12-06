@@ -980,11 +980,48 @@
       "category": "Roads and infrastructure",
       "priority": "P0",
       "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_MASTER_CPU_DERIVATIVE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-11-bridge-approach-ramp.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-11-bridge-approach-ramp-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "1842e1333819439b17272cf999767e2d41794b70e503def79ab46c45502bf8de",
+      "candidateSHA256": "ae22cbd474e3deecbf2f5131ddd87c0cf7e78847e1be4db65f6c44af3ad4b819",
+      "provenance": "Existing Native Codex ImageGen exec-e46a3dc4-8f83-4a8e-a190-63813a150284 preserved unchanged; separate CPU alpha cleanup removes values below 32; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "sourceDimensions": [
+          1536,
+          1024
+        ],
+        "candidateDimensions": [
+          1536,
+          1024
+        ],
+        "sourceAlphaBoundsThreshold32": [
+          226,
+          252,
+          1310,
+          836
+        ],
+        "candidateAlphaBoundsThreshold32": [
+          226,
+          252,
+          1310,
+          836
+        ],
+        "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+        "visualReview": "PASS: isolated earthen ramp with low stone margins on neutral background",
+        "geometry": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-12",

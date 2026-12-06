@@ -299,6 +299,7 @@
                                                              ],
                                   "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
+                                  "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "visualReview":  "PASS as isolated stone footing candidate",
                                   "structuralGeometry":  "NOT_VALIDATED",
                                   "runtimeScale":  "NOT_RUN",
@@ -312,6 +313,9 @@
                        "ownerId":  "STRUCT-004-approach",
                        "name":  "Ramp pendekat jembatan",
                        "sourceFile":  "masters/INF-11-bridge-approach-ramp.png",
+                       "candidateFile":  "derived/INF-11-bridge-approach-ramp-alpha-clean-v1.png",
+                       "candidateSHA256":  "ae22cbd474e3deecbf2f5131ddd87c0cf7e78847e1be4db65f6c44af3ad4b819",
+                       "candidateGitBlob":  "ac76ba54eb3c07ccb0b444aaa32ca6881115b3a8",
                        "runtimeFile":  null,
                        "variant":  "single-short-ramp",
                        "canvasSize":  [
