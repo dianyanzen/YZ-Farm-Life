@@ -1552,5 +1552,24 @@
     "auditNotes": "WRG-02 belongs to the Inggit warung; PSL-01 market warung is a separate owner. Door leaf, counter, awning, and sign remain separate work-order components. Assembly alignment pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 287,
+    "assetId": "MKT-287",
+    "name": "Pintu warung pasar",
+    "location": "PSL-01 Pasar Warga / market warung doorway",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-287-market-warung-door-imagegen.png",
+    "candidateSHA256": "b6ef30854ca642b14dcbf8ce5a1a50b92123f8d8d20689f81e49dd54e238d579",
+    "gitBlob": "c8f2193a1db0c52d6a041a3d45ec182d3d0c8daa",
+    "provenance": "Native Codex ImageGen call exec-4452b9c2-04ab-4576-9f01-02db1b6c91a5; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1024x1536 RGBA; alpha [0, 254]; alpha-32 bounds [207, 48, 812, 1508]; teak door leaf with inset/hardware visually reviewed.",
+    "auditNotes": "No PSL-01 market-warung door master was found. PSL-02 doors have different owners. ImageGen includes a visible door frame; it remains in candidate and door-opening fit is explicitly pending review.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

@@ -1511,6 +1511,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-287",
+      "workOrderNumber": 287,
+      "ownerId": "psl01-market-warung-door-assembly",
+      "name": "Pintu warung pasar",
+      "sourceFile": "masters/MKT-287-market-warung-door-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single-leaf-teak-plank-door-with-bamboo-geometric-inset-and-hardware",
+      "canvasSize": [
+        1024,
+        1536
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        207,
+        48,
+        812,
+        1508
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "b6ef30854ca642b14dcbf8ce5a1a50b92123f8d8d20689f81e49dd54e238d579",
+      "gitBlob": "c8f2193a1db0c52d6a041a3d45ec182d3d0c8daa",
+      "provenance": "Native Codex ImageGen call exec-4452b9c2-04ab-4576-9f01-02db1b6c91a5; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One single-leaf market warung door assembly: vertical teak planks, subtle bamboo geometric inset, dark hinges and latch; no surrounding wall, roof, counter, sign, people or props; 25-degree 3/4 view; premium hand-painted 2.5D YFL style, transparent RGBA.",
+      "consumer": "PSL-01 market warung door candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 market warung facade doorway",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Generated frame is part of current assembly; compatibility with facade opening, hinge side, and scale remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          207,
+          48,
+          812,
+          1508
+        ],
+        "boundaryCheck": "PASS: door assembly inside canvas with transparent exterior",
+        "visualReview": "PASS: one teak door leaf with bamboo inset and hinges/latch; generated frame is recorded for fit review",
+        "atomicity": "PASS: one door assembly candidate",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
