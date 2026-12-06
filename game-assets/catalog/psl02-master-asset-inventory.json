@@ -7,14 +7,14 @@
   "status": "PLANNING_INVENTORY_NOT_ADMITTED",
   "count": 209,
   "methodCounts": {
-    "EX": 32,
+    "EX": 31,
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 95,
-    "IG+PY": 23,
+    "IG+PY": 24,
     "PY": 49
   },
-  "imagegenCount": 123,
+  "imagegenCount": 124,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -2138,10 +2138,36 @@
       "name": "Fasad rumah anyaman bambu",
       "category": "Yanzen home",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_FACADE_WITH_TRANSPARENT_OPENINGS_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-02-bamboo-house-facade-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/HOM-02-bamboo-house-facade-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "8d0a21e674282f3ab7321057cf041397dd79c10eea0d7c8cd10247889289802b",
+      "candidateSHA256": "5d0d95125e3341c15754992c0ec22afde6d3b23315664af5c2cb061a11f06f63",
+      "provenance": "Native Codex ImageGen call exec-144f419e-6302-428c-8352-a10d66f1fb2f; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; source preserved byte-for-byte.",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          106,
+          43,
+          1417,
+          987
+        ],
+        "doorAndWindowOpenings": "PASS: transparent in preview",
+        "visualReview": "PASS as isolated facade candidate",
+        "facadeFit": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "HOM-03",

@@ -7566,6 +7566,64 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "HOM-02",
+                       "ownerId": "yanzen-home-front-facade",
+                       "name": "Fasad rumah anyaman bambu",
+                       "sourceFile": "masters/HOM-02-bamboo-house-facade-imagegen.png",
+                       "candidateFile": "derived/HOM-02-bamboo-house-facade-alpha-clean-v1.png",
+                       "candidateSHA256": "5d0d95125e3341c15754992c0ec22afde6d3b23315664af5c2cb061a11f06f63",
+                       "candidateGitBlob": "7f53d297a487fd773dd46201b22fadf93a52458d",
+                       "runtimeFile": null,
+                       "variant": "front-facade-with-openings",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "8d0a21e674282f3ab7321057cf041397dd79c10eea0d7c8cd10247889289802b",
+                       "sourceGitBlob": "3be461cd17b1283cd6a5d7ca37dde0cb1c300bab",
+                       "provenance": "Native Codex ImageGen call exec-144f419e-6302-428c-8352-a10d66f1fb2f; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; source preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-03-bamboo-side-wall.png; game-assets/candidates/environments/psl02/production-masters/masters/HOM-01-sundanese-terracotta-roof-imagegen.png",
+                       "generationPrompt": "Complete front facade frame of a modest Sundanese woven-bamboo home: honey-gold diagonal weave, dark teak corner posts and top/bottom beams, exactly one centered door aperture and two square side window apertures. Apertures transparent through the wall; no door or window assets. Fixed 25-degree view, true transparent RGBA, no roof, foundation or scene.",
+                       "consumer": "Standalone front facade candidate; door and left/right window remain separate asset identities intended to fit the openings. No assembly or alignment verified. Legacy rumah.png 32x32 retained unchanged.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Yanzen home front; roof, foundation and aperture alignment not verified",
+                           "doorOpening": "center",
+                           "windowOpenings": [
+                               "left",
+                               "right"
+                           ],
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "anchor": "NOT_VALIDATED",
+                           "zDepth": null
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               106,
+                               43,
+                               1417,
+                               987
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup",
+                           "apertureTransparency": "PASS: door and two window openings are transparent in preview",
+                           "visualReview": "PASS as isolated woven-bamboo front facade on green preview",
+                           "runtimeScale": "NOT_RUN",
+                           "facadeFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
