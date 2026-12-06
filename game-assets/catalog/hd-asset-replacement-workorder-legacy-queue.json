@@ -2903,6 +2903,21 @@
     "qa": "RGBA 2172x724; corners alpha [0, 0, 0, 0]; single slender silver milkfish, not a river catch asset.",
     "auditNotes": "ANI-08 is generic; no species-specific bandeng master found. Existing bandeng price=32 and frame=0 are recorded without code changes.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 354,
+    "assetId": "PSL02-WO-354",
+    "name": "Ikan belanak",
+    "location": "Fish inventory/market candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-354-belanak-imagegen.png",
+    "candidateSHA256": "ffaaf62c394563e5a8798cb658d10d799b23ea02a621258523474b4f3507f354",
+    "gitBlob": "ae5eba7087a0c9f19e436954a365980896a48f77",
+    "manifestFile": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-e55fa3f5-8ba5-43fa-8fc3-bdb3487af413; source PNG retained byte-for-byte.",
+    "qa": "RGBA 2172x724; corners alpha [0, 0, 0, 0]; one striped silver belanak, distinct from generic river fish.",
+    "auditNotes": "ANI-08 is generic and not species-specific. Existing belanak price=24, frame=2 unchanged; this marine-market candidate is not added to river catches.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }

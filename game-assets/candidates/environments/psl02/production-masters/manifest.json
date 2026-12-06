@@ -12974,6 +12974,55 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-354",
+                       "workOrderNumber": 354,
+                       "ownerId": "gameplay-fish-belanak",
+                       "name": "Ikan belanak",
+                       "sourceFile": "masters/PSL02-WO-354-belanak-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "one complete streamlined silver-gray mullet with blunt head, lateral stripes, two dorsal fins and forked tail",
+                       "canvasSize": [
+                           2172,
+                           724
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "ffaaf62c394563e5a8798cb658d10d799b23ea02a621258523474b4f3507f354",
+                       "gitBlob": "ae5eba7087a0c9f19e436954a365980896a48f77",
+                       "provenance": "Native Codex ImageGen call exec-e55fa3f5-8ba5-43fa-8fc3-bdb3487af413; generated 2026-12-07; source PNG preserved byte-for-byte.",
+                       "generationPrompt": "One standalone striped mullet (ikan belanak / Mugil cephalus) inventory-art master for YZ Farm Life, premium warm hand-painted cozy farming RPG fish style, fixed 25-degree orthographic three-quarter view, horizontal left-to-right. Exactly one complete whole belanak: elongated streamlined silver-gray body with several fine dark horizontal stripes along the flanks, blunt slightly flattened head with small mouth, large clear scales, two dorsal fins and a forked tail. Keep this shape distinct from a milkfish: more blunt head and visible lateral stripes. One fish only, no water, river, ice, plate, basket, hook, line, float, bait, hands, packaging, text, species label, logo, watermark, shadow, glow, background, frame or collage. Complete uncut silhouette with generous transparent padding, genuine RGBA. Inventory candidate only; do not imply it is catchable in the Pasirluyu river.",
+                       "consumer": "FISH_MARKET belanak; existing price=24, frame=2; historical marine inventory remains sellable; not in river catch list.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Fish inventory and market candidate only",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Existing species/price remain unchanged; no runtime inventory binding."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               61,
+                               18,
+                               2126,
+                               711
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "oneCompleteBelanak": "PASS by visual inspection",
+                           "lateralStripes": "PASS visual review; similarity to bandeng requires comparative art review",
+                           "notRiverCatch": "PASS by metadata note",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
