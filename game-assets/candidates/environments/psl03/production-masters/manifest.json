@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "title": "YZ Farm Life HD candidate masters ? PSL-03 Gang Pasirluyu",
+  "date": "2026-12-07",
+  "scope": "Isolated HD master candidates for PSL-03; no runtime integration or deployment.",
+  "assets": [
+    {
+      "assetId": "TER-291",
+      "workOrderNumber": 291,
+      "ownerId": "psl03-gang-ground-surface",
+      "name": "Permukaan tanah gang",
+      "sourceFile": "masters/TER-291-alley-grass-earth-imagegen.png",
+      "derivativeFile": "derived/TER-291-alley-grass-earth-seamless-cpu.png",
+      "runtimeFile": null,
+      "variant": "muted-sage-short-grass-interwoven-with-compacted-warm-earth",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGB",
+      "sourceSHA256": "4a7a08efb90ae3f3d375052c01e8b2f617f5438cd4eae0558fec60992fad365d",
+      "gitBlob": "185f45b17e21371ff2ba92e73b9717bae3ce0ed4",
+      "derivativeCanvasSize": [
+        1774,
+        887
+      ],
+      "derivativeColorMode": "RGB",
+      "derivativeSHA256": "aa16131bbdd510d7a39e60635b410a8ee31b8febccdc48e2aa2f119df9d86563",
+      "derivativeGitBlob": "b1abd36143e5191de928a4b1c6fc37eea15a21aa",
+      "provenance": "Native Codex ImageGen call exec-ceb74392-7190-4087-bd50-1e9aec114595; generated 2026-12-07; source PNG preserved byte-for-byte. Seamless derivative produced deterministically by scripts/game-assets/seamless-material.py --blend-px 64.",
+      "generationPrompt": "High-resolution full-canvas 2:1 surface of soft short tropical grass interwoven with compacted warm earth, muted sage green, subtle soil and fine grit; no path, distinct props, flowers or scene; diffuse even light; seamless 2.5D YFL material.",
+      "consumer": "PSL-03 Gang Pasirluyu ground-surface candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu outdoor ground layer",
+        "displaySizeWorldPx": null,
+        "depth": "GROUND_BASE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Exact scene coverage, grass/road transitions, scale, and runtime tile size remain pending."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGB opaque material",
+        "sourceEdgeMeanAbsDiffPx": [
+          12.6742,
+          12.0028
+        ],
+        "derivative": "PASS: existing seamless-material.py; original remains unchanged",
+        "derivativeOpposingEdgeMaxAbsDiffPx": [
+          0,
+          0
+        ],
+        "seamTest": "PASS: exact wrap-edge continuity on both axes",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "existingRuntimeAsset": {
+        "file": "public/game/assets/terrain/gang/grass-surface.svg",
+        "canonicalGitSHA256": "a771b1356ba213ebf7137d1e4143b9fb485c245a4147f108d100168076681abe",
+        "canonicalGitBlob": "f1ac30674db6c8bd660b0e890ffc913ebbcb47ff",
+        "workingTreeSHA256": "559fbb383012403a2e9bf1b04fcd38e9d71765d59db98eff216feeb9951ec54d",
+        "dimensions": [
+          640,
+          320
+        ],
+        "consumers": [
+          "drawModularGround",
+          "Canvas",
+          "Phaser"
+        ],
+        "status": "REDRAW: existing 640x320 pixel-aligned SVG is not an HD master; line-ending-normalized content matches migration record."
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    }
+  ]
+}
