@@ -5400,6 +5400,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-13",
+                       "ownerId":  "yanzen-decor-stepping-stones",
+                       "name":  "Bebatuan pijakan",
+                       "sourceFile":  "masters/DEC-13-stepping-stones.png",
+                       "runtimeFile":  null,
+                       "variant":  "diagonal-row-of-four-flat-irregular-stepping-stones",
+                       "canvasSize":  [
+                                          1774,
+                                          887
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             58,
+                                                             66,
+                                                             1716,
+                                                             818
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "e7f821ce34ba7d3996e56fe8c44d1aa1ba232c034df6b62356b0b34bdd2ef22b",
+                       "gitBlob":  "f950f63b63a51479c0d920fd54efe569daf279fc",
+                       "provenance":  "Native Codex ImageGen call exec-d4bff27d-8fe3-4912-9833-bbcca80f3360; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/DEC-03-large-boulder.png",
+                       "generationPrompt":  "Four broad flat irregular warm-gray river stones in a gentle diagonal row with small gaps, one grouped stepping-stone prop, transparent cutout, painterly 2.5D style.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Garden/path crossing; intervals, passability and placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 stepping stones HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 58,
+                                                                 66,
+                                                                 1716,
+                                                                 818
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as four separated flat stones in a clear path-like row",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
