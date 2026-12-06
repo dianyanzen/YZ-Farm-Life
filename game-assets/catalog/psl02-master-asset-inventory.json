@@ -881,12 +881,49 @@
       "name": "Pagar jembatan",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "KEEP_MASTER_CPU_DERIVATIVE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-09-bridge-guardrail-segment.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-09-bridge-guardrail-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "305bb25f0307800739870cfd108e81a37aabae8e8515504c57328b83a0a5e476",
+      "candidateSHA256": "a1cfd8ef31b91c983f1ac7fe5e867c23f1ad24b92ec6c4d62d4b517ff5aef3f8",
+      "provenance": "Existing Native Codex ImageGen exec-0bf3f786-a094-41d9-bb41-1cf9bd94966d retained unchanged; separate CPU alpha cleanup removes values below 32; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "sourceDimensions": [
+          1536,
+          1024
+        ],
+        "candidateDimensions": [
+          1536,
+          1024
+        ],
+        "sourceAlphaBoundsThreshold32": [
+          340,
+          154,
+          1203,
+          887
+        ],
+        "candidateAlphaBoundsThreshold32": [
+          340,
+          154,
+          1203,
+          887
+        ],
+        "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+        "visualReview": "PASS: single straight 2-post, 3-rail segment on neutral background",
+        "structuralGeometry": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-10",

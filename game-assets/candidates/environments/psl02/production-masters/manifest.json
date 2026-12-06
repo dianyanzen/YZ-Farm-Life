@@ -190,6 +190,9 @@
                        "ownerId":  "STRUCT-004-deck-side",
                        "name":  "Pagar jembatan",
                        "sourceFile":  "masters/INF-09-bridge-guardrail-segment.png",
+                       "candidateFile":  "derived/INF-09-bridge-guardrail-alpha-clean-v1.png",
+                       "candidateSHA256":  "a1cfd8ef31b91c983f1ac7fe5e867c23f1ad24b92ec6c4d62d4b517ff5aef3f8",
+                       "candidateGitBlob":  "7500d78e8aceade7e530ed26840f4aa9604a5eea",
                        "runtimeFile":  null,
                        "variant":  "single-straight-segment",
                        "canvasSize":  [
@@ -234,6 +237,7 @@
                                                                  887
                                                              ],
                                   "boundaryCheck":  "PASS: visible alpha thresholded at 32 clears all canvas edges",
+                                  "alphaCleanupDerivative":  "PASS; values below 32 set to 0; original master preserved",
                                   "visualReview":  "PASS as isolated single rail segment master",
                                   "structuralGeometry":  "NOT_VALIDATED",
                                   "runtimeScale":  "NOT_RUN",
