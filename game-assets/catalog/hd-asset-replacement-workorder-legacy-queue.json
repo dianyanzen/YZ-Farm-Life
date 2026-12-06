@@ -1476,5 +1476,24 @@
     "auditNotes": "WRG-20 is a distinct Inggit warung waste-bin owner. No shared-file reuse; market-specific bin remains a separate candidate. Collection behavior and market placement pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 283,
+    "assetId": "MKT-283",
+    "name": "Lampu pasar",
+    "location": "PSL-01 Pasar Warga / market stalls",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/WRG-18-warung-hanging-lantern.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/DEC-11-garden-lamp.png"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-283-market-hanging-lantern-imagegen.png",
+    "candidateSHA256": "51dd59e39a89b74d83a8ca8c4a4a96f321976e4adfa561bfa18b0a5369ad1f93",
+    "gitBlob": "582aacf17f142e54bbb0dddee4a1e51742cffc6f",
+    "provenance": "Native Codex ImageGen call exec-722d4881-55cb-4b31-924b-63176c9ee6f8; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1312x1199 RGBA; alpha [0, 255]; alpha-32 bounds [170, 4, 1074, 1188]; one bracket-mounted market lantern visually reviewed.",
+    "auditNotes": "Existing WRG-18 is Inggit warung hanging lantern; DEC-11 is a freestanding garden lamp. Distinct owners/mount types; no reuse. Market beam fit and lighting behavior pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

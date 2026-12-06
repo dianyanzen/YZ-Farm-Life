@@ -1275,6 +1275,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-283",
+      "workOrderNumber": 283,
+      "ownerId": "psl01-market-hanging-lantern",
+      "name": "Lampu pasar",
+      "sourceFile": "masters/MKT-283-market-hanging-lantern-imagegen.png",
+      "runtimeFile": null,
+      "variant": "bracket-mounted-wood-and-brass-glass-lantern",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        170,
+        4,
+        1074,
+        1188
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "51dd59e39a89b74d83a8ca8c4a4a96f321976e4adfa561bfa18b0a5369ad1f93",
+      "gitBlob": "582aacf17f142e54bbb0dddee4a1e51742cffc6f",
+      "provenance": "Native Codex ImageGen call exec-722d4881-55cb-4b31-924b-63176c9ee6f8; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One PSL-01 market hanging light: enclosed warm-glowing glass lantern in dark teak and aged brass with short overhead wooden mounting bracket and hook, one assembled object; no building, roof, people, second lamp, text; 25-degree three-quarter view, painterly 2.5D YFL art, transparent RGBA.",
+      "consumer": "PSL-01 Pasar Warga stall lighting candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga stall beam or market shelter",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Mount compatibility, illumination behavior, safe clearance, and visual scale require review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          170,
+          4,
+          1074,
+          1188
+        ],
+        "boundaryCheck": "PASS: complete bracket and lamp within canvas with transparent exterior",
+        "visualReview": "PASS: one bracket-mounted timber-and-brass glass lantern with contained warm glow",
+        "atomicity": "PASS: one assembled market light",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
