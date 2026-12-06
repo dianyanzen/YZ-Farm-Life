@@ -1866,14 +1866,34 @@
       "category": "Water and irrigation",
       "priority": "P0",
       "method": "IG",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "candidatePaths": [
         "game-assets/candidates/environments/psl02/ywis-hd/masters/W01-water-tank.png"
       ],
       "imagegenLane": "REUSE_REVIEW",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "sourceSHA256": "7cc926b2624bf345bd8342df5977a95965aabfc93db9c0863352a8566410e147",
+      "provenance": "Reused native ImageGen tank master",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "mode": "RGBA",
+        "alphaBounds": [
+          299,
+          103,
+          1002,
+          1128
+        ],
+        "visualReview": "PASS as water storage tank master candidate",
+        "runtimeScale": "NOT_RUN",
+        "hydraulicConnections": "NOT_VALIDATED",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-16",
