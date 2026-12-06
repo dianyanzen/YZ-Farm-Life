@@ -2600,6 +2600,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "FRM-19",
+                       "ownerId":  "yanzen-farm-harvest-tray",
+                       "name":  "Tumpukan hasil panen",
+                       "sourceFile":  "masters/FRM-19-woven-harvest-produce-tray.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-bamboo-tray-tomatoes-greens-corn-cucumber",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             111,
+                                                             50,
+                                                             1433,
+                                                             969
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "9f656bff4b2c30510dd06c528092a25a1c98dbcbf6fa5dd2d8ef23ffcaef7409",
+                       "gitBlob":  "1d8077fc61409cdfd64b4fba1891ae4a1ef71a55",
+                       "provenance":  "Native Codex ImageGen call exec-f1bbd23a-7874-4940-9a34-3e45fb98d9ad; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate FRM-19: neat small harvest produce stack for PSL-02 farm in YZ Farm Life Indonesian homestead. Warm hand-painted 3D chibi art, fixed 25-degree orthographic three-quarter view. One low woven bamboo tray holding modest orderly harvest of ripe red tomatoes, leafy greens, few yellow corn cobs and one cucumber, each crop recognizable and natural. Single tray-and-harvest prop. No people, extra baskets, scattered produce, ground, stall, text, watermark, collage or background. Fully visible isolated with padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Harvest staging area; gameplay pickup path and item count mapping unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 harvest tray master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 111,
+                                                                 50,
+                                                                 1433,
+                                                                 969
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one produce tray with tomatoes, leafy greens, corn and cucumber",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
