@@ -2151,6 +2151,27 @@
     "qa": "1254x1254 RGB seamless material; repeat-edge QA recorded PASS in source manifest; runtime/PSL-04 mapping not run.",
     "auditNotes": "The locked main-road corridor continues between Gang and Sungai, so the existing neutral unmarked asphalt master is the compatible material candidate. Do not invent new road width or route geometry. Existing owner is PSL-02; PSL-04 use remains review-only until cross-chunk material ownership/scale is approved.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+  },
+  {
+    "workOrderNumber": 314,
+    "assetId": "INF-04",
+    "name": "Jalur pejalan kaki bantaran",
+    "location": "PSL-04 Bantaran Sungai / existing pedestrian corridor, geometry locked",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-04-irregular-stone-footpath-imagegen.png",
+      "public/game/assets/terrain/sungai/road-0.svg",
+      "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "9a8f81170103e12082379a009c8eb2a7d4e663972d3661e0a431312acbf1162d",
+    "referenceGitBlob": "e76b686cdd4181a965f16e908d2f2ebe18521ac4",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INF-04-irregular-stone-footpath-imagegen.png",
+    "candidateSHA256": "9a8f81170103e12082379a009c8eb2a7d4e663972d3661e0a431312acbf1162d",
+    "gitBlob": "e76b686cdd4181a965f16e908d2f2ebe18521ac4",
+    "provenance": "Existing PSL-02 INF-04 stone footpath master; no new image generated.",
+    "qa": "1254x1254 RGB seamless material; repeat-edge QA recorded PASS; runtime/PSL-04 mapping and mobile readability not run.",
+    "auditNotes": "An existing HD stone footpath material matches the pedestrian-path surface role. Keep it as a candidate rather than duplicate; actual PSL-04 corridor, width, adjacency to river/road and player collision remain unverified. Existing owner remains PSL-02 until cross-chunk asset policy is approved.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
