@@ -2008,6 +2008,27 @@
     "qa": "1536x1024 RGBA; alpha bounds threshold 8 [298,25,1239,1006]; transparent corners; one board with blank panel; no fake text; scale/sightline not tested.",
     "auditNotes": "No PSL-03 public board master found. Existing DEC-12 is personal Yanzen decoration and is not shared. Candidate is a blank public board. Exact placement, sightline, route clearance, mobile legibility and content localization require review.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 307,
+    "assetId": "TER-307",
+    "name": "Vegetasi tepi gang",
+    "location": "PSL-03 Gang Pasirluyu / alley-edge strip, exact tile pending",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/VEG-14-tropical-fern-clump-imagegen.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/VEG-11-low-tropical-shrub.png",
+      "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "d5b8ae9a20917700d940d1e763bc733598e1b30bd37b56ac4e2fb01c3abfab9c",
+    "referenceGitBlob": "2bdf587e23aab895285563f66277d70a5d756678",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-307-gang-edge-fern-clump-imagegen.png",
+    "candidateSHA256": "19485d97a9829d9f2e77fcb8619e146481a5ee165397d56b293df459301f631d",
+    "gitBlob": "ab4168efe3638bff8039e982777f1eb72c635e8b",
+    "provenance": "Native Codex ImageGen call exec-33883f32-adc9-4d0d-9ed2-4f36cec10764; generated 2026-12-07; PSL-02 VEG-14 style reference only.",
+    "qa": "1536x1024 RGBA; alpha bounds threshold 8 [31,97,1503,967]; transparent corners; one fern clump; scale and road clearance not tested.",
+    "auditNotes": "No PSL-03 vegetation master found. Existing VEG-14/VEG-11 belong to Yanzen vegetation owners and are not reused. New candidate is one plant only. Location on verge and route clearance require runtime review.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

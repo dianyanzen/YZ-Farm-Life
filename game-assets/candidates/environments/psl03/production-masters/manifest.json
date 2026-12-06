@@ -1553,6 +1553,100 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-307",
+      "workOrderNumber": 307,
+      "ownerId": "psl03-gang-edge-vegetation",
+      "objectId": "psl03-alley-fern-clump-01",
+      "name": "Vegetasi tepi gang ? satu rumpun pakis tropis rendah",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-307-gang-edge-fern-clump-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one lush low fern clump with unfurling shoots; no pot, flowers or soil mound",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        31,
+        97,
+        1503,
+        967
+      ],
+      "sourceSHA256": "19485d97a9829d9f2e77fcb8619e146481a5ee165397d56b293df459301f631d",
+      "gitBlob": "ab4168efe3638bff8039e982777f1eb72c635e8b",
+      "provenance": "Native Codex ImageGen call exec-33883f32-adc9-4d0d-9ed2-4f36cec10764; generated 2026-12-07. PSL-02 VEG-14 used only as botanical/style reference; new independent PSL-03 plant master.",
+      "generationPrompt": "One independent low tropical fern clump for PSL-03 public alley edge: deep-green arching fronds, paired leaflets and a few curled new shoots, no soil/pot/flowers/second species; premium cozy chibi farming RPG painterly 3D, 25-degree three-quarter view, true transparent background.",
+      "consumer": "PSL-03 Gang Pasirluyu edge-vegetation candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 alley-edge vegetation, object instance 01",
+        "function": "One ornamental low fern clump; no gameplay or shelter behavior implied.",
+        "intendedLocation": "Vegetated strip/margin beside Gang Pasirluyu alley, away from the road and the player access lane; exact tile pending.",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          40,
+          24
+        ],
+        "scale": "Reference only; no in-game calibration.",
+        "perspective": "Three-quarter orthographic intended for 25-degree camera; fit pending.",
+        "anchor": "Bottom center at plant base; alpha-derived anchor pending.",
+        "composition": "One plant clump only; no mixed species or repeated instance.",
+        "collisionRoute": "No collision or occlusion data authored; keep outside walkable route until tested.",
+        "fallback": "No runtime use."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 alley edge/margin; exact placement pending",
+        "displaySizeWorldPx": null,
+        "depth": "EDGE_VEGETATION",
+        "scale": "NOT_VALIDATED",
+        "reason": "Plant scale, view obstruction, road clearance, and ambient blend not tested in runtime."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-14-tropical-fern-clump-imagegen.png",
+          "sourceSHA256": "d5b8ae9a20917700d940d1e763bc733598e1b30bd37b56ac4e2fb01c3abfab9c",
+          "gitBlob": "2bdf587e23aab895285563f66277d70a5d756678",
+          "status": "Yanzen tropical-fern owner; visual reference only, not reused."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-11-low-tropical-shrub.png",
+          "sourceSHA256": "b17ddc6dccd9e0b6a542a2c685265ec845216674df9c4438563ffd8b556783ef",
+          "gitBlob": "3345b9f46e993122766792cbd4b166cf527261f6",
+          "status": "Yanzen low-shrub owner; different plant form, reference only."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No separate PSL-03 alley-edge plant placement found."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          31,
+          97,
+          1503,
+          967
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "onePlantClump": "PASS by visual inspection",
+        "noContainerOrExtraSpecies": "PASS by visual inspection",
+        "runtimeScale": "NOT_RUN",
+        "roadOcclusion": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
