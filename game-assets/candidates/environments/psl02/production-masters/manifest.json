@@ -4336,6 +4336,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-12",
+                       "ownerId":  "yanzen-vegetation-tall-shrub",
+                       "name":  "Semak hijau tinggi",
+                       "sourceFile":  "masters/VEG-12-tall-tropical-shrub.png",
+                       "runtimeFile":  null,
+                       "variant":  "upright-woody-shrub-with-layered-leaf-clusters",
+                       "canvasSize":  [
+                                          1086,
+                                          1448
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             93,
+                                                             18,
+                                                             993,
+                                                             1428
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "13f5d501a444f0d168a26a5474b2c4b657d9f4a13132358a19166f8481622598",
+                       "gitBlob":  "5679cd2187290dfda671b8ff77869bf0a467849e",
+                       "provenance":  "Native Codex ImageGen call exec-8252f855-4b74-4b49-8c0f-d645a3966f85; generated 2026-12-06",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "One tall Indonesian garden shrub with upright woody stems, irregular vertical silhouette, dense clusters of small pointed green leaves, varied tones, no flowers or fruit, isolated transparent RGBA, warm painterly Sundanese 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu garden boundaries; clearance and tile footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 tall shrub HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 93,
+                                                                 18,
+                                                                 993,
+                                                                 1428
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges; 18 px top margin",
+                                  "visualReview":  "PASS as one upright leafy shrub without unrelated objects",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
