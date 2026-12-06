@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "title": "YZ Farm Life HD Asset Replacement Master Work Order ? Additional Legacy Queue",
+  "date": "2026-12-06",
+  "workOrderRange": [
+    210,
+    415
+  ],
+  "status": "IN_PROGRESS",
+  "scope": "Owner-supplied additional replacement queue beyond the 209-item PSL-02 inventory; candidate masters only, no runtime integration or deployment.",
+  "rules": [
+    "Preserve existing runtime assets.",
+    "Create only missing or visibly non-HD candidates.",
+    "One asset per file; no atlas, cropping, mirroring, or cross-owner reuse.",
+    "Record hashes, source references, provenance, QA, and unresolved placement.",
+    "Do not promote candidates without applicable visual and runtime approval."
+  ],
+  "items": [
+    {
+      "workOrderNumber": 210,
+      "assetId": "INT-210",
+      "name": "Lantai rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/home-floor.png",
+      "existingRuntimeSHA256": "a4afc1c92b46507302f4bcfa8225395c1df05ffe24b22c1545c3790a42fa3457",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-210-home-floor-imagegen.png",
+      "candidateSHA256": "d46fa51e74c48d5e4208c30d729e1ff4bdb0147fec6910f0299be28cea4754e0",
+      "provenance": "Native ImageGen call exec-cfa5dbf0-baab-4a27-8b9b-addf79918e55; candidate and hash in production-masters/manifest.json.",
+      "qa": "RGB 1254x1254 visual pass; edge test shows nonzero seam; do not treat as a seamless repeat tile. Room mapping and world scale pending."
+    },
+    {
+      "workOrderNumber": 211,
+      "assetId": "INT-211",
+      "name": "Dinding belakang rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/home-back-wall.png",
+      "existingRuntimeSHA256": "e0b392c3914d9d12b05873e1032aee9eac956c2d27b1b30f62793980b58729e5",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-211-home-back-wall-imagegen.png",
+      "candidateSHA256": "d663778efdeb0e769347e8d97e81dd7c51066be1a07a8b0a23dbbcee4c7a3eac",
+      "provenance": "Native ImageGen call exec-cbeece4d-f932-4b12-a89e-5ef6d3ee523b; candidate and hash in production-masters/manifest.json.",
+      "qa": "RGBA 2172x724; three woven bamboo panels; threshold-32 alpha bounds recorded. Proposed uniform 90x30 world-px module; count/fit against 180x28 runtime wall pending."
+    },
+    {
+      "workOrderNumber": 212,
+      "assetId": "INT-212",
+      "name": "Dinding kiri rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "BLOCKED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/home-left-trim.png",
+      "existingRuntimeSHA256": "1689efdace2649be34fe878e4dda5ef8185a768f4e482d2ddc0f657931c65c00",
+      "existingRuntimeCanvasSize": [
+        10,
+        198
+      ],
+      "provenance": "Existing Yanzen interior v7 runtime catalog and src/lib/game/yanzen-room-layout.json.",
+      "auditNotes": "The only owner-linked source is a 10x198 vertical trim, not a complete left-wall surface. No high-resolution side-wall master found. A distinct wall-plane blueprint/footprint and layering contract are needed before generating a replacement; no duplicate or unverified geometry created."
+    }
+  ]
+}
