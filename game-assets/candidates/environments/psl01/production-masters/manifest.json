@@ -803,6 +803,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-275",
+      "workOrderNumber": 275,
+      "ownerId": "psl01-market-fruit-basket-display",
+      "name": "Keranjang buah pasar",
+      "sourceFile": "masters/MKT-275-fruit-market-basket-imagegen.png",
+      "runtimeFile": null,
+      "variant": "low-woven-bamboo-basket-with-bananas-mangoes-and-rambutan",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        173,
+        194,
+        1330,
+        869
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "763acc3af7d9f9ed0a1e2c3222fda327ff3a17425c4f2a1e2f7c32aa3b6d6414",
+      "gitBlob": "bfb0e0ea727080ef6a1cd5ceacb8dc993eb17212",
+      "provenance": "Native Codex ImageGen call exec-da33dfd6-5307-44f8-847b-4b62e4a7fd40; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One low oval woven bamboo market basket with two integrated side grips, filled below rim with bananas, green mangoes, and red rambutans; fruit contained; 25-degree view; painterly 2.5D; transparent; no labels or people.",
+      "consumer": "PSL-01 fruit market display candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 fruit stall display zone",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Fruit stock availability, market display height, product collision and restocking mechanics not verified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          173,
+          194,
+          1330,
+          869
+        ],
+        "boundaryCheck": "PASS: basket and fruit remain inside canvas",
+        "visualReview": "PASS: one assembled woven basket with banana, mango, rambutan; no loose fruit or labels",
+        "atomicity": "PASS: one basket display asset with contained products",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

@@ -1323,6 +1323,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [142, 38, 1373, 993]; one vegetable crate with all products contained reviewed.",
     "auditNotes": "Existing INT-244 is a separate PSL-02 shed produce crate owner and not reused. Market candidate uses crop types already present, with no text or loose products. Display/gameplay pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 275,
+    "assetId": "MKT-275",
+    "name": "Keranjang buah",
+    "location": "PSL-01 Pasar Warga",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/DEC-08-woven-bamboo-basket.png",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-275-fruit-market-basket-imagegen.png",
+    "candidateSHA256": "763acc3af7d9f9ed0a1e2c3222fda327ff3a17425c4f2a1e2f7c32aa3b6d6414",
+    "gitBlob": "bfb0e0ea727080ef6a1cd5ceacb8dc993eb17212",
+    "provenance": "Native Codex ImageGen call exec-da33dfd6-5307-44f8-847b-4b62e4a7fd40; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [173, 194, 1330, 869]; one fruit-filled market basket reviewed.",
+    "auditNotes": "DEC-08 empty woven basket and FRM-11 carrying basket are different owners/functions. This is a market display basket with contents contained and remains isolated. Gameplay/scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
