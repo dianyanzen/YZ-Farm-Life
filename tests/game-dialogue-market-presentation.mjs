@@ -46,8 +46,8 @@ const cinematic=read("src/app/game/sluice-cutscene.tsx");
 const newSkill=read(".agents/skills/yz-farm-cutscene/SKILL.md");
 assert.ok(cinematic.includes("PASIRLUYU_SLUICE_CUTSCENE")&&cinematic.includes("videoRef")&&cinematic.includes("onEnded={finish}")&&cinematic.includes("onError"),
   "Cinematic must play the owner-supplied video and support reliable fallback");
-assert.ok(newSkill.includes("FRAME AWAL")&&newSkill.includes("FRAME AKHIR"),
-  "Each future cinematic must start with two consistent reference frames");
+assert.ok(newSkill.includes("FRAME_AWAL.png")&&newSkill.includes("FRAME_AKHIR.png")&&newSkill.includes("Produce two separate images"),
+  "Each future cinematic must define two separate, consistent start and end reference frames");
 assert.ok(client.includes('{ id: "memories", name: "Kenangan"')&&client.includes('phoneTab === "memories"')&&client.includes("Putar ulang adegan"),
   "Kenangan must be a visible YZ Phone app, not hidden in Kronik");
 const sprite=readFileSync("public/game/assets/portraits/C07.png");
