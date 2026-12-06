@@ -1610,5 +1610,24 @@
     "auditNotes": "WRG-19 is an Inggit warung awning, MKT-277 is a freestanding communal shade canopy, and MKT-270 is feed-kiosk canopy. This market-warung service-window awning is a distinct component. Mount fit pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 290,
+    "assetId": "MKT-290",
+    "name": "Papan nama warung pasar",
+    "location": "PSL-01 Pasar Warga / market warung facade",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-276-market-name-sign-imagegen.png",
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-269-feed-kiosk-blank-nameboard-imagegen.png"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-290-market-warung-nameboard-imagegen.png",
+    "candidateSHA256": "d6a3d9ee8c0cc90d8a0d60236de9531566e1203b1fa2de1121ae1f12f56f4b58",
+    "gitBlob": "aafb9e4777ea3481a95253098b30cfb78f695ed2",
+    "provenance": "Native Codex ImageGen call exec-4dadcb1f-fdd7-40d0-8632-309ec334093c; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1774x887 RGBA; alpha [0, 255]; alpha-32 bounds [83, 13, 1689, 851]; blank framed signboard visually reviewed.",
+    "auditNotes": "MKT-276 is a freestanding market entrance sign; MKT-269 is the feed-kiosk nameboard. This wall-mounted warung owner is distinct. No wording invented; text approval and fit pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

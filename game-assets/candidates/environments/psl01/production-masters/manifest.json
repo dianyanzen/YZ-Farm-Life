@@ -1688,6 +1688,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-290",
+      "workOrderNumber": 290,
+      "ownerId": "psl01-market-warung-nameboard",
+      "name": "Papan nama warung pasar",
+      "sourceFile": "masters/MKT-290-market-warung-nameboard-imagegen.png",
+      "runtimeFile": null,
+      "variant": "blank-bamboo-faced-sign-panel-in-teak-frame-with-mounting-brackets",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        83,
+        13,
+        1689,
+        851
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "d6a3d9ee8c0cc90d8a0d60236de9531566e1203b1fa2de1121ae1f12f56f4b58",
+      "gitBlob": "aafb9e4777ea3481a95253098b30cfb78f695ed2",
+      "provenance": "Native Codex ImageGen call exec-4dadcb1f-fdd7-40d0-8632-309ec334093c; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One blank PSL-01 market warung nameboard: broad horizontal bamboo-faced panel in sturdy dark teak frame with two short mounting brackets; no letters, logos, marks, facade, roof, counter, awning or people; 25-degree view; premium hand-painted 2.5D YFL; transparent RGBA.",
+      "consumer": "PSL-01 market warung nameboard candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 market warung facade above service window",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Wording, board size, mounting points, and facade fit await review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          83,
+          13,
+          1689,
+          851
+        ],
+        "boundaryCheck": "PASS: complete board and brackets within canvas, transparent exterior",
+        "visualReview": "PASS: one blank woven-bamboo and teak warung signboard with brackets; no text",
+        "atomicity": "PASS: one nameboard component",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
