@@ -3384,6 +3384,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-07",
+                       "ownerId":  "yanzen-livestock-chicken-waterer",
+                       "name":  "Tempat minum ayam",
+                       "sourceFile":  "masters/LST-07-translucent-chicken-waterer.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-inverted-blue-reservoir-red-trough-waterer",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             370,
+                                                             18,
+                                                             1156,
+                                                             989
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "96e2b3cdff0392faa0cd3c2bd0f0c758b6223c936df2279965fbff99a5d69532",
+                       "gitBlob":  "85b150e75a5dadf30256774d0f41f25b6e267e66",
+                       "provenance":  "Native Codex ImageGen call exec-72c02b5e-4fce-44f5-b25d-6e76ef9050ae; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate LST-07: small clean chicken waterer for PSL-02 kampung coop. Warm hand-painted 3D chibi Indonesian farm art, fixed 25-degree orthographic three-quarter view. One practical inverted pale-blue translucent water reservoir securely seated in shallow terracotta-red circular drinking trough, visible clean water line, sturdy easy-clean form. One cohesive poultry drinker. No chickens, feed, second container, coop, ground, wall, people, text, watermark, collage or background. Entire isolated with transparent padding on true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Chicken coop drink point; height, refill access and spill drainage pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 chicken waterer master candidate only; not installed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 370,
+                                                                 18,
+                                                                 1156,
+                                                                 989
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one translucent reservoir and red poultry drinking trough",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
