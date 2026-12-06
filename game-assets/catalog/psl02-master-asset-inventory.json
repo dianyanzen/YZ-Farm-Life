@@ -4813,17 +4813,23 @@
         "auditNotes": "One assembled community notice board with blank writable/display surface; no paper or text baked in. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Attachment and placement validation pending."
       },
     {
-      "id": "DEC-13",
-      "name": "Bebatuan pijakan",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-13",
+        "name": "Bebatuan pijakan",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "HYBRID_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-13-stepping-stones.png"
+        ],
+        "sourceSHA256": "e7f821ce34ba7d3996e56fe8c44d1aa1ba232c034df6b62356b0b34bdd2ef22b",
+        "provenance": "Native Codex ImageGen call exec-d4bff27d-8fe3-4912-9833-bbcca80f3360; generated 2026-12-06",
+        "auditNotes": "Four coordinated stepping stones form one deliberately spaced path segment rather than an atlas or sprite sheet. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Exact spacing, collision, and placement pending."
+      },
     {
       "id": "DEC-14",
       "name": "Tumpukan bambu",
