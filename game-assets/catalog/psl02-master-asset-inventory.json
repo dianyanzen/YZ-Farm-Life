@@ -4213,17 +4213,23 @@
         ]
       },
     {
-      "id": "VEG-04",
-      "name": "Pohon jambu",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-04",
+        "name": "Pohon jambu",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-04-guava-tree.png"
+        ],
+        "sourceSHA256": "91ff419449484e820f35c964fc0eb9503b8c91ca86863869b2ac1350ae8ea7b5",
+        "provenance": "Native Codex ImageGen call exec-bcae0602-061b-471e-b838-e170fa845dec; generated 2026-12-06",
+        "auditNotes": "Standalone guava tree with fruit and blossoms as attached botanical parts; no detached ground clutter. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-05",
       "name": "Pohon kelapa",
