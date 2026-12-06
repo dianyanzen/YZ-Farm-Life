@@ -1984,6 +1984,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "SHD-10",
+                       "ownerId":  "yanzen-tool-shed-storage-crate",
+                       "name":  "Peti kayu",
+                       "sourceFile":  "masters/SHD-10-empty-wooden-storage-crate.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-empty-dark-teak-open-top-rope-handles",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             197,
+                                                             50,
+                                                             1323,
+                                                             982
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "a31a8adfc86d0a944395e499348cb5ccb489321936dffdf8937c881d1f9912d7",
+                       "gitBlob":  "c9705cf408287e77bdb1991214ca004df8e305e9",
+                       "provenance":  "Native Codex ImageGen call exec-cc172f0a-aa0b-4215-9163-429148731484; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate SHD-10: a single small handmade wooden storage crate for rural Sundanese farm shed in PSL-02, YZ Farm Life. Warm hand-painted 3D chibi asset style, fixed 25-degree orthographic three-quarter view. One sturdy rectangular dark teak slatted crate with open top and visibly empty interior, simple rope handles, crafted wood grain, complete silhouette. No contents, second crate, tools, ground plane, wall, person, lettering, symbols, watermark, collage or background. Center isolated with generous transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Tool shed storage; stacking and shelf placement unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 wooden crate master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 197,
+                                                                 50,
+                                                                 1323,
+                                                                 982
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one empty open-top wooden crate with rope handles",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
