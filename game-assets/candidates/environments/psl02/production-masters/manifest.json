@@ -13725,6 +13725,55 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-403",
+                       "workOrderNumber": 403,
+                       "ownerId": "Tree-03",
+                       "name": "Pohon owner Tree-03",
+                       "sourceFile": "masters/PSL02-WO-403-tree-owner-03-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "independent short spreading tropical tree with broad layered umbrella canopy, stout low-curved limbs and exposed roots",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "264d464380f087923462bcb5f4b5b5aff514e2ec34e77292f91fc9d10cb39658",
+                       "gitBlob": "9908da02bfcdd72d41b011d3f4506ebb43003df2",
+                       "provenance": "Native Codex ImageGen call exec-e17d6e03-d421-4340-954e-ad6708ab6f7b; generated 2026-12-07; no matching Tree-03 candidate source found; copied byte-for-byte.",
+                       "generationPrompt": "Original Tree-03 HD candidate, distinct from Trees 01 and 02: short spreading tropical tree, stout sculptural trunk dividing into low curved limbs, broad layered umbrella canopy of small dark-green leaves, surface roots, no fruit/flowers because species undocumented. Hand-painted 3D chibi PSL-02 art, fixed 25-degree orthographic three-quarter camera, isolated genuine transparent RGBA.",
+                       "consumer": "Owner Tree-03 PSL-02 candidate only; species identity, integration, scale and owner approval pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 owner Tree-03 instance",
+                           "displaySizeWorldPx": null,
+                           "depth": "ENVIRONMENT_PROP",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Owner record has no species or placement contract."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               23,
+                               59,
+                               1513,
+                               959
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "singleIndependentTree": "PASS",
+                           "distinctFromTree01And02": "PASS; spreading umbrella crown with low branching trunk",
+                           "runtimeScale": "NOT_RUN",
+                           "speciesApproval": "PENDING",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
