@@ -424,6 +424,7 @@ function transformBatch(html,batchRows){
  }
  const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];if(scripts.length!==1)throw Error('Unexpected scripts');new Function(scripts[0][1]);return html;
 }
+const allowedAssetDispositions=new Set(['IMPLEMENT','REPLACE','VARIANT','EXISTING','DEFER','QUARANTINE']);
 function classifyArt(rows){
  const byId=new Map(rows.map(r=>[r.id,r]));
  const existing=new Set(bindingSpecs.map(p=>p.id)),baseline=new Set(baselineNativeIds);
@@ -443,7 +444,7 @@ function classifyArt(rows){
   else if(batchEffectIds.includes(r.id)){status=r.id==='WAT-11'?'VARIANT':'IMPLEMENT';reason='Individual visual-only effect/ambient owner; not new gameplay'}
   else if(batchGroundProps.some(p=>p.id===r.id)){status='IMPLEMENT';reason='Boundary or low ground-cover review placement'}
   else if(existing.has(r.id)){status=r.id.startsWith('WAT-14')?'VARIANT':'IMPLEMENT';reason='Existing production binding'}
-  else if(baseline.has(r.id)){status='BASELINE';reason='Existing native plan ID; may be superseded by a living-art owner; exact master bytes not assumed'}
+  else if(baseline.has(r.id)){status='EXISTING';reason='Existing native-plan owner; exact master bytes and current runtime consumption remain unverified'}
   else {status='DEFER';reason=defer[r.id]||'Owner placement or functional dependency not yet verified'}
   return {id:r.id,owner:r.owner,status,reason};
  });
@@ -508,7 +509,7 @@ try{
  const pair=bindings.filter(b=>b.state);assert.equal(pair.length,2);assert.equal(pair[0].width,pair[1].width);assert.equal(pair[0].height,pair[1].height);
  const playable=join(release,'lab/psl02/index.html');
  assert.equal(batchRows.length,batchIds.length);assert.equal(new Set(batchRows.map(p=>p.owner)).size,batchRows.length);
- const intake=classifyArt(rows);assert.equal(intake.length,136);
+ const intake=classifyArt(rows);assert.equal(intake.length,136);assert.ok(intake.every(p=>allowedAssetDispositions.has(p.status)),'Asset intake uses only canonical dispositions');
  const counts=Object.fromEntries([...new Set(intake.map(p=>p.status))].map(k=>[k,intake.filter(p=>p.status===k).length]));
  console.log('FULL_ART_INTAKE '+JSON.stringify({counts,batch:batchRows.length}));
  const baseline=readFileSync(playable,'utf8'),integrated=transformBatch(transformStandalone(transformProductionBindings(baseline,bindings),modelCode,mapped),batchRows);
@@ -526,6 +527,13 @@ try{
   const next=s.includes('</main>')?s.replace('</main>',links+'</main>'):s.replace('</html>',links+'</html>');
   assert.notEqual(s,next);writeFileSync(path,next);
  }
+ const reviewPath=join(release,'lab/psl02-review/index.html'),reviewSource=readFileSync(reviewPath,'utf8');
+ const oldHeading='<h1>PSL-02 — HD Artwork Candidate</h1>';
+ const oldSummary='<p>24 master asli + 10 aset hidup terbaru, ukuran dan posisi sementara. Hewan statis untuk tinjauan visual, bukan fitur baru. Persetujuan visual belum diberikan.</p>';
+ const historicalHeading='<h1>PSL-02 — Bukti visual historis</h1>';
+ const historicalSummary='<p>Capture di halaman ini berasal dari kandidat awal 24 master asli + 10 aset hidup, sebelum HUD bersih dan intake 136 aset. Gunakan <a href="/lab/psl02/">kandidat permainan terkini</a> dan <a href="/lab/psl02-review/masters">katalog 136 aset</a> untuk review saat ini. Capture ini bukan bukti visual untuk kandidat terkini.</p>';
+ assert.equal(reviewSource.split(oldHeading).length,2);assert.equal(reviewSource.split(oldSummary).length,2);
+ writeFileSync(reviewPath,reviewSource.replace(oldHeading,historicalHeading).replace(oldSummary,historicalSummary));
  const csp="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' blob: data:;connect-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none'";
  const server=createServer((req,res)=>{
   const p=new URL(req.url,'http://127.0.0.1').pathname;
