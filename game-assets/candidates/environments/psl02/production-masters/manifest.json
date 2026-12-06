@@ -5624,6 +5624,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "ANI-04",
+                       "ownerId":  "yanzen-fauna-house-sparrow",
+                       "name":  "Burung gereja",
+                       "sourceFile":  "masters/ANI-04-house-sparrow.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-house-sparrow-side-profile-with-folded-wings",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             215,
+                                                             74,
+                                                             1318,
+                                                             974
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "cf6908ab272bd000cde7dce03ece46a58b55fa5b4bceb16b2c1d95ee9b18c9d0",
+                       "gitBlob":  "07bd7aaba7d9e0c3c02a7ede9a5e1d4a354479d9",
+                       "provenance":  "Native Codex ImageGen call exec-007a8e10-9e85-40bb-8488-ed09e5fc8c67; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/ANI-03-honeybee.png",
+                       "generationPrompt":  "One Indonesian house sparrow in side profile with warm brown streaked back, cream belly, chestnut cap, dark cheek patch, short beak and folded wings, standing with no perch, isolated transparent cutout, painterly 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Village roof/garden ambient life; perch pose and scale pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 sparrow HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 215,
+                                                                 74,
+                                                                 1318,
+                                                                 974
+                                                             ],
+                                  "boundaryCheck":  "PASS: alpha \u003e32 bird silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one house sparrow with plumage and feet visible",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
