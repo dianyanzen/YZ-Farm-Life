@@ -2824,6 +2824,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WRG-15",
+                       "ownerId":  "inggit-warung-kerupuk-jar",
+                       "name":  "Toples kerupuk",
+                       "sourceFile":  "masters/WRG-15-glass-kerupuk-jar.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-clear-glass-jar-wooden-lid-kerupuk",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             243,
+                                                             31,
+                                                             1055,
+                                                             1169
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "4a346fb7a86936f16fb003a6ccc4dd1ec313e4f7bfe741444df5200592f0d878",
+                       "gitBlob":  "83a4be7d20c733a0afb0f9aa5047b1711cf1883b",
+                       "provenance":  "Native Codex ImageGen call exec-38f99b1d-b1c6-4841-9740-5b05345225f4; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate WRG-15: clear glass jar filled with Indonesian kerupuk for Inggit rural Sundanese warung. Warm hand-painted 3D chibi prop art, fixed 25-degree orthographic three-quarter view. One sturdy round transparent jar with plain wooden lid and dark knob, packed visibly with pale golden airy kerupuk and a few red speckles; clean glass highlights and realistic food texture. No label, writing, second jar, plate, counter, people, hands, watermark, collage or background. Entire jar isolated with padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Inggit warung counter; customer access and safe placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 kerupuk jar master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 243,
+                                                                 31,
+                                                                 1055,
+                                                                 1169
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one closed glass jar visibly filled with kerupuk",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
