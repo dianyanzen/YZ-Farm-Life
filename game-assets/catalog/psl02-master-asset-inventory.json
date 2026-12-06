@@ -4495,17 +4495,23 @@
         "auditNotes": "Standalone hibiscus shrub with flowers and buds attached to the plant; no separate props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-20",
-      "name": "Bunga kertas",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-20",
+        "name": "Bunga kertas",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-20-bougainvillea-shrub.png"
+        ],
+        "sourceSHA256": "640d12bc26c1eb5ebe968cfec93ec08d8f039a5cb0535bceba9bbf381fcdb743",
+        "provenance": "Native Codex ImageGen call exec-a9a7fa39-29d7-4fbc-8b14-78a65520aae6; generated 2026-12-06",
+        "auditNotes": "Standalone bougainvillea shrub with pink bracts and small flowers attached to the plant; no unrelated props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-21",
       "name": "Bunga liar",
