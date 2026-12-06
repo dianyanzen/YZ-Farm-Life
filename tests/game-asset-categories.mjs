@@ -1,9 +1,16 @@
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import {execFileSync} from "node:child_process";
-import {ASSET_CATEGORIES,categorizeMedia} from "../scripts/game-assets/asset-category-rules.mjs";
+import {ASSET_CATEGORIES,categorizeMedia,PSL02_MASTER_CANDIDATE_CATEGORIES} from "../scripts/game-assets/asset-category-rules.mjs";
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
 const source=read("game-assets/catalog/asset-database.json");
+const psl02Candidates=source.rows.map(row=>row[0]).filter(path=>path.startsWith("game-assets/masters/psl02/candidates/"));
+assert.equal(psl02Candidates.length,Object.keys(PSL02_MASTER_CANDIDATE_CATEGORIES).length,"Every PSL-02 master candidate must be classified exactly once");
+for(const [filename,category] of Object.entries(PSL02_MASTER_CANDIDATE_CATEGORIES)){
+ const path="game-assets/masters/psl02/candidates/"+filename;
+ assert.ok(psl02Candidates.includes(path),"Missing indexed PSL-02 candidate: "+path);
+ assert.deepEqual(categorizeMedia(path),{category,section:"masters/psl02/candidates/"+category});
+}
 const index=read("game-assets/library/index.json");
 assert.equal(index.totalMedia,source.rows.length);
 assert.equal(index.uniqueContents,source.stats.uniqueBlobs);
