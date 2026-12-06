@@ -12876,6 +12876,55 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-352",
+                       "workOrderNumber": 352,
+                       "ownerId": "gameplay-fishing-bait-package",
+                       "name": "Kemasan umpan pancing",
+                       "sourceFile": "masters/PSL02-WO-352-fishing-bait-packet-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single sealed kraft packet with blank fish emblem and window showing five brown pellets",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "ea6db0517479bd625ceb90c64d1db50a0f57fa710960db7a805ca6e46f47acfc",
+                       "gitBlob": "1dfee4d33781eb484a5615239fea9e9ae7bab86d",
+                       "provenance": "Native Codex ImageGen call exec-7fc4db5f-2c7a-4c82-a735-eaed2b9dffe3; generated 2026-12-07; source PNG preserved byte-for-byte.",
+                       "generationPrompt": "One original standalone fishing-bait packet (kemasan umpan pancing) for YZ Farm Life. Premium warm hand-painted cozy Sundanese farming RPG inventory product art, fixed 25-degree orthographic three-quarter view, visually related to a small local-market kraft sachet. A single neat sealed kraft-paper packet with muted blue-green blank label bearing only a tiny simple fish-and-pellet emblem, and a small transparent lower window showing several small brown compressed bait pellets inside. Clearly a package, not a loose pellet, jar or feed sack. No readable text, price, numbers, hand, table, hook, line, float, rod, fish, water, UI, logo, watermark, shadow, glow, background, frame or collage. Complete isolated silhouette centered with generous transparent padding, genuine transparent RGBA. Gameplay pack size and price belong in metadata, not on the art.",
+                       "consumer": "Fishing bait pack; current model BAIT_PACK_SIZE=5 and BAIT_PACK_PRICE=15; no runtime integration.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Widi fishing stall and fishing inventory; exact display scale pending",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Existing buy operation grants five pellets for 15; packet artwork is not connected to inventory or stall UI."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               297,
+                               117,
+                               978,
+                               1117
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "onePacketOnly": "PASS by visual inspection",
+                           "pelletsVisible": "PASS",
+                           "noReadableText": "PASS",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

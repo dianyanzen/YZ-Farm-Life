@@ -2873,6 +2873,21 @@
     "qa": "Existing candidate file and manifest SHA verified; UI-scale readability and handoff/use remain untested.",
     "auditNotes": "existing single kampung egg is the same egg identity, suitable as an icon candidate; existing gameplay metadata POULTRY.eggPrice=8. No quantity/price changes or runtime integration.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 352,
+    "assetId": "PSL02-WO-352",
+    "name": "Kemasan umpan pancing",
+    "location": "Widi fishing stall/inventory candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-352-fishing-bait-packet-imagegen.png",
+    "candidateSHA256": "ea6db0517479bd625ceb90c64d1db50a0f57fa710960db7a805ca6e46f47acfc",
+    "gitBlob": "1dfee4d33781eb484a5615239fea9e9ae7bab86d",
+    "manifestFile": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-7fc4db5f-2c7a-4c82-a735-eaed2b9dffe3; source PNG retained byte-for-byte.",
+    "qa": "RGBA 1312x1199; corner alpha [0, 0, 0, 0]; sealed packet with visible pellets and no readable text.",
+    "auditNotes": "Existing master WO-341 is one loose pellet; no bait package candidate found. Existing bait pack quantity=5 and price=15 unchanged.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }
