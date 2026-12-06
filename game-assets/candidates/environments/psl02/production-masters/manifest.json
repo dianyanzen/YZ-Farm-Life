@@ -2432,6 +2432,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "FRM-16",
+                       "ownerId":  "yanzen-farm-bamboo-garden-gate",
+                       "name":  "Pintu pagar kebun",
+                       "sourceFile":  "masters/FRM-16-bamboo-garden-gate.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-closed-bamboo-crop-gate-with-hinges-latch",
+                       "canvasSize":  [
+                                          1235,
+                                          1274
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             227,
+                                                             65,
+                                                             1039,
+                                                             1228
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "4b3295ae4ab2205248acf520538475925d7116e163e263982f0c9f053f999179",
+                       "gitBlob":  "d82d4d4b28edfe67fed7c111738fa61bc0e3c6fa",
+                       "provenance":  "Native Codex ImageGen call exec-a8854576-f0a8-4c7c-8d30-07caa6193d86; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate FRM-16: single narrow hinged garden gate panel matching PSL-02 straight and corner bamboo crop fences. Warm hand-painted 3D chibi Indonesian rural art, fixed 25-degree orthographic three-quarter view. One framed light bamboo gate with split-bamboo horizontal slats, natural-fiber lashings, two simple dark wooden hinge straps on one side and small wooden latch on other, fully closed. No surrounding fence, separate posts, plants, soil, ground, house, person, text, watermark, collage or backdrop. Complete isolated gate with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Crop garden access; opening direction, path width and boundary placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 bamboo crop gate master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 227,
+                                                                 65,
+                                                                 1039,
+                                                                 1228
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one closed bamboo gate with two hinges and latch",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
