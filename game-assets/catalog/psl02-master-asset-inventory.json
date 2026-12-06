@@ -1473,11 +1473,35 @@
       "category": "Water and irrigation",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-06-small-river-stone.png"
+      ],
+      "sourceSHA256": "8fd1decf3448059c1acb22bcd641c2cd65ff1be173c2c523c7d539af3d96cb69",
+      "provenance": "Native Codex ImageGen call exec-b637ad15-2924-4d2c-bf96-5a94dfc78c2c; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          291,
+          402,
+          960,
+          884
+        ],
+        "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+        "visualReview": "PASS as one distinct river-stone object",
+        "displayScale": "NOT_RUN",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-07",
