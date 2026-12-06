@@ -4741,17 +4741,23 @@
         "auditNotes": "One empty handled woven bamboo basket; no contents are baked in. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Inventory contents, placement, scale, and owner review pending."
       },
     {
-      "id": "DEC-09",
-      "name": "Tampah",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-09",
+        "name": "Tampah",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-09-winnowing-tray.png"
+        ],
+        "sourceSHA256": "a2aa451694f9cbc9d39d459ba91cf53eff12a5c8b8f7281d98a3de9a6925cc4a",
+        "provenance": "Native Codex ImageGen call exec-11539ea5-d6f9-4cbe-9457-1311d297d7db; generated 2026-12-06",
+        "auditNotes": "One empty round woven tampah/winnowing tray; no grain or produce is baked in. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Use-case, placement, scale, and owner review pending."
+      },
     {
       "id": "DEC-10",
       "name": "Bangku bambu",
