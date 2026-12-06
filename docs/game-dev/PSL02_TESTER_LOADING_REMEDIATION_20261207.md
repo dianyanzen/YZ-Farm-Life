@@ -15,5 +15,5 @@ The isolated HD V2 Tester package downloaded its candidate assets in sequence by
 
 - Inline HTML JavaScript syntax check: PASS.
 - Direct mobile Chromium smoke against the lab source: core checks 69 PASS; 48 farm plots reachable; 19/19 footprints clear; 0 overlaps; keyboard movement PASS; all 10 living candidates passed their pinned blob/header/dimension checks and decoded to reduced bitmaps; browser errors 0.
-- The exact frozen-package smoke still requires the external, hash-verified 157-file previous Tester release directory. That directory was not available in this workspace, so the package release smoke and hosted deployment have not been claimed as passing.
+- The exact frozen-package smoke is blocked by a mismatch between the checked-in 157-file inventory and the immutable Tester deployment `dpl_DVZMWrRKcEGU9Sb3ncR4JSL3z8pZ` (source SHA `5877a9b12618c741e2b4c5ead5aa09755414f466`). Only 25 files could be fetched with matching hashes; all 128 pinned A01 frame URLs returned 404, and the root index, lab index, frame manifest, and PSL-02 HTML did not match their inventory hashes. The package smoke correctly stopped at its exact-file gate. No new Tester deployment was made.
 - Master PNGs and production save/state code were not changed. No database, authentication, external API, or player data is used by the lab.
