@@ -11,10 +11,10 @@
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 96,
-    "IG+PY": 16,
-    "PY": 54
+    "IG+PY": 17,
+    "PY": 53
   },
-  "imagegenCount": 116,
+  "imagegenCount": 117,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -1359,10 +1359,41 @@
       "name": "Tepian sungai alami",
       "category": "Water and irrigation",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_CPU_ALPHA_CLEAN_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-03-natural-riverbank-edge-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/WAT-03-natural-riverbank-edge-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "965b52add598ab7d6e353dcb6f30558c794bc34264429e6b6fe2ed42cefb0926",
+      "candidateSHA256": "0e717d23a1f2264dabee6d5da3dfe90eeb2873bbf296402d463f6010a53efa5c",
+      "provenance": "Native Codex ImageGen call exec-93eb9834-07b0-4c03-9d07-c138d5bafd5d; generated 2026-12-06 with native transparency. Separate CPU alpha cleanup sets alpha below 16 to zero; source preserved byte-for-byte.",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceDimensions": [
+          1254,
+          1254
+        ],
+        "candidateDimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          18,
+          562,
+          1235,
+          801
+        ],
+        "boundaryCheck": "PASS",
+        "visualReview": "PASS as isolated natural bank edge on grass preview",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "hydrology": "NOT_VALIDATED",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-04",

@@ -7129,6 +7129,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WAT-03",
+                       "ownerId": "psl02-natural-riverbank-edge",
+                       "name": "Tepian sungai alami",
+                       "sourceFile": "masters/WAT-03-natural-riverbank-edge-imagegen.png",
+                       "candidateFile": "derived/WAT-03-natural-riverbank-edge-alpha-clean-v1.png",
+                       "candidateSHA256": "0e717d23a1f2264dabee6d5da3dfe90eeb2873bbf296402d463f6010a53efa5c",
+                       "candidateGitBlob": "6819c555e9a375fcfd4d7bd2ec6665bf0b019622",
+                       "runtimeFile": null,
+                       "variant": "single-natural-bank-section",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "965b52add598ab7d6e353dcb6f30558c794bc34264429e6b6fe2ed42cefb0926",
+                       "sourceGitBlob": "66f3206761daf84260625030fd44aaa51c28cdf6",
+                       "provenance": "Native Codex ImageGen call exec-93eb9834-07b0-4c03-9d07-c138d5bafd5d; generated 2026-12-06 with native transparency. Separate CPU alpha cleanup sets alpha below 16 to zero; source preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-04-natural-riverbank-edge.png",
+                       "generationPrompt": "One continuous short unengineered riverbank edge of compacted fine umber alluvial soil, gently sloped, narrow damp silt lip, few tiny embedded pebbles and soft moss flecks; no prominent stones, wall, water or scenery. Hand-painted PSL-02 style, fixed 25-degree orthographic three-quarter view, isolated transparent RGBA.",
+                       "consumer": "PSL-02 natural riverbank edge candidate distinct from WAT-04 rocky bank and TER-12 flat riverbank soil; not integrated and no water interface geometry validated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Existing PSL-02 riverbank; segment direction, adjoining tiles, exact mapping and footprint unverified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "NOT_VALIDATED",
+                           "depth": "ground-edge",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGBA",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               18,
+                               562,
+                               1235,
+                               801
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup; no alpha at canvas edges",
+                           "visualReview": "PASS as an isolated natural bank edge on grass preview; repeat connection and water interface not validated",
+                           "alphaCleanup": "PASS: source fringe below alpha 16 zeroed in separate derivative",
+                           "runtimeScale": "NOT_RUN",
+                           "runtimeIntegration": "NOT_RUN",
+                           "hydrology": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
