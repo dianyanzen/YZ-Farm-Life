@@ -1648,6 +1648,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "SHD-03",
+                       "ownerId":  "yanzen-tool-shed-side-wall",
+                       "name":  "Dinding samping gudang",
+                       "sourceFile":  "masters/SHD-03-bamboo-shed-side-wall.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-framed-bamboo-side-wall-stone-base",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             326,
+                                                             15,
+                                                             1172,
+                                                             1013
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "244c829e3759867e1c34e0b192ae826505cbd3b1dbc4b93b16db194d88252ae6",
+                       "gitBlob":  "e55f0d8a8535dd372e54155762b9fa31e04920b4",
+                       "provenance":  "Native Codex ImageGen call exec-b6f109d0-e557-4138-98df-c0a222ddd7e6; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate SHD-03: one side-wall panel for existing small rural Sundanese bamboo-and-timber tool shed in PSL-02, YZ Farm Life. Fixed 25-degree orthographic three-quarter camera, cohesive warm hand-painted 3D chibi environment style. One complete rectangular side-wall module only: weathered honey-brown vertical bamboo cladding in sturdy dark timber frame, modest lower stone foundation course matching shed, subtle crafted texture. Plain blank wall with no window and no door. No roof, adjacent wall, ground plane, tools, plants, text, watermark, collage or studio backdrop. Center entire panel with transparent padding on true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Tool-shed side wall; joinery, orientation and final shed dimensions unverified",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 tool-shed side-wall master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 326,
+                                                                 15,
+                                                                 1172,
+                                                                 1013
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one bamboo wall panel with stone base",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
