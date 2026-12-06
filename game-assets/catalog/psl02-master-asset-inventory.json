@@ -3050,11 +3050,34 @@
       "category": "Tool shed",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-12-woven-tool-storage-cabinet.png"
+      ],
+      "sourceSHA256": "84a121d5d5b9440171f19e489659de55cec93f5cb3ad523b9f7f08afb46fc646",
+      "provenance": "Native Codex ImageGen call exec-b898a886-adb1-4d9d-9da3-df88fb362d99; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          229,
+          30,
+          949,
+          1292
+        ],
+        "visualReview": "PASS as one upright woven-bamboo cabinet with shut doors",
+        "contents": "NOT_ASSIGNED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "FRM-01",
