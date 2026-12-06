@@ -521,6 +521,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "INF-15",
+                       "ownerId":  "psl02-road-lamp",
+                       "name":  "Tiang penerangan jalan",
+                       "sourceFile":  "masters/INF-15-road-lamp-post.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-unlit-lantern-post",
+                       "canvasSize":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             246,
+                                                             128,
+                                                             765,
+                                                             1421
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "0771d9ad131c477e72f2c27ad6bb7ed8eaf8043f6da9719c9138f01a2421056d",
+                       "gitBlob":  "0d2f3661b7bb1d307d3f2a71e6e0854ccd24f50c",
+                       "provenance":  "Native Codex ImageGen call exec-3188ebae-8c55-4371-b064-18fb691d305b; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One original standalone HD candidate for INF-15, a single modest roadside lamp post in a warm hand-painted YZ Farm Life style and fixed 25-degree orthographic three-quarter view. Complete sturdy teak post, short arm, one compact traditional glass-and-metal lantern attached, unlit with no glow, muted brass and clear glass. One stone footing integrated with the post, full silhouette centered with transparent padding. No wires, second lamp, street, scenery, people, text, logo, external shadow, watermark or collage. Candidate only; no lighting coverage or installation claim.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "PSL-02 roadside; location and spacing undecided",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "footAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 roadside lighting art candidate only; no emitted light or runtime integration",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 246,
+                                                                 128,
+                                                                 765,
+                                                                 1421
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as isolated unlit lamp post",
+                                  "lightingCoverage":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
