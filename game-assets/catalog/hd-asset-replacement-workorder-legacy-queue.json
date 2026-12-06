@@ -2366,6 +2366,26 @@
     "qa": "RGBA 1774x887; corner alpha values [0, 0, 0, 0]; two lowered closed panels visually verified. Engineering geometry, hydrology fit, edge quality and owner approval pending.",
     "auditNotes": "No existing two-gate closed master found. Existing WAT-13 is a single gate. No runtime integration or deployment.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 325,
+    "assetId": "WAT-13",
+    "name": "Pintu air kayu tertutup",
+    "location": "PSL-04 Bantaran Sungai; exact position and channel geometry pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-13-manual-sluice-gate.png",
+        "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "referenceSHA256": "38a5585baaf4df1c42616e11553197e54d7587518e42085733ebb489ff488718",
+    "referenceGitBlob": "d557669d22e9761afc530858b281c884cfa1413e",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-13-manual-sluice-gate.png",
+    "candidateSHA256": "38a5585baaf4df1c42616e11553197e54d7587518e42085733ebb489ff488718",
+    "gitBlob": "d557669d22e9761afc530858b281c884cfa1413e",
+    "provenance": "Existing ImageGen WAT-13 single closed manual sluice gate master; no new image generated.",
+    "qa": "Candidate is registered as a complete single closed wooden gate in a stone frame; PSL-04 fit, dimensions, channel/water placement and owner cross-area approval pending.",
+    "auditNotes": "Existing WAT-13 is a single gate and matches the requested closed wooden-gate state better than a duplicate. It is a visual candidate only and makes no hydraulic-capacity claim. No runtime integration.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
