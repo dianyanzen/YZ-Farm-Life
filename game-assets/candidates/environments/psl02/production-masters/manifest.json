@@ -2544,6 +2544,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "FRM-18",
+                       "ownerId":  "yanzen-farm-wooden-wheelbarrow",
+                       "name":  "Gerobak dorong",
+                       "sourceFile":  "masters/FRM-18-empty-wooden-wheelbarrow.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-empty-teak-bamboo-wheelbarrow-iron-rim-wheel",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             132,
+                                                             79,
+                                                             1502,
+                                                             989
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "4d7678f2c17fda449f8782328ac43c65133d549a942066533b2ebeeb69de78fa",
+                       "gitBlob":  "6b2e53acf401c715f398b8b5206dcf10ef98427d",
+                       "provenance":  "Native Codex ImageGen call exec-d4ead32e-9f9c-49e1-a9d0-eeb086671a69; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate FRM-18: single traditional small Indonesian farm wheelbarrow for PSL-02. Warm hand-painted 3D chibi rural environment art, fixed 25-degree orthographic three-quarter view. One sturdy aged teak and bamboo wheelbarrow with deep wooden tray, one thick dark iron-rimmed wheel, two long handles and simple support legs; empty tray, no load. Complete object, crafted wood grain, clear silhouette. No person, produce, tools, ground, shed, text, watermark, collage or background. Isolated with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Farm work area; turning radius, parking position and route clearance pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 empty wheelbarrow master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 132,
+                                                                 79,
+                                                                 1502,
+                                                                 989
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one empty wooden wheelbarrow with single metal-rimmed wheel",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
