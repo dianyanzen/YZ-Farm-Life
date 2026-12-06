@@ -11,10 +11,10 @@
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 96,
-    "IG+PY": 17,
-    "PY": 53
+    "IG+PY": 18,
+    "PY": 52
   },
-  "imagegenCount": 117,
+  "imagegenCount": 118,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -1544,10 +1544,40 @@
       "name": "Riak air",
       "category": "Water and irrigation",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_CPU_ALPHA_CLEAN_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-08-water-ripple-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/WAT-08-water-ripple-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "a36ac4f57ba896feec5f6c13ec8119688dce31422f6ef7b6a49fe5771897936c",
+      "candidateSHA256": "d83292819125bdb9e7e0aee74d0d0b4244a8b80d8e728aa08468bdde26c5bef8",
+      "provenance": "Native Codex ImageGen call exec-bf3c7035-2e8d-45ab-a18b-81e4859d8a5d; generated 2026-12-06 with native transparency. CPU alpha threshold cleanup (<128 to zero) stored as separate derivative; source remains unchanged.",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceDimensions": [
+          1536,
+          1024
+        ],
+        "candidateDimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold128": [
+          483,
+          356,
+          1048,
+          725
+        ],
+        "preview": "PASS at 20px nominal display width on dark teal",
+        "visualReview": "PASS as isolated ripple candidate; runtime blend not validated",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-09",

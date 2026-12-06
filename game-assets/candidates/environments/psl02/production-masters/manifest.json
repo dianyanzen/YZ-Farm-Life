@@ -7188,6 +7188,60 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WAT-08",
+                       "ownerId": "psl02-water-ripple-effect",
+                       "name": "Riak air",
+                       "sourceFile": "masters/WAT-08-water-ripple-imagegen.png",
+                       "candidateFile": "derived/WAT-08-water-ripple-alpha-clean-v1.png",
+                       "candidateSHA256": "d83292819125bdb9e7e0aee74d0d0b4244a8b80d8e728aa08468bdde26c5bef8",
+                       "candidateGitBlob": "6139f9da72030326deb55b40c87042d21b35d8ab",
+                       "runtimeFile": null,
+                       "variant": "single-static-ripple-effect",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "a36ac4f57ba896feec5f6c13ec8119688dce31422f6ef7b6a49fe5771897936c",
+                       "sourceGitBlob": "cffb2d1434c82c810c1839594a4196c469b518c1",
+                       "provenance": "Native Codex ImageGen call exec-bf3c7035-2e8d-45ab-a18b-81e4859d8a5d; generated 2026-12-06 with native transparency. CPU alpha threshold cleanup (<128 to zero) stored as separate derivative; source remains unchanged.",
+                       "styleReference": "game-assets/masters/terrain/psl-02/revitalization-v2/water-master.png; game-assets/candidates/environments/psl02/production-masters/masters/WAT-02-deep-river-water-imagegen.png",
+                       "generationPrompt": "One isolated hand-painted river ripple: exactly three narrow, broken, gently irregular concentric blue-teal waterline rings around a tiny center, transparent gaps, restrained muted colors, no filled disk or haze; crisp at small game scale, fixed 25-degree orthographic view, true transparent RGBA.",
+                       "consumer": "Single static water ripple effect candidate. Existing legacy game-assets/yz-farm-life/aset/efek/water.png is a 64x16 low-resolution dotted effect (199 bytes) and is not reused. Effect timing and runtime placement are not defined.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 river surface only; spawn locations and timing not assigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "anchor": "center",
+                           "depth": "water-effect",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1536,
+                               1024
+                           ],
+                           "colorMode": "RGBA",
+                           "alphaBoundsThreshold128": [
+                               483,
+                               356,
+                               1048,
+                               725
+                           ],
+                           "alphaThresholdCleanup": "PASS: diffuse halo below alpha 128 removed in derivative only",
+                           "preview": "PASS on dark-teal water at 20px nominal display width",
+                           "visualReview": "PASS as isolated muted static ripple candidate; animation timing and runtime blend not validated",
+                           "runtimeScale": "NOT_RUN",
+                           "runtimeIntegration": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
