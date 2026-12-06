@@ -4063,17 +4063,23 @@
       "auditNotes": "Standalone juvenile chick master verified against manifest SHA-256, Git blob, and RGBA PNG decode. Scene scale, placement, and runtime integration remain pending."
     },
     {
-      "id": "LST-11",
-      "name": "Jerami",
-      "category": "Poultry and compost",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "LST-11",
+        "name": "Jerami",
+        "category": "Poultry and compost",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/LST-11-tied-rice-straw-bundle.png"
+        ],
+        "sourceSHA256": "816955744f1388863895886b45503e718366ad52c91aba28a1952283fb767eac",
+        "provenance": "Native Codex ImageGen call exec-72c171cd-b76d-4cc5-b80f-3670782f11b1; generated 2026-12-06",
+        "auditNotes": "Standalone tied rice-straw bundle master visually reviewed and verified against manifest SHA-256, Git blob, and RGBA PNG decode. Placement, scale, and runtime integration remain pending."
+      },
     {
       "id": "LST-12",
       "name": "Karung pakan",
