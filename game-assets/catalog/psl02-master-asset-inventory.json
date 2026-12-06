@@ -674,10 +674,37 @@
       "name": "Jalan setapak batu",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-04-irregular-stone-footpath-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-04-irregular-stone-footpath-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "public/game/assets/terrain/field/road-0.svg",
+        "src/lib/game/terrain-art.ts",
+        "src/lib/game/modular-outdoor.ts"
+      ],
+      "sourceSHA256": "9a8f81170103e12082379a009c8eb2a7d4e663972d3661e0a431312acbf1162d",
+      "candidateSHA256": "213f57be540abc1d343ca9d349eacd7772f9cd2b8cc6718e407a2ecc87c4373a",
+      "provenance": "Native Codex ImageGen exec-b70b0866-f0df-4463-a44e-0dd70f31574c; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: continuous irregular flat stone slabs in earth, distinct from isolated DEC-13 stepping stones",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-05",

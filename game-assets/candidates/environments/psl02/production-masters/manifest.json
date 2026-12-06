@@ -6804,6 +6804,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INF-04",
+                       "ownerId": "psl02-irregular-stone-footpath",
+                       "name": "Jalan setapak batu",
+                       "sourceFile": "masters/INF-04-irregular-stone-footpath-imagegen.png",
+                       "candidateFile": "derived/INF-04-irregular-stone-footpath-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "9a8f81170103e12082379a009c8eb2a7d4e663972d3661e0a431312acbf1162d",
+                       "sourceGitBlob": "e76b686cdd4181a965f16e908d2f2ebe18521ac4",
+                       "candidateSHA256": "213f57be540abc1d343ca9d349eacd7772f9cd2b8cc6718e407a2ecc87c4373a",
+                       "candidateGitBlob": "e480bbfcf499cd5823c561328f999f9ea25cf0f9",
+                       "gitBlob": "e76b686cdd4181a965f16e908d2f2ebe18521ac4",
+                       "provenance": "Native Codex ImageGen call exec-b70b0866-f0df-4463-a44e-0dd70f31574c; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/INF-03-village-paving-imagegen.png; game-assets/candidates/environments/psl02/production-masters/masters/TER-11-gravelly-earth-imagegen.png",
+                       "generationPrompt": "Square seamless continuous footpath surface of irregular flat gray-brown local stone slabs fitted in warm earth, hand-painted and walkable; distinct from regular pavers and separate stepping-stone props; no water, curbs, plants, shadows or text.",
+                       "consumer": "No HD continuous stone footpath surface found. Existing DEC-13-stepping-stones.png is a separate stone prop, not a continuous path surface; legacy road SVGs remain untouched.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 existing footpath corridor; path geometry and exact mapping not verified",
+                           "surface": "repeatable stone footpath material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: opposing edges match exactly after seam derivative",
+                           "visualReview": "PASS as isolated continuous stone path candidate",
+                           "consumer": "LEGACY_ROAD_SVGS_RETAINED; DEC-13 STEPPING-STONE PROP NOT DUPLICATED",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
