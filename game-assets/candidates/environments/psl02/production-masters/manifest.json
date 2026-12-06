@@ -5008,6 +5008,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-05",
+                       "ownerId":  "yanzen-decor-terracotta-pot",
+                       "name":  "Pot tanah liat",
+                       "sourceFile":  "masters/DEC-05-empty-terracotta-pot.png",
+                       "runtimeFile":  null,
+                       "variant":  "empty-hand-thrown-terracotta-pot-with-visible-interior",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             287,
+                                                             217,
+                                                             1004,
+                                                             1034
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "bab9c4a111959c187c50f59374ea94112ec536340cc13729f86e47354cfd28dc",
+                       "gitBlob":  "f1c3e0cb4cea86ccda2cf277454c3860a6cf610b",
+                       "provenance":  "Native Codex ImageGen call exec-aa713dd8-279d-4b69-9352-79f0a02e3538; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/HOM-13-terracotta-flower-pot.png",
+                       "generationPrompt":  "One empty hand-thrown terracotta clay pot, warm red-brown matte clay, thick rounded rim and dark visible interior, subtly tapered body, centered isolated transparent cutout, warm painterly Sundanese 2.5D style.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Generic village gardening prop distinct from planted HOM-13; placement and scale pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 empty terracotta pot HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 287,
+                                                                 217,
+                                                                 1004,
+                                                                 1034
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one empty clay pot with visible opening and no stray pixels",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
