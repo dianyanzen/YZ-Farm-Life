@@ -3271,11 +3271,16 @@
       "category": "Farming",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-13-straight-bamboo-crop-fence.png"
+      ],
+      "sourceSHA256": "ac852f8fbf4b11fda794378a733188e0291c348c21265b290f90bcde7ba91359",
+      "provenance": "Native Codex ImageGen call exec-f82a667c-9ec0-474d-9584-0d1ffc061a4c; generated 2026-12-06"
     },
     {
       "id": "FRM-14",
