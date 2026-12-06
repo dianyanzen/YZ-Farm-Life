@@ -2040,6 +2040,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "SHD-11",
+                       "ownerId":  "yanzen-tool-shed-empty-bucket",
+                       "name":  "Ember",
+                       "sourceFile":  "masters/SHD-11-empty-galvanized-bucket.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-empty-zinc-bucket-lowered-handle",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             185,
+                                                             86,
+                                                             1122,
+                                                             1132
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "16f3786711bbc74cea140a59da02566884af8ce9bc21a1f20d47b6a505c6e0cc",
+                       "gitBlob":  "8e8d7b99e60ab41394a054c6c0534fce42708ce5",
+                       "provenance":  "Native Codex ImageGen call exec-e7eb3a77-c4ac-4932-a1d9-82d781fa0065; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate SHD-11: single empty small galvanized metal bucket for rural Sundanese farm shed in PSL-02, YZ Farm Life. Warm hand-painted 3D chibi style, fixed 25-degree orthographic three-quarter view. One slightly tapered silver-grey bucket with subtle worn zinc patina, sturdy curved dark metal handle lowered at sides, clean empty interior visible, no dents or holes. No water, tools, second bucket, ground, wall, people, text, watermark, collage or backdrop. Isolated centered complete bucket with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Tool shed utility storage; exact placement and scale pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 bucket master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 185,
+                                                                 86,
+                                                                 1122,
+                                                                 1132
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one empty galvanized bucket; minor below-threshold alpha flecks noted",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
