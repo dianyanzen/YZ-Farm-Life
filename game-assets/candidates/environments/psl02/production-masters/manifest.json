@@ -5344,6 +5344,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-12",
+                       "ownerId":  "yanzen-decor-community-board",
+                       "name":  "Papan informasi warga",
+                       "sourceFile":  "masters/DEC-12-community-notice-board.png",
+                       "runtimeFile":  null,
+                       "variant":  "blank-wood-and-woven-bamboo-village-notice-board",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             204,
+                                                             7,
+                                                             1325,
+                                                             1015
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "872ce1606f78c8293e87c07a5fc34545659429128a58cc2f9a8443d23a8a3112",
+                       "gitBlob":  "ff20386679208f9336a26a6964041cc0d11d3014",
+                       "provenance":  "Native Codex ImageGen call exec-0f478b85-0adf-4986-af68-7bf78e678fa3; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/FRM-13-straight-bamboo-crop-fence.png",
+                       "generationPrompt":  "One village community notice board with blank writable dark panel, wooden frame and woven bamboo rain cap on posts, no lettering, transparent cutout, warm painterly Sundanese 2.5D style.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu community hub; location, height and clearances pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 blank community notice board HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 204,
+                                                                 7,
+                                                                 1325,
+                                                                 1015
+                                                             ],
+                                  "boundaryCheck":  "PASS: canvas corners transparent; visible silhouette remains in canvas with 7 px top margin",
+                                  "visualReview":  "PASS as one blank village information board with bamboo canopy and complete posts",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
