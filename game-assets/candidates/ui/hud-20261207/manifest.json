@@ -686,6 +686,42 @@
       "ownerVisualApproval": "PENDING"
     },
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-386",
+    "workOrderNumber": 386,
+    "ownerId": "hud-calendar-icon",
+    "name": "Ikon kalender",
+    "sourceFile": "masters/PSL02-WO-386-calendar-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector calendar-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "72864da72dd4c2a8c0bcf848cdfb5af0721232ff4ba5daff929fea1584694a10",
+    "gitBlob": "201b36ff8bde9d30c48f456500afdefe046bddb0",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon kalender HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
