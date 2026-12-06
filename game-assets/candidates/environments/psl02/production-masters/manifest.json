@@ -4168,6 +4168,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-09",
+                       "ownerId":  "yanzen-vegetation-bamboo-clump",
+                       "name":  "Rumpun bambu",
+                       "sourceFile":  "masters/VEG-09-bamboo-clump.png",
+                       "runtimeFile":  null,
+                       "variant":  "cluster-of-segmented-bamboo-culms-with-shoots",
+                       "canvasSize":  [
+                                          1086,
+                                          1448
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             153,
+                                                             181,
+                                                             929,
+                                                             1231
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "9677d96a9e03c3e63398531df524e1fcdb0699e84d4ee660d8aabbb8654b5af7",
+                       "gitBlob":  "1da61dc249ba9014a65948d889d64e4a9f81bf7a",
+                       "provenance":  "Native Codex ImageGen call exec-07a1e73f-7b3a-455c-9d2e-d9c5d5222e91; generated 2026-12-06; content edit from call exec-2412fdb6-dc26-4b60-ab79-d3d1e9e919cf and framing edit from call exec-8d1ddff4-7ebd-463d-a24c-ef58c4c06b9b",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "Single clump of several tall slender green segmented bamboo culms with layered leafy tops and small bamboo shoots at their bases; no other objects, transparent RGBA, generous margins, warm painterly Sundanese 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu garden edge; spacing, canopy clearance and tile footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 bamboo clump HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 153,
+                                                                 181,
+                                                                 929,
+                                                                 1231
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one clean bamboo clump with no unrelated props and visible safe margin",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
