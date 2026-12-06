@@ -4049,6 +4049,29 @@
       "qa": "RGBA true alpha; threshold8 bounds [74, 87, 1440, 960]; corner alpha zero; L-shaped retaining wall visually reviewed.",
       "auditNotes": "Legacy source is 38x26; no independent HD canal-corner owner master found. Existing PSL04 stone walls are separate owners and were not reused.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 414,
+      "assetId": "PSL02-WO-414",
+      "name": "Titian kayu utara-selatan",
+      "location": "PSL-02 north-south crossing",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "existingAssetsReviewed": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/INF-08-bridge-deck-material.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-414-north-south-footbridge-imagegen.png",
+      "candidateSHA256": "f47c5e2e6aec547f18def5eb851a2a56155369516ebdb5102030a53d346b6e2d",
+      "gitBlob": "fefc85ee39b9c8a19aba377ea03ef4a09241362d",
+      "canvasSize": [
+          1199,
+          1312
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen call exec-10ad4d51-a621-4aad-9119-ec0380a5c96b; generated 2026-12-07 using INF-08 only as style reference; copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold8 bounds [214, 69, 919, 1232]; corners zero; deck, rails and end beams visually reviewed.",
+      "auditNotes": "INF-08 is a separate STRUCT-004 owner and was only a style reference; PSL-04 bridge likewise not reused. Orientation remains to be checked at integration.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

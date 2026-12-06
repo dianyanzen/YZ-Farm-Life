@@ -14015,6 +14015,55 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-414",
+                       "workOrderNumber": 414,
+                       "ownerId": "psl02-north-south-footbridge",
+                       "name": "Titian kayu utara-selatan",
+                       "sourceFile": "masters/PSL02-WO-414-north-south-footbridge-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "complete narrow timber-plank footbridge with low side rails and sturdy end beams, aligned north-south in asset view",
+                       "canvasSize": [
+                           1199,
+                           1312
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "f47c5e2e6aec547f18def5eb851a2a56155369516ebdb5102030a53d346b6e2d",
+                       "gitBlob": "fefc85ee39b9c8a19aba377ea03ef4a09241362d",
+                       "provenance": "Native Codex ImageGen call exec-10ad4d51-a621-4aad-9119-ec0380a5c96b; generated 2026-12-07 using INF-08 only as style reference; copied byte-for-byte.",
+                       "generationPrompt": "Distinct owner-specific PSL-02 north-south timber footbridge: narrow weathered plank deck, low simple side rails, sturdy end beams, aligned north-south, complete isolated object at fixed 25-degree orthographic three-quarter camera, warm hand-painted 3D chibi art, transparent RGBA. No water or terrain. Do not reuse INF-08 or PSL-04 bridge files.",
+                       "consumer": "PSL-02 north-south footbridge candidate only; runtime integration and orientation/scale review pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 north-south crossing",
+                           "displaySizeWorldPx": null,
+                           "depth": "ENVIRONMENT_STRUCTURE",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No runtime integration; cardinal orientation and connection contract pending."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               214,
+                               69,
+                               919,
+                               1232
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "singleIndependentBridge": "PASS",
+                           "deckAndRails": "PASS visually",
+                           "runtimeScale": "NOT_RUN",
+                           "orientation": "PENDING world-map placement review",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
