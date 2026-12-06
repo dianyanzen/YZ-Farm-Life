@@ -2947,11 +2947,34 @@
       "category": "Tool shed",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-09-tied-seed-sack.png"
+      ],
+      "sourceSHA256": "0e7df8d4730ed261bbbcdc780978525257f7b1f5e396d92274826f2c3a5fb220",
+      "provenance": "Native Codex ImageGen edit call exec-54d50ac6-4903-430c-9bb7-1d3c68daf74f; generated 2026-12-06; initial open-mouth candidate rejected",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          276,
+          204,
+          1007,
+          1070
+        ],
+        "visualReview": "PASS: one tied closed cream sack with blue band",
+        "labeling": "NOT_PRESENT",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "SHD-10",
