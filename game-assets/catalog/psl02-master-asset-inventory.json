@@ -2006,7 +2006,7 @@
       "category": "Water and irrigation",
       "priority": "P0",
       "method": "IG",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
+      "status": "KEEP_EXISTING_HD_OPEN_CLOSED_VALVE_MASTERS_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "candidatePaths": [
@@ -2014,7 +2014,52 @@
         "game-assets/candidates/environments/psl02/ywis-hd/masters/W09-valve-closed.png"
       ],
       "imagegenLane": "REUSE_REVIEW",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "sourceSHA256ByVariant": {
+        "open": "fced039632bdac57f0c9a9a95155ff2a2b4be1834d34419cecce399fd2167723",
+        "closed": "2dbe1eec34da4a256b1fabe4d80fed19f8ced21e1ceae49fd3d6bff8cafcd1c9"
+      },
+      "provenance": "Reused existing native YWIS W08 open and W09 closed valve masters; verified against manifest.",
+      "qa": {
+        "variants": [
+          {
+            "assetId": "W08",
+            "path": "game-assets/candidates/environments/psl02/ywis-hd/masters/W08-valve-open.png",
+            "sha256": "fced039632bdac57f0c9a9a95155ff2a2b4be1834d34419cecce399fd2167723",
+            "dimensions": [
+              1536,
+              1024
+            ],
+            "mode": "RGBA",
+            "visibleAlphaBounds": [
+              362,
+              354,
+              1176,
+              687
+            ],
+            "variant": "open"
+          },
+          {
+            "assetId": "W09",
+            "path": "game-assets/candidates/environments/psl02/ywis-hd/masters/W09-valve-closed.png",
+            "sha256": "2dbe1eec34da4a256b1fabe4d80fed19f8ced21e1ceae49fd3d6bff8cafcd1c9",
+            "dimensions": [
+              1536,
+              1024
+            ],
+            "mode": "RGBA",
+            "visibleAlphaBounds": [
+              451,
+              295,
+              1084,
+              727
+            ],
+            "variant": "closed"
+          }
+        ],
+        "visualReview": "PASS: separate open and closed lever poses inspected in manifest; exact connection and hydraulic behavior not validated",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-20",
