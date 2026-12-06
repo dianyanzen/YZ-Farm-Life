@@ -3272,6 +3272,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-04",
+                       "ownerId":  "yanzen-livestock-chicken-nest",
+                       "name":  "Sarang ayam",
+                       "sourceFile":  "masters/LST-04-woven-chicken-nest.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-woven-bamboo-straw-nest-one-egg-detail",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             227,
+                                                             124,
+                                                             1295,
+                                                             912
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "34c34432fb19a30365ea3a618e26b10854802f18b98eb75a81539c6552e6e741",
+                       "gitBlob":  "3f4f4ea63fc61d5172129e29b004cca5f300eaa5",
+                       "provenance":  "Native Codex ImageGen call exec-46843eef-3a3a-4a26-a764-2ef874b8fd00; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate LST-04: cozy woven chicken nesting basket for small PSL-02 coop. Warm hand-painted 3D chibi Indonesian rural prop art, fixed 25-degree orthographic three-quarter view. One shallow round bamboo-and-straw nest bowl with carefully woven rim, soft clean straw lining and one small pale brown egg as scale detail, calm hygienic appearance. No chicken, coop wall, ground plane, other eggs, feeder, person, text, watermark, collage or background. Entire nest isolated with padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Inside coop nesting zone; height, cleaning access and egg interaction pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 chicken nest master candidate only; not installed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 227,
+                                                                 124,
+                                                                 1295,
+                                                                 912
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one woven bamboo straw nest with one egg detail",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
