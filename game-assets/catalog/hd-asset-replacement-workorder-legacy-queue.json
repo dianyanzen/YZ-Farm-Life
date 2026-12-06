@@ -569,6 +569,30 @@
       "provenance": "Existing shedRightWall alias in src/lib/game/yanzen-interior-art.ts and 10x188 trim slot in src/lib/game/yanzen-room-layout.json.",
       "qa": "Existing trim PNG decodes RGBA; verified 10x188 canvas; visual review confirms edge trim only, not a full side-wall surface.",
       "auditNotes": "Do not treat the trim as a wall master or reuse left-side geometry. Full right-wall plane, surface texture, join edges and fixture occlusion are undefined. No ImageGen candidate created until the side-wall blueprint and dimensions are approved; preserve runtime trim."
+    },
+    {
+      "workOrderNumber": 237,
+      "assetId": "INT-237",
+      "name": "Dinding depan gudang Yanzen",
+      "location": "PSL-02 / Yanzen shed interior",
+      "method": "EX",
+      "status": "BLOCKED_MISSING_FRONT_WALL_BLUEPRINT",
+      "runtimeApproved": false,
+      "existingTrimFiles": [
+        "public/game/assets/locations/yanzen/v7/shed-front-trim.png",
+        "public/game/assets/locations/yanzen/v9/shed-front-trim.png"
+      ],
+      "existingTrimSHA256": [
+        "40c6860c41f514bc400dd662b39460a664fbb27af2c2e4422d80e9767a8a435e",
+        "afb3f8de2e0e0d21ee27a39bd53103ef8232ac7dc47a0790740a35d0185db1b5"
+      ],
+      "existingTrimCanvasSize": [
+        200,
+        12
+      ],
+      "provenance": "Existing shedFrontWall layout slot in src/lib/game/yanzen-room-layout.json; v7/v9 front trim variants from tracked runtime assets.",
+      "qa": "Both PNGs decode as RGBA 200x12; visual review confirms both are thin lower/front trims, not a full front wall.",
+      "auditNotes": "A full front wall could close the open shed, change access/occlusion, and intersect gameplay. Requires approved wall/door blueprint. Preserve v7 and v9 trims; no full wall candidate generated without geometry contract."
     }
   ]
 }
