@@ -3817,11 +3817,17 @@
       "category": "Inggit warung",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-17-blank-warung-menu-board.png"
+      ],
+      "sourceSHA256": "02a316e0d4bcb95fe6ad06b8d614a14d7ba1edb6e482bcd555da98def92590ed",
+      "provenance": "Native Codex ImageGen call exec-0580135f-11fb-4a44-81ab-453fda900b10; generated 2026-12-06",
+      "auditNotes": "Existing blank freestanding menu-board master verified against manifest SHA-256 and Git blob. WRG-03 is a separate hanging identity sign."
     },
     {
       "id": "WRG-18",
