@@ -6860,6 +6860,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INF-05",
+                       "ownerId": "psl02-road-shoulder-earth",
+                       "name": "Bahu jalan",
+                       "sourceFile": "masters/INF-05-road-shoulder-earth-imagegen.png",
+                       "candidateFile": "derived/INF-05-road-shoulder-earth-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "dbbaa566d17ae814203d4e9772171301dcc8735ab5b4395d54dca615bcb7ec45",
+                       "sourceGitBlob": "b0a8fbce282a4dffe0d96dd56533b353ee52e172",
+                       "candidateSHA256": "fd6d3a6b3fd681cf0ab2bc532eda3f8c28ed83f4b8e0d0bb4b3a56545a512f24",
+                       "candidateGitBlob": "11002d6c1ad8086af66f398410f7589a12f7da2d",
+                       "gitBlob": "b0a8fbce282a4dffe0d96dd56533b353ee52e172",
+                       "provenance": "Native Codex ImageGen call exec-7443b2f7-b3f5-4873-9af6-4ff1e786becd; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/INF-01-main-road-asphalt-imagegen.png; game-assets/candidates/environments/psl02/production-masters/masters/INF-03-village-paving-imagegen.png",
+                       "generationPrompt": "Square seamless compacted gray-brown roadside earth, softly dusty smooth surface with a sparse scatter of tiny gravel, restrained wear and low contrast; no boundary, curb, markings, plants, objects, shadow or text.",
+                       "consumer": "No dedicated HD road shoulder surface found. Existing road geometry is preserved; the candidate is a separate ground material and is not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 road shoulder adjoining existing road; exact geography preserved, mapping not verified",
+                           "surface": "repeatable full-bleed roadside material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: opposing edges match exactly after seam derivative",
+                           "visualReview": "PASS as isolated road shoulder surface candidate",
+                           "consumer": "NOT_FOUND",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

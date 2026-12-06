@@ -711,10 +711,37 @@
       "name": "Bahu jalan",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-05-road-shoulder-earth-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-05-road-shoulder-earth-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "public/game/assets/terrain/field/road-0.svg",
+        "src/lib/game/terrain-art.ts",
+        "src/lib/game/modular-outdoor.ts"
+      ],
+      "sourceSHA256": "dbbaa566d17ae814203d4e9772171301dcc8735ab5b4395d54dca615bcb7ec45",
+      "candidateSHA256": "fd6d3a6b3fd681cf0ab2bc532eda3f8c28ed83f4b8e0d0bb4b3a56545a512f24",
+      "provenance": "Native Codex ImageGen exec-7443b2f7-b3f5-4873-9af6-4ff1e786becd; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: subdued compacted dusty roadside earth with tiny gravel; no road or edge geometry",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-06",
