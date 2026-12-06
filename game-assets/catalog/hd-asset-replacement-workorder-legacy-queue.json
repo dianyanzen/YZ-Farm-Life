@@ -2386,6 +2386,21 @@
     "qa": "Candidate is registered as a complete single closed wooden gate in a stone frame; PSL-04 fit, dimensions, channel/water placement and owner cross-area approval pending.",
     "auditNotes": "Existing WAT-13 is a single gate and matches the requested closed wooden-gate state better than a duplicate. It is a visual candidate only and makes no hydraulic-capacity claim. No runtime integration.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 326,
+    "assetId": "PSL04-WO-326",
+    "name": "Pintu air kayu terbuka",
+    "location": "PSL-04 Bantaran Sungai; exact hydraulic placement pending",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl04/production-masters/masters/PSL04-WO-326-single-wood-gate-open-imagegen.png",
+    "candidateSHA256": "8efa93c2824027537ae58537d0b1f697afedf1ebe0e8c28bd79eec6a5f668f55",
+    "gitBlob": "235cef19f63daa8f6ed6c868b8b441e15e496d0b",
+    "manifestFile": "game-assets/candidates/environments/psl04/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen edit call exec-2dfd4fec-2b55-49fb-8026-a1ed24b68131; source PNG preserved byte-for-byte. First attempt was rejected because the board partially blocked the opening.",
+    "qa": "RGBA 1536x1024; corners alpha [225, 208, 233, 229]; one unobstructed open aperture visually verified. Engineering layout, hydrology fit, edge quality and owner approval pending.",
+    "auditNotes": "No existing open single-gate master found. WAT-13 is the closed state and style reference; not duplicated. No runtime integration or deployment.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }

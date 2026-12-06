@@ -112,6 +112,65 @@
         "edgeQuality": "PENDING visual review; candidate retains ImageGen soft edge pixels."
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-326",
+      "workOrderNumber": 326,
+      "ownerId": "psl04-single-wood-sluice-open",
+      "name": "Pintu air kayu terbuka",
+      "sourceFile": "masters/PSL04-WO-326-single-wood-gate-open-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one compact stone-and-teak single-gate frame with a fully unobstructed open aperture",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "8efa93c2824027537ae58537d0b1f697afedf1ebe0e8c28bd79eec6a5f668f55",
+      "gitBlob": "235cef19f63daa8f6ed6c868b8b441e15e496d0b",
+      "provenance": "Native Codex ImageGen edit call exec-2dfd4fec-2b55-49fb-8026-a1ed24b68131; generated 2026-12-07 from existing WAT-13 style reference; source PNG preserved byte-for-byte. First output left the gate partially blocking the aperture and was rejected, not registered.",
+      "generationPrompt": "Edit only the gate position to make it unmistakably fully OPEN. Remove the entire wooden gate panel from the aperture and from the visible frame; there must be NO vertical boards between the side posts, from the top beam all the way down to the stone sill. Keep the lifting screw/hand crank and frame, but the single rectangular opening must be completely clear and empty, with no wood or panel occupying any part of it. Preserve this same stone-and-teak style, proportions, camera and transparency. No water, scene, extra gate, people, text, background, shadow, logo or watermark. The clear empty opening is the critical acceptance condition.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-04 Bantaran Sungai; placement and side remain unassigned",
+        "displaySizeWorldPx": null,
+        "depth": "WATER_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Hydrology layout, gate footprint, channel flow, collision and portal clearance have not been verified."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-13-manual-sluice-gate.png",
+          "sourceSHA256": "38a5585baaf4df1c42616e11553197e54d7587518e42085733ebb489ff488718",
+          "gitBlob": "d557669d22e9761afc530858b281c884cfa1413e",
+          "status": "Existing single closed gate; used as style/reference source, not substituted."
+        }
+      ],
+      "pairedStateCandidate": "WAT-13",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA genuine alpha",
+        "alphaBoundsThreshold8Px": [
+          0,
+          0,
+          1536,
+          1024
+        ],
+        "cornerAlpha": [
+          225,
+          208,
+          233,
+          229
+        ],
+        "singleOpenAperture": "PASS by visual inspection; aperture contains no gate board",
+        "noWaterOrScene": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "hydrologyFit": "NOT_RUN",
+        "ownerVisualApproval": "PENDING",
+        "edgeQuality": "PENDING visual review; candidate retains ImageGen soft edge pixels."
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
