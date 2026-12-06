@@ -3721,6 +3721,29 @@
       "qa": "Candidate manifest owner STRUCT-004-deck and registered source hash/blob verified.",
       "auditNotes": "Covered by prior work-order bridge-deck candidate; preserve owner; no runtime integration.",
       "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+  },
+    {
+      "workOrderNumber": 398,
+      "assetId": "PSL02-WO-398",
+      "name": "Bangku utara PSL-02",
+      "location": "PSL-02 north-side yard",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "existingAssetsReviewed": [
+          "public/game/assets/locations/inggit/sunda/north-bench.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-398-north-bench-imagegen.png",
+      "candidateSHA256": "31df6b9f705ead1b178c1499ac2a98d079960d0c81fe14b80bf85f26bea900a4",
+      "gitBlob": "a59c931dd370068568c548d929921379ef3cf929",
+      "canvasSize": [
+          1889,
+          833
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen call exec-eefcf65e-b261-4b9e-ae0a-259803d26a0a; generated 2026-12-07 from the 34x15 runtime north-bench sprite as identity/silhouette reference; copied byte-for-byte.",
+      "qa": "RGBA true alpha; bounds threshold8 [65, 74, 1817, 796]; corners alpha [0, 0, 1, 0]; single bench visually reviewed.",
+      "auditNotes": "Existing runtime sprite is only 34x15; WRG-10 and DEC-10 are different owners and were not shared. Image was committed separately before metadata validation due shell error; this commit completes registration.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

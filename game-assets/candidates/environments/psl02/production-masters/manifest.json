@@ -13483,6 +13483,54 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-398",
+                       "workOrderNumber": 398,
+                       "ownerId": "psl02-north-bench",
+                       "name": "Bangku utara PSL-02",
+                       "sourceFile": "masters/PSL02-WO-398-north-bench-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "independent north-side PSL-02 bench master, rustic warm brown timber slat seat with stout legs and cross-bracing",
+                       "canvasSize": [
+                           1889,
+                           833
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "31df6b9f705ead1b178c1499ac2a98d079960d0c81fe14b80bf85f26bea900a4",
+                       "gitBlob": "a59c931dd370068568c548d929921379ef3cf929",
+                       "provenance": "Native Codex ImageGen call exec-eefcf65e-b261-4b9e-ae0a-259803d26a0a; generated 2026-12-07 from the 34x15 runtime north-bench sprite as identity/silhouette reference; copied byte-for-byte.",
+                       "generationPrompt": "Redraw the existing north-side Pasirluyu village bench as one new HD master. Preserve rustic bench identity and general silhouette; premium warm hand-painted 3D chibi PSL-02 environment art, fixed 25-degree orthographic three-quarter camera, standalone wooden slat seat, true transparent RGBA. Distinct north-bench owner; do not reuse WRG-10/DEC-10.",
+                       "consumer": "PSL-02 north bench candidate only; runtime integration and owner visual review pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 north-side bench instance",
+                           "displaySizeWorldPx": null,
+                           "depth": "ENVIRONMENT_PROP",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No runtime integration; world-scale comparison pending."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               65,
+                               74,
+                               1817,
+                               796
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               1,
+                               0
+                           ],
+                           "singleIndependentObject": "PASS",
+                           "visualIdentity": "PASS; warm timber bench corresponds to runtime north bench",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
