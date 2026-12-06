@@ -4099,17 +4099,23 @@
         "auditNotes": "Standalone closed woven feed sack visually reviewed; previous open-mouth candidate is explicitly rejected. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and runtime integration remain pending."
       },
     {
-      "id": "LST-13",
-      "name": "Wadah kompos",
-      "category": "Poultry and compost",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PILOT_AUDIT_FIRST"
-    },
+        "id": "LST-13",
+        "name": "Wadah kompos",
+        "category": "Poultry and compost",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PILOT_AUDIT_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/LST-13-contained-compost-bin.png"
+        ],
+        "sourceSHA256": "4bc385e9066c89fed646973d45a80872b09431416256c254830a448ee91057bb",
+        "provenance": "Native Codex ImageGen call exec-9f2e4f74-0a39-4afa-9cef-d24b1aece572; generated 2026-12-06",
+        "auditNotes": "Standalone lidded wooden compost bin master visually reviewed and distinguished from separate loose compost heap candidate. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and runtime integration remain pending."
+      },
     {
       "id": "LST-14",
       "name": "Tumpukan kompos",
