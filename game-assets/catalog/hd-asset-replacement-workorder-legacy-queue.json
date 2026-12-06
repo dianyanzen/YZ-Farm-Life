@@ -838,6 +838,27 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [202, 98, 1334, 927]; one rope coil reviewed.",
     "auditNotes": "No dedicated rope-coil HD master or runtime prop found. SHD-10 crate rope handles and future crop ties are separate owners/functions. Candidate placement and scale remain pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 249,
+    "assetId": "INT-249",
+    "name": "Lampu dinding",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "public/game/assets/locations/yanzen/v7/shed-lantern-light.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/HOM-11-porch-wall-lantern.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/WRG-18-teak-brass-hanging-lantern.png"
+    ],
+    "relatedRuntimeEffect": "public/game/assets/locations/yanzen/v7/shed-lantern-light.png",
+    "relatedRuntimeEffectSHA256": "2255d8ac3c0fd4840a84fa38fbf97b5971072d38ac33c7b866ba92547929db41",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-249-shed-wall-lantern-imagegen.png",
+    "candidateSHA256": "15eb453b99314118a153b2f0f2826ce0cc903482777a2eb7a6e613b3e31f82ed",
+    "gitBlob": "21838ca5f287e7fea395d082fbfa04c7c4cb92e1",
+    "provenance": "Native Codex ImageGen call exec-8288b331-0987-4e9f-9602-691559d10b64; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1312x1199 RGBA; alpha [0, 255]; alpha-32 bounds [309, 19, 912, 1164]; one unlit physical lantern with attached bracket reviewed.",
+    "auditNotes": "Existing runtime image is only a light effect. HOM-11 and WRG-18 are porch/warung owners and not reused. Fixture placement and relation to the existing effect remain unverified.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

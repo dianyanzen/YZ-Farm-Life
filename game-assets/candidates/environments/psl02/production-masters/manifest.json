@@ -12275,6 +12275,64 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INT-249",
+                       "workOrderNumber": 249,
+                       "ownerId": "yanzen-shed-wall-lantern",
+                       "name": "Lampu dinding gudang Yanzen",
+                       "sourceFile": "masters/INT-249-shed-wall-lantern-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "unlit-wall-mounted-teak-and-bronze-oil-lantern",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           309,
+                           19,
+                           912,
+                           1164
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "15eb453b99314118a153b2f0f2826ce0cc903482777a2eb7a6e613b3e31f82ed",
+                       "gitBlob": "21838ca5f287e7fea395d082fbfa04c7c4cb92e1",
+                       "relatedRuntimeEffect": "public/game/assets/locations/yanzen/v7/shed-lantern-light.png",
+                       "relatedRuntimeEffectSHA256": "2255d8ac3c0fd4840a84fa38fbf97b5971072d38ac33c7b866ba92547929db41",
+                       "provenance": "Native Codex ImageGen call exec-8288b331-0987-4e9f-9602-691559d10b64; generated 2026-12-07; original PNG copied byte-for-byte; no post-processing.",
+                       "generationPrompt": "Single unlit wall-mounted oil lantern for Yanzen shed: compact teak bracket and bronze framed glass lantern, no flame/glow; 25-degree 3/4 orthographic; painterly 2.5D; transparent background; one independent fixture.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Yanzen shed interior wall near existing shed-lantern-light effect location",
+                           "scale": "NOT_PROPOSED",
+                           "runtimeScale": "NOT_VALIDATED",
+                           "reason": "Only a light-effect image exists at runtime; physical fixture anchor, mount point, scale, shadow, and light/effect alignment require validation."
+                       },
+                       "consumer": "Yanzen shed physical wall lantern HD candidate; porch and warung lanterns remain distinct owners; not integrated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               309,
+                               19,
+                               912,
+                               1164
+                           ],
+                           "boundaryCheck": "PASS: full bracket and lantern remain inside transparent canvas",
+                           "visualReview": "PASS: one attached unlit shed wall lantern; no glow or wall plane",
+                           "atomicity": "PASS: one independent fixture master",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
