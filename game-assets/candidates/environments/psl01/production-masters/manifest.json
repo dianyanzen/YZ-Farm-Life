@@ -275,6 +275,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-266",
+      "workOrderNumber": 266,
+      "ownerId": "psl01-woven-craft-stall",
+      "name": "Lapak anyaman",
+      "sourceFile": "masters/MKT-266-woven-craft-stall-imagegen.png",
+      "runtimeFile": null,
+      "variant": "open-bamboo-weave-craft-stall-with-two-empty-display-shelves",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        179,
+        40,
+        1333,
+        981
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "ec53965e01810d3829fee8c80dc9317a91b6eb151952e528c8f3f7d1a364c677",
+      "gitBlob": "3165ba8aad1a5c384209a6340d388bbfd912ec75",
+      "provenance": "Native Codex ImageGen call exec-254927a1-ea21-440d-a8b7-b8259878ab41; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One compact woven-craft vendor stall, teak frame, woven bamboo panels, shallow bamboo awning, open counter and two built-in empty display shelves; no baskets/products/signage/vendors; 25-degree view; painterly 2.5D; isolated transparent background.",
+      "consumer": "PSL-01 woven goods vendor stall candidate; woven wares are separate assets; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga craft-stall zone",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Market layout and gameplay interaction anchors remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          179,
+          40,
+          1333,
+          981
+        ],
+        "boundaryCheck": "PASS: all roof/counter/feet visible within canvas",
+        "visualReview": "PASS: one open bamboo craft stall with empty shelves; no product objects",
+        "atomicity": "PASS: single stall structure",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

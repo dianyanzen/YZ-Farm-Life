@@ -1162,6 +1162,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [217, 15, 1320, 1012]; one empty fishing-gear kiosk with integrated pole display reviewed.",
     "auditNotes": "Fishing-rod masters exist but are products, not a stall. No market-specific gear stall master found; product display/gameplay and placement remain pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 266,
+    "assetId": "MKT-266",
+    "name": "Lapak anyaman",
+    "location": "PSL-01 Pasar Warga",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/DEC-08-woven-bamboo-basket.png",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-266-woven-craft-stall-imagegen.png",
+    "candidateSHA256": "ec53965e01810d3829fee8c80dc9317a91b6eb151952e528c8f3f7d1a364c677",
+    "gitBlob": "3165ba8aad1a5c384209a6340d388bbfd912ec75",
+    "provenance": "Native Codex ImageGen call exec-254927a1-ea21-440d-a8b7-b8259878ab41; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [179, 40, 1333, 981]; one empty woven-craft stall reviewed.",
+    "auditNotes": "No exact market stall master found. DEC-08 is a basket product, not a stall; WRG-05 is a separate wall-mounted warung shelf. Candidate contains no goods and awaits layout/gameplay scale review.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
