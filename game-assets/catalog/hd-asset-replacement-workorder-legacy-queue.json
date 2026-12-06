@@ -3684,6 +3684,24 @@
       "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
       "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 396,
+      "name": "Tanaman croton",
+      "location": "PSL-02 yard vegetation",
+      "method": "KEEP_EXISTING_CANDIDATE_OWNER_MAPPING_PENDING",
+      "candidateMasterFile": "game-assets/masters/terrain/psl-02/revitalization-v2/croton-master.png",
+      "candidateSHA256": "e9234a5ab9786f8ef48024e9a6c7d4d8e81655a0315480c9a49f3b63a224d1a8",
+      "gitBlob": "8853539b398db30580077bfbb53258f09f02acdf",
+      "canvasSize": [
+          1254,
+          1254
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Existing supplemental PSL-02 master inventory entry; no new asset generated.",
+      "qa": "PNG decodes; 1254x1254 RGBA; source SHA and Git blob verified.",
+      "auditNotes": "Supplementary inventory explicitly calls this optional vegetation candidate, not a separate inventory type. No ownerId or dedicated production-master record found; do not duplicate or assign it across owners until owner mapping is verified.",
+      "status": "EXISTING_CANDIDATE_OWNER_MAPPING_REQUIRED"
   }
   ]
 }
