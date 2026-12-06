@@ -1007,6 +1007,26 @@
     "qa": "69x53 RGBA; alpha [0, 91]; alpha-32 bounds [13, 4, 57, 43]; existing lamp light effect retained.",
     "auditNotes": "Existing shed lantern light effect is separate from INT-249 physical wall lantern. Keep unchanged; confirm placement/compositing at runtime review.",
     "status": "KEEP_EXISTING_RUNTIME_EFFECT"
+  },
+  {
+    "workOrderNumber": 258,
+    "assetId": "INT-258",
+    "name": "Keset interior gudang",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "public/game/assets/locations/yanzen/v7/shed-entry-mat.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/INT-227-home-entry-mat-imagegen.png"
+    ],
+    "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-entry-mat.png",
+    "existingRuntimeSHA256": "e2e23acda537ea455269b505eb81bd649b909a550c1afa81efbc2787beb79737",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-258-shed-entry-mat-imagegen.png",
+    "candidateSHA256": "5ed1c67bad101f790fa3cd35c2d61648434a12d27d9a14f0e2d3c9a1eebc9ba5",
+    "gitBlob": "018c5b8a6d8470f0a33b2b8a961683a3503dad8e",
+    "provenance": "Native Codex ImageGen call exec-a9393d09-ba94-4890-990a-260640d6ab89; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [147, 224, 1390, 868]; single woven mat visually reviewed.",
+    "auditNotes": "Existing shed runtime is 24x9 original pixel art. INT-227 is a different home entrance owner and not reused. Candidate fit, floor anchor, and scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

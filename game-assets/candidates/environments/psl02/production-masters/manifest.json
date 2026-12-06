@@ -12674,6 +12674,64 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INT-258",
+                       "workOrderNumber": 258,
+                       "ownerId": "yanzen-shed-entry-mat",
+                       "name": "Keset interior gudang Yanzen",
+                       "sourceFile": "masters/INT-258-shed-entry-mat-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "dark-woven-palm-bamboo-rectangular-mat",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           147,
+                           224,
+                           1390,
+                           868
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "5ed1c67bad101f790fa3cd35c2d61648434a12d27d9a14f0e2d3c9a1eebc9ba5",
+                       "gitBlob": "018c5b8a6d8470f0a33b2b8a961683a3503dad8e",
+                       "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-entry-mat.png",
+                       "existingRuntimeSHA256": "e2e23acda537ea455269b505eb81bd649b909a550c1afa81efbc2787beb79737",
+                       "provenance": "Native Codex ImageGen call exec-a9393d09-ba94-4890-990a-260640d6ab89; generated 2026-12-07; original PNG copied byte-for-byte; no post-processing.",
+                       "generationPrompt": "Single compact low rectangular woven palm/bamboo entry mat for the inside of Yanzen shed; dark brown natural weave, simple border, thin profile; 25-degree view; warm painterly 2.5D; transparent background, no doorway or other objects.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Yanzen shed interior threshold at existing shedDoormat anchor",
+                           "scale": "NOT_PROPOSED",
+                           "runtimeScale": "NOT_VALIDATED",
+                           "reason": "Existing 24x9 runtime mat retained; threshold footprint, pixel/world scale, and floor contact need validation."
+                       },
+                       "consumer": "Yanzen shed entry mat HD candidate only; home entrance mat remains separate owner; not integrated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               147,
+                               224,
+                               1390,
+                               868
+                           ],
+                           "boundaryCheck": "PASS: entire mat and raised border inside transparent canvas",
+                           "visualReview": "PASS: one low woven rectangular mat with no lettering or additional elements",
+                           "atomicity": "PASS: one independent mat master",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
