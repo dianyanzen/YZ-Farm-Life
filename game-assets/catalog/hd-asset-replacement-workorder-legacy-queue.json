@@ -307,6 +307,26 @@
       "provenance": "Native Codex ImageGen call exec-136bd5ac-56c8-485e-8610-9da87f5d2c10; generated 2026-12-06; no independent HD low-shelf master found",
       "qa": "1536x1024 RGBA; alpha-32 bounds [212,193,1326,859]; one low shelf candidate reviewed on neutral green.",
       "auditNotes": "Existing 22x24 runtime shelf remains intact. The candidate is isolated for future size and layout review; no runtime art or furniture placement changed."
+    },
+    {
+      "workOrderNumber": 224,
+      "assetId": "INT-224",
+      "name": "Bangku kayu jati rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/home-teak-bench.png",
+      "existingRuntimeSHA256": "56024304ca4e2130fd19bb2f3647d15216f4b12fe6fadec807b7bf54201503bf",
+      "existingRuntimeCanvasSize": [
+        34,
+        16
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-224-home-teak-bench-imagegen.png",
+      "candidateSHA256": "c53a9812fdeb7bf3091612afb08155944eb9174ed0c7646828742bb7e39f3af6",
+      "provenance": "Native Codex ImageGen call exec-85d1e7ab-3472-46bf-bc3e-6896bf738639; generated 2026-12-06; no independent HD home bench master found",
+      "qa": "1536x1024 RGBA; alpha-32 bounds [238,237,1318,858]; one low teak bench; neutral-background visual review PASS.",
+      "auditNotes": "Existing 34x16 homeTeakBench runtime remains unchanged. Similar bamboo porch bench belongs to another owner and was not reused. Candidate master remains isolated pending scale and owner visual approval."
     }
   ]
 }

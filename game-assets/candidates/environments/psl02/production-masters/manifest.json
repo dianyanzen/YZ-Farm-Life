@@ -11448,6 +11448,65 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-224",
+                     "workOrderNumber": 224,
+                     "ownerId": "yanzen-home-interior-teak-bench",
+                     "name": "Bangku kayu jati rumah Yanzen",
+                     "sourceFile": "masters/INT-224-home-teak-bench-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-low-backless-honey-teak-bench-with-four-legs-and-cross-braces",
+                     "canvasSize": [
+                       1536,
+                       1024
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       238,
+                       237,
+                       1318,
+                       858
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "c53a9812fdeb7bf3091612afb08155944eb9174ed0c7646828742bb7e39f3af6",
+                     "gitBlob": "3d90a57c75049b176e19d77972f67c5c30e0a71f",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/home-teak-bench.png",
+                     "existingRuntimeSHA256": "56024304ca4e2130fd19bb2f3647d15216f4b12fe6fadec807b7bf54201503bf",
+                     "provenance": "Native Codex ImageGen call exec-85d1e7ab-3472-46bf-bc3e-6896bf738639; generated 2026-12-06; no independent HD interior teak bench master found; home table used as style reference",
+                     "styleReference": "game-assets/masters/locations/yanzen/v2/home-table.png",
+                     "generationPrompt": "Create one standalone HD candidate master for YZ Farm Life work-order item 224, a compact solid teak bench for Yanzen home interior. Use the existing home table only as teak material/art style reference. One simple low backless bench with thick warm honey-brown teak plank seat, four sturdy short legs and two discreet cross braces, fixed 25-degree orthographic three-quarter view, cozy pixel-textured 2.5D hand-painted rural furniture with restrained carved edge details. Transparent background, one bench only, no table, woven panels, cushion, room, wall, people, text, watermark or scene.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home interior at existing homeBench anchor",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Existing runtime footprint is 34x16 world pixels; candidate scale and seating alignment require review."
+                     },
+                     "consumer": "Yanzen home teak bench HD master candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         238,
+                         237,
+                         1318,
+                         858
+                       ],
+                       "boundaryCheck": "PASS: bench silhouette clears canvas edges",
+                       "visualReview": "PASS: single low teak backless bench on neutral green; style matches home teak set",
+                       "atomicity": "PASS: no table, room or extra object",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
