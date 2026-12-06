@@ -12616,6 +12616,64 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INT-255",
+                       "workOrderNumber": 255,
+                       "ownerId": "yanzen-shed-vent-panel",
+                       "name": "Ventilasi gudang Yanzen",
+                       "sourceFile": "masters/INT-255-shed-vent-panel-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "teak-frame-with-four-open-horizontal-bamboo-louvers",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           274,
+                           53,
+                           1259,
+                           984
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "6478f4866b0e8df0f6c5d4c92b9af6faec7b3eb9f4ff6dd12225909f8113ab9b",
+                       "gitBlob": "879e100412534fcb96b33c6451840acf6d6232b0",
+                       "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-vent.png",
+                       "existingRuntimeSHA256": "17b12a450a4eaeb549461df1cf0b18b414520cf7db05244d3b77070607be3574",
+                       "provenance": "Native Codex ImageGen base exec-6061c8ac-5f0b-4486-9acb-08f7e7febab1; interior shelf-like slats corrected to open louvers by ImageGen edit exec-2ba82c9f-9674-45a7-a676-ae39528fdd28; final PNG copied byte-for-byte.",
+                       "generationPrompt": "One isolated HD wooden shed vent panel, dark teak rectangular frame with bamboo trim, four thin horizontal downward louvers with visible airflow gaps; 25-degree view; cozy painterly 2.5D; transparent; no wall or lighting.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Yanzen shed wall at existing shedVent anchor",
+                           "scale": "NOT_PROPOSED",
+                           "runtimeScale": "NOT_VALIDATED",
+                           "reason": "Existing 23x16 panel icon retained. Wall opening, exact fit, scale, and effect alignment require validation."
+                       },
+                       "consumer": "Yanzen shed physical ventilation panel HD candidate; separate from INT-256 light effect; not integrated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               274,
+                               53,
+                               1259,
+                               984
+                           ],
+                           "boundaryCheck": "PASS: full frame lies within transparent canvas",
+                           "visualReview": "PASS: single framed vent with four open horizontal bamboo louvers; initial thick shelf-like boards refined with ImageGen edit",
+                           "atomicity": "PASS: one physical vent panel",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

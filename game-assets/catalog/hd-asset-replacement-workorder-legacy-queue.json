@@ -953,6 +953,25 @@
     "qa": "1144x1375 RGBA; alpha [0, 255]; alpha-32 bounds [242, 14, 877, 1328]; three-compartment rack visually reviewed.",
     "auditNotes": "Existing runtime 26x43 cubby retained. SHD-06 is a tool rack and SHD-12 is a woven tool cabinet, distinct functions. Final edited image removes stray generation dot; candidate placement/scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 255,
+    "assetId": "INT-255",
+    "name": "Ventilasi gudang",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "public/game/assets/locations/yanzen/v7/shed-vent.png"
+    ],
+    "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-vent.png",
+    "existingRuntimeSHA256": "17b12a450a4eaeb549461df1cf0b18b414520cf7db05244d3b77070607be3574",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-255-shed-vent-panel-imagegen.png",
+    "candidateSHA256": "6478f4866b0e8df0f6c5d4c92b9af6faec7b3eb9f4ff6dd12225909f8113ab9b",
+    "gitBlob": "879e100412534fcb96b33c6451840acf6d6232b0",
+    "provenance": "Native ImageGen exec-6061c8ac-5f0b-4486-9acb-08f7e7febab1 edited by exec-2ba82c9f-9674-45a7-a676-ae39528fdd28; final PNG copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [274, 53, 1259, 984]; framed slatted vent visually reviewed.",
+    "auditNotes": "Runtime is a 23x16 original icon. No HD physical vent master found. Candidate isolated; wall cutout, scale, and lighting integration pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
