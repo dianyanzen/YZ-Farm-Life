@@ -4477,17 +4477,23 @@
         "auditNotes": "Standalone jasmine shrub with buds and blossoms attached to the plant; no ground clutter. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-19",
-      "name": "Bunga sepatu",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-19",
+        "name": "Bunga sepatu",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-19-hibiscus-shrub.png"
+        ],
+        "sourceSHA256": "d6cd6a273d01db701354111ab3a6072311b7e3fe485f14fff1b7e64df3116561",
+        "provenance": "Native Codex ImageGen call exec-52b9205e-4e70-4897-bf14-89489c336529; generated 2026-12-06",
+        "auditNotes": "Standalone hibiscus shrub with flowers and buds attached to the plant; no separate props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-20",
       "name": "Bunga kertas",
