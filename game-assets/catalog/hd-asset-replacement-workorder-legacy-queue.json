@@ -2273,6 +2273,27 @@
     "qa": "Existing complete two-step isolated master verified by manifest; PSL-04 bank fit, step count suitability, height and access remain untested.",
     "auditNotes": "No duplicate stair art created. HOM-09 is currently owned by the PSL-02 home entrance; reuse for PSL-04 requires owner/style review and a geographic blueprint specifying bank side, elevation, number of steps and clear landing. No runtime integration.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 320,
+    "assetId": "INF-08",
+    "name": "Jembatan kayu",
+    "location": "PSL-04 Bantaran Sungai; locked southern river crossing candidate",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-08-bridge-deck-material.png",
+        "src/lib/game/model.ts",
+        "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "20110eb0473ce4a669fae36cf57c5485d76a8ceab94bf60a045a8f25c085ffa9",
+    "referenceGitBlob": "158bdb90086790baf3b90501659a3b131c4a90e1",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INF-08-bridge-deck-material.png",
+    "candidateSHA256": "20110eb0473ce4a669fae36cf57c5485d76a8ceab94bf60a045a8f25c085ffa9",
+    "gitBlob": "158bdb90086790baf3b90501659a3b131c4a90e1",
+    "provenance": "Existing ImageGen INF-08 bridge-deck material master; no new image generated.",
+    "qa": "Existing master and seamless derivative are in the PSL-02 manifest; PSL-04 dimensions, width, supports, portal alignment and walkability are unverified.",
+    "auditNotes": "Keep existing bridge-deck master to avoid duplication. Candidate is a surface material, not a complete bridge structure. The exact fixed PSL-04 crossing geometry and relation to the locked south portal must be reviewed before assembly or runtime integration.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
