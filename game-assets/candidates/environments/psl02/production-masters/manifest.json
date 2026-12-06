@@ -10356,6 +10356,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+{
+                       "assetId": "VEG-16",
+                       "ownerId": "yanzen-vegetation-wild-grass",
+                       "name": "Rumput liar",
+                       "sourceFile": "masters/VEG-16-wild-grass-tuft-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-short-tropical-wild-grass-tuft",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           362,
+                           129,
+                           1180,
+                           862
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "f16c8ddfe4d8d7421536aea118e00e819648bd7c91de7453fba7d56173e3a6db",
+                       "gitBlob": "95b76a7c619f7bcc34a3c1a7bb8b789cd5c400b5",
+                       "provenance": "Native Codex ImageGen call exec-4890caf3-1d74-4c30-8b0d-43481da441a9; generated 2026-12-06 after asset search found only grass materials, no standalone tuft",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-11-low-tropical-shrub.png",
+                       "generationPrompt": "Create a single original standalone HD game asset for YZ Farm Life PSL-02: one small tuft of wild tropical grass (rumput liar), independently placeable decorative vegetation. Match premium warm hand-painted 3D chibi Indonesian farming-game art, crisp layered blades with natural greens and slight yellowed tips, fixed 25-degree orthographic three-quarter view. Compact rooted clump with several curved narrow blades, full silhouette visible. No soil, rock, flowers, pot, other plants, props, text, watermark, collage, border, ground plane, or background. True transparent RGBA with clean alpha edges; avoid any glow, shadow, or colored haze around the plant. Centered with ample transparent padding.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Pasirluyu field edges and path margins; scale and repetition spacing pending",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": null,
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 wild grass tuft HD master candidate only; not integrated",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               362,
+                               129,
+                               1180,
+                               862
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS after neutral-background alpha preview; one clean grass tuft, backdrop fully transparent at corners",
+                           "clearance": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

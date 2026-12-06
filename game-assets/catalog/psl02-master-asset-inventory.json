@@ -4427,15 +4427,21 @@
         "auditNotes": "Standalone taro plant clump with connected stems and leaves; no pot, soil mound, or unrelated props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-16",
-      "name": "Rumput liar",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
-    },
+        "id": "VEG-16",
+        "name": "Rumput liar",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-16-wild-grass-tuft-imagegen.png"
+        ],
+        "sourceSHA256": "f16c8ddfe4d8d7421536aea118e00e819648bd7c91de7453fba7d56173e3a6db",
+        "provenance": "Native Codex ImageGen call exec-4890caf3-1d74-4c30-8b0d-43481da441a9; generated 2026-12-06 after asset search found only grass materials, no standalone tuft",
+        "auditNotes": "Existing grass candidates are surface materials, not standalone wild-grass plants. Native ImageGen created one separate tuft; source hash, Git blob, RGBA decode, and neutral-background alpha preview verified. Placement and owner approval pending."
+      },
     {
       "id": "VEG-17",
       "name": "Alang-alang",
