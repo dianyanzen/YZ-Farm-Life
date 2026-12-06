@@ -300,6 +300,7 @@
                                   "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
+                                  "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "visualReview":  "PASS as isolated stone footing candidate",
                                   "structuralGeometry":  "NOT_VALIDATED",
                                   "runtimeScale":  "NOT_RUN",
@@ -373,6 +374,9 @@
                        "ownerId":  "road-drainage-segment",
                        "name":  "Saluran drainase jalan",
                        "sourceFile":  "masters/INF-12-road-drainage-channel.png",
+                       "candidateFile":  "derived/INF-12-road-drainage-alpha-clean-v1.png",
+                       "candidateSHA256":  "0a4441211c898fb46901b74cd18d8ee3835dcbc84c80e761c970b491c9721ef3",
+                       "candidateGitBlob":  "8d33a632eec8e01c1b145c08f65194a6fc5e2435",
                        "runtimeFile":  null,
                        "variant":  "single-straight-dry-segment",
                        "canvasSize":  [

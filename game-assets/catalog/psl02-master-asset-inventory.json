@@ -1029,11 +1029,48 @@
       "category": "Roads and infrastructure",
       "priority": "P0",
       "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_MASTER_CPU_DERIVATIVE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-12-road-drainage-channel.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-12-road-drainage-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "11c163a6c2c542b291e9d437186124be1ab0b1dd92df56ee84050d63fbf4b2de",
+      "candidateSHA256": "0a4441211c898fb46901b74cd18d8ee3835dcbc84c80e761c970b491c9721ef3",
+      "provenance": "Existing Native Codex ImageGen exec-1fc519b2-d558-4111-a35f-59328123a149 preserved unchanged; separate CPU alpha cleanup removes values below 32; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "sourceDimensions": [
+          1536,
+          1024
+        ],
+        "candidateDimensions": [
+          1536,
+          1024
+        ],
+        "sourceAlphaBoundsThreshold32": [
+          331,
+          215,
+          1205,
+          858
+        ],
+        "candidateAlphaBoundsThreshold32": [
+          331,
+          215,
+          1205,
+          858
+        ],
+        "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+        "visualReview": "PASS: isolated dry U-channel segment on neutral background",
+        "hydrology": "NOT_VALIDATED; no route/outfall/discharge claimed",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-13",
