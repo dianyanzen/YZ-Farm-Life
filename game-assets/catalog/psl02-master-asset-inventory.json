@@ -4579,17 +4579,23 @@
         "auditNotes": "Standalone cut tree stump with one continuous trunk section and visible cross-section; no independent props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Ground clearance, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-25",
-      "name": "Batang kayu tumbang",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-25",
+        "name": "Batang kayu tumbang",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-25-fallen-log.png"
+        ],
+        "sourceSHA256": "2e4e0b826b63d7151bc0a623ae2cbe29215a6ddbd9a2dd829353e8647e04ac13",
+        "provenance": "Native Codex ImageGen call exec-67bb0abb-d96a-4ddb-b753-5b0a7e07c5c2; generated 2026-12-06",
+        "auditNotes": "Standalone fallen tree log with one continuous trunk section and cut face; attached moss is part of the log surface treatment. No additional props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, collision, and owner review remain pending."
+      },
     {
       "id": "DEC-01",
       "name": "Batu kecil",
