@@ -4135,17 +4135,23 @@
         "auditNotes": "Standalone mature compost heap visually reviewed and distinguished from the separate contained bin. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and runtime integration remain pending."
       },
     {
-      "id": "LST-15",
-      "name": "Sekop kompos",
-      "category": "Poultry and compost",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "LST-15",
+        "name": "Sekop kompos",
+        "category": "Poultry and compost",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/LST-15-short-handled-compost-shovel.png"
+        ],
+        "sourceSHA256": "61eca301e42a33cf829ea05e19f64823caee2ec32e3b241fbac8bc6d26ecd7d6",
+        "provenance": "Native Codex ImageGen call exec-f52624f6-8efc-46b3-9440-e0e3fd5e56b2; generated 2026-12-06",
+        "auditNotes": "Standalone short-handled compost shovel visually reviewed; shovel blade, shaft, and grip are one assembled tool. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and runtime integration remain pending."
+      },
     {
       "id": "VEG-01",
       "name": "Pohon pisang dewasa",
