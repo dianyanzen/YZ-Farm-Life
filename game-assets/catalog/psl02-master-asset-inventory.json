@@ -4357,17 +4357,23 @@
         "auditNotes": "Standalone low tropical shrub cluster, independently placeable as one vegetation group; no unrelated props or ground base. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-12",
-      "name": "Semak hijau tinggi",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-12",
+        "name": "Semak hijau tinggi",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "HYBRID_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-12-tall-tropical-shrub.png"
+        ],
+        "sourceSHA256": "13f5d501a444f0d168a26a5474b2c4b657d9f4a13132358a19166f8481622598",
+        "provenance": "Native Codex ImageGen call exec-8252f855-4b74-4b49-8c0f-d645a3966f85; generated 2026-12-06",
+        "auditNotes": "Standalone tall tropical shrub cluster as one vegetation group; no unrelated props or ground base. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement and height clearance pending."
+      },
     {
       "id": "VEG-13",
       "name": "Semak berbunga",
