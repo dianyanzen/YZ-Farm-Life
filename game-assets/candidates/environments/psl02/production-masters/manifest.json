@@ -1368,6 +1368,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "HOM-12",
+                       "ownerId":  "yanzen-home-door-doormat",
+                       "name":  "Keset pintu",
+                       "sourceFile":  "masters/HOM-12-door-doormat.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-flat-pandan-woven-mat",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             233,
+                                                             242,
+                                                             1304,
+                                                             862
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "b2f286894e94fafeebc2fa9b25bd3e985fe320244702db878ef453cd44263200",
+                       "gitBlob":  "6b6cf5c7a8660ef67650fb1fa96924678374e3b4",
+                       "provenance":  "Native Codex ImageGen call exec-441f38b3-0386-4233-be18-15afd101b26f; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original high-quality standalone HD game asset candidate HOM-12: a small humble Indonesian woven pandan-fiber doormat placed at a modest Sundanese wooden home entrance. Match YZ Farm Life warm hand-painted 3D chibi world asset style and fixed 25-degree orthographic three-quarter camera. One low rectangular mat, natural tan and muted olive pandan weave, subtle dark brown border, slight handmade irregularity and believable fiber texture. Thin, flat and compact. No door, threshold, shoes, person, wall, ground plane, text, watermark, collage, shadow plane, extra objects or dramatic studio background. Center complete isolated mat with generous padding on transparent RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Yanzen home entrance; exact doorway clearance not assigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 door doormat master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 233,
+                                                                 242,
+                                                                 1304,
+                                                                 862
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one flat pandan mat",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
