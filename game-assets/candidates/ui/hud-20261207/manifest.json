@@ -434,6 +434,42 @@
       "ownerVisualApproval": "PENDING"
     },
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-379",
+    "workOrderNumber": 379,
+    "ownerId": "hud-sun-icon",
+    "name": "Ikon matahari",
+    "sourceFile": "masters/PSL02-WO-379-sun-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector sun-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "ddf5e2294cfc9ea90974895bb1e5ccc7a2a66295bcdf7aca418b671126f09999",
+    "gitBlob": "3dab73a8c2da2701b22eeccef7bc82157d3e4252",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon matahari HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
