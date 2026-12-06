@@ -3328,6 +3328,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-05",
+                       "ownerId":  "yanzen-livestock-single-chicken-egg",
+                       "name":  "Telur ayam",
+                       "sourceFile":  "masters/LST-05-single-kampung-chicken-egg.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-speckled-pale-cream-egg",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             438,
+                                                             113,
+                                                             1071,
+                                                             961
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "5600c4c54eadae1f76c012ce1b4dbcbab58ad4d5f59f5b37f1d9cf193de9b153",
+                       "gitBlob":  "587cfdd3b11e97570ca98d4a73309d984b5e51aa",
+                       "provenance":  "Native Codex ImageGen call exec-822b9edc-05c7-4596-aa47-6a4bfa1e36ff; generated 2026-12-06; existing basket icon and tiny nest sprite reviewed and found non-equivalent",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate LST-05: single fresh pale warm-cream chicken egg from healthy kampung hen in PSL-02, YZ Farm Life. Warm hand-painted 3D chibi Indonesian farm prop art, fixed 25-degree orthographic three-quarter view. One intact smooth slightly speckled egg, naturally shaded shell, clear single egg silhouette. No basket, nest, straw, multiple eggs, cracks, blood, labels, text, people, watermark, collage or background. Center one complete egg with generous transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Coop nest interaction; gameplay pickup and scale contract pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 single chicken egg master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 438,
+                                                                 113,
+                                                                 1071,
+                                                                 961
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one intact pale speckled egg; conditional existing review showed no equivalent HD standalone",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
