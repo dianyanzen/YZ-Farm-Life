@@ -914,6 +914,24 @@
     "qa": "1199x1312 RGBA; alpha [0, 255]; alpha-32 bounds [310, 16, 841, 1302]; one full-length seven-tine rake visually reviewed.",
     "auditNotes": "No standalone stored-rake master or runtime file found. SHD-06 rack includes a small rake but is not a standalone owner, so was not reused. Placement/scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 253,
+    "assetId": "INT-253",
+    "name": "Ikatan tali tanaman",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+      "public/game/assets/locations/yanzen/v7"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-253-shed-crop-ties-imagegen.png",
+    "candidateSHA256": "7e70ca974bffe663ea937dc0713d9568e3adb9b5dcfedd8f40851727b0104069",
+    "gitBlob": "6b3389177804f767dec9f233d06013f9f9ed1d71",
+    "provenance": "Native Codex ImageGen call exec-80e4471b-7a77-47c5-aeec-705e81ddbd19; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [270, 234, 1275, 797]; one tied bundle of short cords visually reviewed.",
+    "auditNotes": "No crop-tie bundle asset/runtime found. INT-248 is full rope coil with a distinct owner/function and not reused. Storage anchor/scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

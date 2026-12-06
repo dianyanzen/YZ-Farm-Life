@@ -12501,6 +12501,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INT-253",
+                       "workOrderNumber": 253,
+                       "ownerId": "yanzen-shed-crop-tying-bundle",
+                       "name": "Ikatan tali tanaman gudang Yanzen",
+                       "sourceFile": "masters/INT-253-shed-crop-ties-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "six-short-natural-fiber-ties-bound-as-compact-bundle",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           270,
+                           234,
+                           1275,
+                           797
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "7e70ca974bffe663ea937dc0713d9568e3adb9b5dcfedd8f40851727b0104069",
+                       "gitBlob": "6b3389177804f767dec9f233d06013f9f9ed1d71",
+                       "provenance": "Native Codex ImageGen call exec-80e4471b-7a77-47c5-aeec-705e81ddbd19; generated 2026-12-07; original PNG copied byte-for-byte; no post-processing.",
+                       "generationPrompt": "One compact bound bundle of six short natural-fiber plant ties, folded into loops, visibly shorter than a full rope coil; 25-degree 3/4 view; painterly 2.5D; transparent; no plants or other objects.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Yanzen shed interior small-item storage",
+                           "scale": "NOT_PROPOSED",
+                           "runtimeScale": "NOT_VALIDATED",
+                           "reason": "No dedicated runtime crop-tie prop or anchor found; exact storage container/surface, scale, and depth remain unspecified."
+                       },
+                       "consumer": "Yanzen shed crop-tying bundle HD candidate; distinct from INT-248 full rope coil; not integrated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               270,
+                               234,
+                               1275,
+                               797
+                           ],
+                           "boundaryCheck": "PASS: loop bundle contained with clear transparent margins",
+                           "visualReview": "PASS: one tied bundle of short cord loops, distinguishable from full coil",
+                           "atomicity": "PASS: one independent bundle asset",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
