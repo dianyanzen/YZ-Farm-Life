@@ -1590,5 +1590,25 @@
     "auditNotes": "MKT-268 is the feed kiosk counter; WRG service counters belong to Inggit warung. This asset belongs to the distinct PSL-01 market warung. No merchandise included. Fit and gameplay pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 289,
+    "assetId": "MKT-289",
+    "name": "Kanopi warung pasar",
+    "location": "PSL-01 Pasar Warga / market warung service window",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/WRG-19-woven-bamboo-warung-awning.png",
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-277-market-shade-canopy-imagegen.png",
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-270-feed-kiosk-canopy-imagegen.png"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-289-market-warung-awning-imagegen.png",
+    "candidateSHA256": "439569a4304961f545a304063c3d8e9ad333ef93b4d4acd6426094a516524e22",
+    "gitBlob": "b3c581358a74fcd57655182ad283126afbf79b77",
+    "provenance": "Native Codex ImageGen call exec-f6bdf369-1b8d-4f5a-ba7c-5c1c3c38045f; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [66, 101, 1461, 907]; one projecting awning component visually reviewed.",
+    "auditNotes": "WRG-19 is an Inggit warung awning, MKT-277 is a freestanding communal shade canopy, and MKT-270 is feed-kiosk canopy. This market-warung service-window awning is a distinct component. Mount fit pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

@@ -1629,6 +1629,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-289",
+      "workOrderNumber": 289,
+      "ownerId": "psl01-market-warung-service-awning",
+      "name": "Kanopi warung pasar",
+      "sourceFile": "masters/MKT-289-market-warung-awning-imagegen.png",
+      "runtimeFile": null,
+      "variant": "projecting-bamboo-shingle-awning-with-two-teak-support-brackets",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        66,
+        101,
+        1461,
+        907
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "439569a4304961f545a304063c3d8e9ad333ef93b4d4acd6426094a516524e22",
+      "gitBlob": "b3c581358a74fcd57655182ad283126afbf79b77",
+      "provenance": "Native Codex ImageGen call exec-f6bdf369-1b8d-4f5a-ba7c-5c1c3c38045f; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One separate small projecting bamboo-shingle awning for PSL-01 market warung service window, with dark teak fascia and two triangular supports; no facade, full roof, counter, sign, lantern, people or ground; 25-degree 3/4, painterly 2.5D YFL, transparent RGBA.",
+      "consumer": "PSL-01 market warung service-window awning candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 market warung service window",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Mounting points, drainage, facade clearance, projection, and scale remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          66,
+          101,
+          1461,
+          907
+        ],
+        "boundaryCheck": "PASS: awning and both supports fully inside canvas with transparent exterior",
+        "visualReview": "PASS: one projecting bamboo-shingle awning with two teak support brackets",
+        "atomicity": "PASS: one awning assembly",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
