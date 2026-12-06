@@ -3961,12 +3961,18 @@
       "name": "Telur ayam",
       "category": "Poultry and compost",
       "priority": "P1",
-      "method": "EX/IG",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "CONDITIONAL_EXISTING_FIRST",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-05-single-kampung-chicken-egg.png"
+      ],
+      "sourceSHA256": "5600c4c54eadae1f76c012ce1b4dbcbab58ad4d5f59f5b37f1d9cf193de9b153",
+      "provenance": "Native Codex ImageGen call exec-822b9edc-05c7-4596-aa47-6a4bfa1e36ff; generated 2026-12-06; existing basket icon and tiny nest sprite reviewed and found non-equivalent",
+      "auditNotes": "Existing one-egg standalone master verified against manifest SHA-256 and Git blob; file contains no nest/basket or other objects."
     },
     {
       "id": "LST-06",
