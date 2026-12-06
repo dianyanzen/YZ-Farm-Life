@@ -3190,11 +3190,16 @@
       "category": "Farming",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-08-bamboo-climbing-trellis.png"
+      ],
+      "sourceSHA256": "fb0d8bb52b52887f55a4f37224b90564ac7341246c2cfebd988e182d07d1bad9",
+      "provenance": "Native Codex ImageGen call exec-2b122930-8164-44b9-be63-9233ce9ea78d; generated 2026-12-06"
     },
     {
       "id": "FRM-09",
