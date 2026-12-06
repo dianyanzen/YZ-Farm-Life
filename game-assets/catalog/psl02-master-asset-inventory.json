@@ -4409,17 +4409,23 @@
         "auditNotes": "No existing fern master was found. Native ImageGen created one standalone tropical fern clump. Hash, Git blob, RGBA decode, and alpha bounds verified; transparent corners confirmed on neutral-background preview. Placement and owner approval pending."
       },
     {
-      "id": "VEG-15",
-      "name": "Tanaman talas",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-15",
+        "name": "Tanaman talas",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-15-taro-plant.png"
+        ],
+        "sourceSHA256": "231226abf2be15a298a4c5c34813ff19178398bb26e9cbb5aee10ed12b4cfbab",
+        "provenance": "Native Codex ImageGen call exec-e3e75bf6-78be-47a5-b80f-a4b109b6cf0a; generated 2026-12-06; framing edit from call exec-a46f7b9e-72ff-48b0-b050-4ef41c81e306",
+        "auditNotes": "Standalone taro plant clump with connected stems and leaves; no pot, soil mound, or unrelated props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-16",
       "name": "Rumput liar",
