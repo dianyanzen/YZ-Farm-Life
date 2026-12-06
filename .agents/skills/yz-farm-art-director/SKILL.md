@@ -11,6 +11,10 @@ Use for visual concepts, artwork production, environmental layout, scale, readab
 
 The owner selected high-resolution stylized chibi characters and compact Sundanese architecture on 3 December 2026. Aim for the warmth and readability of classic farming RPGs, with original artwork and local identity. Preserve established dialogue portraits. HD describes asset quality, not realistic anatomy or building proportions. Validate a representative character and environment set in the existing Tester lab before mass production. This is an art-direction decision, not runtime approval.
 
+## Clean gameplay presentation (owner decision, 6 December 2026)
+
+Use the latest Golden HD farm concept for environmental composition only. Its sample UI is excluded. Use Legacy's cleaner gameplay presentation: no minimap or permanent map overlay, floating player name/portrait/status card, or floating top Menu control. Keep essential status in a compact separate strip and tool/action/inventory/menu access in the dedicated responsive lower control area or equivalent desktop controls. Preserve the mobile joystick, both orientations, existing menu functionality, dialogue portraits, geographic data and saves. Verify unobstructed playfield, accessible controls and menu in desktop/mobile screenshots. See ART_DIRECTION.md; older HUD examples do not override this rule.
+
 ## Binding standards
 
 The 24 November atomic asset rule applies to all new artwork. Read `.agents/skills/yz-farm-atomic-assets/SKILL.md` and `docs/game-dev/ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md`. No spritesheets, atlases, multi-object cutting, source rectangles, runtime texture packing or shared files across distinct owners/frames/instances. Optimize with scene-level lazy loading and independent files. Legacy assets are retained pending migration and QA.
