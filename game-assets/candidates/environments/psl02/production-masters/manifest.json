@@ -12102,6 +12102,64 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
-                   }
+                   },
+                   {
+                       "assetId": "INT-246",
+                       "workOrderNumber": 246,
+                       "ownerId": "yanzen-shed-woven-storage-basket",
+                       "name": "Keranjang anyaman interior gudang Yanzen",
+                       "sourceFile": "masters/INT-246-shed-woven-storage-basket-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "deep-open-storage-basket-with-integrated-side-grips",
+                       "canvasSize": [
+                                          1536,
+                                          1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                                          235,
+                                          70,
+                                          1293,
+                                          979
+                       ],
+                       "alphaRange": [
+                                          0,
+                                          254
+                       ],
+                       "sourceSHA256": "925c43518cfee98785917357a3e102d45892117c8c2acff1bc7b63408cca2198",
+                       "gitBlob": "d3480473357d26b81edbdbca78d24ebe47a0e51a",
+                       "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-woven-basket.png",
+                       "existingRuntimeSHA256": "df1a067d157619d1442dcf9b8791485efefceefd78c172e9e3a5e438ab51278a",
+                       "provenance": "Native Codex ImageGen call exec-3bc36015-e3b2-4d7a-8a05-a7d9b27d4a66; generated 2026-12-07; original PNG copied byte-for-byte; no post-processing.",
+                       "generationPrompt": "One empty traditional Sundanese woven bamboo storage basket for a rural farm shed; broad oval mouth, deep rounded-rectangular body, tapered flat base, reinforced rim, two integrated side grips, no overhead carrying arch; 25-degree three-quarter view; premium painterly 2.5D cozy farming RPG; transparent background; no contents or extra objects.",
+                       "candidatePlacement": {
+                                          "status": "REVIEW_REQUIRED",
+                                          "location": "Yanzen shed interior, owner item 246",
+                                          "scale": "NOT_PROPOSED",
+                                          "runtimeScale": "NOT_VALIDATED",
+                                          "reason": "Existing 25x16 v7 runtime basket icon is retained; full-size shed anchor, display scale, and depth sorting remain unverified."
+                       },
+                       "consumer": "Yanzen shed storage basket HD candidate only; separate from DEC-08 farm carrying basket and FRM-19 produce tray; not integrated.",
+                       "qa": {
+                                          "imageDecode": "PASS",
+                                          "nativeRGBA": "PASS",
+                                          "alphaRange": [
+                                                             0,
+                                                             254
+                                          ],
+                                          "alphaBoundsThreshold32": [
+                                                             235,
+                                                             70,
+                                                             1293,
+                                                             979
+                                          ],
+                                          "boundaryCheck": "PASS: complete silhouette contained with transparent padding",
+                                          "visualReview": "PASS: one deep empty woven storage basket with visible interior and side grips; no carrying arch, contents, or unrelated objects",
+                                          "atomicity": "PASS: single independent basket master",
+                                          "runtimeScale": "NOT_RUN",
+                                          "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    }
                ]
 }

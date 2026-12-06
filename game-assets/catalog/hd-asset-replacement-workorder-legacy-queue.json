@@ -778,6 +778,27 @@
       "provenance": "Native Codex ImageGen call exec-da3a056d-bda9-4770-b156-ef36bcd2465a; generated 2026-12-07; no separate HD water barrel master found",
       "qa": "1312x1199 RGBA; alpha-32 bounds [240,114,1054,1095]; one open wooden water barrel reviewed on neutral background.",
       "auditNotes": "Existing 20x26 icon remains unchanged. The pottery gentong is a different owner and was not reused. Existing alias is named shedBucket although filename is shed-water-barrel; reconcile semantics before runtime use."
-    }
+    },
+    {
+      "workOrderNumber": 246,
+      "assetId": "INT-246",
+      "name": "Keranjang anyaman",
+      "location": "PSL-02 / interior gudang Yanzen",
+      "method": "IG",
+      "existingAssetsReviewed": [
+          "public/game/assets/locations/yanzen/v7/shed-woven-basket.png",
+          "public/game/assets/locations/yanzen/v3/shed-basket.png",
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-08-woven-bamboo-basket.png"
+      ],
+      "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-woven-basket.png",
+      "existingRuntimeSHA256": "df1a067d157619d1442dcf9b8791485efefceefd78c172e9e3a5e438ab51278a",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-246-shed-woven-storage-basket-imagegen.png",
+      "candidateSHA256": "925c43518cfee98785917357a3e102d45892117c8c2acff1bc7b63408cca2198",
+      "gitBlob": "d3480473357d26b81edbdbca78d24ebe47a0e51a",
+      "provenance": "Native Codex ImageGen call exec-3bc36015-e3b2-4d7a-8a05-a7d9b27d4a66; generated 2026-12-07; copied byte-for-byte.",
+      "qa": "1536x1024 RGBA; alpha range [0, 254]; alpha-32 bounds [235, 70, 1293, 979]; one empty deep basket with side grips visually reviewed.",
+      "auditNotes": "Existing v3 shed-basket is a shallow top-down woven tray, not a storage basket. Existing v7 25x16 icon is retained. DEC-08 is a separate farm carrying-basket owner; not reused. Candidate isolated; placement/scale and owner approval pending.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }
