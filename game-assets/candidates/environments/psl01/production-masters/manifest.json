@@ -1098,6 +1098,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-280",
+      "workOrderNumber": 280,
+      "ownerId": "psl01-market-goods-display-rack",
+      "name": "Rak display dagangan",
+      "sourceFile": "masters/MKT-280-market-display-rack-imagegen.png",
+      "runtimeFile": null,
+      "variant": "freestanding-two-tier-woven-bamboo-trays-on-teak-frame",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        235,
+        9,
+        1248,
+        1021
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "4500c5482005eb9cc475f9c0e918d67965c59be185d4442679b4055e3e32c1d1",
+      "gitBlob": "092ccdecbada2b5330722d8746faa9281b5800b9",
+      "provenance": "Native Codex ImageGen call exec-de144b37-7610-4ccd-b544-d44028951c21; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One empty independent two-tier woven bamboo goods display rack on dark teak side supports with braced feet; no stock, jars, produce, people, sign, wall, or kiosk; 25-degree three-quarter view, premium painterly 2.5D YFL game art, transparent background.",
+      "consumer": "PSL-01 Pasar Warga empty display-rack candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga vendor display area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Merchandise compatibility, stall assignment, footprint, scale, and placement remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          235,
+          9,
+          1248,
+          1021
+        ],
+        "boundaryCheck": "PASS: complete rack inside canvas with transparent exterior",
+        "visualReview": "PASS: one empty two-tier woven-bamboo display rack on teak frame",
+        "atomicity": "PASS: one display rack",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

@@ -1419,5 +1419,24 @@
     "auditNotes": "Existing DEC-10 is a PSL-02 yard-rest bench with a distinct owner/location; no cross-owner reuse. PSL-01 placement, scale, and owner approval remain pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 280,
+    "assetId": "MKT-280",
+    "name": "Rak display dagangan",
+    "location": "PSL-01 Pasar Warga / vendor display area",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-280-market-display-rack-imagegen.png",
+    "candidateSHA256": "4500c5482005eb9cc475f9c0e918d67965c59be185d4442679b4055e3e32c1d1",
+    "gitBlob": "092ccdecbada2b5330722d8746faa9281b5800b9",
+    "provenance": "Native Codex ImageGen call exec-de144b37-7610-4ccd-b544-d44028951c21; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [235, 9, 1248, 1021]; empty standalone two-tier bamboo display rack reviewed.",
+    "auditNotes": "Existing display racks found are integrated into other owner assets (fishing kiosk, warung), not a separate market rack. This candidate remains empty so item stock can be separate. Placement and stock mechanics pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }
