@@ -7,14 +7,14 @@
   "status": "PLANNING_INVENTORY_NOT_ADMITTED",
   "count": 209,
   "methodCounts": {
-    "EX": 33,
+    "EX": 32,
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 95,
-    "IG+PY": 22,
+    "IG+PY": 23,
     "PY": 49
   },
-  "imagegenCount": 122,
+  "imagegenCount": 123,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -2102,10 +2102,36 @@
       "name": "Atap genteng Sunda",
       "category": "Yanzen home",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_CPU_ALPHA_CLEAN_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-01-sundanese-terracotta-roof-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/HOM-01-sundanese-terracotta-roof-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "8b230881b3207dbb6f54ee438f6e803a380e16740298e58bdaaad2843b6ea680",
+      "candidateSHA256": "d69ea4e0b180a420069096e0d26f31be87c96bb9e5c759bbe56c45363f71c163",
+      "provenance": "Native Codex ImageGen call exec-af451617-ad0d-4016-9249-4d5f513db7d6; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; original preserved byte-for-byte.",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1774,
+          887
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          112,
+          166,
+          1656,
+          768
+        ],
+        "visualReview": "PASS as isolated terracotta hip roof candidate",
+        "legacySource": "32x32 rumah.png retained; too low resolution for HD replacement",
+        "facadeFit": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "HOM-02",

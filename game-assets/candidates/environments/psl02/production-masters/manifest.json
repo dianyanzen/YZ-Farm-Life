@@ -7514,6 +7514,58 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "HOM-01",
+                       "ownerId": "yanzen-home-roof",
+                       "name": "Atap genteng Sunda",
+                       "sourceFile": "masters/HOM-01-sundanese-terracotta-roof-imagegen.png",
+                       "candidateFile": "derived/HOM-01-sundanese-terracotta-roof-alpha-clean-v1.png",
+                       "candidateSHA256": "d69ea4e0b180a420069096e0d26f31be87c96bb9e5c759bbe56c45363f71c163",
+                       "candidateGitBlob": "57428dd029436ea19db01095b3298d20879fe29c",
+                       "runtimeFile": null,
+                       "variant": "single-hip-roof",
+                       "canvasSize": [
+                           1774,
+                           887
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "8b230881b3207dbb6f54ee438f6e803a380e16740298e58bdaaad2843b6ea680",
+                       "sourceGitBlob": "d869fbbb9a1959c83fb2c1f9418f4b7353ae504d",
+                       "provenance": "Native Codex ImageGen call exec-af451617-ad0d-4016-9249-4d5f513db7d6; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-03-bamboo-side-wall.png",
+                       "generationPrompt": "Complete modest traditional Sundanese limasan house roof only: broad low hip roof with four simple slopes, neat warm terracotta clay tile rows, clean ridge and hip caps, modest eaves. Premium hand-painted cozy RPG, 25-degree orthographic three-quarter view. One cohesive component, no walls, doors or windows, isolated with true transparent padding.",
+                       "consumer": "Standalone PSL-02 home roof master candidate. Legacy rumah.png 32x32 exists but is not HD and is retained unchanged. No house assembly or placement performed.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Yanzen home roof; exact roof span and alignment with facade unresolved",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "anchor": "NOT_VALIDATED",
+                           "zDepth": null
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1774,
+                               887
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               112,
+                               166,
+                               1656,
+                               768
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup",
+                           "visualReview": "PASS as isolated terracotta hip-roof candidate on green preview",
+                           "runtimeScale": "NOT_RUN",
+                           "facadeFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
