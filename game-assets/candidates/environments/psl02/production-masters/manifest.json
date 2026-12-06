@@ -13579,6 +13579,54 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-400",
+                       "workOrderNumber": 400,
+                       "ownerId": "psl02-outdoor-table",
+                       "name": "Meja luar PSL-02",
+                       "sourceFile": "masters/PSL02-WO-400-outdoor-table-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "low rectangular warm-brown slatted bamboo/wood tabletop, four short sturdy legs and handcrafted lashings",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "252252958b2ad602ac2914bec32f8a4a3d366c025474cb2a8a1347e237b8a072",
+                       "gitBlob": "a1a1607467c968bc6d625c98b53b1ef05b932e1a",
+                       "provenance": "Native Codex ImageGen call exec-d72de7d3-584d-4610-8a8d-e695a02a915a; generated 2026-12-07 from the 29x24 runtime coffee table as identity/placement reference; copied byte-for-byte.",
+                       "generationPrompt": "Create one new HD candidate for the outdoor low table in YZ Farm Life PSL-02; use tiny runtime sprite only as placement reference. Compact low rectangular Sundanese village coffee table, honey-brown bamboo/wood slatted top, four short stout legs, restrained joinery, premium warm hand-painted 3D chibi art at fixed 25-degree orthographic three-quarter view. One transparent isolated object. Distinct from WRG-11.",
+                       "consumer": "PSL-02 outdoor table candidate only; runtime integration and owner visual review pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 outdoor seating area",
+                           "displaySizeWorldPx": null,
+                           "depth": "ENVIRONMENT_PROP",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No runtime integration; world-scale comparison pending."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               203,
+                               225,
+                               1331,
+                               846
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "singleIndependentObject": "PASS",
+                           "visualIdentity": "PASS; standalone outdoor low wooden table",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
