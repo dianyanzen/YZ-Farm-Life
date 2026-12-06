@@ -4459,17 +4459,23 @@
         "auditNotes": "No existing alang-alang master was found. Native ImageGen created one independent clump with characteristic seed plumes. Hash, Git blob, RGBA decode, and neutral-background alpha preview verified. Scale and placement pending."
       },
     {
-      "id": "VEG-18",
-      "name": "Bunga melati",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-18",
+        "name": "Bunga melati",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-18-jasmine-shrub.png"
+        ],
+        "sourceSHA256": "c00fca8d66314d50b3a1447a59ae60e04ce2ccd993f12f9203f597fcd4ff4779",
+        "provenance": "Native Codex ImageGen call exec-7a56308f-674e-4fd7-b03c-fdc113742527; generated 2026-12-06",
+        "auditNotes": "Standalone jasmine shrub with buds and blossoms attached to the plant; no ground clutter. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-19",
       "name": "Bunga sepatu",
