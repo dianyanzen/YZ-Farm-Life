@@ -974,6 +974,65 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WAT-20",
+                       "ownerId":  "PSL02-clean-water-storage-cistern",
+                       "name":  "Bak penampungan air",
+                       "sourceFile":  "masters/WAT-20-covered-storage-cistern.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-low-covered-cistern",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             317,
+                                                             142,
+                                                             1197,
+                                                             887
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "506e0732d6b1eae5ce10d9014cefbc239d2c9294497921f8c394919767cfb8b5",
+                       "gitBlob":  "5952e5346af4db5f0735172b20d14a7e29d8da69",
+                       "provenance":  "Native Codex ImageGen call exec-aee766a4-4c4e-4297-a529-1e4ba6ed75d7; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W13-settling-basin.png",
+                       "generationPrompt":  "One original standalone HD candidate WAT-20: compact low rectangular closed clean-water storage cistern, distinct from the existing open settling basin and tall tank. Warm hand-painted YZ Farm Life stone, fixed 25-degree orthographic three-quarter view. One squat masonry reservoir with smooth pale clean plastered sides, fitted sealed flat slab cover and small closed inspection hatch. No water visible; no inlet/outlet. Complete centered isolated object, true transparent RGBA and margin. No pipe, faucet, tank stand, channel, river, wastewater, drain, open pool, scenery, text or props. Visual art only, not a verified storage or water-quality design.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "PSL-02 clean water storage zone; hydraulic source and exact placement undecided",
+                                                  "waterType":  "CLEAN_STORAGE_CANDIDATE",
+                                                  "connections":  "NONE_DEPICTED",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 clean-water cistern master candidate only; no connections or runtime integration",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 317,
+                                                                 142,
+                                                                 1197,
+                                                                 887
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS; covered low cistern distinguished from W13 open settling basin",
+                                  "waterQuality":  "NOT_VALIDATED",
+                                  "hydraulicConnection":  "NONE_DEPICTED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
