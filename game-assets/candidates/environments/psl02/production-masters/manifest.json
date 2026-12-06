@@ -9774,6 +9774,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-08",
+                       "ownerId": "inggit-warung-enamel-kettle",
+                       "name": "Cerek enamel warung Inggit",
+                       "sourceFile": "masters/WRG-08-cream-enamel-serving-kettle-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-empty-cream-enamel-kettle-with-dark-handle-and-green-rim",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           189,
+                           85,
+                           1175,
+                           1119
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "536eae123582172e3e60de2470b37caaddbe95ef8c346435062179be17ce6185",
+                       "gitBlob": "f2bda8eb7d0115f974f864f18b4f9f0c6923e870",
+                       "provenance": "Native Codex ImageGen built-in call exec-5f579522-9d3e-4c5f-9eaa-59f8f9cdd897; generated 2026-12-06 with transparent background, referenced WRG-06 for lighting/material style only. Targeted search found no existing enamel kettle master. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-06-ground-coffee-glass-jar-imagegen.png",
+                       "generationPrompt": "Create one standalone traditional Indonesian enamel kettle (cerek) for Inggit's Sundanese warung. Show a squat rounded pale cream enamel body with a subtle deep-green rim accent, fitted lid with small knob, arched dark handle, and a short curved pouring spout with open tip; empty and clean. One kettle only. Premium warm hand-painted pixel-inspired cozy Sundanese farming RPG style, 25-degree orthographic three-quarter view, full silhouette centered with transparent padding. No cup, no steam, liquid, coffee, tea, shelf, table, hands, character, background, cast shadow, glow, checkerboard, collage, frame, text or watermark. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inggit warung enamel kettle; counter support surface and serving interactions unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Base center; exact counter anchor and scale unvalidated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone empty enamel kettle master candidate; tea/coffee contents and cups remain separate assets. No runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1312,
+                               1199
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               189,
+                               85,
+                               1175,
+                               1119
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one pale enamel kettle with handle and spout",
+                           "runtimeScale": "NOT_RUN",
+                           "supportSurfaceFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

@@ -3662,10 +3662,16 @@
       "name": "Cerek enamel",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-08-cream-enamel-serving-kettle-imagegen.png"
+      ],
+      "sourceSHA256": "536eae123582172e3e60de2470b37caaddbe95ef8c346435062179be17ce6185",
+      "provenance": "Native Codex ImageGen call exec-5f579522-9d3e-4c5f-9eaa-59f8f9cdd897",
+      "auditNotes": "Targeted filename search found no enamel kettle, cerek or teapot master."
     },
     {
       "id": "WRG-09",
