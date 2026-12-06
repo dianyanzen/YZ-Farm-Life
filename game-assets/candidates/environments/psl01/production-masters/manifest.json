@@ -39,6 +39,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-262",
+      "workOrderNumber": 262,
+      "ownerId": "psl01-open-vegetable-kiosk",
+      "name": "Kios sayuran terbuka",
+      "sourceFile": "masters/MKT-262-open-vegetable-kiosk-imagegen.png",
+      "runtimeFile": null,
+      "variant": "open-front-bamboo-weave-kiosk-with-broad-shingle-canopy",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        143,
+        14,
+        1395,
+        1010
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "d38e4e9795685dde48e44c03d5df27bd083cb7fb83145381b887c44e0358da61",
+      "gitBlob": "ecb491cad9637c03ef29dd34e4d0b86dbfb447db",
+      "provenance": "Native Codex ImageGen call exec-3535c5c1-17ab-404e-97c7-7649b693e70e; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One freestanding open-front Sundanese market vegetable kiosk: dark teak posts, woven bamboo lower panels, broad bamboo-shingle canopy roof and open service counter; no products, crates, vendors or signs; fixed 25-degree three-quarter orthographic; premium painterly 2.5D cozy RPG; isolated transparent background.",
+      "consumer": "PSL-01 open vegetable kiosk HD candidate; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga market stall zone",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Market layout and gameplay service clearance not verified; keep candidate isolated."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          143,
+          14,
+          1395,
+          1010
+        ],
+        "boundaryCheck": "PASS: full roof and kiosk feet remain inside canvas",
+        "visualReview": "PASS: one open-front bamboo kiosk with no products or neighboring structures",
+        "atomicity": "PASS: one independent kiosk structure",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

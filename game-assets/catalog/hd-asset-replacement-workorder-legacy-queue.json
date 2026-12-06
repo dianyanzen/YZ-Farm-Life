@@ -1090,6 +1090,24 @@
     "provenance": "Existing native ImageGen continuous stone-footpath material with deterministic CPU seamless derivative; no new art generated.",
     "auditNotes": "Existing HD candidate is a neutral irregular-stone walking surface with exact edge-matched derivative. It may serve as market pedestrian path material; geometry, market palette and scale still need owner review. No runtime integration/copy performed.",
     "status": "COVERED_BY_EXISTING_HD_MASTER_REVIEW_REQUIRED"
+  },
+  {
+    "workOrderNumber": 262,
+    "assetId": "MKT-262",
+    "name": "Kios sayuran terbuka",
+    "location": "PSL-01 Pasar Warga",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/yz-farm-life/aset/pasar/atlas.png",
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-262-open-vegetable-kiosk-imagegen.png",
+    "candidateSHA256": "d38e4e9795685dde48e44c03d5df27bd083cb7fb83145381b887c44e0358da61",
+    "gitBlob": "ecb491cad9637c03ef29dd34e4d0b86dbfb447db",
+    "provenance": "Native Codex ImageGen call exec-3535c5c1-17ab-404e-97c7-7649b693e70e; generated 2026-12-07; copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [143, 14, 1395, 1010]; one open-front kiosk reviewed.",
+    "auditNotes": "No independent HD open vegetable kiosk master found. Legacy market atlas is produce-only. Candidate contains no products, signage, or NPCs; gameplay clearance and scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
