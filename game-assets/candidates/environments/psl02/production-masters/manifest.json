@@ -8948,6 +8948,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-08-01",
+                       "ownerId": "yanzen-hand-hoe-tool-inventory-icon",
+                       "name": "Ikon inventaris cangkul",
+                       "sourceFile": "masters/TLS-08-01-hand-hoe-inventory-icon-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-compact-diagonal-hand-hoe-inventory-icon",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           179,
+                           225,
+                           1133,
+                           1072
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "d60e54870d042304b993f34d45e8686cc117873271e304f7f0b2b07a42aff1ec",
+                       "gitBlob": "7ab7fa06eced74cef82dab6e6d4f4ec52d8fa9ab",
+                       "provenance": "Native Codex ImageGen built-in call exec-ebd1387b-bf9f-421a-b17d-748952e211da; generated 2026-12-06 with transparent background, referenced TLS-01 master. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TLS-01-hand-hoe-imagegen.png",
+                       "generationPrompt": "Create one standalone inventory artwork master for the same traditional Indonesian hand hoe (cangkul) shown in the reference. Preserve the reference tool identity: short sturdy brown hardwood handle, broad dark forged-steel blade set perpendicular near the end, warm hand-painted pixel-inspired cozy Sundanese farming RPG style. Compose the complete single tool in a compact clear diagonal silhouette that reads at small inventory-icon size, centered with generous transparent padding on a square canvas. No UI frame, tile, badge, text, extra objects, hands, character, ground, cast shadow, glow, background, checkerboard, collage, or cropping. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inventory icon paired only with TLS-01; exact slot pixel size and runtime binding unverified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Visual center; UI slot anchor unverified",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone cangkul inventory-icon master candidate only; not a world or held-object replacement and not integrated into runtime UI.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1254,
+                               1254
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               179,
+                               225,
+                               1133,
+                               1072
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one complete compact cangkul icon",
+                           "runtimeScale": "NOT_RUN",
+                           "uiSlotFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

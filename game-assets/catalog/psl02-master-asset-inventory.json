@@ -3509,10 +3509,17 @@
       "name": "Varian ikon inventaris peralatan",
       "category": "Tools",
       "priority": "P0",
-      "method": "EX+PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "PARTIAL_HD_MASTER_CANDIDATES_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidateSetComplete": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TLS-08-01-hand-hoe-inventory-icon-imagegen.png"
+      ],
+      "sourceSHA256": "d60e54870d042304b993f34d45e8686cc117873271e304f7f0b2b07a42aff1ec",
+      "provenance": "Native Codex ImageGen call exec-ebd1387b-bf9f-421a-b17d-748952e211da",
+      "auditNotes": "Existing aset/antarmuka/aksi/hoe.png is a 272-byte action glyph, not a dedicated tool inventory icon. No complete individual icon set found for the seven tools."
     },
     {
       "id": "WRG-01",
