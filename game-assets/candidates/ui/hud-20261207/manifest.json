@@ -974,6 +974,42 @@
       "ownerVisualApproval": "PENDING"
     },
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-394",
+    "workOrderNumber": 394,
+    "ownerId": "hud-interaction-indicator",
+    "name": "Visual indikator interaksi",
+    "sourceFile": "masters/PSL02-WO-394-interaction-indicator.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector interaction-indicator in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "cb33e1af8f9fbe13bda737c488ea12cf4bc6295f90cbf6851863fed81266e9c6",
+    "gitBlob": "34118f5d5257905f13a99d9c41a65712c55645cc",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Visual indikator interaksi HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
