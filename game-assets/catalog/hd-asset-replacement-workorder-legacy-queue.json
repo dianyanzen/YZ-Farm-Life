@@ -1457,5 +1457,24 @@
     "auditNotes": "Existing INF-16 is a roadside vehicle boundary barrier; FRM-13 is a crop fence. Distinct functions; neither reused. Market route, modular connections, and collision/placement pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 282,
+    "assetId": "MKT-282",
+    "name": "Tempat sampah pasar",
+    "location": "PSL-01 Pasar Warga / waste collection point",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/WRG-20-lidded-woven-bamboo-waste-bin.png",
+      "game-assets/catalog/psl02-master-asset-inventory.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-282-market-waste-bin-imagegen.png",
+    "candidateSHA256": "9d9e7aff93f8d16001756fd44220722b67425845acde9b3e9f66163d465f78c1",
+    "gitBlob": "9316c7ee9b5e3b027e0d70fe81054dd40dad15e0",
+    "provenance": "Native Codex ImageGen call exec-3f4d59cc-51b7-4d90-bc6e-b367f53dc243; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1199x1312 RGBA; alpha [0, 255]; alpha-32 bounds [187, 61, 990, 1276]; single lidded woven bamboo bin visually reviewed.",
+    "auditNotes": "WRG-20 is a distinct Inggit warung waste-bin owner. No shared-file reuse; market-specific bin remains a separate candidate. Collection behavior and market placement pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

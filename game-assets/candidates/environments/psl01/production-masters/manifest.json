@@ -1216,6 +1216,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-282",
+      "workOrderNumber": 282,
+      "ownerId": "psl01-market-waste-bin",
+      "name": "Tempat sampah pasar",
+      "sourceFile": "masters/MKT-282-market-waste-bin-imagegen.png",
+      "runtimeFile": null,
+      "variant": "lidded-cylinder-woven-bamboo-bin-with-hand-opening",
+      "canvasSize": [
+        1199,
+        1312
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        187,
+        61,
+        990,
+        1276
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "9d9e7aff93f8d16001756fd44220722b67425845acde9b3e9f66163d465f78c1",
+      "gitBlob": "9316c7ee9b5e3b027e0d70fe81054dd40dad15e0",
+      "provenance": "Native Codex ImageGen call exec-3f4d59cc-51b7-4d90-bc6e-b367f53dc243; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One market-only lidded cylindrical woven-bamboo waste bin with fitted domed lid, hand opening, dark teak rim/base; no litter, bags, signs, people or scene; 25-degree view, premium painterly 2.5D YFL, true transparent RGBA.",
+      "consumer": "PSL-01 Pasar Warga waste collection candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga waste collection point",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Waste collection workflow, capacity, placement, and scale remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          187,
+          61,
+          990,
+          1276
+        ],
+        "boundaryCheck": "PASS: complete closed bin visible with transparent exterior",
+        "visualReview": "PASS: single closed woven bamboo market bin with lid and hand opening; no litter",
+        "atomicity": "PASS: one waste bin",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
