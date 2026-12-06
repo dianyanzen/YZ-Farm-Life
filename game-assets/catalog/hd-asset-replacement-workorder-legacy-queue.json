@@ -461,6 +461,24 @@
       "provenance": "Existing homeWindowLight key in src/lib/game/yanzen-interior-art.ts and day-phase placement in src/lib/game/yanzen-room-layout.json.",
       "qa": "RGBA PNG decodes; alpha range 0..58 for translucent light; runtime layout matches 66x65 display and DAY phase; placement/phase evidence PASS.",
       "auditNotes": "This is an integrated translucent window-light effect, not a decorative prop master. Preserve the existing CPU/runtime placement and no image generation was needed. Do not claim high-resolution source derivation or change lighting behavior."
+    },
+    {
+      "workOrderNumber": 231,
+      "assetId": "INT-231",
+      "name": "Efek cahaya lampu interior rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior / nighttime",
+      "method": "EX",
+      "status": "KEEP_EXISTING_RUNTIME_EFFECT",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/home-lamp-light.png",
+      "existingRuntimeSHA256": "8f424c96591ba2db5d1d6f52570875bcfaf8e7c75f01cd0364d9bbb85b16dae2",
+      "existingRuntimeCanvasSize": [
+        82,
+        61
+      ],
+      "provenance": "Existing homeLampLight key in src/lib/game/yanzen-interior-art.ts and night-phase placement in src/lib/game/yanzen-room-layout.json.",
+      "qa": "RGBA PNG decodes; alpha range 0..91 for translucent lamp glow; runtime layout matches 82x61 display and NIGHT phase; placement/phase evidence PASS.",
+      "auditNotes": "Integrated translucent lamp-light effect; not a separate decorative prop. Preserve the existing runtime effect and avoid generating a duplicate. No change to lighting behavior."
     }
   ]
 }
