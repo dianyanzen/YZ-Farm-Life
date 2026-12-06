@@ -216,6 +216,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-265",
+      "workOrderNumber": 265,
+      "ownerId": "psl01-fishing-gear-stall",
+      "name": "Lapak peralatan pancing",
+      "sourceFile": "masters/MKT-265-fishing-gear-stall-imagegen.png",
+      "runtimeFile": null,
+      "variant": "open-teak-counter-with-empty-vertical-bamboo-pole-display-and-awning",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        217,
+        15,
+        1320,
+        1012
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "cf90cf926e378b5be0f6b5bf88ec76e1eef7ff7a5ad4c3be45a0af71792dac62",
+      "gitBlob": "4ee67708aafd2c72e36643fc2df20674b2d14704",
+      "provenance": "Native Codex ImageGen call exec-05cff8ab-524a-4e68-b6a5-5952c2e3ebbe; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One fishing gear vendor stall for PSL-01: teak counter, woven bamboo panels, bamboo awning, empty vertical pole display rack integrated behind counter; no actual products, fishing rods or signage; 25-degree view; painterly 2.5D; transparent background.",
+      "consumer": "PSL-01 fishing gear stall candidate, with no inventory; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga market stall zone near fishing/community access",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "No market layout or gameplay interaction anchor verified; rack clearance and customer aisle remain pending."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          217,
+          15,
+          1320,
+          1012
+        ],
+        "boundaryCheck": "PASS: complete roof and counter supported inside canvas",
+        "visualReview": "PASS: one empty stall with distinct pole display rack; no fishing stock or people",
+        "atomicity": "PASS: one independent fishing gear stall",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

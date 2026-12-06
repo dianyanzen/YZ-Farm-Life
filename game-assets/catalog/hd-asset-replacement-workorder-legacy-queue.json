@@ -1144,6 +1144,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [295, 13, 1230, 1013]; one empty seed vendor kiosk reviewed.",
     "auditNotes": "No exact seed stall HD candidate found. Seed sacks from PSL-02 are separate product assets and were not merged; no seed inventory or signage included. Placement/gameplay remains pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 265,
+    "assetId": "MKT-265",
+    "name": "Lapak peralatan pancing",
+    "location": "PSL-01 Pasar Warga",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/FRM-07-fishing-rod-imagegen.png",
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-265-fishing-gear-stall-imagegen.png",
+    "candidateSHA256": "cf90cf926e378b5be0f6b5bf88ec76e1eef7ff7a5ad4c3be45a0af71792dac62",
+    "gitBlob": "4ee67708aafd2c72e36643fc2df20674b2d14704",
+    "provenance": "Native Codex ImageGen call exec-05cff8ab-524a-4e68-b6a5-5952c2e3ebbe; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [217, 15, 1320, 1012]; one empty fishing-gear kiosk with integrated pole display reviewed.",
+    "auditNotes": "Fishing-rod masters exist but are products, not a stall. No market-specific gear stall master found; product display/gameplay and placement remain pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
