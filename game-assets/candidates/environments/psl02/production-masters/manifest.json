@@ -9302,6 +9302,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-08-07",
+                       "ownerId": "yanzen-grass-clearing-scythe-tool-inventory-icon",
+                       "name": "Ikon inventaris pemotong rumput",
+                       "sourceFile": "masters/TLS-08-07-scythe-inventory-icon-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-compact-long-handled-scythe-inventory-icon",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           69,
+                           135,
+                           1209,
+                           1125
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "0939157fe897a395574dc662445ac0ff29b11ea9defdd97e578a1d65593c4941",
+                       "gitBlob": "39b907245fd43effbf24324e7b9f848a3ace82e9",
+                       "provenance": "Native Codex ImageGen built-in call exec-22494fa5-d58b-4bf1-9f87-105784a9ba14; generated 2026-12-06 with transparent background, referenced TLS-07 master. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TLS-07-long-handled-scythe-imagegen.png",
+                       "generationPrompt": "Create one standalone inventory artwork master for the same traditional Indonesian long-handled grass scythe shown in the reference. Preserve its long narrow hardwood snath, one short cross-grip, and broad curved steel blade offset at the end; it must remain clearly different from a short hand sickle. Warm hand-painted pixel-inspired cozy Sundanese farming RPG style. Fit the entire scythe in a compact diagonal silhouette readable at small inventory-icon size, centered with generous transparent padding on a square canvas. No UI frame, tile, badge, text, grass, extra objects, hands, character, ground, cast shadow, glow, background, checkerboard, collage, or cropping. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inventory icon paired only with TLS-07; exact slot pixel size and runtime binding unverified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Visual center; UI slot anchor unverified",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone long-handled scythe inventory-icon master candidate only; distinct from TLS-03 hand sickle and not integrated into runtime UI.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1254,
+                               1254
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               69,
+                               135,
+                               1209,
+                               1125
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one complete long-handled scythe icon distinct from hand sickle",
+                           "runtimeScale": "NOT_RUN",
+                           "uiSlotFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
