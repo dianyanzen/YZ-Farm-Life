@@ -3038,6 +3038,25 @@
     "qa": "RGBA 1536x1024; corner alpha [0, 0, 0, 0]; one patterned plate, same meal, visibly partial serving.",
     "auditNotes": "WRG-14 already supplies the full serving state; no partial-consumption asset found. No consumption-state runtime changes.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
-}
+},
+    {
+      "workOrderNumber": 360,
+      "assetId": "PSL02-WO-360",
+      "name": "Piring makanan kosong",
+      "location": "Warung consumption state candidate",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-360-meal-plate-empty-imagegen.png",
+      "candidateSHA256": "d1114879a69dc1c747594f853a8922c8f064f0710fc13e864f48b4d92189a8f9",
+      "gitBlob": "f07a5af8611e4840346e0dbb6a853d969aeccb08",
+      "canvasSize": [
+          1536,
+          1024
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen edit calls exec-9e752820-66b2-43a0-92a4-285466f7f4f6 and exec-73b9adc3-b381-4ad9-8ec7-ee40385b51ab; generated 2026-12-07 from WRG-14; selected transparent RGBA result copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold-8 bounds [177, 105, 1359, 959]; corner alpha [0,0,0,0]; empty plate and matching pattern visually reviewed.",
+      "auditNotes": "State variant paired with WRG-14 full and WO-359 partial; no runtime integration.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

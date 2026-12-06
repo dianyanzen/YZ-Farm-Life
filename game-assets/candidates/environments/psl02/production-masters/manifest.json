@@ -13223,6 +13223,58 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-360",
+                       "workOrderNumber": 360,
+                       "ownerId": "inggit-warung-meal-plate",
+                       "name": "Piring makanan kosong",
+                       "sourceFile": "masters/PSL02-WO-360-meal-plate-empty-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "same cream ceramic plate, shape, camera, perspective and Sundanese floral rim pattern as WRG-14/WO-359, entirely empty and clean",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "d1114879a69dc1c747594f853a8922c8f064f0710fc13e864f48b4d92189a8f9",
+                       "gitBlob": "f07a5af8611e4840346e0dbb6a853d969aeccb08",
+                       "provenance": "Native Codex ImageGen edit calls exec-9e752820-66b2-43a0-92a4-285466f7f4f6 and exec-73b9adc3-b381-4ad9-8ec7-ee40385b51ab; generated 2026-12-07 from WRG-14; selected transparent RGBA result copied byte-for-byte.",
+                       "generationPrompt": "Remove all food and garnish from the existing ceramic plate; preserve exact plate, Sundanese decorative pattern, color, angle, perspective, scale and lighting. One independent empty plate, genuine transparent RGBA.",
+                       "consumer": "Empty serving state candidate paired with WRG-14 full plate and PSL02-WO-359 partial plate; no runtime integration.",
+                       "pairedStateCandidates": [
+                           "WRG-14",
+                           "PSL02-WO-359"
+                       ],
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Warung meal serving consumption states",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No code currently transitions the meal plate across serving states."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               177,
+                               105,
+                               1359,
+                               959
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "samePlateAndPattern": "PASS by visual inspection",
+                           "emptyPlate": "PASS; no food visible",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
