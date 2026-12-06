@@ -4013,12 +4013,18 @@
       "name": "Ayam jantan",
       "category": "Poultry and compost",
       "priority": "P1",
-      "method": "EX/IG",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "CONDITIONAL_EXISTING_FIRST",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-08-kampung-rooster.png"
+      ],
+      "sourceSHA256": "cc4fe0628373f123f988733b76e09d8323d715f9d1edb8811a449ff9508f8c6d",
+      "provenance": "Native Codex ImageGen call exec-154ddf3d-1a5f-4084-afba-67bc969b09cd; generated 2026-12-06; existing 128px pixel-art rooster reviewed and found stylistically/scale incompatible with HD master target",
+      "auditNotes": "Existing standalone adult kampung rooster master verified against manifest SHA-256 and Git blob; animation and scene scale remain pending."
     },
     {
       "id": "LST-09",
