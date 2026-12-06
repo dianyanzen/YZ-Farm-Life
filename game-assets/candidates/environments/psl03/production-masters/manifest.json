@@ -576,6 +576,125 @@
         "public/game/assets/terrain/gang/road-7.svg"
       ],
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-296",
+      "workOrderNumber": 296,
+      "ownerId": "psl03-generic-residence-01",
+      "name": "Rumah warga generik ? modul fasad tanpa atap",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-296-generic-residence-facade-imagegen.png",
+      "runtimeFile": null,
+      "variant": "Sundanese woven-bamboo and lime-plaster facade with right-offset front door; roofless wall module",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        115,
+        107,
+        1412,
+        962
+      ],
+      "sourceSHA256": "845b689129c667344c5db4d015c340d1f71f43986b56e42380fecc99b5faf13c",
+      "gitBlob": "5fb2407cd3ec5b62af03b745db6111967284f389",
+      "provenance": "Native Codex ImageGen call exec-64039802-d26c-4650-a915-26ba941aeaf9; generated 2026-12-07; PNG source preserved byte-for-byte.",
+      "generationPrompt": "One isolated compact Sundanese village-residence facade module for a cozy high-resolution chibi farming game: pale warm clay-lime plaster, visible low stone foundation, woven bamboo panels, dark teak framing, one window left and a wooden front door near the right; clean straight roofline with NO roof because roof is a separate asset; no veranda, props, text, people or scenery; orthographic three-quarter view matching 25-degree elevated game camera; original refined painterly game art; true transparent background.",
+      "consumer": "PSL-03 Gang Pasirluyu generic-residence facade candidate; not integrated.",
+      "buildingBlueprint": {
+        "buildingId": "psl03-generic-residence-01",
+        "purpose": "Generic resident home facade; no named NPC or personal identity.",
+        "owner": "PSL-03 Gang Pasirluyu resident-house category; individual residence placement not approved.",
+        "locationReference": {
+          "source": "src/lib/game/pasirluyu-areas.ts",
+          "renderer": "house(c,x,y,w,name)",
+          "existingGenericCall": "house(ctx,16*T,5*T,100,\"KELUARGA WARGA\")",
+          "gridTileWorldPx": 20,
+          "legacyOriginWorldPx": [
+            320,
+            100
+          ]
+        },
+        "styleMaterials": [
+          "Sundanese woven bamboo",
+          "warm lime/clay plaster",
+          "dark teak framing",
+          "low irregular stone foundation"
+        ],
+        "tileFootprintLegacyReference": [
+          5,
+          3
+        ],
+        "displaySizeLegacyReferenceWorldPx": [
+          100,
+          60
+        ],
+        "masterSizePx": [
+          1536,
+          1024
+        ],
+        "pixelDensity": "Not calibrated. Legacy painter uses 20px tiles and 100px width; new 58px character reference is not validated against this candidate.",
+        "perspective": "Three-quarter orthographic, intended to match the 25-degree elevated world view; visual fit pending.",
+        "foundationAnchorNormalized": [
+          0.5,
+          0.94
+        ],
+        "doorThresholdNormalizedApprox": [
+          0.78,
+          0.9
+        ],
+        "entryExit": "Front door faces south; legacy door center is about 81% of facade width.",
+        "roadConnection": "Legacy house origin is x=320,y=100 world px. Main roads use rows 10?11 (y=200?240px); existing fallback threshold is near y=157px, leaving about 43px to the road. No connecting path is defined or approved by this candidate.",
+        "frontY": "Legacy visual ground contact near y+59px; candidate frontY/anchor requires runtime scale and occlusion validation.",
+        "floorPlan": "Exterior facade only; interior plan is not present in the legacy house painter and is out of scope.",
+        "routesCollisionHotspots": "Not authored or validated. Preserve legacy gameplay until separate integration/QA.",
+        "zDepth": "Front depth anchor should use the foundation contact row; runtime depth behavior remains unverified.",
+        "fallback": "Existing procedural painter remains the fallback; candidate must not replace it before approval.",
+        "blueprintSource": "Existing dimensions/door placement derived from src/lib/game/pasirluyu-areas.ts; footprint and route are legacy references, not new approval."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu generic residence category",
+        "displaySizeWorldPx": null,
+        "depth": "BUILDING_FACADE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Legacy renderer has a generic 100px-wide house painter, but candidate scale, roof pairing, perspective, door/access route, collision, z-depth, and mobile readability need review."
+      },
+      "existingRuntimeAsset": {
+        "file": "src/lib/game/pasirluyu-areas.ts#house",
+        "gitBlob": "25d6b336998584d8668dbd62a31c8627098599dc",
+        "referenceSHA256": "bf6af2205ea97dfbd9038f5c8a8bc5a66a1d1f82e093842674c8e64b17ea2b5c",
+        "legacyDisplaySizeWorldPx": [
+          100,
+          60
+        ],
+        "consumers": [
+          "PSL-03 procedural zone renderer"
+        ],
+        "status": "Existing generic house is procedural drawing, not a separate reusable HD master; retained unchanged."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          115,
+          107,
+          1412,
+          962
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "roofAbsent": "PASS by visual inspection; roof is separate work-order item",
+        "singleIndependentFacade": "PASS by visual inspection",
+        "runtimeScale": "NOT_RUN",
+        "routeCollision": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

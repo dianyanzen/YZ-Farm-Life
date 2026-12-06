@@ -1779,6 +1779,28 @@
     "qa": "[1254, 1254] RGB; derivative [1254, 1254] RGB; source edge mean abs deltas 10.6526/5.5258; derivative opposing-edge max 0/0.",
     "auditNotes": "No PSL-03 paving master or paving runtime file was found; gang road-0..7 are beige material tiles, not distinct pavers. Existing INF-03 is a seamless village-paving master owned by PSL-02 and is referenced for style only, not shared. Paving scale and transition pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 296,
+    "assetId": "TER-296",
+    "name": "Rumah warga generik",
+    "location": "PSL-03 Gang Pasirluyu / generic residence facade module",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "src/lib/game/pasirluyu-areas.ts",
+      "docs/game-dev/ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md",
+      "docs/game-dev/WORLD_SCALE_AND_PROPORTION_STANDARD.md",
+      "game-assets/candidates/environments/psl03/production-masters/manifest.json"
+    ],
+    "referenceSHA256": "bf6af2205ea97dfbd9038f5c8a8bc5a66a1d1f82e093842674c8e64b17ea2b5c",
+    "referenceGitBlob": "25d6b336998584d8668dbd62a31c8627098599dc",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-296-generic-residence-facade-imagegen.png",
+    "candidateSHA256": "845b689129c667344c5db4d015c340d1f71f43986b56e42380fecc99b5faf13c",
+    "gitBlob": "5fb2407cd3ec5b62af03b745db6111967284f389",
+    "provenance": "Native Codex ImageGen call exec-64039802-d26c-4650-a915-26ba941aeaf9; generated 2026-12-07; RGBA original retained.",
+    "qa": "1536x1024 RGBA true alpha; alpha bounds threshold 8: [115,107,1412,962]; four corner alpha values 0; one roofless facade module; runtime scale and placement not tested.",
+    "auditNotes": "Existing generic residence is procedurally drawn by house() in src/lib/game/pasirluyu-areas.ts, called at world origin (320,100), width 100px on a 20px grid; it is not a separate HD master. Its legacy door is on the south facade near 81% width. Current road starts y=200px; no intervening access path is established. Personal/NPC house assets were not reused. New facade is a candidate only; roof item 297 is separate; route, scale, collisions, z-depth and roof pairing require review.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
