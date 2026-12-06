@@ -13121,6 +13121,55 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-357",
+                       "workOrderNumber": 357,
+                       "ownerId": "gameplay-fish-nila",
+                       "name": "Ikan nila",
+                       "sourceFile": "masters/PSL02-WO-357-nila-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "one complete deep oval olive-silver tilapia with dark vertical flank bars and spiny dorsal fin",
+                       "canvasSize": [
+                           1774,
+                           887
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "85c429a240c1d1da56836be96211e96c05e93348a7c36e41289b565685daaf3c",
+                       "gitBlob": "8a92cdc431a670d7dd509b202610ce776dd71131",
+                       "provenance": "Native Codex ImageGen call exec-d192778f-289e-4ece-a41a-cd73455bff4e; generated 2026-12-07; source PNG preserved byte-for-byte.",
+                       "generationPrompt": "One complete Nile tilapia (ikan nila / Oreochromis niloticus) inventory-art master for YZ Farm Life, premium warm hand-painted cozy farming RPG fish art, fixed 25-degree orthographic three-quarter horizontal view. Exactly one nila with a compact deep oval laterally compressed body, muted olive-silver scales, distinct several dark vertical bars across its flanks, long continuous spiny dorsal fin, rounded head with small mouth, and a forked tail with subtle banding. This must read as tilapia: deep body and vertical stripes, not a long catfish or slender marine fish. One fish only, no water, river, ice, plate, basket, tackle, hand, package, text, label, logo, watermark, shadow, glow, background, frame or collage. Full uncut silhouette with transparent padding, genuine RGBA. This is an existing Pasirluyu river-catch species; do not change gameplay.",
+                       "consumer": "FISH_MARKET nila; existing price=34, frame=4; one of two current river-catch species.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Fish inventory and existing river-catch result candidate",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Existing catch ID and price remain unchanged; no runtime frame registration or encounter change."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               135,
+                               48,
+                               1695,
+                               848
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "oneCompleteTilapia": "PASS by visual inspection",
+                           "verticalBarsAndDorsalFin": "PASS",
+                           "riverCatchSpecies": "PASS by existing RIVER_FISH_IDS",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

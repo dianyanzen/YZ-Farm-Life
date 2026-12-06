@@ -2948,6 +2948,21 @@
     "qa": "RGBA 2172x724; corners alpha [0, 0, 0, 0]; one smooth scaleless whiskered catfish.",
     "auditNotes": "ANI-08 is generic; species-specific lele master was missing. Existing fish ID, price=28, frame=3 and river catch eligibility unchanged.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 357,
+    "assetId": "PSL02-WO-357",
+    "name": "Ikan nila",
+    "location": "Freshwater fish inventory and existing river catch candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-357-nila-imagegen.png",
+    "candidateSHA256": "85c429a240c1d1da56836be96211e96c05e93348a7c36e41289b565685daaf3c",
+    "gitBlob": "8a92cdc431a670d7dd509b202610ce776dd71131",
+    "manifestFile": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-d192778f-289e-4ece-a41a-cd73455bff4e; source PNG retained byte-for-byte.",
+    "qa": "RGBA 1774x887; corners alpha [0, 0, 0, 0]; one deep oval tilapia with vertical flank bars.",
+    "auditNotes": "ANI-08 is generic; species-specific nila master was missing. Existing price=34, frame=4 and river catch eligibility unchanged.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }
