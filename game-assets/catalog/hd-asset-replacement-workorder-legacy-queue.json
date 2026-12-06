@@ -1068,6 +1068,28 @@
     "provenance": "Existing native ImageGen asphalt master from PSL-02 plus deterministic seamless CPU derivative; source and derived files retained; no new art generated.",
     "auditNotes": "Exact generic unmarked asphalt road material exists at 1254x1254 and derivative has opposing edges matched exactly. It is a surface material, not road geometry. Candidate use for PSL-01 requires owner/style review; no runtime integration or cross-scene copy performed.",
     "status": "COVERED_BY_EXISTING_HD_MASTER_REVIEW_REQUIRED"
+  },
+  {
+    "workOrderNumber": 261,
+    "assetId": "MKT-261",
+    "name": "Jalur pejalan kaki pasar",
+    "location": "PSL-01 Pasar Warga",
+    "method": "REUSE_CANDIDATE",
+    "coveredByExistingMaster": "game-assets/candidates/environments/psl02/production-masters/masters/INF-04-irregular-stone-footpath-imagegen.png",
+    "coveredByDerivedTile": "game-assets/candidates/environments/psl02/production-masters/derived/INF-04-irregular-stone-footpath-seamless-v1.png",
+    "existingFilesVerified": {
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-04-irregular-stone-footpath-imagegen.png": {
+        "sha256": "9a8f81170103e12082379a009c8eb2a7d4e663972d3661e0a431312acbf1162d",
+        "gitBlob": "e76b686cdd4181a965f16e908d2f2ebe18521ac4"
+      },
+      "game-assets/candidates/environments/psl02/production-masters/derived/INF-04-irregular-stone-footpath-seamless-v1.png": {
+        "sha256": "213f57be540abc1d343ca9d349eacd7772f9cd2b8cc6718e407a2ecc87c4373a",
+        "gitBlob": "e480bbfcf499cd5823c561328f999f9ea25cf0f9"
+      }
+    },
+    "provenance": "Existing native ImageGen continuous stone-footpath material with deterministic CPU seamless derivative; no new art generated.",
+    "auditNotes": "Existing HD candidate is a neutral irregular-stone walking surface with exact edge-matched derivative. It may serve as market pedestrian path material; geometry, market palette and scale still need owner review. No runtime integration/copy performed.",
+    "status": "COVERED_BY_EXISTING_HD_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
