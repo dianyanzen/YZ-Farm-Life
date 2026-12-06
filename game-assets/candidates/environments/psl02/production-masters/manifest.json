@@ -2208,6 +2208,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "FRM-10",
+                       "ownerId":  "yanzen-farm-seedling-rack",
+                       "name":  "Rak persemaian",
+                       "sourceFile":  "masters/FRM-10-bamboo-seedling-rack.png",
+                       "runtimeFile":  null,
+                       "variant":  "two-tier-rack-six-seedling-trays",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             124,
+                                                             8,
+                                                             1407,
+                                                             1020
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "dabc9dee5f544ad1b4b4819b062940f324d348425ec48a0a5962931ff6fc9985",
+                       "gitBlob":  "e1ecd29aab8d7cf50b9b3ce2dbe7b4bd3715a8bf",
+                       "provenance":  "Native Codex ImageGen call exec-2171cfc8-6c31-459d-aa40-6f30b62d6597; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate FRM-10: compact two-tier bamboo seedling nursery rack for homestead garden in PSL-02, YZ Farm Life. Warm hand-painted 3D chibi Indonesian rural art, fixed 25-degree orthographic three-quarter view. One sturdy bamboo frame holding exactly six small shallow woven nursery trays neatly on two levels, each with dark moist soil and a few tiny healthy green seedlings. Trays and rack one cohesive prop. No greenhouse, canopy, ground plane, extra pots, people, text, watermark, collage or background. Entire rack visible, isolated with padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Garden nursery zone; ground footprint, access and shade placement unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 seedling rack master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 124,
+                                                                 8,
+                                                                 1407,
+                                                                 1020
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one two-tier rack with six seed trays",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
