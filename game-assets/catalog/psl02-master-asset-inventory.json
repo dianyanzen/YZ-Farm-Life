@@ -10,11 +10,11 @@
     "EX": 33,
     "EX+PY": 6,
     "EX/IG": 4,
-    "IG": 96,
-    "IG+PY": 21,
+    "IG": 95,
+    "IG+PY": 22,
     "PY": 49
   },
-  "imagegenCount": 121,
+  "imagegenCount": 122,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -1802,15 +1802,63 @@
       "name": "Keran air",
       "category": "Water and irrigation",
       "priority": "P0",
-      "method": "IG",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
+      "method": "IG+PY",
+      "status": "GENERATED_OPEN_CLOSED_HD_MASTERS_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "candidatePaths": [
-        "game-assets/candidates/environments/psl02/ywis-hd/masters/W02-faucet.png"
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-14-faucet-closed-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/WAT-14-faucet-closed-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-14-faucet-open-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/WAT-14-faucet-open-alpha-clean-v1.png"
       ],
       "imagegenLane": "REUSE_REVIEW",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "sourceSHA256ByState": {
+        "closed": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+        "open": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194"
+      },
+      "candidateSHA256ByState": {
+        "closed": "62494b3cb4091cc6e218103d6aac4b9b76ea6102d737e5b2c4b795752af9b15f",
+        "open": "ec7efee68415fc677e050bec1365c46ae55070deef0f4a355f89769d27a191d8"
+      },
+      "provenance": "Native Codex ImageGen call exec-6e007c76-20ab-45f9-8e5b-0732e5b27bd3; generated 2026-12-06 with native transparency. CPU alpha cleanup (<16) stored as separate derivative; source preserved byte-for-byte.; Native Codex ImageGen call exec-a77a5839-ec5b-41ad-afb9-82e4d52a1835; generated 2026-12-06 with native transparency. CPU alpha cleanup (<32) stored as separate derivative; source preserved byte-for-byte.",
+      "qa": {
+        "states": [
+          {
+            "state": "closed",
+            "dimensions": [
+              1312,
+              1199
+            ],
+            "alphaBoundsThreshold32": [
+              332,
+              135,
+              959,
+              1041
+            ],
+            "visualReview": "PASS as isolated closed faucet state on neutral gray preview"
+          },
+          {
+            "state": "open",
+            "dimensions": [
+              1312,
+              1199
+            ],
+            "alphaBoundsThreshold32": [
+              330,
+              88,
+              959,
+              1053
+            ],
+            "visualReview": "PASS as isolated open faucet state on neutral gray preview"
+          }
+        ],
+        "pairedStateConsistency": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "hydrology": "NOT_VALIDATED",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-15",

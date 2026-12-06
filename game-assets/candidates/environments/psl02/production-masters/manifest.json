@@ -7408,6 +7408,112 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WAT-14-CLOSED",
+                       "ownerId": "psl02-faucet-closed-state",
+                       "name": "Keran air (closed)",
+                       "sourceFile": "masters/WAT-14-faucet-closed-imagegen.png",
+                       "candidateFile": "derived/WAT-14-faucet-closed-alpha-clean-v1.png",
+                       "candidateSHA256": "62494b3cb4091cc6e218103d6aac4b9b76ea6102d737e5b2c4b795752af9b15f",
+                       "candidateGitBlob": "bd06c5d0f0695f0b7d53318cac9773074700ec8e",
+                       "runtimeFile": null,
+                       "variant": "closed",
+                       "state": "closed",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+                       "sourceGitBlob": "76b64a01ba4a74021b6dafbbb3c717d5bdfb3a99",
+                       "provenance": "Native Codex ImageGen call exec-6e007c76-20ab-45f9-8e5b-0732e5b27bd3; generated 2026-12-06 with native transparency. CPU alpha cleanup (<16) stored as separate derivative; source preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/ywis-hd/masters/W02-faucet.png",
+                       "generationPrompt": "One isolated matching rural faucet closed state: aged gray metal, brass handle, fixed 25-degree orthographic three-quarter view, no basin or scene; true transparent RGBA. Handle perpendicular to pipe, no water.",
+                       "consumer": "One of two separate state files for WAT-14; existing YWIS W02 includes an attached basin and does not supply the required independent state variants.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 faucet connection; exact fixture and plumbing position unresolved",
+                           "state": "closed",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "NOT_VALIDATED",
+                           "zDepth": null
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1312,
+                               1199
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               332,
+                               135,
+                               959,
+                               1041
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup; alpha at canvas edge is zero",
+                           "visualReview": "PASS as isolated closed faucet state on neutral gray preview",
+                           "pairedStateConsistency": "PASS: matching materials and body proportions",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   }                   },
+                   {
+                       "assetId": "WAT-14-OPEN",
+                       "ownerId": "psl02-faucet-open-state",
+                       "name": "Keran air (open)",
+                       "sourceFile": "masters/WAT-14-faucet-open-imagegen.png",
+                       "candidateFile": "derived/WAT-14-faucet-open-alpha-clean-v1.png",
+                       "candidateSHA256": "ec7efee68415fc677e050bec1365c46ae55070deef0f4a355f89769d27a191d8",
+                       "candidateGitBlob": "42a74c27ee01a09a55f767bffc69b108b8d4fc8d",
+                       "runtimeFile": null,
+                       "variant": "open",
+                       "state": "open",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194",
+                       "sourceGitBlob": "4bece4f24557d6941bca65e5a6b75777f9658437",
+                       "provenance": "Native Codex ImageGen call exec-a77a5839-ec5b-41ad-afb9-82e4d52a1835; generated 2026-12-06 with native transparency. CPU alpha cleanup (<32) stored as separate derivative; source preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/ywis-hd/masters/W02-faucet.png",
+                       "generationPrompt": "One isolated matching rural faucet open state: aged gray metal, brass handle, fixed 25-degree orthographic three-quarter view, no basin or scene; true transparent RGBA. Handle open, short narrow water stream from spout.",
+                       "consumer": "One of two separate state files for WAT-14; existing YWIS W02 includes an attached basin and does not supply the required independent state variants.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 faucet connection; exact fixture and plumbing position unresolved",
+                           "state": "open",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "NOT_VALIDATED",
+                           "zDepth": null
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1312,
+                               1199
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               330,
+                               88,
+                               959,
+                               1053
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup; alpha at canvas edge is zero",
+                           "visualReview": "PASS as isolated open faucet state on neutral gray preview",
+                           "pairedStateConsistency": "PASS: matching materials and body proportions",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
