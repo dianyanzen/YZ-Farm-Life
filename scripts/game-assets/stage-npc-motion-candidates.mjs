@@ -7,7 +7,8 @@ import sharp from "sharp";
 const actors = new Set(["A03", "A04", "C01", "C07", "C08"]);
 const directions = ["down", "left", "right", "up"];
 const actor = process.argv[2]?.toUpperCase();
-if (!actors.has(actor)) throw new Error("Usage: node scripts/game-assets/stage-npc-motion-candidates.mjs <A03|A04|C01|C07|C08>");
+const rebuildQa = process.argv[2] === "--rebuild-qa";
+if (!rebuildQa && !actors.has(actor)) throw new Error("Usage: node scripts/game-assets/stage-npc-motion-candidates.mjs <A03|A04|C01|C07|C08>");
 
 const handoffRoot = `tmp/npc-motion-handoff/${actor}/basic`;
 const candidateRoot = `game-assets/candidates/characters/npc-motion/${actor}/basic`;
@@ -27,7 +28,7 @@ async function alphaBounds(bytes, sourcePath) {
   return { data, width, height, bounds: [x0, y0, x1, y1], opaque };
 }
 
-async function exportQa(source, key) {
+async function exportQa(source, key, expected) {
   const { data, width, height, bounds } = source;
   const [x0, y0, x1, y1] = bounds;
   const visibleWidth = x1 - x0, visibleHeight = y1 - y0;
@@ -51,8 +52,13 @@ async function exportQa(source, key) {
   if (ty1 !== 30 || ty1 - ty0 < 28 || ty1 - ty0 > 30 || targetX < tx0 || targetX >= tx1) {
     throw new Error(`${key}: QA body misses the fixed [12,30] motion contract (${inspected.bounds.join(",")})`);
   }
+  const result = { qaExportSHA256: hash(png), qaBounds: inspected.bounds, scale };
+  if (expected && (result.qaExportSHA256 !== expected.qaExportSHA256 ||
+      JSON.stringify(result.qaBounds) !== JSON.stringify(expected.qaBounds) || result.scale !== expected.scale)) {
+    throw new Error(`${key}: reconstructed export differs from pinned evidence`);
+  }
   await writeFile(`${qaRoot}/${key}.png`, png);
-  return { qaExportSHA256: hash(png), qaBounds: inspected.bounds, scale };
+  return result;
 }
 
 let catalog = { schemaVersion: 1, scope: "Issue #10 independent NPC motion candidates", candidates: [] };
@@ -60,6 +66,19 @@ try { catalog = JSON.parse(await readFile(catalogPath, "utf8")); } catch (error)
   if (error?.code !== "ENOENT") throw error;
 }
 await mkdir(qaRoot, { recursive: true });
+if (rebuildQa) {
+  if (catalog.candidates.length !== 60) throw new Error("Expected 60 stored NPC candidates");
+  for (const row of catalog.candidates) {
+    if (row.runtimeApproved !== false || row.status !== "TECHNICAL_CANDIDATE_VISUAL_QA_PENDING") throw new Error("Unexpected candidate approval state");
+    const bytes = await readFile(row.sourcePath);
+    if (hash(bytes) !== row.sha256) throw new Error(`${row.assetId}: source hash mismatch`);
+    const inspected = await alphaBounds(bytes, row.sourcePath);
+    const key = `npc-${row.ownerId.slice(7).toLowerCase()}-basic-${row.direction}-${row.frameIndex}`;
+    await exportQa(inspected, key, row);
+  }
+  console.log("Reconstructed 60 pinned NPC QA exports; catalog and approval unchanged");
+  process.exit(0);
+}
 const newRows = [], visibleHashes = new Map();
 for (const direction of directions) for (let frame = 0; frame < 3; frame++) {
   const frameName = `frame-${String(frame).padStart(2, "0")}`;

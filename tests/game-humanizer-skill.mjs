@@ -28,7 +28,7 @@ for(const path of ["game-assets/catalog/cast.json","docs/game-dev/STORY_SYSTEM.m
  assert.ok(adapter.includes(path),"Narrative adapter lacks reference: "+path);
 const guide=read("AGENTS.md");
 assert.ok(guide.includes("Humanizer"));
-assert.ok(guide.includes("Bahasa Indonesia"));
+assert.match(guide,/Game dialogue,\s*narrative,\s*quests,\s*cutscenes,\s*UI[^.]+remain Indonesian\./i,"Player-facing content must remain Indonesian");
 assert.ok(guide.includes("game-assets/catalog/cast.json"));
 const characters=JSON.parse(read("game-assets/catalog/cast.json")).characters;
 assert.equal(characters.length,32);

@@ -1,0 +1,10 @@
+﻿import assert from 'node:assert/strict';
+import {calibratedPhase} from '../experiments/pasirluyu-hd-vertical-slice/locomotion-calibration.mjs';
+const args={distancePx:27,elapsedSeconds:1,duration:1,strideGroundPx:27,direction:'right',legacyStridePx:27};
+assert.equal(calibratedPhase({...args,mode:'existing'}),1);
+assert.equal(calibratedPhase({...args,mode:'calibrated'}),1);
+assert.equal(calibratedPhase({...args,direction:'front',mode:'calibrated'}),1/Math.sin(25*Math.PI/180));
+assert.equal(calibratedPhase({...args,distancePx:0,mode:'source'}),1);
+assert.throws(()=>calibratedPhase({...args,strideGroundPx:0,mode:'calibrated'}));
+assert.throws(()=>calibratedPhase({...args,mode:'unknown'}));
+console.log('PASS: logical ground/screen conversion, source vs distance clocks, invalid inputs.');

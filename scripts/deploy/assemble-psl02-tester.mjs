@@ -7,18 +7,28 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const parent=realpathSync(resolve(process.argv[2]||''));
-assert.equal(process.argv.length,3,'Usage: node scripts/deploy/assemble-psl02-tester.mjs <external project parent>');
+assert.ok([3,5].includes(process.argv.length),'Usage: node scripts/deploy/assemble-psl02-tester.mjs <external project parent> [package directory release directory]');
 assert.ok(parent!==root&&!parent.startsWith(root+sep),'External parent required');
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
 assert.equal(git('status','--porcelain'),'','Clean checkout required');
 const oldRun='YZ-QA-tester-package-2026-12-03T05-04-10-033Z-1cd62cf5270d-9bf8caf2';
 const expectedHash='729adb8b1ba5d84470f8cf50a4d42f4cff61592de5a953c1b8217fb20ee4d599';
-const old=realpathSync(join(parent,oldRun));
-const summary=JSON.parse(readFileSync(join(old,'summary.json'),'utf8'));
-assert.equal(summary.testedSha,'1cd62cf5270dae10ca65d5c8c1cf5b2bc46bb014');
-assert.equal(summary.status,'PASS');assert.equal(summary.details.packageSha256,expectedHash);
-assert.ok(summary.details.results.length===2&&summary.details.results.every(r=>r.status==='PASS'&&r.externalRequests===0&&r.autoload===true));
-const overlay=realpathSync(join(old,'detail','overlay'));
+const currentPackage=process.argv.length===5;
+const packageDir=realpathSync(currentPackage?process.argv[3]:join(parent,oldRun));
+assert.ok(packageDir.startsWith(parent+sep),'Package must be inside the external project parent');
+const summary=JSON.parse(readFileSync(join(packageDir,currentPackage?'TESTER-PACKAGE.json':'summary.json'),'utf8'));
+const details=currentPackage?summary:summary.details;
+if(currentPackage){
+ assert.equal(summary.revision,git('rev-parse','HEAD'),'Package must match the clean checkout');
+ assert.equal(summary.clean,true);
+ assert.equal(summary.stage,'complete');
+}else{
+ assert.equal(summary.testedSha,'1cd62cf5270dae10ca65d5c8c1cf5b2bc46bb014');
+}
+assert.equal(summary.status,'PASS');assert.equal(details.packageSha256,expectedHash);
+assert.deepEqual(details.results.map(r=>r.device).sort(),['desktop','mobile']);
+assert.ok(details.results.every(r=>r.status==='PASS'&&r.externalRequests===0&&r.autoload===true));
+const overlay=realpathSync(currentPackage?join(packageDir,'overlay'):join(packageDir,'detail','overlay'));
 function list(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>{
  const p=join(dir,e.name);assert.ok(!e.isSymbolicLink(),'No symlinks');if(e.isDirectory())return list(p);assert.ok(e.isFile());return [p];
 })}
@@ -67,7 +77,8 @@ console.log('LEGACY_VERIFIED=assets/A01-HD-Prototype.zip');
 entries.push(['assets/A01-HD-Prototype.zip',zip]);
 entries.push(['lab/index.html',Buffer.from('<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YZ Farm Life Tester</title><style>body{background:#172a23;color:#eee9d9;font:18px system-ui;max-width:680px;margin:32px auto;padding:20px}a{color:#c8e6a0}li{margin:16px 0}</style><h1>YZ Farm Life — Experimental Studio</h1><p>Prototipe dummy. Tanpa login, database atau progres produksi.</p><ul><li><a href="/lab/psl02/">Kebun Pasirluyu V4 — A01 HD (25°)</a></li><li><a href="/lab/hd-rendering">HD Rendering Lab lama</a></li></ul></html>','utf8')]);
 assert.equal(entries.length,157);assert.equal(new Set(entries.map(r=>r[0])).size,157);
-const dest=join(parent,'YZ-Tester-Release-20261203-050410');
+const dest=resolve(currentPackage?process.argv[4]:join(parent,'YZ-Tester-Release-20261203-050410'));
+assert.equal(realpathSync(dirname(dest)),parent,'Release must be a direct child of the external project parent');
 assert.ok(!existsSync(dest),'Release directory already exists; do not overwrite');
 mkdirSync(dest);
 for(const [file,data] of entries){const target=join(dest,file);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,data,{flag:'wx'})}

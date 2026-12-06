@@ -2,13 +2,12 @@
 /** Read-only preflight for the genuine individual A01 motion QA exports.
  * Uses the exact same PNG and pixel contract as production strict. Never copies,
  * approves, promotes or edits a source/runtime asset. */
-import { createHash } from "node:crypto";
+import { sha256Bytes as hash } from "./asset-hash.mjs";
 import { readFileSync } from "node:fs";
 import { expectedMotionSlots, inspectMotionPixels } from "./motion-frame-contract.mjs";
 import { decodeMotionPng } from "./motion-png.mjs";
 
 const readJson=path=>JSON.parse(readFileSync(path,"utf8"));
-const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
 const intake=readJson("game-assets/catalog/yanzen-a01-production-intake.json");
 const manifest=readJson("tmp/a01-runtime-qa/manifest.json");
 const slots=expectedMotionSlots().filter(slot=>slot.ownerId==="legacy:A01");

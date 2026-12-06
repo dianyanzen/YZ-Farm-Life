@@ -60,6 +60,12 @@ export type ToolCategory = (typeof TOOL_CATALOG)[ToolId]["category"];
 export const TOOL_IDS = Object.keys(TOOL_CATALOG) as ToolId[];
 export function toolName(id:ToolId|null):string {return id ? TOOL_CATALOG[id].name : "Tangan kosong";}
 export const ACTIVE_FARM_TOOL_IDS:readonly ToolId[]=["hoe","water"];
+const STARTER_STORED_TOOLS: readonly ToolId[] = ["axe","sickle","fishing_rod","pickaxe"];
+export const SEED_PACK_PRICE = 40;
+export const SEED_PACK_SIZE = 5;
+export const CUCUMBER_SELL_PRICE = 25;
+export const BAIT_PACK_PRICE = 15;
+export const BAIT_PACK_SIZE = 5;
 
 
 export type Direction = "up" | "down" | "left" | "right";
@@ -75,7 +81,7 @@ export function bagCapacity(tier:BagTier){return BAG_CAPACITIES[tier];}
 export function equipFarmTool(state:GameState,tool:ToolId):GameState {
   return !state.carriedTools.includes(tool)||state.equippedTool===tool ? state : {...state,equippedTool:tool};
 }
-export function cycleFarmTool(tool:ToolId|null,direction:1|-1,available:readonly ToolId[]= ["hoe","water"]):ToolId|null {
+export function cycleFarmTool(tool:ToolId|null,direction:1|-1,available:readonly ToolId[]= ACTIVE_FARM_TOOL_IDS):ToolId|null {
   if(!available.length) return null;
   const index=available.indexOf(tool as ToolId);
   return available[index<0 ? (direction===1?0:available.length-1) :
@@ -239,22 +245,22 @@ export function marketTrade(s:GameState,merchant:MarketMerchant,item:MarketItem)
   if(!atMarketCounter(s,merchant))return fail(merchant==="A04"?"Temui Ayu di lapak benih Pasar Warga saat buka.":"Temui Widi di lapak pancing Pasar Warga saat buka.");
   const f=s.fishing;
   if(merchant==="A04" && item==="seeds"){
-    if(s.coins<40)return fail("Uangmu belum cukup. Ayu menjual lima bibit timun seharga "+formatGameRupiah(40)+".");
+    if(s.coins<SEED_PACK_PRICE)return fail("Uangmu belum cukup. Ayu menjual lima bibit timun seharga "+formatGameRupiah(SEED_PACK_PRICE)+".");
     const bought=buySeeds(s);
     if(!bought || bought.seeds>99999999 || f.seedPacks>=99999999)return fail("Stok bibitmu sudah mencapai batas penyimpanan.");
-    return {state:{...bought,fishing:{...f,seedPacks:f.seedPacks+1}},message:"Ayu menyerahkan lima bibit timun. Kamu membayar "+formatGameRupiah(40)+"."};
+    return {state:{...bought,fishing:{...f,seedPacks:f.seedPacks+1}},message:"Ayu menyerahkan lima bibit timun. Kamu membayar "+formatGameRupiah(SEED_PACK_PRICE)+"."};
   }
   if(merchant==="C07" && item==="bait"){
-    if(s.coins<15 || f.bait>99999994)return fail("Lima pelet berharga "+formatGameRupiah(15)+".");
-    return {state:{...s,coins:s.coins-15,fishing:{...f,bait:f.bait+5}},message:"Widi menyerahkan lima pelet pancing. Kamu membayar "+formatGameRupiah(15)+"."};
+    if(s.coins<BAIT_PACK_PRICE || f.bait>99999999-BAIT_PACK_SIZE)return fail("Lima pelet berharga "+formatGameRupiah(BAIT_PACK_PRICE)+".");
+    return {state:{...s,coins:s.coins-BAIT_PACK_PRICE,fishing:{...f,bait:f.bait+BAIT_PACK_SIZE}},message:"Widi menyerahkan lima pelet pancing. Kamu membayar "+formatGameRupiah(BAIT_PACK_PRICE)+"."};
   }
   if(merchant==="A04" && item==="cucumber"){
     const qty=sellableCucumbers(s);
     if(!qty)return fail(s.story.orderAccepted && !s.story.orderDone
       ?"Empat timun pesanan Inggit masih disisihkan. Panen lagi jika ingin menjual kepada Ayu."
       :"Belum ada timun yang bisa kamu jual kepada Ayu.");
-    if(s.coins+qty*25>99999999 || f.cropsSold+qty>99999999)return fail("Penjualan timun belum dapat diproses.");
-    return {state:{...sellCucumbers(s),fishing:{...f,cropsSold:f.cropsSold+qty}},message:"Ayu membeli "+qty+" timun. Kamu menerima "+formatGameRupiah(qty*25)+"."};
+    if(s.coins+qty*CUCUMBER_SELL_PRICE>99999999 || f.cropsSold+qty>99999999)return fail("Penjualan timun belum dapat diproses.");
+    return {state:{...sellCucumbers(s),fishing:{...f,cropsSold:f.cropsSold+qty}},message:"Ayu membeli "+qty+" timun. Kamu menerima "+formatGameRupiah(qty*CUCUMBER_SELL_PRICE)+"."};
   }
   if(merchant==="C07" && FISH_IDS.includes(item as FishId)){
     const id=item as FishId,qty=f.fish[id],price=qty*FISH_MARKET[id].price;
@@ -805,7 +811,7 @@ export const DEFAULT_STORY: StoryFlags = {
 export function newGame(): GameState {
   return { version: 1, location: "field", bonds: newBonds(), stats: newStats(), day: 1, minutes: 6 * 60 + 20,
     player: { x: 12, y: 10, dir: "left" }, plots: [], seeds: 12,
-    equippedTool:"hoe",carriedTools:["hoe","water"],storedTools:["axe","sickle","fishing_rod","pickaxe"],bagTier:1,
+    equippedTool:"hoe",carriedTools:[...ACTIVE_FARM_TOOL_IDS],storedTools:[...STARTER_STORED_TOOLS],bagTier:1,
     harvested: 0, fishing:newFishingInventory(), coins: 280, phoneRead: false, story: { ...DEFAULT_STORY } };
 }
 export function isFarm(x: number, y: number): boolean {
@@ -1038,7 +1044,7 @@ export function sellableCucumbers(s: GameState): number {
 }
 export function sellCucumbers(s: GameState): GameState {
   const quantity = sellableCucumbers(s);
-  return { ...s, harvested: s.harvested - quantity, coins: s.coins + quantity * 25 };
+  return { ...s, harvested: s.harvested - quantity, coins: s.coins + quantity * CUCUMBER_SELL_PRICE };
 }
 export function chapterJournal(s: GameState) {
   const stage = !s.story.orderAccepted ? 0 : !s.story.orderDone ? 1 : !s.story.canalClue ? 2 : !s.story.photoSeen ? 3 : !s.story.photoChoice ? 4 : 5;
@@ -1056,8 +1062,8 @@ export function chapterJournal(s: GameState) {
   ] };
 }
 export function buySeeds(s: GameState): GameState | null {
-  if (s.coins < 40) return null;
-  return { ...s, coins: s.coins - 40, seeds: s.seeds + 5 };
+  if (s.coins < SEED_PACK_PRICE) return null;
+  return { ...s, coins: s.coins - SEED_PACK_PRICE, seeds: s.seeds + SEED_PACK_SIZE };
 }
 export function safeLoad(value: unknown): GameState | null {
   const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -1138,7 +1144,7 @@ export function safeLoad(value: unknown): GameState | null {
       ![...TOOL_IDS,"seed","harvest"].includes(value.equippedTool as string))return null;
     // Legacy seed/harvest are hand actions, not inventory items.
     equippedTool=value.equippedTool==="water"?"water":"hoe";
-    carriedTools=["hoe","water"];storedTools=["axe","sickle","fishing_rod","pickaxe"];bagTier=1;
+    carriedTools=[...ACTIVE_FARM_TOOL_IDS];storedTools=[...STARTER_STORED_TOOLS];bagTier=1;
   }
   const bonds = newBonds(), stats = newStats();
   if (value.bonds !== undefined) {
