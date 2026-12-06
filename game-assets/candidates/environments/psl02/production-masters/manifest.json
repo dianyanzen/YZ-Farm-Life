@@ -690,6 +690,63 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WAT-05",
+                       "ownerId":  "PSL02-retaining-wall",
+                       "name":  "Dinding penahan tanah",
+                       "sourceFile":  "masters/WAT-05-stone-retaining-wall.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-straight-masonry-segment",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             288,
+                                                             272,
+                                                             1246,
+                                                             803
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "343d6dffd1c76fc0dd20a76cb615b9fea601ef35c9c5dd57d10c7222e3e0eb3c",
+                       "gitBlob":  "6f5ce9000fd312c62d07a042db986a8156c93a3a",
+                       "provenance":  "Native Codex ImageGen call exec-a8c221fb-2512-436d-bfe7-4f10e93b42fe; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One original standalone HD game-art candidate WAT-05, a short engineered stone retaining-wall segment for PSL-02. Warm hand-painted fitted beige-gray local stone, fixed 25-degree orthographic three-quarter view; one straight low masonry wall section with broad stable base, subtly stepped upper profile, clean ends and varied stone face. Distinct from loose natural riverbank stones and square bridge footings. Complete isolated piece, centered and transparently padded. No soil mound, water, drainage pipe, outlet, river, bridge, landscape, second wall, people, text or props. Visual art only; no geotechnical or hydraulic guidance.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "PSL-02 slope/bank areas; exact segment and retained soil geometry unresolved",
+                                                  "flowDirection":  null,
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 retaining wall master candidate only; no physical placement",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 288,
+                                                                 272,
+                                                                 1246,
+                                                                 803
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as built retaining wall section, distinct from natural bank",
+                                  "geotechnical":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
