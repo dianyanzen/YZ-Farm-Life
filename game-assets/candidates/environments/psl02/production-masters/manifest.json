@@ -1200,6 +1200,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "HOM-09",
+                       "ownerId":  "yanzen-home-entry-steps",
+                       "name":  "Tangga teras",
+                       "sourceFile":  "masters/HOM-09-stone-entrance-steps.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-two-step-unit",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             230,
+                                                             185,
+                                                             1272,
+                                                             847
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "f917f76d61776f73d096446451f0317f7b80584bb6116f35c8137152030d11f6",
+                       "gitBlob":  "6db280077f2748e003724032cf948239b2177d0c",
+                       "provenance":  "Native Codex ImageGen call exec-eeeb89b5-7d29-45cd-ab87-d6f6dc70269a; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD master candidate HOM-09: two small stone steps for the PSL-02 home front terrace. Match the warm gray local stone from the attached screenshot; fixed 25-degree orthographic three-quarter view. One complete compact two-step unit with broad flat treads, shallow risers and fitted stone edges. No terrace platform, door, foundation wall, railing, plants, furniture, ground, bridge, scenery, person, text, watermark or collage. Center with transparent RGBA padding and complete silhouette.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing Yanzen home front entrance; step/terrace elevation and approach clearance not verified",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 entrance stair candidate only; no door/terrace integration",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 230,
+                                                                 185,
+                                                                 1272,
+                                                                 847
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as a single two-step stone unit",
+                                  "approach":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
