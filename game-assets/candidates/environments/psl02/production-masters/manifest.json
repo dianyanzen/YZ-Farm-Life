@@ -7069,6 +7069,66 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WAT-02",
+                       "ownerId": "psl02-deep-river-surface",
+                       "name": "Permukaan sungai dalam",
+                       "sourceFile": "masters/WAT-02-deep-river-water-imagegen.png",
+                       "candidateFile": "derived/WAT-02-deep-river-water-seamless-v1.png",
+                       "candidateSHA256": "f891420eb2659dc18f2b4aae8856b5000f67a9321e8a1cf7b96d70e4e16e581e",
+                       "candidateGitBlob": "4941fb293ff7bc86e3a6d2a31bdd7f41611b3603",
+                       "runtimeFile": null,
+                       "variant": "deep-water-seamless-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "eee82598e74f4f91039fdc107c6412c180045c66a773db23bb1ecafffc591b5e",
+                       "sourceGitBlob": "416a20fb9bfe579acc971ff7855e119194189036",
+                       "provenance": "Native Codex ImageGen call exec-19aa15fa-aba5-4c9a-a927-569b30509373; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/masters/terrain/psl-02/revitalization-v2/water-master.png",
+                       "generationPrompt": "Square seamless deep-water tile for the deeper section of the Pasirluyu village river: darker blue-teal and muted emerald, broad layered currents, sparse subdued glints, no visible riverbed or shoreline, no focal point, opposite edges continue smoothly.",
+                       "consumer": "Distinct deep-water candidate; existing shallow-water master remains owned by WAT-01. No route, depth simulation or runtime integration is represented.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Existing PSL-02 river deep-water region; exact mapping not verified",
+                           "surface": "repeatable deep-river material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "water-surface",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "sourceEdgeMAE": [
+                               1.9341,
+                               2.907
+                           ],
+                           "candidateEdgeMAE": [
+                               0.0,
+                               0.0
+                           ],
+                           "repeatPreview": "PASS: 2x2 preview visually reviewed; no obvious seam",
+                           "visualReview": "PASS as isolated deep-water surface candidate; depth and runtime behavior not validated",
+                           "runtimeScale": "NOT_RUN",
+                           "runtimeIntegration": "NOT_RUN",
+                           "hydrology": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
