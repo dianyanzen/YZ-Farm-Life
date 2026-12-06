@@ -465,6 +465,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "INF-14",
+                       "ownerId":  "psl02-roadside-sign",
+                       "name":  "Papan penunjuk arah",
+                       "sourceFile":  "masters/INF-14-direction-signpost.png",
+                       "runtimeFile":  null,
+                       "variant":  "blank-two-board-signpost",
+                       "canvasSize":  [
+                                          1024,
+                                          1536
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             218,
+                                                             113,
+                                                             812,
+                                                             1427
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "52c64c0665388ccedcafd94c5ede21c2b59bc4bb06c282e849f510a65bdae061",
+                       "gitBlob":  "af64c6fedf382a934e8624662e11c4a2de1eff11",
+                       "provenance":  "Native Codex ImageGen call exec-a8ad322b-cd7d-40a0-887e-1e1961b967b8; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One original standalone HD master candidate INF-14, a modest Sundanese village roadside direction signpost. Warm hand-painted YZ Farm Life wood, fixed 25-degree orthographic three-quarter view. One complete timber post with exactly two horizontal clean blank boards; no route, place name, arrow, letters, symbol or logo is invented. Weathered teak and visible stone base. Centered with generous transparent padding, true transparent RGBA. No other posts, road, scenery, people, external shadow, text or watermark.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "PSL-02 roadside junction; exact location and direction copy undecided",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "footAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 signpost candidate only; no route text or runtime placement",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 218,
+                                                                 113,
+                                                                 812,
+                                                                 1427
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as single blank signpost",
+                                  "routeText":  "NOT_SPECIFIED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
