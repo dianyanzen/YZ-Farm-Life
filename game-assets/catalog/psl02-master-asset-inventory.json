@@ -637,10 +637,37 @@
       "name": "Jalan paving",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-03-village-paving-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-03-village-paving-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "public/game/assets/terrain/field/road-0.svg",
+        "src/lib/game/terrain-art.ts",
+        "src/lib/game/modular-outdoor.ts"
+      ],
+      "sourceSHA256": "c4eb900ba4e340b58443127ea0e3ac646ebc6f01cf3836d3c36afadace949bed",
+      "candidateSHA256": "a4810ed12c10d091ac2099775b8822dc759fcaf260e3874c977b48b8a6b4213f",
+      "provenance": "Native Codex ImageGen exec-ef0be645-0a21-4ce0-9f10-eefc39b41fbf; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: regular small muted taupe pavers, surface only, no curb or markings",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-04",

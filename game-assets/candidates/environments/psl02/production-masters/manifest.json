@@ -6748,6 +6748,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INF-03",
+                       "ownerId": "psl02-village-road-paving",
+                       "name": "Jalan paving",
+                       "sourceFile": "masters/INF-03-village-paving-imagegen.png",
+                       "candidateFile": "derived/INF-03-village-paving-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "c4eb900ba4e340b58443127ea0e3ac646ebc6f01cf3836d3c36afadace949bed",
+                       "sourceGitBlob": "8696989745d015d4e657bcf4b8c2259ebdc2d189",
+                       "candidateSHA256": "a4810ed12c10d091ac2099775b8822dc759fcaf260e3874c977b48b8a6b4213f",
+                       "candidateGitBlob": "452cef7e24a61ddba2477104f68da5bf9d689868",
+                       "gitBlob": "8696989745d015d4e657bcf4b8c2259ebdc2d189",
+                       "provenance": "Native Codex ImageGen call exec-ef0be645-0a21-4ce0-9f10-eefc39b41fbf; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/INF-01-main-road-asphalt-imagegen.png; game-assets/masters/terrain/psl-02/revitalization-v2/footpath-master.png",
+                       "generationPrompt": "Square seamless surface material of small interlocking warm-gray/taupe concrete village pavers, subtle joints and age, no curbs, lines, objects, perspective or text.",
+                       "consumer": "No dedicated HD paving surface master found; existing road SVGs retained as legacy geometry/material. Candidate isolated and not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 paved road segment; existing geometry preserved, exact mapping not verified",
+                           "surface": "repeatable full-bleed paving material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: opposing edges match exactly after seam derivative",
+                           "visualReview": "PASS as isolated paving surface candidate",
+                           "consumer": "LEGACY_ROAD_SVGS_RETAINED",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
