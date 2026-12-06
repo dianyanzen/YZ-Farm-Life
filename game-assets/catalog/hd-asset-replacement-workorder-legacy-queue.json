@@ -2401,6 +2401,27 @@
     "qa": "RGBA 1536x1024; corners alpha [0, 0, 0, 0]; one unobstructed open aperture visually verified. Engineering layout, hydrology fit, edge quality and owner approval pending.",
     "auditNotes": "No existing open single-gate master found. WAT-13 is the closed state and style reference; not duplicated. No runtime integration or deployment.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 327,
+    "assetId": "VEG-14",
+    "name": "Rumpun tanaman tepian",
+    "location": "PSL-04 Bantaran Sungai; exact decorative positions pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/VEG-14-tropical-fern-clump-imagegen.png",
+        "src/lib/game/pasirluyu-areas.ts",
+        "docs/game-dev/world-geography/WORLD_ATLAS_V3_2_HYDROLOGY_REVIEW.md"
+    ],
+    "referenceSHA256": "d5b8ae9a20917700d940d1e763bc733598e1b30bd37b56ac4e2fb01c3abfab9c",
+    "referenceGitBlob": "2bdf587e23aab895285563f66277d70a5d756678",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-14-tropical-fern-clump-imagegen.png",
+    "candidateSHA256": "d5b8ae9a20917700d940d1e763bc733598e1b30bd37b56ac4e2fb01c3abfab9c",
+    "gitBlob": "2bdf587e23aab895285563f66277d70a5d756678",
+    "provenance": "Existing ImageGen VEG-14 master from PSL-02; no new image generated.",
+    "qa": "Existing isolated candidate and manifest hash verified; PSL-04 species/scale, tile fit, crossing clearance and owner approval remain pending.",
+    "auditNotes": "generic river-margin plant; fern species/placement suitability review pending No runtime integration or deployment.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
