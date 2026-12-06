@@ -3832,6 +3832,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-02",
+                       "ownerId":  "yanzen-vegetation-young-banana",
+                       "name":  "Pohon pisang muda",
+                       "sourceFile":  "masters/VEG-02-young-banana-plant.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-juvenile-banana-five-upright-leaves",
+                       "canvasSize":  [
+                                          1199,
+                                          1312
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             93,
+                                                             140,
+                                                             1060,
+                                                             1169
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "7b655ebcc2a517b9c664f06db3cd0b4450c41dbad08c32ad4313074cb0080365",
+                       "gitBlob":  "d26354d60e7fb14814c9a8d566aa18f3182813de",
+                       "provenance":  "Native Codex ImageGen call exec-1667c3b3-3100-408e-ba63-62cffc9e7bb6; generated 2026-12-06; styled against verified banana master",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "Using mature banana master only as exact YFL art style reference, create VEG-02 one young banana plant. Preserve same warm lush hand-painted detail, 25-degree three-quarter camera, leaf colors, materials, lighting and world scale language. One juvenile banana plant with short slim green pseudostem, exactly five broad upright juvenile leaves, smaller compact footprint, no flowers, fruit, mature plant, flowers, stones, shrubs, soil patch or ground. One standalone plant only, fully visible with padding on transparent RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu tropical garden; young/mature spacing and tile footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 young banana HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 93,
+                                                                 140,
+                                                                 1060,
+                                                                 1169
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one five-leaf juvenile banana plant styled to verified mature banana master",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
