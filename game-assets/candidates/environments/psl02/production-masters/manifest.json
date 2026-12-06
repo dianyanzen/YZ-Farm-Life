@@ -9243,6 +9243,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-08-06",
+                       "ownerId": "yanzen-dairy-milking-pail-tool-inventory-icon",
+                       "name": "Ikon inventaris ember perah susu",
+                       "sourceFile": "masters/TLS-08-06-milking-pail-inventory-icon-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-compact-empty-milking-pail-inventory-icon",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           283,
+                           97,
+                           963,
+                           1081
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "1c9f3a710b970ebfae2e1b28ceedbe8291ea62b9df2f8c57ff43b6ffa3f43fc4",
+                       "gitBlob": "561722e3e23d8240b36af8d5116cac5f2d07a1c2",
+                       "provenance": "Native Codex ImageGen built-in call exec-69ba8298-913c-42c0-be61-05f4b33930ee; generated 2026-12-06 with transparent background, referenced TLS-06 master. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TLS-06-dairy-milking-pail-imagegen.png",
+                       "generationPrompt": "Create one standalone inventory artwork master for the same empty traditional dairy milking pail shown in the reference. Preserve its compact tapered galvanized steel bucket, reinforced rim, two side lugs and simple arched carry handle; no milk. Warm hand-painted pixel-inspired cozy Sundanese farming RPG style. Compose the complete single pail as a compact readable three-quarter silhouette at small inventory-icon size, centered with generous transparent padding on a square canvas. No UI frame, tile, badge, text, animal, stool, extra objects, hands, character, ground, cast shadow, glow, background, checkerboard, collage, or cropping. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inventory icon paired only with TLS-06; exact slot pixel size and runtime binding unverified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Visual center; UI slot anchor unverified",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone milking pail inventory-icon master candidate only; not the generic shed bucket and not integrated into runtime UI.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1254,
+                               1254
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               283,
+                               97,
+                               963,
+                               1081
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one complete empty compact pail icon",
+                           "runtimeScale": "NOT_RUN",
+                           "uiSlotFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
