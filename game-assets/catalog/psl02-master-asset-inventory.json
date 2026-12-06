@@ -5173,9 +5173,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "status": "KEEP",
+      "placement": "EXISTING_OUTDOOR_RUNTIME_EFFECT",
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "src/lib/game/phaser-world.ts"
+      ],
+      "sourceSHA256": "5592c55077ff338631e8ae0522267a115544abb65e934a2a425551481f12382f",
+      "provenance": "Existing Phaser CPU dust renderer at phaser-world.ts:448-462; uses movement direction and phase to draw three fading 1-2px particles.",
+      "auditNotes": "KEEP as an existing deterministic step-dust effect; no independent static master is needed. Verified outdoor-only rendering path and direction/phase-based particle offsets. Visual/mobile QA and formal owner approval remain pending; no runtime changes made."
     },
     {
       "id": "FX-11",
