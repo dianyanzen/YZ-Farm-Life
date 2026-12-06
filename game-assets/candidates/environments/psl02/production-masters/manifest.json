@@ -3664,6 +3664,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-12",
+                       "ownerId":  "yanzen-livestock-chicken-feed-sack",
+                       "name":  "Karung pakan",
+                       "sourceFile":  "masters/LST-12-closed-chicken-feed-sack.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-closed-tan-jute-rust-red-band-sack",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             250,
+                                                             100,
+                                                             1057,
+                                                             1132
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "71499910d14a1cba97b3e60f89d48dbfe1d0ea1fea958ce8e7d1b08c1043cbe8",
+                       "gitBlob":  "b2cb509744c48d425c47d57c839a274674fe44be",
+                       "provenance":  "Native Codex ImageGen edit call exec-a149025e-2ec2-46f0-a2fb-eb8de0e9198d; generated 2026-12-06; initial open-mouth candidate rejected",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "Corrected initial open sack into one fully closed chicken-feed sack: gathered and tied top, no cavity. Coarse tan woven jute, muted rust-red stitched band, bulging filled body. Warm hand-painted 3D YZ Farm Life style, fixed 25-degree three-quarter view. One complete isolated sack on transparent RGBA with generous padding. No loose grains, label, writing or other object.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Coop feed storage; moisture-safe location and replenishment gameplay pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 chicken-feed sack master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 250,
+                                                                 100,
+                                                                 1057,
+                                                                 1132
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS: one closed tied jute sack with rust-red band; first open-mouth output rejected",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
