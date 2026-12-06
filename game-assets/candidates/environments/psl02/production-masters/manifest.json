@@ -8004,6 +8004,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "FRM-02",
+                       "ownerId": "yanzen-cucumber-stage-1-sprout",
+                       "name": "Timun tahap tunas",
+                       "sourceFile": "masters/FRM-02-cucumber-sprout-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-first-emerged-cucumber-sprout",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           417,
+                           311,
+                           1108,
+                           812
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "19b4d63a3f932a28ab04783b0a83d9eb24dc9b92ee24bf805ef1ba5a85d8c591",
+                       "gitBlob": "a08aad3b27c3e210db9969e447e9ce5a7928026b",
+                       "provenance": "Native Codex ImageGen built-in call exec-c5ce3c90-3055-42d6-9676-f345e21a4263; generated 2026-12-06. Style reference FRM-09 nursery master only. Original transparent PNG preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-09-seedling-nursery.png",
+                       "generationPrompt": "Generate exactly one young cucumber sprout at first emerged stage: short green stem, two rounded cotyledon leaves, one tiny folded first true leaf. FRM-09 is a style reference only for warm painted materials, leaf shading, restrained outlines, and cozy HD game-art finish; do not reproduce its rack, tray, soil, multiple plants, or composition. Original high-resolution stylized cozy farming RPG artwork, soft painted pixel-inspired finish, Sundanese farm palette. Isolated, upright 25-degree orthographic three-quarter view, stem base bottom center, transparent margin. Warm diffuse upper-left daylight, subtle shading, no glow. Muted cucumber greens with delicate veins. Genuine transparent background; no soil, container, fruit, flower, tendrils, support, extra plants, text, watermark, ground plane, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 cucumber crop stage 1; crop plot instance and render scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Stem base; exact runtime pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 cucumber crop stage master candidate only; legacy cucumber stage sheet retained unchanged and not replaced.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               417,
+                               311,
+                               1108,
+                               812
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one first-emerged sprout with two cotyledons and one folded true leaf",
+                           "runtimeScale": "NOT_RUN",
+                           "cropStageContinuity": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
