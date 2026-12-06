@@ -10,6 +10,15 @@ The new art direction remains a design target. Validate character-to-world propo
 
 Visual motifs include shallow irrigation channels, cucumber trellises, wet and dry paddy plots, compact kampung lanes, modest rooftops, fruit crates, food stalls and urban building silhouettes. Never duplicate Harvest Moon's proprietary characters, map layouts, sprites or UI.
 
+## Golden environment reference and clean gameplay HUD (6 December 2026)
+
+The owner selected the latest illustrated HD farm concept for environmental quality: coherent adult-chibi proportions, Sundanese buildings, organic paths and terrain, dense planting around boundaries, legible activity spaces, coherent ground shadows and functional water infrastructure. Reconstruct this composition from individual assets. The concept's illustrated UI is explicitly excluded from the reference approval. Use the Legacy gameplay layout as the cleanliness baseline, not its pixel resolution or D-pad.
+
+- Do not display a minimap, permanent map overlay, floating Yanzen name/portrait/status card or floating top Menu control in normal gameplay. Keep the world view unobstructed.
+- Use a compact dedicated status strip outside the playfield for essential day/time/weather, money and save feedback where applicable. Keep tools, actions, inventory and menu access in the responsive lower control area; provide equivalent keyboard access on desktop. Do not reintroduce a top floating panel to fit extra features.
+- Preserve the mobile joystick, touch actions and adaptive portrait/landscape layout. Avoid forced orientation and preserve the established camera/navigation contract. Dialogue, contextual feedback and intentionally opened screens remain accessible. Hiding persistent HUD elements does not authorize deleting geographic data, existing menus, portraits, mechanics or saves.
+- Compare Legacy and HD at the actual device size; require zero persistent prohibited overlays, unclipped controls, a usable menu, and unobstructed world rendering. Verify both orientations and desktop. Record screenshot evidence separately from owner visual approval. This policy governs future Tester and Official candidates; documentation alone does not change deployed UI.
+
 ## Individual asset ownership
 
 The 24 November 2026 rule requires a distinct file for every entity, animation frame, NPC expression, tile, furniture item, building and effect. No spritesheets, atlases, combined-source cutting/cropping, shared files across entities or instances, or runtime atlas packing for new production. Preserve legacy assets until migration, QA and rollback are complete. Keep Yanzen's body scale and foot anchor consistent across animations. See [Atomic Assets & Yanzen Scale Standard](./ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md) and [yz-farm-atomic-assets](../../.agents/skills/yz-farm-atomic-assets/SKILL.md).
