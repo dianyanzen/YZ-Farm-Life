@@ -2485,6 +2485,27 @@
     "qa": "Existing isolated candidate and source hash verified; exact PSL-04 scale, placement, bank stability, route clearance and owner review pending.",
     "auditNotes": "existing river boulder; exact bank position and route clearance pending No runtime integration or deployment.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 331,
+    "assetId": "WAT-06",
+    "name": "Batu kecil bantaran",
+    "location": "PSL-04 Bantaran Sungai; positions and quantities pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-06-small-river-stone.png",
+        "src/lib/game/pasirluyu-areas.ts",
+        "docs/game-dev/world-geography/WORLD_ATLAS_V3_2_HYDROLOGY_REVIEW.md"
+    ],
+    "referenceSHA256": "8fd1decf3448059c1acb22bcd641c2cd65ff1be173c2c523c7d539af3d96cb69",
+    "referenceGitBlob": "ca0dd4990f0fe60069328b634be4f526f50630e5",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-06-small-river-stone.png",
+    "candidateSHA256": "8fd1decf3448059c1acb22bcd641c2cd65ff1be173c2c523c7d539af3d96cb69",
+    "gitBlob": "ca0dd4990f0fe60069328b634be4f526f50630e5",
+    "provenance": "Existing ImageGen WAT-06 master; no new image generated.",
+    "qa": "Existing isolated candidate and source hash verified; exact PSL-04 scale, placement, bank stability, route clearance and owner review pending.",
+    "auditNotes": "existing small river stone; cluster count and safe route clearance pending No runtime integration or deployment.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
