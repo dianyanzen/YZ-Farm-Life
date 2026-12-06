@@ -12219,6 +12219,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INT-248",
+                       "workOrderNumber": 248,
+                       "ownerId": "yanzen-shed-rope-coil",
+                       "name": "Gulungan tali gudang Yanzen",
+                       "sourceFile": "masters/INT-248-shed-rope-coil-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "natural-hemp-oval-coil-with-tied-loose-end",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           202,
+                           98,
+                           1334,
+                           927
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "8946154687d291c347fc71652063a5e03c2bcfb31d9c496e878a24c57e858e0d",
+                       "gitBlob": "0b524dccb54ff527f981dac6f74cd8a30b268d0f",
+                       "provenance": "Native Codex ImageGen call exec-d5221c5f-903d-4f78-a45a-4f01c65007d1; generated 2026-12-07; copied byte-for-byte; no post-processing.",
+                       "generationPrompt": "One natural tan hemp/jute rope coil for Yanzen shed; 5-6 clear loops and one short tied loose end, visible twisted fibers, no spool or tools; 25-degree three-quarter view; painterly 2.5D cozy farming RPG; isolated transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Yanzen shed interior storage area",
+                           "scale": "NOT_PROPOSED",
+                           "runtimeScale": "NOT_VALIDATED",
+                           "reason": "No exact rope-coil runtime asset or anchor found; interior shelf location, scale, and depth remain to be specified."
+                       },
+                       "consumer": "Yanzen shed rope coil HD candidate only; distinct from crate rope handles and crop-tie asset; not integrated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               202,
+                               98,
+                               1334,
+                               927
+                           ],
+                           "boundaryCheck": "PASS: complete rope silhouette has transparent margin",
+                           "visualReview": "PASS: one compact coiled rope with single tied end, no spool or extra object",
+                           "atomicity": "PASS: one independent rope-coil master",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

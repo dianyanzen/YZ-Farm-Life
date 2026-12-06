@@ -819,6 +819,25 @@
     "qa": "1312x1199 RGBA; alpha [0, 255]; alpha-32 bounds [202, 46, 1085, 1173]; single lidded jar visually reviewed.",
     "auditNotes": "Existing runtime is a 10x13 icon. DEC-07 is a separate yanzen-decor-gentong owner and ornate carved variant, not reused. New shed owner candidate remains isolated; placement and scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 248,
+    "assetId": "INT-248",
+    "name": "Gulungan tali",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+      "game-assets/catalog/yanzen-interior-v7.json",
+      "public/game/assets/locations/yanzen/v7"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-248-shed-rope-coil-imagegen.png",
+    "candidateSHA256": "8946154687d291c347fc71652063a5e03c2bcfb31d9c496e878a24c57e858e0d",
+    "gitBlob": "0b524dccb54ff527f981dac6f74cd8a30b268d0f",
+    "provenance": "Native Codex ImageGen call exec-d5221c5f-903d-4f78-a45a-4f01c65007d1; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [202, 98, 1334, 927]; one rope coil reviewed.",
+    "auditNotes": "No dedicated rope-coil HD master or runtime prop found. SHD-10 crate rope handles and future crop ties are separate owners/functions. Candidate placement and scale remain pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
