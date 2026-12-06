@@ -2656,6 +2656,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WRG-12",
+                       "ownerId":  "inggit-warung-coffee-glass",
+                       "name":  "Gelas kopi",
+                       "sourceFile":  "masters/WRG-12-tumbler-kopi-tubruk.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-clear-thick-bottom-tumbler-black-kopi-tubruk",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             407,
+                                                             82,
+                                                             1103,
+                                                             957
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "45dbf470e2f7755c2652c116d294cf9e6af2fae1a2ed0d078183fbecb42e960c",
+                       "gitBlob":  "878d1fdd9990036d395a6187d598819e3d3c1da8",
+                       "provenance":  "Native Codex ImageGen call exec-bfde54fb-ff1e-46bf-a8f3-bb16911c86ab; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate WRG-12: single small clear glass of Indonesian black coffee for Inggit rural Sundanese warung in PSL-02, YZ Farm Life. Warm hand-painted 3D chibi world prop, fixed 25-degree orthographic three-quarter view. Simple thick-bottomed clear tumbler filled with dark kopi tubruk, subtle surface and few tiny grounds settled at bottom, no saucer or spoon. No steam cloud, second glass, table, hand, food, text, logo, watermark, collage or background. Complete glass centered with padding on true transparent RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Inggit warung drink serving; table and gameplay placement unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 coffee tumbler master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 407,
+                                                                 82,
+                                                                 1103,
+                                                                 957
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one clear glass of dark black coffee with settled grounds",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
