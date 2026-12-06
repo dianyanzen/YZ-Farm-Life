@@ -1376,6 +1376,96 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-305",
+      "workOrderNumber": 305,
+      "ownerId": "psl03-gang-public-lighting",
+      "objectId": "psl03-gang-streetlight-01",
+      "name": "Lampu jalan gang ? tiang kayu dan lentera Sundanese",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-305-gang-street-lamp-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one carved teak lamp post with stone footing, woven trim, curved arm and enclosed warm lantern",
+      "canvasSize": [
+        1024,
+        1536
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        234,
+        100,
+        782,
+        1456
+      ],
+      "sourceSHA256": "136d9790b951a176800c8d82d038a2ed1c98b23bf7c7045c8ebe8cbec00e0b29",
+      "gitBlob": "edaf8b22721b38184c538045db456de8d229e3bd",
+      "provenance": "Native Codex ImageGen call exec-e0116eed-5c46-40c8-a4ca-f41d80324efd; generated 2026-12-07; new PSL-03 master. PSL-02 INF-15 was a style reference only.",
+      "generationPrompt": "One original standalone PSL-03 alley streetlamp: narrow dark teak post on low stone footing, modest carved crossarm, one enclosed warm lantern; premium cozy chibi farming RPG painterly 3D, 25-degree elevated 3/4 view, transparent background; no glow halo or beam (lighting effects separate), no scene or extra props.",
+      "consumer": "PSL-03 Gang Pasirluyu public-lighting candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public alley lighting, object instance 01",
+        "function": "Streetlight fixture; image does not implement time-of-day switching or an illumination effect.",
+        "intendedLocation": "Clear roadside margin in Gang Pasirluyu, outside player route; exact coordinates and spacing pending.",
+        "candidateFootprintReferenceTiles": [
+          1,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": null,
+        "scale": "Not calibrated against the 58px character reference or legacy 20px tile grid.",
+        "perspective": "Three-quarter orthographic intended for 25-degree camera; fit pending.",
+        "anchor": "Bottom center of stone footing; alpha-derived normalized anchor pending.",
+        "collisionInteraction": "No collision, light trigger, or time-of-day behavior authored.",
+        "lighting": "Warm appearance is confined to lantern glass; light halo/beam is not part of this master.",
+        "zDepth": "Street fixture depth pass and canopy overlap unverified.",
+        "source": "Work-order item 305, alley light function; exact placement map absent."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 roadside margin; exact lamp coordinates/spacing pending",
+        "displaySizeWorldPx": null,
+        "depth": "PUBLIC_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Lamp spacing, road clearance, night/day lighting behavior, display height and effects require separate QA."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/INF-15-road-lamp-post.png",
+          "sourceSHA256": "0771d9ad131c477e72f2c27ad6bb7ed8eaf8043f6da9719c9138f01a2421056d",
+          "gitBlob": "0d2f3661b7bb1d307d3f2a71e6e0854ccd24f50c",
+          "status": "PSL-02 road-lamp owner; style reference only, not shared."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-11-garden-lamp-post.png",
+          "status": "Yanzen garden decoration, distinct use/owner."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No separate PSL-03 streetlight placement or runtime asset found."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          234,
+          100,
+          782,
+          1456
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneLampPost": "PASS by visual inspection",
+        "externalGlowAbsent": "PASS: transparent sample points outside fixture are alpha 0",
+        "runtimeScale": "NOT_RUN",
+        "lightingBehavior": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

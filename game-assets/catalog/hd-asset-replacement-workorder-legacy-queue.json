@@ -1967,6 +1967,27 @@
     "qa": "1774x887 RGBA; alpha bounds threshold 8 [260,9,1462,871]; corners transparent; one bench only; placement and seat scale not tested.",
     "auditNotes": "No PSL-03 public bench master found. MKT-279 is a distinct PSL-01 market asset; DEC-10/HOM-10 are Yanzen-owned. New bench is an independent public-alley candidate. Exact coordinates, player clearance, collision and seating interaction remain pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 305,
+    "assetId": "TER-305",
+    "name": "Lampu jalan gang",
+    "location": "PSL-03 Gang Pasirluyu / clear roadside margin, exact coordinates pending",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-15-road-lamp-post.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/DEC-11-garden-lamp-post.png",
+      "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "0771d9ad131c477e72f2c27ad6bb7ed8eaf8043f6da9719c9138f01a2421056d",
+    "referenceGitBlob": "0d2f3661b7bb1d307d3f2a71e6e0854ccd24f50c",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-305-gang-street-lamp-imagegen.png",
+    "candidateSHA256": "136d9790b951a176800c8d82d038a2ed1c98b23bf7c7045c8ebe8cbec00e0b29",
+    "gitBlob": "edaf8b22721b38184c538045db456de8d229e3bd",
+    "provenance": "Native Codex ImageGen call exec-e0116eed-5c46-40c8-a4ca-f41d80324efd; generated 2026-12-07; distinct PSL-03 lamp, PSL-02 INF-15 style reference only.",
+    "qa": "1024x1536 RGBA; alpha bounds threshold 8 [234,100,782,1456]; transparent corners/background; one post; no halo outside object; scale and lighting behavior not tested.",
+    "auditNotes": "No PSL-03 streetlamp master found. Existing INF-15 is PSL-02-owned and DEC-11 is a garden lamp; neither shared. Candidate is one public alley lamp post only. Exact placement, spacing, 58px character scale, collision and dynamic lighting are unverified.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
