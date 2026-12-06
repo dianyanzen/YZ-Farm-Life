@@ -7890,6 +7890,61 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "SHD-04-OPEN",
+                       "ownerId": "yanzen-shed-door-open-state",
+                       "name": "Pintu gudang terbuka",
+                       "sourceFile": "masters/SHD-04-open-bamboo-shed-door-imagegen.png",
+                       "candidateFile": "derived/SHD-04-open-bamboo-shed-door-alpha-clean-v1.png",
+                       "candidateSHA256": "aee3b2a805265224d109f5f9d7a50427f4377ef1b8d924618062ffa85503d66c",
+                       "candidateGitBlob": "6053ad5f3fd7a5851175240cd639a0b54e3eae89",
+                       "runtimeFile": null,
+                       "variant": "open",
+                       "state": "open",
+                       "canvasSize": [
+                           1086,
+                           1448
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "dca34c58ac672ed6f9a6a022d9683db245ec324ffd618fd6f72e2bdfc184af94",
+                       "sourceGitBlob": "52e4ce9ba66f34aa9d476d735d5ac9ecf266f69b",
+                       "provenance": "Native Codex ImageGen call exec-ba28e576-0eb7-4e02-859e-05052e7b271d; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; original unchanged.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-05-closed-bamboo-shed-door.png",
+                       "generationPrompt": "Separate open state of the same single bamboo-plank shed door leaf, dark timber rails and simple hinges; swung open toward viewer, visible oblique angle, 25-degree orthographic view, true transparent RGBA, no wall or scene.",
+                       "consumer": "One open-state door master for the shed, paired with existing SHD-05 closed-state door. Doorway alignment and opening angle not validated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Center opening of SHD-02 shed facade",
+                           "state": "open",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "NOT_VALIDATED",
+                           "zDepth": null
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1086,
+                               1448
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               256,
+                               22,
+                               775,
+                               1431
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup",
+                           "visualReview": "PASS as separate angled open shed-door candidate on green preview",
+                           "pairedStateReference": "SHD-05 closed door visually consistent in materials",
+                           "facadeFit": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

@@ -7,14 +7,14 @@
   "status": "PLANNING_INVENTORY_NOT_ADMITTED",
   "count": 209,
   "methodCounts": {
-    "EX": 26,
+    "EX": 25,
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 95,
-    "IG+PY": 29,
+    "IG+PY": 30,
     "PY": 49
   },
-  "imagegenCount": 129,
+  "imagegenCount": 130,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -2749,10 +2749,35 @@
       "name": "Pintu gudang terbuka",
       "category": "Tool shed",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_OPEN_DOOR_STATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-04-open-bamboo-shed-door-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/SHD-04-open-bamboo-shed-door-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "dca34c58ac672ed6f9a6a022d9683db245ec324ffd618fd6f72e2bdfc184af94",
+      "candidateSHA256": "aee3b2a805265224d109f5f9d7a50427f4377ef1b8d924618062ffa85503d66c",
+      "provenance": "Native Codex ImageGen call exec-ba28e576-0eb7-4e02-859e-05052e7b271d; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; original unchanged.",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1086,
+          1448
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          256,
+          22,
+          775,
+          1431
+        ],
+        "visualReview": "PASS as angled open shed-door state",
+        "facadeFit": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "SHD-05",
