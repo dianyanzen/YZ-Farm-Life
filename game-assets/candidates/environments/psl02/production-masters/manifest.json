@@ -5064,6 +5064,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-06",
+                       "ownerId":  "yanzen-decor-cement-planter",
+                       "name":  "Pot semen",
+                       "sourceFile":  "masters/DEC-06-empty-cement-planter.png",
+                       "runtimeFile":  null,
+                       "variant":  "empty-rounded-handmade-gray-cement-planter",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             261,
+                                                             233,
+                                                             1022,
+                                                             1035
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "46264475344387e67179c7ce3cfbcbe2ca9cea3b0dccfd6bfc68ab29279af9f9",
+                       "gitBlob":  "bd1ba958da61ad684e4c028a179361f705d0439a",
+                       "provenance":  "Native Codex ImageGen call exec-986b67d5-b3c9-429d-adf0-32937549b990; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/DEC-05-empty-terracotta-pot.png",
+                       "generationPrompt":  "One empty handmade gray cement planter with rounded square-to-oval form, aggregate speckles, thick rim and dark visible interior, isolated transparent cutout, painterly YFL 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Generic village garden prop; distinguishable from clay HOM-13 and DEC-05; placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 empty cement planter HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 261,
+                                                                 233,
+                                                                 1022,
+                                                                 1035
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one empty cement planter with visible opening and clean margins",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
