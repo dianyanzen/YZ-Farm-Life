@@ -4224,6 +4224,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-10",
+                       "ownerId":  "yanzen-vegetation-shade-tree",
+                       "name":  "Pohon peneduh",
+                       "sourceFile":  "masters/VEG-10-village-shade-tree.png",
+                       "runtimeFile":  null,
+                       "variant":  "mature-broad-canopy-village-shade-tree",
+                       "canvasSize":  [
+                                          1209,
+                                          1301
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             81,
+                                                             91,
+                                                             1148,
+                                                             1208
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "b7abc9bce5878fcc8812c07e15374be53cd1392367bb0b8500c7b0bc8e61c831",
+                       "gitBlob":  "01dcd09218903d2175b35fc7d88ff8a12189ac21",
+                       "provenance":  "Native Codex ImageGen call exec-35cbba11-ce50-482d-8889-92c41452173c; generated 2026-12-06; framing edit from call exec-d0f96c51-b2c5-4616-a98a-f1e2e88b4113",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "Single mature tropical village shade tree with broad layered rounded canopy, sturdy branching trunk and graceful exposed roots, no fruit or flowers, complete isolated transparent cutout with safe margin, warm painterly Sundanese storybook 2.5D art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu public shade area; canopy clearance and tile footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 village shade tree HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 81,
+                                                                 91,
+                                                                 1148,
+                                                                 1208
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one complete broad-canopy shade tree with clear margins",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
