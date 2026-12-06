@@ -11625,6 +11625,65 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-229",
+                     "workOrderNumber": 229,
+                     "ownerId": "yanzen-home-interior-farm-journal",
+                     "name": "Buku jurnal pertanian Yanzen",
+                     "sourceFile": "masters/INT-229-home-farm-journal-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-closed-indigo-clothbound-field-journal-gold-motif-leather-tie",
+                     "canvasSize": [
+                       1536,
+                       1024
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       407,
+                       202,
+                       1120,
+                       842
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "b9e7fba7569566d5207f9ba97053a945976bc6e3d992c1610ebd1d7bdcff4767",
+                     "gitBlob": "855bcc7d8a9c9e2f1fdd0edb10ba66a070653d32",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/home-farm-journal.png",
+                     "existingRuntimeSHA256": "1de0927b346f493a53ddde3313e24b02b1dcdd7caa5db69dd513477385666a4c",
+                     "provenance": "Native Codex ImageGen call exec-e2b17adc-58ea-4ae0-87d2-b72673b9d270; generated 2026-12-06; no independent HD agricultural journal master found",
+                     "styleReference": "game-assets/masters/locations/yanzen/v2/home-table.png",
+                     "generationPrompt": "Create one standalone HD candidate master for YZ Farm Life item 229: a closed agricultural journal for Yanzen home. Warm cozy pixel-textured 2.5D finish matching YFL teak art. One compact cloth-bound field journal with deep indigo cover, subtle muted-gold Sundanese batik corner motif, cream page block visible, simple leather tie. Fixed 25-degree orthographic three-quarter top-down view. Transparent background. No readable writing, labels, pen, second object, table, room, scene, watermark.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home interior at existing homeJournal anchor",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Existing runtime footprint 20x10 world pixels; physical size and tabletop placement need visual review."
+                     },
+                     "consumer": "Yanzen home agricultural journal HD candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         407,
+                         202,
+                         1120,
+                         842
+                       ],
+                       "boundaryCheck": "PASS: book silhouette clears canvas edges",
+                       "visualReview": "PASS: one closed indigo cloth field journal with gold accents on neutral green",
+                       "atomicity": "PASS: one book only, no legible text or accessories",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

@@ -423,6 +423,26 @@
       "provenance": "Native Codex ImageGen call exec-170e7e8a-1e9b-418e-9316-4f1b4db3658f; generated 2026-12-06; existing icon used as silhouette cue",
       "qa": "1536x1024 RGBA; alpha-32 bounds [97,169,1435,837]; one framed generic foothill landscape visually reviewed on neutral background.",
       "auditNotes": "Existing runtime contains a 22x19 icon only, no HD painting master. New candidate avoids unverified local landmarks and remains isolated pending scale and owner approval."
+    },
+    {
+      "workOrderNumber": 229,
+      "assetId": "INT-229",
+      "name": "Buku jurnal pertanian Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/home-farm-journal.png",
+      "existingRuntimeSHA256": "1de0927b346f493a53ddde3313e24b02b1dcdd7caa5db69dd513477385666a4c",
+      "existingRuntimeCanvasSize": [
+        20,
+        10
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-229-home-farm-journal-imagegen.png",
+      "candidateSHA256": "b9e7fba7569566d5207f9ba97053a945976bc6e3d992c1610ebd1d7bdcff4767",
+      "provenance": "Native Codex ImageGen call exec-e2b17adc-58ea-4ae0-87d2-b72673b9d270; generated 2026-12-06; no independent HD journal master found",
+      "qa": "1536x1024 RGBA; alpha-32 bounds [407,202,1120,842]; one closed cloth journal; visual review PASS on neutral background.",
+      "auditNotes": "Existing 20x10 runtime icon remains unchanged. No readable text was invented. Candidate awaits scale and owner review."
     }
   ]
 }
