@@ -8240,6 +8240,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "FRM-06",
+                       "ownerId": "yanzen-harvested-cucumber-produce",
+                       "name": "Timun hasil panen",
+                       "sourceFile": "masters/FRM-06-harvested-cucumber-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-detached-ripe-cucumber",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           271,
+                           78,
+                           1267,
+                           961
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "f558b9b63a9a3ba46dc7b630d27c525ef4fd139258bdeef116151802cfb51531",
+                       "gitBlob": "d7ee5aa0b19ba2cc713093fc06015554e8afe6a7",
+                       "provenance": "Native Codex ImageGen built-in call exec-e37aab2b-e4eb-4702-9c36-77a5a9275e61; generated 2026-12-06 with transparent background. FRM-05 used for color/style reference. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-05-cucumber-harvest-ready-imagegen.png",
+                       "generationPrompt": "One detached mature Indonesian cucumber, clearly a slim nearly-straight cylindrical fruit with gently tapered rounded ends, dark fresh green skin, small pale bumps and subtle lengthwise variation, short cut stem. Avoid broad squat bulbous curved zucchini/squash proportions. Original HD stylized cozy RPG art and green palette coherent with FRM-05; no plant copied. Whole isolated fruit at slight three-quarter angle, transparent margin, warm soft daylight, restrained highlights. Genuine transparent background, no glow/shadow, no leaves, vine, plant, soil, basket, plate, hand, second vegetable, text, watermark, frame, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Harvested cucumber produce item; exact item icon/world consumer and scale not validated",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Not applicable until consumer is assigned",
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 harvested cucumber master candidate; legacy cucumber assets retained unchanged.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               271,
+                               78,
+                               1267,
+                               961
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one detached cucumber with a slim cucumber silhouette",
+                           "runtimeScale": "NOT_RUN",
+                           "consumerFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
