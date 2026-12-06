@@ -48,3 +48,37 @@ node scripts/deploy/package-psl02-world-v2.mjs "<verified previous release>" "<n
 ```
 
 Only after native package PASS, verify the new exact package inventory, anonymous remote smoke and visual review in the existing Tester project using deployment policy and rollback. The old remote-smoke script is pinned to a historical deployment and must not be used as proof for the new build. No new Vercel project, alias, auth, database or production deployment.
+
+
+## Extended QA and corrective checkpoint — 6 December 2026
+
+Tested integration head `d63a5e3768d3cb6e3270f353bcffd6e1516a6d22`; corrective source/test head `5d920b064a8af0e438e8c092860de7b5501ca180`. Results below are connector-isolate execution and independently decoded Git bytes, not native browser or release certification.
+
+### Exact PNG evidence
+
+Fetched all ten PNGs as base64 from GitHub, decoded the actual bytes, independently recomputed Git blob SHA-1 against the loader manifest, parsed chunk CRCs, inflated IDAT, verified zlib Adler-32, reversed PNG scanline filters, and measured RGBA alpha. All ten PASS: pinned bytes/hash, non-interlaced static RGBA8, no alpha 1–15, transparent background, one eight-connected visible component (alpha >=16). No animated PNG chunks, trailing bytes or duplicate blob IDs. These checks establish technical file integrity, not artistic fidelity or absence of unrelated objects.
+
+| File | Dimensions | Visible bounds (exclusive right/bottom) | Visible pixels |
+|---|---|---|---:|
+| nursery-01.png | 1536x1024 | 187,112,1351,947 | 569522 |
+| faucet-01.png | 1159x1358 | 206,124,916,1261 | 283016 |
+| tank-stand-01.png | 1254x1254 | 71,118,1186,1185 | 684677 |
+| water-tank-01.png | 1150x1368 | 155,112,977,1285 | 826612 |
+| compost-01.png | 1254x1254 | 60,45,1191,1236 | 987503 |
+| banana-01.png | 1312x1199 | 37,12,1275,1183 | 596114 |
+| tree-01.png | 1312x1199 | 75,25,1241,1182 | 666628 |
+| tree-02.png | 1312x1199 | 30,15,1254,1143 | 613003 |
+| tree-03.png | 1312x1199 | 90,22,1221,1179 | 625638 |
+| tree-04.png | 1224x1285 | 76,9,1195,1262 | 603475 |
+
+### Corrected projection defect
+
+The original tank vessel's projected visible bounding box overlapped 95.5% of the faucet bounding box despite clear collision footprints. This is a conservative rectangle test, not a pixel-level occlusion measurement. Move the tank from (10,13) to (10,14), approach from (9,13) to (9,14), and extend the schematic pipe; retain both independent asset files, footprint, faucet, road geometry and existing mechanics. Corrected overlap is zero, with approximately 1.82 world-pixel vertical clearance. Add real decoded alpha-bounds regression assertion to the native package browser smoke and strengthen the failed import check. Tree crown box overlaps remain intentional candidates for visual review; do not classify all overlapping crowns as defects.
+
+### Retest results
+
+69 core checks PASS; 19 clear footprints, no overlaps, 48 reachable plots, 13 reachable targets, 814 reachable tiles. Exhaustively run route/move from spawn to each of 814 walkable tiles: 25,512 valid moves on corrected head (25,513 on initial head). All 12 object approach targets are cardinally adjacent; the 13th is an east access marker. All 48 farm tiles pass hoe/plant/water/growth/harvest. Four footpaths pass 79 segment-tile checks. Executed actual full lab JavaScript against mocked DOM/Canvas and deterministic ticks on corrected layout: desktop and portrait camera dimensions, pointer navigation, keyboard, Escape, multitouch cancellation, faucet toggle, hoe/plant and reset all PASS. Package transformation and syntax PASS. Static isolation checks: standalone CSP connect-src none; packaged CSP self, credentials omit, redirects error; no storage/Supabase/WebSocket usage in lab script. Actual network traffic and real browser assertions remain NOT RUN.
+
+### Remaining gate
+
+Native Git checkout failed with DNS resolution for github.com in container. Real browser visual, actual tank deck contact, crop/vegetation depth, touch hit region of tall art versus tile footprint, payload and memory profiling, complete native package output/digest, remote anonymous HTTP smoke and visual approval remain unverified. Vercel Tester deployment metadata returned READY for deployment `dpl_J6R9rpU2hF3bv3wn7x8zM4eWdEfQ`; no linked Git SHA was supplied, so it cannot certify this PR. No merge, deployment or database change. Keep PR #22 draft until required native/visual gates pass.
