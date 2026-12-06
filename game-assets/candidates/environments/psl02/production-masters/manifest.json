@@ -8299,6 +8299,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "FRM-07",
+                       "ownerId": "yanzen-cucumber-single-bamboo-stake",
+                       "name": "Ajir bambu",
+                       "sourceFile": "masters/FRM-07-single-bamboo-plant-stake-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-straight-tapered-bamboo-stake-with-fiber-tie",
+                       "canvasSize": [
+                           1024,
+                           1536
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           460,
+                           21,
+                           571,
+                           1516
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "be73ffdb3fe6c2c8ad44d477dbdcc3adf37c993516af389874b88dd7e8bec688",
+                       "gitBlob": "375c033c628ed24e84f02b88fcdef95f899e1e84",
+                       "provenance": "Native Codex ImageGen built-in call exec-7f419487-6b44-4f24-bb91-a5b1693ee53f; generated 2026-12-06 with transparent background. FRM-08 used for bamboo material/style reference only. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-08-bamboo-climbing-trellis.png",
+                       "generationPrompt": "One standalone straight bamboo plant stake (ajir): single long slim golden-brown bamboo culm, clean tapered pointed lower end for insertion into soil, visible upper cut end, natural nodes, slight age variation, one short simple natural-fiber tie near upper section. Original stylized high-resolution cozy Sundanese farming RPG artwork, softly painted pixel-inspired finish, coherent with FRM-08 bamboo material only. Upright, slight 25-degree orthographic three-quarter view, full length visible, bottom point centered as ground anchor, transparent margin. Warm diffuse daylight, no glow or cast shadow. Genuine transparent background; no tripod, crossbar, trellis, leaves, crops, soil, pot, second pole, text, watermark, frame, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Single bamboo stake for PSL-02 cucumber plot; exact plot placement and scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Lower pointed tip; exact runtime pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone PSL-02 farming stake master candidate; existing runtime ajir-bambu-01 is a separate multi-pole tripod support and remains unchanged. No runtime substitution performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1024,
+                               1536
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               460,
+                               21,
+                               571,
+                               1516
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as a single isolated bamboo stake",
+                           "runtimeScale": "NOT_RUN",
+                           "consumerFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

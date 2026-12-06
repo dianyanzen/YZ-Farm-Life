@@ -3174,10 +3174,15 @@
       "name": "Ajir bambu",
       "category": "Farming",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-07-single-bamboo-plant-stake-imagegen.png"
+      ],
+      "sourceSHA256": "be73ffdb3fe6c2c8ad44d477dbdcc3adf37c993516af389874b88dd7e8bec688",
+      "provenance": "Native Codex ImageGen call exec-7f419487-6b44-4f24-bb91-a5b1693ee53f"
     },
     {
       "id": "FRM-08",
