@@ -5120,6 +5120,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-07",
+                       "ownerId":  "yanzen-decor-gentong",
+                       "name":  "Gentong tradisional",
+                       "sourceFile":  "masters/DEC-07-traditional-gentong.png",
+                       "runtimeFile":  null,
+                       "variant":  "lidded-traditional-terracotta-gentong-with-carved-band",
+                       "canvasSize":  [
+                                          1289,
+                                          1221
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             181,
+                                                             60,
+                                                             1092,
+                                                             1173
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "6d703846fd48dd648c53abdc90d17022e690f26940614a1a163d3060b09a6ac4",
+                       "gitBlob":  "934555dede84ac13464bec769468a7c6fb0e785d",
+                       "provenance":  "Native Codex ImageGen call exec-c3d5026e-0c70-43a2-b923-03af266040bc; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/DEC-05-empty-terracotta-pot.png",
+                       "generationPrompt":  "One lidded traditional Sundanese terracotta gentong water jar with round belly, narrow neck, flared lip and restrained carved band motif, isolated transparent cutout, warm painterly 2.5D game prop.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Village household water storage; location and scale pending, not connected to irrigation system",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 traditional gentong HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 181,
+                                                                 60,
+                                                                 1092,
+                                                                 1173
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one lidded traditional clay storage jar distinct from planter",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
