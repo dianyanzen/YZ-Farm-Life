@@ -4795,17 +4795,23 @@
         "auditNotes": "Single assembled Sundanese-inspired garden lamp post with integral base, pole, lantern, and roof; no detached parts. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Lighting behavior, collision, height, and placement remain pending."
       },
     {
-      "id": "DEC-12",
-      "name": "Papan informasi warga",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-12",
+        "name": "Papan informasi warga",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-12-community-notice-board.png"
+        ],
+        "sourceSHA256": "872ce1606f78c8293e87c07a5fc34545659429128a58cc2f9a8443d23a8a3112",
+        "provenance": "Native Codex ImageGen call exec-0f478b85-0adf-4986-af68-7bf78e678fa3; generated 2026-12-06",
+        "auditNotes": "One assembled community notice board with blank writable/display surface; no paper or text baked in. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Attachment and placement validation pending."
+      },
     {
       "id": "DEC-13",
       "name": "Bebatuan pijakan",
