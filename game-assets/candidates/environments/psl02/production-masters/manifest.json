@@ -4448,6 +4448,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-15",
+                       "ownerId":  "yanzen-vegetation-taro",
+                       "name":  "Tanaman talas",
+                       "sourceFile":  "masters/VEG-15-taro-plant.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-taro-clump-with-large-shield-shaped-leaves",
+                       "canvasSize":  [
+                                          1143,
+                                          1376
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             194,
+                                                             194,
+                                                             952,
+                                                             1111
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "231226abf2be15a298a4c5c34813ff19178398bb26e9cbb5aee10ed12b4cfbab",
+                       "gitBlob":  "7b3c08416ae2c9597cb08773ba74035a74c88863",
+                       "provenance":  "Native Codex ImageGen call exec-e3e75bf6-78be-47a5-b80f-a4b109b6cf0a; generated 2026-12-06; framing edit from call exec-a46f7b9e-72ff-48b0-b050-4ef41c81e306",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "One Indonesian taro clump with several large heart-shaped shield leaves, upright stems and a few young leaves at base, full plant isolated on transparent RGBA, warm painterly Sundanese tropical 2.5D game asset.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu garden or water-edge planting; habitat and tile footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 taro plant HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 194,
+                                                                 194,
+                                                                 952,
+                                                                 1111
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one complete taro clump with intact leaves and ample transparent margin",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
