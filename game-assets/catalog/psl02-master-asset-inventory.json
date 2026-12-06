@@ -3678,10 +3678,16 @@
       "name": "Kain gantung",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-09-indigo-batik-warung-hanging-cloth-imagegen.png"
+      ],
+      "sourceSHA256": "cd4db3f8676121e9f35bb0c1f5f7b1b9bb724ec74215cfc4b8304cc840aa85d3",
+      "provenance": "Native Codex ImageGen call exec-d639d5d6-f3c2-4798-b7fd-185ddc500f97",
+      "auditNotes": "No dedicated warung hanging cloth or curtain found; HOM-14 drying rack is an unrelated home utility."
     },
     {
       "id": "WRG-10",

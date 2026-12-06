@@ -9833,6 +9833,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-09",
+                       "ownerId": "inggit-warung-hanging-batik-cloth",
+                       "name": "Kain gantung batik warung Inggit",
+                       "sourceFile": "masters/WRG-09-indigo-batik-warung-hanging-cloth-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-indigo-batik-decorative-cloth-panel-on-bamboo-rod",
+                       "canvasSize": [
+                           1024,
+                           1536
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           156,
+                           99,
+                           865,
+                           1405
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "cd4db3f8676121e9f35bb0c1f5f7b1b9bb724ec74215cfc4b8304cc840aa85d3",
+                       "gitBlob": "23e2041d0439711bbc88aaf45b117ce564dc30b3",
+                       "provenance": "Native Codex ImageGen built-in call exec-d639d5d6-f3c2-4798-b7fd-185ddc500f97; generated 2026-12-06 with transparent background, referenced WRG-02 for visual style only. Targeted search found no warung fabric/curtain master; HOM-14 drying rack is not a decorative hanging panel. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-02-warung-open-front-facade-imagegen.png",
+                       "generationPrompt": "Create one standalone decorative hanging fabric panel for Inggit's Sundanese warung, matching the warm hand-painted pixel-inspired YFL style and 25-degree orthographic view of the reference. A single rectangular deep-indigo cotton cloth draped from a short horizontal bamboo rod with two simple loops; subtle tasteful cream-and-rust Sundanese batik parang-inspired border and small geometric accents, not dense enough to obscure the fabric. The cloth hangs vertically with a few natural folds and weighted lower edge. One fabric panel only, no mannequin, no character, clothing outfit, sign text, roof, wall, other props, background, cast shadow or glow. Complete silhouette centered with transparent padding, genuine transparent background, no checkerboard, collage, frame or watermark.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Decorative cloth panel for Inggit warung; exact wall/roof location and safe clearance unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Upper bamboo-rod mounting points; not calibrated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone decorative warung cloth master candidate; not a clothing/NPC item and not integrated into runtime.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1024,
+                               1536
+                           ],
+                           "mode": "RGBA",
+                           "visibleAlphaBoundsThreshold32": [
+                               156,
+                               99,
+                               865,
+                               1405
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one indigo fabric panel with Sundanese-inspired motif; mounting fit pending",
+                           "runtimeScale": "NOT_RUN",
+                           "mountFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
