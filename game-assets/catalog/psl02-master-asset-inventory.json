@@ -4529,15 +4529,21 @@
         "auditNotes": "No existing wildflower object master was found. Generated one standalone mixed white/yellow flower clump; SHA-256, Git blob, RGBA PNG, and alpha bounds verified. Placement and owner approval pending."
       },
     {
-      "id": "VEG-22",
-      "name": "Lumut",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
-    },
+        "id": "VEG-22",
+        "name": "Lumut",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-22-tropical-moss-patch-imagegen.png"
+        ],
+        "sourceSHA256": "58da1d60be5a76f6c94d9420d2a786b3e50620d60d5d835d582edcd90904a715",
+        "provenance": "Native Codex ImageGen call exec-2c15b75e-00ca-4c42-b166-d0da6796312b; generated 2026-12-06; no separate moss asset was found",
+        "auditNotes": "No independent moss master was found. Generated a moss-only patch with no stone or substrate. SHA-256, Git blob, RGBA decode, and neutral-background alpha preview verified; scene placement and scale pending."
+      },
     {
       "id": "VEG-23",
       "name": "Daun jatuh",

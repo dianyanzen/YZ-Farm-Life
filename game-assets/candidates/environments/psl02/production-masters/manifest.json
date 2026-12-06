@@ -10524,6 +10524,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+{
+                       "assetId": "VEG-22",
+                       "ownerId": "yanzen-vegetation-moss-patch",
+                       "name": "Lumut",
+                       "sourceFile": "masters/VEG-22-tropical-moss-patch-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-irregular-cushion-like-tropical-moss-patch",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           161,
+                           168,
+                           1366,
+                           846
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "58da1d60be5a76f6c94d9420d2a786b3e50620d60d5d835d582edcd90904a715",
+                       "gitBlob": "99ba692c36cc87861d1c6da6bf663f195add36c8",
+                       "provenance": "Native Codex ImageGen call exec-2c15b75e-00ca-4c42-b166-d0da6796312b; generated 2026-12-06; no separate moss asset was found",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-11-low-tropical-shrub.png",
+                       "generationPrompt": "Create one original standalone HD game asset for YZ Farm Life PSL-02: a small irregular cushion-like patch of tropical green moss (lumut), independently placeable ground vegetation. Match the established premium warm hand-painted 3D chibi farming-game botanical style, fixed 25-degree orthographic three-quarter view. Dense tiny velvety moss tufts and delicate branching micro-fronds, rich natural emerald and yellow-green variation with fine texture, one compact low-profile patch. No stone, bark, soil, log, pot, other plants, props, text, watermark, collage, border, shadow, glow, haze, or background. The moss silhouette alone on true transparent RGBA, clean alpha edges, centered with transparent padding.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Pasirluyu damp field margins and stone edges; use without embedded substrate pending tests",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": null,
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 moss patch HD master candidate only; not integrated",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               161,
+                               168,
+                               1366,
+                               846
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS after neutral-background alpha preview; moss patch is separate from stone or soil",
+                           "clearance": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
