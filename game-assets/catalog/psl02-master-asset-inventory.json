@@ -4922,11 +4922,17 @@
       "category": "Ambient wildlife",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/ANI-04-house-sparrow.png"
+      ],
+      "sourceSHA256": "cf6908ab272bd000cde7dce03ece46a58b55fa5b4bceb16b2c1d95ee9b18c9d0",
+      "provenance": "Native Codex ImageGen call exec-007a8e10-9e85-40bb-8488-ed09e5fc8c67; generated 2026-12-06",
+      "auditNotes": "Existing standalone master verified against manifest SHA-256 and Git blob; RGBA decode, alpha boundary, and single-sparrow visual review pass. Clearance, world scale, runtime, and owner visual approval remain pending."
     },
     {
       "id": "ANI-05",
