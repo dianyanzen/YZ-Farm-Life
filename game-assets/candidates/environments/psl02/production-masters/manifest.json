@@ -8535,6 +8535,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-01",
+                       "ownerId": "yanzen-hand-hoe-tool",
+                       "name": "Cangkul",
+                       "sourceFile": "masters/TLS-01-hand-hoe-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-long-handle-broad-forged-steel-hoe",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           112,
+                           33,
+                           1488,
+                           997
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "37ebabaf51dfbeb6636181cb69563a387864bb6d7dc18f3c892fb15e9595e674",
+                       "gitBlob": "a0a8029a52a0267d04e85fdbf46e226b225eb613",
+                       "provenance": "Native Codex ImageGen built-in call exec-314730f4-7424-430f-80a8-74788315d314; generated 2026-12-06 with transparent background. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "docs/game-dev/YZ_VISUAL_IDENTITY_BIBLE.md",
+                       "generationPrompt": "One traditional Indonesian hand hoe (cangkul), complete tool with long sturdy honey-brown hardwood handle and single broad dark forged-steel blade set at a right angle near the lower end; practical recognizable silhouette, subtle wood grain, metal patina, secure socket. Original high-resolution stylized cozy farming RPG artwork, hand-painted pixel-inspired detail, warm Sundanese rural palette. One complete hoe, diagonal lower-left blade to upper-right handle, orthographic three-quarter view, entire tool visible and transparent margin. Soft warm upper-left daylight, no glow or shadow. Genuine transparent background, no hands, character, other tools, soil, crop, particles, text/logo/watermark/frame/collage/checkerboard/background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 cangkul master; world/held/inventory roles and exact scale not assigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Tool placement pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "HD standalone cangkul candidate only; existing 32x32 legacy sprite remains unchanged. Held-object and inventory-icon variants require separate audit; this master is not a runtime export.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               112,
+                               33,
+                               1488,
+                               997
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one complete hoe with perpendicular broad blade",
+                           "runtimeScale": "NOT_RUN",
+                           "gripAlignment": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

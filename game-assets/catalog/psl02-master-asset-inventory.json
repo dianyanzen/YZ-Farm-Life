@@ -3404,10 +3404,15 @@
       "name": "Cangkul",
       "category": "Tools",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TLS-01-hand-hoe-imagegen.png"
+      ],
+      "sourceSHA256": "37ebabaf51dfbeb6636181cb69563a387864bb6d7dc18f3c892fb15e9595e674",
+      "provenance": "Native Codex ImageGen call exec-314730f4-7424-430f-80a8-74788315d314"
     },
     {
       "id": "TLS-02",
