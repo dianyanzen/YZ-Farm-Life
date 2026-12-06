@@ -11083,6 +11083,73 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-211",
+                     "workOrderNumber": 211,
+                     "ownerId": "yanzen-home-interior-back-wall",
+                     "name": "Dinding belakang rumah Yanzen",
+                     "sourceFile": "masters/INT-211-home-back-wall-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "three-panel-woven-bamboo-back-wall-segment-with-teak-frame",
+                     "canvasSize": [
+                       2172,
+                       724
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       11,
+                       16,
+                       2162,
+                       707
+                     ],
+                     "alphaRange": [
+                       0,
+                       255
+                     ],
+                     "sourceSHA256": "d663778efdeb0e769347e8d97e81dd7c51066be1a07a8b0a23dbbcee4c7a3eac",
+                     "gitBlob": "751b58170574e4e82fade77266cc842279ef091a",
+                     "legacyRuntimeFile": "public/game/assets/locations/yanzen/v7/home-back-wall.png",
+                     "legacyRuntimeSHA256": "e0b392c3914d9d12b05873e1032aee9eac956c2d27b1b30f62793980b58729e5",
+                     "legacyRuntimeCanvasSize": [
+                       180,
+                       28
+                     ],
+                     "provenance": "Native Codex ImageGen call exec-cbeece4d-f932-4b12-a89e-5ef6d3ee523b; generated 2026-12-06; existing 180x28 pixel-art back wall is not HD",
+                     "styleReference": "public/game/assets/locations/yanzen/v7/home-back-wall.png",
+                     "generationPrompt": "Create one original HD standalone interior asset for YZ Farm Life work-order item 211: the back wall of Yanzen's modest Sundanese home. Match the existing warm woven-bamboo wall language: exactly three adjacent rectangular golden-brown bamboo weave panels held by slim dark teak vertical posts and simple top/bottom rails, calm handmade texture, premium stylized 2.5D farming RPG art. Orthographic 25-degree shared camera, mostly front-facing wall plane with a subtle consistent three-quarter read. Horizontal wall strip with transparent background outside its silhouette, crisp clean edges, readable woven detail at small room scale. No windows, no door, no furniture, no pictures, no floor, no room scene, no extra objects, no text, no border, no sheet.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home interior, PSL-02 back wall",
+                       "proposedDisplayWWorldPx": 90,
+                       "proposedDisplayHWorldPx": 30,
+                       "scale": "UNIFORM_PROPOSAL_ONLY",
+                       "assembly": "Potential two same-owner wall segments across existing 180px back-wall span; segment count and fit not approved",
+                       "groundAnchor": null,
+                       "zDepth": "architecture",
+                       "scaleValidation": "NOT_RUN"
+                     },
+                     "consumer": "Yanzen home back-wall HD candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         255
+                       ],
+                       "alphaBoundsThreshold32": [
+                         11,
+                         16,
+                         2162,
+                         707
+                       ],
+                       "boundaryCheck": "PASS: silhouette clears canvas edges",
+                       "visualReview": "PASS as three woven bamboo panels with timber frame, no windows or extra props",
+                       "aspectCompatibility": "Candidate segment preserves 3:1 source ratio at proposed 90x30 world px; full 180x28 legacy layout fit remains unverified",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
