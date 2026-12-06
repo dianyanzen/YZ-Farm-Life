@@ -61,6 +61,57 @@
         "edgeQuality": "PENDING visual review; candidate retains ImageGen soft edge pixels."
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-324",
+      "workOrderNumber": 324,
+      "ownerId": "psl04-double-gate-weir-closed",
+      "name": "Bendung dua pintu tertutup",
+      "sourceFile": "masters/PSL04-WO-324-double-gate-weir-closed-imagegen.png",
+      "runtimeFile": null,
+      "variant": "same two-bay stone weir frame as WO-323 with two separate fully lowered timber gate leaves",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "78598bccbb432980664d5d8d688ae76e32199a03dfa54785ba584c8bf794287f",
+      "gitBlob": "f228b65604b18dfaa9ad14d02412c91412d4d8ea",
+      "provenance": "Native Codex ImageGen call exec-8b3cdba4-39b0-4bc9-8155-8f413b996194; generated 2026-12-07; source PNG preserved byte-for-byte. Created from PSL04-WO-323 open-state reference to preserve frame and camera.",
+      "generationPrompt": "Create the matching CLOSED state of this exact same compact two-bay village weir candidate. Preserve the same stone frame, proportions, materials, perspective, lighting and centered framing. Change only the gate state: install exactly two separate vertical timber gate panels, one fully lowered into and covering each of the two rectangular apertures; both are visibly shut, with no opening gap. Keep the panels contained within their wooden side guides and aligned with the stone sill. Fixed 25-degree orthographic three-quarter view, premium warm hand-painted YZ Farm Life Sundanese village style, true transparent RGBA outside the single complete object. No water, river, bank, channel, flow, splash, plants, bridge, people, text, extra items, separate gate, background, shadow, logo or watermark. One isolated decorative game-art asset only; no engineering claims.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-04 Bantaran Sungai; placement and side remain unassigned",
+        "displaySizeWorldPx": null,
+        "depth": "WATER_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Hydrology layout, gate footprint, flow relation, collision and portal clearance have not been verified."
+      },
+      "pairedStateCandidate": "PSL04-WO-323",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA genuine alpha",
+        "alphaBoundsThreshold8Px": [
+          12,
+          86,
+          1763,
+          795
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "twoClosedGatePanels": "PASS by visual inspection",
+        "noWaterOrScene": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "hydrologyFit": "NOT_RUN",
+        "ownerVisualApproval": "PENDING",
+        "edgeQuality": "PENDING visual review; candidate retains ImageGen soft edge pixels."
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
