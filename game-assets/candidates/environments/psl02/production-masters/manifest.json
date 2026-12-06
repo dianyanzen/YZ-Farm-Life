@@ -1256,6 +1256,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "HOM-10",
+                       "ownerId":  "yanzen-home-porch-bench",
+                       "name":  "Bangku teras",
+                       "sourceFile":  "masters/HOM-10-bamboo-porch-bench.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-two-person-bench",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             299,
+                                                             171,
+                                                             1177,
+                                                             911
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "3d0f11b8ef1463ad78e82df04e070bdf2d54bb98608b7198455d7918060d9b07",
+                       "gitBlob":  "62622c51f8466730c9ac0ae697f4e07b3880b400",
+                       "provenance":  "Native Codex ImageGen call exec-f0765169-e4c0-4555-bec1-ac44da9f611f; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate HOM-10, small handmade porch bench for the existing PSL-02 Sundanese home. Match warm wood and woven bamboo palette, fixed 25-degree orthographic three-quarter view. One modest two-person bench with sturdy teak frame, slatted bamboo seat, simple supportive wood backrest and rounded edges. No cushion, table, person, pot, terrace, wall, ground or other furniture. Complete isolated bench centered with transparent padding and true RGBA. No scene, text, watermark, collage or extra objects.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Yanzen home terrace; side and clearance not assigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 porch bench master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 299,
+                                                                 171,
+                                                                 1177,
+                                                                 911
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one bamboo-and-teak bench",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
