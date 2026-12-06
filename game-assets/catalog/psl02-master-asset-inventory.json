@@ -5094,9 +5094,10 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "BLOCKED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "auditNotes": "No independent ambient-occlusion master or explicit screen-space/scene-space AO contract was found in the PSL-02 assets or Phaser scene. AO depends on the target geometry and renderer and cannot be represented as a standalone reusable object without inventing an unapproved integration. Keep blocked pending a defined owner surface and CPU/export contract."
     },
     {
       "id": "FX-05",
