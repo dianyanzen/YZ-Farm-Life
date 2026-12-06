@@ -3781,11 +3781,17 @@
       "category": "Inggit warung",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-15-glass-kerupuk-jar.png"
+      ],
+      "sourceSHA256": "4a346fb7a86936f16fb003a6ccc4dd1ec313e4f7bfe741444df5200592f0d878",
+      "provenance": "Native Codex ImageGen call exec-38f99b1d-b1c6-4841-9740-5b05345225f4; generated 2026-12-06",
+      "auditNotes": "Existing glass kerupuk jar master verified against manifest SHA-256 and Git blob; retained distinct from WRG-06 coffee jar and WRG-07 tea jar."
     },
     {
       "id": "WRG-16",
