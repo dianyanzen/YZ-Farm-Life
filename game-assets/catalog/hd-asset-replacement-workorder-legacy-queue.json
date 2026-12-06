@@ -2089,6 +2089,26 @@
     "candidateSHA256": null,
     "provenance": null,
     "status": "BLOCKED_DESIGN_SPEC"
+  },
+  {
+    "workOrderNumber": 311,
+    "assetId": "TER-311",
+    "name": "Tempat sampah lingkungan",
+    "location": "PSL-03 Gang Pasirluyu / public-service margin, exact tile pending",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-282-market-waste-bin-imagegen.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/WRG-20-lidded-woven-bamboo-waste-bin.png"
+    ],
+    "referenceSHA256": "9d9e7aff93f8d16001756fd44220722b67425845acde9b3e9f66163d465f78c1",
+    "referenceGitBlob": "9316c7ee9b5e3b027e0d70fe81054dd40dad15e0",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-311-gang-community-waste-bin-imagegen.png",
+    "candidateSHA256": "b8b0082d38874ec5171d0802300295618f086d36989493a1d50fc8e4f91c6fd9",
+    "gitBlob": "2efc3128713e6715c3f211deb5fdd10569d6ceb7",
+    "provenance": "Native Codex ImageGen call exec-d13cd3fc-65e9-421b-abf7-f025f8230ef9; generated 2026-12-07; existing PSL-01/02 bins were references only.",
+    "qa": "1312x1199 RGBA; alpha bounds threshold 8 [268,37,1008,1169]; transparent corners; one empty covered bin; scale/placement not tested.",
+    "auditNotes": "No PSL-03 public bin found. Existing market bin and warung bin belong to different area/owner identities and are not shared. New woven-bamboo covered receptacle is a candidate; location, route/drain clearance and interaction remain pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

@@ -1827,6 +1827,96 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-311",
+      "workOrderNumber": 311,
+      "ownerId": "psl03-gang-community-service",
+      "objectId": "psl03-community-waste-bin-01",
+      "name": "Tempat sampah lingkungan ? wadah anyaman bertutup",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-311-gang-community-waste-bin-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one raised lidded woven-bamboo waste receptacle with teak reinforcement and intake slot; empty",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        268,
+        37,
+        1008,
+        1169
+      ],
+      "sourceSHA256": "b8b0082d38874ec5171d0802300295618f086d36989493a1d50fc8e4f91c6fd9",
+      "gitBlob": "2efc3128713e6715c3f211deb5fdd10569d6ceb7",
+      "provenance": "Native Codex ImageGen call exec-d13cd3fc-65e9-421b-abf7-f025f8230ef9; generated 2026-12-07. PSL-01 MKT-282 and PSL-02 WRG-20 used as style references only.",
+      "generationPrompt": "One original public-neighborhood waste bin for PSL-03, closed woven-bamboo rectangular receptacle with attached woven lid, teak corner rails, front opening and raised base, no visible trash, no text/symbols; 25-degree elevated 3/4, true transparent background, one object only.",
+      "consumer": "PSL-03 Gang Pasirluyu public-service bin candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public alley service objects, instance 01",
+        "function": "Static waste receptacle; no disposal interaction or waste simulation implied.",
+        "intendedLocation": "A cleared neighborhood margin away from the central lane and drainage channel; exact tile pending.",
+        "candidateFootprintReferenceTiles": [
+          1,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          24,
+          30
+        ],
+        "scale": "Reference only; not calibrated against player or nearby props.",
+        "perspective": "Three-quarter orthographic intended for 25-degree game camera; fit pending.",
+        "anchor": "Bottom center at raised feet; alpha-derived anchor pending.",
+        "collisionInteraction": "No collision or disposal hotspot authored; must not block routes.",
+        "hygiene": "Bin is empty in artwork; no waste or environment cleanup logic is represented.",
+        "zDepth": "Public decor; depth pass untested."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 public-service margin; exact tile pending",
+        "displaySizeWorldPx": null,
+        "depth": "PUBLIC_DECOR",
+        "scale": "NOT_VALIDATED",
+        "reason": "No coordinates, player clearance, route/drain separation, interaction, or mobile scale QA."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-282-market-waste-bin-imagegen.png",
+          "sourceSHA256": "9d9e7aff93f8d16001756fd44220722b67425845acde9b3e9f66163d465f78c1",
+          "gitBlob": "9316c7ee9b5e3b027e0d70fe81054dd40dad15e0",
+          "status": "PSL-01 public market owner, different location; reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-20-lidded-woven-bamboo-waste-bin.png",
+          "sourceSHA256": "d77d0b0f28582eac8e9ff8335efe1365c927f665d8e35d27dd81ebb2885e4bfc",
+          "gitBlob": "e83ce3e871f5a9f657e17b451fc88108504c11b6",
+          "status": "Warung Inggit owner, not PSL-03 public area."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          268,
+          37,
+          1008,
+          1169
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneClosedBin": "PASS by visual inspection",
+        "noTrashOrLabels": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "routeClearance": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
