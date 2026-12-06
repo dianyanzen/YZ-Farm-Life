@@ -9538,6 +9538,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-04",
+                       "ownerId": "inggit-warung-service-counter",
+                       "name": "Meja pelayanan warung Inggit",
+                       "sourceFile": "masters/WRG-04-warung-service-counter-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-waist-high-wood-and-woven-bamboo-serving-counter",
+                       "canvasSize": [
+                           1774,
+                           887
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           67,
+                           59,
+                           1709,
+                           840
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "c8e0cef5c86abce560ea53b473ed24ca8b696b68ada56d0d79a3bf91919549dd",
+                       "gitBlob": "0d4f6517966f4c0507ea1d3d13ce7cf74a43ac34",
+                       "provenance": "Native Codex ImageGen built-in call exec-0c40e74b-fbe0-407e-ac9f-dd09b120e021; generated 2026-12-06 with transparent background, referenced WRG-02 facade for material/style only. Existing meja-festival.png is a tiny legacy table and not a service-counter master. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-02-warung-open-front-facade-imagegen.png",
+                       "generationPrompt": "Create one standalone service counter for Inggit's Sundanese roadside warung, matching the reference's woven bamboo and dark teak premium hand-painted pixel-inspired YFL style and 25-degree orthographic view. Show a waist-high sturdy rectangular counter: plain broad clean wood serving top, woven bamboo front panel framed by dark wood, solid legs/base, open customer-facing side. Make the top clear and empty. Counter only: no roof, facade, awning, display case, jars, food, dishes, tools, sign, text, people or props. Complete independent silhouette with transparent padding, believable sturdy construction, warm daylight, restrained highlights, no glow or cast shadow, genuine transparent background, no checkerboard, collage or frame.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inggit warung service counter; must align with WRG-02 service aperture and permit customer/NPC access",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Counter base and interaction face not calibrated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone service counter candidate. WRG-16 glass food display and tableware stay separate. No interaction, collision or runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1774,
+                               887
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               67,
+                               59,
+                               1709,
+                               840
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one empty bamboo-front service counter",
+                           "runtimeScale": "NOT_RUN",
+                           "interactionAccess": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

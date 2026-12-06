@@ -3598,10 +3598,16 @@
       "name": "Meja pelayanan",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-04-warung-service-counter-imagegen.png"
+      ],
+      "sourceSHA256": "c8e0cef5c86abce560ea53b473ed24ca8b696b68ada56d0d79a3bf91919549dd",
+      "provenance": "Native Codex ImageGen call exec-0c40e74b-fbe0-407e-ac9f-dd09b120e021",
+      "auditNotes": "Only meja-festival.png legacy sprite found; no standalone warung service-counter master. WRG-16 display case is a separate owner."
     },
     {
       "id": "WRG-05",
