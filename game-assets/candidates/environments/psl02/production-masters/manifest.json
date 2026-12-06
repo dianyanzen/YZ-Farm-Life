@@ -13823,6 +13823,54 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-407",
+                       "workOrderNumber": 407,
+                       "ownerId": "psl02-bright-tree-canopy",
+                       "name": "Tajuk pohon area terang",
+                       "sourceFile": "masters/PSL02-WO-407-bright-tree-canopy-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "standalone broad canopy only, overlapping tropical foliage clusters with bright yellow-green sunlit leaf tips and rich green layers; no trunk or roots",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "442b92a5dec82975d5fce554b412c47278195c71bf51e4f39101190694ae51ff",
+                       "gitBlob": "5f47dde76a8c236c2d1a3042d5ac851d4ec4563c",
+                       "provenance": "Native Codex ImageGen call exec-7e05f16b-9c27-4b99-8098-adff51e8f3c6; generated 2026-12-07; no separate bright-canopy owner master found; copied byte-for-byte.",
+                       "generationPrompt": "Standalone canopy-only overlay for the PSL-02 bright-area canopy owner: broad asymmetrical mass of layered tropical foliage clusters with luminous yellow-green leaf tips over rich green layers. No trunk, roots, ground or shadow. Premium hand-painted 3D chibi art, 25-degree orthographic three-quarter view, single isolated transparent RGBA object.",
+                       "consumer": "Bright-area tree canopy overlay candidate; runtime/tree-layer integration pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 bright-area canopy owner",
+                           "displaySizeWorldPx": null,
+                           "depth": "TREE_CANOPY_OVERLAY",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No layer attachment or runtime integration contract confirmed."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               18,
+                               32,
+                               1519,
+                               972
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               1,
+                               0
+                           ],
+                           "canopyOnly": "PASS; no trunk or roots",
+                           "brightLeafTreatment": "PASS visually",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

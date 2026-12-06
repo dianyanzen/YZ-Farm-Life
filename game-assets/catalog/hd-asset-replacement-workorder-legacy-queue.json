@@ -3908,6 +3908,25 @@
       "qa": "Existing manifest owner, source SHA-256, and Git blob verified.",
       "auditNotes": "Covered by existing owner VEG-14 (Pakis); linked as an instance; same-owner asset only.",
       "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+  },
+    {
+      "workOrderNumber": 407,
+      "assetId": "PSL02-WO-407",
+      "name": "Tajuk pohon area terang",
+      "location": "PSL-02 bright canopy layer",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-407-bright-tree-canopy-imagegen.png",
+      "candidateSHA256": "442b92a5dec82975d5fce554b412c47278195c71bf51e4f39101190694ae51ff",
+      "gitBlob": "5f47dde76a8c236c2d1a3042d5ac851d4ec4563c",
+      "canvasSize": [
+          1536,
+          1024
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen call exec-7e05f16b-9c27-4b99-8098-adff51e8f3c6; generated 2026-12-07; no separate bright-canopy owner master found; copied byte-for-byte.",
+      "qa": "RGBA alpha; threshold8 bounds [18, 32, 1519, 972]; corner alpha [0, 0, 1, 0]; canopy-only visually verified.",
+      "auditNotes": "No existing bright canopy master with this owner found; separate from full Tree-01 to Tree-04 masters.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
