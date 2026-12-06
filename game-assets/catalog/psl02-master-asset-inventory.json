@@ -535,10 +535,37 @@
       "name": "Tanah bantaran sungai",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-12-riverbank-ground-soil-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-12-riverbank-ground-soil-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/terrain-art.ts",
+        "src/lib/game/modular-outdoor.ts"
+      ],
+      "sourceSHA256": "16da1aaa23a2b894ce9c54edb55e740372c64b8bcf9de18c05aac427b007b54b",
+      "candidateSHA256": "6cd882630fdf7d373b444b4ebbc07bf6d07f7ac7c2bc08790e525fbb9b4f1e1e",
+      "relatedExistingWAT04SHA256": "0c00b448dda78a24516d1a3dab4e3dd940c7d253c3ab1eff69899dba5aee9216",
+      "provenance": "Native Codex ImageGen exec-66d62636-7eed-4bce-a4c5-0c601ba891c1; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06. WAT-04 audited and retained; it is a separate RGBA bank-edge segment.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: dark alluvial top surface with fine silt and small rounded pebbles; distinct from WAT-04 raised edge",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-01",

@@ -6636,6 +6636,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TER-12",
+                       "ownerId": "psl02-riverbank-ground-soil",
+                       "name": "Tanah bantaran sungai",
+                       "sourceFile": "masters/TER-12-riverbank-ground-soil-imagegen.png",
+                       "candidateFile": "derived/TER-12-riverbank-ground-soil-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "16da1aaa23a2b894ce9c54edb55e740372c64b8bcf9de18c05aac427b007b54b",
+                       "sourceGitBlob": "ba1ca138f3414fc6ea0a2bf78b0b85e4588032dd",
+                       "candidateSHA256": "6cd882630fdf7d373b444b4ebbc07bf6d07f7ac7c2bc08790e525fbb9b4f1e1e",
+                       "candidateGitBlob": "cd7bbe92f4ed0843dc1d090ca67e027b4470f4a8",
+                       "gitBlob": "ba1ca138f3414fc6ea0a2bf78b0b85e4588032dd",
+                       "provenance": "Native Codex ImageGen call exec-66d62636-7eed-4bce-a4c5-0c601ba891c1; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte. WAT-04 existing asset SHA-256 0c00b448dda78a24516d1a3dab4e3dd940c7d253c3ab1eff69899dba5aee9216 retained as a separate raised riverbank edge.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TER-11-gravelly-earth-imagegen.png; game-assets/candidates/environments/psl02/production-masters/masters/TER-09-muddy-farm-earth-imagegen.png",
+                       "generationPrompt": "Square seamless flat top-down natural riverbank ground: compacted dark warm umber alluvial soil with fine silt, subtle damp patches, tiny embedded rounded river pebbles and sparse moss flecks; no waterline, cliff, wall, large boulders, piles, crops, grass tufts, perspective or text.",
+                       "consumer": "Audited WAT-04-natural-riverbank-edge.png (1536x1024 RGBA) is an isolated raised bank-edge segment with rocks and a transparent silhouette; not a repeatable flat soil surface, so it is retained and not duplicated. This separate ground-material candidate is not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 flat riverbank ground adjoining existing WAT-04 edge; exact placement not verified",
+                           "surface": "repeatable full-bleed terrain material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: opposing edges match exactly after seam derivative",
+                           "visualReview": "PASS as isolated riverbank ground candidate; WAT-04 geometry separately retained",
+                           "consumer": "NOT_FOUND",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
