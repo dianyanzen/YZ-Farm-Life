@@ -8181,6 +8181,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "FRM-05",
+                       "ownerId": "yanzen-cucumber-stage-4-ready",
+                       "name": "Timun siap panen",
+                       "sourceFile": "masters/FRM-05-cucumber-harvest-ready-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-ripe-fruit-attached-to-vine",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           283,
+                           11,
+                           1225,
+                           1007
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "d4836370d4c0155d44d377ebabd9f8e12e67d2740897980bb1ecef4503a9f516",
+                       "gitBlob": "24f91827866ed0fe9ff307faa200aa00a0bf9823",
+                       "provenance": "Native Codex ImageGen built-in call exec-8fa2bf5e-446c-41db-9502-2e90dbe364be; generated 2026-12-06 with transparent background. FRM-04 used as style reference only. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-04-cucumber-flowering-imagegen.png",
+                       "generationPrompt": "One compact cucumber plant at ready-to-harvest stage: mature leaves and exactly one ripe green cucumber still attached and hanging from the vine, elongated with subtle bumps and pale speckles. No detached produce and no yellow flowers. Original high-resolution stylized cozy farming RPG art, painted pixel-inspired details consistent with FRM-04 foliage/palette/perspective. One plant, 25-degree orthographic three-quarter view, base anchor bottom center, transparent margin. Natural warm daylight, no glow, aura or cast shadow. Genuine transparent background; no extra fruit, blossoms, trellis, soil, pot, props, text, watermark, frame, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 cucumber crop stage 4; plot instance/render scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Plant stem base; exact runtime pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 mature cucumber crop master candidate only; packed legacy crop sheet retained unchanged and not replaced.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               283,
+                               11,
+                               1225,
+                               1007
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS: one attached cucumber, no blossoms or detached produce",
+                           "runtimeScale": "NOT_RUN",
+                           "cropStageContinuity": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

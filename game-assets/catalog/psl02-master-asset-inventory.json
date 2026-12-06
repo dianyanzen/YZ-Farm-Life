@@ -3144,10 +3144,15 @@
       "name": "Timun siap panen",
       "category": "Farming",
       "priority": "P0",
-      "method": "EX+PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-05-cucumber-harvest-ready-imagegen.png"
+      ],
+      "sourceSHA256": "d4836370d4c0155d44d377ebabd9f8e12e67d2740897980bb1ecef4503a9f516",
+      "provenance": "Native Codex ImageGen call exec-8fa2bf5e-446c-41db-9502-2e90dbe364be"
     },
     {
       "id": "FRM-06",
