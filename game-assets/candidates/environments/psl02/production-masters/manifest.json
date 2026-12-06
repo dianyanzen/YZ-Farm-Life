@@ -6245,6 +6245,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TER-05",
+                       "ownerId": "psl02-ground-packed-yard-earth",
+                       "name": "Tanah pekarangan",
+                       "sourceFile": "masters/TER-05-packed-yard-earth-imagegen.png",
+                       "candidateFile": "derived/TER-05-packed-yard-earth-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "d2d80ebf02f0a502c56f37e4448cc173ba7204df7d0804c9f5259bfd63b2b2c4",
+                       "sourceGitBlob": "757517d65511010963c169d323ea5e823b3a5c38",
+                       "candidateSHA256": "29e532ca032150abca6b4862d774bcd673dfd64be8011737d0750f31c8aa28aa",
+                       "candidateGitBlob": "dbe73a7a625ba12a7faeefc87021c00082c07b59",
+                       "gitBlob": "757517d65511010963c169d323ea5e823b3a5c38",
+                       "provenance": "Native Codex ImageGen call exec-ee78fd3e-6ffb-40d7-9e0c-15f661813f0e; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TER-01-short-tropical-grass-imagegen.png; game-assets/candidates/environments/psl02/production-masters/derived/TER-04-grass-exposed-soil-seamless-v1.png",
+                       "generationPrompt": "Square seamless full-bleed warm compacted reddish-brown earth for a tidy Sundanese home yard, subtle natural soil grains and very sparse tiny pebble flecks, nearly no vegetation, low contrast, even distribution; no objects, shadows, paths, border or text.",
+                       "consumer": "No dedicated packed-yard earth master found. Existing field garden-soil surface is scoped to cultivated plots; baseline yard is generic meadow. Candidate is isolated and not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 house yard; exact tile placement not verified",
+                           "surface": "repeatable full-bleed terrain material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: 2x2 repeat evaluated; seamless derivative has identical opposing edge pixels",
+                           "visualReview": "PASS as isolated packed-yard material candidate",
+                           "consumer": "NOT_FOUND",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

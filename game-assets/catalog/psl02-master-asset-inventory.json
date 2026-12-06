@@ -283,10 +283,36 @@
       "name": "Tanah pekarangan",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-05-packed-yard-earth-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-05-packed-yard-earth-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/modular-outdoor.ts",
+        "src/lib/game/terrain-art.ts"
+      ],
+      "sourceSHA256": "d2d80ebf02f0a502c56f37e4448cc173ba7204df7d0804c9f5259bfd63b2b2c4",
+      "candidateSHA256": "29e532ca032150abca6b4862d774bcd673dfd64be8011737d0750f31c8aa28aa",
+      "provenance": "Native Codex ImageGen exec-ee78fd3e-6ffb-40d7-9e0c-15f661813f0e; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: compact warm packed-earth yard material; repeat edges exact after 2x2 seam derivative",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-06",
