@@ -1904,6 +1904,27 @@
     "qa": "1536x1024 RGBA; alpha bounds threshold 8 [254,110,1329,937]; transparent corners; one open stone channel with still water; no flow/fit test.",
     "auditNotes": "PSL-02 INF-12 is a different road-drainage master and is not shared across area owners. PSL-03 renderer has no drain placement. Candidate is a standalone roadside-edge module; exact coordinates, grade, outlet, route clearance, segment joins and cover fit remain pending. Still water is only artwork, not verified hydrology.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 302,
+    "assetId": "TER-302",
+    "name": "Penutup selokan",
+    "location": "PSL-03 Gang Pasirluyu / over roadside drain; exact position pending",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-12-road-drainage-channel.png",
+      "game-assets/candidates/environments/psl03/production-masters/masters/TER-301-alley-stone-drain-channel-imagegen.png",
+      "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "24a719e9b35869357ffd9b7e68a22dde77631764a51a8182fc44872782155893",
+    "referenceGitBlob": "c1666104d0a3317b604d5ebc82a888c870352368",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-302-alley-drain-cover-grate-imagegen.png",
+    "candidateSHA256": "fe1a8b11cac04998cea37fb9d01315267b4816cf80ef4a8a4c946b7ddb572a32",
+    "gitBlob": "42de57a2e932506dadddc1a1aa110a40e040c962",
+    "provenance": "Native Codex ImageGen call exec-907d6744-d93d-4148-8d07-287b6af2e093; generated 2026-12-07; TER-301 used as reference only.",
+    "qa": "1536x1024 RGBA; alpha bounds threshold 8 [222,139,1336,909]; one corner alpha=1; one grate cover; fit and walkability not tested.",
+    "auditNotes": "No PSL-03 drain cover found in renderer. Candidate is a separate grate slab conceptually paired with TER-301; dimensions, fit, anchoring, safe crossing and drainage capacity require engineering review.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

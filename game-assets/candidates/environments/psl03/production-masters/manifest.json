@@ -1098,6 +1098,100 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-302",
+      "workOrderNumber": 302,
+      "ownerId": "psl03-gang-drainage-system",
+      "objectId": "psl03-alley-drain-cover-01",
+      "name": "Penutup selokan gang ? kisi besi berbingkai batu",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-302-alley-drain-cover-grate-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single removable dark-iron bar grate inside a weathered stone rim",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        222,
+        139,
+        1336,
+        909
+      ],
+      "sourceSHA256": "fe1a8b11cac04998cea37fb9d01315267b4816cf80ef4a8a4c946b7ddb572a32",
+      "gitBlob": "42de57a2e932506dadddc1a1aa110a40e040c962",
+      "provenance": "Native Codex ImageGen call exec-907d6744-d93d-4148-8d07-287b6af2e093; generated 2026-12-07; original RGBA master retained. TER-301 supplied as geometry/material reference only.",
+      "generationPrompt": "One independent removable drain-cover/grate slab for PSL-03 candidate TER-301: single short rectangular weathered dark-brown iron bar grate inside a warm gray stone/mortar rim, about two tile-lengths, 25-degree elevated orthographic three-quarter view, true transparent background. No channel attached, no road, ground, water, scene, text, or additional covers.",
+      "consumer": "PSL-03 Gang Pasirluyu drain-cover candidate paired conceptually with TER-301; not integrated.",
+      "blueprint": {
+        "systemId": "psl03-gang-drainage-system",
+        "component": "one removable cover/grate segment",
+        "function": "Cover a short section of the open drain, leaving flow openings between metal bars; hydraulic capacity is not verified.",
+        "intendedLocation": "Over a PSL-03 alley-edge drain; exact side and coordinates pending the drainage layout.",
+        "pairedChannelCandidate": "TER-301",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          40,
+          28
+        ],
+        "scale": "Initial reference only; overlay fit to channel is untested.",
+        "perspective": "Three-quarter orthographic intended for 25-degree view; match pending.",
+        "orientation": "Top surface aligned to channel axis; no rotation/mirror variants authored.",
+        "attachment": "Conceptual removable grate; no anchor or runtime overlay is registered.",
+        "walkabilityCollision": "Not established; do not assume player-walkable until collision and cover placement tests pass.",
+        "hydrology": "Grate openings are visible art; no flow rate, debris capture, or safety claims validated.",
+        "fallback": "No runtime use; retain existing renderer.",
+        "source": "Work-order item 302 paired with candidate channel TER-301; exact infrastructure map absent."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Over PSL-03 alley drain candidate TER-301; exact segment pending",
+        "displaySizeWorldPx": null,
+        "depth": "ROAD_EDGE_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Cover dimensions, fit, anchoring, crossing safety and hydrology are untested."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/INF-12-road-drainage-channel.png",
+          "status": "Other-area open drain reference; no matching cover identified."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl03/production-masters/masters/TER-301-alley-stone-drain-channel-imagegen.png",
+          "status": "Pair candidate created in prior work-order item; no fit test yet."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No PSL-03 drainage cover use in current renderer."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          222,
+          139,
+          1336,
+          909
+        ],
+        "cornerAlpha": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "oneIndependentCover": "PASS by visual inspection",
+        "noChannelOrScene": "PASS by visual inspection",
+        "channelFit": "NOT_RUN",
+        "walkability": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
