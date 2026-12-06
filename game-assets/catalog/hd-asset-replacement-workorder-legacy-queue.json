@@ -2757,6 +2757,21 @@
     "qa": "RGBA 1536x1024; corners alpha [0, 0, 0, 0]; one vegetable fritter only.",
     "auditNotes": "No bala-bala food master found. Menu identity and price 15 were read from model.ts; gameplay and pricing remain unchanged.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 346,
+    "assetId": "PSL02-WO-346",
+    "name": "Nasi tutug oncom",
+    "location": "Warung/inventory food candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-346-nasi-tutug-oncom-imagegen.png",
+    "candidateSHA256": "031386a89acd07fe629bab768ae9394e81567856655003ec3b8ba8f87769541c",
+    "gitBlob": "cd4d2b3e11187623763fcea5087550d4992a254e",
+    "manifestFile": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-4e55c9aa-e8b4-4eeb-bac2-2f47911ceb29; source PNG preserved byte-for-byte.",
+    "qa": "RGBA 1536x1024; corner alpha [0, 0, 0, 0]; single nasi tutug oncom mound with no plate or sides.",
+    "auditNotes": "No exact nasi tutug oncom candidate found. Existing WRG-14 is a different plated meal; no recipe or gameplay price changes were made.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }

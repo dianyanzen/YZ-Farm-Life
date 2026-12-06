@@ -12828,6 +12828,54 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-346",
+                       "workOrderNumber": 346,
+                       "ownerId": "gameplay-warung-nasi-tutug-oncom",
+                       "name": "Nasi tutug oncom",
+                       "sourceFile": "masters/PSL02-WO-346-nasi-tutug-oncom-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single mound of steamed rice mixed with brick-orange seasoned oncom and scallion flecks; no plate or side dish",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "031386a89acd07fe629bab768ae9394e81567856655003ec3b8ba8f87769541c",
+                       "gitBlob": "cd4d2b3e11187623763fcea5087550d4992a254e",
+                       "provenance": "Native Codex ImageGen call exec-4e55c9aa-e8b4-4eeb-bac2-2f47911ceb29; generated 2026-12-07; source PNG preserved byte-for-byte.",
+                       "generationPrompt": "One original standalone nasi tutug oncom food item for YZ Farm Life, a traditional Sundanese rice dish made by mixing warm steamed rice with seasoned oncom. Premium hand-painted cozy farming RPG food art, fixed 25-degree orthographic three-quarter close-up. Show one compact mound of rice with distinct cream-white grains and subtle warm brick-orange/brown oncom flecks mixed throughout, a few fine scallion flecks; appetizing, recognizable as rice mixed with oncom, not plain white rice and not fried rice. One food mound only, no plate, banana leaf, sambal, side dishes, cutlery, hand, packaging, UI, text, price, logo, watermark, steam cloud, shadow, glow, background, frame or collage. Isolated centered silhouette with transparent padding, genuine transparent RGBA. Preserve dish identity; no gameplay values in art.",
+                       "consumer": "WARUNG_MENU item nasi-tutug; existing gameplay price=40; no runtime integration.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Warung menu/product inventory; plate assembly and display scale pending",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Dish artwork remains independent from serving plate states and is not integrated with menu/consumption UI."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               266,
+                               96,
+                               1245,
+                               937
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "riceMixedWithOncom": "PASS by visual inspection",
+                           "noPlateOrSideDishes": "PASS",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
