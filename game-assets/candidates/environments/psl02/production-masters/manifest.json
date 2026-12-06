@@ -1760,6 +1760,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "SHD-06",
+                       "ownerId":  "yanzen-tool-shed-tool-rack",
+                       "name":  "Rak peralatan",
+                       "sourceFile":  "masters/SHD-06-bamboo-shed-tool-rack.png",
+                       "runtimeFile":  null,
+                       "variant":  "freestanding-bamboo-rack-with-four-farm-tools",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             137,
+                                                             18,
+                                                             1168,
+                                                             1186
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "d9b871f1ceecfcd25df589c15945809c798744d54027932868ba88f04439fcd7",
+                       "gitBlob":  "9e6b11c7c762555388e3947a0e5e594a7fa31df0",
+                       "provenance":  "Native Codex ImageGen call exec-6b6cc5a4-eddf-4ea1-b121-62cc88e9318f; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate SHD-06: sturdy compact freestanding tool rack for inside small rural Sundanese farm shed in PSL-02, YZ Farm Life. Fixed 25-degree orthographic three-quarter view, cohesive warm hand-painted 3D chibi style, dark teak frame and bamboo shelves. One narrow two-tier rack holding tidy small assortment of clearly recognizable hand tools (hoe, rake, sickle, small shovel) stored upright and safely, one cohesive shed storage prop. No shed wall, door, floor, extra crates, people, text, watermark, collage or backdrop. Entire rack/tools visible, isolated with padding on true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Inside tool shed; wall orientation, storage height and dimensions unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 tool rack master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 137,
+                                                                 18,
+                                                                 1168,
+                                                                 1186
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one freestanding rack with hoe, rake, sickle and shovel",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
