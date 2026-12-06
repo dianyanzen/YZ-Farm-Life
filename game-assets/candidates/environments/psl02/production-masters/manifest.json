@@ -11271,6 +11271,65 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-221",
+                     "workOrderNumber": 221,
+                     "ownerId": "yanzen-home-interior-window-curtains",
+                     "name": "Tirai jendela interior rumah Yanzen",
+                     "sourceFile": "masters/INT-221-home-window-curtains-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "open-pair-cream-curtain-panels-with-indigo-gold-batik-trim-and-teak-rod",
+                     "canvasSize": [
+                       1536,
+                       1024
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       304,
+                       169,
+                       1230,
+                       884
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "b578248789badcd27671f0c8e6eee87ab4a6520efb93ea0994819e7c444a0651",
+                     "gitBlob": "1573305fb7daf1971a2bbc3e6675de6b3145da8d",
+                     "existingWindowReference": "game-assets/masters/locations/yanzen/v2/home-window.png",
+                     "existingWindowSHA256": "c3e9217abd2b29b802b46ef4387083bed7b53734b8fea6736a14ea2418d3162e",
+                     "provenance": "Native Codex ImageGen call exec-0e67edf4-9025-4b6e-8feb-68390cd2d15b; generated 2026-12-06; no standalone interior curtain asset found; existing home window used as style reference",
+                     "styleReference": "game-assets/masters/locations/yanzen/v2/home-window.png",
+                     "generationPrompt": "Create one independent HD YZ Farm Life game asset for work-order item 221, an interior window curtain set for the existing Yanzen home window. Use the existing window only as style and scale reference: match warm honey-brown teak, cozy pixel-textured 2.5D hand-painted finish, fixed 25-degree orthographic view. One matched pair of modest soft cream cotton curtain panels hanging open left and right, with narrow indigo-and-gold Sundanese batik trim along the lower edge; subtle folds and one simple wooden curtain rod included as part of the set. Transparent background. No window, glass, wall, room, furniture, people, text, watermark, or extra objects.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home interior window",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Mounted dimensions and occlusion relative to window light require visual review; no runtime integration."
+                     },
+                     "consumer": "Yanzen home interior curtain HD master candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         304,
+                         169,
+                         1230,
+                         884
+                       ],
+                       "boundaryCheck": "PASS: full curtain set silhouette clears canvas edges",
+                       "visualReview": "PASS: one matching open curtain pair with teak rod and indigo-gold trim over neutral green",
+                       "atomicity": "PASS: no window or scene included; pair is one set",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

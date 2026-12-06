@@ -247,6 +247,22 @@
       "provenance": "Existing homeWindow entry in game-assets/catalog/runtime-raster-exports.json; original YZ Farm Life artwork resized preserving transparency.",
       "qa": "Master/runtime PNG decode PASS; master/runtime aspect ratio preserved at uniform scale; runtime export catalog confirms 36x24 world-px display; visual review PASS as one four-pane teak interior window.",
       "auditNotes": "Existing integrated homeWindow source master and runtime export satisfy the interior window item. Keep; do not generate a duplicate. Owner visual approval is not inferred."
+    },
+    {
+      "workOrderNumber": 221,
+      "assetId": "INT-221",
+      "name": "Tirai jendela interior rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingWindowReference": "game-assets/masters/locations/yanzen/v2/home-window.png",
+      "existingWindowSHA256": "c3e9217abd2b29b802b46ef4387083bed7b53734b8fea6736a14ea2418d3162e",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-221-home-window-curtains-imagegen.png",
+      "candidateSHA256": "b578248789badcd27671f0c8e6eee87ab4a6520efb93ea0994819e7c444a0651",
+      "provenance": "Native Codex ImageGen call exec-0e67edf4-9025-4b6e-8feb-68390cd2d15b; generated 2026-12-06; existing home window used as style reference; no standalone curtain master found",
+      "qa": "1536x1024 RGBA; alpha-32 bounds [304,169,1230,884]; one open curtain pair with rod; neutral-background visual review PASS; mounted scale pending.",
+      "auditNotes": "Candidate master only; not integrated. Runtime has a separate window-light asset, not curtains. Confirm size, occlusion, and owner visual approval before use."
     }
   ]
 }
