@@ -2793,6 +2793,27 @@
     "qa": "Existing transparent cup candidate and hash verified; icon/readability at gameplay scale not tested.",
     "auditNotes": "existing complete black-coffee tumbler matches the served drink; gameplay value WARUNG_MENU price=12. No price, serving or consumption code changed; owner review and integration pending.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 348,
+    "assetId": "WRG-13",
+    "name": "Teh hangat",
+    "location": "Warung product candidate; global inventory consumer",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-13-tumbler-teh-manis.png",
+        "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+        "src/lib/game/model.ts"
+    ],
+    "referenceSHA256": "7943d1e30f3cd6a2bbd8ad0d39fda24fe573b84e50be0471fac2e222f39266d7",
+    "referenceGitBlob": "2366f9961f6f8c017d68f913bc8268f285e71e16",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-13-tumbler-teh-manis.png",
+    "candidateSHA256": "7943d1e30f3cd6a2bbd8ad0d39fda24fe573b84e50be0471fac2e222f39266d7",
+    "gitBlob": "2366f9961f6f8c017d68f913bc8268f285e71e16",
+    "provenance": "Existing ImageGen WRG-13 served-drink master; no new image generated.",
+    "qa": "Existing transparent cup candidate and hash verified; icon/readability at gameplay scale not tested.",
+    "auditNotes": "existing complete sweet-tea tumbler matches the served drink; gameplay value WARUNG_MENU price=10. No price, serving or consumption code changed; owner review and integration pending.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
