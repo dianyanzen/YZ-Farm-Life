@@ -1088,6 +1088,61 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "HOM-07",
+                       "ownerId":  "yanzen-home-foundation",
+                       "name":  "Fondasi batu rumah",
+                       "sourceFile":  "masters/HOM-07-stone-home-foundation.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-low-foundation-course",
+                       "canvasSize":  [
+                                          1774,
+                                          887
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             170,
+                                                             335,
+                                                             1607,
+                                                             559
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "762606c6908c3d9ebfa54ed0ebd41ee44daf2d07ba35b2b8422d0cb719233cc4",
+                       "gitBlob":  "6246d1eef24b8e7c3a880d64fdbd9b641fcec77d",
+                       "provenance":  "Native Codex ImageGen call exec-f838be9d-e595-4667-a6a4-e7ef9f13dfcc; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate HOM-07, a single low stone plinth/foundation section for the existing PSL-02 bamboo house. Match the beige-gray stone foundation of the attached screenshot. Fixed 25-degree orthographic three-quarter camera. One long low rectangular plinth made of a neat row of fitted local stones with level flat top ledge, consistent height and clean short end. No wall panel, bamboo, door, windows, roof, porch, stairs, ground, bridge pier, retaining embankment or second piece. Complete isolated foundation segment with true transparent RGBA margin. No text, scene, external shadow, watermark or collage.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing Yanzen home foundation; exact wall run and segment length not assigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "attachmentAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 home foundation candidate only; not assembled with walls",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 170,
+                                                                 335,
+                                                                 1607,
+                                                                 559
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as low stone plinth segment matching existing home",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
