@@ -190,6 +190,35 @@
       "provenance": "Existing homeCabinet entry in game-assets/catalog/runtime-raster-exports.json; source is original YZ Farm Life artwork, runtime resized preserving transparency.",
       "qa": "Master/runtime PNG decode PASS; master 1024x1536 RGBA, runtime 192x288 RGBA; uniform aspect ratio preserved; runtime catalog confirms 40x60 world-px display; visual review PASS as one tall woven-front wardrobe.",
       "auditNotes": "Existing integrated cabinet has woven rattan doors and functions as Yanzen home wardrobe. Keep; do not generate a duplicate. No owner visual approval inferred; runtime integration is already present."
+    },
+    {
+      "workOrderNumber": 219,
+      "assetId": "INT-219",
+      "name": "Meja kerja Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "EX",
+      "status": "KEEP_EXISTING_MASTER_AND_RUNTIME",
+      "runtimeApproved": false,
+      "sourceMasterPath": "game-assets/masters/locations/yanzen/v2/home-table.png",
+      "sourceMasterSHA256": "9e3109282ce6627ce208574cbfe38f90216816d0696ef898d51e595559edff8b",
+      "sourceMasterCanvasSize": [
+        1536,
+        1024
+      ],
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v2/home-table-runtime.png",
+      "existingRuntimeSHA256": "007eb865dda6c517d5dd6244387fbded9529d406cee20510befe5adbcb6a90ba",
+      "existingRuntimeCanvasSize": [
+        224,
+        149
+      ],
+      "runtimeDisplaySizeWorldPx": [
+        48,
+        32
+      ],
+      "provenance": "Existing homeTable record in game-assets/catalog/runtime-raster-exports.json; original YZ Farm Life artwork resized preserving transparency.",
+      "layoutReference": "src/lib/game/yanzen-room-layout.json; homeTable at x292,y179 sized 48x32, furniture depth 211.",
+      "qa": "Master/runtime PNG decode PASS; 1536x1024 RGBA master and 224x149 RGBA runtime; uniform aspect ratio preserved; runtime export catalog confirms 48x32 world-px display; visual review PASS as one low teak work table with woven apron.",
+      "auditNotes": "Existing original master and integrated homeTable placement satisfy this interior furniture item. Keep; no duplicate generation. No owner visual approval inferred."
     }
   ]
 }
