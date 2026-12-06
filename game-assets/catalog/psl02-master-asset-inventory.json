@@ -3322,11 +3322,16 @@
       "category": "Farming",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-16-bamboo-garden-gate.png"
+      ],
+      "sourceSHA256": "4b3295ae4ab2205248acf520538475925d7116e163e263982f0c9f053f999179",
+      "provenance": "Native Codex ImageGen call exec-a8854576-f0a8-4c7c-8d30-07caa6193d86; generated 2026-12-06"
     },
     {
       "id": "FRM-17",
