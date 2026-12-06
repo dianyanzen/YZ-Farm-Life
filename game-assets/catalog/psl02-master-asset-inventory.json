@@ -1706,7 +1706,7 @@
       "category": "Water and irrigation",
       "priority": "P0",
       "method": "IG+PY",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
+      "status": "KEEP_EXISTING_HD_DRY_WET_MASTERS_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "candidatePaths": [
@@ -1714,7 +1714,52 @@
         "game-assets/candidates/environments/psl02/ywis-hd/masters/W11-distribution-channel-wet.png"
       ],
       "imagegenLane": "REUSE_REVIEW",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "sourceSHA256ByVariant": {
+        "dry": "7c47077cd964f38fc91e747c7ca0084a27d9aa9dff69930d5d87617fbdfca9ed",
+        "wet": "d166ffc0a4c83f8d71cbc87a3e56ef2e182a34385789f9d4a8700209b72d39b4"
+      },
+      "provenance": "Reused existing native YWIS masters W10 (dry) and W11 (wet); verified against game-assets/candidates/environments/psl02/ywis-hd/manifest.json.",
+      "qa": {
+        "variants": [
+          {
+            "assetId": "W10",
+            "path": "game-assets/candidates/environments/psl02/ywis-hd/masters/W10-distribution-channel-dry.png",
+            "sha256": "7c47077cd964f38fc91e747c7ca0084a27d9aa9dff69930d5d87617fbdfca9ed",
+            "dimensions": [
+              1536,
+              1024
+            ],
+            "mode": "RGBA",
+            "visibleAlphaBounds": [
+              314,
+              283,
+              1222,
+              759
+            ],
+            "variant": "dry"
+          },
+          {
+            "assetId": "W11",
+            "path": "game-assets/candidates/environments/psl02/ywis-hd/masters/W11-distribution-channel-wet.png",
+            "sha256": "d166ffc0a4c83f8d71cbc87a3e56ef2e182a34385789f9d4a8700209b72d39b4",
+            "dimensions": [
+              1774,
+              887
+            ],
+            "mode": "RGBA",
+            "visibleAlphaBounds": [
+              386,
+              195,
+              1387,
+              766
+            ],
+            "variant": "wet"
+          }
+        ],
+        "visualReview": "PASS: separate dry and wet open-channel modules inspected; exact route, continuity, hydrology and runtime scale not validated",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-13",
