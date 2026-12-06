@@ -4285,17 +4285,23 @@
         "auditNotes": "Standalone rambutan tree with fruit clusters attached to branches; no separate ground props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-08",
-      "name": "Pohon nangka",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-08",
+        "name": "Pohon nangka",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-08-jackfruit-tree.png"
+        ],
+        "sourceSHA256": "7c468f67cbb4dd79b2aa52a8ebdd3b1c5ef5ca03dd5749197ec5eadede1d96ac",
+        "provenance": "Native Codex ImageGen call exec-9268ffb8-c42a-4a54-91a0-b5b627f02213; generated 2026-12-06; framing edit from call exec-90619094-d6b5-469e-b5c9-a8e564da0319",
+        "auditNotes": "Standalone jackfruit tree with fruit attached to trunk and branches; no separate ground props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-09",
       "name": "Rumpun bambu",
