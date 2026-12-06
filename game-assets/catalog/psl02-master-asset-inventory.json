@@ -5223,9 +5223,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FX-13-rain-puddle-imagegen.png"
+      ],
+      "sourceSHA256": "2b6876b894030eaff97f233fd981ae5ad7b16f9267638cd25a7ebb9a368dcd08",
+      "provenance": "Native Codex ImageGen call exec-b0d5a734-3dfc-4b66-aa4a-5446737e37e9; generated 2026-12-06; no standalone puddle master found",
+      "auditNotes": "No isolated puddle master was found. Added native ImageGen RGBA candidate; threshold-32 silhouette, dimensions, and provenance/hash recorded. Soft alpha halo requires review over actual terrain. Rain accumulation locations, runtime wetness behavior, scale, and owner visual approval remain pending."
     },
     {
       "id": "FX-14",
