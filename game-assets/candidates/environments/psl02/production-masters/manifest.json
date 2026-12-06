@@ -12925,6 +12925,55 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-353",
+                       "workOrderNumber": 353,
+                       "ownerId": "gameplay-fish-bandeng",
+                       "name": "Ikan bandeng",
+                       "sourceFile": "masters/PSL02-WO-353-bandeng-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "one complete slender silvery milkfish with small mouth and forked tail",
+                       "canvasSize": [
+                           2172,
+                           724
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "93c83b6c301b39584a5fd20de71172e1fe1e759d089539ac9b7657b14982ca75",
+                       "gitBlob": "27626f11ffb0614ee3eede4fc2716ed157e17e0e",
+                       "provenance": "Native Codex ImageGen call exec-f69c240b-7289-47d3-8962-6cc530439ea8; generated 2026-12-07; source PNG preserved byte-for-byte.",
+                       "generationPrompt": "One standalone complete milkfish (ikan bandeng / Chanos chanos) inventory-art master for YZ Farm Life, premium warm hand-painted cozy farming RPG fish art, fixed 25-degree orthographic three-quarter view, horizontal left-to-right. Show exactly one healthy whole milkfish with its characteristic slender streamlined silvery body, small mouth, subtle fine scales, pale silver-blue back, bright silver flanks, forked tail and translucent fins. Accurate species identity; elegant elongated body, not deep-bodied. One fish only, no water, river, ice, plate, basket, hook, line, float, bait, hand, package, text, species label, logo, watermark, shadow, glow, background, frame or collage. Complete uncut silhouette centered with generous transparent padding, genuine RGBA. Inventory art only; do not imply this marine-market species is caught in the Pasirluyu river.",
+                       "consumer": "FISH_MARKET bandeng; existing price=32, frame=0; historical marine inventory remains sellable; do not add it to river catch list.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Fish inventory and market candidate only",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Existing fish IDs/prices remain unchanged; not connected to inventory/render frames."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               34,
+                               26,
+                               2103,
+                               678
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "oneCompleteMilkfish": "PASS by visual inspection",
+                           "speciesSilhouette": "PASS visual review; stylization and icon scale pending",
+                           "notRiverCatch": "PASS by metadata note",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

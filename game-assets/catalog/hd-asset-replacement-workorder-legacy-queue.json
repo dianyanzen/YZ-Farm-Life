@@ -2888,6 +2888,21 @@
     "qa": "RGBA 1312x1199; corner alpha [0, 0, 0, 0]; sealed packet with visible pellets and no readable text.",
     "auditNotes": "Existing master WO-341 is one loose pellet; no bait package candidate found. Existing bait pack quantity=5 and price=15 unchanged.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 353,
+    "assetId": "PSL02-WO-353",
+    "name": "Ikan bandeng",
+    "location": "Fish inventory/market candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-353-bandeng-imagegen.png",
+    "candidateSHA256": "93c83b6c301b39584a5fd20de71172e1fe1e759d089539ac9b7657b14982ca75",
+    "gitBlob": "27626f11ffb0614ee3eede4fc2716ed157e17e0e",
+    "manifestFile": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-f69c240b-7289-47d3-8962-6cc530439ea8; source PNG retained byte-for-byte.",
+    "qa": "RGBA 2172x724; corners alpha [0, 0, 0, 0]; single slender silver milkfish, not a river catch asset.",
+    "auditNotes": "ANI-08 is generic; no species-specific bandeng master found. Existing bandeng price=32 and frame=0 are recorded without code changes.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }
