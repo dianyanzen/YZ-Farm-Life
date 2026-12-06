@@ -10188,6 +10188,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+{
+                       "assetId": "VEG-01-v2",
+                       "ownerId": "yanzen-vegetation-adult-banana",
+                       "name": "Pohon pisang dewasa",
+                       "sourceFile": "masters/VEG-01-mature-banana-plant-imagegen-v2.png",
+                       "runtimeFile": null,
+                       "variant": "single-mature-fruiting-banana-plant-without-ground-clutter",
+                       "canvasSize": [
+                           1199,
+                           1312
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           9,
+                           8,
+                           1171,
+                           1300
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "1e846ec9f95efccb5c1bd02905c4c3812b11753fa4ddc06a83160ea67db6fd1c",
+                       "gitBlob": "6e5bc1cb288d8bee87c6636f63950fdfef6afc7c",
+                       "provenance": "Native Codex ImageGen call exec-0b22a5f5-5f08-48b9-b576-b5afe1134449; generated 2026-12-06; replaces composite reference candidate for independent-asset atomicity",
+                       "styleReference": "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt": "Create one original standalone HD game asset for YZ Farm Life PSL-02: a single mature Indonesian kampung banana plant, rooted as one independently placeable plant. Premium hand-painted 3D chibi farming-game art, warm realistic painterly material detail, matching the established YFL tropical banana master style, fixed 25-degree orthographic three-quarter view. One sturdy banana pseudostem with broad lush green leaves and a small ripe banana bunch attached naturally to the plant. Show the complete plant from leaf tips to the base. Include no flowers, ground vegetation, rocks, soil mound, pot, fence, other plants, props, text, watermark, border, collage, or background. Centered with generous transparent padding, clean natural silhouette, true RGBA transparency.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Pasirluyu tropical garden; mature banana planting layout and tile footprint pending",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": null,
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 adult banana HD master candidate only; not integrated",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               9,
+                               8,
+                               1171,
+                               1300
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one fruiting mature banana plant with no ground clutter",
+                           "clearance": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

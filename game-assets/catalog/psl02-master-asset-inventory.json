@@ -4153,20 +4153,26 @@
         "auditNotes": "Standalone short-handled compost shovel visually reviewed; shovel blade, shaft, and grip are one assembled tool. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and runtime integration remain pending."
       },
     {
-      "id": "VEG-01",
-      "name": "Pohon pisang dewasa",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG+PY",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "candidatePaths": [
-        "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png"
-      ],
-      "imagegenLane": "REUSE_REVIEW",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-01",
+        "name": "Pohon pisang dewasa",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-01-mature-banana-plant-imagegen-v2.png"
+        ],
+        "imagegenLane": "REUSE_REVIEW",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "sourceSHA256": "1e846ec9f95efccb5c1bd02905c4c3812b11753fa4ddc06a83160ea67db6fd1c",
+        "provenance": "Native Codex ImageGen call exec-0b22a5f5-5f08-48b9-b576-b5afe1134449; generated 2026-12-06; replaces composite reference candidate for independent-asset atomicity",
+        "auditNotes": "Earlier banana master preserved but not admitted as atomic VEG-01 because it includes flowers, rocks, and ground vegetation. New single fruiting plant candidate visually reviewed; provenance, manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner approval pending.",
+        "supersededCandidatePaths": [
+          "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png"
+        ]
+      },
     {
         "id": "VEG-02",
         "name": "Pohon pisang muda",
