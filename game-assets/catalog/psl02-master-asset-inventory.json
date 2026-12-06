@@ -11,10 +11,10 @@
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 96,
-    "IG+PY": 19,
-    "PY": 51
+    "IG+PY": 20,
+    "PY": 50
   },
-  "imagegenCount": 119,
+  "imagegenCount": 120,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -1624,10 +1624,40 @@
       "name": "Refleksi cahaya air",
       "category": "Water and irrigation",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_CPU_ALPHA_CLEAN_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-10-water-light-reflection-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/WAT-10-water-light-reflection-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "c7a22a45b5815a9d2f7f5f6d1860b9f3924a01523f083d82136d9a7e2b03debf",
+      "candidateSHA256": "36ea1d806e18b14010034f6254f537e524fc97e5ef10d0dd111878c604e92a58",
+      "provenance": "Native Codex ImageGen call exec-421f073e-72f9-4076-8263-f9162306ef94; generated 2026-12-06 with native transparency. CPU alpha cleanup sets alpha below 64 to zero in separate derivative; original master preserved.",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceDimensions": [
+          1774,
+          887
+        ],
+        "candidateDimensions": [
+          1774,
+          887
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold64": [
+          621,
+          356,
+          1151,
+          534
+        ],
+        "preview": "PASS at 20px nominal display width on dark teal",
+        "visualReview": "PASS as subdued reflection effect; runtime blend not validated",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-11",

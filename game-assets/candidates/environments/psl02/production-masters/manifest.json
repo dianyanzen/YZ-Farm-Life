@@ -7297,6 +7297,61 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WAT-10",
+                       "ownerId": "psl02-water-light-reflection",
+                       "name": "Refleksi cahaya air",
+                       "sourceFile": "masters/WAT-10-water-light-reflection-imagegen.png",
+                       "candidateFile": "derived/WAT-10-water-light-reflection-alpha-clean-v1.png",
+                       "candidateSHA256": "36ea1d806e18b14010034f6254f537e524fc97e5ef10d0dd111878c604e92a58",
+                       "candidateGitBlob": "3f4a63f40f18c056e0c572fc422670f5e8bff180",
+                       "runtimeFile": null,
+                       "variant": "single-static-glint-cluster",
+                       "canvasSize": [
+                           1774,
+                           887
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "c7a22a45b5815a9d2f7f5f6d1860b9f3924a01523f083d82136d9a7e2b03debf",
+                       "sourceGitBlob": "e4009be9297e6cb72bd56f9412ec7121bdb0b27a",
+                       "provenance": "Native Codex ImageGen call exec-421f073e-72f9-4076-8263-f9162306ef94; generated 2026-12-06 with native transparency. CPU alpha cleanup sets alpha below 64 to zero in separate derivative; original master preserved.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-02-deep-river-water-imagegen.png",
+                       "generationPrompt": "One compact cluster of three short broken silver-green daylight glints on calm blue-teal water, narrow soft-edged horizontal strokes and tiny flecks, muted, subtle, no rays or emitted light. Hand-painted 25-degree orthographic view, isolated true transparent RGBA; distinct from rings and foam.",
+                       "consumer": "Single static water-light glint candidate. Animation, day/night behavior and runtime blend are not defined.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 river surface only; exact points and timing not assigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "anchor": "center",
+                           "depth": "water-effect",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1774,
+                               887
+                           ],
+                           "colorMode": "RGBA",
+                           "alphaBoundsThreshold64": [
+                               621,
+                               356,
+                               1151,
+                               534
+                           ],
+                           "boundaryCheck": "PASS: no visible alpha touches image edge",
+                           "alphaCleanup": "PASS: low-alpha chromatic fringe removed from derivative only",
+                           "preview": "PASS on dark-teal water at 20px nominal display width",
+                           "visualReview": "PASS as isolated subdued daylight glint candidate; runtime blend not validated",
+                           "runtimeScale": "NOT_RUN",
+                           "runtimeIntegration": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
