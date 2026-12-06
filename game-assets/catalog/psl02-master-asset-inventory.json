@@ -4168,17 +4168,23 @@
       "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
     },
     {
-      "id": "VEG-02",
-      "name": "Pohon pisang muda",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-02",
+        "name": "Pohon pisang muda",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "HYBRID_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-02-young-banana-plant.png"
+        ],
+        "sourceSHA256": "7b655ebcc2a517b9c664f06db3cd0b4450c41dbad08c32ad4313074cb0080365",
+        "provenance": "Native Codex ImageGen call exec-1667c3b3-3100-408e-ba63-62cffc9e7bb6; generated 2026-12-06; styled against verified banana master",
+        "auditNotes": "Standalone young banana plant visually reviewed as distinct from adult fruiting banana tree. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement and scale against adult banana remain pending."
+      },
     {
       "id": "VEG-03",
       "name": "Pohon mangga",
