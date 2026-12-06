@@ -4081,17 +4081,23 @@
         "auditNotes": "Standalone tied rice-straw bundle master visually reviewed and verified against manifest SHA-256, Git blob, and RGBA PNG decode. Placement, scale, and runtime integration remain pending."
       },
     {
-      "id": "LST-12",
-      "name": "Karung pakan",
-      "category": "Poultry and compost",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "LST-12",
+        "name": "Karung pakan",
+        "category": "Poultry and compost",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/LST-12-closed-chicken-feed-sack.png"
+        ],
+        "sourceSHA256": "71499910d14a1cba97b3e60f89d48dbfe1d0ea1fea958ce8e7d1b08c1043cbe8",
+        "provenance": "Native Codex ImageGen edit call exec-a149025e-2ec2-46f0-a2fb-eb8de0e9198d; generated 2026-12-06; initial open-mouth candidate rejected",
+        "auditNotes": "Standalone closed woven feed sack visually reviewed; previous open-mouth candidate is explicitly rejected. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and runtime integration remain pending."
+      },
     {
       "id": "LST-13",
       "name": "Wadah kompos",
