@@ -3727,11 +3727,17 @@
       "category": "Inggit warung",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-12-tumbler-kopi-tubruk.png"
+      ],
+      "sourceSHA256": "45dbf470e2f7755c2652c116d294cf9e6af2fae1a2ed0d078183fbecb42e960c",
+      "provenance": "Native Codex ImageGen call exec-bfde54fb-ff1e-46bf-a8f3-bb16911c86ab; generated 2026-12-06",
+      "auditNotes": "Existing individual ImageGen master verified: 1536x1024 RGBA, SHA-256 matches manifest and Git blob; no regeneration needed."
     },
     {
       "id": "WRG-13",
