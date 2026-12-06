@@ -716,6 +716,27 @@
       "provenance": "Native Codex ImageGen call exec-5ecd56fb-efc5-452a-ab2c-3b0130712d0d; generated 2026-12-06; SHD-08 style only",
       "qa": "1536x1024 RGBA; alpha-32 bounds [121,60,1411,964]; one stable broad fertilizer sack on neutral background.",
       "auditNotes": "A separate wide lower-stack variant; preserve existing 19x17 runtime base. Candidate scale and relation to upper item 243 remain pending; SHD-08 is a reference only."
+    },
+    {
+      "workOrderNumber": 243,
+      "assetId": "INT-243",
+      "name": "Karung pupuk bagian atas Yanzen",
+      "location": "PSL-02 / Yanzen shed interior / fertilizer stack top",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v8/shed-fertilizer-top.png",
+      "existingRuntimeSHA256": "08e7403e2d699e05ef135f875f02d68019b229982377b357463992945f433176",
+      "existingRuntimeCanvasSize": [
+        16,
+        16
+      ],
+      "relatedMasterReference": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-08-tied-fertilizer-sack.png",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-243-shed-fertilizer-top-imagegen.png",
+      "candidateSHA256": "ff803203b85e193843d76b9aa765bf47e18ea6052e079184085ead72aeb1ac24",
+      "provenance": "Native Codex ImageGen call exec-ce086ae3-857a-4bc5-87c4-72e7d13ac270; generated 2026-12-06; SHD-08 style only",
+      "qa": "1312x1199 RGBA; alpha-32 bounds [337,126,966,1031]; one compact upper fertilizer sack reviewed on neutral background.",
+      "auditNotes": "Distinct smaller upper-stack variant, independently generated from lower item 242. Existing 16x16 runtime top remains. No file is shared across owners; stack scale and z-depth await review."
     }
   ]
 }

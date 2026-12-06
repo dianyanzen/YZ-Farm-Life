@@ -11921,6 +11921,67 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-243",
+                     "workOrderNumber": 243,
+                     "ownerId": "yanzen-shed-fertilizer-stack-top",
+                     "name": "Karung pupuk bagian atas Yanzen",
+                     "sourceFile": "masters/INT-243-shed-fertilizer-top-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "one-compact-narrow-tied-fertilizer-sack-green-stripe-upper-stack",
+                     "canvasSize": [
+                       1312,
+                       1199
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       337,
+                       126,
+                       966,
+                       1031
+                     ],
+                     "alphaRange": [
+                       0,
+                       255
+                     ],
+                     "sourceSHA256": "ff803203b85e193843d76b9aa765bf47e18ea6052e079184085ead72aeb1ac24",
+                     "gitBlob": "7d047ada18f78c6781d42c0c6a24e7c91f91918d",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v8/shed-fertilizer-top.png",
+                     "existingRuntimeSHA256": "08e7403e2d699e05ef135f875f02d68019b229982377b357463992945f433176",
+                     "relatedMasterStyleReference": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-08-tied-fertilizer-sack.png",
+                     "relatedMasterSHA256": "fcc6ffb513d9e588753a380b063e8aa456db158601bf396e47026dbbdb3835e1",
+                     "provenance": "Native Codex ImageGen call exec-ce086ae3-857a-4bc5-87c4-72e7d13ac270; generated 2026-12-06; existing SHD-08 used only as style/material reference; upper-stack size variant absent",
+                     "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-08-tied-fertilizer-sack.png",
+                     "generationPrompt": "Create one independent HD candidate for YZ Farm Life item 243, the upper/smaller sack in a two-sack fertilizer stack in Yanzen tool shed. Match SHD-08 tan woven burlap and restrained green stripes. One compact slightly narrower rounded tied sack, visibly smaller and less broad than lower sack variant, cord closure visible. Fixed 25-degree orthographic three-quarter view, cozy hand-painted 2.5D farming RPG art. Transparent background. One upper sack only; no lower sack, stack, floor, shelf, labels, text, logo, people, or scene.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen shed fertilizer stack upper anchor",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Existing top runtime is 16x16; size, overlap, and z-depth with lower variant need validation."
+                     },
+                     "consumer": "Yanzen shed fertilizer upper-stack master candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         255
+                       ],
+                       "alphaBoundsThreshold32": [
+                         337,
+                         126,
+                         966,
+                         1031
+                       ],
+                       "boundaryCheck": "PASS: full sack silhouette clears canvas edges",
+                       "visualReview": "PASS: one narrow tall tied burlap sack with green stripes on neutral green",
+                       "atomicity": "PASS: one sack only",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
