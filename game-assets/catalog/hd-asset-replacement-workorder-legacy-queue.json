@@ -972,6 +972,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [274, 53, 1259, 984]; framed slatted vent visually reviewed.",
     "auditNotes": "Runtime is a 23x16 original icon. No HD physical vent master found. Candidate isolated; wall cutout, scale, and lighting integration pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 256,
+    "assetId": "INT-256",
+    "name": "Cahaya ventilasi",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "KEEP",
+    "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-vent-light.png",
+    "existingRuntimeSHA256": "60f85a78e061c44e9d89f438e89a884ae644b525f01955219cc92ac274b3014b",
+    "gitBlob": "e251577bdeb9216e8debff5278c4813ea90c0de8",
+    "existingAssetsReviewed": [
+      "game-assets/catalog/yanzen-interior-v7.json",
+      "game-assets/catalog/psl02-master-asset-inventory.json"
+    ],
+    "provenance": "Original project pixel-art runtime effect, tracked in Git; no new artwork generated.",
+    "qa": "40x50 RGBA; alpha range [0, 56]; alpha-32 bounds [6, 7, 31, 26]; existing narrow light-beam effect preserved.",
+    "auditNotes": "Existing runtime effect is specifically shed-vent-light.png (catalog alias shedWindowLight); it is an effect layer, not a physical vent panel. Keep unchanged; no duplicate master created.",
+    "status": "KEEP_EXISTING_RUNTIME_EFFECT"
   }
   ]
 }
