@@ -136,6 +136,9 @@
                        "ownerId":  "STRUCT-004-deck",
                        "name":  "Permukaan jembatan",
                        "sourceFile":  "masters/INF-08-bridge-deck-material.png",
+                       "candidateFile":  "derived/INF-08-bridge-deck-seamless-v1.png",
+                       "candidateSHA256":  "8fe3e259d416560e551a9ab5441c0d9ca4a9973eab4c2cc04c6140718ab81bf9",
+                       "candidateGitBlob":  "c0ba2de55ec1a61c951406867bac7c809060f348",
                        "runtimeFile":  null,
                        "variant":  "surface-master",
                        "canvasSize":  [
@@ -175,6 +178,7 @@
                                                  ],
                                   "visualReview":  "PASS as isolated wood material master",
                                   "edgeContinuity":  "FAIL for seamless tiling; tested 3x3 tile edge MAE: left-right 9.63 RGB, top-bottom 49.53 RGB",
+                                  "seamlessDerivative":  "PASS; CPU 64px opposing-edge blend; candidate edge MAE 0/0; 2x2 repeat preview reviewed",
                                   "runtimeScale":  "NOT_RUN",
                                   "desktopMobile":  "NOT_RUN",
                                   "ownerVisualApproval":  "PENDING"

@@ -838,11 +838,43 @@
       "category": "Roads and infrastructure",
       "priority": "P0",
       "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_MASTER_CPU_DERIVATIVE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-08-bridge-deck-material.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-08-bridge-deck-seamless-v1.png"
+      ],
+      "sourceSHA256": "20110eb0473ce4a669fae36cf57c5485d76a8ceab94bf60a045a8f25c085ffa9",
+      "candidateSHA256": "8fe3e259d416560e551a9ab5441c0d9ca4a9973eab4c2cc04c6140718ab81bf9",
+      "provenance": "Existing Native Codex ImageGen exec-9f6c4cbd-4534-4f17-995d-c915bdffa500 preserved unchanged; deterministic CPU seam derivative from scripts/game-assets/seamless-material.py --blend-px 64; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceDimensions": [
+          1254,
+          1254
+        ],
+        "candidateDimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "sourceEdgeMAE_RGB": [
+          9.63,
+          49.53
+        ],
+        "candidateEdgeMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "repeatPreview": "PASS: 2x2 preview inspected; no obvious tile seam",
+        "visualReview": "PASS as bridge wood surface candidate",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-09",
