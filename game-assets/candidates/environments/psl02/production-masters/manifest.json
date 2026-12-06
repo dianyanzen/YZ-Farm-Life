@@ -9125,6 +9125,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-08-04",
+                       "ownerId": "yanzen-hand-axe-tool-inventory-icon",
+                       "name": "Ikon inventaris kapak",
+                       "sourceFile": "masters/TLS-08-04-axe-inventory-icon-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-compact-hand-axe-inventory-icon",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           153,
+                           197,
+                           1160,
+                           1077
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "22177dd4be1952d76b54e0fe8acc5646c531fc0969b06b8498dfc70be802448c",
+                       "gitBlob": "225163806964b5580e50fc9fa2e57c4cb588f916",
+                       "provenance": "Native Codex ImageGen built-in call exec-50a2582a-7e16-4740-8a5e-4a507ab4d801; generated 2026-12-06 with transparent background, referenced TLS-04 master. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TLS-04-hand-axe-imagegen.png",
+                       "generationPrompt": "Create one standalone inventory artwork master for the same compact traditional Indonesian hand axe (kapak) shown in the reference. Preserve its sturdy short wood handle, wrapped grip and single broad curved forged-steel head, warm hand-painted pixel-inspired cozy Sundanese farming RPG style. Compose the full single axe in a compact, clear diagonal silhouette readable at small inventory-icon size, centered with generous transparent padding on a square canvas. No UI frame, tile, badge, text, extra objects, hands, character, ground, cast shadow, glow, background, checkerboard, collage, or cropping. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inventory icon paired only with TLS-04; exact slot pixel size and runtime binding unverified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Visual center; UI slot anchor unverified",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone hand axe inventory-icon master candidate only; not a world or held-object replacement and not integrated into runtime UI.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1254,
+                               1254
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               153,
+                               197,
+                               1160,
+                               1077
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one complete compact axe icon",
+                           "runtimeScale": "NOT_RUN",
+                           "uiSlotFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
