@@ -4561,17 +4561,23 @@
         "auditNotes": "No separate fallen-leaf object master was found. Generated a single leaf; SHA-256, Git blob, RGBA decode, and neutral-background alpha preview verified. Ground placement and owner approval pending."
       },
     {
-      "id": "VEG-24",
-      "name": "Tunggul pohon",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-24",
+        "name": "Tunggul pohon",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-24-tree-stump.png"
+        ],
+        "sourceSHA256": "5a99994e0f4de5c7506bcf90a6f343bc4de822b5f2c181431b6ef7014b5095a7",
+        "provenance": "Native Codex ImageGen call exec-fe1cb6cd-bca5-49cc-81a1-e51e4451b87a; generated 2026-12-06",
+        "auditNotes": "Standalone cut tree stump with one continuous trunk section and visible cross-section; no independent props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Ground clearance, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-25",
       "name": "Batang kayu tumbang",
