@@ -11684,6 +11684,63 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-232",
+                     "workOrderNumber": 232,
+                     "ownerId": "yanzen-home-interior-door",
+                     "name": "Pintu interior rumah Yanzen",
+                     "sourceFile": "masters/INT-232-home-interior-door-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-closed-teak-interior-door-with-woven-inset-dark-latch-and-jamb",
+                     "canvasSize": [
+                       1024,
+                       1536
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       173,
+                       106,
+                       852,
+                       1427
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "835299fa120cda85ad024bc05361d3f0fb7b64e3d8e6ecebdbb3328665e4835a",
+                     "gitBlob": "76cd93caeb7b0171aa3d199b158adb742c921338",
+                     "provenance": "Native Codex ImageGen call exec-1c65d31e-0432-4ef9-90c8-6394942e52d8; generated 2026-12-06; no interior door source or layout slot found; home cabinet master used as wood-style reference",
+                     "styleReference": "game-assets/masters/locations/yanzen/v2/home-cabinet.png",
+                     "generationPrompt": "Create one standalone HD candidate for YZ Farm Life item 232, an interior wooden door for Yanzen home. Match the warm YFL teak and woven bamboo material style of the reference. One closed teak door leaf with recessed panels, dark iron latch, small woven accent panel near upper third, straight-on vertical wall object with subtle fixed 25-degree orthographic view. Include a narrow matching teak jamb as part of same door assembly. Transparent background. No surrounding wall, room, people, text, watermark, or extra object. Keep dimensions and placement neutral for review.",
+                     "candidatePlacement": {
+                       "status": "UNRESOLVED_NO_RUNTIME_SLOT",
+                       "location": "Yanzen home interior; no door anchor in src/lib/game/yanzen-room-layout.json",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Door direction, size, wall opening, collision, and access role are not defined; candidate must remain isolated."
+                     },
+                     "consumer": "Yanzen home interior door HD candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         173,
+                         106,
+                         852,
+                         1427
+                       ],
+                       "boundaryCheck": "PASS: complete door assembly clears canvas edges",
+                       "visualReview": "PASS: one closed teak door with woven accent on neutral background",
+                       "atomicity": "PASS: one door assembly with jamb; no wall or room",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

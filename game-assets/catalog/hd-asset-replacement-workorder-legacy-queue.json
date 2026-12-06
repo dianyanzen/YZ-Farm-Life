@@ -479,6 +479,20 @@
       "provenance": "Existing homeLampLight key in src/lib/game/yanzen-interior-art.ts and night-phase placement in src/lib/game/yanzen-room-layout.json.",
       "qa": "RGBA PNG decodes; alpha range 0..91 for translucent lamp glow; runtime layout matches 82x61 display and NIGHT phase; placement/phase evidence PASS.",
       "auditNotes": "Integrated translucent lamp-light effect; not a separate decorative prop. Preserve the existing runtime effect and avoid generating a duplicate. No change to lighting behavior."
+    },
+    {
+      "workOrderNumber": 232,
+      "assetId": "INT-232",
+      "name": "Pintu interior rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-232-home-interior-door-imagegen.png",
+      "candidateSHA256": "835299fa120cda85ad024bc05361d3f0fb7b64e3d8e6ecebdbb3328665e4835a",
+      "provenance": "Native Codex ImageGen call exec-1c65d31e-0432-4ef9-90c8-6394942e52d8; generated 2026-12-06; no interior door source or layout anchor found",
+      "qa": "1024x1536 RGBA; alpha-32 bounds [173,106,852,1427]; one door assembly with frame; visual review PASS.",
+      "auditNotes": "Candidate master only; existing runtime layout has no interior door key. Direction, opening size, access/collision role and placement remain unresolved; no runtime changes."
     }
   ]
 }
