@@ -8063,6 +8063,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "FRM-03",
+                       "ownerId": "yanzen-cucumber-stage-2-leafy-growth",
+                       "name": "Timun tahap pertumbuhan daun",
+                       "sourceFile": "masters/FRM-03-cucumber-leafy-growth-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-young-cucumber-plant-multiple-true-leaves",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           288,
+                           46,
+                           1185,
+                           968
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "21cae425a96b3ffbcb78bae22551708d0cc9c69c42307f94d8ab580bbb1a1120",
+                       "gitBlob": "acc18b5d0188f63f72ca9fd8261432a225f1e751",
+                       "provenance": "Native Codex ImageGen built-in call exec-60753df8-0083-4287-b583-9c3db5585784; generated 2026-12-06 with transparent background. FRM-02 used for style reference only. Original PNG preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-02-cucumber-sprout-imagegen.png",
+                       "generationPrompt": "One PSL-02 cucumber at leafy growth stage, distinctly more mature than two-cotyledon sprout: short central stem, several broad textured true cucumber leaves at varied heights, two small side shoots, no flowers, fruit, tendrils, trellis, soil, pot or other objects. Original HD stylized cozy farming RPG art; FRM-02 reference only for soft painted foliage, warm muted greens, restrained outline. Single upright plant, 25-degree orthographic three-quarter view, ground anchor stem base centered, full silhouette and transparent margin. Diffuse daylight, no glow or cast shadow. Genuine transparent RGBA; no background, text, watermark, props, collage, checkerboard.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 cucumber crop stage 2; crop plot instance and render scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Stem base; exact runtime pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 cucumber crop stage master candidate only; packed legacy crop sheet retained unchanged and not replaced.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               288,
+                               46,
+                               1185,
+                               968
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one leafy cucumber plant without flowers or fruit",
+                           "runtimeScale": "NOT_RUN",
+                           "cropStageContinuity": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

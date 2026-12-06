@@ -3114,10 +3114,15 @@
       "name": "Timun tahap pertumbuhan daun",
       "category": "Farming",
       "priority": "P0",
-      "method": "EX+PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-03-cucumber-leafy-growth-imagegen.png"
+      ],
+      "sourceSHA256": "21cae425a96b3ffbcb78bae22551708d0cc9c69c42307f94d8ab580bbb1a1120",
+      "provenance": "Native Codex ImageGen call exec-60753df8-0083-4287-b583-9c3db5585784"
     },
     {
       "id": "FRM-04",
