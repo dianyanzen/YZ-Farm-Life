@@ -859,6 +859,63 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WAT-13",
+                       "ownerId":  "PSL02-sluice-control",
+                       "name":  "Pintu air",
+                       "sourceFile":  "masters/WAT-13-manual-sluice-gate.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-closed-manual-gate",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             417,
+                                                             127,
+                                                             1097,
+                                                             921
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "38a5585baaf4df1c42616e11553197e54d7587518e42085733ebb489ff488718",
+                       "gitBlob":  "d557669d22e9761afc530858b281c884cfa1413e",
+                       "provenance":  "Native Codex ImageGen call exec-bc77dede-6881-460a-92a3-40bcc49c1f40; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One original standalone HD candidate WAT-13, a small manual sluice gate mechanism for a fictional village channel. Warm hand-painted YZ Farm Life stone and wood, fixed 25-degree orthographic three-quarter view. One complete stone frame with a single vertical dark teak gate board sliding in side grooves and a short attached hand lift handle. Gate closed, no water. Compact isolated functional silhouette, true transparent RGBA and margin. No channel, water, pipe, basin, river, outlet, extra gates, people, scenery, text or marks. Visual candidate only; no hydraulic capacity or operating claims.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "PSL-02 water network candidate; exact channel placement and connections undecided",
+                                                  "flowDirection":  null,
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 sluice master candidate only; no water path or runtime integration",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 417,
+                                                                 127,
+                                                                 1097,
+                                                                 921
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one closed manual sluice gate distinct from faucet/valve",
+                                  "hydraulicFunction":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
