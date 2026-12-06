@@ -1126,6 +1126,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [60, 17, 1463, 1012]; one shuttered kiosk visually reviewed.",
     "auditNotes": "No existing closed vegetable kiosk master found. Open kiosk MKT-262 is a different service state and remains separate. Candidate is isolated; gameplay use/placement/scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 264,
+    "assetId": "MKT-264",
+    "name": "Lapak benih",
+    "location": "PSL-01 Pasar Warga",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-264-seed-vendor-stall-imagegen.png",
+    "candidateSHA256": "2385abb672b500d686a1d21bb6ee24883493df75d7e8db4bd2a3cfa875b5e2f1",
+    "gitBlob": "e61942684808583ca6540557bab8ba92a217c8dc",
+    "provenance": "Native Codex ImageGen call exec-f4a02463-b3e0-43b5-937e-4083c188429f; generated 2026-12-07; copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [295, 13, 1230, 1013]; one empty seed vendor kiosk reviewed.",
+    "auditNotes": "No exact seed stall HD candidate found. Seed sacks from PSL-02 are separate product assets and were not merged; no seed inventory or signage included. Placement/gameplay remains pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

@@ -157,6 +157,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-264",
+      "workOrderNumber": 264,
+      "ownerId": "psl01-seed-vendor-stall",
+      "name": "Lapak benih",
+      "sourceFile": "masters/MKT-264-seed-vendor-stall-imagegen.png",
+      "runtimeFile": null,
+      "variant": "compact-bamboo-awning-seed-counter-with-three-empty-built-in-display-bays",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        295,
+        13,
+        1230,
+        1013
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "2385abb672b500d686a1d21bb6ee24883493df75d7e8db4bd2a3cfa875b5e2f1",
+      "gitBlob": "e61942684808583ca6540557bab8ba92a217c8dc",
+      "provenance": "Native Codex ImageGen call exec-f4a02463-b3e0-43b5-937e-4083c188429f; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One compact freestanding seed-selling stall: waist-high teak counter with woven bamboo front, simple bamboo awning on two posts, three built-in empty shallow display bays; no seeds, packets, plants, signs, people; 25-degree 3/4; cozy painterly 2.5D; transparent background.",
+      "consumer": "PSL-01 seed vendor stall candidate; seed products remain separate assets; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga beside market access aisle",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Stall footprint, aisle clearance, and inventory interaction anchor remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          295,
+          13,
+          1230,
+          1013
+        ],
+        "boundaryCheck": "PASS: canopy, counter, and feet inside canvas",
+        "visualReview": "PASS: one open seed counter with built-in empty display bays, no loose inventory",
+        "atomicity": "PASS: one independent vendor stall",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
