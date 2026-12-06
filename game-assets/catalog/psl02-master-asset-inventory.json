@@ -1437,11 +1437,35 @@
       "category": "Water and irrigation",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-05-stone-retaining-wall.png"
+      ],
+      "sourceSHA256": "343d6dffd1c76fc0dd20a76cb615b9fea601ef35c9c5dd57d10c7222e3e0eb3c",
+      "provenance": "Native Codex ImageGen call exec-a8c221fb-2512-436d-bfe7-4f10e93b42fe; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          288,
+          272,
+          1246,
+          803
+        ],
+        "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+        "visualReview": "PASS as built retaining wall section, distinct from natural bank",
+        "geotechnical": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-06",
