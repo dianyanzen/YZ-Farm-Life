@@ -146,6 +146,22 @@
       "provenance": "Native Codex ImageGen call exec-f76096ce-0f88-418e-a604-8d48175551df; generated 2026-12-06; no standalone pillow master found; existing bed assembly includes one pillow",
       "qa": "1536x1024 RGBA; threshold-32 alpha bounds recorded; one object only; proposed uniform display size 12x8 world px; placement and owner approval pending.",
       "auditNotes": "No independent pillow master existed. The high-resolution bed source contains an assembled pillow, so this independent master is isolated for future review; do not layer it into the current bed runtime until the assembled bedding duplication is resolved."
+    },
+    {
+      "workOrderNumber": 217,
+      "assetId": "INT-217",
+      "name": "Selimut rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingAssemblyReference": "game-assets/masters/locations/yanzen/v2/home-bed.png",
+      "existingAssemblySHA256": "d2856380bd642b714f63a9d674d95ac195bf7ecc9fa1607c279271f1bdd12c56",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-217-home-blanket-imagegen.png",
+      "candidateSHA256": "dfbdc1034230da2b01ca75c7ea09bd31e8296c7bd19335e7f6f252d76036b65c",
+      "provenance": "Native Codex ImageGen call exec-824df35a-859c-4cd8-be49-19c4660b4ff4; generated 2026-12-06; no standalone blanket master found; existing bed assembly includes a batik blanket",
+      "qa": "1536x1024 RGBA; alpha-32 bounds [308,131,1226,891]; single folded blanket over neutral background; separate scale and placement not proposed.",
+      "auditNotes": "Existing bed master already contains an assembled batik blanket. Candidate is kept independent and isolated; do not crop the bed source or overlay this candidate into runtime until the bed assembly is formally disassembled and an approved placement contract exists."
     }
   ]
 }

@@ -11212,6 +11212,65 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-217",
+                     "workOrderNumber": 217,
+                     "ownerId": "yanzen-home-interior-blanket",
+                     "name": "Selimut rumah Yanzen",
+                     "sourceFile": "masters/INT-217-home-blanket-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-folded-indigo-gold-batik-quilt",
+                     "canvasSize": [
+                       1536,
+                       1024
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       308,
+                       131,
+                       1226,
+                       891
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "dfbdc1034230da2b01ca75c7ea09bd31e8296c7bd19335e7f6f252d76036b65c",
+                     "gitBlob": "5c495f3e19dcf4e64dc750474dc45cae9b218c11",
+                     "existingAssemblyReference": "game-assets/masters/locations/yanzen/v2/home-bed.png",
+                     "existingAssemblySHA256": "d2856380bd642b714f63a9d674d95ac195bf7ecc9fa1607c279271f1bdd12c56",
+                     "provenance": "Native Codex ImageGen call exec-824df35a-859c-4cd8-be49-19c4660b4ff4; generated 2026-12-06; no standalone blanket master found; style reference was the existing bed master",
+                     "styleReference": "game-assets/masters/locations/yanzen/v2/home-bed.png",
+                     "generationPrompt": "Create one independent high-definition game asset for YZ Farm Life work-order item 217: a standalone bed blanket. Use the existing bed master only as style and textile-pattern reference: match its blue-indigo fabric and warm golden Sundanese geometric/bamboo-inspired batik motifs, cozy pixel-textured 2.5D hand-painted finish. One folded rectangular quilt/blanket viewed from a fixed 25-degree orthographic angle from above, shaped as a detachable bed asset, with natural soft folds and a clean finished gold-patterned border. Transparent background, centered with generous padding. No pillow, bed, mattress, furniture, room, people, text, watermark, or additional objects.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home bed cover",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Existing assembled bed already includes a batik blanket; do not overlay this candidate without an approved disassembly and placement plan."
+                     },
+                     "consumer": "Yanzen home blanket HD master candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         308,
+                         131,
+                         1226,
+                         891
+                       ],
+                       "boundaryCheck": "PASS: silhouette clears canvas edges",
+                       "visualReview": "PASS: single folded indigo quilt with gold batik pattern over neutral green",
+                       "atomicity": "PASS: no bed, pillow, or other object included",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
