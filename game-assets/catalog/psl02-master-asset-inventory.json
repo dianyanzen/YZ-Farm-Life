@@ -572,10 +572,37 @@
       "name": "Material aspal jalan utama",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-01-main-road-asphalt-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-01-main-road-asphalt-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "public/game/assets/terrain/field/road-0.svg",
+        "src/lib/game/terrain-art.ts",
+        "src/lib/game/modular-outdoor.ts"
+      ],
+      "sourceSHA256": "e25771241c10791c89686e1d5e24ab8a6dcd689bc21994a8958fe66cb1bfec58",
+      "candidateSHA256": "de78baeeabdcd22b59397b750ba073544ad54475cc98f9b9aa52f1ffd25b949d",
+      "provenance": "Native Codex ImageGen exec-946e3fc7-d364-4076-b102-a02d18742e6d; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: unmarked charcoal asphalt aggregate, no lane or edge markings",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-02",

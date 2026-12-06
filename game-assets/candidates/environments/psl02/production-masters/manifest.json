@@ -6692,6 +6692,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INF-01",
+                       "ownerId": "psl02-main-road-asphalt",
+                       "name": "Material aspal jalan utama",
+                       "sourceFile": "masters/INF-01-main-road-asphalt-imagegen.png",
+                       "candidateFile": "derived/INF-01-main-road-asphalt-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "e25771241c10791c89686e1d5e24ab8a6dcd689bc21994a8958fe66cb1bfec58",
+                       "sourceGitBlob": "767059ffad7219c45e9841bfcbe20468de8476fc",
+                       "candidateSHA256": "de78baeeabdcd22b59397b750ba073544ad54475cc98f9b9aa52f1ffd25b949d",
+                       "candidateGitBlob": "3c3adafcb24ebba9aa0347fd63af92105211c5b6",
+                       "gitBlob": "767059ffad7219c45e9841bfcbe20468de8476fc",
+                       "provenance": "Native Codex ImageGen call exec-946e3fc7-d364-4076-b102-a02d18742e6d; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TER-11-gravelly-earth-imagegen.png; game-assets/candidates/environments/psl02/production-masters/masters/TER-05-packed-yard-earth-imagegen.png",
+                       "generationPrompt": "Square seamless unmarked charcoal-gray main-road asphalt, fine compacted aggregate, subtle tonal variation, maintained surface; no line markings, edges, potholes, drains, vehicles, shadows or text.",
+                       "consumer": "Existing road-0..road-4 SVGs are legacy 20x20 geometry/material pieces. No dedicated HD unmarked asphalt material master found; candidate isolated, no roadway geometry altered.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 existing main road surface; geometry and exact mapping unchanged",
+                           "surface": "repeatable full-bleed road material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: opposing edges match exactly after seam derivative",
+                           "visualReview": "PASS as isolated unmarked asphalt material candidate",
+                           "consumer": "LEGACY_ROAD_SVGS_RETAINED",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
