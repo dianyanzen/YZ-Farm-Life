@@ -3630,10 +3630,16 @@
       "name": "Toples kopi",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-06-ground-coffee-glass-jar-imagegen.png"
+      ],
+      "sourceSHA256": "b879702021ca7fbd4e67face620e8e74af7df6b6e9f9e3df7570fbafb240a343",
+      "provenance": "Native Codex ImageGen call exec-6809c108-2bf5-4628-ade9-db4300c5d8d3",
+      "auditNotes": "No master named for coffee jar/ground coffee was found; WRG-15 is glass kerupuk jar with a separate owner."
     },
     {
       "id": "WRG-07",

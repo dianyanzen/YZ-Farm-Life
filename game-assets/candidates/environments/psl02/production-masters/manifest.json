@@ -9656,6 +9656,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-06",
+                       "ownerId": "inggit-warung-ground-coffee-jar",
+                       "name": "Toples kopi warung Inggit",
+                       "sourceFile": "masters/WRG-06-ground-coffee-glass-jar-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-clear-glass-jar-of-ground-coffee-with-dark-metal-lid",
+                       "canvasSize": [
+                           1199,
+                           1312
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           272,
+                           132,
+                           913,
+                           1173
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "b879702021ca7fbd4e67face620e8e74af7df6b6e9f9e3df7570fbafb240a343",
+                       "gitBlob": "d8a5ff280478add0f5dbcec53ed5a620c1aa0552",
+                       "provenance": "Native Codex ImageGen built-in call exec-6809c108-2bf5-4628-ade9-db4300c5d8d3; generated 2026-12-06 with transparent background, referenced WRG-05 for visual style only. No existing ground-coffee jar master found. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-05-warung-wall-display-shelf-imagegen.png",
+                       "generationPrompt": "Create one standalone traditional glass jar of ground coffee for Inggit's Sundanese warung. A single clear cylindrical glass jar with thick glass base, warm dark brown ground coffee visible through glass, and a simple fitted dark metal lid; no label or text. Premium hand-painted pixel-inspired cozy Sundanese farming RPG style matching the reference materials, 25-degree orthographic three-quarter view, complete isolated silhouette centered with transparent padding. One jar only, no cup, beans outside, scoop, shelf, table, hands, character, background, cast shadow, glow, checkerboard, collage, frame, text or watermark. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inggit warung coffee jar; shelf/counter placement, display scale and interaction unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Jar base center; support surface not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone ground-coffee jar candidate for WRG-06; distinct from WRG-15 glass kerupuk jar. No runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1199,
+                               1312
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               272,
+                               132,
+                               913,
+                               1173
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one clear jar filled with ground coffee and fitted lid",
+                           "runtimeScale": "NOT_RUN",
+                           "supportSurfaceFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
