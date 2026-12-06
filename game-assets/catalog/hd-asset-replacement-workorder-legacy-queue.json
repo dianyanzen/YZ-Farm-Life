@@ -1843,6 +1843,28 @@
     "qa": "1536x1024 RGBA; alpha bounds threshold 8 [145,64,1393,979]; one straight panel; one corner alpha pixel is 1/255 and is visually transparent; scale/layout not tested.",
     "auditNotes": "No PSL-03 resident-yard panel master found. Existing PSL-02 HOM-15 is personal Yanzen-yard owned and is not shared; terrain fence SVGs are not residential HD masters. Candidate is one standalone panel only. Yard footprint, gate opening, scale and collision remain unverified.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 299,
+    "assetId": "TER-299",
+    "name": "Gerbang pekarangan generik",
+    "location": "PSL-03 Gang Pasirluyu / generic resident-yard entrance gate",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/HOM-16-single-leaf-yard-gate.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/FRM-16-bamboo-garden-gate.png",
+      "game-assets/candidates/environments/psl03/production-masters/masters/TER-298-generic-residence-bamboo-fence-panel-imagegen.png",
+      "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "bf6af2205ea97dfbd9038f5c8a8bc5a66a1d1f82e093842674c8e64b17ea2b5c",
+    "referenceGitBlob": "25d6b336998584d8668dbd62a31c8627098599dc",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-299-generic-residence-gate-imagegen.png",
+    "candidateSHA256": "dad0cb0e2d2fac6563d1d99e01c9dfb3027586ea3f5d21ac94c8ac0b52b23eb6",
+    "gitBlob": "441ecbe83fbc933d49de7278fb7768670f5dc57c",
+    "provenance": "Native Codex ImageGen call exec-064fda74-5720-43d6-afef-72d1be5c6b60; generated 2026-12-07; RGBA source preserved byte-for-byte. HOM-16 and TER-298 supplied as visual references only.",
+    "qa": "1312x1199 RGBA; alpha bounds threshold 8 [238,36,1074,1151]; all four corner alpha 0; one closed gate; scale and path not tested.",
+    "auditNotes": "No PSL-03 generic yard gate master found. Existing HOM-16 is personal Yanzen-yard owned; FRM-16 serves the crop garden. New candidate pairs conceptually with TER-298 but yard/road opening, collision, walkability and visual scale remain unverified.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

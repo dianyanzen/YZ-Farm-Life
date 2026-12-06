@@ -906,6 +906,105 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-299",
+      "workOrderNumber": 299,
+      "ownerId": "psl03-generic-residence-01",
+      "objectId": "psl03-generic-residence-01-gate-01",
+      "name": "Gerbang pekarangan generik ? daun tunggal",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-299-generic-residence-gate-imagegen.png",
+      "runtimeFile": null,
+      "variant": "closed single-leaf woven-bamboo gate in teak frame with two posts, hinges and latch",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        238,
+        36,
+        1074,
+        1151
+      ],
+      "sourceSHA256": "dad0cb0e2d2fac6563d1d99e01c9dfb3027586ea3f5d21ac94c8ac0b52b23eb6",
+      "gitBlob": "441ecbe83fbc933d49de7278fb7768670f5dc57c",
+      "provenance": "Native Codex ImageGen call exec-064fda74-5720-43d6-afef-72d1be5c6b60; generated 2026-12-07. Existing PSL-02 HOM-16 gate and PSL-03 TER-298 fence were references only; no source pixels reused.",
+      "generationPrompt": "One original standalone closed single-leaf woven-bamboo yard gate for a generic non-NPC resident house; dark teak frame and two posts, simple visible hinges and latch, honey-brown woven bamboo, premium cozy chibi farming RPG painterly 3D finish, 25-degree elevated orthographic three-quarter camera, true alpha. No fence panels or scene.",
+      "consumer": "PSL-03 generic residence gate candidate designed to pair conceptually with TER-298; not integrated.",
+      "buildingBlueprint": {
+        "buildingId": "psl03-generic-residence-01",
+        "component": "single-leaf gate and frame",
+        "purpose": "One independent access gate for a generic resident-yard boundary; not personal/NPC-owned.",
+        "locationReference": "PSL-03 Gang Pasirluyu generic resident-house category; gate position and yard layout not present in current runtime.",
+        "styleMaterials": [
+          "woven honey-brown bamboo",
+          "dark teak frame and posts",
+          "simple metal hinges and wooden latch"
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayReferenceWorldPx": [
+          28,
+          37
+        ],
+        "footprintReferenceTiles": [
+          1.4,
+          1.85
+        ],
+        "scale": "Initial isolated-art reference only; no legacy gate blueprint or in-game calibration exists.",
+        "perspective": "Three-quarter orthographic, intended for the 25-degree elevated view; match to TER-298 pending.",
+        "orientation": "Closed leaf; front plane faces south/viewer by convention only.",
+        "anchor": "Bottom center between gate posts; exact normalized anchor to be calibrated from alpha bounds.",
+        "connection": "Gate opening intended between TER-298 straight fence segments. No actual instance placement is authored.",
+        "routeCollisionHotspots": "No passability, collision or interaction behavior defined in artwork; runtime testing required before use.",
+        "zDepth": "Boundary object; depth/occlusion not validated.",
+        "fallback": "No runtime use; retain current layout and renderer.",
+        "blueprintSource": "Work-order single gate role, paired with the PSL-03 fence candidate; yard geometry remains unspecified."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 generic resident yard entrance; position pending",
+        "displaySizeWorldPx": null,
+        "depth": "BOUNDARY_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "Opening width, connection to fence panel, doorway/road alignment, walkability and display scale are unverified."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-16-single-leaf-yard-gate.png",
+          "status": "Owned by yanzen-home-yard-gate; personal yard candidate, style reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-16-bamboo-garden-gate.png",
+          "status": "Yanzen farm crop-garden gate; different owner/function, not reused."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No separate generic-house gate master or placement in this procedural renderer."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          238,
+          36,
+          1074,
+          1151
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "singleClosedGate": "PASS by visual inspection",
+        "noFenceContinuationOrScene": "PASS by visual inspection",
+        "runtimeFit": "NOT_RUN",
+        "walkability": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
