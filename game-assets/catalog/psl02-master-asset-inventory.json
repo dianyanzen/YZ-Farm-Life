@@ -3464,10 +3464,15 @@
       "name": "Alat pancing",
       "category": "Tools",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TLS-05-bamboo-fishing-rod-imagegen.png"
+      ],
+      "sourceSHA256": "fbb2f81a0c33a2e20b776ff1610ac2dfa455b7d4a03e5f7610c65b605c89c247",
+      "provenance": "Native Codex ImageGen call exec-9c4518ff-8e34-4c10-83cc-0e555432cbdc"
     },
     {
       "id": "TLS-06",

@@ -8771,6 +8771,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-05",
+                       "ownerId": "yanzen-bamboo-fishing-rod-tool",
+                       "name": "Alat pancing",
+                       "sourceFile": "masters/TLS-05-bamboo-fishing-rod-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-bamboo-fishing-rod-with-three-guides-no-line-or-terminal-tackle",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           78,
+                           47,
+                           1504,
+                           1004
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "fbb2f81a0c33a2e20b776ff1610ac2dfa455b7d4a03e5f7610c65b605c89c247",
+                       "gitBlob": "4beac77c4b22411b565cd5e3b732d7903b9ce9ef",
+                       "provenance": "Native Codex ImageGen built-in call exec-9c4518ff-8e34-4c10-83cc-0e555432cbdc; generated 2026-12-06 with transparent background. FRM-07 referenced for bamboo tone/style only. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-07-single-bamboo-plant-stake-imagegen.png",
+                       "generationPrompt": "One traditional light bamboo fishing rod: long slender flexible pole with dark wrapped hand grip at thicker butt, natural bamboo joints, and three small simple line-guide rings. Rod only: no fishing line, float, hook, bait, reel, or attachments. Original high-resolution stylized cozy farming RPG art, hand-painted pixel-inspired bamboo detail harmonious with FRM-07 material. Full rod shown diagonally from thick grip to fine tapered tip, 25-degree orthographic three-quarter view, complete silhouette and transparent margin, warm daylight, no glow or cast shadow. Genuine transparent background; no person, hands, water, fish, tackle, second rod, text, watermark, frame, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 fishing-tool master; actor grip, line attachment, world/inventory role and scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Grip pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone bamboo fishing-rod master candidate only. Float, hook, bait and line remain separate owners; no character/tool attachment or runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               78,
+                               47,
+                               1504,
+                               1004
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one complete slim bamboo fishing rod with guides only",
+                           "runtimeScale": "NOT_RUN",
+                           "gripAlignment": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
