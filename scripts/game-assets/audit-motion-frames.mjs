@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /** Read-only admission audit: missing or invalid frame files never pass strict mode. */
 import { existsSync, readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { sha256Bytes as sha } from "./asset-hash.mjs";
 import { decodeMotionPng as decode } from "./motion-png.mjs";
 import { expectedMotionSlots, inspectMotionPixels } from "./motion-frame-contract.mjs";
 
-const sha=b=>createHash("sha256").update(b).digest("hex");
 const slots=expectedMotionSlots(),report={expected:slots.length,missing:[],invalid:[],pixelDuplicates:[],valid:[],visualQA:"NOT VERIFIED"};
 const hashes=new Map();
 for(const slot of slots){

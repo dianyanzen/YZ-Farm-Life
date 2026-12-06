@@ -7,6 +7,17 @@ const compiled=ts.transpileModule(readFileSync("src/lib/game/model.ts","utf8"),{
 const mod={exports:{}};
 vm.runInNewContext(compiled,{exports:mod.exports,module:mod,require:createRequire(new URL("../src/lib/game/model.ts",import.meta.url))});
 const {HOME, SHED, newGame, safeLoad, nextDay, canSleep, interactDoor, movePlayer, chooseSocial, meetNpc, applyFarmTool, bondLevel, playerLevel, getActionContext, farmOverview, cycleFarmTool, equipFarmTool, transferTool, upgradeToolBag, bagCapacity}=mod.exports;
+const inventoryA = newGame(), inventoryB = newGame();
+assert.notEqual(inventoryA.carriedTools, inventoryB.carriedTools, "Starter carried inventory must not be shared");
+assert.notEqual(inventoryA.storedTools, inventoryB.storedTools, "Starter stored inventory must not be shared");
+assert.equal(cycleFarmTool("hoe", 1), "water", "Default cycle uses starter farm tools");
+const legacyInventory = newGame();
+delete legacyInventory.carriedTools; delete legacyInventory.storedTools; delete legacyInventory.bagTier;
+const restoredInventory = safeLoad(legacyInventory);
+assert.ok(restoredInventory, "Legacy inventory migration must succeed");
+assert.equal(JSON.stringify(restoredInventory.carriedTools), JSON.stringify(inventoryA.carriedTools));
+assert.equal(JSON.stringify(restoredInventory.storedTools), JSON.stringify(inventoryA.storedTools));
+assert.notEqual(restoredInventory.carriedTools, inventoryA.carriedTools);
 let s=newGame();
 assert.equal(nextDay(s),s,"outdoor sleep must not advance the day");
 assert.equal(canSleep(s),false);

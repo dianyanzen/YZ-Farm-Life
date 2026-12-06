@@ -1,3 +1,5 @@
+> **Historical reference — retired from YZ Farm Life on 4 December 2026.** This describes the separate agricultural application home workspace, not the current game animation system. The original stylesheet was unreferenced in the standalone game and removed in PR #21. For game motion, use [the current art direction](game-dev/ART_DIRECTION.md) and [the CPU renderer](../tools/a01-glb-renderer/README.md). The original record follows for historical context.
+
 # YZ Motion System — selective rollout
 
 ## Scope

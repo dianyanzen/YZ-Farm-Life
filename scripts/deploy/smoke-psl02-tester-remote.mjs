@@ -8,12 +8,14 @@ import {execFileSync} from 'node:child_process';
 import {chromium} from '@playwright/test';
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const out=resolve(process.argv[2]||'');
-assert.equal(process.argv.length,3);
+assert.ok([3,6].includes(process.argv.length),'Usage: node scripts/deploy/smoke-psl02-tester-remote.mjs <evidence directory> [release directory Tester origin deployment ID]');
 const rel=relative(root,out);assert.ok(rel==='..'||rel.startsWith('..'+sep)||isAbsolute(rel));assert.ok(!existsSync(out));
+const release=realpathSync(process.argv[3]||join(out,'..','..','YZ-Tester-Release-20261203-050410'));
+const origin=process.argv[4]||'https://yanzen-fl-tester-elh1zrxwk-dianyanzens-projects.vercel.app';
+assert.match(origin,/^https:\/\/yanzen-fl-tester(?:-[a-z0-9]+-dianyanzens-projects)?\.vercel\.app$/,'Tester origin required');
+const deploymentId=process.argv[5]||'dpl_FvBrXYNf9UmnqcMyUKD3RakG2EUY';
+assert.match(deploymentId,/^dpl_[A-Za-z0-9]+$/);
 mkdirSync(out);
-const release=realpathSync(join(out,'..','..','YZ-Tester-Release-20261203-050410'));
-const origin='https://yanzen-fl-tester-elh1zrxwk-dianyanzens-projects.vercel.app';
-const deploymentId='dpl_FvBrXYNf9UmnqcMyUKD3RakG2EUY';
 const digest=(algorithm,bytes)=>createHash(algorithm).update(bytes).digest('hex');
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
 const revision=git('rev-parse','HEAD');assert.equal(git('status','--porcelain'),'');
@@ -23,7 +25,7 @@ const sha256='729adb8b1ba5d84470f8cf50a4d42f4cff61592de5a953c1b8217fb20ee4d599';
 let browser;
 try{
  function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const p=join(dir,e.name);assert.ok(!e.isSymbolicLink());if(e.isDirectory())return walk(p);assert.ok(e.isFile());return [p]})}
- const local=walk(release).map(p=>relative(release,p).split(sep).join('/')).filter(p=>!p.startsWith('.vercel/'));
+ const local=walk(release).map(p=>relative(release,p).split(sep).join('/')).filter(p=>!p.startsWith('.vercel/')&&!['.gitignore','.vercelignore'].includes(p));
  assert.equal(local.length,157);
  assert.deepEqual(local.sort(),inventory.map(r=>r.file).sort());
  const hash=createHash('sha256');
@@ -38,8 +40,11 @@ try{
  for(let i=0;i<served.length;i+=8){
   await Promise.all(served.slice(i,i+8).map(async r=>{
    const url=origin+route(r.file);
-   const resp=await fetch(url,{credentials:'omit',redirect:'follow',signal:AbortSignal.timeout(90000)});
-   assert.equal(new URL(resp.url).origin,origin);assert.equal(resp.status,200,'Remote status: '+r.file);
+   const resp=await fetch(url,{credentials:'omit',redirect:'manual',signal:AbortSignal.timeout(90000)}).catch(error=>{
+    throw new Error('Remote request failed: '+r.file+' ('+(error.cause?.code||error.name)+')');
+   });
+   assert.equal(resp.status,200,'Anonymous remote status: '+r.file);
+   assert.equal(new URL(resp.url).origin,origin);
    const expected=readFileSync(join(release,r.file));const reader=resp.body.getReader();const h=createHash('sha1');let total=0;
    try{for(;;){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>expected.length){await reader.cancel();throw Error('Remote length mismatch: '+r.file)}h.update(value)}}finally{reader.releaseLock()}
    assert.equal(total,expected.length);assert.equal(h.digest('hex'),r.sha1,'Remote hash mismatch: '+r.file);

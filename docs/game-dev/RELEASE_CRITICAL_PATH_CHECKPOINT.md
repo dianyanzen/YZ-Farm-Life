@@ -1,0 +1,16 @@
+﻿# Release critical path checkpoint
+
+Official requirements: strict atomic/motion/fidelity, actual visual approval, security, complete clean-final-main npm ci and qa:release, Docker startup/controls/Canvas/Phaser/gameplay/collision/performance, authenticated login/save and rollback. No gate waived.
+
+Internal Docker QA may precede strict asset admission using QA_CANDIDATE and YZ_DOCKER_BUILD_MODE=qa, clean exact SHA, isolated credentials/data and preserved rollback. Existing container image ec5a7ab was observed; it was not changed. YZ_SERVER7_ORIGIN is absent in Process/User/Machine, so target verification and LAN replacement are blocked. An issue's literal address is not an environment fallback. QA credential isolation is also not established by container presence.
+
+Current strict measurements: atomic FAIL, 10 legacy usages (3 source-rectangle crops, 3 packed texture loaders, 2 frame-selection reviews, 2 CSS reviews), 21 registered atomic assets. Motion FAIL: 12 valid, 132 missing, zero invalid registered frames. Existing fidelity evidence: 21 matching objective checks, 21 visual decisions pending. Source A01 exceptions remain; no stretching, changed bounds or fabricated artistic approval permitted.
+
+New concrete admission defect: the 60 NPC QA exports normalize each source independently to 29px. Scale max/min ratios per owner range from 1.159864 to 1.507317. Pixel success therefore does not establish anatomical scale consistency. Existing candidate audit now reports owner scales and --admission fails when scales differ. Default technical audit remains available for diagnosis; production promotion requires the stricter result plus visual review. No artwork or approval state changed. Reconstructed 60 exports already feed the local QA route/Canvas/Phaser selectors, but are not production-admitted.
+
+Independent scoped verification: typecheck, fishing behavior, four-direction fishing attachments, save roundtrip/account isolation, irrigation/day transition/old-save migration, starter access/collision/market/quest payout passed. These fixtures do not establish authenticated LAN acceptance. Browser game checks are tracked separately by actual execution result.
+
+Defer until after release: finer biomechanical metrics, heel/toe roll, new secondary physics and authoring UI. Experimental FootLock package recovery, additional studios, HD redesign expansion and Remote Agent infrastructure are not dependencies for permitted internal QA. Existing locomotion experiment is NOT_ADMITTED and its rendered evidence remains unresolved; it does not replace runtime acceptance.
+
+Next executable work: correct owner-level source calibration and prepare individual original/candidate visual review; retain explicit blocked status when source anatomy cannot satisfy fixed scale. Separately obtain owner-approved local origin and isolated QA configuration, then build clean candidate and verify existing Docker target. Do not repurpose production credentials or modify gameplay speed without approval.
+Browser Canvas desktop/mobile PASS: room asset decoding, sleep, shed tool transfer, exterior doors, fixture save and layout. Phaser result pending at this checkpoint. This does not prove authenticated login/save.

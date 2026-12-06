@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PSL-02 — Rencana Revitalisasi</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#17261a;color:#faefd6}*{box-sizing:border-box}body{margin:0}main{max-width:1050px;margin:auto;padding:clamp(16px,4vw,40px)}h1,h2{font-family:Georgia,serif;color:#ffe8b6;line-height:1.2}h1{font-size:clamp(28px,5vw,44px)}p,li{line-height:1.6}a{color:#ffe8b6}a:focus-visible{outline:3px solid #ffd469;outline-offset:4px}.card{background:#223626;border:1px solid #53634c;border-radius:12px;padding:20px;margin:16px 0}.map{width:100%;height:auto;display:block;background:#34492f;border-radius:8px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px;border-bottom:1px solid #53634c;vertical-align:top}th{color:#ffe8b6}.note{color:#f1d393}.nav{display:flex;flex-wrap:wrap;gap:20px}.legend{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:14px}.legend span{display:inline-block}.swatch{display:inline-block;width:14px;height:14px;vertical-align:middle;margin-right:6px;border:1px solid #eee9d9}svg text{font-family:system-ui,sans-serif;font-weight:600;fill:#fff5d8;paint-order:stroke;stroke:#263426;stroke-width:2px;stroke-linejoin:round}footer{margin-top:24px;color:#c7d0bb}
+</style>
+</head>
+<body><main>
+<nav class="nav" aria-label="Navigasi lab"><a href="/lab/">Kembali ke Lab</a><a href="/lab/psl02/">Mainkan PSL-02</a><a href="/lab/psl02-master-v2.png">Master Visual V2</a></nav>
+<h1>Revitalisasi PSL-02</h1>
+<p>Rencana penataan Kebun Yanzen, Pasirluyu. Eksperimental — bukan versi playable baru. Geometri dasar, 48 petak pertanian dan akses yang ada dipertahankan.</p>
+<section class="card"><h2>Masterplan &amp; pembagian zona</h2>
+<p>Skema tile 48 × 24; bukan artwork game, peta ukur atau gambar teknik konstruksi. Area dan lebar jalur baru masih bersifat kandidat.</p>
+<svg class="map" viewBox="0 0 960 480" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Skema zona PSL-02</title><desc id="map-desc">Rumah, gudang dan kebun di sisi barat sungai; warung dan peternakan di timur. Jalan utama melintasi sungai melalui jembatan yang ada. Garis kuning menunjukkan jalur setapak kandidat.</desc>
+<rect x="0" y="0" width="960" height="480" fill="#4c653b"/>
+<path d="M480 0 C480 145.92 418.992384 411.06144 480 480" fill="none" stroke="#799263" stroke-width="104"/>
+<path d="M480 0 C480 145.92 418.992384 411.06144 480 480" fill="none" stroke="#57969e" stroke-width="66"/>
+<path d="M0 412.8 H960 M384 0 C384 100.8 249.6 288 249.6 412.8 M384 480 C384 463.2 249.6 436.8 249.6 412.8" fill="none" stroke="#a5a096" stroke-width="24"/>
+<path d="M332.029152 412.8 H577.981248" fill="none" stroke="#c7a775" stroke-width="34"/>
+<rect x="20" y="20" width="100" height="60" rx="4" fill="#b97550"/><rect x="200" y="20" width="60" height="60" rx="4" fill="#ac8b59"/>
+<rect x="40" y="160" width="160" height="60" fill="#967044"/><rect x="40" y="240" width="120" height="80" fill="#967044"/>
+<rect x="620" y="60" width="100" height="80" rx="4" fill="#b97550"/><rect x="720" y="260" width="60" height="40" rx="4" fill="#ac8b59"/>
+<rect x="200" y="240" width="20" height="40" fill="#7bc2c7"/>
+<g fill="none" stroke="#e9d797" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5">
+<path d="M70 90 V130 H230 V90 M70 130 V150 H30 V370 H110 V410 M190 130 V150 H210 V230 H190 V270"/>
+<path d="M670 150 H690 V310 H810 V290 M750 310 V410 H910"/>
+</g>
+<g font-size="17"><text x="28" y="49">Rumah</text><text x="194" y="48">Gudang</text><text x="55" y="192">Kebun A</text><text x="55" y="280">Kebun B</text><text x="221" y="260">Air</text><text x="635" y="105">Warung</text><text x="705" y="251">Kandang</text><text x="809" y="333">Kompos</text><text x="490" y="183">CIK</text><text x="423" y="405">Jembatan</text><text x="68" y="445">Jalan utama</text></g>
+</svg>
+<p class="legend"><span><i class="swatch" style="background:#57969e"></i>Sungai</span><span><i class="swatch" style="background:#967044"></i>Kebun</span><span><i class="swatch" style="background:#e9d797"></i>Jalur kandidat</span><span><i class="swatch" style="background:#c7a775"></i>Jembatan</span></p>
+<table><thead><tr><th>Zona</th><th>Rencana</th></tr></thead><tbody>
+<tr><td>Rumah &amp; gudang</td><td>Pekarangan tropis, jalan setapak, pot dan area kerja.</td></tr>
+<tr><td>Kebun &amp; irigasi</td><td>48 petak tetap tersedia; akses keran dan tangki dipertahankan.</td></tr>
+<tr><td>Jalan &amp; jembatan</td><td>Material dan tepian natural; koridor serta penyeberangan tetap.</td></tr>
+<tr><td>Sungai &amp; bantaran</td><td>Vegetasi tepian, arus visual dan perlindungan koridor.</td></tr>
+<tr><td>Warung &amp; peternakan</td><td>Ruang aktivitas yang fungsional; pisahkan limpasan ternak.</td></tr>
+<tr><td>Ruang hijau &amp; batas</td><td>Vegetasi berkelompok; akses dan batas wilayah tetap terbuka atau terkunci sesuai baseline.</td></tr>
+</tbody></table></section>
+<section class="card"><h2>Hidrologi &amp; irigasi</h2><p>Sungai CIK tetap menyambung dari utara ke selatan. Tangki dan keran existing menjadi dasar interaksi irigasi. Sumber, pompa, jalur distribusi tertutup, drainase dan outlet masih perlu validasi. Air hujan pekarangan diarahkan ke resapan; limbah ternak ditangani terpisah.</p><p class="note">Elevasi, debit, sempadan, kualitas air dan struktur jembatan: belum terverifikasi. Tidak ada koneksi hidrolik baru yang diklaim final.</p></section>
+<section class="card"><h2>Bukti pemeriksaan awal</h2><table><tbody><tr><td>Jalur kandidat</td><td>7/7 lolos pemeriksaan garis tengah tile</td></tr><tr><td>Petak terjangkau</td><td>48/48</td></tr><tr><td>Titik interaksi</td><td>13/13</td></tr><tr><td>Tile terjangkau</td><td>814 (baseline)</td></tr><tr><td>Integrasi artwork dan QA visual</td><td>Belum dilakukan</td></tr></tbody></table><p>Hasil numerik berdasarkan geometri baseline; tidak membuktikan lebar aktual, collision objek baru atau kelayakan teknik sipil.</p></section>
+<section class="card"><h2>Antrean artwork</h2><p>Material tanah dan jalan; pohon tropis dan pekarangan; tanaman pertanian; bantaran dan jembatan; properti gudang, warung dan peternakan. Setiap aset diproduksi secara individual setelah peninjauan visual.</p></section>
+<footer>PSL-02 · Rencana V2 · checkpoint 675b2ff · 5 Desember 2026</footer>
+</main></body></html>

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Verify the exact A01 identity-v2 master binaries and optionally reconcile metadata. */
 import { existsSync, lstatSync, readFileSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { sha256Bytes as sha } from "./asset-hash.mjs";
 import { execFileSync } from "node:child_process";
 import { inflateSync } from "node:zlib";
 
@@ -12,7 +12,6 @@ const batches = [
 const planPath = "game-assets/catalog/yanzen-identity-v2-plan.json";
 const write = process.argv.includes("--write");
 const strict = process.argv.includes("--strict") || process.argv.includes("--write");
-const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const signature = "89504e470d0a1a0a";
 
 function crc32(bytes) {

@@ -1,0 +1,1922 @@
+{
+  "schemaVersion": 1,
+  "title": "YZ Farm Life HD candidate masters ? PSL-03 Gang Pasirluyu",
+  "date": "2026-12-07",
+  "scope": "Isolated HD master candidates for PSL-03; no runtime integration or deployment.",
+  "assets": [
+    {
+      "assetId": "TER-291",
+      "workOrderNumber": 291,
+      "ownerId": "psl03-gang-ground-surface",
+      "name": "Permukaan tanah gang",
+      "sourceFile": "masters/TER-291-alley-grass-earth-imagegen.png",
+      "derivativeFile": "derived/TER-291-alley-grass-earth-seamless-cpu.png",
+      "runtimeFile": null,
+      "variant": "muted-sage-short-grass-interwoven-with-compacted-warm-earth",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGB",
+      "sourceSHA256": "4a7a08efb90ae3f3d375052c01e8b2f617f5438cd4eae0558fec60992fad365d",
+      "gitBlob": "185f45b17e21371ff2ba92e73b9717bae3ce0ed4",
+      "derivativeCanvasSize": [
+        1774,
+        887
+      ],
+      "derivativeColorMode": "RGB",
+      "derivativeSHA256": "aa16131bbdd510d7a39e60635b410a8ee31b8febccdc48e2aa2f119df9d86563",
+      "derivativeGitBlob": "b1abd36143e5191de928a4b1c6fc37eea15a21aa",
+      "provenance": "Native Codex ImageGen call exec-ceb74392-7190-4087-bd50-1e9aec114595; generated 2026-12-07; source PNG preserved byte-for-byte. Seamless derivative produced deterministically by scripts/game-assets/seamless-material.py --blend-px 64.",
+      "generationPrompt": "High-resolution full-canvas 2:1 surface of soft short tropical grass interwoven with compacted warm earth, muted sage green, subtle soil and fine grit; no path, distinct props, flowers or scene; diffuse even light; seamless 2.5D YFL material.",
+      "consumer": "PSL-03 Gang Pasirluyu ground-surface candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu outdoor ground layer",
+        "displaySizeWorldPx": null,
+        "depth": "GROUND_BASE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Exact scene coverage, grass/road transitions, scale, and runtime tile size remain pending."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGB opaque material",
+        "sourceEdgeMeanAbsDiffPx": [
+          12.6742,
+          12.0028
+        ],
+        "derivative": "PASS: existing seamless-material.py; original remains unchanged",
+        "derivativeOpposingEdgeMaxAbsDiffPx": [
+          0,
+          0
+        ],
+        "seamTest": "PASS: exact wrap-edge continuity on both axes",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "existingRuntimeAsset": {
+        "file": "public/game/assets/terrain/gang/grass-surface.svg",
+        "canonicalGitSHA256": "a771b1356ba213ebf7137d1e4143b9fb485c245a4147f108d100168076681abe",
+        "canonicalGitBlob": "f1ac30674db6c8bd660b0e890ffc913ebbcb47ff",
+        "workingTreeSHA256": "559fbb383012403a2e9bf1b04fcd38e9d71765d59db98eff216feeb9951ec54d",
+        "dimensions": [
+          640,
+          320
+        ],
+        "consumers": [
+          "drawModularGround",
+          "Canvas",
+          "Phaser"
+        ],
+        "status": "REDRAW: existing 640x320 pixel-aligned SVG is not an HD master; line-ending-normalized content matches migration record."
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-292",
+      "workOrderNumber": 292,
+      "ownerId": "psl03-gang-straight-road-surface",
+      "name": "Jalan gang lurus",
+      "sourceFile": "masters/TER-292-alley-road-straight-imagegen.png",
+      "derivativeFile": "derived/TER-292-alley-road-straight-seamless-cpu.png",
+      "runtimeFile": null,
+      "variant": "warm-ochre-compacted-earth-straight-lane-material",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGB",
+      "sourceSHA256": "a90cb2180541b53d874e086172dcf0ce8a6f9bafe57785d14e74d8891576df6e",
+      "gitBlob": "b4c588d4261992920b9ccb6b0a6bdb0d7a3888a7",
+      "derivativeCanvasSize": [
+        1774,
+        887
+      ],
+      "derivativeColorMode": "RGB",
+      "derivativeSHA256": "ad0b9d5d48de9dcfe4f4ebb97ba13ab4560e5c92c54d96b115c232b5945c2e2f",
+      "derivativeGitBlob": "c052d49e3f7aa0d312c52978f8bd65e2731857d2",
+      "provenance": "Native Codex ImageGen call exec-11abe22e-22ce-4207-90b4-8cf672f6450c; generated 2026-12-07; source PNG preserved byte-for-byte. Seamless derivative generated with scripts/game-assets/seamless-material.py --blend-px 64.",
+      "generationPrompt": "High-resolution full-canvas 2:1 seamless surface material for straight compacted-earth alley road, warm pale ochre earth with fine grit and tiny embedded pebbles, calm uniform texture, no props/path edges/scene; even light; YFL 2.5D style.",
+      "consumer": "PSL-03 straight alley-road surface candidate; material only, no route geometry or runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu straight alley road tiles",
+        "displaySizeWorldPx": null,
+        "depth": "ROAD_SURFACE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Road width, tile-scale and continuity with bend/intersection assets are pending."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGB opaque material",
+        "sourceEdgeMeanAbsDiffPx": [
+          4.6291,
+          4.9295
+        ],
+        "derivative": "PASS: existing seamless-material.py; original unchanged",
+        "derivativeOpposingEdgeMaxAbsDiffPx": [
+          0,
+          0
+        ],
+        "seamTest": "PASS: exact wrap-edge continuity on both axes",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "existingRuntimeAssets": [
+        {
+          "file": "public/game/assets/terrain/gang/road-0.svg",
+          "gitBlob": "e766a14a6f464b8f2bf54f5f1d15198e310cc576",
+          "canonicalSHA256": "8904f58c63ab5412e8ff38b1e3b279cd834f503207d9582cce6d07bc499392d3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-1.svg",
+          "gitBlob": "c628abd010b9bbdf43cf74989d8195df20f4b87a",
+          "canonicalSHA256": "173212a6801df4bfcfbd92b5b2203f7e0515f244ed767d0154762550386c24d2",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-2.svg",
+          "gitBlob": "ce72c656aea1515145b9988a24b23676bb5fa646",
+          "canonicalSHA256": "b70450b71ec7d396ac315ae7a36fa4c2a05b908367f5f288e2754887c682eb99",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-3.svg",
+          "gitBlob": "f0173871ea401ac52c6629bfacc32f327ac27a2d",
+          "canonicalSHA256": "fcd90f8b8d7f9cd1333e911470444afd7a25cc70e497b28311278c5e2846f63c",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-4.svg",
+          "gitBlob": "f2ed00e9245f3de3d0074a902d52cee6550ece20",
+          "canonicalSHA256": "abe9b6b85c93a71fbda6a6e5e534718b04d1b0c6a0eeac86d792dd58a465346f",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-5.svg",
+          "gitBlob": "8f676440596f9a75dae3a81da77c5b8840d70152",
+          "canonicalSHA256": "f3e0a941ecd1ffa7bb8ec851c790fd4291ced30c5c8333d20857df554ca205b3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-6.svg",
+          "gitBlob": "cb857e0c9f3c03db413a829dddea99f681682a85",
+          "canonicalSHA256": "e21cd9c0f0555dc499ea5846af0afe47a7df62be359ffa0306715b9e440685b7",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-7.svg",
+          "gitBlob": "96cf035898170b3a43294d3598d00742e0320302",
+          "canonicalSHA256": "3b52b9d25ef7841414c462c75e2c2d1f77a7e4cce35bb288b535cb2ee8b71171",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        }
+      ],
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-293",
+      "workOrderNumber": 293,
+      "ownerId": "psl03-gang-road-bend-left-to-bottom",
+      "name": "Jalan gang belokan",
+      "sourceFile": "masters/TER-293-alley-road-bend-left-to-bottom-imagegen.png",
+      "runtimeFile": null,
+      "variant": "90-degree-left-entry-to-bottom-exit-compacted-earth-bend",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        0,
+        26,
+        1245,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "ad180610c447d2d01ff505caa74b987bce050a4a0f91611967cdbfd23ce9bd6d",
+      "gitBlob": "266a26013d91e3c9592407581643c0e246c15d98",
+      "provenance": "Native Codex ImageGen call exec-04a5fc2a-6869-4e72-a6c7-7a4600a30955; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One isolated modular L-shaped compacted-earth alley bend; 90-degree smooth curve enters from left edge and exits bottom edge, constant lane width, ochre earth with fine grit, short-grass shoulders; no buildings or props; 25-degree orthographic 2.5D, transparent outside the path silhouette.",
+      "consumer": "PSL-03 alley bend connector candidate only; route geometry/runtime integration not performed.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu alley network",
+        "orientation": "left entry to bottom exit",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "GROUND_PATH",
+        "scale": "NOT_VALIDATED",
+        "reason": "Actual route orientation, connector width, tile footprint and join with straight/intersection pieces require layout review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          0,
+          26,
+          1245,
+          1024
+        ],
+        "boundarySamplesAlpha": {
+          "leftEntry": 251,
+          "bottomExit": 239,
+          "upperRightOutside": 0,
+          "lowerLeftOutside": 0
+        },
+        "edgeConnectivity": "PASS: road silhouette reaches left and bottom connector edges; exterior opposite corners alpha=0",
+        "visualReview": "PASS: single 90-degree compacted-earth bend with grassy shoulders; no extra props",
+        "atomicity": "PASS: one directional bend connector",
+        "runtimeGeometry": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "existingRuntimeAssets": [
+        {
+          "file": "public/game/assets/terrain/gang/road-0.svg",
+          "gitBlob": "e766a14a6f464b8f2bf54f5f1d15198e310cc576",
+          "canonicalSHA256": "8904f58c63ab5412e8ff38b1e3b279cd834f503207d9582cce6d07bc499392d3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-1.svg",
+          "gitBlob": "c628abd010b9bbdf43cf74989d8195df20f4b87a",
+          "canonicalSHA256": "173212a6801df4bfcfbd92b5b2203f7e0515f244ed767d0154762550386c24d2",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-2.svg",
+          "gitBlob": "ce72c656aea1515145b9988a24b23676bb5fa646",
+          "canonicalSHA256": "b70450b71ec7d396ac315ae7a36fa4c2a05b908367f5f288e2754887c682eb99",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-3.svg",
+          "gitBlob": "f0173871ea401ac52c6629bfacc32f327ac27a2d",
+          "canonicalSHA256": "fcd90f8b8d7f9cd1333e911470444afd7a25cc70e497b28311278c5e2846f63c",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-4.svg",
+          "gitBlob": "f2ed00e9245f3de3d0074a902d52cee6550ece20",
+          "canonicalSHA256": "abe9b6b85c93a71fbda6a6e5e534718b04d1b0c6a0eeac86d792dd58a465346f",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-5.svg",
+          "gitBlob": "8f676440596f9a75dae3a81da77c5b8840d70152",
+          "canonicalSHA256": "f3e0a941ecd1ffa7bb8ec851c790fd4291ced30c5c8333d20857df554ca205b3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-6.svg",
+          "gitBlob": "cb857e0c9f3c03db413a829dddea99f681682a85",
+          "canonicalSHA256": "e21cd9c0f0555dc499ea5846af0afe47a7df62be359ffa0306715b9e440685b7",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-7.svg",
+          "gitBlob": "96cf035898170b3a43294d3598d00742e0320302",
+          "canonicalSHA256": "3b52b9d25ef7841414c462c75e2c2d1f77a7e4cce35bb288b535cb2ee8b71171",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        }
+      ],
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-294",
+      "workOrderNumber": 294,
+      "ownerId": "psl03-gang-four-way-road-intersection",
+      "name": "Jalan gang persimpangan",
+      "sourceFile": "masters/TER-294-alley-road-intersection-imagegen.png",
+      "runtimeFile": null,
+      "variant": "four-way-cross-intersection-equal-width-arms",
+      "canvasSize": [
+        1254,
+        1254
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "a6713e0dbebf5bb14b69ed094fcf9ff21975af317389ea6e6bbb0340d91a79e1",
+      "gitBlob": "09cb151024fe1a7a7536d396ff78d4e16de1a023",
+      "provenance": "Native Codex ImageGen base call exec-17590744-ef46-4d13-911b-1602a15352b7; edge-connectivity correction call exec-f1788390-df58-4241-8f3a-09c5da13a261; generated 2026-12-07; final corrected PNG copied byte-for-byte.",
+      "generationPrompt": "Square 4-way compacted-earth intersection, equal-width road arms reaching every canvas edge with full opacity, short grass borders, true transparent outside; 25-degree orthographic YFL 2.5D.",
+      "consumer": "PSL-03 four-way alley intersection connector candidate; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu road network",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "GROUND_PATH",
+        "scale": "NOT_VALIDATED",
+        "reason": "Connector width, scene placement, and fit with straight/bend pieces require review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "boundaryAlphaAbove32CountsTopBottomLeftRight": [
+          335,
+          334,
+          276,
+          275
+        ],
+        "boundaryMaximumAlphaTopBottomLeftRight": [
+          255,
+          253,
+          254,
+          255
+        ],
+        "outsideCornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "centerAlpha": 253,
+        "connectorContinuity": "PASS: all four arms reach their respective canvas edge at alpha >32; initial generation failed this check and was corrected by ImageGen edit",
+        "visualReview": "PASS: one cross-shaped four-way compacted-earth intersection with quiet grassy shoulders, no props",
+        "atomicity": "PASS: one intersection connector",
+        "runtimeGeometry": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "existingRuntimeAssets": [
+        {
+          "file": "public/game/assets/terrain/gang/road-0.svg",
+          "gitBlob": "e766a14a6f464b8f2bf54f5f1d15198e310cc576",
+          "canonicalSHA256": "8904f58c63ab5412e8ff38b1e3b279cd834f503207d9582cce6d07bc499392d3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-1.svg",
+          "gitBlob": "c628abd010b9bbdf43cf74989d8195df20f4b87a",
+          "canonicalSHA256": "173212a6801df4bfcfbd92b5b2203f7e0515f244ed767d0154762550386c24d2",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-2.svg",
+          "gitBlob": "ce72c656aea1515145b9988a24b23676bb5fa646",
+          "canonicalSHA256": "b70450b71ec7d396ac315ae7a36fa4c2a05b908367f5f288e2754887c682eb99",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-3.svg",
+          "gitBlob": "f0173871ea401ac52c6629bfacc32f327ac27a2d",
+          "canonicalSHA256": "fcd90f8b8d7f9cd1333e911470444afd7a25cc70e497b28311278c5e2846f63c",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-4.svg",
+          "gitBlob": "f2ed00e9245f3de3d0074a902d52cee6550ece20",
+          "canonicalSHA256": "abe9b6b85c93a71fbda6a6e5e534718b04d1b0c6a0eeac86d792dd58a465346f",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-5.svg",
+          "gitBlob": "8f676440596f9a75dae3a81da77c5b8840d70152",
+          "canonicalSHA256": "f3e0a941ecd1ffa7bb8ec851c790fd4291ced30c5c8333d20857df554ca205b3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-6.svg",
+          "gitBlob": "cb857e0c9f3c03db413a829dddea99f681682a85",
+          "canonicalSHA256": "e21cd9c0f0555dc499ea5846af0afe47a7df62be359ffa0306715b9e440685b7",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-7.svg",
+          "gitBlob": "96cf035898170b3a43294d3598d00742e0320302",
+          "canonicalSHA256": "3b52b9d25ef7841414c462c75e2c2d1f77a7e4cce35bb288b535cb2ee8b71171",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        }
+      ],
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-295",
+      "workOrderNumber": 295,
+      "ownerId": "psl03-gang-paving-surface",
+      "name": "Paving gang",
+      "sourceFile": "masters/TER-295-alley-paving-imagegen.png",
+      "derivativeFile": "derived/TER-295-alley-paving-seamless-cpu.png",
+      "runtimeFile": null,
+      "variant": "small-worn-gray-beige-local-stone-pavers-staggered-with-earth-joints",
+      "canvasSize": [
+        1254,
+        1254
+      ],
+      "colorMode": "RGB",
+      "sourceSHA256": "4a27579e9e7020e2fdb805840184197a440b3557cdc4d8d127d5e19acba555c8",
+      "gitBlob": "4aa70ad263db4102684f0e46be75ccc772bfab4f",
+      "derivativeCanvasSize": [
+        1254,
+        1254
+      ],
+      "derivativeColorMode": "RGB",
+      "derivativeSHA256": "f1e6647ca9ad86cee32bc3065b36ab6038069389ce4732ae42c02c1a715b2d36",
+      "derivativeGitBlob": "afa7c6ad5497afe10f6fee5124e894a112b00da6",
+      "provenance": "Native Codex ImageGen call exec-60279be9-6ef4-42dc-9fc6-9299c9c9682f; generated 2026-12-07; source PNG preserved byte-for-byte. Seamless derivative produced by scripts/game-assets/seamless-material.py --blend-px 64.",
+      "generationPrompt": "Square seamless material of small hand-laid gray-beige rectangular paving stones in staggered bond, worn edges, thin warm-earth joints, even diffuse light; no scene or props; YFL 2.5D surface.",
+      "consumer": "PSL-03 Gang Pasirluyu paving-surface candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu paved residential segments",
+        "displaySizeWorldPx": null,
+        "depth": "GROUND_PATH",
+        "scale": "NOT_VALIDATED",
+        "reason": "Paver size, coverage, transition to compacted earth, and runtime tile scale require review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGB opaque material",
+        "sourceEdgeMeanAbsDiffPx": [
+          10.6526,
+          5.5258
+        ],
+        "derivative": "PASS: existing seamless-material.py; original preserved",
+        "derivativeOpposingEdgeMaxAbsDiffPx": [
+          0,
+          0
+        ],
+        "seamTest": "PASS: exact wrap-edge continuity on both axes",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "existingHDReference": {
+        "file": "game-assets/candidates/environments/psl02/production-masters/masters/INF-03-village-paving-imagegen.png",
+        "canonicalSHA256": "c4eb900ba4e340b58443127ea0e3ac646ebc6f01cf3836d3c36afadace949bed",
+        "canonicalGitBlob": "8696989745d015d4e657bcf4b8c2259ebdc2d189",
+        "ownerId": "psl02-village-road-paving",
+        "use": "style/reference only; not reused across owner"
+      },
+      "existingRuntimeAssets": [
+        "public/game/assets/terrain/gang/road-0.svg",
+        "public/game/assets/terrain/gang/road-1.svg",
+        "public/game/assets/terrain/gang/road-2.svg",
+        "public/game/assets/terrain/gang/road-3.svg",
+        "public/game/assets/terrain/gang/road-4.svg",
+        "public/game/assets/terrain/gang/road-5.svg",
+        "public/game/assets/terrain/gang/road-6.svg",
+        "public/game/assets/terrain/gang/road-7.svg"
+      ],
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-296",
+      "workOrderNumber": 296,
+      "ownerId": "psl03-generic-residence-01",
+      "name": "Rumah warga generik ? modul fasad tanpa atap",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-296-generic-residence-facade-imagegen.png",
+      "runtimeFile": null,
+      "variant": "Sundanese woven-bamboo and lime-plaster facade with right-offset front door; roofless wall module",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        115,
+        107,
+        1412,
+        962
+      ],
+      "sourceSHA256": "845b689129c667344c5db4d015c340d1f71f43986b56e42380fecc99b5faf13c",
+      "gitBlob": "5fb2407cd3ec5b62af03b745db6111967284f389",
+      "provenance": "Native Codex ImageGen call exec-64039802-d26c-4650-a915-26ba941aeaf9; generated 2026-12-07; PNG source preserved byte-for-byte.",
+      "generationPrompt": "One isolated compact Sundanese village-residence facade module for a cozy high-resolution chibi farming game: pale warm clay-lime plaster, visible low stone foundation, woven bamboo panels, dark teak framing, one window left and a wooden front door near the right; clean straight roofline with NO roof because roof is a separate asset; no veranda, props, text, people or scenery; orthographic three-quarter view matching 25-degree elevated game camera; original refined painterly game art; true transparent background.",
+      "consumer": "PSL-03 Gang Pasirluyu generic-residence facade candidate; not integrated.",
+      "buildingBlueprint": {
+        "buildingId": "psl03-generic-residence-01",
+        "purpose": "Generic resident home facade; no named NPC or personal identity.",
+        "owner": "PSL-03 Gang Pasirluyu resident-house category; individual residence placement not approved.",
+        "locationReference": {
+          "source": "src/lib/game/pasirluyu-areas.ts",
+          "renderer": "house(c,x,y,w,name)",
+          "existingGenericCall": "house(ctx,16*T,5*T,100,\"KELUARGA WARGA\")",
+          "gridTileWorldPx": 20,
+          "legacyOriginWorldPx": [
+            320,
+            100
+          ]
+        },
+        "styleMaterials": [
+          "Sundanese woven bamboo",
+          "warm lime/clay plaster",
+          "dark teak framing",
+          "low irregular stone foundation"
+        ],
+        "tileFootprintLegacyReference": [
+          5,
+          3
+        ],
+        "displaySizeLegacyReferenceWorldPx": [
+          100,
+          60
+        ],
+        "masterSizePx": [
+          1536,
+          1024
+        ],
+        "pixelDensity": "Not calibrated. Legacy painter uses 20px tiles and 100px width; new 58px character reference is not validated against this candidate.",
+        "perspective": "Three-quarter orthographic, intended to match the 25-degree elevated world view; visual fit pending.",
+        "foundationAnchorNormalized": [
+          0.5,
+          0.94
+        ],
+        "doorThresholdNormalizedApprox": [
+          0.78,
+          0.9
+        ],
+        "entryExit": "Front door faces south; legacy door center is about 81% of facade width.",
+        "roadConnection": "Legacy house origin is x=320,y=100 world px. Main roads use rows 10?11 (y=200?240px); existing fallback threshold is near y=157px, leaving about 43px to the road. No connecting path is defined or approved by this candidate.",
+        "frontY": "Legacy visual ground contact near y+59px; candidate frontY/anchor requires runtime scale and occlusion validation.",
+        "floorPlan": "Exterior facade only; interior plan is not present in the legacy house painter and is out of scope.",
+        "routesCollisionHotspots": "Not authored or validated. Preserve legacy gameplay until separate integration/QA.",
+        "zDepth": "Front depth anchor should use the foundation contact row; runtime depth behavior remains unverified.",
+        "fallback": "Existing procedural painter remains the fallback; candidate must not replace it before approval.",
+        "blueprintSource": "Existing dimensions/door placement derived from src/lib/game/pasirluyu-areas.ts; footprint and route are legacy references, not new approval."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu generic residence category",
+        "displaySizeWorldPx": null,
+        "depth": "BUILDING_FACADE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Legacy renderer has a generic 100px-wide house painter, but candidate scale, roof pairing, perspective, door/access route, collision, z-depth, and mobile readability need review."
+      },
+      "existingRuntimeAsset": {
+        "file": "src/lib/game/pasirluyu-areas.ts#house",
+        "gitBlob": "25d6b336998584d8668dbd62a31c8627098599dc",
+        "referenceSHA256": "bf6af2205ea97dfbd9038f5c8a8bc5a66a1d1f82e093842674c8e64b17ea2b5c",
+        "legacyDisplaySizeWorldPx": [
+          100,
+          60
+        ],
+        "consumers": [
+          "PSL-03 procedural zone renderer"
+        ],
+        "status": "Existing generic house is procedural drawing, not a separate reusable HD master; retained unchanged."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          115,
+          107,
+          1412,
+          962
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "roofAbsent": "PASS by visual inspection; roof is separate work-order item",
+        "singleIndependentFacade": "PASS by visual inspection",
+        "runtimeScale": "NOT_RUN",
+        "routeCollision": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-297",
+      "workOrderNumber": 297,
+      "ownerId": "psl03-generic-residence-01",
+      "objectId": "psl03-generic-residence-01-roof",
+      "name": "Atap rumah warga generik",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-297-generic-residence-terracotta-roof-imagegen.png",
+      "runtimeFile": null,
+      "variant": "compact low-pitch terracotta-clay hipped roof with dark teak eaves",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        77,
+        293,
+        1464,
+        738
+      ],
+      "sourceSHA256": "04a573ae9a973e813356499a0d03a41f11a73c1d16873162aaeab9869f5c41a0",
+      "gitBlob": "ff5dcb40718471053e50ca2fb2fe0c42f47c0206",
+      "provenance": "Native Codex ImageGen call exec-49a8f11c-7060-45c8-ad13-8e4f6de95faa; generated 2026-12-07. PSL-02 HOM-01 roof and TER-296 facade were supplied as style/pairing references only; this is a newly generated independent PSL-03 candidate, not a reused or cropped source.",
+      "generationPrompt": "Original independent compact low-pitch terracotta hipped roof module, in YFL warm painterly game-art style; roof only, front eave faces viewer, ridge horizontal, 25-degree elevated orthographic three-quarter view, true transparent background; no facade/walls, posts, windows, door, accessories, ground, shadow, scenery, text, border or watermark.",
+      "consumer": "PSL-03 generic resident-home roof candidate paired conceptually with TER-296; not integrated.",
+      "buildingBlueprint": {
+        "buildingId": "psl03-generic-residence-01",
+        "component": "roof",
+        "purpose": "Independent roof/occluder module for the generic resident facade; no NPC identity.",
+        "pairedFacadeCandidate": "TER-296",
+        "legacyReference": {
+          "source": "src/lib/game/pasirluyu-areas.ts#house",
+          "gridTileWorldPx": 20,
+          "legacyRoofBoundsWorldPx": [
+            100,
+            21
+          ],
+          "legacyRoofExtent": "x through x+100; y-3 through y+18",
+          "legacyOriginWorldPx": [
+            320,
+            100
+          ]
+        },
+        "styleMaterials": [
+          "handmade burnt-orange terracotta tiles",
+          "dark teak eaves/fascia"
+        ],
+        "perspective": "Three-quarter orthographic, intended for 25-degree elevated camera; matching facade fit pending.",
+        "orientation": "Front eave faces south/viewer; ridge runs laterally across facade width.",
+        "anchor": "South/front eave center; normalized anchor pending due candidate pixel composition.",
+        "legacyFootprintReferenceTiles": [
+          5,
+          1
+        ],
+        "candidateDisplaySizeWorldPx": null,
+        "scale": "NOT_VALIDATED; legacy painter roof footprint approx 100x21px but candidate roof depth is visually larger and needs pairing review.",
+        "overlapWithFacade": "Not registered; determine only during approved integration after roof-to-wall alignment review.",
+        "depth": "ROOF_OCCLUDER; runtime depth and occlusion unverified.",
+        "fallback": "Existing procedural roof painter stays unchanged.",
+        "routesCollisionHotspots": "Roof is non-interactive; no collision or hotspot authored.",
+        "blueprintSource": "Legacy extents derived from src/lib/game/pasirluyu-areas.ts; candidate fit unvalidated."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 generic residence, paired only with TER-296 candidate",
+        "displaySizeWorldPx": null,
+        "depth": "ROOF_OCCLUDER",
+        "scale": "NOT_VALIDATED",
+        "reason": "Candidate-to-facade fit, eave alignment, apparent height, occlusion, camera perspective, and mobile readability not validated."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts#house",
+          "status": "Procedural generic roof drawing; no separate HD master."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-01-sundanese-terracotta-roof-imagegen.png",
+          "status": "Other PSL-02 owner; style reference only, not shared or copied."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl03/production-masters/masters/TER-296-generic-residence-facade-imagegen.png",
+          "status": "PSL-03 pair candidate; not yet runtime approved."
+        }
+      ],
+      "existingRuntimeAsset": {
+        "file": "src/lib/game/pasirluyu-areas.ts#house",
+        "gitBlob": "25d6b336998584d8668dbd62a31c8627098599dc",
+        "status": "Legacy roof is painted inline with house facade; retained unchanged."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          77,
+          293,
+          1464,
+          738
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneIndependentRoofModule": "PASS by visual inspection",
+        "noFacadeOrScene": "PASS by visual inspection",
+        "runtimeFit": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-298",
+      "workOrderNumber": 298,
+      "ownerId": "psl03-generic-residence-01",
+      "objectId": "psl03-generic-residence-01-fence-panel-01",
+      "name": "Pagar rumah generik ? satu panel lurus",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-298-generic-residence-bamboo-fence-panel-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single honey-brown woven-bamboo infill panel with two dark timber posts and bamboo rails",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        145,
+        64,
+        1393,
+        979
+      ],
+      "sourceSHA256": "a3a0722c9a28cb63a95da73afa2aa07ea0c753709a2314feac05b4ff66ec95d4",
+      "gitBlob": "85ca9f0a2e14e9c95836c056e7a040d8a9053afe",
+      "provenance": "Native Codex ImageGen call exec-e3049508-0508-4832-8115-4d47e5a4230f; generated 2026-12-07; original RGBA PNG retained. PSL-02 HOM-15 fence and PSL-03 TER-296 facade were style references only; no source pixels reused.",
+      "generationPrompt": "One original straight low woven-bamboo boundary fence panel for the generic non-NPC PSL-03 residence: exactly one panel, two dark teak posts, one honey-brown woven bamboo infill with tidy bindings, premium cozy chibi farming RPG painterly 3D finish; 25-degree elevated orthographic three-quarter view; true transparent background. No gate, corner, second panel, people, house, crops, ground, shadow, text, or scene.",
+      "consumer": "PSL-03 generic resident-house fence-panel candidate; standalone, not integrated.",
+      "buildingBlueprint": {
+        "buildingId": "psl03-generic-residence-01",
+        "component": "one straight fence panel",
+        "purpose": "Single independent boundary panel for a generic resident yard; not a personal or NPC-specific asset.",
+        "locationReference": "PSL-03 Gang Pasirluyu generic resident-house category; no exact yard layout or panel placement is authored in current runtime.",
+        "styleMaterials": [
+          "woven honey-brown bamboo",
+          "dark teak posts",
+          "natural fiber bindings"
+        ],
+        "tileGridWorldPx": 20,
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "candidateDisplayReferenceWorldPx": [
+          40,
+          24
+        ],
+        "scale": "Reference target only, estimated from two post bays on the 20px legacy grid; not measured or runtime validated.",
+        "perspective": "Three-quarter orthographic, intended for 25-degree elevated camera; fit pending.",
+        "anchor": "Bottom center between post bases; normalized anchor to be calibrated from alpha bounds.",
+        "connection": "Straight segment ends at two posts; no corner or gate included. Item 299 is a separate asset candidate.",
+        "routeCollisionHotspots": "No collision, gate connection, or walkability data authored; requires integration testing.",
+        "zDepth": "Fence depth behavior and player occlusion not verified.",
+        "fallback": "No new runtime use; preserve current scene assets and renderer.",
+        "blueprintSource": "Work-order object function plus 20px legacy scene grid; exact yard topology is unspecified."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 generic resident yard; exact segment position pending",
+        "displaySizeWorldPx": null,
+        "depth": "BOUNDARY_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "No current yard blueprint fixes fence span, gate opening, collision, connection or in-game scale."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-15-bamboo-yard-fence-segment.png",
+          "sourceSHA256": "22006682bbea70c09ce42d08c244ec48174dd47baf042fc40667b0caa8a567da",
+          "gitBlob": "1de5ca7d5e9a16b3554340e039c115a4d727619e",
+          "status": "Owned by yanzen-home-yard-fence; personal yard asset, style reference only, not reused."
+        },
+        {
+          "file": "public/game/assets/terrain/field/fence-east.svg",
+          "status": "Field/terrain fence, not PSL-03 resident yard master."
+        },
+        {
+          "file": "public/game/assets/terrain/field/fence-west.svg",
+          "status": "Field/terrain fence, not PSL-03 resident yard master."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          145,
+          64,
+          1393,
+          979
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "singlePanel": "PASS by visual inspection",
+        "noGateOrScene": "PASS by visual inspection",
+        "runtimeScale": "NOT_RUN",
+        "collisionAndLayout": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-299",
+      "workOrderNumber": 299,
+      "ownerId": "psl03-generic-residence-01",
+      "objectId": "psl03-generic-residence-01-gate-01",
+      "name": "Gerbang pekarangan generik ? daun tunggal",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-299-generic-residence-gate-imagegen.png",
+      "runtimeFile": null,
+      "variant": "closed single-leaf woven-bamboo gate in teak frame with two posts, hinges and latch",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        238,
+        36,
+        1074,
+        1151
+      ],
+      "sourceSHA256": "dad0cb0e2d2fac6563d1d99e01c9dfb3027586ea3f5d21ac94c8ac0b52b23eb6",
+      "gitBlob": "441ecbe83fbc933d49de7278fb7768670f5dc57c",
+      "provenance": "Native Codex ImageGen call exec-064fda74-5720-43d6-afef-72d1be5c6b60; generated 2026-12-07. Existing PSL-02 HOM-16 gate and PSL-03 TER-298 fence were references only; no source pixels reused.",
+      "generationPrompt": "One original standalone closed single-leaf woven-bamboo yard gate for a generic non-NPC resident house; dark teak frame and two posts, simple visible hinges and latch, honey-brown woven bamboo, premium cozy chibi farming RPG painterly 3D finish, 25-degree elevated orthographic three-quarter camera, true alpha. No fence panels or scene.",
+      "consumer": "PSL-03 generic residence gate candidate designed to pair conceptually with TER-298; not integrated.",
+      "buildingBlueprint": {
+        "buildingId": "psl03-generic-residence-01",
+        "component": "single-leaf gate and frame",
+        "purpose": "One independent access gate for a generic resident-yard boundary; not personal/NPC-owned.",
+        "locationReference": "PSL-03 Gang Pasirluyu generic resident-house category; gate position and yard layout not present in current runtime.",
+        "styleMaterials": [
+          "woven honey-brown bamboo",
+          "dark teak frame and posts",
+          "simple metal hinges and wooden latch"
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayReferenceWorldPx": [
+          28,
+          37
+        ],
+        "footprintReferenceTiles": [
+          1.4,
+          1.85
+        ],
+        "scale": "Initial isolated-art reference only; no legacy gate blueprint or in-game calibration exists.",
+        "perspective": "Three-quarter orthographic, intended for the 25-degree elevated view; match to TER-298 pending.",
+        "orientation": "Closed leaf; front plane faces south/viewer by convention only.",
+        "anchor": "Bottom center between gate posts; exact normalized anchor to be calibrated from alpha bounds.",
+        "connection": "Gate opening intended between TER-298 straight fence segments. No actual instance placement is authored.",
+        "routeCollisionHotspots": "No passability, collision or interaction behavior defined in artwork; runtime testing required before use.",
+        "zDepth": "Boundary object; depth/occlusion not validated.",
+        "fallback": "No runtime use; retain current layout and renderer.",
+        "blueprintSource": "Work-order single gate role, paired with the PSL-03 fence candidate; yard geometry remains unspecified."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 generic resident yard entrance; position pending",
+        "displaySizeWorldPx": null,
+        "depth": "BOUNDARY_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "Opening width, connection to fence panel, doorway/road alignment, walkability and display scale are unverified."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-16-single-leaf-yard-gate.png",
+          "status": "Owned by yanzen-home-yard-gate; personal yard candidate, style reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-16-bamboo-garden-gate.png",
+          "status": "Yanzen farm crop-garden gate; different owner/function, not reused."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No separate generic-house gate master or placement in this procedural renderer."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          238,
+          36,
+          1074,
+          1151
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "singleClosedGate": "PASS by visual inspection",
+        "noFenceContinuationOrScene": "PASS by visual inspection",
+        "runtimeFit": "NOT_RUN",
+        "walkability": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-301",
+      "workOrderNumber": 301,
+      "ownerId": "psl03-gang-drainage-system",
+      "objectId": "psl03-alley-drain-segment-01",
+      "name": "Selokan gang ? saluran batu terbuka",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-301-alley-stone-drain-channel-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one short straight stone-lined open channel with shallow still water",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        254,
+        110,
+        1329,
+        937
+      ],
+      "sourceSHA256": "24a719e9b35869357ffd9b7e68a22dde77631764a51a8182fc44872782155893",
+      "gitBlob": "c1666104d0a3317b604d5ebc82a888c870352368",
+      "provenance": "Native Codex ImageGen call exec-203d3cf9-e337-45f6-9ba8-57f8cc37910d; generated 2026-12-07. PSL-02 INF-12 was a style reference only; no pixels reused.",
+      "generationPrompt": "One independent straight short open alley-drain segment, U-shaped, warm gray-brown river stones and mortar, shallow still clear water, two-tile length concept, 25-degree elevated orthographic 3/4 view, true transparent background; no grate/cover, road, ground, culvert, outfall, wall, text or scene.",
+      "consumer": "PSL-03 Gang Pasirluyu roadside drainage candidate; no runtime consumer registered.",
+      "blueprint": {
+        "systemId": "psl03-gang-drainage-system",
+        "component": "single open straight segment",
+        "function": "Collect roadside runoff; flow rate, slope, outlet, and connections are not asserted by this image.",
+        "intendedLocation": "Outer edge of a Gang Pasirluyu alley road segment; exact side, coordinates and downstream outlet remain unverified.",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          40,
+          30
+        ],
+        "scale": "Reference only; no current runtime calibration.",
+        "perspective": "Three-quarter orthographic at intended 25-degree camera; fit pending.",
+        "orientation": "One fixed diagonal presentation. No rotation/mirroring variants authored.",
+        "endpoints": "Both ends remain visible; joining, slope continuity and corner/intersection connection are untested.",
+        "coverCompatibility": "TER-302 planned separately; no fit validated yet.",
+        "collisionWalkability": "Not defined. Keep outside walkable lane and verify before runtime use.",
+        "hydrology": "Still-water art only; no inferred flow direction, grade or water simulation.",
+        "source": "Gang location/road-edge role from work-order item 301; exact infrastructure layout absent."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu alley edge (general only)",
+        "displaySizeWorldPx": null,
+        "depth": "ROAD_EDGE_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Road-edge extent, channel direction, segments/junctions, downstream outlet, cover fit, and clearance to player route need specification."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/INF-12-road-drainage-channel.png",
+          "status": "PSL-02 road drainage master; different area/asset identity, used as visual reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/INF-13-road-culvert.png",
+          "status": "PSL-02 culvert; separate crossing function."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No PSL-03 drainage segment placement or renderer found."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          254,
+          110,
+          1329,
+          937
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneOpenDrainSegment": "PASS by visual inspection",
+        "coverAbsent": "PASS",
+        "routeOrHydrology": "NOT_RUN",
+        "runtimeFit": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-302",
+      "workOrderNumber": 302,
+      "ownerId": "psl03-gang-drainage-system",
+      "objectId": "psl03-alley-drain-cover-01",
+      "name": "Penutup selokan gang ? kisi besi berbingkai batu",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-302-alley-drain-cover-grate-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single removable dark-iron bar grate inside a weathered stone rim",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        222,
+        139,
+        1336,
+        909
+      ],
+      "sourceSHA256": "fe1a8b11cac04998cea37fb9d01315267b4816cf80ef4a8a4c946b7ddb572a32",
+      "gitBlob": "42de57a2e932506dadddc1a1aa110a40e040c962",
+      "provenance": "Native Codex ImageGen call exec-907d6744-d93d-4148-8d07-287b6af2e093; generated 2026-12-07; original RGBA master retained. TER-301 supplied as geometry/material reference only.",
+      "generationPrompt": "One independent removable drain-cover/grate slab for PSL-03 candidate TER-301: single short rectangular weathered dark-brown iron bar grate inside a warm gray stone/mortar rim, about two tile-lengths, 25-degree elevated orthographic three-quarter view, true transparent background. No channel attached, no road, ground, water, scene, text, or additional covers.",
+      "consumer": "PSL-03 Gang Pasirluyu drain-cover candidate paired conceptually with TER-301; not integrated.",
+      "blueprint": {
+        "systemId": "psl03-gang-drainage-system",
+        "component": "one removable cover/grate segment",
+        "function": "Cover a short section of the open drain, leaving flow openings between metal bars; hydraulic capacity is not verified.",
+        "intendedLocation": "Over a PSL-03 alley-edge drain; exact side and coordinates pending the drainage layout.",
+        "pairedChannelCandidate": "TER-301",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          40,
+          28
+        ],
+        "scale": "Initial reference only; overlay fit to channel is untested.",
+        "perspective": "Three-quarter orthographic intended for 25-degree view; match pending.",
+        "orientation": "Top surface aligned to channel axis; no rotation/mirror variants authored.",
+        "attachment": "Conceptual removable grate; no anchor or runtime overlay is registered.",
+        "walkabilityCollision": "Not established; do not assume player-walkable until collision and cover placement tests pass.",
+        "hydrology": "Grate openings are visible art; no flow rate, debris capture, or safety claims validated.",
+        "fallback": "No runtime use; retain existing renderer.",
+        "source": "Work-order item 302 paired with candidate channel TER-301; exact infrastructure map absent."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Over PSL-03 alley drain candidate TER-301; exact segment pending",
+        "displaySizeWorldPx": null,
+        "depth": "ROAD_EDGE_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Cover dimensions, fit, anchoring, crossing safety and hydrology are untested."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/INF-12-road-drainage-channel.png",
+          "status": "Other-area open drain reference; no matching cover identified."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl03/production-masters/masters/TER-301-alley-stone-drain-channel-imagegen.png",
+          "status": "Pair candidate created in prior work-order item; no fit test yet."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No PSL-03 drainage cover use in current renderer."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          222,
+          139,
+          1336,
+          909
+        ],
+        "cornerAlpha": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "oneIndependentCover": "PASS by visual inspection",
+        "noChannelOrScene": "PASS by visual inspection",
+        "channelFit": "NOT_RUN",
+        "walkability": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-303",
+      "workOrderNumber": 303,
+      "ownerId": "psl03-gang-public-decor",
+      "objectId": "psl03-public-planter-01",
+      "name": "Pot tanaman gang ? pot tanah liat kosong",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-303-gang-terracotta-planter-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one rounded low terracotta planter with carved local geometric band and exposed soil, no plant",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        203,
+        241,
+        1089,
+        1058
+      ],
+      "sourceSHA256": "de3d46b47ca0ff41c514e27405efab853dc319d888ea62353eab14913d26fa8d",
+      "gitBlob": "93b71ad1b0276d4e17d10fb40f8bf8cf461e5513",
+      "provenance": "Native Codex ImageGen call exec-89295329-2ca8-497f-937a-c91e3dc8904b; generated 2026-12-07; original RGBA master retained. PSL-02 pot candidates were style references only.",
+      "generationPrompt": "One standalone empty rounded terracotta planter pot for a public village alley: warm red-brown handmade clay, flared rim, visible soil only, carved restrained Sundanese-inspired geometric band; no plant, no second object; premium cozy chibi farming RPG painterly 3D, 25-degree orthographic 3/4 camera, transparent background.",
+      "consumer": "PSL-03 Gang Pasirluyu public-decor pot candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public alley decor, individual object instance 01",
+        "function": "Standalone planter vessel; plant artwork is a separate asset and is not included.",
+        "intendedLocation": "A cleared roadside/house-front margin in Gang Pasirluyu; exact tile/side and route clearance pending.",
+        "candidateFootprintReferenceTiles": [
+          1,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          20,
+          20
+        ],
+        "scale": "Reference only; not calibrated in runtime.",
+        "perspective": "Three-quarter orthographic intended for 25-degree camera; fit pending.",
+        "anchor": "Bottom center at pot base; alpha-derived anchor not calibrated.",
+        "collisionHotspot": "None authored; must remain outside walkable path if placed.",
+        "zDepth": "Decorative prop; depth pass unverified.",
+        "atomicity": "Empty pot only; every plant or flowers asset remains independently authored."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 public alley margin, specific placement pending",
+        "displaySizeWorldPx": null,
+        "depth": "DECOR",
+        "scale": "NOT_VALIDATED",
+        "reason": "No exact public-margin coordinates, player clearance, or plant pairing is registered."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-13-terracotta-flower-pot.png",
+          "sourceSHA256": "8815d58c7a12b93892d1cf45b3b7e02c481c84f70d2ec8c5879a2bfb8bdd20d7",
+          "gitBlob": "9d5f0c46310699090842e3e1ae2373141cf66927",
+          "status": "Yanzen private-home owner, reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-05-empty-terracotta-pot.png",
+          "status": "Yanzen decoration owner, empty-pot style reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-06-empty-cement-planter.png",
+          "status": "Yanzen decoration owner and different material/owner, reference only."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          203,
+          241,
+          1089,
+          1058
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "singleEmptyPot": "PASS by visual inspection",
+        "plantSeparate": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "mobileReadability": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-304",
+      "workOrderNumber": 304,
+      "ownerId": "psl03-gang-public-furniture",
+      "objectId": "psl03-neighborhood-bench-01",
+      "name": "Bangku warga ? bangku publik bambu dan jati",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-304-gang-public-bench-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one compact public bench with dark teak seat, woven-bamboo backrest and tied joints",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        260,
+        9,
+        1462,
+        871
+      ],
+      "sourceSHA256": "ac2678e1ffb308bca3c244bf4d6ffaf9a16e6c3d0f74861f8b8a2b05c9516d29",
+      "gitBlob": "bf9ac1dc5d1cdb66642d7ed9d4df70691cd4fcb9",
+      "provenance": "Native Codex ImageGen call exec-0ed0fd45-3362-4756-867c-5638f848f36b; generated 2026-12-07; new PSL-03 master. PSL-01 public market bench supplied as visual reference only.",
+      "generationPrompt": "One original compact neighborhood bench for PSL-03: dark teak seat slats, low woven-bamboo backrest, sturdy teak legs and subtle natural ties; public street furniture, premium cozy chibi farming RPG painterly 3D, 25-degree orthographic three-quarter camera, true transparent background; no table/person/scene. New silhouette, not a reuse of the PSL-01 public market bench.",
+      "consumer": "PSL-03 Gang Pasirluyu public-furniture candidate; not integrated.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public neighborhood furniture, object instance 01",
+        "function": "Standalone sit-able public rest bench; interaction is not implied by art.",
+        "intendedLocation": "A clear house-front or neighborhood margin away from the central road and player path; exact position pending.",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          40,
+          30
+        ],
+        "scale": "Reference only; seat height and chibi fit unmeasured.",
+        "perspective": "Three-quarter orthographic intended for 25-degree world camera; fit pending.",
+        "anchor": "Bottom center at foot-contact line; alpha-derived anchor not calibrated.",
+        "collisionInteraction": "No collision, seating hotspot, or interaction behavior authored.",
+        "zDepth": "Public prop; front/back occlusion not tested.",
+        "fallback": "No runtime use; current gameplay remains unchanged."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 neighborhood margin, exact coordinates pending",
+        "displaySizeWorldPx": null,
+        "depth": "PUBLIC_DECOR",
+        "scale": "NOT_VALIDATED",
+        "reason": "No exact placement, seating behavior, player route clearance, or mobile readability has been tested."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-279-market-bench-imagegen.png",
+          "sourceSHA256": "d86faf7a5713b9cb0c60e3f55f3b09c09befadef67aa65281a7333bad220d0bd",
+          "gitBlob": "a8dcc1978b69247fe03043e1f10206044ca4d8f3",
+          "status": "Public market owner PSL-01, distinct area; style reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-10-bamboo-bench.png",
+          "status": "Yanzen decoration owner, not reused."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-10-bamboo-porch-bench.png",
+          "status": "Yanzen home porch owner, not reused."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          260,
+          9,
+          1462,
+          871
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneCompleteBench": "PASS by visual inspection",
+        "noExtraProps": "PASS by visual inspection",
+        "runtimeScale": "NOT_RUN",
+        "sittingInteraction": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-305",
+      "workOrderNumber": 305,
+      "ownerId": "psl03-gang-public-lighting",
+      "objectId": "psl03-gang-streetlight-01",
+      "name": "Lampu jalan gang ? tiang kayu dan lentera Sundanese",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-305-gang-street-lamp-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one carved teak lamp post with stone footing, woven trim, curved arm and enclosed warm lantern",
+      "canvasSize": [
+        1024,
+        1536
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        234,
+        100,
+        782,
+        1456
+      ],
+      "sourceSHA256": "136d9790b951a176800c8d82d038a2ed1c98b23bf7c7045c8ebe8cbec00e0b29",
+      "gitBlob": "edaf8b22721b38184c538045db456de8d229e3bd",
+      "provenance": "Native Codex ImageGen call exec-e0116eed-5c46-40c8-a4ca-f41d80324efd; generated 2026-12-07; new PSL-03 master. PSL-02 INF-15 was a style reference only.",
+      "generationPrompt": "One original standalone PSL-03 alley streetlamp: narrow dark teak post on low stone footing, modest carved crossarm, one enclosed warm lantern; premium cozy chibi farming RPG painterly 3D, 25-degree elevated 3/4 view, transparent background; no glow halo or beam (lighting effects separate), no scene or extra props.",
+      "consumer": "PSL-03 Gang Pasirluyu public-lighting candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public alley lighting, object instance 01",
+        "function": "Streetlight fixture; image does not implement time-of-day switching or an illumination effect.",
+        "intendedLocation": "Clear roadside margin in Gang Pasirluyu, outside player route; exact coordinates and spacing pending.",
+        "candidateFootprintReferenceTiles": [
+          1,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": null,
+        "scale": "Not calibrated against the 58px character reference or legacy 20px tile grid.",
+        "perspective": "Three-quarter orthographic intended for 25-degree camera; fit pending.",
+        "anchor": "Bottom center of stone footing; alpha-derived normalized anchor pending.",
+        "collisionInteraction": "No collision, light trigger, or time-of-day behavior authored.",
+        "lighting": "Warm appearance is confined to lantern glass; light halo/beam is not part of this master.",
+        "zDepth": "Street fixture depth pass and canopy overlap unverified.",
+        "source": "Work-order item 305, alley light function; exact placement map absent."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 roadside margin; exact lamp coordinates/spacing pending",
+        "displaySizeWorldPx": null,
+        "depth": "PUBLIC_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Lamp spacing, road clearance, night/day lighting behavior, display height and effects require separate QA."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/INF-15-road-lamp-post.png",
+          "sourceSHA256": "0771d9ad131c477e72f2c27ad6bb7ed8eaf8043f6da9719c9138f01a2421056d",
+          "gitBlob": "0d2f3661b7bb1d307d3f2a71e6e0854ccd24f50c",
+          "status": "PSL-02 road-lamp owner; style reference only, not shared."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-11-garden-lamp-post.png",
+          "status": "Yanzen garden decoration, distinct use/owner."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No separate PSL-03 streetlight placement or runtime asset found."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          234,
+          100,
+          782,
+          1456
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneLampPost": "PASS by visual inspection",
+        "externalGlowAbsent": "PASS: transparent sample points outside fixture are alpha 0",
+        "runtimeScale": "NOT_RUN",
+        "lightingBehavior": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-306",
+      "workOrderNumber": 306,
+      "ownerId": "psl03-gang-public-communications",
+      "objectId": "psl03-community-notice-board-01",
+      "name": "Papan informasi warga ? bidang kosong beratap",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-306-gang-community-notice-board-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single freestanding teak/bamboo community board with small woven-bamboo rain canopy and blank cream panel",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        298,
+        25,
+        1239,
+        1006
+      ],
+      "sourceSHA256": "9479203c99fdee5a94eb5660d1735d41380cbf0094f9b9f5a2079e308a99ed2a",
+      "gitBlob": "5c42bc017a3a18023c89fcb3d20ce1a11ffffcf2",
+      "provenance": "Native Codex ImageGen call exec-1711f261-0906-4e00-9220-8986a643382c; generated 2026-12-07; PSL-02 DEC-12 was a style reference only; new PSL-03 artwork.",
+      "generationPrompt": "One standalone public village information board for PSL-03 Gang Pasirluyu, teak/bamboo posts, small pitched woven-bamboo rain cap, one large blank cream board face and low stone footing, 25-degree elevated three-quarter view, true transparent background, no writing/letters/symbols/posters/icons, no scene or extra props.",
+      "consumer": "PSL-03 community-information candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public community communications, object instance 01",
+        "function": "Static notice surface for future approved local-language content; this asset contains no text.",
+        "intendedLocation": "A clear shared neighborhood margin or meeting point in Gang Pasirluyu; exact tile and sightline pending.",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": null,
+        "scale": "Not calibrated to 58px character; panel readability at phone scale not tested.",
+        "perspective": "Three-quarter orthographic intended for 25-degree camera; fit pending.",
+        "anchor": "Bottom center between stone footings; exact alpha-derived anchor pending.",
+        "interaction": "No read/post/quest interaction defined.",
+        "collisionRoute": "Keep outside player path; route clearance unverified.",
+        "zDepth": "Public prop; player occlusion not tested.",
+        "textHandling": "Panel remains blank; real approved Indonesian text must be rendered separately after localization approval, never inferred from image text."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 shared neighborhood margin, exact location/sightline pending",
+        "displaySizeWorldPx": null,
+        "depth": "PUBLIC_DECOR",
+        "scale": "NOT_VALIDATED",
+        "reason": "No canonical board location, message surface implementation, player clearance, or mobile reading scale validated."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-12-community-notice-board.png",
+          "sourceSHA256": "872ce1606f78c8293e87c07a5fc34545659429128a58cc2f9a8443d23a8a3112",
+          "gitBlob": "ff20386679208f9336a26a6964041cc0d11d3014",
+          "status": "Yanzen personal-decor owner; style reference only."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No PSL-03 public information-board placement/consumer found."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          298,
+          25,
+          1239,
+          1006
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "singleBoard": "PASS by visual inspection",
+        "blankPanel": "PASS by visual inspection",
+        "fabricatedText": "NONE",
+        "runtimeScale": "NOT_RUN",
+        "phoneReadability": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-307",
+      "workOrderNumber": 307,
+      "ownerId": "psl03-gang-edge-vegetation",
+      "objectId": "psl03-alley-fern-clump-01",
+      "name": "Vegetasi tepi gang ? satu rumpun pakis tropis rendah",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-307-gang-edge-fern-clump-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one lush low fern clump with unfurling shoots; no pot, flowers or soil mound",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        31,
+        97,
+        1503,
+        967
+      ],
+      "sourceSHA256": "19485d97a9829d9f2e77fcb8619e146481a5ee165397d56b293df459301f631d",
+      "gitBlob": "ab4168efe3638bff8039e982777f1eb72c635e8b",
+      "provenance": "Native Codex ImageGen call exec-33883f32-adc9-4d0d-9ed2-4f36cec10764; generated 2026-12-07. PSL-02 VEG-14 used only as botanical/style reference; new independent PSL-03 plant master.",
+      "generationPrompt": "One independent low tropical fern clump for PSL-03 public alley edge: deep-green arching fronds, paired leaflets and a few curled new shoots, no soil/pot/flowers/second species; premium cozy chibi farming RPG painterly 3D, 25-degree three-quarter view, true transparent background.",
+      "consumer": "PSL-03 Gang Pasirluyu edge-vegetation candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 alley-edge vegetation, object instance 01",
+        "function": "One ornamental low fern clump; no gameplay or shelter behavior implied.",
+        "intendedLocation": "Vegetated strip/margin beside Gang Pasirluyu alley, away from the road and the player access lane; exact tile pending.",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          40,
+          24
+        ],
+        "scale": "Reference only; no in-game calibration.",
+        "perspective": "Three-quarter orthographic intended for 25-degree camera; fit pending.",
+        "anchor": "Bottom center at plant base; alpha-derived anchor pending.",
+        "composition": "One plant clump only; no mixed species or repeated instance.",
+        "collisionRoute": "No collision or occlusion data authored; keep outside walkable route until tested.",
+        "fallback": "No runtime use."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 alley edge/margin; exact placement pending",
+        "displaySizeWorldPx": null,
+        "depth": "EDGE_VEGETATION",
+        "scale": "NOT_VALIDATED",
+        "reason": "Plant scale, view obstruction, road clearance, and ambient blend not tested in runtime."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-14-tropical-fern-clump-imagegen.png",
+          "sourceSHA256": "d5b8ae9a20917700d940d1e763bc733598e1b30bd37b56ac4e2fb01c3abfab9c",
+          "gitBlob": "2bdf587e23aab895285563f66277d70a5d756678",
+          "status": "Yanzen tropical-fern owner; visual reference only, not reused."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-11-low-tropical-shrub.png",
+          "sourceSHA256": "b17ddc6dccd9e0b6a542a2c685265ec845216674df9c4438563ffd8b556783ef",
+          "gitBlob": "3345b9f46e993122766792cbd4b166cf527261f6",
+          "status": "Yanzen low-shrub owner; different plant form, reference only."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No separate PSL-03 alley-edge plant placement found."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          31,
+          97,
+          1503,
+          967
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "onePlantClump": "PASS by visual inspection",
+        "noContainerOrExtraSpecies": "PASS by visual inspection",
+        "runtimeScale": "NOT_RUN",
+        "roadOcclusion": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-308",
+      "workOrderNumber": 308,
+      "ownerId": "psl03-gang-street-tree",
+      "objectId": "psl03-shade-tree-01",
+      "name": "Pohon peneduh gang ? tajuk payung asimetris",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-308-gang-shade-tree-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one mature high-fork tropical shade tree with airy right-spreading asymmetrical canopy; no fruit/flowers",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        92,
+        11,
+        1496,
+        1012
+      ],
+      "sourceSHA256": "ad39a5d8d6b40e4f9cc1630b8d393043039bb49cb832ac86809ac1ee33ecf831",
+      "gitBlob": "2c2744fdd4463f1ba647ef6c50ee1a2b1896e140",
+      "provenance": "Native Codex ImageGen call exec-3b2c3324-1041-49f1-8152-18ac1c4cbc17; generated 2026-12-07 without image reference after rejecting a visually duplicated draft. PSL-02 VEG-10 inspected for comparison only.",
+      "generationPrompt": "Original PSL-03 shade tree with a slightly leaning dark trunk that forks high into long horizontal limbs and an airy asymmetric umbrella canopy spreading farther right, small matte deep-emerald oval leaves, visible gaps, no spherical layered crown/yellow highlights/fruit/flowers; 25-degree elevated 3/4, true transparent background, one tree only.",
+      "consumer": "PSL-03 Gang Pasirluyu shade-tree candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public street tree, instance 01",
+        "function": "One mature shade tree, ornamental/canopy role only; no species-specific yield or interaction implied.",
+        "intendedLocation": "An open roadside margin or shared neighborhood spot in Gang Pasirluyu, not the road/path; exact coordinates pending.",
+        "candidateFootprintReferenceTiles": [
+          3,
+          3
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": null,
+        "scale": "Not calibrated to 58px chibi reference, alley clearance or existing tree heights.",
+        "perspective": "Three-quarter orthographic intended for 25-degree camera; fit pending.",
+        "anchor": "Trunk base center; alpha-derived anchor pending.",
+        "canopyOcclusion": "Broad canopy may overlap characters and buildings; renderer depth/occlusion not tested.",
+        "collision": "No trunk/root collider or canopy block defined.",
+        "shadow": "Separate ground shadow not included.",
+        "source": "Work-order item 308, shade tree; no exact placement design found."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 public margin, exact tile pending",
+        "displaySizeWorldPx": null,
+        "depth": "STREET_VEGETATION",
+        "scale": "NOT_VALIDATED",
+        "reason": "Canopy obstruction, trunk collision, route clearance, character scale and mobile readability not validated."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-10-village-shade-tree.png",
+          "sourceSHA256": "b7abc9bce5878fcc8812c07e15374be53cd1392367bb0b8500c7b0bc8e61c831",
+          "gitBlob": "01dcd09218903d2175b35fc7d88ff8a12189ac21",
+          "status": "Yanzen shade-tree owner, not shared; compared against early draft. Final silhouette generated without reference."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No separate public shade-tree placement in current renderer."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          92,
+          11,
+          1496,
+          1012
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "oneTree": "PASS by visual inspection",
+        "distinctSilhouette": "PASS by comparison against VEG-10",
+        "externalGroundShadow": "NONE",
+        "runtimeScale": "NOT_RUN",
+        "canopyOcclusion": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-309",
+      "workOrderNumber": 309,
+      "ownerId": "psl03-gang-edge-flora",
+      "objectId": "psl03-gang-yellow-flower-clump-01",
+      "name": "Rumpun bunga gang ? satu rumpun bunga kuning",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-309-gang-yellow-flower-clump-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one low clump of golden five-petal flowers with green leaves; no pot or ground",
+      "canvasSize": [
+        1402,
+        1122
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        117,
+        154,
+        1287,
+        983
+      ],
+      "sourceSHA256": "a86dbdf2d20cb3da2da406b35dba0eabd8ac3c246a0ed7a52d08110e63964b73",
+      "gitBlob": "da8ac64d126d137b4030eb0f05af883964f2a4c0",
+      "provenance": "Native Codex ImageGen call exec-6a55d062-ba88-41a9-a170-dc448c65b1ff; generated 2026-12-07; PSL-02 VEG-21 used as style reference only.",
+      "generationPrompt": "One original low public-alley flower clump in PSL-03, one species of golden-yellow five-petal flowers, dark-green leaves, no soil/pot or other species, 25-degree elevated 3/4 view, true transparent background, cozy premium chibi farming RPG painting.",
+      "consumer": "PSL-03 Gang Pasirluyu edge-flora candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 alley-edge flora, object instance 01",
+        "function": "One ornamental flowering plant clump; not an edible crop or interaction asset.",
+        "intendedLocation": "Small clear verge or shared public-margin patch along the Gang Pasirluyu lane; exact tile pending.",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          32,
+          20
+        ],
+        "scale": "Reference only, not calibrated against nearby character or other flora.",
+        "perspective": "Three-quarter orthographic intended for 25-degree view; fit pending.",
+        "anchor": "Bottom-center plant base; alpha anchor pending.",
+        "composition": "One clump of one flower type; no pot/soil/second species.",
+        "collisionRoute": "No collider; place outside road and walkable route until validated.",
+        "zDepth": "Ground vegetation; overlap behavior untested."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 clear roadside margin, exact tile pending",
+        "displaySizeWorldPx": null,
+        "depth": "EDGE_FLORA",
+        "scale": "NOT_VALIDATED",
+        "reason": "Exact position, silhouette scale, route clearance and mobile readability not tested."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-21-wildflower-clump-imagegen.png",
+          "sourceSHA256": "045286f0106b3df0f0f777df0b566fbb0ba53eb42311028c141b67836ccf85fe",
+          "gitBlob": "caf2278c1eea21f3ddf3d52582b0aae4584789ee",
+          "status": "Yanzen vegetation owner, style reference only; not reused."
+        },
+        {
+          "file": "public/game/assets/tiles/farm-kit/kebun-luas/rumpun-bunga-tepi-jalan.png",
+          "status": "Legacy low-resolution file; not suitable as HD master."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No PSL-03 public flower-clump placement found."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          117,
+          154,
+          1287,
+          983
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneFlowerClump": "PASS by visual inspection",
+        "singleFlowerType": "PASS",
+        "potOrGround": "NONE",
+        "runtimeScale": "NOT_RUN",
+        "mobileReadability": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-311",
+      "workOrderNumber": 311,
+      "ownerId": "psl03-gang-community-service",
+      "objectId": "psl03-community-waste-bin-01",
+      "name": "Tempat sampah lingkungan ? wadah anyaman bertutup",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-311-gang-community-waste-bin-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one raised lidded woven-bamboo waste receptacle with teak reinforcement and intake slot; empty",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        268,
+        37,
+        1008,
+        1169
+      ],
+      "sourceSHA256": "b8b0082d38874ec5171d0802300295618f086d36989493a1d50fc8e4f91c6fd9",
+      "gitBlob": "2efc3128713e6715c3f211deb5fdd10569d6ceb7",
+      "provenance": "Native Codex ImageGen call exec-d13cd3fc-65e9-421b-abf7-f025f8230ef9; generated 2026-12-07. PSL-01 MKT-282 and PSL-02 WRG-20 used as style references only.",
+      "generationPrompt": "One original public-neighborhood waste bin for PSL-03, closed woven-bamboo rectangular receptacle with attached woven lid, teak corner rails, front opening and raised base, no visible trash, no text/symbols; 25-degree elevated 3/4, true transparent background, one object only.",
+      "consumer": "PSL-03 Gang Pasirluyu public-service bin candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public alley service objects, instance 01",
+        "function": "Static waste receptacle; no disposal interaction or waste simulation implied.",
+        "intendedLocation": "A cleared neighborhood margin away from the central lane and drainage channel; exact tile pending.",
+        "candidateFootprintReferenceTiles": [
+          1,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          24,
+          30
+        ],
+        "scale": "Reference only; not calibrated against player or nearby props.",
+        "perspective": "Three-quarter orthographic intended for 25-degree game camera; fit pending.",
+        "anchor": "Bottom center at raised feet; alpha-derived anchor pending.",
+        "collisionInteraction": "No collision or disposal hotspot authored; must not block routes.",
+        "hygiene": "Bin is empty in artwork; no waste or environment cleanup logic is represented.",
+        "zDepth": "Public decor; depth pass untested."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 public-service margin; exact tile pending",
+        "displaySizeWorldPx": null,
+        "depth": "PUBLIC_DECOR",
+        "scale": "NOT_VALIDATED",
+        "reason": "No coordinates, player clearance, route/drain separation, interaction, or mobile scale QA."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-282-market-waste-bin-imagegen.png",
+          "sourceSHA256": "9d9e7aff93f8d16001756fd44220722b67425845acde9b3e9f66163d465f78c1",
+          "gitBlob": "9316c7ee9b5e3b027e0d70fe81054dd40dad15e0",
+          "status": "PSL-01 public market owner, different location; reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-20-lidded-woven-bamboo-waste-bin.png",
+          "sourceSHA256": "d77d0b0f28582eac8e9ff8335efe1365c927f665d8e35d27dd81ebb2885e4bfc",
+          "gitBlob": "e83ce3e871f5a9f657e17b451fc88108504c11b6",
+          "status": "Warung Inggit owner, not PSL-03 public area."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          268,
+          37,
+          1008,
+          1169
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneClosedBin": "PASS by visual inspection",
+        "noTrashOrLabels": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "routeClearance": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    }
+  ]
+}

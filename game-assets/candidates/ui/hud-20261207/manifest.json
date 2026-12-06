@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "project": "YZ Farm Life",
+  "scope": "HD HUD asset candidates; no runtime integration",
+  "assets": [
+    {
+      "assetId": "PSL02-WO-367",
+      "workOrderNumber": 367,
+      "ownerId": "hud-inventory-icon",
+      "name": "Ikon inventory",
+      "sourceFile": "masters/PSL02-WO-367-inventory-icon.svg",
+      "runtimeFile": null,
+      "variant": "standalone vector inventory backpack icon with cream body, forest-green outline and warm-gold pocket",
+      "canvasSize": [
+        128,
+        128
+      ],
+      "viewBox": "0 0 32 32",
+      "colorMode": "SVG vector",
+      "sourceSHA256": "6fc81d652293f587ca110a3d2c300af91d6eb1e3dafa3ff16663aef04136ba86",
+      "gitBlob": "71dc90575901ed85d581ad84300505dd079da4d4",
+      "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+      "consumer": "HUD inventory control icon candidate only; runtime integration and size review pending.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "HUD inventory control",
+        "displaySizeWorldPx": null,
+        "depth": "SCREEN_SPACE_UI",
+        "scale": "NOT_VALIDATED",
+        "reason": "Candidate master only; not integrated."
+      },
+      "qa": {
+        "xmlParse": "PASS",
+        "singleIndependentIcon": "PASS",
+        "viewBox": "0 0 32 32",
+        "background": "transparent",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+  {
+    "assetId": "PSL02-WO-368",
+    "workOrderNumber": 368,
+    "ownerId": "hud-warehouse-icon",
+    "name": "Ikon gudang",
+    "sourceFile": "masters/PSL02-WO-368-warehouse-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector warehouse-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "d24008241104fbf6d2d686efb1cbc154ddab4361307656c600359711bb43471d",
+    "gitBlob": "7eebe6b88f726cff17125ab4408bed34fe7fbc54",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon gudang HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-369",
+    "workOrderNumber": 369,
+    "ownerId": "hud-map-icon",
+    "name": "Ikon peta",
+    "sourceFile": "masters/PSL02-WO-369-map-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector map-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "389873458b094b79fb09cbb80801cc2c8f41a6037b8d30acf8cc3708142ddcdb",
+    "gitBlob": "33f41ef1680d6a4e63551b6636601bbc1e47781f",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon peta HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-370",
+    "workOrderNumber": 370,
+    "ownerId": "hud-yz-phone-icon",
+    "name": "Ikon YZ Phone",
+    "sourceFile": "masters/PSL02-WO-370-yz-phone-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector yz-phone-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "e895ce8a1e0414d10ff19f67e035096d9058ebbfee8bb8b7dba4fd93555243e6",
+    "gitBlob": "dbf27e0f2adcc8a7e5f8e0809e9e927258cd7d95",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon YZ Phone HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-371",
+    "workOrderNumber": 371,
+    "ownerId": "hud-settings-icon",
+    "name": "Ikon pengaturan",
+    "sourceFile": "masters/PSL02-WO-371-settings-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector settings-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "a188f0f05b299f8e3693fadf95572bb2315a090777cef393cd3ca3c2465057d5",
+    "gitBlob": "371fbe96a1363a58e791c4381b59faa374df78c6",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon pengaturan HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-372",
+    "workOrderNumber": 372,
+    "ownerId": "hud-sleep-icon",
+    "name": "Ikon tidur",
+    "sourceFile": "masters/PSL02-WO-372-sleep-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector sleep-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "7ec723a03f3037192a836b9401092e8be76d1b66658b06a8b083fb7d3ed3ded7",
+    "gitBlob": "c21e0aea62d776dfb34ad6e5fd4e91770e46db27",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon tidur HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-373",
+    "workOrderNumber": 373,
+    "ownerId": "hud-interaction-icon",
+    "name": "Ikon interaksi",
+    "sourceFile": "masters/PSL02-WO-373-interaction-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector interaction-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "514e2489f9fd7363d8b33581c448f51504c4738130ad48f22b390e6c465bb785",
+    "gitBlob": "1939647369423f828f2df0d0c11aec1bb2a5628b",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon interaksi HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-374",
+    "workOrderNumber": 374,
+    "ownerId": "hud-walk-icon",
+    "name": "Ikon berjalan",
+    "sourceFile": "masters/PSL02-WO-374-walk-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector walk-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "00033caa12fb3ef0974ed231750ac3f619f033b8b36391b5a8baef4b11d51b59",
+    "gitBlob": "34266a189901e684c76920f9ff09af68cf34af87",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon berjalan HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-375",
+    "workOrderNumber": 375,
+    "ownerId": "hud-run-icon",
+    "name": "Ikon berlari",
+    "sourceFile": "masters/PSL02-WO-375-run-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector run-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "42e11264c3b4249f7f03dcba707e97d405fb075cfab10503fd8c8f5a01bf479d",
+    "gitBlob": "b413305f8d9d9b67b2cd513cde04aca0b6fc5ae8",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon berlari HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-376",
+    "workOrderNumber": 376,
+    "ownerId": "hud-farm-action-icon",
+    "name": "Ikon aksi pertanian",
+    "sourceFile": "masters/PSL02-WO-376-farm-action-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector farm-action-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "276c3476b36d329ebd81fe30779392f2941766db37e0ac242c511021f16e05fb",
+    "gitBlob": "9f2eaf4e02152ebe462e67d1a2afd094a4f2457d",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon aksi pertanian HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-377",
+    "workOrderNumber": 377,
+    "ownerId": "hud-fishing-action-icon",
+    "name": "Ikon aksi memancing",
+    "sourceFile": "masters/PSL02-WO-377-fishing-action-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector fishing-action-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "221ab2be3f2a1eab3ebfa14185472dc6d408c58d492ba44f2f4cd3d0845aa338",
+    "gitBlob": "cf319e9b9b6971600bb2043c3fcfb58048e59ae6",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon aksi memancing HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-378",
+    "workOrderNumber": 378,
+    "ownerId": "hud-ranch-action-icon",
+    "name": "Ikon aksi peternakan",
+    "sourceFile": "masters/PSL02-WO-378-ranch-action-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector ranch-action-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "d9a8c63c231bbbc2b228276cd370984a82e288c773ae19ea20e0311d9b215bb6",
+    "gitBlob": "6864105903c92bc57e8e13b8a1a7afb29192abeb",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon aksi peternakan HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-379",
+    "workOrderNumber": 379,
+    "ownerId": "hud-sun-icon",
+    "name": "Ikon matahari",
+    "sourceFile": "masters/PSL02-WO-379-sun-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector sun-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "ddf5e2294cfc9ea90974895bb1e5ccc7a2a66295bcdf7aca418b671126f09999",
+    "gitBlob": "3dab73a8c2da2701b22eeccef7bc82157d3e4252",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon matahari HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-380",
+    "workOrderNumber": 380,
+    "ownerId": "hud-weather-clear-icon",
+    "name": "Ikon cuaca cerah",
+    "sourceFile": "masters/PSL02-WO-380-weather-clear-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector weather-clear-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "6ba8146f8d37c1c9db559eaefebb89e04daacd3f3d090e639242a11bfadd6fb3",
+    "gitBlob": "e673ba7112ebe639609112cf6b3d1fa71ff28ff9",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon cuaca cerah HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-381",
+    "workOrderNumber": 381,
+    "ownerId": "hud-weather-cloudy-icon",
+    "name": "Ikon cuaca mendung",
+    "sourceFile": "masters/PSL02-WO-381-weather-cloudy-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector weather-cloudy-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "a21450088d44e1a77f03104819a05941696228b502058a1da4085ace7a41c6f1",
+    "gitBlob": "65889260ca7dc69793ce43f657e6cba85845cc19",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon cuaca mendung HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-382",
+    "workOrderNumber": 382,
+    "ownerId": "hud-weather-rain-icon",
+    "name": "Ikon cuaca hujan",
+    "sourceFile": "masters/PSL02-WO-382-weather-rain-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector weather-rain-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "001dc12ccd95691bbba32807d44a52da3d073c82fa96d76f605be9f52285ea9f",
+    "gitBlob": "ae143430f96c6837f3341445e8165e6a1e00340b",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon cuaca hujan HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-383",
+    "workOrderNumber": 383,
+    "ownerId": "hud-night-icon",
+    "name": "Ikon malam",
+    "sourceFile": "masters/PSL02-WO-383-night-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector night-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "b190cb6458c02c03c54d0f1084993d4a9c7ce3a00f67c5f10dbc8342f9a7496c",
+    "gitBlob": "a5c58111e18946eb9119318908cad4f5184668a2",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon malam HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-384",
+    "workOrderNumber": 384,
+    "ownerId": "hud-money-icon",
+    "name": "Ikon uang",
+    "sourceFile": "masters/PSL02-WO-384-money-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector money-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "88d148ec003ea660be5e69a03fbaa45d3693b6a01d2cea93b3b5553d0e6a2c0e",
+    "gitBlob": "9c821827222dae5697414a91780833b8a3938033",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon uang HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-385",
+    "workOrderNumber": 385,
+    "ownerId": "hud-time-icon",
+    "name": "Ikon waktu",
+    "sourceFile": "masters/PSL02-WO-385-time-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector time-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "f3efe007d54aaf8c2efd72a05f33753e528c767d57571d261e246be6b4a88c54",
+    "gitBlob": "ac5bdbcde4398a557fd5ef4d96d1ac643f368d90",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon waktu HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-386",
+    "workOrderNumber": 386,
+    "ownerId": "hud-calendar-icon",
+    "name": "Ikon kalender",
+    "sourceFile": "masters/PSL02-WO-386-calendar-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector calendar-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "72864da72dd4c2a8c0bcf848cdfb5af0721232ff4ba5daff929fea1584694a10",
+    "gitBlob": "201b36ff8bde9d30c48f456500afdefe046bddb0",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon kalender HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-387",
+    "workOrderNumber": 387,
+    "ownerId": "hud-exit-icon",
+    "name": "Ikon keluar",
+    "sourceFile": "masters/PSL02-WO-387-exit-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector exit-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "3065da0a5577bb11976d01a3bf601d01d4bf9feca9b168f2a34155f48c1208b8",
+    "gitBlob": "9653320c6bd55845b254114595b488fb22c74fae",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon keluar HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-388",
+    "workOrderNumber": 388,
+    "ownerId": "hud-back-icon",
+    "name": "Ikon kembali",
+    "sourceFile": "masters/PSL02-WO-388-back-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector back-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "fa46a06ec11081c39bd2558122b9c44014e8fa55a4b18d497a46eaefb734a975",
+    "gitBlob": "a5702b2b9502094eda0b2f384551c77ac83c3741",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon kembali HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-389",
+    "workOrderNumber": 389,
+    "ownerId": "hud-fullscreen-icon",
+    "name": "Ikon fullscreen",
+    "sourceFile": "masters/PSL02-WO-389-fullscreen-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector fullscreen-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "e5b1206492b571aea6833d13ad1972e6858eb33590fc13de8c83ccd02f2af764",
+    "gitBlob": "5817804c5bbe1eddcf504cdc01481e9eeef6c1e6",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon fullscreen HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-390",
+    "workOrderNumber": 390,
+    "ownerId": "hud-mobile-joystick",
+    "name": "Visual joystick mobile",
+    "sourceFile": "masters/PSL02-WO-390-mobile-joystick.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector mobile-joystick in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "6c143adeda773baa6b4ed0b0f24ceecbf0b003490d56c48ad8e5180347286eea",
+    "gitBlob": "cb535da7ba4c032bdd9d70387d0e3fd4ebe92876",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Visual joystick mobile HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-391",
+    "workOrderNumber": 391,
+    "ownerId": "hud-context-action-button",
+    "name": "Visual tombol aksi contextual",
+    "sourceFile": "masters/PSL02-WO-391-context-action-button.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector context-action-button in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "3f312263c375e6e99e3fa91774360c4270e92ac9a1ea97ec1bef48847df9469e",
+    "gitBlob": "97802ac35e726317deba128b154dbd6ea5034aff",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Visual tombol aksi contextual HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-392",
+    "workOrderNumber": 392,
+    "ownerId": "hud-hotbar-slot",
+    "name": "Visual slot hotbar",
+    "sourceFile": "masters/PSL02-WO-392-hotbar-slot.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector hotbar-slot in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "cf48ecd220a68506e55ee390b5fc860a41104b67dcbacc735fb936d347bb556d",
+    "gitBlob": "2ed3909de8a21f656ba94931228a25f165a82a7f",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Visual slot hotbar HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-393",
+    "workOrderNumber": 393,
+    "ownerId": "hud-hotbar-slot-active",
+    "name": "Visual slot hotbar aktif",
+    "sourceFile": "masters/PSL02-WO-393-hotbar-slot-active.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector hotbar-slot-active in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "bf9290c12b4751548fb55537ef61b35317d4511730451a3f7545cea340b7bdab",
+    "gitBlob": "2b77547b8d2bc7177f72f9fc72d51bdebf45866d",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Visual slot hotbar aktif HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-394",
+    "workOrderNumber": 394,
+    "ownerId": "hud-interaction-indicator",
+    "name": "Visual indikator interaksi",
+    "sourceFile": "masters/PSL02-WO-394-interaction-indicator.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector interaction-indicator in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "cb33e1af8f9fbe13bda737c488ea12cf4bc6295f90cbf6851863fed81266e9c6",
+    "gitBlob": "34118f5d5257905f13a99d9c41a65712c55645cc",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Visual indikator interaksi HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-395",
+    "workOrderNumber": 395,
+    "ownerId": "hud-farming-target-indicator",
+    "name": "Visual indikator target farming",
+    "sourceFile": "masters/PSL02-WO-395-farming-target-indicator.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector farming-target-indicator in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "9df65215a26844e02e4028143ba00f87bc15d0922e25a6d3a44ca90690e0e6f4",
+    "gitBlob": "e8d8f903c37bb52df5eb3f3ace2a675adfe01e34",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Visual indikator target farming HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
+  ]
+}

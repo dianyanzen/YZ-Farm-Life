@@ -1,0 +1,1752 @@
+{
+  "schemaVersion": 1,
+  "project": "YZ Farm Life",
+  "scene": "PSL-01",
+  "scope": "Isolated individual HD master candidates for Pasar Warga; no runtime integration or visual approval",
+  "assets": [
+    {
+      "assetId": "MKT-259",
+      "workOrderNumber": 259,
+      "ownerId": "psl01-market-ground-surface",
+      "name": "Permukaan tanah area pasar",
+      "sourceFile": "masters/MKT-259-market-ground-imagegen.png",
+      "runtimeFile": null,
+      "variant": "warm-compacted-market-earth-fine-gravel",
+      "canvasSize": [
+        1254,
+        1254
+      ],
+      "colorMode": "RGB",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sourceSHA256": "fd8923facc9cc3a38a0ed9b3b4497e1207902285d2ed3d0ae5368c59c8ad515e",
+      "gitBlob": "d8bf789c144f358caa2751da19b5427b52fcbd00",
+      "provenance": "Native Codex ImageGen call exec-5982e594-3a1f-42e4-b5eb-361c785ef825; generated 2026-12-07; original image copied byte-for-byte.",
+      "generationPrompt": "Opaque square material tile for PSL-01 Pasar Warga: well-trodden warm brown compacted earth with subtle fine gravel and tiny embedded pebbles, softly painterly cozy 2.5D RPG style, edge-to-edge with no objects or scene.",
+      "consumer": "PSL-01 Pasar Warga ground surface candidate only; not integrated.",
+      "qa": {
+        "imageDecode": "PASS",
+        "canvasSize": [
+          1254,
+          1254
+        ],
+        "colorMode": "RGB",
+        "visualReview": "PASS: one packed-earth ground material without discrete props or focal composition",
+        "tileSeamValidation": "NOT_RUN",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-262",
+      "workOrderNumber": 262,
+      "ownerId": "psl01-open-vegetable-kiosk",
+      "name": "Kios sayuran terbuka",
+      "sourceFile": "masters/MKT-262-open-vegetable-kiosk-imagegen.png",
+      "runtimeFile": null,
+      "variant": "open-front-bamboo-weave-kiosk-with-broad-shingle-canopy",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        143,
+        14,
+        1395,
+        1010
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "d38e4e9795685dde48e44c03d5df27bd083cb7fb83145381b887c44e0358da61",
+      "gitBlob": "ecb491cad9637c03ef29dd34e4d0b86dbfb447db",
+      "provenance": "Native Codex ImageGen call exec-3535c5c1-17ab-404e-97c7-7649b693e70e; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One freestanding open-front Sundanese market vegetable kiosk: dark teak posts, woven bamboo lower panels, broad bamboo-shingle canopy roof and open service counter; no products, crates, vendors or signs; fixed 25-degree three-quarter orthographic; premium painterly 2.5D cozy RPG; isolated transparent background.",
+      "consumer": "PSL-01 open vegetable kiosk HD candidate; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga market stall zone",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Market layout and gameplay service clearance not verified; keep candidate isolated."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          143,
+          14,
+          1395,
+          1010
+        ],
+        "boundaryCheck": "PASS: full roof and kiosk feet remain inside canvas",
+        "visualReview": "PASS: one open-front bamboo kiosk with no products or neighboring structures",
+        "atomicity": "PASS: one independent kiosk structure",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-263",
+      "workOrderNumber": 263,
+      "ownerId": "psl01-closed-vegetable-kiosk",
+      "name": "Kios sayuran tertutup",
+      "sourceFile": "masters/MKT-263-closed-vegetable-kiosk-imagegen.png",
+      "runtimeFile": null,
+      "variant": "closed-bamboo-shutter-front-with-broad-shingle-canopy",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        60,
+        17,
+        1463,
+        1012
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "25a21cf3e4d2180dd64c6eb53fc2224cfe3fd8e12e3cf1158ecfe12e385ab8f6",
+      "gitBlob": "8296e3c2b4759c52f1e65c67ba1edc07828ecd2d",
+      "provenance": "Native Codex ImageGen call exec-3d8632c6-265c-4706-9360-59e9ffbb5455; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One closed-front village market vegetable kiosk, separate from open MKT-262: woven bamboo walls, broad shingle canopy, full bamboo shutter across front with visible latch; no products, signs, or people; 25-degree view; isolated transparent background.",
+      "consumer": "PSL-01 closed vegetable kiosk candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga market stall zone",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Placement and relationship to open market stalls, aisle width, and market geometry pending."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          60,
+          17,
+          1463,
+          1012
+        ],
+        "boundaryCheck": "PASS: roof and all kiosk supports contained within transparent canvas",
+        "visualReview": "PASS: one closed bamboo-front kiosk with distinct shutter and no products/people",
+        "atomicity": "PASS: one independent kiosk structure",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-264",
+      "workOrderNumber": 264,
+      "ownerId": "psl01-seed-vendor-stall",
+      "name": "Lapak benih",
+      "sourceFile": "masters/MKT-264-seed-vendor-stall-imagegen.png",
+      "runtimeFile": null,
+      "variant": "compact-bamboo-awning-seed-counter-with-three-empty-built-in-display-bays",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        295,
+        13,
+        1230,
+        1013
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "2385abb672b500d686a1d21bb6ee24883493df75d7e8db4bd2a3cfa875b5e2f1",
+      "gitBlob": "e61942684808583ca6540557bab8ba92a217c8dc",
+      "provenance": "Native Codex ImageGen call exec-f4a02463-b3e0-43b5-937e-4083c188429f; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One compact freestanding seed-selling stall: waist-high teak counter with woven bamboo front, simple bamboo awning on two posts, three built-in empty shallow display bays; no seeds, packets, plants, signs, people; 25-degree 3/4; cozy painterly 2.5D; transparent background.",
+      "consumer": "PSL-01 seed vendor stall candidate; seed products remain separate assets; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga beside market access aisle",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Stall footprint, aisle clearance, and inventory interaction anchor remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          295,
+          13,
+          1230,
+          1013
+        ],
+        "boundaryCheck": "PASS: canopy, counter, and feet inside canvas",
+        "visualReview": "PASS: one open seed counter with built-in empty display bays, no loose inventory",
+        "atomicity": "PASS: one independent vendor stall",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-265",
+      "workOrderNumber": 265,
+      "ownerId": "psl01-fishing-gear-stall",
+      "name": "Lapak peralatan pancing",
+      "sourceFile": "masters/MKT-265-fishing-gear-stall-imagegen.png",
+      "runtimeFile": null,
+      "variant": "open-teak-counter-with-empty-vertical-bamboo-pole-display-and-awning",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        217,
+        15,
+        1320,
+        1012
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "cf90cf926e378b5be0f6b5bf88ec76e1eef7ff7a5ad4c3be45a0af71792dac62",
+      "gitBlob": "4ee67708aafd2c72e36643fc2df20674b2d14704",
+      "provenance": "Native Codex ImageGen call exec-05cff8ab-524a-4e68-b6a5-5952c2e3ebbe; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One fishing gear vendor stall for PSL-01: teak counter, woven bamboo panels, bamboo awning, empty vertical pole display rack integrated behind counter; no actual products, fishing rods or signage; 25-degree view; painterly 2.5D; transparent background.",
+      "consumer": "PSL-01 fishing gear stall candidate, with no inventory; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga market stall zone near fishing/community access",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "No market layout or gameplay interaction anchor verified; rack clearance and customer aisle remain pending."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          217,
+          15,
+          1320,
+          1012
+        ],
+        "boundaryCheck": "PASS: complete roof and counter supported inside canvas",
+        "visualReview": "PASS: one empty stall with distinct pole display rack; no fishing stock or people",
+        "atomicity": "PASS: one independent fishing gear stall",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-266",
+      "workOrderNumber": 266,
+      "ownerId": "psl01-woven-craft-stall",
+      "name": "Lapak anyaman",
+      "sourceFile": "masters/MKT-266-woven-craft-stall-imagegen.png",
+      "runtimeFile": null,
+      "variant": "open-bamboo-weave-craft-stall-with-two-empty-display-shelves",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        179,
+        40,
+        1333,
+        981
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "ec53965e01810d3829fee8c80dc9317a91b6eb151952e528c8f3f7d1a364c677",
+      "gitBlob": "3165ba8aad1a5c384209a6340d388bbfd912ec75",
+      "provenance": "Native Codex ImageGen call exec-254927a1-ea21-440d-a8b7-b8259878ab41; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One compact woven-craft vendor stall, teak frame, woven bamboo panels, shallow bamboo awning, open counter and two built-in empty display shelves; no baskets/products/signage/vendors; 25-degree view; painterly 2.5D; isolated transparent background.",
+      "consumer": "PSL-01 woven goods vendor stall candidate; woven wares are separate assets; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga craft-stall zone",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Market layout and gameplay interaction anchors remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          179,
+          40,
+          1333,
+          981
+        ],
+        "boundaryCheck": "PASS: all roof/counter/feet visible within canvas",
+        "visualReview": "PASS: one open bamboo craft stall with empty shelves; no product objects",
+        "atomicity": "PASS: single stall structure",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-267",
+      "workOrderNumber": 267,
+      "ownerId": "psl01-feed-kiosk-body",
+      "name": "Badan kios pakan ternak",
+      "sourceFile": "masters/MKT-267-feed-kiosk-body-imagegen.png",
+      "runtimeFile": null,
+      "variant": "open-front-bamboo-kiosk-body-with-uncovered-mount-frame",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        215,
+        32,
+        1317,
+        999
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "4bc616256862061798be6a244eb9545a5c554a29ce10267b4ac6f7d5d1796a37",
+      "gitBlob": "e73e1d6be92b39cd13b8415061880714effa88f5",
+      "provenance": "Native Codex ImageGen call exec-036ca621-4017-4638-a12d-02e40a03519d; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "Structural body only for PSL-01 feed kiosk: dark teak post frame, woven bamboo rear and side panels, open customer-facing front, open top for separate canopy; no counter, roof, sign, sacks, feed, animals, vendors or adjacent stalls; 25-degree three-quarter view; painterly 2.5D, transparent background.",
+      "consumer": "PSL-01 feed kiosk body component only; counter, signboard, and cover remain separate items; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga, feed stall footprint",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Separate counter/sign/cover assembly contract and market interaction clearance are unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          215,
+          32,
+          1317,
+          999
+        ],
+        "boundaryCheck": "PASS: all four supports and open top frame contained",
+        "visualReview": "PASS: woven kiosk body with open front and no roof/counter/sign/products",
+        "atomicity": "PASS: one stall-body component only",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-268",
+      "workOrderNumber": 268,
+      "ownerId": "psl01-feed-kiosk-service-counter",
+      "name": "Meja pelayanan kios pakan",
+      "sourceFile": "masters/MKT-268-feed-kiosk-service-counter-imagegen.png",
+      "runtimeFile": null,
+      "variant": "waist-high-teak-counter-with-bamboo-front-and-empty-serving-top",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        28,
+        60,
+        1503,
+        977
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "a3301215f60d2901d1a86eae32a2b33060f77b4c85d0e15c44dcc353d338a912",
+      "gitBlob": "4451c6ca38a04bedb3a4dfce693869259d4a25ff",
+      "provenance": "Native Codex ImageGen call exec-0faad22b-989e-43b6-bf23-0c2d005fc749; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One standalone waist-high feed kiosk service counter, broad empty teak top, woven bamboo front, sturdy side frame and toe rail, matching MKT-267. No kiosk walls, canopy, sign, feed sacks, animals, people, or props; 25-degree three-quarter; painterly 2.5D; isolated transparent background.",
+      "consumer": "PSL-01 animal-feed kiosk service counter only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 feed kiosk body MKT-267 front opening",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Counter/body fit, transaction side, service-height, and gameplay access remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          28,
+          60,
+          1503,
+          977
+        ],
+        "boundaryCheck": "PASS: all countertop and base edges contained",
+        "visualReview": "PASS: one empty bamboo-front service counter; no stock/signs",
+        "atomicity": "PASS: one independent counter component",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-269",
+      "workOrderNumber": 269,
+      "ownerId": "psl01-feed-kiosk-nameboard",
+      "name": "Papan nama kios pakan",
+      "sourceFile": "masters/MKT-269-feed-kiosk-blank-nameboard-imagegen.png",
+      "runtimeFile": null,
+      "variant": "blank-horizontal-teak-frame-with-two-mounting-brackets",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        48,
+        20,
+        1726,
+        848
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "623aa7cbaaeabd3803317009391609ae34cabb812b43015531e5a2db888451cb",
+      "gitBlob": "2d6d6521efe7921545b64eccef2321ad62505e4b",
+      "provenance": "Native Codex ImageGen call exec-749f7f4f-df55-4eb8-a42c-9a972c7b7f8b; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One blank horizontal framed wooden nameboard with two short mounting brackets for PSL-01 animal-feed kiosk; empty surface, no letters/symbols/prices/logo; 25-degree 3/4; warm painterly 2.5D; transparent background; no kiosk or props.",
+      "consumer": "PSL-01 feed kiosk nameboard candidate; wording awaits approved text; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Above MKT-267 feed kiosk front opening",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Mount alignment, signage size, and approved Indonesian wording remain unresolved."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          48,
+          20,
+          1726,
+          848
+        ],
+        "boundaryCheck": "PASS: full board and mounting tabs contained",
+        "visualReview": "PASS: blank board without generated text, symbol, price, or logo",
+        "atomicity": "PASS: one standalone signboard",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-270",
+      "workOrderNumber": 270,
+      "ownerId": "psl01-feed-kiosk-canopy",
+      "name": "Penutup kios pakan",
+      "sourceFile": "masters/MKT-270-feed-kiosk-canopy-imagegen.png",
+      "runtimeFile": null,
+      "variant": "sloped-bamboo-shingle-roof-cover-with-teak-edge-beams",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        48,
+        95,
+        1723,
+        821
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "d31e7fa22651df2d1d25a18607a9247add05226b7f9e96e93cf21363ad04f14a",
+      "gitBlob": "2759bd018b66b3c6dd82ea9b967b14b735b016e7",
+      "provenance": "Native Codex ImageGen call exec-e45328d4-5631-4f78-a691-6fa16ff60c93; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "Separate removable sloped bamboo-shingle roof cover with dark teak edge beams and short mounting feet for feed kiosk MKT-267; no kiosk walls/counter/sign; 25-degree 3/4; transparent background.",
+      "consumer": "PSL-01 feed kiosk canopy component only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Top frame of MKT-267 feed kiosk body",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Roof/body mounting dimensions, post alignment, rain coverage, and assembled clearance are unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          48,
+          95,
+          1723,
+          821
+        ],
+        "boundaryCheck": "PASS: roof edges and support feet inside transparent canvas",
+        "visualReview": "PASS: one isolated sloped tiled roof cover; no walls or counter",
+        "atomicity": "PASS: standalone canopy component",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-271",
+      "workOrderNumber": 271,
+      "ownerId": "psl01-market-bran-sack",
+      "name": "Karung dedak",
+      "sourceFile": "masters/MKT-271-bran-sack-imagegen.png",
+      "runtimeFile": null,
+      "variant": "filled-tan-jute-sack-tied-neck-with-subtle-bran-dust-mark",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        164,
+        74,
+        1105,
+        1150
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "1fba1c35113a8c64dcc264357028aade855542b5dd91c9b8f06849f48db095f0",
+      "gitBlob": "ff97b06865590f8354def1a3e79e54707c016d31",
+      "provenance": "Native Codex ImageGen base exec-c3c18b81-e74a-43ab-930f-9b2ae3359bef corrected to closed sack by ImageGen edit exec-31a3f3b8-8b6d-4ecf-b6d8-1b253d15c743; final file copied byte-for-byte.",
+      "generationPrompt": "One filled tan jute rice-bran sack, gathered closed neck tied with natural fiber, stout stable base, coarse weave, subtle bran dust smear on fabric only; no readable label or spillage; 25-degree view; transparent background.",
+      "consumer": "PSL-01 market bran sack candidate; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 feed kiosk MKT-267 inventory/storage near service counter",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Product display, stable pile count, trade interaction, and shelf/counter clearance are unassigned."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          164,
+          74,
+          1105,
+          1150
+        ],
+        "boundaryCheck": "PASS: closed sack silhouette contained with clear margin",
+        "visualReview": "PASS: one closed, tied burlap sack with subtle bran dust mark; initial open top corrected by ImageGen edit",
+        "atomicity": "PASS: one sack only",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-272",
+      "workOrderNumber": 272,
+      "ownerId": "psl01-market-livestock-feed-sack",
+      "name": "Karung pakan ternak",
+      "sourceFile": "masters/MKT-272-livestock-feed-sack-imagegen.png",
+      "runtimeFile": null,
+      "variant": "broad-squat-tied-jute-feed-sack-with-muted-green-band",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        276,
+        84,
+        1187,
+        1007
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "e705c3821e8ef7e71e0d2d3bfd5584fe68855818fc6e9d67fa4598f7fd526804",
+      "gitBlob": "d12cf5a395809226ac804c38baf5a9419a9a74be",
+      "provenance": "Native Codex ImageGen base exec-149497a9-4ea9-408a-a0cb-1ad38768ce6a; closed-neck correction exec-b58a51e9-9448-4f06-9e2f-b72cd6d5daec; halo-removal edit exec-41941681-8e40-41a2-9cc4-53f4233543d9; deterministic CPU alpha cleanup set alpha<=8 to zero; no resampling or geometry change.",
+      "generationPrompt": "Broad squat filled tan jute livestock-feed sack with gathered closed neck tied securely, muted green woven stripe, no open cavity or text; 25-degree view; transparent isolated background.",
+      "consumer": "PSL-01 feed kiosk product master candidate only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 feed kiosk MKT-267, display/storage near counter MKT-268",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Product display count, counter/shelf location, inventory interaction and market scale are unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          276,
+          84,
+          1187,
+          1007
+        ],
+        "boundaryCheck": "PASS: full tied sack silhouette contained after removing <=8 alpha halo pixels",
+        "visualReview": "PASS: one closed broad feed sack with green stripe and no text/spill",
+        "alphaCleanup": "PASS: only alpha<=8 pixels removed; no resize/crop or color edits",
+        "atomicity": "PASS: one sack only",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-273",
+      "workOrderNumber": 273,
+      "ownerId": "psl01-market-weighing-scale",
+      "name": "Timbangan dagang",
+      "sourceFile": "masters/MKT-273-market-balance-scale-imagegen.png",
+      "runtimeFile": null,
+      "variant": "brass-two-pan-beam-scale-with-wood-base-and-central-indicator",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        175,
+        10,
+        1352,
+        1014
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "85ead70e71f62b2a8c99087d47c79f9cbd5f28af386d671783e822fda284c63e",
+      "gitBlob": "02fb3be164d158dd7c7fa7fdcfaf505c0118fe78",
+      "provenance": "Native Codex ImageGen call exec-01c48138-e31d-4280-acae-c6ca642b94e1; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One tabletop traditional market balance scale: dark teak base, brass center post and beam, two empty shallow pans on chains, simple central indicator; no goods/weights/text; 25-degree view; premium painterly 2.5D; isolated transparent background.",
+      "consumer": "PSL-01 market weighing-scale HD candidate; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 produce/feed market service counter area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Countertop/freestanding placement, pan clearance, weighing interaction, and scale remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          175,
+          10,
+          1352,
+          1014
+        ],
+        "boundaryCheck": "PASS: beam and both pans contained with margin",
+        "visualReview": "PASS: single assembled tabletop balance scale with two empty pans; no generated text or weights",
+        "atomicity": "PASS: one scale apparatus",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-274",
+      "workOrderNumber": 274,
+      "ownerId": "psl01-market-vegetable-display-crate",
+      "name": "Peti dagangan sayur",
+      "sourceFile": "masters/MKT-274-vegetable-market-crate-imagegen.png",
+      "runtimeFile": null,
+      "variant": "low-open-teak-crate-with-tomatoes-eggplants-and-leafy-greens",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        142,
+        38,
+        1373,
+        993
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "825d5303aef5b65be72a91596d93eab38810471990f091a3c734fe96de194bcc",
+      "gitBlob": "d83ec9896e8057a3429c4b4c6db7123cdfe3d772",
+      "provenance": "Native Codex ImageGen call exec-2bb7703f-6594-41e7-a631-2d1c75f70aa1; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One open slatted teak market vegetable crate filled below rim with tomatoes, purple eggplants, and leafy greens, all contained; 25-degree three-quarter view; painterly 2.5D; transparent background; no loose produce/labels/people.",
+      "consumer": "PSL-01 vegetable stall product-display candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 open or closed vegetable kiosk MKT-262/263 display area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Inventory ownership, product restocking mechanics, display footprint, and market counter clearance are unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          142,
+          38,
+          1373,
+          993
+        ],
+        "boundaryCheck": "PASS: crate and all vegetables remain inside canvas",
+        "visualReview": "PASS: one assembled crate with vegetables contained below/around rim; no loose product or labels",
+        "atomicity": "PASS: one market produce crate display asset",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-275",
+      "workOrderNumber": 275,
+      "ownerId": "psl01-market-fruit-basket-display",
+      "name": "Keranjang buah pasar",
+      "sourceFile": "masters/MKT-275-fruit-market-basket-imagegen.png",
+      "runtimeFile": null,
+      "variant": "low-woven-bamboo-basket-with-bananas-mangoes-and-rambutan",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        173,
+        194,
+        1330,
+        869
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "763acc3af7d9f9ed0a1e2c3222fda327ff3a17425c4f2a1e2f7c32aa3b6d6414",
+      "gitBlob": "bfb0e0ea727080ef6a1cd5ceacb8dc993eb17212",
+      "provenance": "Native Codex ImageGen call exec-da33dfd6-5307-44f8-847b-4b62e4a7fd40; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One low oval woven bamboo market basket with two integrated side grips, filled below rim with bananas, green mangoes, and red rambutans; fruit contained; 25-degree view; painterly 2.5D; transparent; no labels or people.",
+      "consumer": "PSL-01 fruit market display candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 fruit stall display zone",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Fruit stock availability, market display height, product collision and restocking mechanics not verified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          173,
+          194,
+          1330,
+          869
+        ],
+        "boundaryCheck": "PASS: basket and fruit remain inside canvas",
+        "visualReview": "PASS: one assembled woven basket with banana, mango, rambutan; no loose fruit or labels",
+        "atomicity": "PASS: one basket display asset with contained products",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-276",
+      "workOrderNumber": 276,
+      "ownerId": "psl01-market-entrance-name-sign",
+      "name": "Papan nama pasar",
+      "sourceFile": "masters/MKT-276-market-name-sign-imagegen.png",
+      "runtimeFile": null,
+      "variant": "freestanding-paired-teak-posts-bamboo-nameboard-with-small-rain-cap",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        192,
+        13,
+        1346,
+        1011
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "32c4c5da322a57e16c37287d105133069ac5e0901ff12b1a90ed1e26ce89e524",
+      "gitBlob": "e92fabd6309171546660565d1bf2a9efde5531a4",
+      "provenance": "Native Codex ImageGen base call exec-82b529f7-8905-4b5c-a21c-9e864492cda5; transparency correction/edit call exec-79f2440e-14c2-40a7-b41a-2e80db050ff3; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "Freestanding PSL-01 market entrance name sign: paired dark teak posts, broad blank bamboo-faced wooden signboard, small wooden rain cap, 25-degree three-quarter game-prop view; no lettering, logos, arrows, people, or ground. Transparent cutout.",
+      "consumer": "PSL-01 Pasar Warga entrance sign candidate; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga entrance",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Exact entrance location, sign wording, clearance, scale, and depth order remain unapproved."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          192,
+          13,
+          1346,
+          1011
+        ],
+        "boundaryCheck": "PASS: complete sign remains within canvas; outer corners and frame opening are transparent",
+        "visualReview": "PASS: one blank freestanding bamboo-and-teak market name sign; no lettering or extra props",
+        "atomicity": "PASS: one entrance sign assembly",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-277",
+      "workOrderNumber": 277,
+      "ownerId": "psl01-communal-market-shade-canopy",
+      "name": "Kanopi pasar",
+      "sourceFile": "masters/MKT-277-market-shade-canopy-imagegen.png",
+      "runtimeFile": null,
+      "variant": "open-sided-four-post-communal-bamboo-thatch-market-shelter",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        15,
+        12,
+        1521,
+        1005
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "f758e3ba1c8e73d7dab7347e5d73ae9b29f0eb6a25d8f3fc88d7761b55cd9bc2",
+      "gitBlob": "60564d23b514f815f983ff3a650cc68f31923b28",
+      "provenance": "Native Codex ImageGen call exec-3ceeeb8d-11bc-4ddc-858b-06f6510cd86e; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One independent open-sided communal Pasar Warga shade canopy: four dark teak posts and cross-beams supporting a broad gently peaked woven bamboo and palm-thatch roof with subtle terracotta edge trim; no walls, counters, sign, products, people, ground or scene; 25-degree three-quarter view; premium hand-painted 2.5D YFL; transparent background.",
+      "consumer": "PSL-01 Pasar Warga communal shade candidate only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga common market area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Market layout, footprint clearance, stall relationships, world scale, and depth order remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          15,
+          12,
+          1521,
+          1005
+        ],
+        "boundaryCheck": "PASS: roof and all four visible posts remain within canvas; corner pixels are transparent",
+        "visualReview": "PASS: one open-sided four-post communal shade canopy; no signage, counter, goods, people, or ground",
+        "atomicity": "PASS: one assembled canopy structure",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-278",
+      "workOrderNumber": 278,
+      "ownerId": "psl01-market-vendor-display-table",
+      "name": "Meja dagang",
+      "sourceFile": "masters/MKT-278-market-vendor-table-imagegen.png",
+      "runtimeFile": null,
+      "variant": "low-four-leg-cross-braced-plain-plank-vendor-table",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        62,
+        104,
+        1476,
+        928
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "8d0a26ee8e0d368c4a80cf88c6a225f3fb2689ecde9973eeaae63c76b00d819c",
+      "gitBlob": "a35ed7cbe7d42e1c82bb2d5147ef0527490aa2ad",
+      "provenance": "Native Codex ImageGen call exec-3884ce62-e482-4c0b-94aa-0355da1dccaa; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One freestanding low rectangular teak vendor display table, four legs and cross-braces, broad plain plank top; no goods, drawers, cloth, sign, kiosk structure, or people; 25-degree elevated three-quarter view, premium painterly 2.5D cozy YFL game art, transparent background.",
+      "consumer": "PSL-01 Pasar Warga standalone vendor table candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga vendor stall area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Table height, vendor workflow, stall footprint, display arrangement, and depth remain unvalidated."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          62,
+          104,
+          1476,
+          928
+        ],
+        "boundaryCheck": "PASS: all table feet and tabletop inside canvas; corners transparent",
+        "visualReview": "PASS: one empty standalone low teak display table with four legs and braces",
+        "atomicity": "PASS: one market table",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-279",
+      "workOrderNumber": 279,
+      "ownerId": "psl01-market-public-bench",
+      "name": "Bangku pasar",
+      "sourceFile": "masters/MKT-279-market-bench-imagegen.png",
+      "runtimeFile": null,
+      "variant": "backless-bamboo-slatted-bench-with-lashed-cross-braces",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        95,
+        59,
+        1678,
+        839
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "d86faf7a5713b9cb0c60e3f55f3b09c09befadef67aa65281a7333bad220d0bd",
+      "gitBlob": "a8dcc1978b69247fe03043e1f10206044ca4d8f3",
+      "provenance": "Native Codex ImageGen call exec-bb5849fa-92f5-43ba-abcc-390672d901d5; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One backless market waiting bench built from golden bamboo slats with four short legs, lashings and braces; no backrest, people, table, goods or ground; 25-degree three-quarter view; premium hand-painted 2.5D YFL; transparent background.",
+      "consumer": "PSL-01 Pasar Warga waiting bench candidate only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga shared waiting area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Waiting area, seating count, clearances, world scale, and orientation remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          95,
+          59,
+          1678,
+          839
+        ],
+        "boundaryCheck": "PASS: complete bench inside canvas with transparent exterior",
+        "visualReview": "PASS: one backless bamboo bench with slatted seat, four legs, lashings, and braces",
+        "atomicity": "PASS: one bench",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-280",
+      "workOrderNumber": 280,
+      "ownerId": "psl01-market-goods-display-rack",
+      "name": "Rak display dagangan",
+      "sourceFile": "masters/MKT-280-market-display-rack-imagegen.png",
+      "runtimeFile": null,
+      "variant": "freestanding-two-tier-woven-bamboo-trays-on-teak-frame",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        235,
+        9,
+        1248,
+        1021
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "4500c5482005eb9cc475f9c0e918d67965c59be185d4442679b4055e3e32c1d1",
+      "gitBlob": "092ccdecbada2b5330722d8746faa9281b5800b9",
+      "provenance": "Native Codex ImageGen call exec-de144b37-7610-4ccd-b544-d44028951c21; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One empty independent two-tier woven bamboo goods display rack on dark teak side supports with braced feet; no stock, jars, produce, people, sign, wall, or kiosk; 25-degree three-quarter view, premium painterly 2.5D YFL game art, transparent background.",
+      "consumer": "PSL-01 Pasar Warga empty display-rack candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga vendor display area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Merchandise compatibility, stall assignment, footprint, scale, and placement remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          235,
+          9,
+          1248,
+          1021
+        ],
+        "boundaryCheck": "PASS: complete rack inside canvas with transparent exterior",
+        "visualReview": "PASS: one empty two-tier woven-bamboo display rack on teak frame",
+        "atomicity": "PASS: one display rack",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-281",
+      "workOrderNumber": 281,
+      "ownerId": "psl01-market-pedestrian-boundary-railing",
+      "name": "Pagar pembatas pasar",
+      "sourceFile": "masters/MKT-281-market-boundary-railing-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single-low-bamboo-railing-bay-between-capped-teak-posts",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        120,
+        62,
+        1423,
+        990
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "ea30db95b7882be04c96440c8637eb44c967e4803bd6add096850961a85ce127",
+      "gitBlob": "b69fdbf2a8092cf2045fd380468fb545f2803adf",
+      "provenance": "Native Codex ImageGen call exec-268a429e-3b30-4469-975a-fda565bcf42b; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One short modular low pedestrian boundary railing for PSL-01 market: two capped dark teak posts joined by two horizontal honey-brown bamboo rails with woven lashings; one segment only, not road safety barrier, farm fence, gate, or sign; 25-degree three-quarter view, hand-painted 2.5D YFL style, transparent background.",
+      "consumer": "PSL-01 Pasar Warga pedestrian boundary candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga pedestrian boundary",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Boundary route, segment repetition, collision behavior, and scale require layout review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          120,
+          62,
+          1423,
+          990
+        ],
+        "boundaryCheck": "PASS: both posts and rails within canvas; transparent outside silhouette",
+        "visualReview": "PASS: one low two-rail bamboo market boundary segment; not road barrier or farm fence",
+        "atomicity": "PASS: one modular railing segment",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-282",
+      "workOrderNumber": 282,
+      "ownerId": "psl01-market-waste-bin",
+      "name": "Tempat sampah pasar",
+      "sourceFile": "masters/MKT-282-market-waste-bin-imagegen.png",
+      "runtimeFile": null,
+      "variant": "lidded-cylinder-woven-bamboo-bin-with-hand-opening",
+      "canvasSize": [
+        1199,
+        1312
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        187,
+        61,
+        990,
+        1276
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "9d9e7aff93f8d16001756fd44220722b67425845acde9b3e9f66163d465f78c1",
+      "gitBlob": "9316c7ee9b5e3b027e0d70fe81054dd40dad15e0",
+      "provenance": "Native Codex ImageGen call exec-3f4d59cc-51b7-4d90-bc6e-b367f53dc243; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One market-only lidded cylindrical woven-bamboo waste bin with fitted domed lid, hand opening, dark teak rim/base; no litter, bags, signs, people or scene; 25-degree view, premium painterly 2.5D YFL, true transparent RGBA.",
+      "consumer": "PSL-01 Pasar Warga waste collection candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga waste collection point",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Waste collection workflow, capacity, placement, and scale remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          187,
+          61,
+          990,
+          1276
+        ],
+        "boundaryCheck": "PASS: complete closed bin visible with transparent exterior",
+        "visualReview": "PASS: single closed woven bamboo market bin with lid and hand opening; no litter",
+        "atomicity": "PASS: one waste bin",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-283",
+      "workOrderNumber": 283,
+      "ownerId": "psl01-market-hanging-lantern",
+      "name": "Lampu pasar",
+      "sourceFile": "masters/MKT-283-market-hanging-lantern-imagegen.png",
+      "runtimeFile": null,
+      "variant": "bracket-mounted-wood-and-brass-glass-lantern",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        170,
+        4,
+        1074,
+        1188
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "51dd59e39a89b74d83a8ca8c4a4a96f321976e4adfa561bfa18b0a5369ad1f93",
+      "gitBlob": "582aacf17f142e54bbb0dddee4a1e51742cffc6f",
+      "provenance": "Native Codex ImageGen call exec-722d4881-55cb-4b31-924b-63176c9ee6f8; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One PSL-01 market hanging light: enclosed warm-glowing glass lantern in dark teak and aged brass with short overhead wooden mounting bracket and hook, one assembled object; no building, roof, people, second lamp, text; 25-degree three-quarter view, painterly 2.5D YFL art, transparent RGBA.",
+      "consumer": "PSL-01 Pasar Warga stall lighting candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga stall beam or market shelter",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Mount compatibility, illumination behavior, safe clearance, and visual scale require review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          170,
+          4,
+          1074,
+          1188
+        ],
+        "boundaryCheck": "PASS: complete bracket and lamp within canvas with transparent exterior",
+        "visualReview": "PASS: one bracket-mounted timber-and-brass glass lantern with contained warm glow",
+        "atomicity": "PASS: one assembled market light",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-284",
+      "workOrderNumber": 284,
+      "ownerId": "psl01-market-potted-ornamental-hibiscus",
+      "name": "Pot tanaman pasar",
+      "sourceFile": "masters/MKT-284-market-potted-hibiscus-imagegen.png",
+      "runtimeFile": null,
+      "variant": "ornamental-red-hibiscus-in-patterned-terracotta-pot",
+      "canvasSize": [
+        1254,
+        1254
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        221,
+        3,
+        1003,
+        1253
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "fc8ff3be04db885412c79ef2cbdaf4108e42f0aff70fc068987783b9b52802d8",
+      "gitBlob": "25e522627d969cfc09315cf89921190ecafe6c7d",
+      "provenance": "Native Codex ImageGen call exec-c872825f-57a1-45d0-b5e2-537e47c80c17; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One market decorative potted plant: single broad handmade terracotta pot with restrained geometric bands, rooted compact green ornamental foliage and several red hibiscus blossoms; no additional pots, detached flowers, stand, people, or scenery; 25-degree view; painterly 2.5D YFL; transparent RGBA.",
+      "consumer": "PSL-01 Pasar Warga decorative plant candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga edges or stall accents",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Plant variety, placement, walkable clearance, pot scale, and market visual balance remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          221,
+          3,
+          1003,
+          1253
+        ],
+        "boundaryCheck": "PASS: pot and foliage remain within canvas with transparent exterior",
+        "visualReview": "PASS: one integrated terracotta pot with rooted hibiscus plant; no extra props",
+        "atomicity": "PASS: one potted market ornament",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-285",
+      "workOrderNumber": 285,
+      "ownerId": "psl01-market-warung-primary-roof",
+      "name": "Atap warung pasar",
+      "sourceFile": "masters/MKT-285-market-warung-roof-imagegen.png",
+      "runtimeFile": null,
+      "variant": "low-hip-terracotta-tile-roof-with-teak-ridge-and-eaves",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        31,
+        259,
+        1497,
+        852
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "9bba3a8af7203e6f9bc458c482c59c2f11f0e822eb91c8bd64994bb272119a64",
+      "gitBlob": "b83ec6c7bb94b9dcf99edd66b8c20afe79737354",
+      "provenance": "Native Codex ImageGen call exec-28e66728-74f0-4497-9338-11b7cb58f631; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One standalone primary hip roof for a small PSL-01 Sundanese market warung: weathered red-orange terracotta tiles, dark teak ridge/fascia, generous eaves; roof only, no walls, facade, posts, counter, separate awning, sign, lantern or props; 25-degree orthographic 3/4, hand-painted 2.5D YFL, transparent RGBA.",
+      "consumer": "PSL-01 market warung primary roof candidate only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga warung shell",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Roof fit with separate facade, pitch, span, attachment anchors, and tile scale remain unvalidated."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          31,
+          259,
+          1497,
+          852
+        ],
+        "boundaryCheck": "PASS: complete roof and eaves within canvas; transparent exterior",
+        "visualReview": "PASS: single terracotta hip roof assembly; no walls or separate stall pieces",
+        "atomicity": "PASS: one roof component",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-286",
+      "workOrderNumber": 286,
+      "ownerId": "psl01-market-warung-front-facade",
+      "name": "Fasad warung pasar",
+      "sourceFile": "masters/MKT-286-market-warung-facade-imagegen.png",
+      "runtimeFile": null,
+      "variant": "woven-bamboo-and-teak-front-with-open-door-and-service-window-apertures",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        240,
+        31,
+        1301,
+        997
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "6a43969c5741a916db8bb57bf59fd231c3d20e6da656a40e4904a1998a417a7e",
+      "gitBlob": "afa8cf848eaf1f1e705cafc58d12588b737286cc",
+      "provenance": "Native Codex ImageGen call exec-c70abfec-a5c0-464e-9ff8-a213af7196b2; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "Standalone modular front facade shell for a PSL-01 market warung: dark teak frame, woven bamboo panels, one open doorway aperture and one open service-window aperture; no roof, door leaf, counter, awning, sign, goods, person or ground; 25-degree three-quarter view, hand-painted 2.5D YFL, transparent RGBA.",
+      "consumer": "PSL-01 market warung facade shell candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga market warung shell",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Door/window dimensions and alignment with separate roof, door, and counter components require review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          240,
+          31,
+          1301,
+          997
+        ],
+        "boundaryCheck": "PASS: facade frame within canvas; door and service apertures transparent",
+        "visualReview": "PASS: one bamboo-and-teak facade module with distinct open apertures; no roof/door/counter",
+        "atomicity": "PASS: one facade component",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-287",
+      "workOrderNumber": 287,
+      "ownerId": "psl01-market-warung-door-assembly",
+      "name": "Pintu warung pasar",
+      "sourceFile": "masters/MKT-287-market-warung-door-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single-leaf-teak-plank-door-with-bamboo-geometric-inset-and-hardware",
+      "canvasSize": [
+        1024,
+        1536
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        207,
+        48,
+        812,
+        1508
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "b6ef30854ca642b14dcbf8ce5a1a50b92123f8d8d20689f81e49dd54e238d579",
+      "gitBlob": "c8f2193a1db0c52d6a041a3d45ec182d3d0c8daa",
+      "provenance": "Native Codex ImageGen call exec-4452b9c2-04ab-4576-9f01-02db1b6c91a5; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One single-leaf market warung door assembly: vertical teak planks, subtle bamboo geometric inset, dark hinges and latch; no surrounding wall, roof, counter, sign, people or props; 25-degree 3/4 view; premium hand-painted 2.5D YFL style, transparent RGBA.",
+      "consumer": "PSL-01 market warung door candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 market warung facade doorway",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Generated frame is part of current assembly; compatibility with facade opening, hinge side, and scale remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          207,
+          48,
+          812,
+          1508
+        ],
+        "boundaryCheck": "PASS: door assembly inside canvas with transparent exterior",
+        "visualReview": "PASS: one teak door leaf with bamboo inset and hinges/latch; generated frame is recorded for fit review",
+        "atomicity": "PASS: one door assembly candidate",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-288",
+      "workOrderNumber": 288,
+      "ownerId": "psl01-market-warung-service-counter",
+      "name": "Meja pelayanan warung pasar",
+      "sourceFile": "masters/MKT-288-market-warung-service-counter-imagegen.png",
+      "runtimeFile": null,
+      "variant": "teak-counter-with-woven-bamboo-sundanese-front-apron",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        67,
+        63,
+        1469,
+        984
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "20c6c4997c86c5fd759e9694cd5d5872c595980faaead17d9f281cfb08826de3",
+      "gitBlob": "c7e7e9bd2732c26ed659bc3b12ed9d8dca4b5738",
+      "provenance": "Native Codex ImageGen call exec-97474b2e-9b14-4f8c-a7b7-576308d5b540; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One market warung service counter only: sturdy dark teak base, broad clean plank counter, woven bamboo front apron with Sundanese geometric detail, open lower foot rail; no stock, register, sign, awning, facade, wall, person, or ground; 25-degree view, painterly 2.5D YFL, transparent RGBA.",
+      "consumer": "PSL-01 market warung service counter candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 market warung service opening",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Counter height, overlap with door/facade openings, vendor interaction, and footprint require review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          67,
+          63,
+          1469,
+          984
+        ],
+        "boundaryCheck": "PASS: complete counter and legs within canvas with transparent exterior",
+        "visualReview": "PASS: one empty service counter with a plain top and woven front; no products or sign",
+        "atomicity": "PASS: one counter component",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-289",
+      "workOrderNumber": 289,
+      "ownerId": "psl01-market-warung-service-awning",
+      "name": "Kanopi warung pasar",
+      "sourceFile": "masters/MKT-289-market-warung-awning-imagegen.png",
+      "runtimeFile": null,
+      "variant": "projecting-bamboo-shingle-awning-with-two-teak-support-brackets",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        66,
+        101,
+        1461,
+        907
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "439569a4304961f545a304063c3d8e9ad333ef93b4d4acd6426094a516524e22",
+      "gitBlob": "b3c581358a74fcd57655182ad283126afbf79b77",
+      "provenance": "Native Codex ImageGen call exec-f6bdf369-1b8d-4f5a-ba7c-5c1c3c38045f; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One separate small projecting bamboo-shingle awning for PSL-01 market warung service window, with dark teak fascia and two triangular supports; no facade, full roof, counter, sign, lantern, people or ground; 25-degree 3/4, painterly 2.5D YFL, transparent RGBA.",
+      "consumer": "PSL-01 market warung service-window awning candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 market warung service window",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Mounting points, drainage, facade clearance, projection, and scale remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          66,
+          101,
+          1461,
+          907
+        ],
+        "boundaryCheck": "PASS: awning and both supports fully inside canvas with transparent exterior",
+        "visualReview": "PASS: one projecting bamboo-shingle awning with two teak support brackets",
+        "atomicity": "PASS: one awning assembly",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-290",
+      "workOrderNumber": 290,
+      "ownerId": "psl01-market-warung-nameboard",
+      "name": "Papan nama warung pasar",
+      "sourceFile": "masters/MKT-290-market-warung-nameboard-imagegen.png",
+      "runtimeFile": null,
+      "variant": "blank-bamboo-faced-sign-panel-in-teak-frame-with-mounting-brackets",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        83,
+        13,
+        1689,
+        851
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "d6a3d9ee8c0cc90d8a0d60236de9531566e1203b1fa2de1121ae1f12f56f4b58",
+      "gitBlob": "aafb9e4777ea3481a95253098b30cfb78f695ed2",
+      "provenance": "Native Codex ImageGen call exec-4dadcb1f-fdd7-40d0-8632-309ec334093c; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One blank PSL-01 market warung nameboard: broad horizontal bamboo-faced panel in sturdy dark teak frame with two short mounting brackets; no letters, logos, marks, facade, roof, counter, awning or people; 25-degree view; premium hand-painted 2.5D YFL; transparent RGBA.",
+      "consumer": "PSL-01 market warung nameboard candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 market warung facade above service window",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Wording, board size, mounting points, and facade fit await review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          83,
+          13,
+          1689,
+          851
+        ],
+        "boundaryCheck": "PASS: complete board and brackets within canvas, transparent exterior",
+        "visualReview": "PASS: one blank woven-bamboo and teak warung signboard with brackets; no text",
+        "atomicity": "PASS: one nameboard component",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    }
+  ]
+}

@@ -1,13 +1,11 @@
 #!/usr/bin/env node
 /** Read-only audit of committed A01 normalized-motion candidates. Not release admission. */
-import { createHash } from "node:crypto";
+import { sha256Bytes as sha256, gitBlobHash as gitBlob } from "./asset-hash.mjs";
 import { readFileSync } from "node:fs";
 import { expectedMotionSlots, inspectMotionPixels } from "./motion-frame-contract.mjs";
 import { decodeMotionPng } from "./motion-png.mjs";
 
 const readJson = path => JSON.parse(readFileSync(path, "utf8"));
-const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
-const gitBlob = bytes => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
 const failUnless = (condition,message) => { if (!condition) throw Error(message); };
 const manifest = readJson("game-assets/catalog/yanzen-a01-normalized-motion-qa.json");

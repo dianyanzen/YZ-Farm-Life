@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "title": "YZ Farm Life HD candidate masters ? PSL-04 Bantaran Sungai",
+  "date": "2026-12-07",
+  "scope": "Isolated HD master candidates for PSL-04; no runtime integration or deployment.",
+  "assets": [
+    {
+      "assetId": "PSL04-WO-323",
+      "workOrderNumber": 323,
+      "ownerId": "psl04-double-gate-weir-open",
+      "name": "Bendung dua pintu terbuka",
+      "sourceFile": "masters/PSL04-WO-323-double-gate-weir-open-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one compact stone weir frame with two empty open bays and timber lifting guides",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "0b160bff883f2636b2ff9b0b94599c827cbbe671bfe6d7474cbeb707389f0238",
+      "gitBlob": "46687379bcd01ec9db6c31438427a156cba5a407",
+      "provenance": "Native Codex ImageGen call exec-828706ef-f5a9-4651-9f09-976bcb79180e; generated 2026-12-07; source PNG preserved byte-for-byte. Two earlier ImageGen attempts for this item still depicted closed gate panels and were rejected, not registered.",
+      "generationPrompt": "Standalone cutout game asset, two-bay village weir in OPEN state. Critical silhouette rule: each of the two side-by-side gate openings must be completely empty and unobstructed. There are NO wooden panels, NO boards and NO gate leaves anywhere in the image. Show only a compact low stone divider structure with two wide rectangular empty apertures and simple timber guide posts plus small lift crossbars above each aperture, indicating that both missing gate panels have been lifted completely out of view. Fixed 25-degree orthographic three-quarter camera, premium warm hand-painted YZ Farm Life Sundanese village style, fitted beige-gray local stone, teak guides, restrained moss. One independent complete object, centered with transparent margin, true RGBA. No water, river, bank, channel, flow, splash, plants, bridge, people, text, props, background, vignette, ground plane, shadow, logo or watermark. Decorative game-art candidate only, not engineering guidance. Must read unmistakably as TWO OPEN EMPTY WATERWAYS, not closed gates.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-04 Bantaran Sungai; placement and side remain unassigned",
+        "displaySizeWorldPx": null,
+        "depth": "WATER_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Hydrology layout, gate footprint, flow relation, collision, and portal clearance have not been verified."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-13-manual-sluice-gate.png",
+          "sourceSHA256": "38a5585baaf4df1c42616e11553197e54d7587518e42085733ebb489ff488718",
+          "gitBlob": "d557669d22e9761afc530858b281c884cfa1413e",
+          "status": "Single closed gate, different function/geometry; not a duplicate of two-bay open weir."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA genuine alpha",
+        "alphaBoundsThreshold8Px": [
+          13,
+          89,
+          1761,
+          794
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "twoOpenApertures": "PASS by visual inspection",
+        "noWaterOrScene": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "hydrologyFit": "NOT_RUN",
+        "ownerVisualApproval": "PENDING",
+        "edgeQuality": "PENDING visual review; candidate retains ImageGen soft edge pixels."
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-324",
+      "workOrderNumber": 324,
+      "ownerId": "psl04-double-gate-weir-closed",
+      "name": "Bendung dua pintu tertutup",
+      "sourceFile": "masters/PSL04-WO-324-double-gate-weir-closed-imagegen.png",
+      "runtimeFile": null,
+      "variant": "same two-bay stone weir frame as WO-323 with two separate fully lowered timber gate leaves",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "78598bccbb432980664d5d8d688ae76e32199a03dfa54785ba584c8bf794287f",
+      "gitBlob": "f228b65604b18dfaa9ad14d02412c91412d4d8ea",
+      "provenance": "Native Codex ImageGen call exec-8b3cdba4-39b0-4bc9-8155-8f413b996194; generated 2026-12-07; source PNG preserved byte-for-byte. Created from PSL04-WO-323 open-state reference to preserve frame and camera.",
+      "generationPrompt": "Create the matching CLOSED state of this exact same compact two-bay village weir candidate. Preserve the same stone frame, proportions, materials, perspective, lighting and centered framing. Change only the gate state: install exactly two separate vertical timber gate panels, one fully lowered into and covering each of the two rectangular apertures; both are visibly shut, with no opening gap. Keep the panels contained within their wooden side guides and aligned with the stone sill. Fixed 25-degree orthographic three-quarter view, premium warm hand-painted YZ Farm Life Sundanese village style, true transparent RGBA outside the single complete object. No water, river, bank, channel, flow, splash, plants, bridge, people, text, extra items, separate gate, background, shadow, logo or watermark. One isolated decorative game-art asset only; no engineering claims.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-04 Bantaran Sungai; placement and side remain unassigned",
+        "displaySizeWorldPx": null,
+        "depth": "WATER_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Hydrology layout, gate footprint, flow relation, collision and portal clearance have not been verified."
+      },
+      "pairedStateCandidate": "PSL04-WO-323",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA genuine alpha",
+        "alphaBoundsThreshold8Px": [
+          12,
+          86,
+          1763,
+          795
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "twoClosedGatePanels": "PASS by visual inspection",
+        "noWaterOrScene": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "hydrologyFit": "NOT_RUN",
+        "ownerVisualApproval": "PENDING",
+        "edgeQuality": "PENDING visual review; candidate retains ImageGen soft edge pixels."
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-326",
+      "workOrderNumber": 326,
+      "ownerId": "psl04-single-wood-sluice-open",
+      "name": "Pintu air kayu terbuka",
+      "sourceFile": "masters/PSL04-WO-326-single-wood-gate-open-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one compact stone-and-teak single-gate frame with a fully unobstructed open aperture",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "7e3333f541495c67ddfaf4c4bc7adff965e2465a92d4baced5130d39cfc930b8",
+      "gitBlob": "aece3277904b49c184ac03ae7ccd1e62147c2995",
+      "provenance": "Native Codex ImageGen edit call exec-c700bef1-59d8-41dd-9f2e-2db5ed4c56b5; generated 2026-12-07 to correct alpha; source PNG preserved byte-for-byte. Earlier attempts had a partially closed gate or semi-opaque background and were rejected, not retained as current candidate.",
+      "generationPrompt": "Edit only the gate position to make it unmistakably fully OPEN. Remove the entire wooden gate panel from the aperture and from the visible frame; there must be NO vertical boards between the side posts, from the top beam all the way down to the stone sill. Keep the lifting screw/hand crank and frame, but the single rectangular opening must be completely clear and empty, with no wood or panel occupying any part of it. Preserve this same stone-and-teak style, proportions, camera and transparency. No water, scene, extra gate, people, text, background, shadow, logo or watermark. The clear empty opening is the critical acceptance condition.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-04 Bantaran Sungai; placement and side remain unassigned",
+        "displaySizeWorldPx": null,
+        "depth": "WATER_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Hydrology layout, gate footprint, channel flow, collision and portal clearance have not been verified."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-13-manual-sluice-gate.png",
+          "sourceSHA256": "38a5585baaf4df1c42616e11553197e54d7587518e42085733ebb489ff488718",
+          "gitBlob": "d557669d22e9761afc530858b281c884cfa1413e",
+          "status": "Existing single closed gate; used as style/reference source, not substituted."
+        }
+      ],
+      "pairedStateCandidate": "WAT-13",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA genuine alpha",
+        "alphaBoundsThreshold8Px": [
+          413,
+          25,
+          1102,
+          920
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "singleOpenAperture": "PASS by visual inspection; aperture contains no gate board",
+        "noWaterOrScene": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "hydrologyFit": "NOT_RUN",
+        "ownerVisualApproval": "PENDING",
+        "edgeQuality": "PENDING visual review; true alpha verified after background removal."
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-336",
+      "workOrderNumber": 336,
+      "ownerId": "psl04-fishing-foothold-stone",
+      "name": "Titik pijakan memancing",
+      "sourceFile": "masters/PSL04-WO-336-stone-fishing-foothold-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single broad low natural stone slab forming an isolated fishing foothold",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "3add5e2dd73411693589886b531e4a2178e2b692fad1a920bb6d3fc6a786b518",
+      "gitBlob": "f36ef3e009ec3122d889ee29e9e5d92667604720",
+      "provenance": "Native Codex ImageGen call exec-b88b7d01-9742-4954-b309-da1ec11347a4; generated 2026-12-07; source PNG preserved byte-for-byte.",
+      "generationPrompt": "Create one premium original isolated HD game-art candidate for YZ Farm Life PSL-04: a single broad flat stone fishing foothold, one compact natural stone slab platform that a villager could stand on at a river margin. Fixed 25-degree orthographic three-quarter view, warm hand-painted local gray-beige river stone with slight weathering and tiny moss in cracks, low and stable-looking visual silhouette, single complete object only. It must read as one broad flat stone landing pad, distinct from a row of stepping stones, a bridge, stairs or a retaining wall. No water, river, bank, other stones, ground plane, fishing rod, person, bait, fish, plants, structures, text, label, shadow, glow, background, frame, collage or watermark. Center with generous margin and true transparent RGBA. Decorative game artwork only, not engineering or load-bearing guidance.",
+      "consumer": "PSL-04 candidate master only; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-04 water access area; exact tile and side unassigned",
+        "displaySizeWorldPx": null,
+        "depth": "RIVERBANK_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "The runtime enables fishing by facing water tiles; no dedicated foothold coordinate or collision specification exists. Keep clear of shoreline, roads and portals until mapped."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          97,
+          239,
+          1438,
+          812
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "singleFootholdSlab": "PASS by visual inspection",
+        "noWaterOrFishingGear": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "collision": "NOT_RUN",
+        "ownerVisualApproval": "PENDING",
+        "edgeQuality": "PENDING visual review; full alpha extent includes soft edge pixels."
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-339",
+      "workOrderNumber": 339,
+      "ownerId": "psl04-fishing-float",
+      "name": "Pelampung pancing",
+      "sourceFile": "masters/PSL04-WO-339-fishing-float-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single traditional cream cork-and-bamboo float with red-orange cap and dark tip",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "62df25dc8f059b30229f5ebdf1370fec37845d3b81e048493b60ce3f136eec41",
+      "gitBlob": "25bce5b0521574ccd8a59051506f5a0df85ed6b1",
+      "provenance": "Native Codex ImageGen call exec-406c7a2d-7e3e-4f26-8371-d6399ae2f296; generated 2026-12-07; source PNG preserved byte-for-byte.",
+      "generationPrompt": "One original standalone fishing float (pelampung pancing) for YZ Farm Life, premium warm hand-painted cozy Sundanese farming RPG item art, matching natural bamboo and wood fishing gear, fixed 25-degree orthographic three-quarter view. A single small traditional elongated cork-and-bamboo bobber with a simple red-orange top cap, cream body, tiny dark lower tip, clean readable silhouette. The float only: absolutely no fishing line, hook, bait, rod, hand, water, fish, packaging, UI, text, logo, watermark, shadow, glow, background, frame or collage. One complete independent object centered with generous transparent padding, genuine transparent RGBA. Accurate decorative game asset, not a real-world fishing instruction.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Fishing gear/inventory visual and river casting setup; exact display scale pending",
+        "displaySizeWorldPx": null,
+        "depth": "FISHING_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "Inventory/rendering attachment and cast-animation position have not been specified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          594,
+          31,
+          975,
+          993
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneFloatOnly": "PASS by visual inspection",
+        "noLineHookBaitRod": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "attachment": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-340",
+      "workOrderNumber": 340,
+      "ownerId": "psl04-fishing-hook",
+      "name": "Kail pancing",
+      "sourceFile": "masters/PSL04-WO-340-fishing-hook-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single dark metal J-hook with readable point, bend and eye",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "c0d4b71c6897428fd7b1ceeb4e50055222180038fffd3bc0f53b167763ee15de",
+      "gitBlob": "5bed4e138e0c7ef8eb5c49c427df2af61f6ac029",
+      "provenance": "Native Codex ImageGen call exec-24e2dd84-654e-4a05-b8d2-884900a76a9f; generated 2026-12-07; source PNG preserved byte-for-byte.",
+      "generationPrompt": "One original standalone fishing hook (kail pancing) for YZ Farm Life, premium warm hand-painted cozy Sundanese farming RPG item art, fixed 25-degree orthographic three-quarter close-up. A single small dark tempered steel J-hook with a clearly readable curved bend, sharp point and tiny round eye at the shank end; subtle metallic highlights, safe clean stylized prop. Only one hook: absolutely no line, bait, float, rod, fish, hand, packaging, UI, text, logo, watermark, shadow, glow, background, frame or collage. Complete isolated silhouette centered with generous transparent padding, genuine transparent RGBA. Decorative game-art asset only.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Fishing tackle inventory or cast attachment; exact display scale pending",
+        "displaySizeWorldPx": null,
+        "depth": "FISHING_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "Inventory use, hook-line attachment and cast animation are not specified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          441,
+          128,
+          1096,
+          891
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneHookOnly": "PASS by visual inspection",
+        "noLineOrBait": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "attachment": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-341",
+      "workOrderNumber": 341,
+      "ownerId": "psl04-fishing-bait-pellet",
+      "name": "Umpan pancing",
+      "sourceFile": "masters/PSL04-WO-341-fishing-bait-pellet-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single compact rough brown compressed fishing-bait pellet",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "2d395921966223aec5ad5d61ae3ac53ccede6902da7a8e62160c91ee917d3aaf",
+      "gitBlob": "86382f1c5672a92775aefe5cf09542da756ab842",
+      "provenance": "Native Codex ImageGen call exec-de21bcc5-693d-47b4-8a22-fea69d12d8f6; generated 2026-12-07; source PNG preserved byte-for-byte.",
+      "generationPrompt": "One original standalone fishing-bait pellet (umpan pancing) for YZ Farm Life, premium warm hand-painted cozy Sundanese farming RPG item art, fixed 25-degree orthographic three-quarter close-up. A single small compact round-cylindrical brown compressed fish-bait pellet, slightly rough grain texture, warm umber and ochre specks, readable at small inventory scale. One pellet only; no bucket, bag, packaging, hook, line, float, rod, fish, hand, water, UI, label, text, logo, watermark, shadow, glow, background, frame or collage. Complete centered isolated silhouette with generous transparent padding, genuine transparent RGBA. Decorative game asset only.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Fishing inventory and casting payload candidate; exact icon/runtime role pending",
+        "displaySizeWorldPx": null,
+        "depth": "FISHING_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "Runtime fishing consumes a bait count; this visual candidate has no inventory integration or animation attachment."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          423,
+          186,
+          1086,
+          843
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "onePelletOnly": "PASS by visual inspection",
+        "noPackagingOrTackle": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-342",
+      "workOrderNumber": 342,
+      "ownerId": "psl04-fishing-line",
+      "name": "Tali pancing",
+      "sourceFile": "masters/PSL04-WO-342-fishing-line-coil-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single loose oval coil of continuous pale-olive monofilament with one short free end; no spool",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "f72417a4780a9f073ab88c0469b4bf9d3a5f4bf5af0511baea8d018000478342",
+      "gitBlob": "7183ab99b9f5c8ee67f8652d407bb3e5a4e11910",
+      "provenance": "Native Codex ImageGen call exec-6e85f815-6208-4cd0-b97a-97d127a4e5e2; generated 2026-12-07; source PNG preserved byte-for-byte.",
+      "generationPrompt": "One original standalone fishing line (tali pancing) game-art asset for YZ Farm Life, premium warm hand-painted cozy Sundanese farming RPG item style, fixed 25-degree orthographic three-quarter close-up. Show a single continuous fine translucent pale-olive monofilament fishing line neatly coiled into a small flat loose oval loop, with one short free end and a clear readable silhouette; no spool or reel. The line only: absolutely no hook, float, bait, rod, fish, hand, packaging, water, UI, text, logo, watermark, shadow, glow, background, frame or collage. Complete single independent object centered with generous transparent padding, genuine transparent RGBA. Decorative game asset only.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Fishing rod guide/cast effect or inventory preview; exact use pending",
+        "displaySizeWorldPx": null,
+        "depth": "FISHING_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "The runtime rod contains guides but no line artwork; attachment path and cast rendering are not defined."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          221,
+          213,
+          1299,
+          831
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneContinuousCoil": "PASS by visual inspection",
+        "noSpoolOrTackle": "PASS",
+        "runtimeAttachment": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    }
+  ]
+}

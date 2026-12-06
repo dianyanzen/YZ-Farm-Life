@@ -5,7 +5,7 @@ import { WARUNG_PRODUCT_ICONS } from "@/lib/game/merchant-product-assets";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import NextImage from "next/image";
 import { useRouter } from "next/navigation";
-import { castRod,finishFishingAttempt,marketTrade,isMarketMerchant,FISH_IDS,FISH_MARKET,hasSluiceMemory,type RiverFishId,type FishingOutcome } from "@/lib/game/model";
+import { castRod,finishFishingAttempt,marketTrade,isMarketMerchant,FISH_IDS,FISH_MARKET,SEED_PACK_PRICE,SEED_PACK_SIZE,CUCUMBER_SELL_PRICE,BAIT_PACK_PRICE,BAIT_PACK_SIZE,hasSluiceMemory,type RiverFishId,type FishingOutcome } from "@/lib/game/model";
 import { acceptOrder, facing, GameState, FarmTool, meetNpc, movePlayer,
   atMarketCounter, marketCounterOpen, atWarungCounter, buyWarungItem, WARUNG_MENU, type WarungItem, HOME, warungCounterStaffed, RESIDENT_HOMES, newGame, nextDay, NPCS, NPC_SOULS, npcHere, npcWhere, areaTitle, AREAS, ROUTE_BARRIERS, ROUTE_PORTALS, edgeTile, isOutdoorLocation, weatherForDay, timeGreeting, safeLoad, interactDoor, canSleep, chooseSocial, bondLevel, bondLabel, playerLevel, applyFarmTool, Direction, chapterJournal,
   choosePhoto, getActionContext, interactionHitboxAt, irrigateGarden, farmOverview, sellableCucumbers, equipFarmTool, cycleFarmTool, transferTool, upgradeToolBag, bagCapacity, TOOL_CATALOG, toolName, formatGameRupiah, type ToolId, type PhotoChoice, type SocialChoice, type Dialogue } from "@/lib/game/model";
@@ -590,16 +590,19 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
     if(next)equip(next);
     else setToast("Tasmu kosong. Coba ambil alat di gudang.");
   },[movementLocked,game.equippedTool,game.carriedTools,equip]);
+  const commitChangedState = (next: GameState) => {
+    if (next !== game) { setGame(next); void persist(next); }
+  };
   const transfer=(id:ToolId,direction:"store"|"take")=>{
     if(saveStatus==="loading"||saveStatus==="error")return;
     const result=transferTool(game,id,direction);
-    if(result.state!==game){setGame(result.state);void persist(result.state);}
+    commitChangedState(result.state);
     setToast(result.message);
   };
   const upgrade=()=>{
     if(saveStatus==="loading"||saveStatus==="error")return;
     const result=upgradeToolBag(game);
-    if(result.state!==game){setGame(result.state);void persist(result.state);}
+    commitChangedState(result.state);
     setToast(result.message);
   };
 
@@ -957,7 +960,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
           {dialogue.poultryShop && (!poultryStock(game).quest || poultryStock(game).quest==="report") &&
             <button type="button" disabled={unavailable} onClick={()=>{
               const result=interactPoultry(game,poultryStock(game).quest==="report"?"report-quest":"accept-quest");
-              if(result.state!==game){setGame(result.state);void persist(result.state);}
+              commitChangedState(result.state);
               setDialogue({...dialogue,lines:[result.message],emotions:undefined,emotion:result.state===game?"worried":"happy"});
             }}>{poultryStock(game).quest==="report"?"Kabari Iyan soal telur":"Ambil misi · "+IYAN_QUEST_TITLE}</button>}
           {dialogue.poultryShop && <details className="yzg-market" open>
@@ -965,14 +968,14 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
             <div className="yzg-market-grid">
               <button className="yzg-market-item" type="button" disabled={unavailable} onClick={()=>{
                 const result=interactPoultry(game,"buy-feed");
-                if(result.state!==game){setGame(result.state);void persist(result.state);}
+                commitChangedState(result.state);
                 setDialogue({...dialogue,lines:[result.message],emotions:undefined,emotion:result.state===game?"worried":"happy"});
               }}><img className="yzg-market-product-icon" src="/game/assets/market/iyan/pakan-ayam.png" alt="" aria-hidden="true"/><span className="yzg-market-item-text"><strong>Beli {POULTRY.feedPack} porsi pakan · {formatGameRupiah(POULTRY.feedPrice)}</strong>
                 <small>Stok di tas: {poultryStock(game).feed} porsi</small></span>
               </button>
               <button className="yzg-market-item" type="button" disabled={unavailable || !eggsAvailableForIyan(game)} onClick={()=>{
                 const result=interactPoultry(game,"sell-eggs-to-iyan");
-                if(result.state!==game){setGame(result.state);void persist(result.state);}
+                commitChangedState(result.state);
                 setDialogue({...dialogue,lines:[result.message],emotions:undefined,emotion:result.state===game?"worried":"happy"});
               }}>
                 <img className="yzg-market-product-icon" src="/game/assets/market/iyan/telur-ayam.png" alt="" aria-hidden="true"/>
@@ -986,7 +989,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
           {dialogue.npcId==="C08" && atWarungCounter(game) && poultryStock(game).eggs>0 &&
             <button type="button" disabled={unavailable} onClick={()=>{
               const result=interactPoultry(game,"sell-eggs");
-              if(result.state!==game){setGame(result.state);void persist(result.state);}
+              commitChangedState(result.state);
               setDialogue({...dialogue,lines:[result.message],choices:undefined,emotions:undefined});
             }} className="yzg-market-item yzg-market-egg-sale"><img className="yzg-market-product-icon" src="/game/assets/market/inggit/telur.png" alt="" aria-hidden="true"/><span className="yzg-market-item-text"><strong>Jual {poultryStock(game).eggs} telur</strong><small>{formatGameRupiah(POULTRY.eggPrice)}/butir</small></span></button>}
           {dialogue.npcId==="C08" && atWarungCounter(game) && (
@@ -1013,15 +1016,15 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
                   ["bait",...FISH_IDS.filter(id=>game.fishing.fish[id]>0)] as const).map(item=>{
                   const fish=FISH_IDS.includes(item as keyof typeof FISH_MARKET)?FISH_MARKET[item as keyof typeof FISH_MARKET]:null;
                   const quantity=fish?game.fishing.fish[item as keyof typeof FISH_MARKET]:0;
-                  const itemName=item==="bait"?"Beli 5 pelet":item==="seeds"?"Beli 5 bibit":
+                  const itemName=item==="bait"?"Beli "+BAIT_PACK_SIZE+" pelet":item==="seeds"?"Beli "+SEED_PACK_SIZE+" bibit":
                     item==="cucumber"?"Jual hasil timun":"Jual "+fish!.name;
-                  const detail=item==="bait"?formatGameRupiah(15)+" · Stok: "+game.fishing.bait:
-                    item==="seeds"?formatGameRupiah(40)+" · 5 bibit":item==="cucumber"?sellableCucumbers(game)+" timun tersedia · "+formatGameRupiah(25)+"/timun":
+                  const detail=item==="bait"?formatGameRupiah(BAIT_PACK_PRICE)+" · Stok: "+game.fishing.bait:
+                    item==="seeds"?formatGameRupiah(SEED_PACK_PRICE)+" · "+SEED_PACK_SIZE+" bibit":item==="cucumber"?sellableCucumbers(game)+" timun tersedia · "+formatGameRupiah(CUCUMBER_SELL_PRICE)+"/timun":
                     quantity+" ekor · "+formatGameRupiah(fish!.price)+"/ekor";
                   return <button key={item} className="yzg-market-item" disabled={unavailable} onClick={()=>{
                     if(!dialogue.npcId || !isMarketMerchant(dialogue.npcId))return;
                     const result=marketTrade(game,dialogue.npcId,item);
-                    if(result.state!==game){setGame(result.state);void persist(result.state);}
+                    commitChangedState(result.state);
                     setDialogue({...dialogue,title:"Lapak pasar",lines:[result.message],choices:undefined,emotions:undefined});
                   }}>
                     <NextImage className="yzg-market-sprite" src={"/game/assets/"+marketItemAssets[item]}

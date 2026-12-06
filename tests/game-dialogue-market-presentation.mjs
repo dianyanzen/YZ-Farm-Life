@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import {existsSync} from "node:fs";
+import {readFileSync,existsSync} from "node:fs";
 
 const read=path=>readFileSync(path,"utf8");
 const client=read("src/app/game/game-client.tsx");
@@ -46,8 +45,15 @@ const cinematic=read("src/app/game/sluice-cutscene.tsx");
 const newSkill=read(".agents/skills/yz-farm-cutscene/SKILL.md");
 assert.ok(cinematic.includes("PASIRLUYU_SLUICE_CUTSCENE")&&cinematic.includes("videoRef")&&cinematic.includes("onEnded={finish}")&&cinematic.includes("onError"),
   "Cinematic must play the owner-supplied video and support reliable fallback");
-assert.ok(newSkill.includes("FRAME AWAL")&&newSkill.includes("FRAME AKHIR"),
-  "Each future cinematic must start with two consistent reference frames");
+const keyframes=newSkill.match(/^## Keyframe contract\s*\r?\n([\s\S]*?)(?=^## |$(?![\s\S]))/m)?.[1] ?? "";
+assert.match(keyframes,/The start frame shows the state before the action/i,
+  "The start frame must establish the state before the action");
+assert.match(keyframes,/The end frame shows the result/i,
+  "The end frame must show the result");
+assert.match(keyframes,/Preserve geography, identities, props and camera direction/i,
+  "The frames must preserve visual continuity");
+assert.match(keyframes,/Produce two separate images.*identical dimensions and aspect ratio/i,
+  "The two reference images must be separate and use the same format");
 assert.ok(client.includes('{ id: "memories", name: "Kenangan"')&&client.includes('phoneTab === "memories"')&&client.includes("Putar ulang adegan"),
   "Kenangan must be a visible YZ Phone app, not hidden in Kronik");
 const sprite=readFileSync("public/game/assets/portraits/C07.png");
