@@ -859,6 +859,25 @@
     "qa": "1312x1199 RGBA; alpha [0, 255]; alpha-32 bounds [309, 19, 912, 1164]; one unlit physical lantern with attached bracket reviewed.",
     "auditNotes": "Existing runtime image is only a light effect. HOM-11 and WRG-18 are porch/warung owners and not reused. Fixture placement and relation to the existing effect remain unverified.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 250,
+    "assetId": "INT-250",
+    "name": "Kotak peralatan",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+      "game-assets/catalog/yanzen-interior-v7.json",
+      "public/game/assets/locations/yanzen/v7"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-250-shed-toolbox-imagegen.png",
+    "candidateSHA256": "11d3f2a73c136747789a5b547443f593b5bcce7163dd2e93c14b232976f601f2",
+    "gitBlob": "6746dbe2d447ec583fbbf4fe7eab531b8008fc86",
+    "provenance": "Native Codex ImageGen call exec-556c5d22-bf02-488d-bc2e-559086ee7ae9; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [219, 116, 1310, 932]; single closed toolbox reviewed.",
+    "auditNotes": "No exact toolbox master or runtime asset found. Existing storage rack, cabinet, bench, and crate have distinct functions and were not reused. Candidate placement/scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

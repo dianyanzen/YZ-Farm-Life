@@ -12333,6 +12333,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INT-250",
+                       "workOrderNumber": 250,
+                       "ownerId": "yanzen-shed-portable-toolbox",
+                       "name": "Kotak peralatan gudang Yanzen",
+                       "sourceFile": "masters/INT-250-shed-toolbox-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "closed-teak-tool-chest-with-folding-handle-and-brass-latch",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           219,
+                           116,
+                           1310,
+                           932
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "11d3f2a73c136747789a5b547443f593b5bcce7163dd2e93c14b232976f601f2",
+                       "gitBlob": "6746dbe2d447ec583fbbf4fe7eab531b8008fc86",
+                       "provenance": "Native Codex ImageGen call exec-556c5d22-bf02-488d-bc2e-559086ee7ae9; generated 2026-12-07; original PNG copied byte-for-byte; no post-processing.",
+                       "generationPrompt": "One compact closed dark-teak portable farm toolbox with hinged lid, simple iron corner straps, centered brass latch, folding handle; 25-degree three-quarter; painterly 2.5D; transparent; no tools or extra objects.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Yanzen shed interior storage area",
+                           "scale": "NOT_PROPOSED",
+                           "runtimeScale": "NOT_VALIDATED",
+                           "reason": "No exact toolbox runtime asset/anchor found; shelf or floor placement, scale, clearance, and depth require validation."
+                       },
+                       "consumer": "Yanzen shed portable toolbox HD candidate; separate from wall rack, cabinet, workbench, and empty produce crate; not integrated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               254
+                           ],
+                           "alphaBoundsThreshold32": [
+                               219,
+                               116,
+                               1310,
+                               932
+                           ],
+                           "boundaryCheck": "PASS: complete toolbox and handle inside transparent canvas",
+                           "visualReview": "PASS: one closed portable teak chest with latch and raised handle",
+                           "atomicity": "PASS: one independent toolbox master",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
