@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "project": "YZ Farm Life",
+  "scene": "PSL-01",
+  "scope": "Isolated individual HD master candidates for Pasar Warga; no runtime integration or visual approval",
+  "assets": [
+    {
+      "assetId": "MKT-259",
+      "workOrderNumber": 259,
+      "ownerId": "psl01-market-ground-surface",
+      "name": "Permukaan tanah area pasar",
+      "sourceFile": "masters/MKT-259-market-ground-imagegen.png",
+      "runtimeFile": null,
+      "variant": "warm-compacted-market-earth-fine-gravel",
+      "canvasSize": [
+        1254,
+        1254
+      ],
+      "colorMode": "RGB",
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sourceSHA256": "fd8923facc9cc3a38a0ed9b3b4497e1207902285d2ed3d0ae5368c59c8ad515e",
+      "gitBlob": "d8bf789c144f358caa2751da19b5427b52fcbd00",
+      "provenance": "Native Codex ImageGen call exec-5982e594-3a1f-42e4-b5eb-361c785ef825; generated 2026-12-07; original image copied byte-for-byte.",
+      "generationPrompt": "Opaque square material tile for PSL-01 Pasar Warga: well-trodden warm brown compacted earth with subtle fine gravel and tiny embedded pebbles, softly painterly cozy 2.5D RPG style, edge-to-edge with no objects or scene.",
+      "consumer": "PSL-01 Pasar Warga ground surface candidate only; not integrated.",
+      "qa": {
+        "imageDecode": "PASS",
+        "canvasSize": [
+          1254,
+          1254
+        ],
+        "colorMode": "RGB",
+        "visualReview": "PASS: one packed-earth ground material without discrete props or focal composition",
+        "tileSeamValidation": "NOT_RUN",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    }
+  ]
+}
