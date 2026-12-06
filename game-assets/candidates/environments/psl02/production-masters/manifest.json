@@ -5288,6 +5288,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-11",
+                       "ownerId":  "yanzen-decor-garden-lamp",
+                       "name":  "Lampu taman",
+                       "sourceFile":  "masters/DEC-11-garden-lamp-post.png",
+                       "runtimeFile":  null,
+                       "variant":  "unlit-joglo-inspired-post-lamp-with-glass-enclosure",
+                       "canvasSize":  [
+                                          1147,
+                                          1371
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             287,
+                                                             20,
+                                                             857,
+                                                             1355
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "cce160f861c88e421cbeccb583a6746dbc668db7c07f9e2dd637a8d9c741a31d",
+                       "gitBlob":  "d629db25a77af9ce624b1268086df187a76ca548",
+                       "provenance":  "Native Codex ImageGen call exec-92ca0450-888f-425a-bd5c-d9f68ee90954; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/WRG-18-teak-brass-hanging-lantern.png",
+                       "generationPrompt":  "One unlit Sundanese-inspired garden lamp on a short wooden post, glass lantern enclosure with dark metal frame and brass cap, isolated transparent cutout, warm painterly 2.5D style.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Village garden path; light height, spacing and placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 garden lamp HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 287,
+                                                                 20,
+                                                                 857,
+                                                                 1355
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one unlit post lamp with complete silhouette and glass enclosure",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
