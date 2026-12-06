@@ -4267,17 +4267,23 @@
         "auditNotes": "Standalone papaya tree with fruits attached directly to its trunk; no detached ground clutter. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-07",
-      "name": "Pohon rambutan",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-07",
+        "name": "Pohon rambutan",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-07-rambutan-tree.png"
+        ],
+        "sourceSHA256": "7146c281d7662e8faad3ece1ea48d8413879791d7c62259f07b05482b3b35175",
+        "provenance": "Native Codex ImageGen call exec-9394524f-3db3-4673-a008-050d044c76a6; generated 2026-12-06; framing edit from call exec-3783caf8-5182-4373-998e-ac394c467421",
+        "auditNotes": "Standalone rambutan tree with fruit clusters attached to branches; no separate ground props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-08",
       "name": "Pohon nangka",
