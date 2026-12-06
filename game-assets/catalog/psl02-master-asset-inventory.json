@@ -210,10 +210,37 @@
       "name": "Rumput kering",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-03-dry-grass-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-03-dry-grass-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/modular-outdoor.ts",
+        "src/lib/game/draw-world.ts",
+        "src/lib/game/phaser-world.ts"
+      ],
+      "sourceSHA256": "92a63f2ff5866739c727e6e9406116ed9bff07cceca755684c5730136adf596c",
+      "candidateSHA256": "0217c51fb83aa8a93fe296bf39caec5e0f13daf1741b9ccc1cc8a0bd3f06e665",
+      "provenance": "Native Codex ImageGen exec-d60455e7-5b08-4008-b7c5-d7280ed35110; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: isolated surface, 2x2 repeat inspected",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-04",

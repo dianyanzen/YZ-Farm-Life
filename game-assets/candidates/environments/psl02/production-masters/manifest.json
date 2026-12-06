@@ -6133,6 +6133,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "TER-03",
+                       "ownerId":  "psl02-ground-dry-grass",
+                       "name":  "Rumput kering",
+                       "sourceFile":  "masters/TER-03-dry-grass-imagegen.png",
+                       "candidateFile":  "derived/TER-03-dry-grass-seamless-v1.png",
+                       "runtimeFile":  null,
+                       "variant":  "seamless-surface-v1",
+                       "canvasSize":  [
+                                          1254,
+                                          1254
+                                      ],
+                       "colorMode":  "RGB",
+                       "sourceSHA256":  "92a63f2ff5866739c727e6e9406116ed9bff07cceca755684c5730136adf596c",
+                       "sourceGitBlob":  "3a3986fa716419b3c6ebc247a4a3502ef8164be8",
+                       "candidateSHA256":  "0217c51fb83aa8a93fe296bf39caec5e0f13daf1741b9ccc1cc8a0bd3f06e665",
+                       "candidateGitBlob":  "d045873bcbaccb71b15d4896e4a65396833e5f47",
+                       "gitBlob":  "3a3986fa716419b3c6ebc247a4a3502ef8164be8",
+                       "provenance":  "Native Codex ImageGen call exec-d60455e7-5b08-4008-b7c5-d7280ed35110; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/TER-01-short-tropical-grass-imagegen.png",
+                       "generationPrompt":  "Square seamless dry tropical grass ground material; muted straw, olive and ochre short blades, clearly grassy, low contrast, no bare soil patches or objects.",
+                       "consumer":  "Current baseline: src/lib/game/modular-outdoor.ts meadow()/paintTerrain() via drawModularGround() in Canvas and Phaser; no dry-grass-specific runtime state found, candidate not integrated.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "location":  "PSL-02 dry-season or dry yard surface; no current runtime state assignment verified",
+                                                  "surface":  "repeatable full-bleed terrain material",
+                                                  "provisionalDisplayWorldPx":  [
+                                                                                    20,
+                                                                                    20
+                                                                                ],
+                                                  "repeatMode":  "repeat",
+                                                  "anchor":  "NOT_APPLICABLE",
+                                                  "depth":  "ground",
+                                                  "scale":  "NOT_VALIDATED"
+                                              },
+                       "qa":  {
+                                  "sourceImageDecode":  "PASS",
+                                  "candidateImageDecode":  "PASS",
+                                  "sourceBytesPreserved":  "PASS",
+                                  "candidateDimensions":  [
+                                                              1254,
+                                                              1254
+                                                          ],
+                                  "colorMode":  "RGB",
+                                  "edgeSeamMAE":  [
+                                                      0,
+                                                      0
+                                                  ],
+                                  "repeatPreview":  "PASS: 2x2 repeat preview visually reviewed",
+                                  "visualReview":  "PASS as dry-grass surface master candidate",
+                                  "consumerState":  "NOT_FOUND",
+                                  "runtime":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
