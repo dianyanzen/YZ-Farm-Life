@@ -9007,6 +9007,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-08-02",
+                       "ownerId": "yanzen-watering-can-tool-inventory-icon",
+                       "name": "Ikon inventaris gembor",
+                       "sourceFile": "masters/TLS-08-02-watering-can-inventory-icon-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-compact-watering-can-inventory-icon",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           68,
+                           189,
+                           1147,
+                           1047
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "3c021e45333987317f70a0b0c58b4089ff06254b71f63781084f286dbb7ca24a",
+                       "gitBlob": "c2f1b22b2419108754bd4b9bc7de2cf13d668812",
+                       "provenance": "Native Codex ImageGen built-in call exec-d7393031-eb93-4c9e-a89c-19944f4539e9; generated 2026-12-06 with transparent background, referenced TLS-02 master. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TLS-02-gembor-watering-can-imagegen.png",
+                       "generationPrompt": "Create one standalone inventory artwork master for the same traditional Indonesian garden watering can (gembor) shown in the reference. Preserve its galvanized reservoir, arched bamboo-wrapped handle, long curved spout and small sprinkler rose, warm hand-painted pixel-inspired cozy Sundanese farming RPG style. Compose the complete single empty watering can as a compact clear diagonal silhouette that reads at small inventory-icon size, centered with generous transparent padding on a square canvas. No UI frame, tile, badge, text, water stream, splash, extra objects, hands, character, ground, cast shadow, glow, background, checkerboard, collage, or cropping. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inventory icon paired only with TLS-02; exact slot pixel size and runtime binding unverified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Visual center; UI slot anchor unverified",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone gembor inventory-icon master candidate only; not a world or held-object replacement and not integrated into runtime UI.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1254,
+                               1254
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               68,
+                               189,
+                               1147,
+                               1047
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one complete compact gembor icon",
+                           "runtimeScale": "NOT_RUN",
+                           "uiSlotFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
