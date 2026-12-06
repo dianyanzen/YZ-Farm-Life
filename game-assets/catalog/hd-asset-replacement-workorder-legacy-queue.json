@@ -2569,6 +2569,27 @@
     "qa": "Source candidate and manifest hash verified; PSL-04 coverage, scale, runtime effect and owner review remain pending.",
     "auditNotes": "existing alang-alang reed clump; shoreline habitat and placement pending No runtime integration or deployment.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 335,
+    "assetId": "WAT-08",
+    "name": "Riak air bantaran",
+    "location": "PSL-04 Bantaran Sungai; exact coverage or effect position pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-08-water-ripple-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+        "src/lib/game/model.ts"
+    ],
+    "referenceSHA256": "a36ac4f57ba896feec5f6c13ec8119688dce31422f6ef7b6a49fe5771897936c",
+    "referenceGitBlob": "cffb2d1434c82c810c1839594a4196c469b518c1",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-08-water-ripple-imagegen.png",
+    "candidateSHA256": "a36ac4f57ba896feec5f6c13ec8119688dce31422f6ef7b6a49fe5771897936c",
+    "gitBlob": "cffb2d1434c82c810c1839594a4196c469b518c1",
+    "provenance": "Existing ImageGen WAT-08 master; no new image generated.",
+    "qa": "Source candidate and manifest hash verified; PSL-04 coverage, scale, runtime effect and owner review remain pending.",
+    "auditNotes": "existing water-ripple effect master; spawning position, timing and runtime blend pending No runtime integration or deployment.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
