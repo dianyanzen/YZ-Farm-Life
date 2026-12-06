@@ -3304,6 +3304,25 @@
       "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
       "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 376,
+      "assetId": "PSL02-WO-376",
+      "name": "Ikon aksi pertanian",
+      "location": "Game HUD / player feedback",
+      "method": "CPU_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/ui/hud-20261207/masters/PSL02-WO-376-farm-action-icon.svg",
+      "candidateSHA256": "276c3476b36d329ebd81fe30779392f2941766db37e0ac242c511021f16e05fb",
+      "gitBlob": "9f2eaf4e02152ebe462e67d1a2afd094a4f2457d",
+      "canvasSize": [
+          128,
+          128
+      ],
+      "colorMode": "SVG vector",
+      "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+      "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
+      "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
