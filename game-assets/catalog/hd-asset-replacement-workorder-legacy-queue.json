@@ -263,6 +263,26 @@
       "provenance": "Native Codex ImageGen call exec-0e67edf4-9025-4b6e-8feb-68390cd2d15b; generated 2026-12-06; existing home window used as style reference; no standalone curtain master found",
       "qa": "1536x1024 RGBA; alpha-32 bounds [304,169,1230,884]; one open curtain pair with rod; neutral-background visual review PASS; mounted scale pending.",
       "auditNotes": "Candidate master only; not integrated. Runtime has a separate window-light asset, not curtains. Confirm size, occlusion, and owner visual approval before use."
+    },
+    {
+      "workOrderNumber": 222,
+      "assetId": "INT-222",
+      "name": "Karpet anyaman interior rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/home-woven-rug.png",
+      "existingRuntimeSHA256": "9411c51cd821df9a4d7b391af55abd65b19cc6186a0b5f45f7af16a1451bae78",
+      "existingRuntimeCanvasSize": [
+        64,
+        40
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-222-woven-home-rug-imagegen.png",
+      "candidateSHA256": "0297fb8d9b7718b012bdc54e97e420192e3f61abf9aa2284b408cfda2b3c1a95",
+      "provenance": "Native Codex ImageGen call exec-736fce73-c36b-40dc-b3c9-dcb98d61930a; generated 2026-12-06; no independent HD rug master found",
+      "qa": "1774x887 RGBA; alpha-32 bounds [174,237,1597,672]; one bamboo woven rug with batik end bands; neutral-background visual review PASS.",
+      "auditNotes": "Existing runtime is a 64x40 candidate and no separate HD rug master exists. The larger home-mat asset is a distinct rectangular bamboo floor mat and was not substituted. Candidate remains isolated until fit and owner approval."
     }
   ]
 }

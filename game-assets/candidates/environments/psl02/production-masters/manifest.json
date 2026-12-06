@@ -11330,6 +11330,65 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-222",
+                     "workOrderNumber": 222,
+                     "ownerId": "yanzen-home-interior-woven-rug",
+                     "name": "Karpet anyaman interior rumah Yanzen",
+                     "sourceFile": "masters/INT-222-woven-home-rug-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-low-rectangular-bamboo-woven-rug-indigo-gold-batik-bands",
+                     "canvasSize": [
+                       1774,
+                       887
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       174,
+                       237,
+                       1597,
+                       672
+                     ],
+                     "alphaRange": [
+                       0,
+                       255
+                     ],
+                     "sourceSHA256": "0297fb8d9b7718b012bdc54e97e420192e3f61abf9aa2284b408cfda2b3c1a95",
+                     "gitBlob": "4b26440973ec0c3b8856cdf0f089bb708ed466d9",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/home-woven-rug.png",
+                     "existingRuntimeSHA256": "9411c51cd821df9a4d7b391af55abd65b19cc6186a0b5f45f7af16a1451bae78",
+                     "provenance": "Native Codex ImageGen call exec-736fce73-c36b-40dc-b3c9-dcb98d61930a; generated 2026-12-06; no standalone HD rug master found; home mat master used only as material reference",
+                     "styleReference": "public/game/assets/locations/yanzen/v2/home-mat.png",
+                     "generationPrompt": "Create one standalone HD replacement master candidate for YZ Farm Life work-order item 222, a woven interior floor rug for Yanzen Sundanese home. Use existing home mat only as natural bamboo material/color reference. One low flat rectangular handwoven pandan/bamboo rug, fixed 25-degree orthographic view from above, narrow dark teak-brown border, dense natural tan weave, restrained repeated indigo-and-muted-gold geometric batik bands near both short ends. Modest handmade cozy pixel-textured 2.5D hand-painted YFL finish. Transparent background, generous padding. One rug only; no door mat, furniture, room, wall, people, text, watermark, scene.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home interior floor; existing homeMat footprint",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Current runtime uses a 64x40 image; fit against layout and collision needs visual review before export or replacement."
+                     },
+                     "consumer": "Yanzen home woven-rug HD candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         255
+                       ],
+                       "alphaBoundsThreshold32": [
+                         174,
+                         237,
+                         1597,
+                         672
+                       ],
+                       "boundaryCheck": "PASS: rug silhouette clears canvas edges",
+                       "visualReview": "PASS: one low rectangular bamboo-woven rug with indigo-gold bands on neutral green",
+                       "atomicity": "PASS: no scene or extra object",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
