@@ -5127,9 +5127,11 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "CPU",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "provenance": "Existing independent leaf masters: VEG-23 generic leaf and DEC-15 banana leaf; both have separate provenance and SHA-256 in the production-master manifest. Falling motion is a CPU animation/effect task; no frame sequence is implemented or generated here.",
+      "auditNotes": "No standalone falling-leaf effect frames or runtime motion system were found. Existing static leaf masters provide original source art (VEG-23 SHA-256 1c31178f498289d3e260f91a91acdbd987691e2a2fc05660614b9ac229d4129d; DEC-15 SHA-256 0f7bea020171e5932043302ee21c402092d4d9146e13c0a705ee19cfdcd2c455). Keep species separate; CPU flight path, frame count, season and owner placement still pending."
     },
     {
       "id": "FX-08",
