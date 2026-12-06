@@ -4723,17 +4723,23 @@
         "auditNotes": "One lidded traditional terracotta gentong as an assembled vessel prop. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Water/contents state, placement, and scale remain pending."
       },
     {
-      "id": "DEC-08",
-      "name": "Bakul anyaman bambu",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-08",
+        "name": "Bakul anyaman bambu",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-08-woven-bamboo-basket.png"
+        ],
+        "sourceSHA256": "8c422bddca28f17ab834919eca60110d9451385f630db6b881b7eb5fbafc010c",
+        "provenance": "Native Codex ImageGen call exec-46b9830c-5099-4054-a382-0d913b619c85; generated 2026-12-06",
+        "auditNotes": "One empty handled woven bamboo basket; no contents are baked in. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Inventory contents, placement, scale, and owner review pending."
+      },
     {
       "id": "DEC-09",
       "name": "Tampah",
