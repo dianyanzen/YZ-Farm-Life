@@ -5848,6 +5848,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "ANI-07",
+                       "ownerId":  "yanzen-fauna-rice-paddy-frog",
+                       "name":  "Katak",
+                       "sourceFile":  "masters/ANI-07-rice-paddy-frog.png",
+                       "runtimeFile":  null,
+                       "variant":  "default",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             257,
+                                                             188,
+                                                             1258,
+                                                             880
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "48791e6ff47c6192ece51f0949beaad8d81c8e6e78c0ef0f982f7012e6108617",
+                       "gitBlob":  "0a1b102ccdcc2c0165363d49a6b2a238bc35602b",
+                       "provenance":  "Native Codex ImageGen call exec-d56724a6-5baa-4c5f-a3b4-21e04ac6752e; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "Single natural moss-green Indonesian rice-paddy frog crouched with complete limbs and toe pads, painterly 2.5D cozy farming RPG art, transparent isolated cutout.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Paddy and wet garden fauna; habitat, scale and behavior contract pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 rice-paddy fauna HD master candidate only; runtime integration not started",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 257,
+                                                                 188,
+                                                                 1258,
+                                                                 880
+                                                             ],
+                                  "boundaryCheck":  "PASS: no alpha \u003e= 32 touches canvas edges",
+                                  "visualReview":  "PASS as single isolated frog candidate on grass-color composite",
+                                  "habitatAndScale":  "NOT_VALIDATED",
+                                  "runtime":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
