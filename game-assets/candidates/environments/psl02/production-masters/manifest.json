@@ -4840,6 +4840,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-02",
+                       "ownerId":  "yanzen-decor-medium-river-stone",
+                       "name":  "Batu sedang",
+                       "sourceFile":  "masters/DEC-02-medium-river-stone.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-medium-angular-oval-river-stone",
+                       "canvasSize":  [
+                                          1774,
+                                          887
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             31,
+                                                             16,
+                                                             1743,
+                                                             875
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "7f579e161e2a6cf084c6b72815d9cfd91ba35d2e08903121c5c91fe9ac059fd3",
+                       "gitBlob":  "a7348c0ddb4661f27e6d074dc9c015abd1f47d21",
+                       "provenance":  "Native Codex ImageGen call exec-fab79707-4244-43e3-9a81-432939f2590b; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/DEC-01-small-river-stone.png",
+                       "generationPrompt":  "One medium-size angular asymmetrical oval river stone with warm gray-brown surface and natural mineral inclusions, isolated transparent cutout with painterly 2.5D YFL style.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu riverbank/landscape scatter; scale relationship and placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 medium river stone HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 31,
+                                                                 16,
+                                                                 1743,
+                                                                 875
+                                                             ],
+                                  "boundaryCheck":  "PASS: transparent canvas edges; silhouette remains within canvas",
+                                  "visualReview":  "PASS as one medium angular river stone, distinct from DEC-01",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
