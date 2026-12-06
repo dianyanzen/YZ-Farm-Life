@@ -2320,6 +2320,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "FRM-14",
+                       "ownerId":  "yanzen-farm-bamboo-fence-corner",
+                       "name":  "Pagar bambu sudut",
+                       "sourceFile":  "masters/FRM-14-bamboo-crop-fence-corner.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-90-degree-l-shaped-fence-corner-module",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             78,
+                                                             132,
+                                                             1452,
+                                                             971
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "9692f1c65b7453589b34c1ffb256f571172f2d4acaf2746ce586fe52f21b0411",
+                       "gitBlob":  "2a676db85fdc63c8e067ce1e6356988ae575dbd9",
+                       "provenance":  "Native Codex ImageGen call exec-b10662cc-2e2e-486b-963f-a89d086a3fa7; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate FRM-14: a single L-shaped 90-degree corner piece matching the straight bamboo crop fence in PSL-02. Pale honey-brown split bamboo rails, slim weathered stakes, natural-fiber lashings. Warm hand-painted 3D chibi rural art, fixed 25-degree orthographic three-quarter view. Clearly show perpendicular runs meeting at a single corner post as one continuous module. No garden, plants, ground, extra fence, gate, house, text, watermark, collage or background. Full isolated object with transparent padding and true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Crop-bed fence corner; orientation and boundary mapping pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 crop-fence corner master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 78,
+                                                                 132,
+                                                                 1452,
+                                                                 971
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one angled bamboo fence corner module",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
