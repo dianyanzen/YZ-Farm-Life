@@ -5904,6 +5904,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "ANI-10",
+                       "ownerId":  "yanzen-fauna-garden-snail",
+                       "name":  "Siput",
+                       "sourceFile":  "masters/ANI-10-garden-snail.png",
+                       "runtimeFile":  null,
+                       "variant":  "default",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             294,
+                                                             191,
+                                                             1281,
+                                                             813
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "bc98976a12d095a4a08d6295720de73dfde395ad4a385b4ed34da84d7d670a3b",
+                       "gitBlob":  "c82717c8b4e88770c36b7db5a27be0e53b174440",
+                       "provenance":  "Native Codex ImageGen call exec-265c71b7-582a-4295-a217-cef30601d6e6; edited from exec-8c321db3-9b4e-448c-b810-94e5a04bcc36; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "Preserve a single Indonesian garden snail with amber spiral shell and olive body; remove surrounding glow and background for transparent isolated cutout.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Garden and moist soil fauna; habitat, scale and behavior contract pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 garden fauna HD master candidate only; runtime integration not started",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 294,
+                                                                 191,
+                                                                 1281,
+                                                                 813
+                                                             ],
+                                  "boundaryCheck":  "PASS: no alpha \u003e= 32 touches canvas edges",
+                                  "visualReview":  "PASS as single isolated snail candidate on grass-color composite",
+                                  "habitatAndScale":  "NOT_VALIDATED",
+                                  "runtime":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
