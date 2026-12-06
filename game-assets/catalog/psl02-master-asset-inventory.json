@@ -5335,9 +5335,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/derived/WAT-11-irrigation-water-flow-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "71344f71ea3724d26a1ab14a7eee37af2ddf186e2a98e162ee496af1628bf39f",
+      "provenance": "Existing WAT-11 native ImageGen water-flow ribbon and CPU alpha-clean derivative; candidate hash from the production-master manifest.",
+      "auditNotes": "Existing isolated WAT-11 short water-flow ribbon is suitable as the visual master for faucet discharge within the same PSL-02 water-effect owner; no duplicate asset created. Faucet anchor, flow direction, water continuity, animation, scale and hydrology validation remain pending."
     }
   ]
 }
