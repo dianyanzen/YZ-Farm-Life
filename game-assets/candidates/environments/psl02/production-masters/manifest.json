@@ -4728,6 +4728,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-25",
+                       "ownerId":  "yanzen-vegetation-fallen-log",
+                       "name":  "Batang kayu tumbang",
+                       "sourceFile":  "masters/VEG-25-fallen-log.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-diagonal-fallen-trunk-with-cut-end-and-subtle-moss",
+                       "canvasSize":  [
+                                          1774,
+                                          887
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             70,
+                                                             88,
+                                                             1705,
+                                                             815
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "2e4e0b826b63d7151bc0a623ae2cbe29215a6ddbd9a2dd829353e8647e04ac13",
+                       "gitBlob":  "8e6596d4502788ffe6bb654c13be0dd941ff5acf",
+                       "provenance":  "Native Codex ImageGen call exec-67bb0abb-d96a-4ddb-b753-5b0a7e07c5c2; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/VEG-24-tree-stump.png",
+                       "generationPrompt":  "One horizontal fallen tropical tree trunk with rugged bark, visible cut circular end and growth rings, subtle moss, no branches or ground, full cutout with genuine transparent background, warm painterly Sundanese 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu forest edge; orientation, collision footprint and placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 fallen log HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 70,
+                                                                 88,
+                                                                 1705,
+                                                                 815
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one fallen trunk with visible growth rings, moss and true transparency",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
