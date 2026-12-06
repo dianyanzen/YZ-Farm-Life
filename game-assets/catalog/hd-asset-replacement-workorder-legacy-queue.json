@@ -327,6 +327,34 @@
       "provenance": "Native Codex ImageGen call exec-85d1e7ab-3472-46bf-bc3e-6896bf738639; generated 2026-12-06; no independent HD home bench master found",
       "qa": "1536x1024 RGBA; alpha-32 bounds [238,237,1318,858]; one low teak bench; neutral-background visual review PASS.",
       "auditNotes": "Existing 34x16 homeTeakBench runtime remains unchanged. Similar bamboo porch bench belongs to another owner and was not reused. Candidate master remains isolated pending scale and owner visual approval."
+    },
+    {
+      "workOrderNumber": 225,
+      "assetId": "INT-225",
+      "name": "Lampu rumah interior Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "EX",
+      "status": "KEEP_EXISTING_MASTER_AND_RUNTIME",
+      "runtimeApproved": false,
+      "sourceMasterPath": "game-assets/masters/locations/yanzen/v3/home-lamp.png",
+      "sourceMasterSHA256": "1593695150616f2290e113258235b187a9bcc2a23105378f82c5c8a66fcba3f1",
+      "sourceMasterCanvasSize": [
+        1312,
+        1199
+      ],
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v3/home-lamp-runtime.png",
+      "existingRuntimeSHA256": "11c41bd0d1cb1d0004c3041e5e80c0a46e87588970315fca8097b870f55959a4",
+      "existingRuntimeCanvasSize": [
+        112,
+        102
+      ],
+      "runtimeDisplaySizeWorldPx": [
+        20,
+        18.33
+      ],
+      "provenance": "Existing homeLamp entry in game-assets/catalog/runtime-raster-exports.json; original YZ Farm Life artwork resized preserving transparency.",
+      "qa": "Master/runtime PNG decode PASS; source and runtime aspect ratios preserved; runtime catalog confirms 20x18.33 world-px display; visual review PASS as one wall-mounted teak-and-brass lamp.",
+      "auditNotes": "Existing integrated home lamp master already fulfills this owner and object. Keep; no duplicate generation. Separate runtime light glow is a different effects item and is not a substitute."
     }
   ]
 }
