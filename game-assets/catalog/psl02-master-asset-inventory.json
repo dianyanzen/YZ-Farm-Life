@@ -5046,9 +5046,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "src/lib/game/phaser-world.ts"
+      ],
+      "sourceSHA256": "5592c55077ff338631e8ae0522267a115544abb65e934a2a425551481f12382f",
+      "provenance": "Existing Phaser CPU ellipse: actorShadow declared at phaser-world.ts:79, created at :144 as 12x4 ellipse alpha 0.25, and positioned at actor feet at :473; no standalone image required for this implementation.",
+      "auditNotes": "KEEP as an existing deterministic runtime shadow implementation. No independent PNG master is appropriate for this CPU ellipse. Appearance remains a simple contact shadow, not a reviewed HD lighting pass; scene-specific style QA and owner approval remain pending."
     },
     {
       "id": "FX-02",
