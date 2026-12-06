@@ -4117,17 +4117,23 @@
         "auditNotes": "Standalone lidded wooden compost bin master visually reviewed and distinguished from separate loose compost heap candidate. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and runtime integration remain pending."
       },
     {
-      "id": "LST-14",
-      "name": "Tumpukan kompos",
-      "category": "Poultry and compost",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "LST-14",
+        "name": "Tumpukan kompos",
+        "category": "Poultry and compost",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/LST-14-mature-compost-heap.png"
+        ],
+        "sourceSHA256": "5bc17cb54d0c6f5bfedd054073ea4d3afff0bdca2c61891fd65f7e11f6c593a9",
+        "provenance": "Native Codex ImageGen call exec-2089a59c-eedb-4b1f-92dc-05748af1b525; generated 2026-12-06",
+        "auditNotes": "Standalone mature compost heap visually reviewed and distinguished from the separate contained bin. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and runtime integration remain pending."
+      },
     {
       "id": "LST-15",
       "name": "Sekop kompos",
