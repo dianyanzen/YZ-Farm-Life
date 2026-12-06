@@ -669,6 +669,32 @@
       "provenance": "Existing shedWallShelf entry in game-assets/catalog/runtime-raster-exports.json; original YZ Farm Life artwork resized preserving transparency.",
       "qa": "Master/runtime PNG decode PASS; 2172x724 RGBA master to 176x59 runtime; catalog confirms 40x13.33 world-px display; visual review PASS as one wall-mounted shelf plank.",
       "auditNotes": "Exact shed wall shelf source and runtime already exist. Keep; do not duplicate with freestanding SHD-06 rack (different owner and function)."
+    },
+    {
+      "workOrderNumber": 241,
+      "assetId": "INT-241",
+      "name": "Karung benih interior gudang Yanzen",
+      "location": "PSL-02 / Yanzen shed interior",
+      "method": "EX",
+      "status": "COVERED_BY_EXISTING_OWNER_CANDIDATE_SHD-09",
+      "runtimeApproved": false,
+      "sourceMasterPath": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-09-tied-seed-sack.png",
+      "sourceMasterSHA256": "0e7df8d4730ed261bbbcdc780978525257f7b1f5e396d92274826f2c3a5fb220",
+      "sourceMasterGitBlob": "be5057e03146160cb0d202cf0c73f74f80c065b5",
+      "sourceMasterCanvasSize": [
+        1312,
+        1199
+      ],
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/shed-seed-sacks.png",
+      "existingRuntimeSHA256": "e92f645e2f0a5b8b8ebf3c2869468efbf577eebf18ac60cd5c2db2eca73ba68a",
+      "existingRuntimeCanvasSize": [
+        20,
+        23
+      ],
+      "ownerId": "yanzen-tool-shed-seed-sack",
+      "provenance": "Existing SHD-09 manifest candidate, native ImageGen provenance recorded there; current shedSeedSack runtime alias is in yanzen-interior-art.ts.",
+      "qa": "Existing candidate RGBA/hash/blob match; one closed tied seed sack confirmed; runtime file decodes; HD candidate placement remains pending.",
+      "auditNotes": "The HD single-sack candidate already serves the same tool-shed seed-sack owner. Link work-order alias; do not duplicate-generate or declare runtime approved. Existing runtime sack bundle is retained."
     }
   ]
 }
