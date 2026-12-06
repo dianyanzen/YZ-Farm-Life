@@ -3255,10 +3255,15 @@
       "name": "Caping",
       "category": "Farming",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-12-traditional-caping-imagegen.png"
+      ],
+      "sourceSHA256": "9374763e5693cf49445c756a0adc96adf73d250d2f20d8ff03b5c6f8d5c30e5b",
+      "provenance": "Native Codex ImageGen call exec-483c9c24-f033-4c61-a773-dda606b1b9cf"
     },
     {
       "id": "FRM-13",

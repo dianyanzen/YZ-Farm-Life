@@ -8417,6 +8417,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "FRM-12",
+                       "ownerId": "yanzen-traditional-caping-hat",
+                       "name": "Caping",
+                       "sourceFile": "masters/FRM-12-traditional-caping-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-empty-broad-brimmed-conical-woven-sun-hat",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           39,
+                           57,
+                           1498,
+                           980
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "9374763e5693cf49445c756a0adc96adf73d250d2f20d8ff03b5c6f8d5c30e5b",
+                       "gitBlob": "a038f193ad906ce177db4db55a06e79541cf0e07",
+                       "provenance": "Native Codex ImageGen built-in call exec-483c9c24-f033-4c61-a773-dda606b1b9cf; generated 2026-12-06 with transparent background. FRM-11 material/palette reference only. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-11-cucumber-harvest-carrying-basket-imagegen.png",
+                       "generationPrompt": "One traditional Sundanese farmer?s caping: empty broad-brimmed conical woven bamboo/palm-leaf sun hat, fine radial weave, gently rounded apex, wide circular brim, simple dark inner rim; standalone prop, not worn. Use FRM-11 only for warm fiber texture, palette, soft shading, cozy RPG finish. Original high-resolution stylized artwork, three-quarter orthographic 25-degree view showing cone and brim, full silhouette, transparent margin. Warm diffuse upper-left daylight, no glow or cast shadow. Genuine transparent background, one hat only; no head, character, body, face, hands, clothes, basket, plants, text, watermark, frame, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 farming prop; gameplay consumer and world/inventory role unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Brim contact if placed; exact pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone PSL-02 caping master candidate only; no runtime use or character attachment performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               39,
+                               57,
+                               1498,
+                               980
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one standalone woven conical caping",
+                           "runtimeScale": "NOT_RUN",
+                           "consumerFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
