@@ -747,6 +747,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WAT-06",
+                       "ownerId":  "CIK-river-stone-small",
+                       "name":  "Batu sungai kecil",
+                       "sourceFile":  "masters/WAT-06-small-river-stone.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-small-rounded-river-stone",
+                       "canvasSize":  [
+                                          1254,
+                                          1254
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             291,
+                                                             402,
+                                                             960,
+                                                             884
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "8fd1decf3448059c1acb22bcd641c2cd65ff1be173c2c523c7d539af3d96cb69",
+                       "gitBlob":  "ca0dd4990f0fe60069328b634be4f526f50630e5",
+                       "provenance":  "Native Codex ImageGen call exec-b637ad15-2924-4d2c-bf96-5a94dfc78c2c; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One original standalone HD candidate WAT-06: a single small rounded river stone for fictional Pasirluyu. Warm hand-painted YZ Farm Life material rendering, fixed 25-degree orthographic three-quarter view. One smooth oval gray-beige pebble with subtle mineral flecks and restrained damp satin sheen. Centered as an individual rock with generous transparent padding, true RGBA. No water, bank, other rocks, pile, ground plane, scenery, external shadow, text, logo, watermark or collage.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing CIK riparian corridor; exact decorative positions not assigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 natural river stone candidate only; no scatter/placement authored",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 291,
+                                                                 402,
+                                                                 960,
+                                                                 884
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one distinct river-stone object",
+                                  "displayScale":  "NOT_RUN",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
