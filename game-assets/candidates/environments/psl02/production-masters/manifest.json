@@ -3552,6 +3552,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-10",
+                       "ownerId":  "yanzen-livestock-kampung-chick",
+                       "name":  "Anak ayam",
+                       "sourceFile":  "masters/LST-10-kampung-chick.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-standing-fluffy-golden-chick",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             324,
+                                                             113,
+                                                             941,
+                                                             1052
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "ed896a031367f13599f9e61522ace1a4dee75d0b6aa12c715aaba06d2aed46cc",
+                       "gitBlob":  "5d26660dfe022ba1e81e32e11ec2bc50c381f861",
+                       "provenance":  "Native Codex ImageGen call exec-dfd5ebc7-555d-45fa-b697-fe15a335d16f; generated 2026-12-06; existing tiny pixel sprite reviewed and found stylistically/scale incompatible with HD target",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate LST-10: tiny fluffy kampung chick for PSL-02, YZ Farm Life. Warm hand-painted 3D chibi farm-asset style matching detailed Indonesian village world, fixed 25-degree orthographic three-quarter view. One small round golden-yellow chick standing upright on delicate orange legs, soft down feathers, tiny orange beak, bright gentle dark eyes and subtle cream belly, clearly juvenile distinct from adult hen and rooster. Full feet and silhouette visible. No eggshell, nest, adult birds, ground, text, watermark, collage or background. Isolated centered with padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Coop chick area; scale against adults, navigation and collision pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 chick master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 324,
+                                                                 113,
+                                                                 941,
+                                                                 1052
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one fluffy golden juvenile chick with legs and beak; existing tiny sprite not matching HD target",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
