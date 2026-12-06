@@ -1,6 +1,6 @@
 # YZ Farm Life deployment policy
 
-Last reviewed: 3 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
+Last reviewed: 6 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
 
 ## Permanent targets
 
@@ -18,6 +18,8 @@ The historical `yanzen-e-farmer-staging.vercel.app` redirect is not an approved 
 ## Tester
 
 Tester may host experimental prototypes, dummy data and candidates that have not passed the Official release suite. Require a successful scoped build, security review, anonymous smoke testing and clear experimental labeling. It must be public, static or client-only, without application login, Vercel authentication or passwords, any database (including QA Supabase), production APIs, credentials, real player data or production saves. NPCs, inventory, economy, quests and saves use synthetic fixtures; state remains in memory or a Tester-specific browser namespace. Do not import production authentication or database modules. Verify publication rights for assets and confirm zero database requests. Do not expose planning-only playable areas or spoilers. Report Tester availability only after actual deployment and domain verification.
+
+Tester-first candidate QA (6 December, owner decision): use the existing Vercel Tester as the primary public visual and functional review environment for buildable HD replacement candidates, including actual shared game runtime components when isolated with synthetic fixtures. A full Official release PASS is not a precondition for scoped Tester builds. Execute build-time portable Chromium/Playwright or another authorized browser runner; require scoped build, security, publication rights and anonymous smoke checks before assigning the stable Tester domain. Preserve rollback, exact source SHA(s), test scope and owner visual approval separately. Tester stays anonymous, client-only, without production auth/database modules, APIs, secrets or real saves. No additional permanent project/domain, automatic Git deployment, or release-gate waiver. Do not claim a lab or module test proves full runtime parity. Official remains gated; Docker remains isolated QA. This clarifies historical Issue #10 Vercel restrictions as Official-only.
 
 ## Docker and Official
 
