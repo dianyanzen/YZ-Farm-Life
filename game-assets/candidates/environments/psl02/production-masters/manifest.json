@@ -13327,6 +13327,58 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-363",
+                       "workOrderNumber": 363,
+                       "ownerId": "inggit-warung-coffee-glass",
+                       "name": "Gelas kopi kosong",
+                       "sourceFile": "masters/PSL02-WO-363-coffee-empty-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "same WRG-12 clear tumbler, completely empty of coffee and grounds",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "29c99321e2a993187e11472de1c861ebd3cc02589513c18e8865a5385eac2495",
+                       "gitBlob": "4c03955d8569bd08928629963748d28aeace8a64",
+                       "provenance": "Native Codex ImageGen edit call exec-7b004c8a-b976-4d0d-9b04-c79f99bd5420; generated 2026-12-07 from WRG-12 full coffee master; PNG copied byte-for-byte.",
+                       "generationPrompt": "Remove all kopi tubruk and grounds from this exact clear tumbler; preserve its shape, thick bottom, silhouette, angle, perspective, scale, lighting and framing. One visibly empty clean glass on true transparent RGBA.",
+                       "consumer": "Empty drink state candidate paired with WRG-12 full coffee and PSL02-WO-362 partial coffee; no runtime integration.",
+                       "pairedStateCandidates": [
+                           "WRG-12",
+                           "PSL02-WO-362"
+                       ],
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Inggit warung coffee serving states",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No code currently transitions the coffee glass across serving states."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold32Px": [
+                               407,
+                               81,
+                               1105,
+                               959
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "glassSilhouette": "PASS; bounds within 3 px of WRG-12",
+                           "emptyGlass": "PASS; no liquid or grounds visible",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

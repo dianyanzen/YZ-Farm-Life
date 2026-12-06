@@ -3076,6 +3076,25 @@
       "qa": "RGBA true alpha; threshold-32 bounds [407, 82, 1102, 958] match WRG-12; corner alpha [0,0,0,0]; approximately half kopi visually reviewed.",
       "auditNotes": "State variant paired with WRG-12 full; no runtime integration.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 363,
+      "assetId": "PSL02-WO-363",
+      "name": "Gelas kopi kosong",
+      "location": "Warung drink consumption state candidate",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-363-coffee-empty-imagegen.png",
+      "candidateSHA256": "29c99321e2a993187e11472de1c861ebd3cc02589513c18e8865a5385eac2495",
+      "gitBlob": "4c03955d8569bd08928629963748d28aeace8a64",
+      "canvasSize": [
+          1536,
+          1024
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen edit call exec-7b004c8a-b976-4d0d-9b04-c79f99bd5420; generated 2026-12-07 from WRG-12 full coffee master; PNG copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold-32 bounds [407, 81, 1105, 959]; corners [0,0,0,0]; empty clear glass visually reviewed.",
+      "auditNotes": "State variant paired with WRG-12 full and WO-362 partial; no runtime integration.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
