@@ -251,6 +251,9 @@
                        "ownerId":  "STRUCT-004-support-candidate",
                        "name":  "Fondasi jembatan",
                        "sourceFile":  "masters/INF-10-bridge-stone-footing.png",
+                       "candidateFile":  "derived/INF-10-bridge-stone-footing-alpha-clean-v1.png",
+                       "candidateSHA256":  "2efdbbf122207d6714cbe63216b58656de0191d11111f582badaf010a8f80319",
+                       "candidateGitBlob":  "8620a5a1d95a8b0c1e43f473a90c7c33db2a4aa0",
                        "runtimeFile":  null,
                        "variant":  "single-square-footing",
                        "canvasSize":  [
@@ -295,6 +298,7 @@
                                                                  870
                                                              ],
                                   "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "visualReview":  "PASS as isolated stone footing candidate",
                                   "structuralGeometry":  "NOT_VALIDATED",
                                   "runtimeScale":  "NOT_RUN",

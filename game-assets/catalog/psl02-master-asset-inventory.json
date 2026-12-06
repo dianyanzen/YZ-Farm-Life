@@ -930,12 +930,49 @@
       "name": "Fondasi jembatan",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "KEEP_MASTER_CPU_DERIVATIVE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-10-bridge-stone-footing.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-10-bridge-stone-footing-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "1d56b85d5b3f471627da60459bf92c8ac3a99a2c030bc1695a8230903618792f",
+      "candidateSHA256": "2efdbbf122207d6714cbe63216b58656de0191d11111f582badaf010a8f80319",
+      "provenance": "Existing Native Codex ImageGen exec-8fbdaebe-b272-42e0-a80e-49a5eb702fb7 preserved unchanged; separate CPU alpha cleanup removes values below 32; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "sourceDimensions": [
+          1536,
+          1024
+        ],
+        "candidateDimensions": [
+          1536,
+          1024
+        ],
+        "sourceAlphaBoundsThreshold32": [
+          386,
+          133,
+          1139,
+          870
+        ],
+        "candidateAlphaBoundsThreshold32": [
+          386,
+          133,
+          1139,
+          870
+        ],
+        "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+        "visualReview": "PASS: isolated stone footing with timber-bearing top on neutral background",
+        "structuralGeometry": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "INF-11",
