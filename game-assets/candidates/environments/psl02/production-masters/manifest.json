@@ -11566,6 +11566,65 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-228",
+                     "workOrderNumber": 228,
+                     "ownerId": "yanzen-home-interior-hillside-frame",
+                     "name": "Bingkai pemandangan perbukitan rumah Yanzen",
+                     "sourceFile": "masters/INT-228-home-hillside-frame-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-framed-generic-green-sundanese-foothill-landscape",
+                     "canvasSize": [
+                       1536,
+                       1024
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       97,
+                       169,
+                       1435,
+                       837
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "99f87fe20bbc188628522cddcbb03bb4ee49dd231dd5e363fc559c5b3164add1",
+                     "gitBlob": "5521dbd8485904934c2a9b8a1b34125d17ee37ca",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/home-hillside-frame.png",
+                     "existingRuntimeSHA256": "0d29ac03771111b7565c2b4bd5387abfa001509187159b620e116b6e2f94f3f5",
+                     "provenance": "Native Codex ImageGen call exec-170e7e8a-1e9b-418e-9316-4f1b4db3658f; generated 2026-12-06; existing runtime icon used as form cue only",
+                     "styleReference": "public/game/assets/locations/yanzen/v7/home-hillside-frame.png",
+                     "generationPrompt": "Create one standalone HD asset for YZ Farm Life item 228, a horizontal framed hillside landscape for Yanzen home interior. Use the existing tiny frame icon only as silhouette cue. Warm dark teak frame, interior painted image of generic green Sundanese foothills, gentle rice-field contours, distant tree line and pale sky, no identifiable landmark. Cozy hand-painted 2.5D farming-RPG art, front-facing wall object. Transparent outside the single picture frame. No wall, furniture, people, text, watermark or external scenery.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home interior at existing homeHillsideFrame anchor",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Existing runtime footprint is 22x19 world pixels; art inset, scale and wall placement require review."
+                     },
+                     "consumer": "Yanzen home framed hillside picture HD candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         97,
+                         169,
+                         1435,
+                         837
+                       ],
+                       "boundaryCheck": "PASS: frame silhouette clears canvas edges",
+                       "visualReview": "PASS: one framed green foothill landscape on neutral green",
+                       "atomicity": "PASS: one framed artwork; transparent exterior has no scene",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
