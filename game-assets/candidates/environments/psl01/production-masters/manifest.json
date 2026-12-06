@@ -509,6 +509,64 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-270",
+      "workOrderNumber": 270,
+      "ownerId": "psl01-feed-kiosk-canopy",
+      "name": "Penutup kios pakan",
+      "sourceFile": "masters/MKT-270-feed-kiosk-canopy-imagegen.png",
+      "runtimeFile": null,
+      "variant": "sloped-bamboo-shingle-roof-cover-with-teak-edge-beams",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        48,
+        95,
+        1723,
+        821
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "d31e7fa22651df2d1d25a18607a9247add05226b7f9e96e93cf21363ad04f14a",
+      "gitBlob": "2759bd018b66b3c6dd82ea9b967b14b735b016e7",
+      "provenance": "Native Codex ImageGen call exec-e45328d4-5631-4f78-a691-6fa16ff60c93; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "Separate removable sloped bamboo-shingle roof cover with dark teak edge beams and short mounting feet for feed kiosk MKT-267; no kiosk walls/counter/sign; 25-degree 3/4; transparent background.",
+      "consumer": "PSL-01 feed kiosk canopy component only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Top frame of MKT-267 feed kiosk body",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Roof/body mounting dimensions, post alignment, rain coverage, and assembled clearance are unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          48,
+          95,
+          1723,
+          821
+        ],
+        "boundaryCheck": "PASS: roof edges and support feet inside transparent canvas",
+        "visualReview": "PASS: one isolated sloped tiled roof cover; no walls or counter",
+        "atomicity": "PASS: standalone canopy component",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

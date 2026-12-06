@@ -1234,6 +1234,24 @@
     "qa": "1774x887 RGBA; alpha [0, 255]; alpha-32 bounds [48, 20, 1726, 848]; one blank horizontal signboard reviewed.",
     "auditNotes": "Existing INF-14 is a roadside direction sign owner, not a feed-kiosk nameboard. Text was not invented because no approved wording exists. Candidate mount/scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 270,
+    "assetId": "MKT-270",
+    "name": "Penutup kios pakan",
+    "location": "PSL-01 Pasar Warga / kios pakan ternak",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-267-feed-kiosk-body-imagegen.png",
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-270-feed-kiosk-canopy-imagegen.png",
+    "candidateSHA256": "d31e7fa22651df2d1d25a18607a9247add05226b7f9e96e93cf21363ad04f14a",
+    "gitBlob": "2759bd018b66b3c6dd82ea9b967b14b735b016e7",
+    "provenance": "Native Codex ImageGen call exec-e45328d4-5631-4f78-a691-6fa16ff60c93; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1774x887 RGBA; alpha [0, 255]; alpha-32 bounds [48, 95, 1723, 821]; single sloped roof cover visually reviewed.",
+    "auditNotes": "No standalone feed-kiosk cover master found. Kept separate from MKT-267 body and MKT-268 counter and MKT-269 sign. Mounting fit not validated.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
