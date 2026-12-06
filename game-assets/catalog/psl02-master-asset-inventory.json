@@ -4940,11 +4940,17 @@
       "category": "Ambient wildlife",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/ANI-05-sooty-headed-bulbul.png"
+      ],
+      "sourceSHA256": "3a5fa2d087a58de0f730190434a872bea9f141db0e6f8d2e066dc9d9f17b861a",
+      "provenance": "Native Codex ImageGen call exec-f89a5289-0e57-44e0-ba8b-5eb231e6ec8f; generated 2026-12-06",
+      "auditNotes": "Existing standalone master verified against manifest SHA-256 and Git blob; RGBA decode, alpha boundary, and single-crested-bulbul visual review pass. Clearance, world scale, runtime, and owner visual approval remain pending."
     },
     {
       "id": "ANI-06",
