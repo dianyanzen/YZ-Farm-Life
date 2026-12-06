@@ -3614,10 +3614,16 @@
       "name": "Rak dinding",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-05-warung-wall-display-shelf-imagegen.png"
+      ],
+      "sourceSHA256": "7e543c3253a368a00c2c4c50e6e53a64d768f428c95191c2b7f3dfbf50ebf383",
+      "provenance": "Native Codex ImageGen call exec-6ca869ef-82eb-40e3-a25d-e904b649715c",
+      "auditNotes": "SHD-06 is a shed tool rack with another owner; no independent Inggit warung wall display shelf master was found."
     },
     {
       "id": "WRG-06",

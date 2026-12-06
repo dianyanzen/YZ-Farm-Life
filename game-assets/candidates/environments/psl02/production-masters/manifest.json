@@ -9597,6 +9597,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-05",
+                       "ownerId": "inggit-warung-wall-display-shelf",
+                       "name": "Rak dinding warung Inggit",
+                       "sourceFile": "masters/WRG-05-warung-wall-display-shelf-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-empty-two-tier-bamboo-wall-mounted-display-shelf",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           127,
+                           28,
+                           1443,
+                           998
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "7e543c3253a368a00c2c4c50e6e53a64d768f428c95191c2b7f3dfbf50ebf383",
+                       "gitBlob": "8d30c03eace9d21c36f566590a95e7efd9d89181",
+                       "provenance": "Native Codex ImageGen built-in call exec-6ca869ef-82eb-40e3-a25d-e904b649715c; generated 2026-12-06 with transparent background, referenced WRG-02 for material style only. Existing SHD-06 is a separate shed tool rack and was not reused. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-02-warung-open-front-facade-imagegen.png",
+                       "generationPrompt": "Create one standalone wall-mounted display shelf for Inggit's Sundanese village warung, matching the reference's woven bamboo, bamboo trim and dark teak premium hand-painted pixel-inspired YFL style at 25-degree orthographic view. Show one compact two-tier shelf with sturdy bamboo plank shelves and dark timber side brackets, suitable for jars and cups. Empty shelf only: no jars, cups, food, labels, hooks, people, wall, facade, roof, sign or other objects. Complete independent silhouette, transparent padding, warm natural materials, no glow, no cast shadow, genuine transparent background, no checkerboard, collage or frame.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Wall-mounted Inggit warung shelf; mounting surface, height, customer access and exact dimensions pending",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Wall attachment points and z-depth not calibrated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone empty wall shelf master candidate for warung; WRG-06/07 jars and tableware remain individual assets; not integrated into runtime.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               127,
+                               28,
+                               1443,
+                               998
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one empty two-tier bamboo display shelf",
+                           "runtimeScale": "NOT_RUN",
+                           "mountingFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
