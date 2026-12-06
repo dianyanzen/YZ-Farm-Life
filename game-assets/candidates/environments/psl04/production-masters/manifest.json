@@ -270,6 +270,55 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-340",
+      "workOrderNumber": 340,
+      "ownerId": "psl04-fishing-hook",
+      "name": "Kail pancing",
+      "sourceFile": "masters/PSL04-WO-340-fishing-hook-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single dark metal J-hook with readable point, bend and eye",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "c0d4b71c6897428fd7b1ceeb4e50055222180038fffd3bc0f53b167763ee15de",
+      "gitBlob": "5bed4e138e0c7ef8eb5c49c427df2af61f6ac029",
+      "provenance": "Native Codex ImageGen call exec-24e2dd84-654e-4a05-b8d2-884900a76a9f; generated 2026-12-07; source PNG preserved byte-for-byte.",
+      "generationPrompt": "One original standalone fishing hook (kail pancing) for YZ Farm Life, premium warm hand-painted cozy Sundanese farming RPG item art, fixed 25-degree orthographic three-quarter close-up. A single small dark tempered steel J-hook with a clearly readable curved bend, sharp point and tiny round eye at the shank end; subtle metallic highlights, safe clean stylized prop. Only one hook: absolutely no line, bait, float, rod, fish, hand, packaging, UI, text, logo, watermark, shadow, glow, background, frame or collage. Complete isolated silhouette centered with generous transparent padding, genuine transparent RGBA. Decorative game-art asset only.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Fishing tackle inventory or cast attachment; exact display scale pending",
+        "displaySizeWorldPx": null,
+        "depth": "FISHING_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "Inventory use, hook-line attachment and cast animation are not specified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          441,
+          128,
+          1096,
+          891
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneHookOnly": "PASS by visual inspection",
+        "noLineOrBait": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "attachment": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

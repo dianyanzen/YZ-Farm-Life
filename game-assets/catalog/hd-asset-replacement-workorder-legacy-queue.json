@@ -2662,6 +2662,21 @@
     "qa": "RGBA 1536x1024; corner alpha [0, 0, 0, 0]; single float visually verified; separate from rod, line, hook and bait.",
     "auditNotes": "No existing standalone float master found. Inventory contains a fishing rod but no float; no runtime integration or fishing-state changes.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 340,
+    "assetId": "PSL04-WO-340",
+    "name": "Kail pancing",
+    "location": "PSL-04 Bantaran Sungai / fishing gear candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl04/production-masters/masters/PSL04-WO-340-fishing-hook-imagegen.png",
+    "candidateSHA256": "c0d4b71c6897428fd7b1ceeb4e50055222180038fffd3bc0f53b167763ee15de",
+    "gitBlob": "5bed4e138e0c7ef8eb5c49c427df2af61f6ac029",
+    "manifestFile": "game-assets/candidates/environments/psl04/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-24e2dd84-654e-4a05-b8d2-884900a76a9f; source PNG preserved byte-for-byte.",
+    "qa": "RGBA 1536x1024; corners alpha [0, 0, 0, 0]; one J-hook with visible point and eye; no line or bait.",
+    "auditNotes": "No separate fishing-hook master found; existing rod does not include hook. Attachment and inventory integration remain pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }
