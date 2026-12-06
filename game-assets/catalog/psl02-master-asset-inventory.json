@@ -173,10 +173,37 @@
       "name": "Rumput hijau subur",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-02-lush-green-grass-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-02-lush-green-grass-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/modular-outdoor.ts",
+        "src/lib/game/draw-world.ts",
+        "src/lib/game/phaser-world.ts"
+      ],
+      "sourceSHA256": "bf9748a4f1ec3a0508932ea20cb5f3a50286dcb2e81529cfec7715fd95a5b571",
+      "candidateSHA256": "1b018df82b200640bdfea6ed58028a0688b2009bd1cc23f0b034ef1f83fe84bc",
+      "provenance": "Native Codex ImageGen exec-8139f2ed-f2b5-4866-9988-e4d41d562017; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: isolated surface, 2x2 repeat inspected",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-03",

@@ -6076,6 +6076,63 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "TER-02",
+                       "ownerId":  "psl02-ground-lush-green-grass",
+                       "name":  "Rumput hijau subur",
+                       "sourceFile":  "masters/TER-02-lush-green-grass-imagegen.png",
+                       "candidateFile":  "derived/TER-02-lush-green-grass-seamless-v1.png",
+                       "runtimeFile":  null,
+                       "variant":  "seamless-surface-v1",
+                       "canvasSize":  [
+                                          1254,
+                                          1254
+                                      ],
+                       "colorMode":  "RGB",
+                       "sourceSHA256":  "bf9748a4f1ec3a0508932ea20cb5f3a50286dcb2e81529cfec7715fd95a5b571",
+                       "sourceGitBlob":  "d5297062e725cc00c9607ee4e080672f12eba10a",
+                       "candidateSHA256":  "1b018df82b200640bdfea6ed58028a0688b2009bd1cc23f0b034ef1f83fe84bc",
+                       "candidateGitBlob":  "8a26f9be48713de421324c630d6d38e70fe6a5ef",
+                       "gitBlob":  "d5297062e725cc00c9607ee4e080672f12eba10a",
+                       "provenance":  "Native Codex ImageGen call exec-8139f2ed-f2b5-4866-9988-e4d41d562017; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/TER-01-short-tropical-grass-imagegen.png",
+                       "generationPrompt":  "Square seamless lush green grass material; low-profile fine blades, dense but calm natural clumps, deeper vivid greens than short tropical lawn, no foliage or props.",
+                       "consumer":  "Current baseline: src/lib/game/modular-outdoor.ts meadow()/paintTerrain() called via drawModularGround() by Canvas src/lib/game/draw-world.ts and Phaser src/lib/game/phaser-world.ts; candidate not integrated.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "location":  "PSL-02 fertile yard and farm ground variation; exact runtime placement pending",
+                                                  "surface":  "repeatable full-bleed terrain material",
+                                                  "provisionalDisplayWorldPx":  [
+                                                                                    20,
+                                                                                    20
+                                                                                ],
+                                                  "repeatMode":  "repeat",
+                                                  "anchor":  "NOT_APPLICABLE",
+                                                  "depth":  "ground",
+                                                  "scale":  "NOT_VALIDATED"
+                                              },
+                       "qa":  {
+                                  "sourceImageDecode":  "PASS",
+                                  "candidateImageDecode":  "PASS",
+                                  "sourceBytesPreserved":  "PASS",
+                                  "candidateDimensions":  [
+                                                              1254,
+                                                              1254
+                                                          ],
+                                  "colorMode":  "RGB",
+                                  "edgeSeamMAE":  [
+                                                      0,
+                                                      0
+                                                  ],
+                                  "repeatPreview":  "PASS: 2x2 repeat preview visually reviewed",
+                                  "interiorNeighborMAE":  "NOT_RECORDED",
+                                  "visualReview":  "PASS as separate lush-grass surface master candidate",
+                                  "consumerScale":  "NOT_RUN",
+                                  "runtime":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
