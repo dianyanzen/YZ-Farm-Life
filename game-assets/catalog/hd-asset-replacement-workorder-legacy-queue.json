@@ -3380,6 +3380,25 @@
       "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
       "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 380,
+      "assetId": "PSL02-WO-380",
+      "name": "Ikon cuaca cerah",
+      "location": "Game HUD / player feedback",
+      "method": "CPU_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/ui/hud-20261207/masters/PSL02-WO-380-weather-clear-icon.svg",
+      "candidateSHA256": "6ba8146f8d37c1c9db559eaefebb89e04daacd3f3d090e639242a11bfadd6fb3",
+      "gitBlob": "e673ba7112ebe639609112cf6b3d1fa71ff28ff9",
+      "canvasSize": [
+          128,
+          128
+      ],
+      "colorMode": "SVG vector",
+      "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+      "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
+      "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
