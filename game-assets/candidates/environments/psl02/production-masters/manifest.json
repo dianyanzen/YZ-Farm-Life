@@ -10412,6 +10412,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+{
+                       "assetId": "VEG-17",
+                       "ownerId": "yanzen-vegetation-imperata-reed",
+                       "name": "Alang-alang",
+                       "sourceFile": "masters/VEG-17-imperata-reed-clump-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-imperata-reed-clump-with-two-feathery-seed-plumes",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           44,
+                           32,
+                           1269,
+                           1152
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "fe57707186e941c7e82dd1abf27712a3173355dea3af0e1947cd78f9b5d3e669",
+                       "gitBlob": "7f04846200b600107d55a16fa4ec523d3fa3d959",
+                       "provenance": "Native Codex ImageGen call exec-aa60f7b6-a154-4c75-a27a-889580ff4573; generated 2026-12-06; no existing alang-alang master was found",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-16-wild-grass-tuft-imagegen.png",
+                       "generationPrompt": "Create one standalone HD game asset for YZ Farm Life PSL-02: a single compact clump of Indonesian alang-alang wild reed grass (Imperata cylindrica), independently placeable vegetation. Premium warm hand-painted 3D chibi farming-game artwork matching YFL tropical plants, fixed 25-degree orthographic three-quarter view. Several tall narrow arching blade leaves rise from one dense basal crown, green with a few subtly bronze or straw-colored tips; include two delicate feathery white seed plumes characteristic of alang-alang. Keep it distinct from short broad wild-grass tuft and from a bamboo clump. Full plant visible with transparent padding. No soil, rock, flowers other than the reed seed plumes, pot, separate plants, props, text, watermark, border, collage, shadow, glow, haze or background. True RGBA transparency, clean natural alpha silhouette.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Pasirluyu field margins and wetland edges; height clearance pending",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": null,
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 alang-alang HD master candidate only; not integrated",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               44,
+                               32,
+                               1269,
+                               1152
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS after neutral-background alpha preview; one reed clump with seed plumes and transparent background",
+                           "clearance": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

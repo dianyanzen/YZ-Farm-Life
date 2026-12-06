@@ -4443,15 +4443,21 @@
         "auditNotes": "Existing grass candidates are surface materials, not standalone wild-grass plants. Native ImageGen created one separate tuft; source hash, Git blob, RGBA decode, and neutral-background alpha preview verified. Placement and owner approval pending."
       },
     {
-      "id": "VEG-17",
-      "name": "Alang-alang",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
-    },
+        "id": "VEG-17",
+        "name": "Alang-alang",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-17-imperata-reed-clump-imagegen.png"
+        ],
+        "sourceSHA256": "fe57707186e941c7e82dd1abf27712a3173355dea3af0e1947cd78f9b5d3e669",
+        "provenance": "Native Codex ImageGen call exec-aa60f7b6-a154-4c75-a27a-889580ff4573; generated 2026-12-06; no existing alang-alang master was found",
+        "auditNotes": "No existing alang-alang master was found. Native ImageGen created one independent clump with characteristic seed plumes. Hash, Git blob, RGBA decode, and neutral-background alpha preview verified. Scale and placement pending."
+      },
     {
       "id": "VEG-18",
       "name": "Bunga melati",
