@@ -97,6 +97,18 @@ export const LEGACY_SECTIONS = {
   "vendor": "vendors",
   "sumber-karakter": "characters"
 };
+export const PSL02_MASTER_CANDIDATE_CATEGORIES = Object.freeze({
+  "banana-01.png": "plants",
+  "tree-01.png": "plants",
+  "tree-02.png": "plants",
+  "tree-03.png": "plants",
+  "tree-04.png": "plants",
+  "compost-01.png": "props",
+  "faucet-01.png": "props",
+  "nursery-01.png": "props",
+  "tank-stand-01.png": "props",
+  "water-tank-01.png": "props"
+});
 export const PUBLIC_SECTIONS = {
   "characters": "characters",
   "fish": "animals",
@@ -119,6 +131,11 @@ export function categorizeMedia(path){
  if(path.startsWith("public/game/atlas/maps/"))return {category:"world",section:"atlas/maps/"+p[4]};
  if(/^public\/game\/atlas\/tanaman-\d+\.webp$/.test(path))return {category:"plants",section:"atlas/legacy-plant-sheets"};
  if(/^public\/game\/atlas\/(?:peta|kelurahan)-\d+\.webp$/.test(path))return {category:"world",section:"atlas/legacy-map-sheets"};
+ if(path.startsWith("game-assets/masters/psl02/candidates/")){
+  const category=PSL02_MASTER_CANDIDATE_CATEGORIES[p.at(-1)];
+  if(!category)throw new Error("Unclassified PSL-02 master candidate: "+path);
+  return {category,section:"masters/psl02/candidates/"+category};
+ }
  if(path.startsWith("game-assets/masters/"))return {category:p[2]==="plants"?"plants":PUBLIC_SECTIONS[p[2]],section:"masters/"+p.slice(2,Math.min(p.length-1,6)).join("/")};
  if(path.startsWith("game-assets/candidates/characters/"))return {category:"characters",section:"candidates/"+p[3]};
  if(/^public\/game\/assets\/tiles\/(ayu|widi)-shop-atlas\.png$/.test(path))return {category:"commerce",section:"tiles/shop-icons"};
