@@ -3870,6 +3870,25 @@
       "qa": "RGBA true alpha; threshold8 bounds [191, 48, 1009, 1270]; corners all 0; distinct tiered tree visually reviewed.",
       "auditNotes": "No matching Tree-04 master found; species remains undocumented; no other owner file shared.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 405,
+      "assetId": "VEG-22",
+      "ownerId": "yanzen-vegetation-moss-patch",
+      "name": "Ornamen tepian kanal berlumut",
+      "location": "PSL-02 canal edge ornament instance",
+      "method": "KEEP_EXISTING_CANDIDATE",
+      "existingAssetsReviewed": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-22-tropical-moss-patch-imagegen.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-22-tropical-moss-patch-imagegen.png",
+      "candidateSHA256": "58da1d60be5a76f6c94d9420d2a786b3e50620d60d5d835d582edcd90904a715",
+      "gitBlob": "99ba692c36cc87861d1c6da6bf663f195add36c8",
+      "provenance": "Existing registered VEG-22 candidate under owner yanzen-vegetation-moss-patch; no asset generated or copied.",
+      "qa": "Existing manifest owner, source SHA-256, and Git blob verified.",
+      "auditNotes": "Covered by existing owner VEG-22 (Lumut); linked as an instance; same-owner asset only.",
+      "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
