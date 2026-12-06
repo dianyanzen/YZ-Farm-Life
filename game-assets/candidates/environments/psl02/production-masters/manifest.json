@@ -4784,6 +4784,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-01",
+                       "ownerId":  "yanzen-decor-small-river-stone",
+                       "name":  "Batu kecil",
+                       "sourceFile":  "masters/DEC-01-small-river-stone.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-small-rounded-river-stone-with-mineral-flecks",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             348,
+                                                             229,
+                                                             1181,
+                                                             798
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "f60071fa09cb0316ef0c2e96e5096ffe8cdbd643c7ac09e46a87dbeab8181e8d",
+                       "gitBlob":  "92482eb5bcf451bb64988d01b70292a40f2c0c0b",
+                       "provenance":  "Native Codex ImageGen call exec-91a1e955-8f0b-45e3-ba80-cf8470f1f56c; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/VEG-24-tree-stump.png",
+                       "generationPrompt":  "One rounded small gray-brown river stone with natural mineral flecks and worn edges, isolated as transparent cutout, warm painterly 2.5D YFL game prop.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu riverbank or path edge; stone scale and placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 small river stone HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 348,
+                                                                 229,
+                                                                 1181,
+                                                                 798
+                                                             ],
+                                  "boundaryCheck":  "PASS: transparent canvas edges; alpha \u003e32 silhouette clears edges",
+                                  "visualReview":  "PASS as one isolated small river stone; low-alpha soft edge retained",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
