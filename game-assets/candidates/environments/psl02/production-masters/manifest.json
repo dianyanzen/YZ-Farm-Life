@@ -10915,6 +10915,63 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "FX-14",
+                     "ownerId": "psl02-morning-fog",
+                     "name": "Kabut pagi",
+                     "sourceFile": "masters/FX-14-morning-fog-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-low-drifting-cool-dawn-mist-bank",
+                     "canvasSize": [
+                       2172,
+                       724
+                     ],
+                     "visibleAlphaBoundsThreshold32": [
+                       102,
+                       202,
+                       2065,
+                       546
+                     ],
+                     "alphaRange": [
+                       0,
+                       253
+                     ],
+                     "sourceSHA256": "f79cfee62d1cd20ef7ed88ea71141a88752a8892e22388e782910bb1fd6224df",
+                     "gitBlob": "df92314e3498986c33a15655e7ba10d86e13f664",
+                     "provenance": "Native Codex ImageGen call exec-1e531220-ac2c-474c-98b0-0f72ed319aee; generated 2026-12-06; no fog master or runtime found",
+                     "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-02-deep-river-water-imagegen.png; game-assets/candidates/environments/psl02/production-masters/masters/VEG-10-village-shade-tree.png",
+                     "generationPrompt": "Create one isolated HD visual-effect master for YZ Farm Life PSL-02: a single low drifting bank of cool dawn mist viewed in fixed 25-degree orthographic three-quarter style, premium hand-painted 2.5D cozy Sundanese farming RPG atmosphere. Soft layered pale blue-gray and warm cream fog wisps, sparse transparent gaps, very subtle low contrast, natural morning light, no hard edge and no bright glow. One horizontal mist bank only, centered with generous padding, true transparent RGBA outside the mist. No landscape, no ground, no trees, no buildings, no water, no objects, no text, no border, no sheet. Designed as a restrained foreground atmosphere layer that remains readable over green and brown terrain without obscuring gameplay.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "PSL-02 outdoor scenes at morning only; target zones, opacity, drift and timing not assigned",
+                       "footprintTiles": null,
+                       "displaySizeWorldPx": null,
+                       "groundAnchor": null,
+                       "zDepth": "atmosphere-layer",
+                       "scale": "NOT_VALIDATED"
+                     },
+                     "consumer": "PSL-02 morning mist HD effect candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         253
+                       ],
+                       "alphaBoundsThreshold32": [
+                         102,
+                         202,
+                         2065,
+                         546
+                       ],
+                       "boundaryCheck": "PASS: threshold-32 mist clears canvas edges",
+                       "visualReview": "PASS as one soft low-contrast mist band on neutral green background; blend strength and scene fit unvalidated",
+                       "timeOfDay": "MORNING_CANDIDATE",
+                       "runtime": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

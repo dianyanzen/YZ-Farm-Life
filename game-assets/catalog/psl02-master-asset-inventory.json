@@ -5239,9 +5239,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FX-14-morning-fog-imagegen.png"
+      ],
+      "sourceSHA256": "f79cfee62d1cd20ef7ed88ea71141a88752a8892e22388e782910bb1fd6224df",
+      "provenance": "Native Codex ImageGen call exec-1e531220-ac2c-474c-98b0-0f72ed319aee; generated 2026-12-06; no fog master or runtime found",
+      "auditNotes": "No fog master or existing runtime effect was found. Added one native ImageGen RGBA dawn-mist candidate; dimensions, alpha bounds, source hash, and provenance recorded. Opacity, blend, timing, zone placement, scene-scale fit, and owner approval remain pending."
     },
     {
       "id": "FX-15",
