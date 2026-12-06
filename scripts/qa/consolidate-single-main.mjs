@@ -50,19 +50,22 @@ if(process.argv[2]==='--self-test'){
  assert.equal(classify('unique',false,false,x,y,false),'UNIQUE_REVIEW_REQUIRED');
  console.log('CONSOLIDATION_SELF_TEST=PASS');process.exit(0);
 }
-assert.equal(process.argv.length,4,'Usage: node scripts/qa/consolidate-single-main.mjs <external-report-dir> --retire-merged');
-assert.equal(process.argv[3],'--retire-merged');
+assert.equal(process.argv.length,4,'Usage: node scripts/qa/consolidate-single-main.mjs <external-report-dir> <--retire-merged|--archive-only|--retire-merged-fresh-archive>');
+const mode=process.argv[3];
+assert.ok(['--retire-merged','--archive-only','--retire-merged-fresh-archive'].includes(mode),'Unknown consolidation mode');
+const freshArchive=mode!=='--retire-merged',archiveOnly=mode==='--archive-only';
+for(const name of ['GIT_DIR','GIT_WORK_TREE','GIT_COMMON_DIR','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_NAMESPACE','GIT_INDEX_FILE'])assert.ok(!process.env[name],'External Git environment not allowed: '+name);
 assert.ok(expectedOrigin.test(git('remote','get-url','origin'))&&expectedOrigin.test(git('remote','get-url','--push','origin')),'Wrong origin');
 assert.equal(realpathSync(git('rev-parse','--show-toplevel')),root);
 assert.equal(git('status','--porcelain'),'','Clean checkout required');
 assert.equal(git('rev-parse','--is-shallow-repository'),'false','Full Git history required');
 assert.ok(git('ls-remote','--symref','origin','HEAD').split(/\r?\n/).includes('ref: refs/heads/main\tHEAD'),'Default branch is not main');
 const revision=git('rev-parse','HEAD'),active=git('branch','--show-current');
-assert.ok(active==='codex/issue10-remediation-20261202'||active==='main','Unexpected work branch');
+assert.ok(active==='codex/issue10-remediation-20261202'||active==='main'||(freshArchive&&active==='feat/hd-intake-preflight-20261206'),'Unexpected work branch');
 const requested=resolve(process.argv[2]),out=join(realpathSync(dirname(requested)),requested.split(sep).at(-1)),rel=relative(root,out);
 assert.ok(rel==='..'||rel.startsWith('..'+sep)||isAbsolute(rel),'Output must be external');
 assert.ok(!existsSync(out),'New external output directory required');mkdirSync(out);
-const report={revision,status:'FAIL',stage:'snapshot',clean:true,initialBranches:0,finalBranches:0,retired:0,mainRedundant:0,pendingMain:0,unique:0,retained:0,archiveVerified:false,archiveMethod:null,archiveStep:null,defaultMain:true};
+const report={revision,mode,status:'FAIL',stage:'snapshot',clean:true,initialBranches:0,finalBranches:0,retired:0,mainRedundant:0,pendingMain:0,unique:0,retained:0,archiveVerified:false,archiveMethod:null,archiveStep:null,defaultMain:true};
 async function apiPages(path){
  const all=[];
  for(let page=1;page<=20;page++){
@@ -92,9 +95,10 @@ try{
  const meta=await apiPages('branches'),prs=await apiPages('pulls?state=open');
  const apiHeads=new Map(meta.map(b=>[b.name,b.commit.sha]));
  assert.equal(sorted(apiHeads),sorted(initial),'REST/remote inventory mismatch');
- const protectedNames=new Set(meta.filter(b=>b.protected).map(b=>b.name));
+ // Active delivery/art/motion refs remain protected independently of ancestry.
+ const protectedNames=new Set([...meta.filter(b=>b.protected).map(b=>b.name),'candidate/a01-v3-native-animation-20261204','candidate/psl02-hd-environment-tester-20261206','codex/psl02-full-asset-integration-20261206','tools/yfl-remote-agent-20261205']);
  const openNames=new Set([active,...prs.flatMap(p=>[p.head?.repo?.full_name===canonical?p.head.ref:null,p.base?.repo?.full_name===canonical?p.base.ref:null]).filter(Boolean)]);
- const main=initial.get('main'),candidate=initial.get('codex/issue10-remediation-20261202')||main;
+ const main=initial.get('main'),candidate=(freshArchive?initial.get('feat/hd-intake-preflight-20261206'):initial.get('codex/issue10-remediation-20261202'))||main;
  // Current Official is main; Tester is CLI static. Both canonical deployments are protected from changes.
  for(const sha of [main,candidate]){
   const cfg=JSON.parse(git('show',sha+':vercel.json'));assert.equal(cfg.git?.deploymentEnabled,false,'Auto deploy not disabled');
@@ -119,6 +123,30 @@ try{
  // bytes are published to the public evidence branch.
  writeFileSync(join(out,'BRANCH-INVENTORY.local.json'),JSON.stringify({main,candidate,rows},null,2)+'\n',{flag:'wx'});
  report.stage='archive';report.archiveMethod='REMOTE_HEADS_BARE';
+ if(freshArchive){
+  // Independently fetch the exact current remote heads, without alternates or remote configuration.
+  const archive=join(out,'remote-heads.git');
+  report.archiveStep='initialize';
+  run(['init','--bare','--initial-branch=main',archive],[0],root,1800000);
+  const backup=(...args)=>run(args,[0],archive,1800000).stdout.trim();
+  report.archiveStep='fetch';
+  backup('fetch','--no-tags','--no-write-fetch-head',git('remote','get-url','origin'),'+refs/heads/*:refs/heads/*');
+  report.archiveStep='isolation';
+  assert.equal(backup('rev-parse','--is-bare-repository'),'true');
+  assert.equal(backup('rev-parse','--is-shallow-repository'),'false');
+  assert.equal(backup('remote'),'');
+  assert.ok(!existsSync(join(archive,'objects','info','alternates')));
+  assert.ok(!existsSync(join(archive,'objects','info','http-alternates')));
+  assert.equal(run(['config','--local','--get-regexp','^(extensions\\.partialclone|remote\\..*\\.(promisor|partialclonefilter))$'],[0,1],archive).status,1,'Partial archive configuration');
+  report.archiveStep='verify-refs';
+  const archived=new Map(backup('for-each-ref','--format=%(objectname) %(refname)','refs/heads/').split(/\r?\n/).filter(Boolean).map(line=>{const [sha,ref]=line.split(' ');return [ref.slice('refs/heads/'.length),sha]}));
+  assert.equal(sorted(archived),sorted(initial),'Archive differs from remote snapshot');
+  assert.equal(sorted(parseHeads(git('ls-remote','--heads','origin'))),sorted(initial),'Remote changed during archive');
+  report.archiveStep='fsck';
+  backup('fsck','--full','--no-reflogs','--no-dangling');
+  report.archiveVerified=true;report.archiveStep='complete';
+  console.log('ARCHIVE_FRESH=PASS | ELIGIBLE='+retirement.length);
+ }else{
  // Resume from the exact prior archive whose full fsck already passed.
  // The old report and inventory are local-only. Never fetch the history again.
  const previous=join(dirname(dirname(out)),'YZ-QA-repo-consolidation-2026-12-03T08-14-46-862Z-c0a0b0ee3888-43c1bf16','detail');
@@ -148,7 +176,13 @@ try{
  report.mainRedundant=retirement.length;report.retained=rows.length-retirement.length;
  report.archiveVerified=true;report.archiveStep='complete';
  console.log('ARCHIVE_REUSED=PASS | ELIGIBLE='+retirement.length);
- report.stage='retire';
+ }
+ if(archiveOnly){
+  report.eligibleForRetirement=retirement.length;
+  retirement=[];
+  report.retained=rows.length;
+ }
+ report.stage=archiveOnly?'archive-only-verify':'retire';
  // Revalidate the current remote inventory and PRs; never delete a changed,
  // unarchived or protected branch. Use explicit per-ref leases, without
  // requiring server-side atomic-push support. Stop on unexpected changes.
@@ -175,6 +209,7 @@ try{
  }
  report.stage='verify';
  const final=parseHeads(git('ls-remote','--heads','origin'));
+ if(archiveOnly)assert.equal(sorted(final),sorted(initial),'Remote changed during archive-only run');
  assert.equal(final.get('main'),main,'Main changed');
  assert.equal(final.get('qa-evidence'),initial.get('qa-evidence'),'Evidence branch changed concurrently');
  report.retired=retirement.filter(r=>!final.has(r.name)).length;report.finalBranches=final.size;
