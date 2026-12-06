@@ -3888,10 +3888,16 @@
       "name": "Kandang ayam",
       "category": "Poultry and compost",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-01-bamboo-chicken-coop-imagegen.png"
+      ],
+      "sourceSHA256": "31a905e103a3371d0c40207bbedb1d441bfe457f71432f7927cc7aaf41bd7b36",
+      "provenance": "Native Codex ImageGen call exec-ff4228cb-ecaf-462b-9ad9-f89b3e8bb898",
+      "auditNotes": "No standalone coop shell found. Existing LST-02 door and LST-03 fence are retained as separate owners; fit not yet validated."
     },
     {
       "id": "LST-02",

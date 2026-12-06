@@ -10010,6 +10010,66 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "LST-01",
+                       "ownerId": "psl02-chicken-coop-shell",
+                       "name": "Kandang ayam bambu",
+                       "sourceFile": "masters/LST-01-bamboo-chicken-coop-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-raised-woven-bamboo-chicken-coop-shell-with-terracotta-roof-and-empty-doorway",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           139,
+                           12,
+                           1389,
+                           1016
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "31a905e103a3371d0c40207bbedb1d441bfe457f71432f7927cc7aaf41bd7b36",
+                       "gitBlob": "b18740a6e6ba8b453e9d924c25f425a81f8c5729",
+                       "provenance": "Native Codex ImageGen built-in call exec-ff4228cb-ecaf-462b-9ad9-f89b3e8bb898; generated 2026-12-06 with transparent background, referenced LST-02 and LST-03 for material/style only. Targeted search found only separate coop door and wire fence masters, no coop shell. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/LST-02-closed-bamboo-coop-door.png; game-assets/candidates/environments/psl02/production-masters/masters/LST-03-coop-bamboo-wire-fence-panel.png",
+                       "generationPrompt": "Create one standalone small chicken coop house for YZ Farm Life PSL-02, using the reference door's weathered bamboo-and-teak craft and fence's materials, warm hand-painted pixel-inspired Sundanese rural farming RPG art, fixed 25-degree orthographic three-quarter view. Show one compact raised coop structure on short stout timber stilts, woven bamboo walls, a simple sloped terracotta-tile roof with generous eaves, and one clearly framed low rectangular doorway left completely empty so the separate LST-02 door can be fitted later. Include no door leaf, no wire fence, no ramp, no nest box, no feeder, no drinker, no straw, no chicken, no eggs, no people, no text/logo/watermark. Complete structurally plausible coop shell alone with transparent padding; no ground, no glow, no cast shadow, no background, checkerboard, collage or frame. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 chicken coop shell; doorway must fit LST-02 and perimeter must join LST-03; exact assembly and footprint unverified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Stilt feet and door threshold; ground contact and ramp requirement unvalidated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone coop shell candidate. LST-02 door, LST-03 fence, LST-04 nest, LST-06 feeder and LST-07 drinker remain independent. No gameplay/runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               139,
+                               12,
+                               1389,
+                               1016
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one raised bamboo coop shell with empty door opening",
+                           "doorFit": "NOT_VALIDATED",
+                           "fenceAssembly": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
