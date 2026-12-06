@@ -3449,10 +3449,15 @@
       "name": "Kapak",
       "category": "Tools",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TLS-04-hand-axe-imagegen.png"
+      ],
+      "sourceSHA256": "352da4e809627f2d0bf719ec214205134b635c8aad0c56d80e58930fadd83ce1",
+      "provenance": "Native Codex ImageGen call exec-bcdf755e-9f2b-4159-88e5-eed430b57e71"
     },
     {
       "id": "TLS-05",

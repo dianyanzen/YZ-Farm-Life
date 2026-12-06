@@ -8712,6 +8712,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-04",
+                       "ownerId": "yanzen-hand-axe-tool",
+                       "name": "Kapak",
+                       "sourceFile": "masters/TLS-04-hand-axe-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-compact-forged-steel-head-short-hardwood-handle",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           231,
+                           47,
+                           1438,
+                           972
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "352da4e809627f2d0bf719ec214205134b635c8aad0c56d80e58930fadd83ce1",
+                       "gitBlob": "b974d6f6c501cbd2c3c1050b74244e716dc7fb40",
+                       "provenance": "Native Codex ImageGen built-in call exec-bcdf755e-9f2b-4159-88e5-eed430b57e71; generated 2026-12-06 with transparent background. TLS-01 referenced for material/style only. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TLS-01-hand-hoe-imagegen.png",
+                       "generationPrompt": "One traditional Indonesian hand axe (kapak), single compact steel head with one curved cutting edge, short sturdy hardwood handle with secure dark wrap below the head. Clear practical silhouette distinct from hoe or sickle. Original high-resolution stylized cozy farming RPG art, painted pixel-inspired details, warm Sundanese palette. Use TLS-01 only for wood/metal materials and finish. One complete axe diagonally composed, three-quarter 25-degree orthographic view, full blade and handle visible, transparent margin. Soft daylight, restrained highlights, no glow or cast shadow. Genuine transparent background; no hands, character, logs, tree, crops, other tools, text, watermark, frame, collage, checkerboard, colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 axe master; world/held/inventory roles and exact scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Tool placement/grip pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone axe master candidate only; no scoped legacy file found and no runtime integration performed. Held and inventory variants remain unverified.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               231,
+                               47,
+                               1438,
+                               972
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one compact axe with curved steel edge and wrapped handle",
+                           "runtimeScale": "NOT_RUN",
+                           "gripAlignment": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
