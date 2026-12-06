@@ -2982,11 +2982,33 @@
       "category": "Tool shed",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-10-empty-wooden-storage-crate.png"
+      ],
+      "sourceSHA256": "a31a8adfc86d0a944395e499348cb5ccb489321936dffdf8937c881d1f9912d7",
+      "provenance": "Native Codex ImageGen call exec-cc172f0a-aa0b-4215-9163-429148731484; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          197,
+          50,
+          1323,
+          982
+        ],
+        "visualReview": "PASS as one empty open-top wooden crate with rope handles",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "SHD-11",
