@@ -4375,17 +4375,23 @@
         "auditNotes": "Standalone tall tropical shrub cluster as one vegetation group; no unrelated props or ground base. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement and height clearance pending."
       },
     {
-      "id": "VEG-13",
-      "name": "Semak berbunga",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-13",
+        "name": "Semak berbunga",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "HYBRID_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-13-flowering-shrub.png"
+        ],
+        "sourceSHA256": "d31780d0eea61ad75844f2f1fabbcdf41c732cf8c125e33fe49aba7de9201ba9",
+        "provenance": "Native Codex ImageGen call exec-4a53109c-31c1-48fb-9d17-4a023b94b9fb; generated 2026-12-06",
+        "auditNotes": "Standalone flowering shrub; blooms are attached to the plant and no separate props are present. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, seasonal variation, and owner review remain pending."
+      },
     {
       "id": "VEG-14",
       "name": "Pakis",
