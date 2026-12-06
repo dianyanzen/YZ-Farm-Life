@@ -7242,6 +7242,61 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WAT-09",
+                       "ownerId": "psl02-river-foam-effect",
+                       "name": "Buih air",
+                       "sourceFile": "masters/WAT-09-river-foam-imagegen.png",
+                       "candidateFile": "derived/WAT-09-river-foam-alpha-clean-v1.png",
+                       "candidateSHA256": "45297dba7bfeb8baac0c7fa10179e16b3294d4f0d8209e50209a547d85a9cccf",
+                       "candidateGitBlob": "03b0a16745e57615ea9bda41706d2f80f3b4b868",
+                       "runtimeFile": null,
+                       "variant": "single-river-foam-streak",
+                       "canvasSize": [
+                           1774,
+                           887
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "b9fe466c7b096c37fb76b7abd92b1741c18f6ef461d28ca94dd118f2007f0626",
+                       "sourceGitBlob": "e537fcd7d3e42b62c0602a5e49a31de53d6d3a68",
+                       "provenance": "Native Codex ImageGen call exec-632d8c10-7841-471c-b7ef-76a0bdcd7512; generated 2026-12-06 with native transparency. CPU alpha cleanup sets alpha below 32 to zero in a separate derivative; source remains unchanged.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WAT-02-deep-river-water-imagegen.png",
+                       "generationPrompt": "One short irregular low-profile streak of tiny ivory-white and pale teal river foam, a few connected soft-edged bubbles and flecks with clear transparent gaps; calm natural current, not ocean surf, no rings or splash burst. Hand-painted, 25-degree orthographic view, isolated true transparent RGBA.",
+                       "consumer": "One static foam-streak candidate distinct from WAT-08 circular ripples. Timing, spawning positions and runtime blend are undefined.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 river flow only; spawn locations and timing not assigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "anchor": "center",
+                           "depth": "water-effect",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1774,
+                               887
+                           ],
+                           "colorMode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               438,
+                               374,
+                               1279,
+                               542
+                           ],
+                           "boundaryCheck": "PASS: no visible alpha touches image edge",
+                           "alphaCleanup": "PASS: low-alpha cyan fringe removed from derivative only",
+                           "preview": "PASS on dark-teal water at 20px nominal display width",
+                           "visualReview": "PASS as isolated calm foam streak candidate; animation and runtime blend not validated",
+                           "runtimeScale": "NOT_RUN",
+                           "runtimeIntegration": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

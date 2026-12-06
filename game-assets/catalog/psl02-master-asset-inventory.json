@@ -11,10 +11,10 @@
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 96,
-    "IG+PY": 18,
-    "PY": 52
+    "IG+PY": 19,
+    "PY": 51
   },
-  "imagegenCount": 118,
+  "imagegenCount": 119,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -1584,10 +1584,40 @@
       "name": "Buih air",
       "category": "Water and irrigation",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_CPU_ALPHA_CLEAN_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-09-river-foam-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/WAT-09-river-foam-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "b9fe466c7b096c37fb76b7abd92b1741c18f6ef461d28ca94dd118f2007f0626",
+      "candidateSHA256": "45297dba7bfeb8baac0c7fa10179e16b3294d4f0d8209e50209a547d85a9cccf",
+      "provenance": "Native Codex ImageGen call exec-632d8c10-7841-471c-b7ef-76a0bdcd7512; generated 2026-12-06 with native transparency. CPU alpha cleanup sets alpha below 32 to zero in a separate derivative; source remains unchanged.",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceDimensions": [
+          1774,
+          887
+        ],
+        "candidateDimensions": [
+          1774,
+          887
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          438,
+          374,
+          1279,
+          542
+        ],
+        "preview": "PASS at 20px nominal display width on dark teal",
+        "visualReview": "PASS as foam-streak candidate; runtime blend not validated",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-10",
