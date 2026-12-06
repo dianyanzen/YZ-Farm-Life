@@ -803,6 +803,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WAT-07",
+                       "ownerId":  "CIK-river-stone-large",
+                       "name":  "Batu sungai besar",
+                       "sourceFile":  "masters/WAT-07-large-river-boulder.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-large-layered-boulder",
+                       "canvasSize":  [
+                                          1254,
+                                          1254
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             57,
+                                                             216,
+                                                             1215,
+                                                             1059
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "d42b044474d3a7ee36888fb375e534d39ccb91d8af9afe86ed8177bc32d1981f",
+                       "gitBlob":  "0c8cda1c7bc27635da4c2d0cbc3477a0a949cd46",
+                       "provenance":  "Native Codex ImageGen call exec-3de41889-b9f0-4214-9bee-1e0aad6d5528; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/WAT-06-small-river-stone.png",
+                       "generationPrompt":  "One new distinct original standalone HD candidate WAT-07: a single large river boulder, clearly larger and more angular than the small-pebble reference. Same warm hand-painted YZ Farm Life material, soft natural light, fixed 25-degree orthographic three-quarter view. One broad low rounded-angular gray-brown boulder with layered mineral bands, weathered facets and restrained moss in a few creases; not a pile. Entire object with transparent margin, true RGBA. No water, bank, other stones, pile, scenery, floor, external shadow, text, logo, watermark or collage.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing CIK riparian corridor; specific boulder position not assigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 large river boulder candidate only; no placement authored",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 57,
+                                                                 216,
+                                                                 1215,
+                                                                 1059
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as distinct single boulder, not a pile",
+                                  "displayScale":  "NOT_RUN",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
