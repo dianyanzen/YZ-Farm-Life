@@ -294,6 +294,63 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "INF-11",
+                       "ownerId":  "STRUCT-004-approach",
+                       "name":  "Ramp pendekat jembatan",
+                       "sourceFile":  "masters/INF-11-bridge-approach-ramp.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-short-ramp",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             226,
+                                                             252,
+                                                             1310,
+                                                             836
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "1842e1333819439b17272cf999767e2d41794b70e503def79ab46c45502bf8de",
+                       "gitBlob":  "1e95910cdf5684cc0e5b1e78700a6d79f7aa7036",
+                       "provenance":  "Native Codex ImageGen call exec-e46a3dc4-8f83-4a8e-a190-63813a150284; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One original standalone HD candidate for INF-11, a short compacted-earth approach ramp leading to the existing PSL-02 wooden footbridge. Warm hand-painted YZ Farm Life stone, wood and earth style; fixed 25-degree orthographic three-quarter view. Exactly one gently rising wedge-shaped path segment with firm ochre-brown compacted surface, subtle embedded local stones, low neat stone edging, and a smooth low-end-to-level-high-end transition. No large drop or steep grade. Isolated complete surface segment, generous true-transparent RGBA padding. No rails, bridge deck, river, water, ground plane, plants, people, sign or props. Illustrative game asset only, not surveyed elevation or engineering certification.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing STRUCT-004 approach; orientation and elevation unverified",
+                                                  "geometryAltered":  false,
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 bridge approach candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 226,
+                                                                 252,
+                                                                 1310,
+                                                                 836
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as isolated ramp segment candidate",
+                                  "geometry":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "desktopMobile":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
