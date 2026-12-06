@@ -2963,6 +2963,26 @@
     "qa": "RGBA 1774x887; corners alpha [0, 0, 0, 0]; one deep oval tilapia with vertical flank bars.",
     "auditNotes": "ANI-08 is generic; species-specific nila master was missing. Existing price=34, frame=4 and river catch eligibility unchanged.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 358,
+    "assetId": "WRG-14",
+    "name": "Piring makanan penuh",
+    "location": "Warung serving state candidate",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-14-sundanese-warung-meal-plate.png",
+        "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "referenceSHA256": "4e402a4340fc50f5e1336ff4acb3e82d977c44086bb51343e6da814ccfbffc8a",
+    "referenceGitBlob": "637c5195acfd3b692ca4df2e24b2a95160f1ab33",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-14-sundanese-warung-meal-plate.png",
+    "candidateSHA256": "4e402a4340fc50f5e1336ff4acb3e82d977c44086bb51343e6da814ccfbffc8a",
+    "gitBlob": "637c5195acfd3b692ca4df2e24b2a95160f1ab33",
+    "provenance": "Existing ImageGen WRG-14 full serving master; no new image generated.",
+    "qa": "Existing transparent master and registered source hash verified; state alignment across future partial/empty variants requires comparative review.",
+    "auditNotes": "existing complete plated meal is the full serving state No serving or consumption code changed; owner approval and UI scale pending.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
