@@ -4994,11 +4994,17 @@
       "category": "Ambient wildlife",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/ANI-08-river-fish.png"
+      ],
+      "sourceSHA256": "46c9690ac60e5b269c2fab98a0ab4a618ea334a700e3225bb301afa0c110deab",
+      "provenance": "Native Codex ImageGen call exec-95147f78-8215-4a37-b1ad-6a82fea47e38; generated 2026-12-06",
+      "auditNotes": "Existing standalone 1774x887 RGBA fish master verified against manifest SHA-256 and Git blob; alpha bounds and one-fish visual review pass. River habitat, scale, runtime motion, and owner visual approval remain pending."
     },
     {
       "id": "ANI-09",
