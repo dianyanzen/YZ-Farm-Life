@@ -135,13 +135,38 @@
       "name": "Rumput pendek tropis",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "candidatePaths": [
-        "game-assets/masters/terrain/psl-02/revitalization-v2/grass-master.png"
-      ]
+        "game-assets/masters/terrain/psl-02/revitalization-v2/grass-master.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-01-short-tropical-grass-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-01-short-tropical-grass-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/modular-outdoor.ts",
+        "src/lib/game/draw-world.ts",
+        "src/lib/game/phaser-world.ts"
+      ],
+      "sourceSHA256": "97691852aeff197032ae85fe9de108d3b9b0b1c839c3ad1c6e6e7218a853010e",
+      "candidateSHA256": "55d7766c380ff306b4b91e9f7425d3ff9f44a45ebc2d081edd5bf1d6dbb24cee",
+      "provenance": "Native Codex ImageGen exec-d456cc0c-5079-48e2-ad7d-5965fc20974a; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: isolated surface, 2x2 repeat inspected",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-02",
