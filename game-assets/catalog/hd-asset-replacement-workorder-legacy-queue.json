@@ -2422,6 +2422,27 @@
     "qa": "Existing isolated candidate and manifest hash verified; PSL-04 species/scale, tile fit, crossing clearance and owner approval remain pending.",
     "auditNotes": "generic river-margin plant; fern species/placement suitability review pending No runtime integration or deployment.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 328,
+    "assetId": "VEG-09",
+    "name": "Rumpun bambu bantaran",
+    "location": "PSL-04 Bantaran Sungai; exact decorative positions pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/VEG-09-bamboo-clump.png",
+        "src/lib/game/pasirluyu-areas.ts",
+        "docs/game-dev/world-geography/WORLD_ATLAS_V3_2_HYDROLOGY_REVIEW.md"
+    ],
+    "referenceSHA256": "9677d96a9e03c3e63398531df524e1fcdb0699e84d4ee660d8aabbb8654b5af7",
+    "referenceGitBlob": "1da61dc249ba9014a65948d889d64e4a9f81bf7a",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-09-bamboo-clump.png",
+    "candidateSHA256": "9677d96a9e03c3e63398531df524e1fcdb0699e84d4ee660d8aabbb8654b5af7",
+    "gitBlob": "1da61dc249ba9014a65948d889d64e4a9f81bf7a",
+    "provenance": "Existing ImageGen VEG-09 master from PSL-02; no new image generated.",
+    "qa": "Existing isolated candidate and manifest hash verified; PSL-04 species/scale, tile fit, crossing clearance and owner approval remain pending.",
+    "auditNotes": "existing bamboo-clump candidate; shoreline footprint and bank clearance pending No runtime integration or deployment.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
