@@ -5960,6 +5960,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-08",
+                       "ownerId":  "woven-bamboo-basket",
+                       "name":  "Bakul anyaman bambu",
+                       "sourceFile":  "masters/DEC-08-woven-bamboo-basket.png",
+                       "runtimeFile":  null,
+                       "variant":  "default",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             92,
+                                                             120,
+                                                             1219,
+                                                             1102
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "8c422bddca28f17ab834919eca60110d9451385f630db6b881b7eb5fbafc010c",
+                       "gitBlob":  "5de754a46fd21010064ca2aa4da7d45d19bddafb",
+                       "provenance":  "Native Codex ImageGen call exec-46b9830c-5099-4054-a382-0d913b619c85; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One empty traditional Sundanese woven bamboo basket with warm golden-brown weave, sturdy rim and handles, fixed 25-degree three-quarter view, painterly 2.5D RPG art, transparent isolated cutout.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Farm harvest and storage interaction; gameplay role and scale pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 farm basket HD master candidate only; runtime integration not started",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 92,
+                                                                 120,
+                                                                 1219,
+                                                                 1102
+                                                             ],
+                                  "boundaryCheck":  "PASS: no alpha \u003e= 32 touches canvas edges",
+                                  "visualReview":  "PASS as single isolated basket candidate on grass-color composite",
+                                  "gameplayRoleAndScale":  "NOT_VALIDATED",
+                                  "runtime":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
