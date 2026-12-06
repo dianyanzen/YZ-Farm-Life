@@ -3627,6 +3627,25 @@
       "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
       "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 393,
+      "assetId": "PSL02-WO-393",
+      "name": "Visual slot hotbar aktif",
+      "location": "Game HUD / player feedback",
+      "method": "CPU_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/ui/hud-20261207/masters/PSL02-WO-393-hotbar-slot-active.svg",
+      "candidateSHA256": "bf9290c12b4751548fb55537ef61b35317d4511730451a3f7545cea340b7bdab",
+      "gitBlob": "2b77547b8d2bc7177f72f9fc72d51bdebf45866d",
+      "canvasSize": [
+          128,
+          128
+      ],
+      "colorMode": "SVG vector",
+      "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+      "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
+      "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
