@@ -4958,11 +4958,17 @@
       "category": "Ambient wildlife",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/ANI-06-kampung-cat.png"
+      ],
+      "sourceSHA256": "2949366c9d8f4fef7b4e782330cf88ee7b68d9b32811621413ef0e56566006e7",
+      "provenance": "Native Codex ImageGen call exec-dcd1cd45-9730-4ec8-babd-2f39305916a5; generated 2026-12-06",
+      "auditNotes": "Existing standalone master verified against manifest SHA-256 and Git blob; RGBA decode, alpha boundary, and single sitting ginger-white cat visual review pass. 9 px ear margin retained. Clearance, world scale, runtime, and owner visual approval remain pending."
     },
     {
       "id": "ANI-07",
