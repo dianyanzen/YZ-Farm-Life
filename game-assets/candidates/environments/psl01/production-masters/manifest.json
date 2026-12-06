@@ -980,6 +980,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-278",
+      "workOrderNumber": 278,
+      "ownerId": "psl01-market-vendor-display-table",
+      "name": "Meja dagang",
+      "sourceFile": "masters/MKT-278-market-vendor-table-imagegen.png",
+      "runtimeFile": null,
+      "variant": "low-four-leg-cross-braced-plain-plank-vendor-table",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        62,
+        104,
+        1476,
+        928
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "8d0a26ee8e0d368c4a80cf88c6a225f3fb2689ecde9973eeaae63c76b00d819c",
+      "gitBlob": "a35ed7cbe7d42e1c82bb2d5147ef0527490aa2ad",
+      "provenance": "Native Codex ImageGen call exec-3884ce62-e482-4c0b-94aa-0355da1dccaa; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One freestanding low rectangular teak vendor display table, four legs and cross-braces, broad plain plank top; no goods, drawers, cloth, sign, kiosk structure, or people; 25-degree elevated three-quarter view, premium painterly 2.5D cozy YFL game art, transparent background.",
+      "consumer": "PSL-01 Pasar Warga standalone vendor table candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga vendor stall area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Table height, vendor workflow, stall footprint, display arrangement, and depth remain unvalidated."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          62,
+          104,
+          1476,
+          928
+        ],
+        "boundaryCheck": "PASS: all table feet and tabletop inside canvas; corners transparent",
+        "visualReview": "PASS: one empty standalone low teak display table with four legs and braces",
+        "atomicity": "PASS: one market table",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
