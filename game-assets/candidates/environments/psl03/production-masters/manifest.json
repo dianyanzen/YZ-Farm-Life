@@ -1005,6 +1005,99 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-301",
+      "workOrderNumber": 301,
+      "ownerId": "psl03-gang-drainage-system",
+      "objectId": "psl03-alley-drain-segment-01",
+      "name": "Selokan gang ? saluran batu terbuka",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-301-alley-stone-drain-channel-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one short straight stone-lined open channel with shallow still water",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        254,
+        110,
+        1329,
+        937
+      ],
+      "sourceSHA256": "24a719e9b35869357ffd9b7e68a22dde77631764a51a8182fc44872782155893",
+      "gitBlob": "c1666104d0a3317b604d5ebc82a888c870352368",
+      "provenance": "Native Codex ImageGen call exec-203d3cf9-e337-45f6-9ba8-57f8cc37910d; generated 2026-12-07. PSL-02 INF-12 was a style reference only; no pixels reused.",
+      "generationPrompt": "One independent straight short open alley-drain segment, U-shaped, warm gray-brown river stones and mortar, shallow still clear water, two-tile length concept, 25-degree elevated orthographic 3/4 view, true transparent background; no grate/cover, road, ground, culvert, outfall, wall, text or scene.",
+      "consumer": "PSL-03 Gang Pasirluyu roadside drainage candidate; no runtime consumer registered.",
+      "blueprint": {
+        "systemId": "psl03-gang-drainage-system",
+        "component": "single open straight segment",
+        "function": "Collect roadside runoff; flow rate, slope, outlet, and connections are not asserted by this image.",
+        "intendedLocation": "Outer edge of a Gang Pasirluyu alley road segment; exact side, coordinates and downstream outlet remain unverified.",
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          40,
+          30
+        ],
+        "scale": "Reference only; no current runtime calibration.",
+        "perspective": "Three-quarter orthographic at intended 25-degree camera; fit pending.",
+        "orientation": "One fixed diagonal presentation. No rotation/mirroring variants authored.",
+        "endpoints": "Both ends remain visible; joining, slope continuity and corner/intersection connection are untested.",
+        "coverCompatibility": "TER-302 planned separately; no fit validated yet.",
+        "collisionWalkability": "Not defined. Keep outside walkable lane and verify before runtime use.",
+        "hydrology": "Still-water art only; no inferred flow direction, grade or water simulation.",
+        "source": "Gang location/road-edge role from work-order item 301; exact infrastructure layout absent."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu alley edge (general only)",
+        "displaySizeWorldPx": null,
+        "depth": "ROAD_EDGE_INFRASTRUCTURE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Road-edge extent, channel direction, segments/junctions, downstream outlet, cover fit, and clearance to player route need specification."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/INF-12-road-drainage-channel.png",
+          "status": "PSL-02 road drainage master; different area/asset identity, used as visual reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/INF-13-road-culvert.png",
+          "status": "PSL-02 culvert; separate crossing function."
+        },
+        {
+          "file": "src/lib/game/pasirluyu-areas.ts",
+          "status": "No PSL-03 drainage segment placement or renderer found."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          254,
+          110,
+          1329,
+          937
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneOpenDrainSegment": "PASS by visual inspection",
+        "coverAbsent": "PASS",
+        "routeOrHydrology": "NOT_RUN",
+        "runtimeFit": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

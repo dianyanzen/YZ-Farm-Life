@@ -1883,6 +1883,27 @@
     "candidateSHA256": null,
     "provenance": null,
     "status": "BLOCKED"
+  },
+  {
+    "workOrderNumber": 301,
+    "assetId": "TER-301",
+    "name": "Selokan gang",
+    "location": "PSL-03 Gang Pasirluyu / outer alley-road edge, exact side/outlet pending",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-12-road-drainage-channel.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-13-road-culvert.png",
+      "src/lib/game/pasirluyu-areas.ts"
+    ],
+    "referenceSHA256": "bf6af2205ea97dfbd9038f5c8a8bc5a66a1d1f82e093842674c8e64b17ea2b5c",
+    "referenceGitBlob": "25d6b336998584d8668dbd62a31c8627098599dc",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-301-alley-stone-drain-channel-imagegen.png",
+    "candidateSHA256": "24a719e9b35869357ffd9b7e68a22dde77631764a51a8182fc44872782155893",
+    "gitBlob": "c1666104d0a3317b604d5ebc82a888c870352368",
+    "provenance": "Native Codex ImageGen call exec-203d3cf9-e337-45f6-9ba8-57f8cc37910d; generated 2026-12-07; PSL-02 INF-12 style reference only.",
+    "qa": "1536x1024 RGBA; alpha bounds threshold 8 [254,110,1329,937]; transparent corners; one open stone channel with still water; no flow/fit test.",
+    "auditNotes": "PSL-02 INF-12 is a different road-drainage master and is not shared across area owners. PSL-03 renderer has no drain placement. Candidate is a standalone roadside-edge module; exact coordinates, grade, outlet, route clearance, segment joins and cover fit remain pending. Still water is only artwork, not verified hydrology.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
