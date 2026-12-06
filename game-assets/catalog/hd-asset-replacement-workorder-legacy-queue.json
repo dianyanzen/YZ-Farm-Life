@@ -3266,6 +3266,25 @@
       "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
       "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 374,
+      "assetId": "PSL02-WO-374",
+      "name": "Ikon berjalan",
+      "location": "Game HUD / player feedback",
+      "method": "CPU_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/ui/hud-20261207/masters/PSL02-WO-374-walk-icon.svg",
+      "candidateSHA256": "00033caa12fb3ef0974ed231750ac3f619f033b8b36391b5a8baef4b11d51b59",
+      "gitBlob": "34266a189901e684c76920f9ff09af68cf34af87",
+      "canvasSize": [
+          128,
+          128
+      ],
+      "colorMode": "SVG vector",
+      "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+      "qa": "XML parse PASS; standalone vector icon; transparent background; integration and rendered scale pending.",
+      "auditNotes": "No standalone HD candidate master was found; no runtime changes.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
