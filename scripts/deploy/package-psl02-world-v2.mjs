@@ -11,7 +11,7 @@ const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const entry='/lab/psl02/', candidate='experiments/pasirluyu-hd-vertical-slice/world-v2.html';
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:8*1024*1024}).trim();
 const digest=(name,bytes)=>createHash(name).update(bytes).digest('hex');
-function transform(html,frames,environment){
+function transform(html,frames,environment,living){
  function replace(a,b){assert.ok(html.includes(a),'Lab packaging source changed');html=html.replace(a,b)}
  replace("connect-src 'none'","connect-src 'self'");
  replace('<title>','<link rel="icon" href="data:,"><title>');
@@ -23,7 +23,7 @@ function transform(html,frames,environment){
  replace('for(const file of input.files){const key=file.webkitRelativePath?','for(const file of (Array.isArray(selection)?selection:input.files)){const key=file.yzPath|| (file.webkitRelativePath?');
  replace('file.webkitRelativePath.split("/").slice(1).join("/"):file.name;','file.webkitRelativePath.split("/").slice(1).join("/"):file.name);');
  // Hide only the optional local imports, not the existing gameplay controls.
- replace('</style>','#files,#hd-camera,#environment-files,#gait-files,#gait-preview{display:none} label:has(>#files),label:has(>#hd-camera),label:has(>#environment-files),label:has(>#gait-files),label:has(#gait-preview){display:none}</style>');
+ replace('</style>','#files,#hd-camera,#environment-files,#gait-files,#gait-preview,#living-files{display:none} label:has(>#files),label:has(>#hd-camera),label:has(>#environment-files),label:has(>#gait-files),label:has(#gait-preview),label:has(>#living-files){display:none}</style>');
  const bootstrap=[
  'async function testerFetch(group,paths){',
  ' const result=[];for(let i=0;i<paths.length;i+=8){const batch=await Promise.all(paths.slice(i,i+8).map(async path=>{',
@@ -36,7 +36,9 @@ function transform(html,frames,environment){
  ' if(imgs.size!==128||loadedLabel!=="contact-calibrated / kamera 25°")throw Error("Validasi animasi gagal");',
  ' await loadEnvironment(await testerFetch("environment",'+JSON.stringify(environment)+'));',
  ' if(environmentImages.size!==22)throw Error("Validasi lingkungan gagal");',
- ' $("tester-ready").textContent="TESTER_READY • Experimental • 128 frame + 22 aset • tanpa login/DB";',
+ ' await loadLivingCandidates(await testerFetch("living",'+JSON.stringify(living)+'));',
+ ' if(livingImages.size!==10)throw Error("Validasi kandidat lingkungan baru gagal");',
+ ' $("tester-ready").textContent="TESTER_READY • Experimental • 128 frame + 32 komponen aset • tanpa login/DB";',
  '}catch(error){$("tester-ready").textContent="TESTER_BLOCKED • "+error.message}})();'
  ].join('\n');
  replace('</script></html>',bootstrap+'\n</script></html>');
@@ -71,7 +73,18 @@ const frames=[...files.keys()].filter(p=>p.startsWith(framePrefix)).map(p=>p.sli
 const env=[...files.keys()].filter(p=>p.startsWith(envPrefix)).map(p=>p.slice(envPrefix.length));
 assert.equal(frames.length,129);assert.equal(env.length,22);
 const html=readFileSync(join(root,candidate),'utf8');
-const newHtml=transform(html,frames,env);assert.ok(newHtml.includes('HD V2')&&newHtml.includes('TESTER_READY'));
+// Exact candidate bytes from the clean checkout, isolated to the Tester package.
+const livingRows=JSON.parse(html.match(/const LIVING_ASSETS=(\[[^\n]+\]);/)[1]);
+assert.equal(livingRows.length,10);assert.equal(new Set(livingRows.map(r=>r.name)).size,10);assert.equal(new Set(livingRows.map(r=>r.blob)).size,10);
+const living=[];
+for(const row of livingRows){
+ assert.match(row.name,/^[a-z0-9-]+\.png$/);assert.match(row.blob,/^[a-f0-9]{40}$/);
+ const path=join(root,'game-assets/masters/psl02/candidates',row.name),bytes=readFileSync(path);
+ assert.equal(bytes.length,row.bytes);assert.ok(bytes.length<=4*1024*1024);
+ assert.equal(digest('sha1',Buffer.concat([Buffer.from('blob '+bytes.length+'\0'),bytes])),row.blob,row.name);
+ const target=entry+'assets/living/'+row.name;assert.ok(!files.has(target));files.set(target,bytes);living.push(row.name);
+}
+const newHtml=transform(html,frames,env,living);assert.ok(newHtml.includes('HD V2')&&newHtml.includes('TESTER_READY'));
 files.set(entry+'index.html',Buffer.from(newHtml));
 const packageDigest=()=>{const h=createHash('sha256');for(const [p,v] of [...files].sort(([a],[b])=>a.localeCompare(b,'en')))h.update(p+'\n'+digest('sha256',v)+'\n');return h.digest('hex')};
 const server=createServer((req,res)=>{const p=req.url===entry?entry+'index.html':req.url;if(req.method!=='GET'||!files.has(p)){res.writeHead(404);res.end();return}res.writeHead(200,{'Content-Type':p.endsWith('.png')?'image/png':p.endsWith('.json')?'application/json':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});res.end(files.get(p))});
@@ -87,8 +100,21 @@ try{
    await page.route('**/*',async r=>{const u=new URL(r.request().url());const p=u.pathname===entry?entry+'index.html':u.pathname;if(u.origin!==origin||r.request().method()!=='GET'||!files.has(p)){bad.push(u.pathname);return r.abort()}seen.add(p);return r.continue()});
    await page.goto(origin+entry);
    await page.waitForFunction(()=>document.querySelector('#tester-ready')?.textContent.startsWith('TESTER_READY'),null,{timeout:120000});
-   assert.deepEqual(await page.evaluate(()=>({w:core.W,h:core.H,t:core.T,body:BODY,frames:imgs.size,env:environmentImages.size,anchor:anchorY,reference:bodyReference})),{w:48,h:24,t:40,body:58,frames:128,env:22,anchor:448,reference:375});
-   assert.equal([...seen].filter(p=>p.startsWith(entry+'assets/')).length,151);
+   assert.deepEqual(await page.evaluate(()=>({w:core.W,h:core.H,t:core.T,body:BODY,frames:imgs.size,env:environmentImages.size,living:livingImages.size,anchor:anchorY,reference:bodyReference})),{w:48,h:24,t:40,body:58,frames:128,env:22,living:10,anchor:448,reference:375});
+   assert.equal([...seen].filter(p=>p.startsWith(entry+'assets/')).length,161);
+   assert.ok(await page.evaluate(()=>livingPathCheck()>0));
+   assert.equal(await page.evaluate(()=>core.D.objects.filter(o=>LIVING_ASSETS.some(r=>r.owner===o[0])).length),9);
+   assert.equal(await page.evaluate(()=>[...livingImages.values()].every(e=>e.bounds.length===4)),true);
+   // Regression: real decoded alpha bounds of the tank assembly must not obscure the faucet.
+   assert.equal(await page.evaluate(()=>{
+     const box=(row,o,elevation=0)=>{const entry=livingImages.get(row.name),p=livingPlacement(row,o,entry,elevation),[l,t,r,b]=entry.bounds,k=p.width/entry.bitmap.width;return {left:p.left+l*k,right:p.left+r*k,top:p.top+t*k,bottom:p.top+b*k,height:(b-t)*k}};
+     const faucet=core.D.objects.find(o=>o[0]==="faucet"),tank=core.D.objects.find(o=>o[0]==="tank");
+     const a=box(LIVING_ASSETS.find(r=>r.owner==="faucet"),faucet),stand=box(LIVING_ASSETS.find(r=>r.part==="stand"),tank),vessel=box(LIVING_ASSETS.find(r=>r.part==="vessel"),tank,stand.height*.83);
+     const overlap=(b,c)=>Math.min(b.right,c.right)>Math.max(b.left,c.left)&&Math.min(b.bottom,c.bottom)>Math.max(b.top,c.top);
+     return !overlap(a,stand)&&!overlap(a,vessel);
+   }),true,"Tank must not visually obstruct faucet");
+
+   await page.evaluate(async()=>{const original=livingImages,status=$("living-status").textContent;await loadLivingCandidates([]);if(original!==livingImages||livingImages.size!==10||!$("living-status").textContent.startsWith("Gagal:"))throw Error('Failed import changed accepted candidate set or hid failure');$("living-status").textContent=status});
    assert.deepEqual(await page.evaluate(()=>core.audit()),{footprints:19,clear:19,overlaps:0,plots:48,reachablePlots:48,targets:13,reachable:814});
    assert.equal(await page.locator('[data-dir], [data-action]').count(),0);
    await page.locator('#world').scrollIntoViewIfNeeded();
@@ -109,7 +135,7 @@ try{
    }
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
-   console.log('PASS '+device+' frames=128 environment=22 no external requests');
+   console.log('PASS '+device+' frames=128 environment=22 living=10 no external requests');
   }finally{await page.close()}
  }
  assert.equal(git('status','--porcelain'),'');assert.equal(git('rev-parse','HEAD'),revision);
