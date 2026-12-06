@@ -1273,13 +1273,43 @@
       "name": "Permukaan sungai dangkal",
       "category": "Water and irrigation",
       "priority": "P0",
-      "method": "PY",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
+      "method": "IG+PY",
+      "status": "KEEP_MASTER_CPU_DERIVATIVE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "candidatePaths": [
-        "game-assets/masters/terrain/psl-02/revitalization-v2/water-master.png"
-      ]
+        "game-assets/masters/terrain/psl-02/revitalization-v2/water-master.png",
+        "game-assets/masters/terrain/psl-02/revitalization-v2/derived/water-shallow-seamless-v1.png"
+      ],
+      "sourceSHA256": "d7adfbf0fd19c52a52033b97a94736d78aac1a54d77a86bb1d21925a4f01dac5",
+      "candidateSHA256": "ffc61f19bdf66749d2032f476110b7fe4367326c3013a93ba35f2ae4184e8fd3",
+      "provenance": "Existing native ImageGen master transferred unchanged 2025-12-05, recorded in game-assets/masters/terrain/psl-02/revitalization-v2/manifest.json; CPU seam derivative generated 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceDimensions": [
+          1254,
+          1254
+        ],
+        "candidateDimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "sourceEdgeMAE_RGB": [
+          4.9,
+          4.11
+        ],
+        "candidateEdgeMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "repeatPreview": "PASS: 2x2 preview visually reviewed; no obvious seam",
+        "visualReview": "PASS as shallow river surface material candidate; water depth and runtime behavior not validated",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "hydrology": "NOT_VALIDATED",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-02",

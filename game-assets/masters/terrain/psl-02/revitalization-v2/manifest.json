@@ -62,7 +62,22 @@
       "height": 1254,
       "mode": "RGB",
       "status": "MASTER_CANDIDATE",
-      "runtimeFile": null
+      "runtimeFile": null,
+      "candidateFile": "derived/water-shallow-seamless-v1.png",
+      "candidateSHA256": "ffc61f19bdf66749d2032f476110b7fe4367326c3013a93ba35f2ae4184e8fd3",
+      "candidateGitBlob": "359e7f9f8a8b02754bccc90df4fd3983f052f065",
+      "derivativeMethod": "scripts/game-assets/seamless-material.py --blend-px 64; source preserved byte-for-byte",
+      "seamQA": {
+        "sourceEdgeMAE_RGB": [
+          4.9,
+          4.11
+        ],
+        "candidateEdgeMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "repeatPreview": "PASS: 2x2 preview visually reviewed"
+      }
     }
   ],
   "limitations": [
@@ -70,6 +85,6 @@
     "Mango and banana contain decorative ground vegetation and rocks; atomic ownership review required before runtime admission. No slicing.",
     "Object pivots, scale, placement, provenance review, visual approval and browser QA pending.",
     "These are masters outside the public runtime package, not replacements for existing assets. No deployment.",
-    "Water master: horizontal/vertical mean absolute RGB seam differences 4.90/4.11 versus interior neighbor differences 1.20/2.33; repeat preview and edge correction if necessary before admission."
+    "Water: seamless derivative created and visually checked at 2x2; hydrology, scale and runtime integration remain pending."
   ]
 }
