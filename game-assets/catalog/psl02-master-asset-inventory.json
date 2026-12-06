@@ -3745,11 +3745,17 @@
       "category": "Inggit warung",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-13-tumbler-teh-manis.png"
+      ],
+      "sourceSHA256": "7943d1e30f3cd6a2bbd8ad0d39fda24fe573b84e50be0471fac2e222f39266d7",
+      "provenance": "Native Codex ImageGen call exec-3a50ad4b-ceff-46aa-bf45-1e4a4c59a6ce; generated 2026-12-06",
+      "auditNotes": "Existing individual ImageGen master verified: 1312x1199 RGBA, SHA-256 matches manifest and Git blob; no regeneration needed."
     },
     {
       "id": "WRG-14",
