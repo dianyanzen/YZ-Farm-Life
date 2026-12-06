@@ -3979,10 +3979,16 @@
       "name": "Palung makanan",
       "category": "Poultry and compost",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-06-empty-bamboo-chicken-feeder-imagegen.png"
+      ],
+      "sourceSHA256": "35ad4ba2a0f74d84d6bf7ee100ed032c4ff6ba698183fedda5f92cfd92d2d3d7",
+      "provenance": "Native Codex ImageGen call exec-14ed9f32-5152-4e5c-b83e-7333c36c4f2f",
+      "auditNotes": "No dedicated chicken feeder found. This master is an empty feed trough, distinct from the LST-07 waterer."
     },
     {
       "id": "LST-07",

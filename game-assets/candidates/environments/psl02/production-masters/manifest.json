@@ -10129,6 +10129,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "LST-06",
+                       "ownerId": "psl02-chicken-feed-trough",
+                       "name": "Palung pakan ayam bambu",
+                       "sourceFile": "masters/LST-06-empty-bamboo-chicken-feeder-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-empty-long-bamboo-feed-trough-on-wooden-stand",
+                       "canvasSize": [
+                           1774,
+                           887
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           144,
+                           78,
+                           1680,
+                           828
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "35ad4ba2a0f74d84d6bf7ee100ed032c4ff6ba698183fedda5f92cfd92d2d3d7",
+                       "gitBlob": "2cc9833f0e115221a27278563f1f8524994be327",
+                       "provenance": "Native Codex ImageGen built-in call exec-14ed9f32-5152-4e5c-b83e-7333c36c4f2f; generated 2026-12-06 with transparent background, referenced LST-03 for craft style only. Targeted search found no chicken feeder master. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/LST-03-coop-bamboo-wire-fence-panel.png",
+                       "generationPrompt": "Create one standalone chicken feed trough (palung makanan ayam) for the PSL-02 Sundanese village coop, matching the fence reference's bamboo and dark teak craft, warm hand-painted pixel-inspired farming RPG art, fixed 25-degree orthographic three-quarter view. Show one low long shallow trough made of weathered split bamboo with a smooth open channel, simple sturdy short wooden legs and secure cross braces. The trough is empty, clean and structurally stable; no grain or feed. One feeder only, clearly distinct from a waterer. No chickens, eggs, nest, coop wall, wire fence, people, scoop, ground, text, watermark, background, cast shadow, glow, checkerboard, collage or frame. Complete isolated silhouette with transparent padding, genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Chicken feed point; coop enclosure placement, poultry access and exact scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Support feet and trough opening; ground contact and height unvalidated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone empty bamboo feeder candidate, distinct from the LST-07 waterer; feed inventory remains separate. No runtime or gameplay integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1774,
+                               887
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               144,
+                               78,
+                               1680,
+                               828
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one empty bamboo trough on a stable wood stand",
+                           "runtimeScale": "NOT_RUN",
+                           "poultryAccess": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
