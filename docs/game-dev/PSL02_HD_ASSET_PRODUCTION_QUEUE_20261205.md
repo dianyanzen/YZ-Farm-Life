@@ -18,3 +18,8 @@ The lab declares 17 object owners. Eight have 22 pinned individual environment p
 | P2 | Animals and NPCs | Audit canonical assets and activity design; no roster or gameplay changes |
 
 One entity/material per file, original master bytes, SHA-256 and Git blob, alpha for objects, foot anchor, display size, ownership, footprint, interaction clearance, depth and runtime export. Compare in existing Tester. No promotion until visual and technical QA passes. No new deployment or URL.
+
+
+## Extended inventory — 6 December 2026
+
+Use the [209-type master asset inventory](../../game-assets/catalog/psl02-master-asset-inventory.json) and [ImageGen execution queue](PSL02_IMAGEGEN_EXECUTION_QUEUE_20261206.md) as the owner-requested planning and Codex handoff views. The scoped placement/release rules above remain binding. New YWIS W01–W14 masters are already present at baseline 99e36cb95fbd9726dc985d3518c89a9ace7d7bd9; review them first, then nursery and compost. No automatic regeneration or runtime admission.
