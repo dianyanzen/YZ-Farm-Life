@@ -16,6 +16,7 @@ import type { Direction } from "./model";
 import { activityAssets } from "./character-activities";
 import { farmEffectAssets, farmEffectKey } from "./farm-effect-art";
 import { RESIDENT_HOMES, isResidentHome, WORLD, facing, isOutdoorLocation, npcHere, activeQuestProps, weatherForDay, type GameLocation, type GameState } from "./model";
+import { screenFraction, pickWorldTile } from "./world-projection.mjs";
 import type { FieldFrame, WorldPick } from "./field-engine";
 import { waterRipples } from "./pasirluyu-areas";
 import {fishingGeometry,fishingPopupPosition,fishingPopupLabel} from "./fishing-visuals";
@@ -208,17 +209,11 @@ class YZWorldScene extends Phaser.Scene {
   }
 
   pickTile(clientX: number, clientY: number) {
-    const bounds = this.game.canvas.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return null;
-    const u = (clientX - bounds.left) / bounds.width;
-    const v = (clientY - bounds.top) / bounds.height;
-    if (u < 0 || u >= 1 || v < 0 || v >= 1) return null;
-
-    const camera = this.cameras.main;
-    const point = camera.getWorldPoint(u * camera.width, v * camera.height);
-    const x = Math.floor(point.x / TILE);
-    const y = Math.floor(point.y / TILE);
-    return x >= 0 && x < WORLD.width && y >= 0 && y < WORLD.height ? { x, y, world: { x: point.x, y: point.y } } : null;
+    const fraction=screenFraction(this.game.canvas.getBoundingClientRect(),{x:clientX,y:clientY});
+    if(!fraction)return null;
+    const camera=this.cameras.main;
+    const point=camera.getWorldPoint(fraction.x*camera.width,fraction.y*camera.height);
+    return pickWorldTile(WORLD,point);
   }
 
   private changeLocation(location: GameLocation, minutes: number) {

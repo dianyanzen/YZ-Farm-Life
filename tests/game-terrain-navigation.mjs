@@ -1,3 +1,4 @@
+import "./game-world-projection.mjs";
 import assert from "node:assert/strict";
 import { build } from "esbuild";
 

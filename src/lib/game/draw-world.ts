@@ -1,4 +1,5 @@
 import { yanzenSprite } from "./yanzen-sprite";
+import { cameraOrigin } from "./world-projection.mjs";
 import { npcAtomicQaFrame } from "./atomic-npc-motion";
 import { farmEffectKey } from "./farm-effect-art";
 import type { WeightPose } from "./footwork";
@@ -49,10 +50,7 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
   const W = isOutdoorLocation(state.location) ? WORLD.width : 24;
   // Interiors use the same stable center as Phaser so the complete room is
   // visible when entering or restoring an old save.
-  const cameraX = isOutdoorLocation(state.location) ?
-    Math.round(Math.min(W*T-canvas.width,Math.max(0,(camera.x+.5)*T-canvas.width/2))) : 250-canvas.width/2;
-  const cameraY = isOutdoorLocation(state.location) ?
-    Math.round(Math.min(H*T-canvas.height,Math.max(0,(camera.y+.5)*T-canvas.height/2))) : 200-canvas.height/2;
+  const {x:cameraX,y:cameraY}=cameraOrigin(WORLD,canvas,camera,isOutdoorLocation(state.location)?null:{x:250,y:200});
   ctx.setTransform(1, 0, 0, 1, -cameraX, -cameraY);
   ctx.imageSmoothingEnabled = false;
   ctx.font = "bold 8px monospace";
