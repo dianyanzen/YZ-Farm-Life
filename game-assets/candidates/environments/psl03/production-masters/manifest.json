@@ -71,6 +71,140 @@
         "status": "REDRAW: existing 640x320 pixel-aligned SVG is not an HD master; line-ending-normalized content matches migration record."
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-292",
+      "workOrderNumber": 292,
+      "ownerId": "psl03-gang-straight-road-surface",
+      "name": "Jalan gang lurus",
+      "sourceFile": "masters/TER-292-alley-road-straight-imagegen.png",
+      "derivativeFile": "derived/TER-292-alley-road-straight-seamless-cpu.png",
+      "runtimeFile": null,
+      "variant": "warm-ochre-compacted-earth-straight-lane-material",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGB",
+      "sourceSHA256": "a90cb2180541b53d874e086172dcf0ce8a6f9bafe57785d14e74d8891576df6e",
+      "gitBlob": "b4c588d4261992920b9ccb6b0a6bdb0d7a3888a7",
+      "derivativeCanvasSize": [
+        1774,
+        887
+      ],
+      "derivativeColorMode": "RGB",
+      "derivativeSHA256": "ad0b9d5d48de9dcfe4f4ebb97ba13ab4560e5c92c54d96b115c232b5945c2e2f",
+      "derivativeGitBlob": "c052d49e3f7aa0d312c52978f8bd65e2731857d2",
+      "provenance": "Native Codex ImageGen call exec-11abe22e-22ce-4207-90b4-8cf672f6450c; generated 2026-12-07; source PNG preserved byte-for-byte. Seamless derivative generated with scripts/game-assets/seamless-material.py --blend-px 64.",
+      "generationPrompt": "High-resolution full-canvas 2:1 seamless surface material for straight compacted-earth alley road, warm pale ochre earth with fine grit and tiny embedded pebbles, calm uniform texture, no props/path edges/scene; even light; YFL 2.5D style.",
+      "consumer": "PSL-03 straight alley-road surface candidate; material only, no route geometry or runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu straight alley road tiles",
+        "displaySizeWorldPx": null,
+        "depth": "ROAD_SURFACE",
+        "scale": "NOT_VALIDATED",
+        "reason": "Road width, tile-scale and continuity with bend/intersection assets are pending."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGB opaque material",
+        "sourceEdgeMeanAbsDiffPx": [
+          4.6291,
+          4.9295
+        ],
+        "derivative": "PASS: existing seamless-material.py; original unchanged",
+        "derivativeOpposingEdgeMaxAbsDiffPx": [
+          0,
+          0
+        ],
+        "seamTest": "PASS: exact wrap-edge continuity on both axes",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "existingRuntimeAssets": [
+        {
+          "file": "public/game/assets/terrain/gang/road-0.svg",
+          "gitBlob": "e766a14a6f464b8f2bf54f5f1d15198e310cc576",
+          "canonicalSHA256": "8904f58c63ab5412e8ff38b1e3b279cd834f503207d9582cce6d07bc499392d3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-1.svg",
+          "gitBlob": "c628abd010b9bbdf43cf74989d8195df20f4b87a",
+          "canonicalSHA256": "173212a6801df4bfcfbd92b5b2203f7e0515f244ed767d0154762550386c24d2",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-2.svg",
+          "gitBlob": "ce72c656aea1515145b9988a24b23676bb5fa646",
+          "canonicalSHA256": "b70450b71ec7d396ac315ae7a36fa4c2a05b908367f5f288e2754887c682eb99",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-3.svg",
+          "gitBlob": "f0173871ea401ac52c6629bfacc32f327ac27a2d",
+          "canonicalSHA256": "fcd90f8b8d7f9cd1333e911470444afd7a25cc70e497b28311278c5e2846f63c",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-4.svg",
+          "gitBlob": "f2ed00e9245f3de3d0074a902d52cee6550ece20",
+          "canonicalSHA256": "abe9b6b85c93a71fbda6a6e5e534718b04d1b0c6a0eeac86d792dd58a465346f",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-5.svg",
+          "gitBlob": "8f676440596f9a75dae3a81da77c5b8840d70152",
+          "canonicalSHA256": "f3e0a941ecd1ffa7bb8ec851c790fd4291ced30c5c8333d20857df554ca205b3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-6.svg",
+          "gitBlob": "cb857e0c9f3c03db413a829dddea99f681682a85",
+          "canonicalSHA256": "e21cd9c0f0555dc499ea5846af0afe47a7df62be359ffa0306715b9e440685b7",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-7.svg",
+          "gitBlob": "96cf035898170b3a43294d3598d00742e0320302",
+          "canonicalSHA256": "3b52b9d25ef7841414c462c75e2c2d1f77a7e4cce35bb288b535cb2ee8b71171",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        }
+      ],
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

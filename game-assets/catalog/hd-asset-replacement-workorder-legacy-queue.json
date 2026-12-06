@@ -1655,5 +1655,45 @@
     "auditNotes": "Existing runtime is a 640x320 crisp-edged SVG, static-verified but runtime visual gate not run; no HD master found. Candidate is full opaque surface, not road/path/prop. Line endings account for local SHA difference; canonical git blob matches migration record. Runtime replacement, scale, and zone transitions pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 292,
+    "assetId": "TER-292",
+    "name": "Jalan gang lurus",
+    "location": "PSL-03 Gang Pasirluyu / straight alley road surface",
+    "method": "IG+CPU",
+    "existingAssetsReviewed": [
+      "public/game/assets/terrain/gang/road-0.svg",
+      "public/game/assets/terrain/gang/road-1.svg",
+      "public/game/assets/terrain/gang/road-2.svg",
+      "public/game/assets/terrain/gang/road-3.svg",
+      "public/game/assets/terrain/gang/road-4.svg",
+      "public/game/assets/terrain/gang/road-5.svg",
+      "public/game/assets/terrain/gang/road-6.svg",
+      "public/game/assets/terrain/gang/road-7.svg",
+      "game-assets/catalog/atomic-terrain-migration.json",
+      "scripts/game-assets/seamless-material.py"
+    ],
+    "existingRuntimeGitBlobs": [
+      "e766a14a6f464b8f2bf54f5f1d15198e310cc576",
+      "c628abd010b9bbdf43cf74989d8195df20f4b87a",
+      "ce72c656aea1515145b9988a24b23676bb5fa646",
+      "f0173871ea401ac52c6629bfacc32f327ac27a2d",
+      "f2ed00e9245f3de3d0074a902d52cee6550ece20",
+      "8f676440596f9a75dae3a81da77c5b8840d70152",
+      "cb857e0c9f3c03db413a829dddea99f681682a85",
+      "96cf035898170b3a43294d3598d00742e0320302"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-292-alley-road-straight-imagegen.png",
+    "candidateSHA256": "a90cb2180541b53d874e086172dcf0ce8a6f9bafe57785d14e74d8891576df6e",
+    "gitBlob": "b4c588d4261992920b9ccb6b0a6bdb0d7a3888a7",
+    "derivativeFile": "game-assets/candidates/environments/psl03/production-masters/derived/TER-292-alley-road-straight-seamless-cpu.png",
+    "derivativeSHA256": "ad0b9d5d48de9dcfe4f4ebb97ba13ab4560e5c92c54d96b115c232b5945c2e2f",
+    "derivativeGitBlob": "c052d49e3f7aa0d312c52978f8bd65e2731857d2",
+    "provenance": "Native Codex ImageGen call exec-11abe22e-22ce-4207-90b4-8cf672f6450c; generated 2026-12-07; source PNG preserved byte-for-byte. Seamless derivative generated with scripts/game-assets/seamless-material.py --blend-px 64.",
+    "qa": "[1774, 887] RGB; derivative [1774, 887] RGB; source edge mean abs delta 4.6291/4.9295; derivative wrap-edge max 0/0.",
+    "auditNotes": "Existing road-0..7 are separate 96x96 pixel-aligned SVG material tiles registered to drawModularGround; no HD masters found. Candidate is road-surface material only; it does not define straight route geometry. Zone scale and continuity with turns/intersections pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }
