@@ -1822,6 +1822,27 @@
     "qa": "1536x1024 RGBA true alpha; alpha bounds threshold 8 [77,293,1464,738]; corners 0; one complete standalone roof; fit not tested.",
     "auditNotes": "No PSL-03 owned independent roof master found. Existing generic roof is painted inline by the legacy house() painter; PSL-02 HOM-01 belongs to another area and is style reference only. This separately generated roof is intended for TER-296, but scale, roof-wall alignment, occlusion and readability remain pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 298,
+    "assetId": "TER-298",
+    "name": "Pagar rumah generik",
+    "location": "PSL-03 Gang Pasirluyu / generic resident yard fence panel",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/HOM-15-bamboo-yard-fence-segment.png",
+      "public/game/assets/terrain/field/fence-east.svg",
+      "public/game/assets/terrain/field/fence-west.svg"
+    ],
+    "referenceSHA256": "22006682bbea70c09ce42d08c244ec48174dd47baf042fc40667b0caa8a567da",
+    "referenceGitBlob": "1de5ca7d5e9a16b3554340e039c115a4d727619e",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-298-generic-residence-bamboo-fence-panel-imagegen.png",
+    "candidateSHA256": "a3a0722c9a28cb63a95da73afa2aa07ea0c753709a2314feac05b4ff66ec95d4",
+    "gitBlob": "85ca9f0a2e14e9c95836c056e7a040d8a9053afe",
+    "provenance": "Native Codex ImageGen call exec-e3049508-0508-4832-8115-4d47e5a4230f; generated 2026-12-07; original RGBA PNG retained. Existing HOM-15 supplied as style reference only.",
+    "qa": "1536x1024 RGBA; alpha bounds threshold 8 [145,64,1393,979]; one straight panel; one corner alpha pixel is 1/255 and is visually transparent; scale/layout not tested.",
+    "auditNotes": "No PSL-03 resident-yard panel master found. Existing PSL-02 HOM-15 is personal Yanzen-yard owned and is not shared; terrain fence SVGs are not residential HD masters. Candidate is one standalone panel only. Yard footprint, gate opening, scale and collision remain unverified.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

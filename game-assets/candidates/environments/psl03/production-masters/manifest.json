@@ -806,6 +806,106 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-298",
+      "workOrderNumber": 298,
+      "ownerId": "psl03-generic-residence-01",
+      "objectId": "psl03-generic-residence-01-fence-panel-01",
+      "name": "Pagar rumah generik ? satu panel lurus",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-298-generic-residence-bamboo-fence-panel-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single honey-brown woven-bamboo infill panel with two dark timber posts and bamboo rails",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        145,
+        64,
+        1393,
+        979
+      ],
+      "sourceSHA256": "a3a0722c9a28cb63a95da73afa2aa07ea0c753709a2314feac05b4ff66ec95d4",
+      "gitBlob": "85ca9f0a2e14e9c95836c056e7a040d8a9053afe",
+      "provenance": "Native Codex ImageGen call exec-e3049508-0508-4832-8115-4d47e5a4230f; generated 2026-12-07; original RGBA PNG retained. PSL-02 HOM-15 fence and PSL-03 TER-296 facade were style references only; no source pixels reused.",
+      "generationPrompt": "One original straight low woven-bamboo boundary fence panel for the generic non-NPC PSL-03 residence: exactly one panel, two dark teak posts, one honey-brown woven bamboo infill with tidy bindings, premium cozy chibi farming RPG painterly 3D finish; 25-degree elevated orthographic three-quarter view; true transparent background. No gate, corner, second panel, people, house, crops, ground, shadow, text, or scene.",
+      "consumer": "PSL-03 generic resident-house fence-panel candidate; standalone, not integrated.",
+      "buildingBlueprint": {
+        "buildingId": "psl03-generic-residence-01",
+        "component": "one straight fence panel",
+        "purpose": "Single independent boundary panel for a generic resident yard; not a personal or NPC-specific asset.",
+        "locationReference": "PSL-03 Gang Pasirluyu generic resident-house category; no exact yard layout or panel placement is authored in current runtime.",
+        "styleMaterials": [
+          "woven honey-brown bamboo",
+          "dark teak posts",
+          "natural fiber bindings"
+        ],
+        "tileGridWorldPx": 20,
+        "candidateFootprintReferenceTiles": [
+          2,
+          1
+        ],
+        "candidateDisplayReferenceWorldPx": [
+          40,
+          24
+        ],
+        "scale": "Reference target only, estimated from two post bays on the 20px legacy grid; not measured or runtime validated.",
+        "perspective": "Three-quarter orthographic, intended for 25-degree elevated camera; fit pending.",
+        "anchor": "Bottom center between post bases; normalized anchor to be calibrated from alpha bounds.",
+        "connection": "Straight segment ends at two posts; no corner or gate included. Item 299 is a separate asset candidate.",
+        "routeCollisionHotspots": "No collision, gate connection, or walkability data authored; requires integration testing.",
+        "zDepth": "Fence depth behavior and player occlusion not verified.",
+        "fallback": "No new runtime use; preserve current scene assets and renderer.",
+        "blueprintSource": "Work-order object function plus 20px legacy scene grid; exact yard topology is unspecified."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 generic resident yard; exact segment position pending",
+        "displaySizeWorldPx": null,
+        "depth": "BOUNDARY_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "No current yard blueprint fixes fence span, gate opening, collision, connection or in-game scale."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-15-bamboo-yard-fence-segment.png",
+          "sourceSHA256": "22006682bbea70c09ce42d08c244ec48174dd47baf042fc40667b0caa8a567da",
+          "gitBlob": "1de5ca7d5e9a16b3554340e039c115a4d727619e",
+          "status": "Owned by yanzen-home-yard-fence; personal yard asset, style reference only, not reused."
+        },
+        {
+          "file": "public/game/assets/terrain/field/fence-east.svg",
+          "status": "Field/terrain fence, not PSL-03 resident yard master."
+        },
+        {
+          "file": "public/game/assets/terrain/field/fence-west.svg",
+          "status": "Field/terrain fence, not PSL-03 resident yard master."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          145,
+          64,
+          1393,
+          979
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "singlePanel": "PASS by visual inspection",
+        "noGateOrScene": "PASS by visual inspection",
+        "runtimeScale": "NOT_RUN",
+        "collisionAndLayout": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
