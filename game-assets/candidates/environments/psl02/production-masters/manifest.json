@@ -11507,6 +11507,65 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-227",
+                     "workOrderNumber": 227,
+                     "ownerId": "yanzen-home-interior-entry-mat",
+                     "name": "Keset interior rumah Yanzen",
+                     "sourceFile": "masters/INT-227-home-entry-mat-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-flat-indoor-pandan-mat-tan-olive-indigo-gold-center-motif",
+                     "canvasSize": [
+                       1536,
+                       1024
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       432,
+                       347,
+                       1102,
+                       679
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "69445a1067c0ba955b79001508bb7991a5cfd545cebd07cb75a461687a6940b7",
+                     "gitBlob": "469aa55f081a08012e14cb7d10e38c2662073555",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v8/home-entry-mat.png",
+                     "existingRuntimeSHA256": "4908a3c54519e506c46d7abff4e1c28b0e64d633e64dc9567e789e736887ff48",
+                     "provenance": "Native Codex ImageGen call exec-694e2faf-495c-4f33-8c80-3484292484d4; generated 2026-12-06; no independent HD interior-entry-mat master found; home mat master used only as material reference",
+                     "styleReference": "public/game/assets/locations/yanzen/v2/home-mat.png",
+                     "generationPrompt": "Create one standalone HD candidate master for YZ Farm Life work-order item 227, a small indoor entrance mat for the Yanzen home. Use the existing home mat only as material reference. One low thin compact rectangular pandan-fiber mat, fixed 25-degree orthographic view from above, warm natural tan and muted olive weave, narrow dark teak-brown edge, tiny understated indigo-gold woven center motif, cozy hand-painted 2.5D rural Sundanese game prop art. Transparent background, centered with padding, one mat only; no shoes, door, threshold, floor, person, text, watermark, scene, or extra object.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home interior entry at existing homeDoormat anchor",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Current runtime is 34x11 and separate exterior doormat uses another owner; fit and visual relation pending review."
+                     },
+                     "consumer": "Yanzen home interior entry mat HD candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         432,
+                         347,
+                         1102,
+                         679
+                       ],
+                       "boundaryCheck": "PASS: complete mat silhouette clears canvas edges",
+                       "visualReview": "PASS: one thin natural-fiber mat with restrained center motif on neutral green",
+                       "atomicity": "PASS: no door, shoes or scene",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

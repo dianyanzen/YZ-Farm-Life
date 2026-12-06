@@ -383,6 +383,26 @@
       "provenance": "Existing YFL project HD potted-plant artwork in public v3 directory; no regeneration or derivation performed. Runtime alias homePlant points to v8/home-potted-plant.png.",
       "qa": "Both PNG files decode as RGBA; high-resolution source master 1312x1199; current runtime alias 30x31; visual review confirms same owner/category (potted interior plant), while exact source-to-runtime derivation is not established.",
       "auditNotes": "An independent HD potted plant already exists, so no duplicate candidate was generated. Preserve both existing source and runtime. Do not assert that the runtime sprite is a verified resize of the HD master; owner-specific link/variant and scale require reconciliation before future integration."
+    },
+    {
+      "workOrderNumber": 227,
+      "assetId": "INT-227",
+      "name": "Keset interior rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v8/home-entry-mat.png",
+      "existingRuntimeSHA256": "4908a3c54519e506c46d7abff4e1c28b0e64d633e64dc9567e789e736887ff48",
+      "existingRuntimeCanvasSize": [
+        34,
+        11
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-227-home-entry-mat-imagegen.png",
+      "candidateSHA256": "69445a1067c0ba955b79001508bb7991a5cfd545cebd07cb75a461687a6940b7",
+      "provenance": "Native Codex ImageGen call exec-694e2faf-495c-4f33-8c80-3484292484d4; generated 2026-12-06; no interior-owner HD mat found",
+      "qa": "1536x1024 RGBA; alpha-32 bounds [432,347,1102,679]; one flat interior mat on neutral background.",
+      "auditNotes": "Existing 34x11 runtime is retained. HOM-12 doormat belongs to a separate exterior asset owner and was not reused. Candidate awaits fit and owner visual approval."
     }
   ]
 }
