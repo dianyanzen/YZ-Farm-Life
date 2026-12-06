@@ -5456,6 +5456,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-14",
+                       "ownerId":  "yanzen-decor-bamboo-stack",
+                       "name":  "Tumpukan bambu",
+                       "sourceFile":  "masters/DEC-14-tied-bamboo-pole-stack.png",
+                       "runtimeFile":  null,
+                       "variant":  "six-parallel-bamboo-poles-bound-with-natural-fiber-rope",
+                       "canvasSize":  [
+                                          1774,
+                                          887
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             63,
+                                                             108,
+                                                             1697,
+                                                             783
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "5f98de6d0435630f0f6ca17b97e712ffa279cf33b920e7e549b1b0a6598dc03b",
+                       "gitBlob":  "4a9f3e7513973a34f27f664e81b944ca6c2afeb8",
+                       "provenance":  "Native Codex ImageGen call exec-504f1994-4ac0-49aa-af9d-93f5626e0806; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/FRM-15-bamboo-fence-post.png",
+                       "generationPrompt":  "Six harvested bamboo poles stacked parallel in a bundle, natural fiber ties at two points, visible green-brown segments and open cut ends, isolated transparent cutout, warm painterly YFL 2.5D style.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Shed/workyard storage; orientation and collision footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 tied bamboo stack HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 63,
+                                                                 108,
+                                                                 1697,
+                                                                 783
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one tied six-pole bamboo bundle with cut ends visible",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
