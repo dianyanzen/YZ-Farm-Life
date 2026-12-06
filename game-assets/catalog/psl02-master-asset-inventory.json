@@ -2422,11 +2422,34 @@
       "category": "Yanzen home",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-10-bamboo-porch-bench.png"
+      ],
+      "sourceSHA256": "3d0f11b8ef1463ad78e82df04e070bdf2d54bb98608b7198455d7918060d9b07",
+      "provenance": "Native Codex ImageGen call exec-f0765169-e4c0-4555-bec1-ac44da9f611f; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          299,
+          171,
+          1177,
+          911
+        ],
+        "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+        "visualReview": "PASS as one bamboo-and-teak bench",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "HOM-11",
