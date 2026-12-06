@@ -5028,11 +5028,17 @@
       "category": "Ambient wildlife",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/ANI-10-garden-snail.png"
+      ],
+      "sourceSHA256": "bc98976a12d095a4a08d6295720de73dfde395ad4a385b4ed34da84d7d670a3b",
+      "provenance": "Native Codex ImageGen call exec-265c71b7-582a-4295-a217-cef30601d6e6; edited from exec-8c321db3-9b4e-448c-b810-94e5a04bcc36; generated 2026-12-06",
+      "auditNotes": "Existing standalone 1536x1024 RGBA snail master verified against manifest SHA-256 and Git blob; alpha boundary and one-snail visual review pass. Diffuse grass-color halo/composite may constrain placement. Habitat, world scale, runtime, and owner visual approval remain pending."
     },
     {
       "id": "FX-01",
