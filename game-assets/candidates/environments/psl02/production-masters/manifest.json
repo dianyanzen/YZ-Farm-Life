@@ -12043,6 +12043,65 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-245",
+                     "workOrderNumber": 245,
+                     "ownerId": "yanzen-shed-water-barrel",
+                     "name": "Tong air interior gudang Yanzen",
+                     "sourceFile": "masters/INT-245-shed-water-barrel-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-open-stave-barrel-blue-water-dark-teak-hoops",
+                     "canvasSize": [
+                       1312,
+                       1199
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       240,
+                       114,
+                       1054,
+                       1095
+                     ],
+                     "alphaRange": [
+                       0,
+                       255
+                     ],
+                     "sourceSHA256": "424ef216a2e419f90291208e390cd874a036673ffb176b1fdc3e5254d638bd3d",
+                     "gitBlob": "bc606e92b072ecd1c842611382b241b1e2fba0cb",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-water-barrel.png",
+                     "existingRuntimeSHA256": "a934b061340e9650e6f30ce935328f1326e2209a83ea85e58a141bc32e2d2ab5",
+                     "provenance": "Native Codex ImageGen call exec-da3a056d-bda9-4770-b156-ef36bcd2465a; generated 2026-12-07; existing small shed barrel icon used as silhouette cue; no independent HD barrel master found",
+                     "styleReference": "public/game/assets/locations/yanzen/v7/shed-water-barrel.png",
+                     "generationPrompt": "Create one standalone HD candidate for YZ Farm Life item 245, water barrel inside Yanzen tool shed. Use existing tiny cylindrical silhouette as form cue. One stout medium-height wooden stave barrel with dark teak hoops and clean open circular top showing calm blue water just below rim, fixed 25-degree orthographic three-quarter view, warm hand-painted 2.5D rural Sundanese farming game art. Transparent background. One water barrel only; no faucet, pipes, bucket, pottery jar, tools, scene, text or watermark.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen shed at existing shedBucket anchor; runtime filename indicates barrel while code key says bucket",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Existing runtime footprint 20x26; owner naming, scale, and relation to other water fixtures require review."
+                     },
+                     "consumer": "Yanzen shed water barrel HD candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         255
+                       ],
+                       "alphaBoundsThreshold32": [
+                         240,
+                         114,
+                         1054,
+                         1095
+                       ],
+                       "boundaryCheck": "PASS: full barrel silhouette clears canvas edges",
+                       "visualReview": "PASS: single wooden stave barrel with visible water over neutral green",
+                       "atomicity": "PASS: one barrel only, no connected pipe or faucet",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

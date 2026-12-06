@@ -758,6 +758,26 @@
       "provenance": "Native Codex ImageGen call exec-5b3a2cf4-c0db-4934-8943-4ad4e5522f04; generated 2026-12-06; SHD-10 style only",
       "qa": "1536x1024 RGBA; alpha-32 bounds [193,45,1321,984]; one produce crate with tomatoes and leafy greens, visually reviewed on neutral background.",
       "auditNotes": "Existing 24x23 harvest crate remains unchanged. SHD-10 is an empty storage crate with a different owner and was not reused. Candidate awaits scale and owner review."
+    },
+    {
+      "workOrderNumber": 245,
+      "assetId": "INT-245",
+      "name": "Tong air interior gudang Yanzen",
+      "location": "PSL-02 / Yanzen shed interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/shed-water-barrel.png",
+      "existingRuntimeSHA256": "a934b061340e9650e6f30ce935328f1326e2209a83ea85e58a141bc32e2d2ab5",
+      "existingRuntimeCanvasSize": [
+        20,
+        26
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-245-shed-water-barrel-imagegen.png",
+      "candidateSHA256": "424ef216a2e419f90291208e390cd874a036673ffb176b1fdc3e5254d638bd3d",
+      "provenance": "Native Codex ImageGen call exec-da3a056d-bda9-4770-b156-ef36bcd2465a; generated 2026-12-07; no separate HD water barrel master found",
+      "qa": "1312x1199 RGBA; alpha-32 bounds [240,114,1054,1095]; one open wooden water barrel reviewed on neutral background.",
+      "auditNotes": "Existing 20x26 icon remains unchanged. The pottery gentong is a different owner and was not reused. Existing alias is named shedBucket although filename is shed-water-barrel; reconcile semantics before runtime use."
     }
   ]
 }
