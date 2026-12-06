@@ -465,10 +465,34 @@
       "name": "Transisi rumput ke tanah",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-10-grass-to-earth-transition-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-10-grass-to-earth-transition-horizontal-seam-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/terrain-art.ts",
+        "src/lib/game/modular-outdoor.ts"
+      ],
+      "sourceSHA256": "92815e1ad185428933826868185833f77e268a7d96bb5175c6c1f7ce333890c9",
+      "candidateSHA256": "e4d6af2466d71878450cd9eeaef718279f4da4421df9ea7493097a48c40f715a",
+      "provenance": "Native Codex ImageGen exec-f20927c0-c2c6-4caa-95d8-ba6bd24d2612; deterministic horizontal edge blend only; vertical grass-to-earth transition preserved; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: grass above, exposed earth below, organic boundary",
+        "horizontalSeamMAE_RGB": 0.0,
+        "verticalEdge": "INTENTIONALLY_DIFFERENT: oriented transition edge",
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-11",

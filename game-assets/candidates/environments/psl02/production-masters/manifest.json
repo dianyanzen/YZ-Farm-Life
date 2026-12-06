@@ -6525,6 +6525,61 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TER-10",
+                       "ownerId": "psl02-transition-grass-to-earth",
+                       "name": "Transisi rumput ke tanah",
+                       "sourceFile": "masters/TER-10-grass-to-earth-transition-imagegen.png",
+                       "candidateFile": "derived/TER-10-grass-to-earth-transition-horizontal-seam-v1.png",
+                       "runtimeFile": null,
+                       "variant": "oriented-grass-top-earth-bottom-horizontal-seam-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "92815e1ad185428933826868185833f77e268a7d96bb5175c6c1f7ce333890c9",
+                       "sourceGitBlob": "38243ac6fda0b9f4b42da142ec5ad0df50ff3064",
+                       "candidateSHA256": "e4d6af2466d71878450cd9eeaef718279f4da4421df9ea7493097a48c40f715a",
+                       "candidateGitBlob": "7a738e237582a46c17c965ea83a748fe6e04d527",
+                       "gitBlob": "38243ac6fda0b9f4b42da142ec5ad0df50ff3064",
+                       "provenance": "Native Codex ImageGen call exec-f20927c0-c2c6-4caa-95d8-ba6bd24d2612; generated 2026-12-06. Deterministic 64px horizontal-only edge blend on separate derivative; vertical transition preserved, original unchanged.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TER-01-short-tropical-grass-imagegen.png; game-assets/candidates/environments/psl02/production-masters/masters/TER-05-packed-yard-earth-imagegen.png",
+                       "generationPrompt": "Square oriented transition material with short green tropical grass on top, warm compacted earth on bottom, one irregular organic midline boundary, painterly HD rendering, left/right joining edges seamless; no props, paths, shadows or text.",
+                       "consumer": "No dedicated grass-to-earth transition master found; existing grass and earth materials are separate. Candidate orientation is top-grass/bottom-earth, not registered in runtime.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 grass-to-yard/farm boundary; orientation and exact placement not verified",
+                           "surface": "oriented terrain transition tile",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "horizontal-only",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "horizontalEdgeMAE": [
+                               0
+                           ],
+                           "verticalEdges": "preserved as distinct transition sides; not a seamless-repeat axis",
+                           "visualReview": "PASS as isolated oriented transition candidate",
+                           "consumer": "NOT_FOUND",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
