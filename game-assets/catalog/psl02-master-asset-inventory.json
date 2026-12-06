@@ -2067,11 +2067,35 @@
       "category": "Water and irrigation",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_COVERED_CISTERN_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-20-covered-storage-cistern.png"
+      ],
+      "sourceSHA256": "506e0732d6b1eae5ce10d9014cefbc239d2c9294497921f8c394919767cfb8b5",
+      "provenance": "Native Codex ImageGen call exec-aee766a4-4c4e-4297-a529-1e4ba6ed75d7; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          317,
+          142,
+          1197,
+          887
+        ],
+        "visualReview": "PASS; covered low cistern distinguished from W13 open settling basin",
+        "waterQuality": "NOT_VALIDATED",
+        "hydraulicConnection": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "HOM-01",
