@@ -1,5 +1,6 @@
 import { yanzenSprite } from "./yanzen-sprite";
 import { cameraOrigin } from "./world-projection.mjs";
+import { farmRenderCells } from "./farm-projection.mjs";
 import { npcAtomicQaFrame } from "./atomic-npc-motion";
 import { farmEffectKey } from "./farm-effect-art";
 import type { WeightPose } from "./footwork";
@@ -180,16 +181,14 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
     return;
   }
   // Keep farm art and terrain separate from other real, connected neighborhoods.
-  const byTile = new Map(plots.map(crop => [crop.x + "," + crop.y, crop]));
   drawModularGround(ctx,state.location,art.outdoor ?? {});
   if(state.location==="field")drawIrrigationChannel(ctx,!!state.irrigationOpen,
     art.outdoor?.[state.irrigationOpen?"faucet-open":"faucet-closed"]);
   if(state.location==="field"){
-  for(let y=8;y<=13;y++)for(let x=3;x<=10;x++){
+  for(const {x,y,canonicalX,canonicalY,plot} of farmRenderCells(plots)){
     const px=x*T, py=y*T;
-    const plot=byTile.get(x+","+y);
     if(!plot)continue;
-    const keys=plotArtKeys(x,y,plot.watered,plot.stage);
+    const keys=plotArtKeys(canonicalX,canonicalY,plot.watered,plot.stage);
     const soil=art.outdoor?.[keys.soil];
     if (soil) ctx.drawImage(soil,px,py,T,T);
     else box(ctx,px,py,T,T,plot.watered?"#927256":"#b48b61");
