@@ -9184,6 +9184,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-08-05",
+                       "ownerId": "yanzen-bamboo-fishing-rod-tool-inventory-icon",
+                       "name": "Ikon inventaris alat pancing",
+                       "sourceFile": "masters/TLS-08-05-fishing-rod-inventory-icon-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-compact-bamboo-fishing-rod-inventory-icon-no-tackle",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           80,
+                           106,
+                           1205,
+                           1165
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "5836ab28bd19fe199073a5cceaf1e284398d577d4f37e9ff479cc5e55218e046",
+                       "gitBlob": "72aaf1290031bad13d2f025b4b12368a2e50e7a3",
+                       "provenance": "Native Codex ImageGen built-in call exec-a083860e-3f90-4faa-b774-91b37d15ee2b; generated 2026-12-06 with transparent background, referenced TLS-05 master. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TLS-05-bamboo-fishing-rod-imagegen.png",
+                       "generationPrompt": "Create one standalone inventory artwork master for the same traditional bamboo fishing rod shown in the reference. Preserve its long slim tapered bamboo profile, natural bamboo nodes, a few small line-guide rings and dark wrapped grip; do not add a line, reel, hook, float or bait. Warm hand-painted pixel-inspired cozy Sundanese farming RPG style. Compose the complete single rod diagonally as a compact clear silhouette that remains readable at small inventory-icon size, centered with generous transparent padding on a square canvas. No UI frame, tile, badge, text, extra objects, hands, character, water, fish, ground, cast shadow, glow, background, checkerboard, collage, or cropping. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inventory icon paired only with TLS-05; exact slot pixel size and runtime binding unverified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Visual center; UI slot anchor unverified",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone fishing rod inventory-icon master candidate only; line, float, hook and bait remain separate; not integrated into runtime UI.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1254,
+                               1254
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               80,
+                               106,
+                               1205,
+                               1165
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one complete bamboo fishing rod icon with guides only",
+                           "runtimeScale": "NOT_RUN",
+                           "uiSlotFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
