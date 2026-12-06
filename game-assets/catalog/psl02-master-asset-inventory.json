@@ -3419,10 +3419,15 @@
       "name": "Gembor",
       "category": "Tools",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TLS-02-gembor-watering-can-imagegen.png"
+      ],
+      "sourceSHA256": "511c1bdbc32e51042dc13f33da807968e750ebe4cd3808ddcb2a5e08df3f6fef",
+      "provenance": "Native Codex ImageGen call exec-279c6ec9-61b6-4fb7-87e0-c0ac59eb9d94"
     },
     {
       "id": "TLS-03",

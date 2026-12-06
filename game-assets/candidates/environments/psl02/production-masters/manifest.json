@@ -8594,6 +8594,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-02",
+                       "ownerId": "yanzen-gembor-watering-can-tool",
+                       "name": "Gembor penyiram tanaman",
+                       "sourceFile": "masters/TLS-02-gembor-watering-can-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-empty-galvanized-watering-can-with-bamboo-handle-and-sprinkler-rose",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           32,
+                           12,
+                           1434,
+                           1015
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "511c1bdbc32e51042dc13f33da807968e750ebe4cd3808ddcb2a5e08df3f6fef",
+                       "gitBlob": "a3834a9c074e5d43c596dcbc38b5af17110b13a6",
+                       "provenance": "Native Codex ImageGen built-in call exec-279c6ec9-61b6-4fb7-87e0-c0ac59eb9d94; generated 2026-12-06 with transparent background. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "docs/game-dev/YZ_VISUAL_IDENTITY_BIBLE.md",
+                       "generationPrompt": "One traditional Indonesian garden watering can (gembor), complete standalone: rounded galvanized steel reservoir with top fill opening and arched bamboo-wrapped handle, long narrow curved spout from lower side, small perforated sprinkler rose at spout tip, empty with no water pouring. Original high-resolution stylized cozy farming RPG artwork, hand-painted pixel-inspired detail and warm Sundanese rural aesthetic. Three-quarter 25-degree orthographic side angle so reservoir, handle, full spout, rose readable; transparent padding. Soft daylight, subtle metal reflections/wear, no glow or cast shadow. Genuine transparent background; no crops, hands, character, splash, second prop, soil, text/logo/watermark/frame/collage/checkerboard/colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 gembor master; world/held roles and exact scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Tool pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "HD standalone gembor candidate only; existing 32x32 legacy sprite remains unchanged. Inventory icon and held variant require separate audit; no runtime export made.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               32,
+                               12,
+                               1434,
+                               1015
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one empty watering can with spout and perforated rose",
+                           "runtimeScale": "NOT_RUN",
+                           "gripAlignment": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
