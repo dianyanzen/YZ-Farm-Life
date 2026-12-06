@@ -896,6 +896,24 @@
     "qa": "1024x1536 RGBA; alpha [0, 254]; alpha-32 bounds [362, 15, 667, 1522]; one full-length shovel reviewed.",
     "auditNotes": "SHD-06 includes a shovel as one component of a rack but is a separate owner and cannot replace the standalone stored shovel. LST-15 is a short compost spade and distinct owner. Candidate placement pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 252,
+    "assetId": "INT-252",
+    "name": "Garu",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/SHD-06-bamboo-shed-tool-rack.png",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-252-shed-rake-imagegen.png",
+    "candidateSHA256": "1abac390dd0dc462a6aba49daf3fe912e374d064a7569d4a627e828a85696857",
+    "gitBlob": "e4640441eda4898c081b42df93a46f8eeab7d0b0",
+    "provenance": "Native Codex ImageGen call exec-5f15ffe0-0742-4191-bc6b-259e1872d6d3; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1199x1312 RGBA; alpha [0, 255]; alpha-32 bounds [310, 16, 841, 1302]; one full-length seven-tine rake visually reviewed.",
+    "auditNotes": "No standalone stored-rake master or runtime file found. SHD-06 rack includes a small rake but is not a standalone owner, so was not reused. Placement/scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

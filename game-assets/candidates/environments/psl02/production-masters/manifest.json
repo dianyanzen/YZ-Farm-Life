@@ -12445,6 +12445,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "INT-252",
+                       "workOrderNumber": 252,
+                       "ownerId": "yanzen-shed-stored-rake",
+                       "name": "Garu gudang Yanzen",
+                       "sourceFile": "masters/INT-252-shed-rake-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "full-length-bamboo-shaft-seven-tine-rake",
+                       "canvasSize": [
+                           1199,
+                           1312
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           310,
+                           16,
+                           841,
+                           1302
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "1abac390dd0dc462a6aba49daf3fe912e374d064a7569d4a627e828a85696857",
+                       "gitBlob": "e4640441eda4898c081b42df93a46f8eeab7d0b0",
+                       "provenance": "Native Codex ImageGen call exec-5f15ffe0-0742-4191-bc6b-259e1872d6d3; generated 2026-12-07; byte-for-byte copy; no post-processing.",
+                       "generationPrompt": "One full-length long-handled traditional garden rake for Yanzen shed: dark teak/bamboo shaft and a broad wooden head with seven separated iron tines, 25-degree 3/4 orthographic, cozy painterly 2.5D, transparent, one independent object.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Yanzen shed interior tool storage near SHD-06 tool rack",
+                           "scale": "NOT_PROPOSED",
+                           "runtimeScale": "NOT_VALIDATED",
+                           "reason": "SHD-06 shows a rake only as one of its rack contents; no standalone runtime anchor exists. Hanging/leaning pose, scale, and depth require validation."
+                       },
+                       "consumer": "Yanzen shed standalone stored rake HD candidate; SHD-06 mixed rack is separate owner/asset; not integrated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               310,
+                               16,
+                               841,
+                               1302
+                           ],
+                           "boundaryCheck": "PASS: full handle and rake head contained with transparent margin",
+                           "visualReview": "PASS: one seven-tine rake with distinct shaft and head",
+                           "atomicity": "PASS: one independent tool master",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
