@@ -2443,6 +2443,27 @@
     "qa": "Existing isolated candidate and manifest hash verified; PSL-04 species/scale, tile fit, crossing clearance and owner approval remain pending.",
     "auditNotes": "existing bamboo-clump candidate; shoreline footprint and bank clearance pending No runtime integration or deployment.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 329,
+    "assetId": "VEG-10",
+    "name": "Pohon peneduh bantaran",
+    "location": "PSL-04 Bantaran Sungai; exact decorative positions pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/VEG-10-village-shade-tree.png",
+        "src/lib/game/pasirluyu-areas.ts",
+        "docs/game-dev/world-geography/WORLD_ATLAS_V3_2_HYDROLOGY_REVIEW.md"
+    ],
+    "referenceSHA256": "b7abc9bce5878fcc8812c07e15374be53cd1392367bb0b8500c7b0bc8e61c831",
+    "referenceGitBlob": "01dcd09218903d2175b35fc7d88ff8a12189ac21",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-10-village-shade-tree.png",
+    "candidateSHA256": "b7abc9bce5878fcc8812c07e15374be53cd1392367bb0b8500c7b0bc8e61c831",
+    "gitBlob": "01dcd09218903d2175b35fc7d88ff8a12189ac21",
+    "provenance": "Existing ImageGen VEG-10 master from PSL-02; no new image generated.",
+    "qa": "Existing isolated candidate and manifest hash verified; PSL-04 species/scale, tile fit, crossing clearance and owner approval remain pending.",
+    "auditNotes": "existing shade-tree candidate; shoreline footprint, scale and portal clearance pending No runtime integration or deployment.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
