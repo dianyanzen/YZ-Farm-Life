@@ -13379,6 +13379,58 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-365",
+                       "workOrderNumber": 365,
+                       "ownerId": "inggit-warung-tea-glass",
+                       "name": "Gelas teh sebagian",
+                       "sourceFile": "masters/PSL02-WO-365-tea-partial-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "same WRG-13 tumbler and sweet tea, approximately half the amber tea remaining",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "c3d0e9106952c3a9843b4c148c4efc9f87613902fd2c1acbd06d3e76d5962baa",
+                       "gitBlob": "b56282f1dd05c332fe0b478fcd8ca05b0c4f3fa9",
+                       "provenance": "Native Codex ImageGen edit call exec-8bde4666-06e4-453d-b58c-3fcf5db9fe2a; generated 2026-12-07 from WRG-13 full tea master; PNG copied byte-for-byte.",
+                       "generationPrompt": "Change only the tea level in this exact WRG-13 glass to show about half the amber sweet tea remaining; preserve glass, camera, perspective, lighting, scale and tea identity. One glass on true transparent RGBA.",
+                       "consumer": "Partial tea state candidate paired with WRG-13 full tea and future PSL02-WO-366 empty glass; no runtime integration.",
+                       "pairedStateCandidates": [
+                           "WRG-13",
+                           "PSL02-WO-366"
+                       ],
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Inggit warung tea serving states",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No code currently transitions the tea glass across serving states."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold32Px": [
+                               287,
+                               139,
+                               1012,
+                               1054
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "sameGlassScale": "PASS; threshold-32 bounds within 2 px of WRG-13",
+                           "partialDrink": "PASS by visual inspection; approximately half remains",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
