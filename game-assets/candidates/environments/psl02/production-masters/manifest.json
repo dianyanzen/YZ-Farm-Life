@@ -5736,6 +5736,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "ANI-06",
+                       "ownerId":  "yanzen-fauna-kampung-cat",
+                       "name":  "Kucing kampung",
+                       "sourceFile":  "masters/ANI-06-kampung-cat.png",
+                       "runtimeFile":  null,
+                       "variant":  "sitting-ginger-and-white-domestic-shorthair-with-curled-tail",
+                       "canvasSize":  [
+                                          1217,
+                                          1292
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             253,
+                                                             9,
+                                                             961,
+                                                             1243
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "2949366c9d8f4fef7b4e782330cf88ee7b68d9b32811621413ef0e56566006e7",
+                       "gitBlob":  "fde42452df2e0235629609e6671268b1abf088ff",
+                       "provenance":  "Native Codex ImageGen call exec-dcd1cd45-9730-4ec8-babd-2f39305916a5; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/ANI-05-sooty-headed-bulbul.png",
+                       "generationPrompt":  "One adult ginger-and-white Indonesian kampung cat in a relaxed sitting pose, upright ears, amber eyes, tail curled by paws, no collar, isolated transparent RGBA cutout, painterly cozy 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Village home yard ambient animal; behavior, placement and scale pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 kampung cat HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 253,
+                                                                 9,
+                                                                 961,
+                                                                 1243
+                                                             ],
+                                  "boundaryCheck":  "PASS: alpha \u003e32 cat silhouette clears canvas edges; 9 px ear margin",
+                                  "visualReview":  "PASS as one ginger-white sitting cat with curled tail, all paws visible",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
