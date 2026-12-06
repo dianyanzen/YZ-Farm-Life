@@ -2707,6 +2707,21 @@
     "qa": "RGBA 1536x1024; corners alpha [0, 0, 0, 0]; single continuous loose line coil visually verified, separate from rod, hook, float and bait.",
     "auditNotes": "No separate fishing-line master found; rod master omits line. Fishing rendering and rod-guide attachment remain pending; no runtime integration.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 343,
+    "assetId": "PSL02-WO-343",
+    "name": "Kemasan benih timun",
+    "location": "Global inventory / Ayu market product candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-343-cucumber-seed-packet-imagegen.png",
+    "candidateSHA256": "f3e5357969778e685105d102ce9ae838a5b43c79e5d7ad44ba0f54635e2834ae",
+    "gitBlob": "0933ddcacecd5017c888d056d8fa2307c5cbcfd1",
+    "manifestFile": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-1988834b-e4bd-4696-856d-e91724259868; source PNG preserved byte-for-byte.",
+    "qa": "RGBA 1312x1199; corner alpha [0, 0, 0, 0]; one seed packet, no text or price.",
+    "auditNotes": "FRM-01 is a loose cucumber seed/planting asset, not a retail packet. Current seed-pack size=5 and price=40 remain unchanged.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }
