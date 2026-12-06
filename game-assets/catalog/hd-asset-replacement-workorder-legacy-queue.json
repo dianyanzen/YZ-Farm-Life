@@ -1571,5 +1571,24 @@
     "auditNotes": "No PSL-01 market-warung door master was found. PSL-02 doors have different owners. ImageGen includes a visible door frame; it remains in candidate and door-opening fit is explicitly pending review.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 288,
+    "assetId": "MKT-288",
+    "name": "Meja pelayanan warung pasar",
+    "location": "PSL-01 Pasar Warga / market warung service opening",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-268-feed-kiosk-service-counter-imagegen.png",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-288-market-warung-service-counter-imagegen.png",
+    "candidateSHA256": "20c6c4997c86c5fd759e9694cd5d5872c595980faaead17d9f281cfb08826de3",
+    "gitBlob": "c7e7e9bd2732c26ed659bc3b12ed9d8dca4b5738",
+    "provenance": "Native Codex ImageGen call exec-97474b2e-9b14-4f8c-a7b7-576308d5b540; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [67, 63, 1469, 984]; one empty warung service counter reviewed.",
+    "auditNotes": "MKT-268 is the feed kiosk counter; WRG service counters belong to Inggit warung. This asset belongs to the distinct PSL-01 market warung. No merchandise included. Fit and gameplay pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

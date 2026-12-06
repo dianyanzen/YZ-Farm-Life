@@ -1570,6 +1570,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-288",
+      "workOrderNumber": 288,
+      "ownerId": "psl01-market-warung-service-counter",
+      "name": "Meja pelayanan warung pasar",
+      "sourceFile": "masters/MKT-288-market-warung-service-counter-imagegen.png",
+      "runtimeFile": null,
+      "variant": "teak-counter-with-woven-bamboo-sundanese-front-apron",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        67,
+        63,
+        1469,
+        984
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "20c6c4997c86c5fd759e9694cd5d5872c595980faaead17d9f281cfb08826de3",
+      "gitBlob": "c7e7e9bd2732c26ed659bc3b12ed9d8dca4b5738",
+      "provenance": "Native Codex ImageGen call exec-97474b2e-9b14-4f8c-a7b7-576308d5b540; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One market warung service counter only: sturdy dark teak base, broad clean plank counter, woven bamboo front apron with Sundanese geometric detail, open lower foot rail; no stock, register, sign, awning, facade, wall, person, or ground; 25-degree view, painterly 2.5D YFL, transparent RGBA.",
+      "consumer": "PSL-01 market warung service counter candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 market warung service opening",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Counter height, overlap with door/facade openings, vendor interaction, and footprint require review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          67,
+          63,
+          1469,
+          984
+        ],
+        "boundaryCheck": "PASS: complete counter and legs within canvas with transparent exterior",
+        "visualReview": "PASS: one empty service counter with a plain top and woven front; no products or sign",
+        "atomicity": "PASS: one counter component",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
