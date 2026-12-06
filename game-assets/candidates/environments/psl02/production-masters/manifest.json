@@ -3888,6 +3888,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-04",
+                       "ownerId":  "yanzen-vegetation-guava",
+                       "name":  "Pohon jambu",
+                       "sourceFile":  "masters/VEG-04-guava-tree.png",
+                       "runtimeFile":  null,
+                       "variant":  "mature-guava-tree-with-fruit-and-blossoms",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             27,
+                                                             11,
+                                                             1286,
+                                                             1186
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "91ff419449484e820f35c964fc0eb9503b8c91ca86863869b2ac1350ae8ea7b5",
+                       "gitBlob":  "fa715b77ef481fac8330baec10ae76485556e9a0",
+                       "provenance":  "Native Codex ImageGen call exec-bcae0602-061b-471e-b838-e170fa845dec; generated 2026-12-06",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "One mature Indonesian guava tree with several ripe guavas, complete trunk, canopy and roots, isolated transparent RGBA cutout, premium warm tropical Sundanese storybook 2.5D hand-painted game art, 25-degree orthographic three-quarter view, no ground or unrelated objects.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu tropical garden; spacing and tile footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 guava HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 27,
+                                                                 11,
+                                                                 1286,
+                                                                 1186
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one mature guava tree with fruit and blossoms",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
