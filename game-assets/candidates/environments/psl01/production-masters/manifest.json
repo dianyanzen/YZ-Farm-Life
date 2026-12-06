@@ -392,6 +392,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-268",
+      "workOrderNumber": 268,
+      "ownerId": "psl01-feed-kiosk-service-counter",
+      "name": "Meja pelayanan kios pakan",
+      "sourceFile": "masters/MKT-268-feed-kiosk-service-counter-imagegen.png",
+      "runtimeFile": null,
+      "variant": "waist-high-teak-counter-with-bamboo-front-and-empty-serving-top",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        28,
+        60,
+        1503,
+        977
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "a3301215f60d2901d1a86eae32a2b33060f77b4c85d0e15c44dcc353d338a912",
+      "gitBlob": "4451c6ca38a04bedb3a4dfce693869259d4a25ff",
+      "provenance": "Native Codex ImageGen call exec-0faad22b-989e-43b6-bf23-0c2d005fc749; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One standalone waist-high feed kiosk service counter, broad empty teak top, woven bamboo front, sturdy side frame and toe rail, matching MKT-267. No kiosk walls, canopy, sign, feed sacks, animals, people, or props; 25-degree three-quarter; painterly 2.5D; isolated transparent background.",
+      "consumer": "PSL-01 animal-feed kiosk service counter only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 feed kiosk body MKT-267 front opening",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Counter/body fit, transaction side, service-height, and gameplay access remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          28,
+          60,
+          1503,
+          977
+        ],
+        "boundaryCheck": "PASS: all countertop and base edges contained",
+        "visualReview": "PASS: one empty bamboo-front service counter; no stock/signs",
+        "atomicity": "PASS: one independent counter component",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

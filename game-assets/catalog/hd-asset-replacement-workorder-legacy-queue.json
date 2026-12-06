@@ -1198,6 +1198,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [215, 32, 1317, 999]; open-top bamboo booth body reviewed.",
     "auditNotes": "No market feed kiosk master found. Item is kept separate from items 268-270 (counter, sign, cover) as workorder specifies. Assembly/scale not validated.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 268,
+    "assetId": "MKT-268",
+    "name": "Meja pelayanan kios pakan",
+    "location": "PSL-01 Pasar Warga / kios pakan ternak",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/WRG-04-warung-service-counter-imagegen.png",
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-267-feed-kiosk-body-imagegen.png"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-268-feed-kiosk-service-counter-imagegen.png",
+    "candidateSHA256": "a3301215f60d2901d1a86eae32a2b33060f77b4c85d0e15c44dcc353d338a912",
+    "gitBlob": "4451c6ca38a04bedb3a4dfce693869259d4a25ff",
+    "provenance": "Native Codex ImageGen call exec-0faad22b-989e-43b6-bf23-0c2d005fc749; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [28, 60, 1503, 977]; one clear-top service counter reviewed.",
+    "auditNotes": "WRG-04 is another owner; no cross-owner reuse. Feed kiosk counter must remain a separate component from body, sign, canopy, and inventory. Fit and gameplay pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
