@@ -3944,6 +3944,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-05",
+                       "ownerId":  "yanzen-vegetation-coconut",
+                       "name":  "Pohon kelapa",
+                       "sourceFile":  "masters/VEG-05-coconut-palm.png",
+                       "runtimeFile":  null,
+                       "variant":  "mature-curved-coconut-palm-with-fruit-cluster",
+                       "canvasSize":  [
+                                          1086,
+                                          1448
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             120,
+                                                             133,
+                                                             972,
+                                                             1302
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "cc69fda0bce5b647a7b6ee37ca59e455d61e2fd1f31036b26a7330f256390299",
+                       "gitBlob":  "62185ac8992a9eaa6265bd9c8da9782409fb13b1",
+                       "provenance":  "Native Codex ImageGen call exec-d86c11d7-4265-47a0-bf75-a115f2210043; generated 2026-12-06; framing edit from call exec-61248e23-1bfe-491c-862d-07f19153805a",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "Single mature Indonesian coconut palm with curved textured trunk, layered fronds and green coconut cluster, complete isolated object with generous transparent padding, premium warm tropical Sundanese 2.5D painterly game art, 25-degree orthographic three-quarter view.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu tropical garden; canopy clearance and tile footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 coconut palm HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 120,
+                                                                 133,
+                                                                 972,
+                                                                 1302
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one complete coconut palm with fruit cluster and clean margins",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
