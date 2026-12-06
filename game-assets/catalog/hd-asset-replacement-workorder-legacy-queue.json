@@ -3984,6 +3984,29 @@
       "qa": "Existing manifest owner, source SHA-256, and Git blob verified.",
       "auditNotes": "Work-order instance matches prior owner candidate FRM-14 (Pagar bambu sudut); no cross-owner reuse.",
       "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+  },
+    {
+      "workOrderNumber": 411,
+      "assetId": "PSL02-WO-411",
+      "name": "Tiang kandang ayam",
+      "location": "PSL-02 chicken-coop frame",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "existingAssetsReviewed": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/LST-01-bamboo-chicken-coop-imagegen.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-411-chicken-coop-post-imagegen.png",
+      "candidateSHA256": "61c4119b4bb6fb185f485b9d7bc87cab3004f1d71c5dd3f5145c2270e5abaf91",
+      "gitBlob": "fd8fd8923f62a3e788751894662af79d4ba7b308",
+      "canvasSize": [
+          1024,
+          1536
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen call exec-b6c2fe37-cf44-4be5-9bb1-dc703403998c; generated 2026-12-07 using LST-01 coop only as material reference; copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold8 bounds [400, 70, 623, 1481]; corners zero; one coop post visually reviewed.",
+      "auditNotes": "Existing FRM-15 post is for garden fence and a different owner; not shared. Coop shell was used only as material reference.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

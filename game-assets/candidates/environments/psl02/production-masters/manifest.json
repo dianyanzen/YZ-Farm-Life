@@ -13919,6 +13919,54 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-411",
+                       "workOrderNumber": 411,
+                       "ownerId": "psl02-chicken-coop-post",
+                       "name": "Tiang kandang ayam",
+                       "sourceFile": "masters/PSL02-WO-411-chicken-coop-post-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single vertical golden-brown split-bamboo coop support post with rounded cap, two natural-fiber lashings, no attached panels",
+                       "canvasSize": [
+                           1024,
+                           1536
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "61c4119b4bb6fb185f485b9d7bc87cab3004f1d71c5dd3f5145c2270e5abaf91",
+                       "gitBlob": "fd8fd8923f62a3e788751894662af79d4ba7b308",
+                       "provenance": "Native Codex ImageGen call exec-b6c2fe37-cf44-4be5-9bb1-dc703403998c; generated 2026-12-07 using LST-01 coop only as material reference; copied byte-for-byte.",
+                       "generationPrompt": "One independent vertical bamboo post belonging to the PSL-02 chicken-coop owner. Sturdy split-bamboo support with rounded cap and two fiber lashings; fixed 25-degree orthographic three-quarter camera, warm hand-painted 3D chibi art. No coop wall, fence, roof, chicken, ground, or extra posts; true transparent RGBA. Distinct from garden fence-post owner.",
+                       "consumer": "Chicken-coop support candidate only; assembly/runtime integration and visual approval pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 chicken-coop structure",
+                           "displaySizeWorldPx": null,
+                           "depth": "STRUCTURAL_PROP",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No assembly or placement contract validated."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               400,
+                               70,
+                               623,
+                               1481
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "singleIndependentPost": "PASS",
+                           "materialReference": "PASS; bamboo with fiber lashings",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
