@@ -3440,6 +3440,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-08",
+                       "ownerId":  "yanzen-livestock-kampung-rooster",
+                       "name":  "Ayam jantan",
+                       "sourceFile":  "masters/LST-08-kampung-rooster.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-standing-chestnut-gold-rooster-green-black-tail",
+                       "canvasSize":  [
+                                          1342,
+                                          1172
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             135,
+                                                             24,
+                                                             1072,
+                                                             1152
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "cc4fe0628373f123f988733b76e09d8323d715f9d1edb8811a449ff9508f8c6d",
+                       "gitBlob":  "01b12f695ce3661e43cd82a3c246a3321dd93223",
+                       "provenance":  "Native Codex ImageGen call exec-154ddf3d-1a5f-4084-afba-67bc969b09cd; generated 2026-12-06; existing 128px pixel-art rooster reviewed and found stylistically/scale incompatible with HD master target",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate LST-08: proud but friendly adult kampung rooster for PSL-02. Warm hand-painted 3D chibi farm-asset style matching detailed Indonesian village world, fixed 25-degree orthographic three-quarter view. One full-bodied calm standing rooster, rich chestnut/golden-brown feathers, distinctive bright red comb and wattle, layered dark iridescent green-black tail, sturdy yellow legs, alert gentle eye. Recognizable complete silhouette, feet and tail. No hen, chick, egg, coop, ground plane, text, watermark, collage or background. Isolated centered with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Chicken yard roam area; flock spacing, scale and collision pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 rooster master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 135,
+                                                                 24,
+                                                                 1072,
+                                                                 1152
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one full rooster with comb, wattle, layered tail and feet; existing pixel-art asset not matching HD target",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
