@@ -11982,6 +11982,67 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-244",
+                     "workOrderNumber": 244,
+                     "ownerId": "yanzen-shed-harvest-produce-crate",
+                     "name": "Peti hasil panen gudang Yanzen",
+                     "sourceFile": "masters/INT-244-shed-harvest-produce-crate-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-open-honey-wood-crate-tomatoes-and-leafy-greens",
+                     "canvasSize": [
+                       1536,
+                       1024
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       193,
+                       45,
+                       1321,
+                       984
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "8783c5f401d46f281772afaf7a14efb463f81b2d9e9fb28341592ae947a52785",
+                     "gitBlob": "9604618f52d730345ed89ec3d32e2bb8bc768979",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-harvest-crate.png",
+                     "existingRuntimeSHA256": "3c1ea01f4d3f9132872bb7d265cbdf598d06082157c3457c4aeef6c6ac8d60cb",
+                     "relatedCrateStyleReference": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-10-empty-wooden-storage-crate.png",
+                     "relatedCrateStyleSHA256": "a31a8adfc86d0a944395e499348cb5ccb489321936dffdf8937c881d1f9912d7",
+                     "provenance": "Native Codex ImageGen call exec-5b3a2cf4-c0db-4934-8943-4ad4e5522f04; generated 2026-12-06; SHD-10 used only as construction/style reference; no filled harvest crate master found",
+                     "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-10-empty-wooden-storage-crate.png",
+                     "generationPrompt": "Create one standalone HD candidate for YZ Farm Life item 244, a harvest produce crate for Yanzen tool shed. Use the empty SHD-10 crate only as wood construction style reference. One sturdy open-top honey-brown slatted crate, fixed 25-degree orthographic three-quarter view, small neat assortment of fresh red tomatoes and leafy greens contained below rim, subtle grain, cozy pixel-textured 2.5D YFL art. Transparent background. One crate only; no loose produce, labels, text, logo, second box, floor, shelf, people, or scene.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen shed at existing shedHarvestCrate anchor",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Existing runtime footprint 24x23; contents visibility, size, and clearance require visual review."
+                     },
+                     "consumer": "Yanzen shed harvest produce crate HD candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         193,
+                         45,
+                         1321,
+                         984
+                       ],
+                       "boundaryCheck": "PASS: crate silhouette clears canvas edges",
+                       "visualReview": "PASS: one slatted crate with tomatoes and leafy greens on neutral green",
+                       "atomicity": "PASS: produce contained in one crate; no separate loose objects",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

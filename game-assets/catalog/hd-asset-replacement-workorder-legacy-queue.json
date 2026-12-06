@@ -737,6 +737,27 @@
       "provenance": "Native Codex ImageGen call exec-ce086ae3-857a-4bc5-87c4-72e7d13ac270; generated 2026-12-06; SHD-08 style only",
       "qa": "1312x1199 RGBA; alpha-32 bounds [337,126,966,1031]; one compact upper fertilizer sack reviewed on neutral background.",
       "auditNotes": "Distinct smaller upper-stack variant, independently generated from lower item 242. Existing 16x16 runtime top remains. No file is shared across owners; stack scale and z-depth await review."
+    },
+    {
+      "workOrderNumber": 244,
+      "assetId": "INT-244",
+      "name": "Peti hasil panen gudang Yanzen",
+      "location": "PSL-02 / Yanzen shed interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/shed-harvest-crate.png",
+      "existingRuntimeSHA256": "3c1ea01f4d3f9132872bb7d265cbdf598d06082157c3457c4aeef6c6ac8d60cb",
+      "existingRuntimeCanvasSize": [
+        24,
+        23
+      ],
+      "relatedCrateStyleReference": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-10-empty-wooden-storage-crate.png",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-244-shed-harvest-produce-crate-imagegen.png",
+      "candidateSHA256": "8783c5f401d46f281772afaf7a14efb463f81b2d9e9fb28341592ae947a52785",
+      "provenance": "Native Codex ImageGen call exec-5b3a2cf4-c0db-4934-8943-4ad4e5522f04; generated 2026-12-06; SHD-10 style only",
+      "qa": "1536x1024 RGBA; alpha-32 bounds [193,45,1321,984]; one produce crate with tomatoes and leafy greens, visually reviewed on neutral background.",
+      "auditNotes": "Existing 24x23 harvest crate remains unchanged. SHD-10 is an empty storage crate with a different owner and was not reused. Candidate awaits scale and owner review."
     }
   ]
 }
