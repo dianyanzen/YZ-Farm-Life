@@ -4687,17 +4687,23 @@
         "auditNotes": "One empty traditional terracotta pot; no plant or soil is baked in, so contents remain separately placeable. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "DEC-06",
-      "name": "Pot semen",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-06",
+        "name": "Pot semen",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-06-empty-cement-planter.png"
+        ],
+        "sourceSHA256": "46264475344387e67179c7ce3cfbcbe2ca9cea3b0dccfd6bfc68ab29279af9f9",
+        "provenance": "Native Codex ImageGen call exec-986b67d5-b3c9-429d-adf0-32937549b990; generated 2026-12-06",
+        "auditNotes": "Single empty cement planter; planting medium and plant remain separate. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review pending."
+      },
     {
       "id": "DEC-07",
       "name": "Gentong tradisional",
