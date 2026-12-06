@@ -1108,6 +1108,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [143, 14, 1395, 1010]; one open-front kiosk reviewed.",
     "auditNotes": "No independent HD open vegetable kiosk master found. Legacy market atlas is produce-only. Candidate contains no products, signage, or NPCs; gameplay clearance and scale pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 263,
+    "assetId": "MKT-263",
+    "name": "Kios sayuran tertutup",
+    "location": "PSL-01 Pasar Warga",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json",
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-262-open-vegetable-kiosk-imagegen.png"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-263-closed-vegetable-kiosk-imagegen.png",
+    "candidateSHA256": "25a21cf3e4d2180dd64c6eb53fc2224cfe3fd8e12e3cf1158ecfe12e385ab8f6",
+    "gitBlob": "8296e3c2b4759c52f1e65c67ba1edc07828ecd2d",
+    "provenance": "Native Codex ImageGen call exec-3d8632c6-265c-4706-9360-59e9ffbb5455; generated 2026-12-07; copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [60, 17, 1463, 1012]; one shuttered kiosk visually reviewed.",
+    "auditNotes": "No existing closed vegetable kiosk master found. Open kiosk MKT-262 is a different service state and remains separate. Candidate is isolated; gameplay use/placement/scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

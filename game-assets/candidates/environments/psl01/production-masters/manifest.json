@@ -98,6 +98,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-263",
+      "workOrderNumber": 263,
+      "ownerId": "psl01-closed-vegetable-kiosk",
+      "name": "Kios sayuran tertutup",
+      "sourceFile": "masters/MKT-263-closed-vegetable-kiosk-imagegen.png",
+      "runtimeFile": null,
+      "variant": "closed-bamboo-shutter-front-with-broad-shingle-canopy",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        60,
+        17,
+        1463,
+        1012
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "25a21cf3e4d2180dd64c6eb53fc2224cfe3fd8e12e3cf1158ecfe12e385ab8f6",
+      "gitBlob": "8296e3c2b4759c52f1e65c67ba1edc07828ecd2d",
+      "provenance": "Native Codex ImageGen call exec-3d8632c6-265c-4706-9360-59e9ffbb5455; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One closed-front village market vegetable kiosk, separate from open MKT-262: woven bamboo walls, broad shingle canopy, full bamboo shutter across front with visible latch; no products, signs, or people; 25-degree view; isolated transparent background.",
+      "consumer": "PSL-01 closed vegetable kiosk candidate; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga market stall zone",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Placement and relationship to open market stalls, aisle width, and market geometry pending."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          60,
+          17,
+          1463,
+          1012
+        ],
+        "boundaryCheck": "PASS: roof and all kiosk supports contained within transparent canvas",
+        "visualReview": "PASS: one closed bamboo-front kiosk with distinct shutter and no products/people",
+        "atomicity": "PASS: one independent kiosk structure",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
