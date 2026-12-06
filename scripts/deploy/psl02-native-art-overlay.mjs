@@ -3,7 +3,7 @@ export function transform(html,plan){
   const replace=(from,to)=>{if(html.split(from).length!==2)throw Error("Expected unique source marker: "+from);html=html.replace(from,to)};
   const code=`
 // Latest PSL-02 living-world artwork overlay. Review candidate only.
-const livingMasterPlan=[{"owner":"nursery","name":"nursery-01.png","sourceBlob":"e216681f3053a8ff89d814d8c113708003875c87","width":36,"height":30},{"owner":"faucet","name":"faucet-01.png","sourceBlob":"4c3fdb7b19e3304b2e7ddf88165e3ef3b2eff365","width":30,"height":40},{"owner":"tank","name":"tank-stand-01.png","sourceBlob":"de878e58d08fea7558e34e865e7a3828c18ca58e","width":38,"height":42,"part":"stand"},{"owner":"tank","name":"water-tank-01.png","sourceBlob":"89c707264ab1261cb79abb32cf51b18a6d1e486e","width":36,"height":48,"part":"vessel"},{"owner":"compost","name":"compost-01.png","sourceBlob":"62f398822356f123bcd9a153dd2179a2b5b48d5e","width":36,"height":36},{"owner":"banana","name":"banana-01.png","sourceBlob":"2c9e6bbacc1fe8fbf25f5d7ff6c04a03284e3c1d","width":96,"height":82},{"owner":"tree1","name":"tree-01.png","sourceBlob":"a66577ad16b0fa76c6d92358a51904406c0c1544","width":120,"height":112},{"owner":"tree2","name":"tree-02.png","sourceBlob":"0489b293efb1c2ac71d34c2b669e5dc0de5a877e","width":112,"height":96},{"owner":"tree3","name":"tree-03.png","sourceBlob":"39d0a35b43b94b503b7e6c3d6b418b090f80102d","width":120,"height":108},{"owner":"tree4","name":"tree-04.png","sourceBlob":"6c36dcc37e42fd79dbb21f54ca299d624bc6a1f0","width":112,"height":126}];
+const livingMasterPlan=[{"owner":"nursery","name":"nursery-01.png","sourceBlob":"e216681f3053a8ff89d814d8c113708003875c87","displayWidth":36,"displayHeight":30},{"owner":"faucet","name":"faucet-01.png","sourceBlob":"4c3fdb7b19e3304b2e7ddf88165e3ef3b2eff365","displayWidth":30,"displayHeight":40},{"owner":"tank","name":"tank-stand-01.png","sourceBlob":"de878e58d08fea7558e34e865e7a3828c18ca58e","displayWidth":38,"displayHeight":42,"part":"stand"},{"owner":"tank","name":"water-tank-01.png","sourceBlob":"89c707264ab1261cb79abb32cf51b18a6d1e486e","displayWidth":36,"displayHeight":48,"part":"vessel"},{"owner":"compost","name":"compost-01.png","sourceBlob":"62f398822356f123bcd9a153dd2179a2b5b48d5e","displayWidth":36,"displayHeight":36},{"owner":"banana","name":"banana-01.png","sourceBlob":"2c9e6bbacc1fe8fbf25f5d7ff6c04a03284e3c1d","displayWidth":96,"displayHeight":82},{"owner":"tree1","name":"tree-01.png","sourceBlob":"a66577ad16b0fa76c6d92358a51904406c0c1544","displayWidth":120,"displayHeight":112},{"owner":"tree2","name":"tree-02.png","sourceBlob":"0489b293efb1c2ac71d34c2b669e5dc0de5a877e","displayWidth":112,"displayHeight":96},{"owner":"tree3","name":"tree-03.png","sourceBlob":"39d0a35b43b94b503b7e6c3d6b418b090f80102d","displayWidth":120,"displayHeight":108},{"owner":"tree4","name":"tree-04.png","sourceBlob":"6c36dcc37e42fd79dbb21f54ca299d624bc6a1f0","displayWidth":112,"displayHeight":126}];
 let livingMasterImages=new Map(),livingMasterError=null;
 const livingMasterDrawn=new Set();
 const LIVING_PATHS=[[[3,4],[3,6],[8,6],[11,6],[11,4]],[[9,6],[9,7],[10,7],[10,11],[9,11],[9,20]],[[33,7],[33,8],[35,8],[35,15],[39,15],[42,15],[42,17],[45,17],[45,20]],[[33,7],[37,7],[37,10]]];
@@ -20,7 +20,7 @@ async function loadLivingMasters(){
   const m=await res.json();if(m.schemaVersion!==1||m.rows.length!==livingMasterPlan.length)throw Error("Inventaris aset hidup salah");
   for(const p of livingMasterPlan){
    const r=m.rows.find(x=>x.name===p.name);
-   if(!r||r.owner!==p.owner||r.part!==p.part||r.sourceBlob!==p.sourceBlob||!(/^[a-f0-9]{64}$/).test(r.sha256)||!Number.isInteger(r.bytes)||!Number.isInteger(r.width)||!Number.isInteger(r.height))throw Error("Metadata aset hidup salah: "+p.name);
+   if(!r||r.owner!==p.owner||r.part!==p.part||r.sourceBlob!==p.sourceBlob||r.displayWidth!==p.displayWidth||r.displayHeight!==p.displayHeight||!(/^[a-f0-9]{64}$/).test(r.sha256)||!Number.isInteger(r.bytes)||!Number.isInteger(r.width)||!Number.isInteger(r.height))throw Error("Metadata aset hidup salah: "+p.name);
    const response=await fetch(root+r.file,{credentials:"omit",redirect:"error",cache:"no-cache"});if(!response.ok)throw Error("Aset hidup hilang: "+p.name);
    const bytes=await response.arrayBuffer();if(bytes.byteLength!==r.bytes||hex(await crypto.subtle.digest("SHA-256",bytes))!==r.sha256)throw Error("Hash aset hidup salah: "+p.name);
    const im=await createImageBitmap(new Blob([bytes],{type:"image/png"}));
@@ -32,7 +32,7 @@ async function loadLivingMasters(){
  }
 }
 function livingPlacement(row,o,entry,elevation=0){
- const [, ,x,y,w,h]=o,[l,t,r,b]=entry.bounds,k=Math.min(row.height/2/(b-t),row.width/2/(r-l));
+ const [, ,x,y,w,h]=o,[l,t,r,b]=entry.bounds,k=Math.min(row.displayHeight/2/(b-t),row.displayWidth/2/(r-l));
  return {left:(x+w/2)*TILE-(l+r)/2*k,top:(y+h)*TILE-elevation-b*k,width:entry.bitmap.width*k,height:entry.bitmap.height*k,visibleHeight:(b-t)*k};
 }
 function paintLivingMaster(id,o){
