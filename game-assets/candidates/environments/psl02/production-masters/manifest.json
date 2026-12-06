@@ -7352,6 +7352,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WAT-11",
+                       "ownerId": "psl02-irrigation-flow-effect",
+                       "name": "Aliran air irigasi",
+                       "sourceFile": "masters/WAT-11-irrigation-water-flow-imagegen.png",
+                       "candidateFile": "derived/WAT-11-irrigation-water-flow-alpha-clean-v1.png",
+                       "candidateSHA256": "71344f71ea3724d26a1ab14a7eee37af2ddf186e2a98e162ee496af1628bf39f",
+                       "candidateGitBlob": "6c835f61c57aae2aa5ee161889e04b4a7ddd1f74",
+                       "runtimeFile": null,
+                       "variant": "single-short-flow-ribbon",
+                       "canvasSize": [
+                           1774,
+                           887
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "ca633bb7cd8ab590b03569d53eb0e8c3769b18a8534f10e6ff5952e260186a76",
+                       "sourceGitBlob": "23a4e3e189f859ddc5d158fd8b6490cb812feaeb",
+                       "provenance": "Native Codex ImageGen call exec-c482ee0b-d854-482b-a6a5-1a473c0d7f46; generated 2026-12-06 with native transparency. CPU alpha cleanup sets alpha below 32 to zero in a separate derivative; original unchanged.",
+                       "styleReference": "game-assets/candidates/environments/psl02/ywis-hd/masters/W11-distribution-channel-wet.png; game-assets/candidates/environments/psl02/production-masters/masters/WAT-02-deep-river-water-imagegen.png",
+                       "generationPrompt": "One short gentle narrow ribbon of clear blue-teal flowing irrigation water with a few painterly parallel current streaks and soft highlights, tapered ends, isolated transparent RGBA; no channel walls or structures.",
+                       "consumer": "Separate short water-flow visual effect. Existing YWIS W11 is a complete wet stone-lined irrigation-channel module, so its artwork is retained for WAT-12 and not copied as this effect. No water routing or simulation is claimed.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 irrigation path only; route, orientation, continuity and exact mapping not verified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "anchor": "center",
+                           "depth": "water-effect",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1774,
+                               887
+                           ],
+                           "colorMode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               124,
+                               153,
+                               1646,
+                               740
+                           ],
+                           "boundaryCheck": "PASS: no visible alpha touches canvas edge",
+                           "alphaCleanup": "PASS: low-alpha cyan fringe removed from derivative only",
+                           "preview": "PASS on dark teal at 20px nominal width",
+                           "visualReview": "PASS as isolated flowing-water ribbon candidate; route alignment, animation and runtime blend not validated",
+                           "runtimeScale": "NOT_RUN",
+                           "runtimeIntegration": "NOT_RUN",
+                           "hydrology": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

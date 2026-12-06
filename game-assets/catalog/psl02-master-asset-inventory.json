@@ -11,10 +11,10 @@
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 96,
-    "IG+PY": 20,
-    "PY": 50
+    "IG+PY": 21,
+    "PY": 49
   },
-  "imagegenCount": 120,
+  "imagegenCount": 121,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -1664,10 +1664,41 @@
       "name": "Aliran air irigasi",
       "category": "Water and irrigation",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_CPU_ALPHA_CLEAN_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WAT-11-irrigation-water-flow-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/WAT-11-irrigation-water-flow-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "ca633bb7cd8ab590b03569d53eb0e8c3769b18a8534f10e6ff5952e260186a76",
+      "candidateSHA256": "71344f71ea3724d26a1ab14a7eee37af2ddf186e2a98e162ee496af1628bf39f",
+      "provenance": "Native Codex ImageGen call exec-c482ee0b-d854-482b-a6a5-1a473c0d7f46; generated 2026-12-06 with native transparency. CPU alpha cleanup sets alpha below 32 to zero in a separate derivative; original unchanged.",
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceDimensions": [
+          1774,
+          887
+        ],
+        "candidateDimensions": [
+          1774,
+          887
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          124,
+          153,
+          1646,
+          740
+        ],
+        "preview": "PASS at 20px nominal width on dark teal",
+        "visualReview": "PASS as isolated flow ribbon; integration and hydrology not validated",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "hydrology": "NOT_VALIDATED",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-12",
