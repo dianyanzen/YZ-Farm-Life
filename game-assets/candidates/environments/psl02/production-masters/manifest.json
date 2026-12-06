@@ -1704,6 +1704,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "SHD-05",
+                       "ownerId":  "yanzen-tool-shed-closed-door",
+                       "name":  "Pintu gudang tertutup",
+                       "sourceFile":  "masters/SHD-05-closed-bamboo-shed-door.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-closed-bamboo-door-leaf-frame-latch",
+                       "canvasSize":  [
+                                          1147,
+                                          1371
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             240,
+                                                             25,
+                                                             898,
+                                                             1349
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "16ec90e2794d25bccbdeedcc08e9924174ccd4e17ecddbcf03f201ed8a640ab2",
+                       "gitBlob":  "fca0d9114789bb8fd554734e107f64e8ac777cfd",
+                       "provenance":  "Native Codex ImageGen call exec-dfb5143c-e2cc-478f-8194-2bb21f1f7e8f; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate SHD-05: closed entrance door leaf for existing small bamboo tool shed in PSL-02, YZ Farm Life. Fixed 25-degree orthographic three-quarter view, warm hand-painted 3D chibi rural Sundanese environment style. One complete closed rustic door panel of vertical honey-brown bamboo slats in sturdy dark teak frame, simple visible hinges and plain wooden latch, matching separate shed wall and stone base. Door firmly shut, no opening or interior. No wall, roof, doorway surround, ground plane, tools, plants, text, watermark, collage or background. Isolated, centered, padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Tool shed doorway; dimensions, hinge direction and overlap with wall pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 closed shed door master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 240,
+                                                                 25,
+                                                                 898,
+                                                                 1349
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one closed bamboo door panel with frame, hinges and latch",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
