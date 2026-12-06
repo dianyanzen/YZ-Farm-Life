@@ -6301,6 +6301,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TER-06",
+                       "ownerId": "psl02-ground-natural-farmland-soil",
+                       "name": "Tanah pertanian alami",
+                       "sourceFile": "masters/TER-06-natural-farmland-soil-imagegen.png",
+                       "candidateFile": "derived/TER-06-natural-farmland-soil-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "25146b5ac46e00b52207faf0c220a7389c5d9c7731db4d8213fa377a0c508bcc",
+                       "sourceGitBlob": "edcc4e2f5173d8456a77dd9a74b907d064653850",
+                       "candidateSHA256": "33d144b0b889b83d73de045cdad575e0723c65f82978093bed99ee94d75dcd2c",
+                       "candidateGitBlob": "4c1c4a667ca463617251d49a3fd7df74be2c1dcf",
+                       "gitBlob": "edcc4e2f5173d8456a77dd9a74b907d064653850",
+                       "provenance": "Native Codex ImageGen call exec-9c369e2a-fe65-4b8d-b527-7c1b9a3c7e03; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TER-05-packed-yard-earth-imagegen.png; game-assets/candidates/environments/psl02/production-masters/derived/TER-03-dry-grass-seamless-v1.png",
+                       "generationPrompt": "Square seamless full-bleed natural unworked farmland soil, rich dark umber-brown fertile earth, softly crumbly fine soil with subtle hand-painted granulation, sparse tiny organic leaf fragments and minute pale soil grains, even low-contrast distribution. No furrows, hoe marks, seeds, crops, grass, large stones, footprints, tools, objects, shadows, gradients or text.",
+                       "consumer": "Existing field garden-soil-surface.svg is a low-resolution pixel material used for cultivated plots; no dedicated HD natural farmland soil master found. Candidate remains isolated and not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 farm soil surface; exact placement not verified",
+                           "surface": "repeatable full-bleed terrain material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: seam derivative boundary pixels match exactly on opposing edges",
+                           "visualReview": "PASS as isolated natural unworked farm soil candidate",
+                           "consumer": "NOT_FOUND",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

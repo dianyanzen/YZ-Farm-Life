@@ -319,10 +319,36 @@
       "name": "Tanah pertanian alami",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-06-natural-farmland-soil-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-06-natural-farmland-soil-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/modular-outdoor.ts",
+        "src/lib/game/terrain-art.ts"
+      ],
+      "sourceSHA256": "25146b5ac46e00b52207faf0c220a7389c5d9c7731db4d8213fa377a0c508bcc",
+      "candidateSHA256": "33d144b0b889b83d73de045cdad575e0723c65f82978093bed99ee94d75dcd2c",
+      "provenance": "Native Codex ImageGen exec-9c369e2a-fe65-4b8d-b527-7c1b9a3c7e03; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: dark unworked fertile soil with sparse organic leaf fragments; distinct from packed yard earth and tilled rows",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-07",
