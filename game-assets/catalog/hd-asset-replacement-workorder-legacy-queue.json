@@ -593,6 +593,26 @@
       "provenance": "Existing shedFrontWall layout slot in src/lib/game/yanzen-room-layout.json; v7/v9 front trim variants from tracked runtime assets.",
       "qa": "Both PNGs decode as RGBA 200x12; visual review confirms both are thin lower/front trims, not a full front wall.",
       "auditNotes": "A full front wall could close the open shed, change access/occlusion, and intersect gameplay. Requires approved wall/door blueprint. Preserve v7 and v9 trims; no full wall candidate generated without geometry contract."
+    },
+    {
+      "workOrderNumber": 238,
+      "assetId": "INT-238",
+      "name": "Rak peralatan interior gudang Yanzen",
+      "location": "PSL-02 / Yanzen shed interior",
+      "method": "EX",
+      "status": "COVERED_BY_EXISTING_OWNER_CANDIDATE_SHD-06",
+      "runtimeApproved": false,
+      "sourceMasterPath": "game-assets/candidates/environments/psl02/production-masters/masters/SHD-06-bamboo-shed-tool-rack.png",
+      "sourceMasterSHA256": "d9b871f1ceecfcd25df589c15945809c798744d54027932868ba88f04439fcd7",
+      "sourceMasterGitBlob": "9e6b11c7c762555388e3947a0e5e594a7fa31df0",
+      "sourceMasterCanvasSize": [
+        1312,
+        1199
+      ],
+      "ownerId": "yanzen-tool-shed-tool-rack",
+      "provenance": "Existing SHD-06 entry in game-assets/candidates/environments/psl02/production-masters/manifest.json; native ImageGen source already tracked.",
+      "qa": "Manifest confirms one standalone rack with four tools; RGBA decode/hash/blob match; placement remains review-required; runtimeScale not run.",
+      "auditNotes": "Same PSL-02 shed tool-rack owner and purpose. Link this work-order alias to SHD-06; do not generate or copy a duplicate. Candidate is not runtime-integrated or owner-approved."
     }
   ]
 }
