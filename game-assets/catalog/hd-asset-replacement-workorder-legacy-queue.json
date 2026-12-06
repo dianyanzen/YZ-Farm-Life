@@ -1865,6 +1865,24 @@
     "qa": "1312x1199 RGBA; alpha bounds threshold 8 [238,36,1074,1151]; all four corner alpha 0; one closed gate; scale and path not tested.",
     "auditNotes": "No PSL-03 generic yard gate master found. Existing HOM-16 is personal Yanzen-yard owned; FRM-16 serves the crop garden. New candidate pairs conceptually with TER-298 but yard/road opening, collision, walkability and visual scale remain unverified.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 300,
+    "assetId": "TER-300",
+    "name": "Tembok pembatas gang",
+    "location": "PSL-03 Gang Pasirluyu",
+    "method": "BLOCKED / placement specification missing",
+    "existingAssetsReviewed": [
+      "src/lib/game/pasirluyu-areas.ts",
+      "src/lib/game/pasirluyu-master-map.ts",
+      "game-assets/candidates/environments/psl02/production-masters/masters/WAT-05-stone-retaining-wall.png",
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-281-market-boundary-railing-imagegen.png"
+    ],
+    "auditNotes": "No PSL-03 alley-boundary wall master or explicit wall segment/coordinates found in current renderer/map source. WAT-05 is a PSL-02 river-retaining-wall object; MKT-281 is a market railing, not a wall. Generating without side/extent/height/material and route clearance would invent geography and may block access. Need a placement/function blueprint before artwork.",
+    "candidateMasterFile": null,
+    "candidateSHA256": null,
+    "provenance": null,
+    "status": "BLOCKED"
   }
   ]
 }
