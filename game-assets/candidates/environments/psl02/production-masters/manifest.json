@@ -8830,6 +8830,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-06",
+                       "ownerId": "yanzen-dairy-milking-pail-tool",
+                       "name": "Ember perah susu",
+                       "sourceFile": "masters/TLS-06-dairy-milking-pail-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-empty-tapered-galvanized-dairy-pail-with-arched-handle",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           240,
+                           19,
+                           1053,
+                           1171
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "0164b527ef3861d935af0c37eebd2e7e67dc976d935087344ef9534947721425",
+                       "gitBlob": "fbc36a787c2a029a8853ad447488896a155fafc1",
+                       "provenance": "Native Codex ImageGen built-in call exec-7ef36115-a272-41ea-b5c8-bda1ca61f460; generated 2026-12-06 with transparent background. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "docs/game-dev/YZ_VISUAL_IDENTITY_BIBLE.md",
+                       "generationPrompt": "One empty traditional dairy milking pail: compact tapered galvanized steel bucket, reinforced rolled rim, two sturdy side lugs, simple arched metal carry handle. Clean food-safe container; no milk. Original premium high-resolution stylized cozy farming RPG artwork, hand-painted pixel-inspired detail, warm Sundanese rural palette. Three-quarter orthographic 25-degree view showing open top, inside, body and handle; full silhouette, transparent margin. Gentle warm daylight, restrained highlights and subtle wear, no glow or cast shadow. Genuine transparent background; one empty pail; no cow, goat, animal, hands, milk, stool, barn, other tools, text, watermark, frame, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 milking equipment master; animal-use interaction, world/held role and scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Base center; exact pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone dairy milking-pail master candidate. Kept separate from SHD-11 generic shed bucket; no runtime or animal interaction changed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1312,
+                               1199
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               240,
+                               19,
+                               1053,
+                               1171
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one empty metal milking pail",
+                           "runtimeScale": "NOT_RUN",
+                           "consumerFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

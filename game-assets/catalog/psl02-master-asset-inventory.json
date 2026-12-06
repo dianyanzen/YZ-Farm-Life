@@ -3479,10 +3479,15 @@
       "name": "Ember perah susu",
       "category": "Tools",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TLS-06-dairy-milking-pail-imagegen.png"
+      ],
+      "sourceSHA256": "0164b527ef3861d935af0c37eebd2e7e67dc976d935087344ef9534947721425",
+      "provenance": "Native Codex ImageGen call exec-7ef36115-a272-41ea-b5c8-bda1ca61f460"
     },
     {
       "id": "TLS-07",
