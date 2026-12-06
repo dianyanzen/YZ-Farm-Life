@@ -351,6 +351,63 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "INF-12",
+                       "ownerId":  "road-drainage-segment",
+                       "name":  "Saluran drainase jalan",
+                       "sourceFile":  "masters/INF-12-road-drainage-channel.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-straight-dry-segment",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             331,
+                                                             215,
+                                                             1205,
+                                                             858
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "11c163a6c2c542b291e9d437186124be1ab0b1dd92df56ee84050d63fbf4b2de",
+                       "gitBlob":  "a4357a46cd677dc5454d6a78d2be0230cec2cb94",
+                       "provenance":  "Native Codex ImageGen call exec-1fc519b2-d558-4111-a35f-59328123a149; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One original standalone HD game-art candidate for INF-12, a short open-top U-shaped roadside drainage channel segment. Match the YZ Farm Life hand-painted stone style, warm light, fixed 25-degree orthographic three-quarter view. Fitted beige-gray stones, clearly visible recessed empty dry bed, neat edges and open cut ends. Complete isolated object, centered with transparent padding. No flowing water, puddle, outfall, connection to river or irrigation, pipe, road, bridge, terrain, plants, tools, other pieces or text. Visual candidate only; no verified drainage route or engineering claim.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Roadside drain candidate; exact route and outfall undecided",
+                                                  "flowDirection":  null,
+                                                  "geometryAltered":  false,
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 roadside drainage candidate only; no flow or runtime integration",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 331,
+                                                                 215,
+                                                                 1205,
+                                                                 858
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as isolated dry channel segment",
+                                  "hydrology":  "NOT_VALIDATED; no discharge represented",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
