@@ -4000,6 +4000,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-06",
+                       "ownerId":  "yanzen-vegetation-papaya",
+                       "name":  "Pohon pepaya",
+                       "sourceFile":  "masters/VEG-06-papaya-tree.png",
+                       "runtimeFile":  null,
+                       "variant":  "mature-papaya-tree-with-ripe-fruit",
+                       "canvasSize":  [
+                                          1086,
+                                          1448
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             135,
+                                                             150,
+                                                             962,
+                                                             1312
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "aadd7aed942bc720cf5ef8fdb129521123edfc9259112fd4b56451874bc534e1",
+                       "gitBlob":  "84cd918e193662c8d154ad59a5265a8dd28fdd40",
+                       "provenance":  "Native Codex ImageGen call exec-dff5ce8a-e5c4-4e63-a910-45ba15eace7b; generated 2026-12-06; framing edit from call exec-46a464a5-4312-4aa7-88bc-108b0e276783",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "One mature Indonesian papaya tree with ring-scarred trunk, large deeply lobed leaves and ripe orange papayas close to trunk, full isolated tree with generous transparent margin, premium warm tropical Sundanese painterly 2.5D art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu tropical garden; spacing and tile footprint pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 papaya tree HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 135,
+                                                                 150,
+                                                                 962,
+                                                                 1312
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one complete fruiting papaya tree with clear padding",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
