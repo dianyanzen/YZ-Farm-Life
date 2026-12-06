@@ -11801,6 +11801,65 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-234",
+                     "workOrderNumber": 234,
+                     "ownerId": "yanzen-shed-back-wall",
+                     "name": "Dinding belakang gudang Yanzen",
+                     "sourceFile": "masters/INT-234-shed-back-wall-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-horizontal-woven-bamboo-back-wall-strip-teak-rails",
+                     "canvasSize": [
+                       2172,
+                       724
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       10,
+                       263,
+                       2162,
+                       456
+                     ],
+                     "alphaRange": [
+                       0,
+                       255
+                     ],
+                     "sourceSHA256": "7cfcd706af47b4458b79da46440098d7fa22c150d8962f1c0b9e5e1aafcb00b6",
+                     "gitBlob": "cb69ad96a8c97c91bf1fedd55ca6327cd202a25f",
+                     "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-back-wall.png",
+                     "existingRuntimeSHA256": "f194c655e517d14428a1ed23f588077222488bfdf255a0f6548b5fb43a231661",
+                     "provenance": "Native Codex ImageGen call exec-dc99e312-c108-4fc8-8f34-06983da49d4a; generated 2026-12-06; existing 180x18 runtime wall strip used as footprint/style cue; no HD source found",
+                     "styleReference": "public/game/assets/locations/yanzen/v7/shed-back-wall.png",
+                     "generationPrompt": "Create one standalone HD candidate for work-order item 234, narrow back-wall strip of Yanzen small tool shed. One very wide low horizontal 10:1 visual strip, honey-brown timber rails enclosing hand-varied woven bamboo panel, rustic Sundanese shed carpentry, cozy warm hand-painted 2.5D game finish, fixed orthographic architectural view. Transparent outside strip; no floor, roof, side walls, shelves, lamp, window, tools, people, text, watermark, or room scene.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen shed back wall at existing shedWall slot",
+                       "scale": "NOT_PROPOSED",
+                       "runtimeScale": "NOT_VALIDATED",
+                       "reason": "Current slot is 180x18 world pixels; exact mapping, wall coverage, and overlap with wall-mounted fixtures require validation."
+                     },
+                     "consumer": "Yanzen shed back-wall HD candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         255
+                       ],
+                       "alphaBoundsThreshold32": [
+                         10,
+                         263,
+                         2162,
+                         456
+                       ],
+                       "boundaryCheck": "PASS: long wall strip clears canvas edges",
+                       "visualReview": "PASS: one continuous bamboo wall panel with teak rails on neutral green",
+                       "atomicity": "PASS: no additional architectural components",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

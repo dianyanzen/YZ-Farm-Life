@@ -513,6 +513,26 @@
       "provenance": "Native Codex ImageGen call exec-1b666db0-687d-48d9-9be8-4e3705640089; generated 2026-12-06; no HD floor master found",
       "qa": "1536x1024 RGBA; alpha-32 bounds [413,211,1121,840]; one complete plank panel, intentionally non-seamless.",
       "auditNotes": "Existing v7 runtime floor PNG (480x320) and SVG remain unchanged. Candidate requires world-map fit and transparent-edge/coverage validation before any integration."
+    },
+    {
+      "workOrderNumber": 234,
+      "assetId": "INT-234",
+      "name": "Dinding belakang gudang Yanzen",
+      "location": "PSL-02 / Yanzen shed interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/shed-back-wall.png",
+      "existingRuntimeSHA256": "f194c655e517d14428a1ed23f588077222488bfdf255a0f6548b5fb43a231661",
+      "existingRuntimeCanvasSize": [
+        180,
+        18
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-234-shed-back-wall-imagegen.png",
+      "candidateSHA256": "7cfcd706af47b4458b79da46440098d7fa22c150d8962f1c0b9e5e1aafcb00b6",
+      "provenance": "Native Codex ImageGen call exec-dc99e312-c108-4fc8-8f34-06983da49d4a; generated 2026-12-06; no HD master found",
+      "qa": "2172x724 RGBA; alpha-32 bounds [10,263,2162,456]; one long bamboo wall strip visually reviewed on neutral green.",
+      "auditNotes": "Existing v7 strip remains unchanged. Candidate is standalone; check exact world coverage and overlap with shelf, vent, lamp and other wall-mounted assets before runtime use."
     }
   ]
 }
