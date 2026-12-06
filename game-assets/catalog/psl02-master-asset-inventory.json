@@ -3710,10 +3710,16 @@
       "name": "Meja pengunjung",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-11-inggit-warung-visitor-table-imagegen.png"
+      ],
+      "sourceSHA256": "315d3f20b3886d648bcde20154b567df71916a4366a91afd1a9aded226baa578",
+      "provenance": "Native Codex ImageGen call exec-a9d3af73-4ae9-4704-8f2a-eccc975d217c",
+      "auditNotes": "Only legacy meja-festival.png was found; no dedicated visitor dining table for Inggit warung. Kept separate from WRG-04 service counter."
     },
     {
       "id": "WRG-12",

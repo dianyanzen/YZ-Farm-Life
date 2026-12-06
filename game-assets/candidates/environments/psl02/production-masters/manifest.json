@@ -9951,6 +9951,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-11",
+                       "ownerId": "inggit-warung-visitor-table",
+                       "name": "Meja pengunjung warung Inggit",
+                       "sourceFile": "masters/WRG-11-inggit-warung-visitor-table-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-low-rectangular-teak-top-table-with-bamboo-legs-and-bracing",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           132,
+                           146,
+                           1407,
+                           913
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "315d3f20b3886d648bcde20154b567df71916a4366a91afd1a9aded226baa578",
+                       "gitBlob": "bed9a2fd7b6ffbd24d135606b610ffb0dd900288",
+                       "provenance": "Native Codex ImageGen built-in call exec-a9d3af73-4ae9-4704-8f2a-eccc975d217c; generated 2026-12-06 with transparent background, referenced WRG-10 for visitor furniture style only. Existing meja-festival.png is a small legacy festival table, not a dedicated visitor table for Inggit. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-10-inggit-warung-visitor-bench-imagegen.png",
+                       "generationPrompt": "Create one standalone dining table for visitors at Inggit's Sundanese warung, matching the bamboo craft, dark teak details and warm hand-painted pixel-inspired YFL style of the reference. Show a sturdy low rectangular table sized for two seated visitors, smooth dark teak top with simple bamboo legs and cross-bracing, 25-degree orthographic three-quarter view. Empty table only: no cups, plates, food, cloth, bench, people, wall, roof, sign, or other props. Complete independent silhouette with transparent padding, warm natural materials, no glow, no cast shadow, no background, checkerboard, collage, frame or watermark. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inggit warung visitor table; seating clearances, footprint and interaction mapping unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Floor contacts and table edge approach not calibrated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone visitor table candidate for WRG-11, distinct from WRG-04 service counter; no gameplay or runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               132,
+                               146,
+                               1407,
+                               913
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one empty rectangular visitor dining table",
+                           "runtimeScale": "NOT_RUN",
+                           "interactionClearance": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
