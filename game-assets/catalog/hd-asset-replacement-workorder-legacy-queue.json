@@ -1180,6 +1180,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [179, 40, 1333, 981]; one empty woven-craft stall reviewed.",
     "auditNotes": "No exact market stall master found. DEC-08 is a basket product, not a stall; WRG-05 is a separate wall-mounted warung shelf. Candidate contains no goods and awaits layout/gameplay scale review.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 267,
+    "assetId": "MKT-267",
+    "name": "Kios pakan ternak (badan)",
+    "location": "PSL-01 Pasar Warga",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json",
+      "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-267-feed-kiosk-body-imagegen.png",
+    "candidateSHA256": "4bc616256862061798be6a244eb9545a5c554a29ce10267b4ac6f7d5d1796a37",
+    "gitBlob": "e73e1d6be92b39cd13b8415061880714effa88f5",
+    "provenance": "Native Codex ImageGen call exec-036ca621-4017-4638-a12d-02e40a03519d; generated 2026-12-07; copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [215, 32, 1317, 999]; open-top bamboo booth body reviewed.",
+    "auditNotes": "No market feed kiosk master found. Item is kept separate from items 268-270 (counter, sign, cover) as workorder specifies. Assembly/scale not validated.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

@@ -334,6 +334,64 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-267",
+      "workOrderNumber": 267,
+      "ownerId": "psl01-feed-kiosk-body",
+      "name": "Badan kios pakan ternak",
+      "sourceFile": "masters/MKT-267-feed-kiosk-body-imagegen.png",
+      "runtimeFile": null,
+      "variant": "open-front-bamboo-kiosk-body-with-uncovered-mount-frame",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        215,
+        32,
+        1317,
+        999
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "4bc616256862061798be6a244eb9545a5c554a29ce10267b4ac6f7d5d1796a37",
+      "gitBlob": "e73e1d6be92b39cd13b8415061880714effa88f5",
+      "provenance": "Native Codex ImageGen call exec-036ca621-4017-4638-a12d-02e40a03519d; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "Structural body only for PSL-01 feed kiosk: dark teak post frame, woven bamboo rear and side panels, open customer-facing front, open top for separate canopy; no counter, roof, sign, sacks, feed, animals, vendors or adjacent stalls; 25-degree three-quarter view; painterly 2.5D, transparent background.",
+      "consumer": "PSL-01 feed kiosk body component only; counter, signboard, and cover remain separate items; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga, feed stall footprint",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Separate counter/sign/cover assembly contract and market interaction clearance are unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          215,
+          32,
+          1317,
+          999
+        ],
+        "boundaryCheck": "PASS: all four supports and open top frame contained",
+        "visualReview": "PASS: woven kiosk body with open front and no roof/counter/sign/products",
+        "atomicity": "PASS: one stall-body component only",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
