@@ -3550,10 +3550,16 @@
       "name": "Atap warung",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-01-warung-main-roof-imagegen.png"
+      ],
+      "sourceSHA256": "b9e68a351ea5f1aa2fbcbe7fb4738e68fb1c0e081d8da89a9df3072ffbc0874b",
+      "provenance": "Native Codex ImageGen call exec-fabc74c0-1057-43a4-bb29-4b93c64a8138",
+      "auditNotes": "Existing aset/properti/warung.png is a tiny legacy whole-building sprite, not an independent HD primary-roof master; WRG-19 is a separate woven bamboo awning."
     },
     {
       "id": "WRG-02",

@@ -9361,6 +9361,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-01",
+                       "ownerId": "inggit-warung-main-roof",
+                       "name": "Atap utama warung Inggit",
+                       "sourceFile": "masters/WRG-01-warung-main-roof-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-low-hipped-terracotta-warung-roof-with-bamboo-ridge",
+                       "canvasSize": [
+                           1920,
+                           819
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           76,
+                           145,
+                           1843,
+                           697
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "b9e68a351ea5f1aa2fbcbe7fb4738e68fb1c0e081d8da89a9df3072ffbc0874b",
+                       "gitBlob": "fc9447a2af54ee24eedc57ccd9bd5a907441d148",
+                       "provenance": "Native Codex ImageGen built-in call exec-fabc74c0-1057-43a4-bb29-4b93c64a8138; generated 2026-12-06 with transparent background, referenced HOM-01 for visual style/material only. Existing warung.png is a tiny legacy whole-building sprite and was not repurposed. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-01-sundanese-terracotta-roof-imagegen.png",
+                       "generationPrompt": "Create one standalone primary roof master for Inggit's small Sundanese village warung, distinct from the Yanzen house roof in the reference but matching its warm premium hand-painted pixel-inspired farming RPG material and 25-degree orthographic perspective. Show a low, shallow-pitched elongated rectangular hip roof with weathered red-orange terracotta tiles, a simple bamboo-and-dark-wood ridge and fascia, generous protective eaves, and small traditional Sundanese wood end details. Roof only: no walls, facade, columns, counter, lantern, separate woven awning (that is a different asset), people, text, signs, logo or props. The roof silhouette must be complete, structurally plausible, and readable as the main roof of a modest roadside food stall. Center on a transparent canvas with padding. Soft daylight, restrained highlights, no glow or cast shadow. Genuine transparent background, no checkerboard, no collage, no frame.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Standalone primary roof for Inggit warung; roof/facade assembly, dimensions and attachment points unverified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Roof ridge/eave anchor not calibrated",
+                           "zDepth": null
+                       },
+                       "consumer": "HD primary-roof candidate for warung; separate from WRG-19 bamboo awning and legacy whole-building sprite. No runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1920,
+                               819
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               76,
+                               145,
+                               1843,
+                               697
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as a complete standalone low hip terracotta roof; assembly and style fit pending",
+                           "runtimeScale": "NOT_RUN",
+                           "assemblyFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
