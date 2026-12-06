@@ -180,6 +180,63 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "INF-09",
+                       "ownerId":  "STRUCT-004-deck-side",
+                       "name":  "Pagar jembatan",
+                       "sourceFile":  "masters/INF-09-bridge-guardrail-segment.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-straight-segment",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             340,
+                                                             154,
+                                                             1203,
+                                                             887
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "305bb25f0307800739870cfd108e81a37aabae8e8515504c57328b83a0a5e476",
+                       "gitBlob":  "542969f8a3a66ae259e5b1ae321634501fd409d5",
+                       "provenance":  "Native Codex ImageGen call exec-0bf3f786-a094-41d9-bb41-1cf9bd94966d; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "Create one independent original HD game-art candidate for YZ Farm Life asset INF-09, a single short timber guardrail segment for the side edge of the existing PSL-02 village footbridge. Match the attached YZ Farm Life wood material style and warm hand-painted lighting. Fixed 25-degree orthographic three-quarter camera. Exactly one complete straight rail panel: two sturdy square posts joined by three evenly spaced horizontal weathered teak rails, strong readable silhouette, modest Sundanese village craftsmanship, no ornamental carving. No foundation, deck, bridge, river, land, or other pieces. Decorative game asset candidate only, not a real-world certified structure. Center complete segment with generous transparent margin, no cut-off ends, no detached components. True transparent RGBA. No scene, external shadow, text, sign, logo, watermark, checkerboard, collage, sheet or extra panels.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing STRUCT-004 bridge side edge",
+                                                  "geometryAltered":  false,
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 existing footbridge candidate only; no runtime installation",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 340,
+                                                                 154,
+                                                                 1203,
+                                                                 887
+                                                             ],
+                                  "boundaryCheck":  "PASS: visible alpha thresholded at 32 clears all canvas edges",
+                                  "visualReview":  "PASS as isolated single rail segment master",
+                                  "structuralGeometry":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "desktopMobile":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
