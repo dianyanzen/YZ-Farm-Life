@@ -1,0 +1,369 @@
+{
+  "scope": "PSL-02 YWIS W01-W14 HD review candidate masters",
+  "native_calls_this_batch": 11,
+  "alphaBoundsThreshold": 32,
+  "runtimeRegistration": "NOT_STARTED",
+  "assets": [
+    {
+      "assetId": "W01",
+      "ownerId": "western-farm-tank",
+      "variant": "existing",
+      "sourceFile": "masters/W01-water-tank.png",
+      "sourceSHA256": "7cc926b2624bf345bd8342df5977a95965aabfc93db9c0863352a8566410e147",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "visibleAlphaBounds": [
+        299,
+        103,
+        1002,
+        1128
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Reused native ImageGen tank master",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null
+    },
+    {
+      "assetId": "W02",
+      "ownerId": "watering-can-faucet",
+      "variant": "existing",
+      "sourceFile": "masters/W02-faucet.png",
+      "sourceSHA256": "fef561701b930331920457611f02dce9b36758e8ca8cc67d1a4395186ec17367",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "visibleAlphaBounds": [
+        128,
+        140,
+        1155,
+        1118
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Reused native ImageGen faucet master",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null
+    },
+    {
+      "assetId": "W03",
+      "ownerId": "western-farm-tank-stand",
+      "variant": "default",
+      "sourceFile": "masters/W03-tank-stand.png",
+      "sourceSHA256": "4080a1bbed63d46c1030c3901740901a8cc26cee25ee4be9e53b0c6d3401ec4a",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "visibleAlphaBounds": [
+        405,
+        211,
+        1129,
+        890
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "provenance": "Native Codex ImageGen exec-ff07f9c9-115e-4f48-bd0c-bfbdff5d9621.png",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: low empty stone and timber water tank stand, no tank. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. "
+    },
+    {
+      "assetId": "W04",
+      "ownerId": "river-intake-pump",
+      "variant": "default",
+      "sourceFile": "masters/W04-pump.png",
+      "sourceSHA256": "a804460b786163d4bfc5bff8a8449434978ae7002fc4c9ff41955311e089268f",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "visibleAlphaBounds": [
+        325,
+        42,
+        1143,
+        991
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "provenance": "Reused prior native ImageGen pump master",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null
+    },
+    {
+      "assetId": "W05",
+      "ownerId": "river-intake-head",
+      "variant": "default",
+      "sourceFile": "masters/W05-intake.png",
+      "sourceSHA256": "d3d90d9be7a8319d88378abc78d2f0e3beb7f313884744e45ca39fd2b4f2255a",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "visibleAlphaBounds": [
+        309,
+        105,
+        1223,
+        920
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "provenance": "Native Codex ImageGen exec-3125b652-c545-4404-a7a6-54e431b21564.png",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: single stone river intake head with metal inlet mouth, no water scene. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. "
+    },
+    {
+      "assetId": "W06",
+      "ownerId": "river-intake-screen",
+      "variant": "default",
+      "sourceFile": "masters/W06-intake-screen.png",
+      "sourceSHA256": "3ba00f41f8d7d9111d293af7afff04eabba04f82aea28eff4685df8a07666825",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "visibleAlphaBounds": [
+        306,
+        151,
+        1204,
+        877
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "provenance": "Native Codex ImageGen exec-e49b01ce-c1f9-423b-8d02-10214902fbd1.png",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: single removable square metal mesh intake screen with dark iron rim. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. "
+    },
+    {
+      "assetId": "W07",
+      "ownerId": "buried-crossing-pipe",
+      "variant": "straight",
+      "sourceFile": "masters/W07-pipe-straight.png",
+      "sourceSHA256": "cfba98f3538d40cdcaf865186a9b66f653a7158fed09051249f31b4a89a522e3",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "visibleAlphaBounds": [
+        215,
+        353,
+        1321,
+        681
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "provenance": "Native Codex ImageGen exec-fa11adfa-25fa-4a56-8268-d6fafef45aff.png",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: one short straight buried-service bronze and dark iron irrigation pipe module with integrated coupling on each end. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. "
+    },
+    {
+      "assetId": "W08",
+      "ownerId": "farm-distribution-valve",
+      "variant": "open",
+      "sourceFile": "masters/W08-valve-open.png",
+      "sourceSHA256": "fced039632bdac57f0c9a9a95155ff2a2b4be1834d34419cecce399fd2167723",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "visibleAlphaBounds": [
+        362,
+        354,
+        1176,
+        687
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "provenance": "Native Codex ImageGen exec-6f3f11c6-243a-40e9-8475-b2fe8b133936.png",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: one small irrigation gate valve on short integrated pipe, red lever parallel to the pipe, clearly open. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. "
+    },
+    {
+      "assetId": "W09",
+      "ownerId": "farm-distribution-valve",
+      "variant": "closed",
+      "sourceFile": "masters/W09-valve-closed.png",
+      "sourceSHA256": "2dbe1eec34da4a256b1fabe4d80fed19f8ced21e1ceae49fd3d6bff8cafcd1c9",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "visibleAlphaBounds": [
+        451,
+        295,
+        1084,
+        727
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "provenance": "Native Codex ImageGen exec-fa890cb5-fd81-45d9-a7ba-9664bec3f5a0.png",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: one small irrigation gate valve on short integrated pipe, red lever perpendicular to the pipe, clearly closed. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. "
+    },
+    {
+      "assetId": "W10",
+      "ownerId": "farm-distribution-channel",
+      "variant": "dry",
+      "sourceFile": "masters/W10-distribution-channel-dry.png",
+      "sourceSHA256": "7c47077cd964f38fc91e747c7ca0084a27d9aa9dff69930d5d87617fbdfca9ed",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "visibleAlphaBounds": [
+        314,
+        283,
+        1222,
+        759
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "provenance": "Native Codex ImageGen exec-29f33206-897b-489f-8068-d27739da84d8.png",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: one short straight dry stone-lined irrigation channel module, dark earthy bed visible, ends open. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. "
+    },
+    {
+      "assetId": "W11",
+      "ownerId": "farm-distribution-channel",
+      "variant": "wet",
+      "sourceFile": "masters/W11-distribution-channel-wet.png",
+      "sourceSHA256": "d166ffc0a4c83f8d71cbc87a3e56ef2e182a34385789f9d4a8700209b72d39b4",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "visibleAlphaBounds": [
+        386,
+        195,
+        1387,
+        766
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Native Codex ImageGen exec-d55b2fc9-1265-4eaa-815e-3124c23c98c9.png",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: one short straight wet stone-lined irrigation channel module, shallow turquoise running water, ends open. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. "
+    },
+    {
+      "assetId": "W12",
+      "ownerId": "farm-drainage-channel",
+      "variant": "default",
+      "sourceFile": "masters/W12-drain.png",
+      "sourceSHA256": "930299b7ed4828ad87ed62f361fb16316b8f1f9f28fd8c8ec3689449f4d29a73",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "visibleAlphaBounds": [
+        276,
+        271,
+        1500,
+        638
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "provenance": "Native Codex ImageGen exec-aca293ee-3140-4321-b4de-4d795fb6dabc.png",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: one short straight narrow stone-lined drainage module with damp silt, ends open. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. "
+    },
+    {
+      "assetId": "W13",
+      "ownerId": "farm-settling-basin",
+      "variant": "default",
+      "sourceFile": "masters/W13-settling-basin.png",
+      "sourceSHA256": "ccb9ab3631a0298fe6ebdcb74ad2dcdf5856198947a69a8b3abed600aa279140",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "visibleAlphaBounds": [
+        329,
+        161,
+        1190,
+        898
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "provenance": "Native Codex ImageGen exec-bd6fe116-d176-4611-884a-020417be9e94.png",
+      "status": "HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: one small square masonry settling basin with opaque blue-green water, integrated inlet notch. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. "
+    },
+    {
+      "assetId": "W14",
+      "ownerId": "farm-drainage-outlet",
+      "variant": "conditional",
+      "sourceFile": "masters/W14-conditional-outlet.png",
+      "sourceSHA256": "38e34f1709b59877c3a4487a72c04b7bde777396720d7a8362578756e190d173",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "visibleAlphaBounds": [
+        345,
+        270,
+        1192,
+        844
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "provenance": "Native Codex ImageGen exec-f27bed46-c6b6-48c7-b484-2d27fe6b610b.png",
+      "status": "CONDITIONAL_HD_CANDIDATE",
+      "runtimeFile": null,
+      "placement": null,
+      "generationPrompt": "Generate exactly one isolated original game sprite: one small stone headwall with dark circular drainage outlet and integrated apron, no water beyond the object. YZ Farm Life PSL-02 Sundanese farm, premium painted storybook game art, fixed orthographic 25-degree elevation, natural warm light, warm grey local stone and muted material colors. Complete silhouette, centered with generous margins, true transparent RGBA. No environment, external shadow, annotation, other objects, grids or text. One individual asset. This is a conditional candidate; only show the one outlet structure."
+    }
+  ]
+}
