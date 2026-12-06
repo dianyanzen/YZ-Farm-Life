@@ -237,6 +237,63 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "INF-10",
+                       "ownerId":  "STRUCT-004-support-candidate",
+                       "name":  "Fondasi jembatan",
+                       "sourceFile":  "masters/INF-10-bridge-stone-footing.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-square-footing",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             386,
+                                                             133,
+                                                             1139,
+                                                             870
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "1d56b85d5b3f471627da60459bf92c8ac3a99a2c030bc1695a8230903618792f",
+                       "gitBlob":  "7e2288f9b64d0f2d22a5e3315c334898b9d04acf",
+                       "provenance":  "Native Codex ImageGen call exec-8fbdaebe-b272-42e0-a80e-49a5eb702fb7; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "Create one original standalone HD game-art master candidate for YZ Farm Life PSL-02 asset INF-10, a single compact stone footing/pier base component for an existing village footbridge. Match the attached YZ Farm Life stone-and-wood material rendering, warm soft hand-painted light and clean silhouette. Fixed 25-degree orthographic three-quarter camera. One squat sturdy square masonry footing of fitted beige-gray stones with restrained moss in creases, broad stable base and flat timber-bearing top. Complete coherent component, centered with transparent padding and full silhouette. True transparent RGBA. Visual game artwork only, not structural engineering guidance. No bridge deck, posts, railings, river, water, ground, second foundation, scenery, cast shadow outside object, text, watermark or collage.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing PSL-02 footbridge STRUCT-004; exact support coordinates unverified",
+                                                  "geometryAltered":  false,
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 bridge footing visual candidate only; no runtime placement",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 386,
+                                                                 133,
+                                                                 1139,
+                                                                 870
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as isolated stone footing candidate",
+                                  "structuralGeometry":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "desktopMobile":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
