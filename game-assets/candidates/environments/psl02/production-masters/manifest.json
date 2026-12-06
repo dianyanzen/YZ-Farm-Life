@@ -130,6 +130,56 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "INF-08",
+                       "ownerId":  "STRUCT-004-deck",
+                       "name":  "Permukaan jembatan",
+                       "sourceFile":  "masters/INF-08-bridge-deck-material.png",
+                       "runtimeFile":  null,
+                       "variant":  "surface-master",
+                       "canvasSize":  [
+                                          1254,
+                                          1254
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             0,
+                                                             0,
+                                                             1254,
+                                                             1254
+                                                         ],
+                       "alphaRange":  [
+                                          255,
+                                          255
+                                      ],
+                       "sourceSHA256":  "20110eb0473ce4a669fae36cf57c5485d76a8ceab94bf60a045a8f25c085ffa9",
+                       "gitBlob":  "158bdb90086790baf3b90501659a3b131c4a90e1",
+                       "provenance":  "Native Codex ImageGen call exec-9f6c4cbd-4534-4f17-995d-c915bdffa500; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "Create a corrected seamless surface-material tile based on the attached wood-plank material. Preserve its warm YZ Farm Life hand-painted timber appearance and natural grain, redesign as a mathematically repeatable square tile with opposite edges continuing at the same positions. No border, edge fade, vignette, focal feature, perspective, cast shadow or broad lighting gradient. One coherent set of parallel narrow weathered hardwood planks, evenly lit flat surface, overhead 25-degree material orientation. Full opaque square image. No bridge structure, rail, river, scenery, people, text or watermark.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing STRUCT-004 footbridge deck",
+                                                  "geometryAltered":  false,
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "Existing PSL-02 footbridge deck material candidate only; runtime integration not started",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeOpaque":  "PASS",
+                                  "alphaRange":  [
+                                                     255,
+                                                     255
+                                                 ],
+                                  "visualReview":  "PASS as isolated wood material master",
+                                  "edgeContinuity":  "FAIL for seamless tiling; tested 3x3 tile edge MAE: left-right 9.63 RGB, top-bottom 49.53 RGB",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "desktopMobile":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
