@@ -3494,10 +3494,15 @@
       "name": "Pemotong rumput",
       "category": "Tools",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TLS-07-long-handled-scythe-imagegen.png"
+      ],
+      "sourceSHA256": "084b38a18ad0d7f2c097b20a9b979d7422d22e0865b7904df751a940bc989d66",
+      "provenance": "Native Codex ImageGen call exec-43e01eb4-1e65-4c70-89d4-c3bc626dc457"
     },
     {
       "id": "TLS-08",

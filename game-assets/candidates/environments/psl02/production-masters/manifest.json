@@ -8889,6 +8889,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TLS-07",
+                       "ownerId": "yanzen-grass-clearing-scythe-tool",
+                       "name": "Pemotong rumput (sabit panjang)",
+                       "sourceFile": "masters/TLS-07-long-handled-scythe-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-long-handled-scythe-with-offset-curved-steel-blade-and-cross-grip",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           44,
+                           10,
+                           1503,
+                           1015
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "084b38a18ad0d7f2c097b20a9b979d7422d22e0865b7904df751a940bc989d66",
+                       "gitBlob": "36c240ac410f292dcad74ce63f7ff78928cc640c",
+                       "provenance": "Native Codex ImageGen built-in call exec-43e01eb4-1e65-4c70-89d4-c3bc626dc457; generated 2026-12-06 with transparent background. TLS-03 referenced for blade material only. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TLS-03-sickle-imagegen.png",
+                       "generationPrompt": "One traditional Indonesian long-handled grass scythe (pemotong rumput), clearly distinct from a hand sickle: a long slender hardwood or bamboo snath with one short cross-grip near the middle and a broad shallow-curved forged steel blade offset at the lower end. Full tool only, clearly recognizable silhouette, proportionally much longer than TLS-03 hand sickle. Original high-resolution stylized cozy farming RPG artwork, hand-painted pixel-inspired detail, warm Sundanese rural palette; subtle wood grain and restrained worn steel. Orthographic three-quarter 25-degree view, entire implement visible on transparent canvas. Genuine transparent background, no glow, cast shadow, hands, character, grass, soil, second tool, text, logo, watermark, frame, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 grass-clearing scythe; world/held/inventory roles and exact scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Tool grip and blade pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone long-handled scythe master candidate for the planned multi-tile grass-clearing tool; distinct from TLS-03 hand sickle. No runtime export or gameplay integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               44,
+                               10,
+                               1503,
+                               1015
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one complete long-handled scythe; low-alpha edge aura is present and recorded without pixel alteration",
+                           "runtimeScale": "NOT_RUN",
+                           "gripAlignment": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
