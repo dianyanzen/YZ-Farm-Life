@@ -4007,6 +4007,25 @@
       "qa": "RGBA true alpha; threshold8 bounds [400, 70, 623, 1481]; corners zero; one coop post visually reviewed.",
       "auditNotes": "Existing FRM-15 post is for garden fence and a different owner; not shared. Coop shell was used only as material reference.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 412,
+      "assetId": "VEG-21",
+      "ownerId": "yanzen-vegetation-wildflower-clump",
+      "name": "Ornamen bunga pinggir kebun",
+      "location": "PSL-02 garden-edge flower-clump instance",
+      "method": "KEEP_EXISTING_CANDIDATE",
+      "existingAssetsReviewed": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-21-wildflower-clump-imagegen.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-21-wildflower-clump-imagegen.png",
+      "candidateSHA256": "045286f0106b3df0f0f777df0b566fbb0ba53eb42311028c141b67836ccf85fe",
+      "gitBlob": "caf2278c1eea21f3ddf3d52582b0aae4584789ee",
+      "provenance": "Existing registered VEG-21 candidate under owner yanzen-vegetation-wildflower-clump; no new file generated.",
+      "qa": "Existing manifest owner, source SHA-256, and Git blob verified.",
+      "auditNotes": "Same wildflower-clump owner covers this garden-edge instance; do not create a duplicate or share across another owner.",
+      "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
