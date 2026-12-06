@@ -4280,6 +4280,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "VEG-11",
+                       "ownerId":  "yanzen-vegetation-low-shrub",
+                       "name":  "Semak hijau rendah",
+                       "sourceFile":  "masters/VEG-11-low-tropical-shrub.png",
+                       "runtimeFile":  null,
+                       "variant":  "compact-dense-low-green-shrub",
+                       "canvasSize":  [
+                                          1448,
+                                          1086
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             122,
+                                                             134,
+                                                             1324,
+                                                             909
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "b17ddc6dccd9e0b6a542a2c685265ec845216674df9c4438563ffd8b556783ef",
+                       "gitBlob":  "3345b9f46e993122766792cbd4b166cf527261f6",
+                       "provenance":  "Native Codex ImageGen call exec-c80a20a8-4108-4511-b2c7-1090d5250321; generated 2026-12-06",
+                       "styleReference":  "game-assets/masters/terrain/psl-02/revitalization-v2/banana-master.png",
+                       "generationPrompt":  "One compact low Indonesian garden shrub with broad dense mound silhouette of overlapping leaves, varied green tones and new shoots, no flowers or fruit, transparent RGBA, warm painterly Sundanese 2.5D game art.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu garden/path margins; footprint and clearance pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 low shrub HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 122,
+                                                                 134,
+                                                                 1324,
+                                                                 909
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one low dense tropical shrub cutout with clean margins",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
