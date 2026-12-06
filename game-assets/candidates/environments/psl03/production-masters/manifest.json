@@ -353,6 +353,160 @@
         }
       ],
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-294",
+      "workOrderNumber": 294,
+      "ownerId": "psl03-gang-four-way-road-intersection",
+      "name": "Jalan gang persimpangan",
+      "sourceFile": "masters/TER-294-alley-road-intersection-imagegen.png",
+      "runtimeFile": null,
+      "variant": "four-way-cross-intersection-equal-width-arms",
+      "canvasSize": [
+        1254,
+        1254
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "a6713e0dbebf5bb14b69ed094fcf9ff21975af317389ea6e6bbb0340d91a79e1",
+      "gitBlob": "09cb151024fe1a7a7536d396ff78d4e16de1a023",
+      "provenance": "Native Codex ImageGen base call exec-17590744-ef46-4d13-911b-1602a15352b7; edge-connectivity correction call exec-f1788390-df58-4241-8f3a-09c5da13a261; generated 2026-12-07; final corrected PNG copied byte-for-byte.",
+      "generationPrompt": "Square 4-way compacted-earth intersection, equal-width road arms reaching every canvas edge with full opacity, short grass borders, true transparent outside; 25-degree orthographic YFL 2.5D.",
+      "consumer": "PSL-03 four-way alley intersection connector candidate; no runtime integration.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu road network",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "GROUND_PATH",
+        "scale": "NOT_VALIDATED",
+        "reason": "Connector width, scene placement, and fit with straight/bend pieces require review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "boundaryAlphaAbove32CountsTopBottomLeftRight": [
+          335,
+          334,
+          276,
+          275
+        ],
+        "boundaryMaximumAlphaTopBottomLeftRight": [
+          255,
+          253,
+          254,
+          255
+        ],
+        "outsideCornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "centerAlpha": 253,
+        "connectorContinuity": "PASS: all four arms reach their respective canvas edge at alpha >32; initial generation failed this check and was corrected by ImageGen edit",
+        "visualReview": "PASS: one cross-shaped four-way compacted-earth intersection with quiet grassy shoulders, no props",
+        "atomicity": "PASS: one intersection connector",
+        "runtimeGeometry": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "existingRuntimeAssets": [
+        {
+          "file": "public/game/assets/terrain/gang/road-0.svg",
+          "gitBlob": "e766a14a6f464b8f2bf54f5f1d15198e310cc576",
+          "canonicalSHA256": "8904f58c63ab5412e8ff38b1e3b279cd834f503207d9582cce6d07bc499392d3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-1.svg",
+          "gitBlob": "c628abd010b9bbdf43cf74989d8195df20f4b87a",
+          "canonicalSHA256": "173212a6801df4bfcfbd92b5b2203f7e0515f244ed767d0154762550386c24d2",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-2.svg",
+          "gitBlob": "ce72c656aea1515145b9988a24b23676bb5fa646",
+          "canonicalSHA256": "b70450b71ec7d396ac315ae7a36fa4c2a05b908367f5f288e2754887c682eb99",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-3.svg",
+          "gitBlob": "f0173871ea401ac52c6629bfacc32f327ac27a2d",
+          "canonicalSHA256": "fcd90f8b8d7f9cd1333e911470444afd7a25cc70e497b28311278c5e2846f63c",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-4.svg",
+          "gitBlob": "f2ed00e9245f3de3d0074a902d52cee6550ece20",
+          "canonicalSHA256": "abe9b6b85c93a71fbda6a6e5e534718b04d1b0c6a0eeac86d792dd58a465346f",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-5.svg",
+          "gitBlob": "8f676440596f9a75dae3a81da77c5b8840d70152",
+          "canonicalSHA256": "f3e0a941ecd1ffa7bb8ec851c790fd4291ced30c5c8333d20857df554ca205b3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-6.svg",
+          "gitBlob": "cb857e0c9f3c03db413a829dddea99f681682a85",
+          "canonicalSHA256": "e21cd9c0f0555dc499ea5846af0afe47a7df62be359ffa0306715b9e440685b7",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-7.svg",
+          "gitBlob": "96cf035898170b3a43294d3598d00742e0320302",
+          "canonicalSHA256": "3b52b9d25ef7841414c462c75e2c2d1f77a7e4cce35bb288b535cb2ee8b71171",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        }
+      ],
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

@@ -1721,5 +1721,31 @@
     "auditNotes": "Existing runtime road-0..7 are independent 96x96 SVG surface tiles, not directional bend geometry; their canonical Git blobs match the migration manifest. Candidate orientation is explicitly left-to-bottom and awaits route/scale review.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 294,
+    "assetId": "TER-294",
+    "name": "Jalan gang persimpangan",
+    "location": "PSL-03 Gang Pasirluyu / four-way intersection",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "public/game/assets/terrain/gang/road-0.svg",
+      "public/game/assets/terrain/gang/road-1.svg",
+      "public/game/assets/terrain/gang/road-2.svg",
+      "public/game/assets/terrain/gang/road-3.svg",
+      "public/game/assets/terrain/gang/road-4.svg",
+      "public/game/assets/terrain/gang/road-5.svg",
+      "public/game/assets/terrain/gang/road-6.svg",
+      "public/game/assets/terrain/gang/road-7.svg",
+      "game-assets/catalog/atomic-terrain-migration.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-294-alley-road-intersection-imagegen.png",
+    "candidateSHA256": "a6713e0dbebf5bb14b69ed094fcf9ff21975af317389ea6e6bbb0340d91a79e1",
+    "gitBlob": "09cb151024fe1a7a7536d396ff78d4e16de1a023",
+    "provenance": "Native Codex ImageGen base call exec-17590744-ef46-4d13-911b-1602a15352b7; edge-connectivity correction call exec-f1788390-df58-4241-8f3a-09c5da13a261; generated 2026-12-07; final corrected PNG copied byte-for-byte.",
+    "qa": "[1254, 1254] RGBA; alpha [0, 255]; top/bottom/left/right edge pixels alpha>32 counts [335, 334, 276, 275]; outer corner alpha [0, 0, 0, 0]; center alpha 253.",
+    "auditNotes": "Existing road-0..7 are independent 96x96 full-surface SVG tiles, not geometric intersection pieces; canonical Git blobs match migration catalog. First ImageGen output did not meet connector threshold and was not retained as candidate; corrected image was tested across all four edges. Placement/scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }
