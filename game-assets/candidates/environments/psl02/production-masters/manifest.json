@@ -1872,6 +1872,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "SHD-08",
+                       "ownerId":  "yanzen-tool-shed-fertilizer-sack",
+                       "name":  "Karung pupuk",
+                       "sourceFile":  "masters/SHD-08-tied-fertilizer-sack.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-closed-tied-woven-sack-green-stripe",
+                       "canvasSize":  [
+                                          1199,
+                                          1312
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             165,
+                                                             128,
+                                                             1022,
+                                                             1230
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "fcc6ffb513d9e588753a380b063e8aa456db158601bf396e47026dbbdb3835e1",
+                       "gitBlob":  "c3a571b297445daa223553fb1e908cc91a9431fb",
+                       "provenance":  "Native Codex ImageGen edit call exec-169b4d7e-ea32-47f2-a331-19927b8ed971; generated 2026-12-06; initial open-mouth candidate rejected",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "Corrected previous sack into one fully closed fertilizer sack; no opening or visible hollow interior. Tan woven burlap, subtle green stitched stripe, natural bulging shape, tightly tied top with cord. Warm YZ Farm Life hand-painted 3D style, fixed 25-degree three-quarter view. One isolated sack, transparent RGBA, generous padding. No text, logo, chemicals, second sack, backdrop or extra objects.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Tool shed fertilizer storage; exact safe placement and spacing unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 fertilizer sack master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 165,
+                                                                 128,
+                                                                 1022,
+                                                                 1230
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS: one tied closed woven fertilizer sack",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
