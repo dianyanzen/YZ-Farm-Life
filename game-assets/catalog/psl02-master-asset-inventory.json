@@ -4881,17 +4881,23 @@
         "auditNotes": "No standalone butterfly master was found; lower-resolution exploration fauna is not equivalent. Generated one isolated butterfly, verified SHA-256, Git blob, RGBA decode, and neutral-background alpha. Animation and scene scale pending."
       },
     {
-      "id": "ANI-02",
-      "name": "Capung",
-      "category": "Ambient wildlife",
-      "priority": "P1",
-      "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "ANI-02",
+        "name": "Capung",
+        "category": "Ambient wildlife",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "HYBRID_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/ANI-02-dragonfly.png"
+        ],
+        "sourceSHA256": "6d25c99023baee44167e609da7e8b91f6ecbce140f06025fd236c60e56857b7f",
+        "provenance": "Native Codex ImageGen call exec-2f883c9e-3d86-4aa6-bb97-bbff8bda4cc6; generated 2026-12-06",
+        "auditNotes": "One dragonfly with four transparent veined wings, segmented body, and antennae; visually reviewed. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Alpha margins, animation, scene scale, and owner review pending."
+      },
     {
       "id": "ANI-03",
       "name": "Lebah",
