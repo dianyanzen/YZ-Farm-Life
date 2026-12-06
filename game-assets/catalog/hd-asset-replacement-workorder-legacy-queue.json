@@ -3927,6 +3927,25 @@
       "qa": "RGBA alpha; threshold8 bounds [18, 32, 1519, 972]; corner alpha [0, 0, 1, 0]; canopy-only visually verified.",
       "auditNotes": "No existing bright canopy master with this owner found; separate from full Tree-01 to Tree-04 masters.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 408,
+      "assetId": "PSL02-WO-408",
+      "name": "Tajuk pohon area teduh",
+      "location": "PSL-02 shaded canopy layer",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-408-shaded-tree-canopy-imagegen.png",
+      "candidateSHA256": "e87d59c042aba2de05d0482e6e37123802443539c7dc7d557b073a992b96db80",
+      "gitBlob": "65e97e6f09d14fd06e91655f08a5fa7a5b4e905e",
+      "canvasSize": [
+          1536,
+          1024
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen call exec-49c7ab5d-3756-4207-9d0c-2eb548e1dc7e; generated 2026-12-07; no separate shaded-canopy owner master found; copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold8 bounds [42, 24, 1484, 1014]; corners all zero; canopy-only and shaded palette visually checked.",
+      "auditNotes": "No existing owner-specific shaded canopy master found; isolated candidate only.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
