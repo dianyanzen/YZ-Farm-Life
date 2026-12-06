@@ -12780,6 +12780,54 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-345",
+                       "workOrderNumber": 345,
+                       "ownerId": "gameplay-warung-bala-bala",
+                       "name": "Bala-bala",
+                       "sourceFile": "masters/PSL02-WO-345-bala-bala-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single irregular golden vegetable fritter with visible cabbage, carrot and scallion",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "62864214dcdf3ec2900f50fd80b677a4812de5fe6d96af5909bd6a3d1bb45c36",
+                       "gitBlob": "c3f955ef1a1125e456bec7de92b9b026a3e3ad90",
+                       "provenance": "Native Codex ImageGen call exec-2c36b657-b64d-429d-ad0a-cd7f03b71d92; generated 2026-12-07; source PNG preserved byte-for-byte.",
+                       "generationPrompt": "One original standalone bala-bala (Sundanese Indonesian vegetable fritter) food item for YZ Farm Life, premium warm hand-painted cozy farming RPG inventory art, fixed 25-degree orthographic three-quarter close-up. Show one single irregular round golden-brown deep-fried vegetable fritter with visible fine strands of cabbage, carrot and scallion embedded in crisp batter, appetizing but natural, modest oil sheen. One fritter only, no plate, dipping sauce, other food, basket, hand, packaging, UI, label, text, logo, watermark, steam cloud, shadow, glow, background, frame or collage. Complete isolated silhouette centered with generous transparent padding, genuine transparent RGBA. Preserve traditional food identity; decorative asset only.",
+                       "consumer": "WARUNG_MENU item bala-bala; existing gameplay price=15; no runtime integration.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Warung menu/product inventory; exact display scale pending",
+                           "displaySizeWorldPx": null,
+                           "depth": "INVENTORY_PRODUCT",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "Current purchase menu remains unchanged; this artwork is not connected to purchase or consumption UI."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               206,
+                               82,
+                               1307,
+                               941
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "singleBalaBala": "PASS by visual inspection",
+                           "noPlateOrSauce": "PASS",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

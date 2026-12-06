@@ -2742,6 +2742,21 @@
     "qa": "Existing isolated cucumber produce master and source hash verified; legibility at inventory icon scale is not validated.",
     "auditNotes": "FRM-06 exactly represents harvested cucumber produce and avoids a duplicate. It is a world/harvest prop candidate; icon crop and owner visual review remain pending. No runtime integration.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 345,
+    "assetId": "PSL02-WO-345",
+    "name": "Bala-bala",
+    "location": "Warung/inventory food candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-345-bala-bala-imagegen.png",
+    "candidateSHA256": "62864214dcdf3ec2900f50fd80b677a4812de5fe6d96af5909bd6a3d1bb45c36",
+    "gitBlob": "c3f955ef1a1125e456bec7de92b9b026a3e3ad90",
+    "manifestFile": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-2c36b657-b64d-429d-ad0a-cd7f03b71d92; source PNG preserved byte-for-byte.",
+    "qa": "RGBA 1536x1024; corners alpha [0, 0, 0, 0]; one vegetable fritter only.",
+    "auditNotes": "No bala-bala food master found. Menu identity and price 15 were read from model.ts; gameplay and pricing remain unchanged.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }
