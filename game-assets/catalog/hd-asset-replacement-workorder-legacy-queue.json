@@ -2647,6 +2647,21 @@
     "qa": "Existing transparent public-board candidate and hash verified; river-specific content, mounting, scale and placement remain pending.",
     "auditNotes": "Reuse the generic blank notice board as a review candidate; no river text was fabricated and no runtime integration or deployment occurred.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 339,
+    "assetId": "PSL04-WO-339",
+    "name": "Pelampung pancing",
+    "location": "PSL-04 Bantaran Sungai / fishing gear candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl04/production-masters/masters/PSL04-WO-339-fishing-float-imagegen.png",
+    "candidateSHA256": "62df25dc8f059b30229f5ebdf1370fec37845d3b81e048493b60ce3f136eec41",
+    "gitBlob": "25bce5b0521574ccd8a59051506f5a0df85ed6b1",
+    "manifestFile": "game-assets/candidates/environments/psl04/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-406c7a2d-7e3e-4f26-8371-d6399ae2f296; source PNG retained byte-for-byte.",
+    "qa": "RGBA 1536x1024; corner alpha [0, 0, 0, 0]; single float visually verified; separate from rod, line, hook and bait.",
+    "auditNotes": "No existing standalone float master found. Inventory contains a fishing rod but no float; no runtime integration or fishing-state changes.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }
