@@ -5062,9 +5062,15 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/derived/FX-02-village-shade-tree-ground-shadow-cpu.png"
+      ],
+      "sourceSHA256": "62c0e2648aa813900bd65d5ecb3580a11f1e267c5ace3f9afd5ed03a39107f4a",
+      "provenance": "Deterministic CPU silhouette projection with Pillow 12.1.1; source image was not altered; generated 2026-12-06. Transform: alpha mask resized to 24% height, offset +7% canvas width and 77% canvas height, Gaussian blur radius 2% width, maximum alpha 72.",
+      "auditNotes": "No reusable tree-shadow master or runtime renderer was found. Added deterministic CPU projection derived from VEG-10 only; threshold-32 alpha bounds are recorded and clear canvas edges. Visual quality and sunlight direction still require owner review; no runtime integration."
     },
     {
       "id": "FX-03",

@@ -10805,6 +10805,59 @@
                        "proceduralFlightAndGlow": "NOT_IMPLEMENTED"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
-                   }
+                   },
+                                                                            {
+                                        "assetId": "FX-02",
+                                        "ownerId": "yanzen-veg-10-village-shade-tree",
+                                        "name": "Bayangan pohon peneduh",
+                                        "sourceFile": "derived/FX-02-village-shade-tree-ground-shadow-cpu.png",
+                                        "runtimeFile": null,
+                                        "variant": "soft-rightward-ground-projection-from-VEG-10-tree-silhouette",
+                                        "canvasSize": [
+                                          1209,
+                                          1301
+                                        ],
+                                        "visibleAlphaBoundsThreshold32": [
+                                          146,
+                                          881,
+                                          1080,
+                                          1194
+                                        ],
+                                        "alphaRange": [
+                                          0,
+                                          96
+                                        ],
+                                        "sourceSHA256": "62c0e2648aa813900bd65d5ecb3580a11f1e267c5ace3f9afd5ed03a39107f4a",
+                                        "gitBlob": "f880a40539b29b17a1234e4861f42dfcb88e7e25",
+                                        "sourceAsset": "masters/VEG-10-village-shade-tree.png",
+                                        "sourceAssetSHA256": "b7abc9bce5878fcc8812c07e15374be53cd1392367bb0b8500c7b0bc8e61c831",
+                                        "provenance": "Deterministic CPU projection of VEG-10 alpha using Pillow 12.1.1; source artwork unchanged; generated 2026-12-06. Transform: alpha scaled to 90% width and 28% height, offset +5% width and 66% height, Gaussian blur radius 0.8% width, max alpha 96.",
+                                        "candidatePlacement": {
+                                          "status": "REVIEW_REQUIRED",
+                                          "proposedOwner": "VEG-10 village shade tree only; sunlight vector and world scale pending",
+                                          "footprintTiles": null,
+                                          "displaySizeWorldPx": null,
+                                          "groundAnchor": null,
+                                          "zDepth": null
+                                        },
+                                        "consumer": "PSL-02 VEG-10 tree-shadow HD candidate only; not integrated",
+                                        "qa": {
+                                          "imageDecode": "PASS",
+                                          "sourceAlphaUsed": "PASS",
+                                          "deterministicTransform": "PASS",
+                                          "alphaBoundsThreshold32": [
+                                            146,
+                                            881,
+                                            1080,
+                                            1194
+                                          ],
+                                          "boundaryCheck": "PASS: threshold-32 shadow clears canvas edges",
+                                          "visualReview": "PENDING_OWNER_REVIEW",
+                                          "lightDirection": "ASSUMED_RIGHTWARD_CANDIDATE",
+                                          "runtime": "NOT_RUN",
+                                          "ownerVisualApproval": "PENDING"
+                                        },
+                                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                                      }
                ]
 }
