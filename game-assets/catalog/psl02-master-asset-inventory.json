@@ -1224,12 +1224,49 @@
       "name": "Pagar pembatas jalan",
       "category": "Roads and infrastructure",
       "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "KEEP_MASTER_CPU_DERIVATIVE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-16-roadside-barrier.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-16-roadside-barrier-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "25eef8d985e41549391cf2e922477960b4f1b3a8f2dc39efa64e57e676ae7785",
+      "candidateSHA256": "4055155b505cb42bfe6b8840232ec9392fe49a5878c74d3119c368849b2ebc22",
+      "provenance": "Existing Native Codex ImageGen exec-0a46156b-6e8b-4e86-9c4c-2fcac7563e06 preserved unchanged; separate CPU alpha cleanup removes values below 32; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "sourceDimensions": [
+          1536,
+          1024
+        ],
+        "candidateDimensions": [
+          1536,
+          1024
+        ],
+        "sourceAlphaBoundsThreshold32": [
+          302,
+          251,
+          1234,
+          804
+        ],
+        "candidateAlphaBoundsThreshold32": [
+          302,
+          251,
+          1234,
+          804
+        ],
+        "boundaryCheck": "PASS: no alpha >=32 touches canvas edges",
+        "visualReview": "PASS: single low stone-and-wood roadside barrier on neutral background",
+        "roadClearance": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "WAT-01",

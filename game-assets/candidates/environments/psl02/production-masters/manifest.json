@@ -304,6 +304,7 @@
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
+                                  "alphaCleanupDerivative":  "PASS; alpha below 32 set to zero; original master preserved",
                                   "visualReview":  "PASS as isolated stone footing candidate",
                                   "structuralGeometry":  "NOT_VALIDATED",
                                   "runtimeScale":  "NOT_RUN",
@@ -615,6 +616,9 @@
                        "ownerId":  "psl02-roadside-boundary",
                        "name":  "Pagar pembatas jalan",
                        "sourceFile":  "masters/INF-16-roadside-barrier.png",
+                       "candidateFile":  "derived/INF-16-roadside-barrier-alpha-clean-v1.png",
+                       "candidateSHA256":  "4055155b505cb42bfe6b8840232ec9392fe49a5878c74d3119c368849b2ebc22",
+                       "candidateGitBlob":  "f1c5156e75c4bbefe2c44eac115ccff23caa461f",
                        "runtimeFile":  null,
                        "variant":  "single-low-road-edge-segment",
                        "canvasSize":  [
