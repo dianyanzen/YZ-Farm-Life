@@ -2692,6 +2692,21 @@
     "qa": "RGBA 1536x1024; corner alpha [0, 0, 0, 0]; one pellet visually verified, distinct from its future pack/container.",
     "auditNotes": "No standalone bait-pellet master found; runtime has a bait count and cast consumes one pellet, but no asset integration was made.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 342,
+    "assetId": "PSL04-WO-342",
+    "name": "Tali pancing",
+    "location": "PSL-04 Bantaran Sungai / fishing gear candidate",
+    "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+    "candidateMasterFile": "game-assets/candidates/environments/psl04/production-masters/masters/PSL04-WO-342-fishing-line-coil-imagegen.png",
+    "candidateSHA256": "f72417a4780a9f073ab88c0469b4bf9d3a5f4bf5af0511baea8d018000478342",
+    "gitBlob": "7183ab99b9f5c8ee67f8652d407bb3e5a4e11910",
+    "manifestFile": "game-assets/candidates/environments/psl04/production-masters/manifest.json",
+    "provenance": "Native Codex ImageGen call exec-6e85f815-6208-4cd0-b97a-97d127a4e5e2; source PNG retained byte-for-byte.",
+    "qa": "RGBA 1536x1024; corners alpha [0, 0, 0, 0]; single continuous loose line coil visually verified, separate from rod, hook, float and bait.",
+    "auditNotes": "No separate fishing-line master found; rod master omits line. Fishing rendering and rod-guide attachment remain pending; no runtime integration.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }
   ]
 }

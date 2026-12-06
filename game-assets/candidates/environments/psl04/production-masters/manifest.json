@@ -367,6 +367,54 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "PSL04-WO-342",
+      "workOrderNumber": 342,
+      "ownerId": "psl04-fishing-line",
+      "name": "Tali pancing",
+      "sourceFile": "masters/PSL04-WO-342-fishing-line-coil-imagegen.png",
+      "runtimeFile": null,
+      "variant": "single loose oval coil of continuous pale-olive monofilament with one short free end; no spool",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "sourceSHA256": "f72417a4780a9f073ab88c0469b4bf9d3a5f4bf5af0511baea8d018000478342",
+      "gitBlob": "7183ab99b9f5c8ee67f8652d407bb3e5a4e11910",
+      "provenance": "Native Codex ImageGen call exec-6e85f815-6208-4cd0-b97a-97d127a4e5e2; generated 2026-12-07; source PNG preserved byte-for-byte.",
+      "generationPrompt": "One original standalone fishing line (tali pancing) game-art asset for YZ Farm Life, premium warm hand-painted cozy Sundanese farming RPG item style, fixed 25-degree orthographic three-quarter close-up. Show a single continuous fine translucent pale-olive monofilament fishing line neatly coiled into a small flat loose oval loop, with one short free end and a clear readable silhouette; no spool or reel. The line only: absolutely no hook, float, bait, rod, fish, hand, packaging, water, UI, text, logo, watermark, shadow, glow, background, frame or collage. Complete single independent object centered with generous transparent padding, genuine transparent RGBA. Decorative game asset only.",
+      "consumer": "PSL-04 candidate master only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Fishing rod guide/cast effect or inventory preview; exact use pending",
+        "displaySizeWorldPx": null,
+        "depth": "FISHING_PROP",
+        "scale": "NOT_VALIDATED",
+        "reason": "The runtime rod contains guides but no line artwork; attachment path and cast rendering are not defined."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          221,
+          213,
+          1299,
+          831
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oneContinuousCoil": "PASS by visual inspection",
+        "noSpoolOrTackle": "PASS",
+        "runtimeAttachment": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
