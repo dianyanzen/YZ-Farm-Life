@@ -4904,11 +4904,17 @@
       "category": "Ambient wildlife",
       "priority": "P1",
       "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/ANI-03-honeybee.png"
+      ],
+      "sourceSHA256": "27184673745cd6623d5726523883d32541a15a95981247f23486b9bf04d92417",
+      "provenance": "Existing native Codex ImageGen call exec-45ee69cb-a0ec-4881-bdd3-5c37ff1629b3; generated 2026-12-06; verified production-master manifest and source hash",
+      "auditNotes": "Existing 1536x1024 RGBA single honeybee master verified against manifest SHA-256 and Git blob; alpha bounds and boundary check recorded as PASS. Clearances, world scale, runtime animation, and owner visual approval remain pending."
     },
     {
       "id": "ANI-04",
