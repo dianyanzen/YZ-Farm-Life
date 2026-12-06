@@ -10070,6 +10070,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "LST-04-v2",
+                       "ownerId": "psl02-chicken-nest",
+                       "name": "Sarang ayam anyaman kosong",
+                       "sourceFile": "masters/LST-04-empty-woven-chicken-nest-imagegen-v2.png",
+                       "runtimeFile": null,
+                       "variant": "single-empty-shallow-woven-bamboo-chicken-nesting-basket-with-straw",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           224,
+                           120,
+                           1296,
+                           912
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "6a782decf90f5101ae5461d57a8f35737dbe0b83a7ae34b6366bc5c65c740912",
+                       "gitBlob": "20ebf59214870fcae30cc4960cc992c3b60e42e0",
+                       "provenance": "Native Codex ImageGen built-in call exec-1af811eb-d95c-45bf-813d-fb3090cee23d; generated 2026-12-06 with transparent background, referenced existing LST-04 for weave/style only. Corrected atomicity: no egg or animal included. Original composite LST-04 file preserved unchanged but marked superseded in inventory.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/LST-04-woven-chicken-nest.png",
+                       "generationPrompt": "Create one corrected standalone chicken nesting basket master for YZ Farm Life, matching the reference's woven bamboo craftsmanship and warm hand-painted pixel-inspired Sundanese rural farming RPG style, 25-degree orthographic three-quarter view. Show one shallow round tightly woven bamboo nest bowl with a clean soft straw lining. The nest must be completely EMPTY: absolutely no egg, chick, chicken, feathers, feed or other object. Keep the full basket silhouette isolated and centered with transparent padding. No coop, wall, ground, cast shadow, glow, background, checkerboard, collage, frame, text or watermark. Genuine transparent background. This is only the nest asset; eggs are a separate master.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Empty chicken nest only; LST-05 egg is separate; coop installation and interaction remain unvalidated",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Basket base center; nesting mount and z-depth not calibrated",
+                           "zDepth": null
+                       },
+                       "consumer": "Atomic empty nest candidate. The earlier LST-04 composite that contains an egg is retained as superseded, incompatible evidence and is not approved. No runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               224,
+                               120,
+                               1296,
+                               912
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one empty woven nest basket with straw only",
+                           "atomicity": "PASS: egg excluded",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

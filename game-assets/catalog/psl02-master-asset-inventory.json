@@ -3941,11 +3941,20 @@
       "category": "Poultry and compost",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-04-empty-woven-chicken-nest-imagegen-v2.png"
+      ],
+      "sourceSHA256": "6a782decf90f5101ae5461d57a8f35737dbe0b83a7ae34b6366bc5c65c740912",
+      "provenance": "Native Codex ImageGen call exec-1af811eb-d95c-45bf-813d-fb3090cee23d",
+      "supersededCandidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-04-woven-chicken-nest.png"
+      ],
+      "auditNotes": "Old nest master contains an egg, violating one-object-per-file; preserved unchanged and superseded by this empty-basket candidate. Egg remains a separate asset owner."
     },
     {
       "id": "LST-05",
