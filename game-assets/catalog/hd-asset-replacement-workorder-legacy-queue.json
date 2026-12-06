@@ -1695,5 +1695,31 @@
     "auditNotes": "Existing road-0..7 are separate 96x96 pixel-aligned SVG material tiles registered to drawModularGround; no HD masters found. Candidate is road-surface material only; it does not define straight route geometry. Zone scale and continuity with turns/intersections pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 293,
+    "assetId": "TER-293",
+    "name": "Jalan gang belokan",
+    "location": "PSL-03 Gang Pasirluyu / alley route bend",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "public/game/assets/terrain/gang/road-0.svg",
+      "public/game/assets/terrain/gang/road-1.svg",
+      "public/game/assets/terrain/gang/road-2.svg",
+      "public/game/assets/terrain/gang/road-3.svg",
+      "public/game/assets/terrain/gang/road-4.svg",
+      "public/game/assets/terrain/gang/road-5.svg",
+      "public/game/assets/terrain/gang/road-6.svg",
+      "public/game/assets/terrain/gang/road-7.svg",
+      "game-assets/catalog/atomic-terrain-migration.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-293-alley-road-bend-left-to-bottom-imagegen.png",
+    "candidateSHA256": "ad180610c447d2d01ff505caa74b987bce050a4a0f91611967cdbfd23ce9bd6d",
+    "gitBlob": "266a26013d91e3c9592407581643c0e246c15d98",
+    "provenance": "Native Codex ImageGen call exec-04a5fc2a-6869-4e72-a6c7-7a4600a30955; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "[1536, 1024] RGBA; alpha [0, 254]; alpha-32 bounds [0, 26, 1245, 1024]; connector alpha samples {'leftEntry': 251, 'bottomExit': 239, 'upperRightOutside': 0, 'lowerLeftOutside': 0}.",
+    "auditNotes": "Existing runtime road-0..7 are independent 96x96 SVG surface tiles, not directional bend geometry; their canonical Git blobs match the migration manifest. Candidate orientation is explicitly left-to-bottom and awaits route/scale review.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }

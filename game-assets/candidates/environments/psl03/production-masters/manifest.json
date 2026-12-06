@@ -205,6 +205,154 @@
         }
       ],
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-293",
+      "workOrderNumber": 293,
+      "ownerId": "psl03-gang-road-bend-left-to-bottom",
+      "name": "Jalan gang belokan",
+      "sourceFile": "masters/TER-293-alley-road-bend-left-to-bottom-imagegen.png",
+      "runtimeFile": null,
+      "variant": "90-degree-left-entry-to-bottom-exit-compacted-earth-bend",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        0,
+        26,
+        1245,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "ad180610c447d2d01ff505caa74b987bce050a4a0f91611967cdbfd23ce9bd6d",
+      "gitBlob": "266a26013d91e3c9592407581643c0e246c15d98",
+      "provenance": "Native Codex ImageGen call exec-04a5fc2a-6869-4e72-a6c7-7a4600a30955; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One isolated modular L-shaped compacted-earth alley bend; 90-degree smooth curve enters from left edge and exits bottom edge, constant lane width, ochre earth with fine grit, short-grass shoulders; no buildings or props; 25-degree orthographic 2.5D, transparent outside the path silhouette.",
+      "consumer": "PSL-03 alley bend connector candidate only; route geometry/runtime integration not performed.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 Gang Pasirluyu alley network",
+        "orientation": "left entry to bottom exit",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "GROUND_PATH",
+        "scale": "NOT_VALIDATED",
+        "reason": "Actual route orientation, connector width, tile footprint and join with straight/intersection pieces require layout review."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          0,
+          26,
+          1245,
+          1024
+        ],
+        "boundarySamplesAlpha": {
+          "leftEntry": 251,
+          "bottomExit": 239,
+          "upperRightOutside": 0,
+          "lowerLeftOutside": 0
+        },
+        "edgeConnectivity": "PASS: road silhouette reaches left and bottom connector edges; exterior opposite corners alpha=0",
+        "visualReview": "PASS: single 90-degree compacted-earth bend with grassy shoulders; no extra props",
+        "atomicity": "PASS: one directional bend connector",
+        "runtimeGeometry": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "existingRuntimeAssets": [
+        {
+          "file": "public/game/assets/terrain/gang/road-0.svg",
+          "gitBlob": "e766a14a6f464b8f2bf54f5f1d15198e310cc576",
+          "canonicalSHA256": "8904f58c63ab5412e8ff38b1e3b279cd834f503207d9582cce6d07bc499392d3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-1.svg",
+          "gitBlob": "c628abd010b9bbdf43cf74989d8195df20f4b87a",
+          "canonicalSHA256": "173212a6801df4bfcfbd92b5b2203f7e0515f244ed767d0154762550386c24d2",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-2.svg",
+          "gitBlob": "ce72c656aea1515145b9988a24b23676bb5fa646",
+          "canonicalSHA256": "b70450b71ec7d396ac315ae7a36fa4c2a05b908367f5f288e2754887c682eb99",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-3.svg",
+          "gitBlob": "f0173871ea401ac52c6629bfacc32f327ac27a2d",
+          "canonicalSHA256": "fcd90f8b8d7f9cd1333e911470444afd7a25cc70e497b28311278c5e2846f63c",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-4.svg",
+          "gitBlob": "f2ed00e9245f3de3d0074a902d52cee6550ece20",
+          "canonicalSHA256": "abe9b6b85c93a71fbda6a6e5e534718b04d1b0c6a0eeac86d792dd58a465346f",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-5.svg",
+          "gitBlob": "8f676440596f9a75dae3a81da77c5b8840d70152",
+          "canonicalSHA256": "f3e0a941ecd1ffa7bb8ec851c790fd4291ced30c5c8333d20857df554ca205b3",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-6.svg",
+          "gitBlob": "cb857e0c9f3c03db413a829dddea99f681682a85",
+          "canonicalSHA256": "e21cd9c0f0555dc499ea5846af0afe47a7df62be359ffa0306715b9e440685b7",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        },
+        {
+          "file": "public/game/assets/terrain/gang/road-7.svg",
+          "gitBlob": "96cf035898170b3a43294d3598d00742e0320302",
+          "canonicalSHA256": "3b52b9d25ef7841414c462c75e2c2d1f77a7e4cce35bb288b535cb2ee8b71171",
+          "dimensions": [
+            96,
+            96
+          ],
+          "status": "STATIC_VERIFIED_VISUAL_RUNTIME_NOT_RUN"
+        }
+      ],
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
