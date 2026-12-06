@@ -4072,6 +4072,29 @@
       "qa": "RGBA true alpha; threshold8 bounds [214, 69, 919, 1232]; corners zero; deck, rails and end beams visually reviewed.",
       "auditNotes": "INF-08 is a separate STRUCT-004 owner and was only a style reference; PSL-04 bridge likewise not reused. Orientation remains to be checked at integration.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 415,
+      "assetId": "PSL02-WO-415",
+      "name": "Tanaman hias halaman",
+      "location": "PSL-02 yard ornamental plant",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "existingAssetsReviewed": [
+          "game-assets/catalog/psl02-master-asset-inventory.json",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-415-yard-ornamental-foliage-imagegen.png",
+      "candidateSHA256": "67b810f9bb05d1c2df7257c0ed66be8cbd99cfce95b44b35e75f8b5ed5fbc82b",
+      "gitBlob": "894ffb10da34fc0b02bdb8f23b35c13f32ca54bf",
+      "canvasSize": [
+          1536,
+          1024
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen call exec-6f61dfb4-8711-47c3-8e80-1b9984c768f4; generated 2026-12-07; no same-owner HD ornamental-yard-plant master found; copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold8 bounds [201, 34, 1274, 929]; corners all zero; one ornamental foliage plant visually reviewed.",
+      "auditNotes": "The croton at item 396 is only an owner-unassigned supplemental candidate; no cross-owner reuse was assumed. Species and final owner mapping still require review.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

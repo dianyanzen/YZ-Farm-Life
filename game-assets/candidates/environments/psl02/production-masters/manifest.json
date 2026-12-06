@@ -14064,6 +14064,54 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-415",
+                       "workOrderNumber": 415,
+                       "ownerId": "psl02-yard-ornamental-foliage",
+                       "name": "Tanaman hias halaman",
+                       "sourceFile": "masters/PSL02-WO-415-yard-ornamental-foliage-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single compact tropical ornamental foliage clump with layered broad green leaves and muted rose-red variegation; no pot or ground",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "67b810f9bb05d1c2df7257c0ed66be8cbd99cfce95b44b35e75f8b5ed5fbc82b",
+                       "gitBlob": "894ffb10da34fc0b02bdb8f23b35c13f32ca54bf",
+                       "provenance": "Native Codex ImageGen call exec-6f61dfb4-8711-47c3-8e80-1b9984c768f4; generated 2026-12-07; no same-owner HD ornamental-yard-plant master found; copied byte-for-byte.",
+                       "generationPrompt": "Standalone PSL-02 ornamental yard foliage plant: compact lush tropical clump with broad heart-shaped green leaves and restrained rose-red variegation; no pot, ground, flowers, or scene. Premium hand-painted 3D chibi environment artwork, fixed 25-degree orthographic three-quarter camera, one transparent RGBA object. Distinct from croton supplemental candidate and registered flowering shrub owners; species pending review.",
+                       "consumer": "PSL-02 yard ornamental plant candidate only; runtime integration and species/owner visual review pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 yard ornamental plant owner",
+                           "displaySizeWorldPx": null,
+                           "depth": "ENVIRONMENT_PROP",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No exact owner mapping or runtime placement contract verified."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               201,
+                               34,
+                               1274,
+                               929
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "singleIndependentPlant": "PASS",
+                           "foliageIdentity": "PASS; distinct broad red-variegated foliage, no pot or ground",
+                           "runtimeScale": "NOT_RUN",
+                           "speciesOwnerApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
