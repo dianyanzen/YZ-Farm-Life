@@ -21,3 +21,30 @@ Normalized V4 water, road and deck geometry preserved; candidate object anchors 
 ## Main checkpoint — owner direction 3 December 2026
 
 Owner explicitly requested a commit to main before repository cleanup. This checkpoint copies only the isolated HD V2 experiment, its smoke test and packaging support from candidate 47f8253909159648d66b7a442103ab33e8792717; no unrelated PR #19 source or production runtime merge. The previous Tester release inventory is included as a standalone JSON file so packaging does not depend on retaining an experimental branch or its Git objects. Inventory provenance: prior remote smoke script at 47f8253909159648d66b7a442103ab33e8792717, deployment dpl_FvBrXYNf9UmnqcMyUKD3RakG2EUY. Existing 157-file source package is still required on Server 7; no binary files added. Browser, package and release gates remain NOT RUN; no deployment or cleanup authorized by this commit itself. Run packaging from a clean main checkout. Reconcile PR #19 before deleting or merging it.
+
+
+## Living World Revitalization candidate — 6 December 2026
+
+Scope: isolated HD V2 lab only. Base main `b4b14db8ca8402e4fcaecb964b1eb29c3b3793f3`. The owner approved connecting the assets and functional zones after the placement audit. No production renderer, save schema, canonical geography, NPC roster, portal, Supabase or deployment changes.
+
+### Placement and connections
+
+All 17 object IDs and original footprint sizes are retained. The 48 farm tiles, V4 roads, river, deck and locked seams are unchanged. Candidate changes (zero-based tiles): nursery (15,1) -> (8,5); north bench (33,9) -> (36,8); table (33,10) -> (36,9); south bench (33,12) -> (36,10); feeder (40,13) -> (39,14); compost (43,15) -> (43,16); tree1 (39,9) -> (40,7); tree3 (42,12) -> (43,11). Approach targets follow the moved objects. Four ground footpath polylines connect house, nursery, shed, farm services, warung, seating, poultry service, compost and east access. Paths are procedural ground markings, not new reusable artwork or collision blockers. Every segment is checked against blocked tiles and farmland. The optional dashed irrigation overlay represents the existing dummy faucet state, not a validated hydraulic system. Intake, pump, grade, distribution rates, drainage, runoff and sanitation remain unresolved. No water-resource or economy mechanics are added.
+
+### Candidate asset integration
+
+The lab binds ten individually owned existing PNGs to nine existing objects. The tank stand and tank vessel are separate files and are drawn in that order at one assembly footprint. The exact Git blob and file length are pinned in LIVING_ASSETS. The loader verifies the PNG signature, IHDR RGBA dimensions, Git SHA-1 blob and visible alpha; import is atomic and failed imports retain the previous set. Drawing preserves the entire bitmap and its aspect ratio, uses a provisional visible-alpha ground anchor and per-object world-pixel limits, and retains the existing depth sort and collision. The tank deck offset is a provisional 83% of the stand's displayed height; verify actual contact/perspective against the artwork. No production approval, crop, atlas, replacement or deletion. Total candidate master bytes: 13,270,570; this is an unoptimized isolated review payload, not a production performance target.
+
+The existing package script now includes the ten exact candidate files from the clean checkout under the same-origin Tester /lab/psl02/assets/living/ path and retains the frozen previous release inventory as the base. The resulting package is expected to contain 167 files, 128 A01 frames, 22 original environment components, 10 new PNGs and the existing metadata. The new readiness marker requires all three asset sets. The previous pinned remote smoke evidence does not establish readiness of this new package.
+
+### Verification
+
+Source-level JavaScript syntax PASS; executed the actual pure core in the connector's JavaScript isolate: 69 checks PASS, footprints 19/19 clear, overlaps 0, reachable plots 48/48, approach targets 13/13, reachable tiles 814. Final four footpath polylines: 79 segment-tile checks PASS (includes repeated junctions). Existing dummy irrigation on/off and wet-state regression PASS. Package transform with fixture paths and transformed JavaScript syntax PASS on the previous layout checkpoint; recheck the final SHA natively. No native Node module execution, real PNG decode/alpha scan, assembled tank visual inspection, desktop/mobile browser smoke, package digest, remote HTTP checks, asset-rights/visual approval, or Vercel deployment established. Repo checkout via container was unavailable (network/DNS); do not use earlier remote PASS or deploy to Official.
+
+Native next step from a clean checkout of the draft branch, with the original verified external 157-file package and installed Playwright Chromium:
+
+```powershell
+node scripts/deploy/package-psl02-world-v2.mjs "<verified previous release>" "<new external release>"
+```
+
+Only after native package PASS, verify the new exact package inventory, anonymous remote smoke and visual review in the existing Tester project using deployment policy and rollback. The old remote-smoke script is pinned to a historical deployment and must not be used as proof for the new build. No new Vercel project, alias, auth, database or production deployment.
