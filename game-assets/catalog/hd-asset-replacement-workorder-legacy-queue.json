@@ -130,6 +130,22 @@
       "provenance": "Existing original project HD master and its runtime export; no regeneration performed.",
       "qa": "RGBA decode PASS; source/runtime aspect ratio and uniform displayed scale match; visual review PASS as single bed assembly.",
       "auditNotes": "KEEP the high-resolution master; preserve owner identity and do not recreate. Current bed master includes a pillow and batik blanket in the assembled bed image, while work-order items 216 and 217 request separate assets. Keep those requests isolated for their own audit; do not crop components out of this bed master or promote duplicates into the same placement."
+    },
+    {
+      "workOrderNumber": 216,
+      "assetId": "INT-216",
+      "name": "Bantal rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+      "runtimeApproved": false,
+      "existingAssemblyReference": "game-assets/masters/locations/yanzen/v2/home-bed.png",
+      "existingAssemblySHA256": "d2856380bd642b714f63a9d674d95ac195bf7ecc9fa1607c279271f1bdd12c56",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-216-home-pillow-imagegen.png",
+      "candidateSHA256": "a74a40bf8c2267cff9ae8079fca8add09778a5572bebf24592ff3a04aab6122f",
+      "provenance": "Native Codex ImageGen call exec-f76096ce-0f88-418e-a604-8d48175551df; generated 2026-12-06; no standalone pillow master found; existing bed assembly includes one pillow",
+      "qa": "1536x1024 RGBA; threshold-32 alpha bounds recorded; one object only; proposed uniform display size 12x8 world px; placement and owner approval pending.",
+      "auditNotes": "No independent pillow master existed. The high-resolution bed source contains an assembled pillow, so this independent master is isolated for future review; do not layer it into the current bed runtime until the assembled bedding duplication is resolved."
     }
   ]
 }

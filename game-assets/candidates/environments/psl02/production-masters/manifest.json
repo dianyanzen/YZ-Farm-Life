@@ -11150,6 +11150,68 @@
                        "ownerVisualApproval": "PENDING"
                      },
                      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                     "assetId": "INT-216",
+                     "workOrderNumber": 216,
+                     "ownerId": "yanzen-home-interior-pillow",
+                     "name": "Bantal rumah Yanzen",
+                     "sourceFile": "masters/INT-216-home-pillow-imagegen.png",
+                     "runtimeFile": null,
+                     "variant": "single-warm-cream-pillow-with-subtle-gold-stitch",
+                     "canvasSize": [
+                       1536,
+                       1024
+                     ],
+                     "colorMode": "RGBA",
+                     "visibleAlphaBoundsThreshold32": [
+                       148,
+                       185,
+                       1371,
+                       855
+                     ],
+                     "alphaRange": [
+                       0,
+                       254
+                     ],
+                     "sourceSHA256": "a74a40bf8c2267cff9ae8079fca8add09778a5572bebf24592ff3a04aab6122f",
+                     "gitBlob": "5c58568e03aabd823b989eb6942547d506214507",
+                     "existingAssemblyReference": "game-assets/masters/locations/yanzen/v2/home-bed.png",
+                     "existingAssemblySHA256": "d2856380bd642b714f63a9d674d95ac195bf7ecc9fa1607c279271f1bdd12c56",
+                     "provenance": "Native Codex ImageGen call exec-f76096ce-0f88-418e-a604-8d48175551df; generated 2026-12-06; no standalone pillow master found; existing bed assembly includes one pillow",
+                     "styleReference": "game-assets/masters/locations/yanzen/v2/home-bed.png",
+                     "generationPrompt": "Create one original HD standalone YZ Farm Life asset for work-order item 216: a single soft rectangular pillow for Yanzen's modest Sundanese home bed. Match the existing warm cream pillow and honey-brown teak bed master: gently rounded cotton corners, subtle cream fabric texture, a very small restrained golden woven stitch detail at the edge, clean handmade premium stylized 2.5D cozy farming RPG art. Fixed 25-degree orthographic view from above, horizontal pillow shape with transparent background, centered with generous padding. One pillow only. No bed, no mattress, no blanket, no furniture, no person, no scene, no text, no border, no sheet.",
+                     "candidatePlacement": {
+                       "status": "REVIEW_REQUIRED",
+                       "location": "Yanzen home bed head-side; independent pillow asset",
+                       "proposedDisplayWWorldPx": 12,
+                       "proposedDisplayHWorldPx": 8,
+                       "scale": "UNIFORM_PROPOSAL_ONLY",
+                       "groundAnchor": "center",
+                       "zDepth": "bed-top",
+                       "runtimeScale": "NOT_VALIDATED"
+                     },
+                     "consumer": "Yanzen home pillow HD master candidate only; not integrated",
+                     "qa": {
+                       "imageDecode": "PASS",
+                       "nativeRGBA": "PASS",
+                       "alphaRange": [
+                         0,
+                         254
+                       ],
+                       "alphaBoundsThreshold32": [
+                         148,
+                         185,
+                         1371,
+                         855
+                       ],
+                       "boundaryCheck": "PASS: pillow silhouette clears canvas edges",
+                       "visualReview": "PASS as one cream pillow with subtle gold stitching over neutral brown background",
+                       "atomicity": "PASS: no bed, blanket or other object included",
+                       "runtimeScale": "NOT_RUN",
+                       "ownerVisualApproval": "PENDING"
+                     },
+                     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
