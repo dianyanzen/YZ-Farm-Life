@@ -3582,10 +3582,16 @@
       "name": "Papan nama warung",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-03-warung-inggit-hanging-name-sign-imagegen.png"
+      ],
+      "sourceSHA256": "4bab332561b16ad0887112b0679a91e993c600405a00d57e1eff14f5f2593944",
+      "provenance": "Native Codex ImageGen call exec-28103103-66c3-4c44-94f3-9966114eec33",
+      "auditNotes": "Existing WRG-17 is a freestanding blank menu easel, not a hanging shop identity sign. New sign lettering reads WARUNG INGGIT."
     },
     {
       "id": "WRG-04",

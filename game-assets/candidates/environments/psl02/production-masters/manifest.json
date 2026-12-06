@@ -9479,6 +9479,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-03",
+                       "ownerId": "inggit-warung-name-sign",
+                       "name": "Papan nama Warung Inggit",
+                       "sourceFile": "masters/WRG-03-warung-inggit-hanging-name-sign-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-hanging-dark-teak-sign-with-woven-bamboo-rail-and-warung-inggit-lettering",
+                       "canvasSize": [
+                           1774,
+                           887
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           173,
+                           80,
+                           1586,
+                           805
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "4bab332561b16ad0887112b0679a91e993c600405a00d57e1eff14f5f2593944",
+                       "gitBlob": "1771af6eea291a221213d94e93ddc10e212bbe1a",
+                       "provenance": "Native Codex ImageGen built-in call exec-28103103-66c3-4c44-94f3-9966114eec33; generated 2026-12-06 with transparent background, referenced WRG-17 for material style only. Existing WRG-17 is a separate freestanding menu easel. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-17-blank-warung-menu-board.png",
+                       "generationPrompt": "Create one standalone shop name sign asset for Inggit's Sundanese village warung, distinct from the freestanding menu easel in the reference. Show a compact horizontal dark teak hanging plaque with a simple carved bamboo top rail and two short hanging loops, designed to mount beneath the stall roof. Put exactly the readable Indonesian words ?WARUNG INGGIT? on one centered line in large hand-painted cream lettering, spelled exactly W-A-R-U-N-G space I-N-G-G-I-T. No other writing, no menu or prices, no people, food, facade, roof, posts, lantern or props. Premium warm hand-painted pixel-inspired YFL rural style, orthographic front three-quarter view at 25 degrees, complete object, transparent padding, no frame outside the wooden sign, no glow, no cast shadow, genuine transparent background, no checkerboard or collage.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Hanging name sign for Inggit warung; attachment points under WRG-01 eaves unverified",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Upper rail/hanging loops; exact wall/roof mount points unvalidated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone Warung Inggit name sign master candidate; WRG-17 remains a separate freestanding menu board. No runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1774,
+                               887
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               173,
+                               80,
+                               1586,
+                               805
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS; lettering visually reads exactly WARUNG INGGIT",
+                           "runtimeScale": "NOT_RUN",
+                           "mountFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
