@@ -2992,6 +2992,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WRG-18",
+                       "ownerId":  "inggit-warung-hanging-lantern",
+                       "name":  "Lampu gantung",
+                       "sourceFile":  "masters/WRG-18-teak-brass-hanging-lantern.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-teak-brass-glass-lantern-short-chain-contained-flame",
+                       "canvasSize":  [
+                                          1199,
+                                          1312
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             262,
+                                                             176,
+                                                             894,
+                                                             1251
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "df691ce92e0ebe41f04dbc11f276d52f2458b29ea96a40dbf576c88202ff1c4d",
+                       "gitBlob":  "a787bd12617ffa47d793e6143579197ff9c6730b",
+                       "provenance":  "Native Codex ImageGen edit call exec-caa95d53-7724-40ca-8ba6-719746f47772; generated 2026-12-06; initial chain-clipped candidate rejected",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "Corrected hanging lantern with complete short chain wholly inside canvas, only two visible links and margin above. Modest dark teak and aged brass lantern with four clear panes and a small contained flame. Fixed 25-degree three-quarter, warm hand-painted 3D chibi. No ceiling, roof, wire, beam, large glow, extra lamp, text, watermark or backdrop. Full isolated asset on transparent RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Inggit warung interior; hanging point, ceiling and safe flame placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 hanging lantern master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 262,
+                                                                 176,
+                                                                 894,
+                                                                 1251
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one complete hanging teak/brass lantern with contained flame; first clipped-chain output rejected",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
