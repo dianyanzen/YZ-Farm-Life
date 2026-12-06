@@ -4597,17 +4597,23 @@
         "auditNotes": "Standalone fallen tree log with one continuous trunk section and cut face; attached moss is part of the log surface treatment. No additional props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, collision, and owner review remain pending."
       },
     {
-      "id": "DEC-01",
-      "name": "Batu kecil",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG+PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "HYBRID_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-01",
+        "name": "Batu kecil",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "HYBRID_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-01-small-river-stone.png"
+        ],
+        "sourceSHA256": "f60071fa09cb0316ef0c2e96e5096ffe8cdbd643c7ac09e46a87dbeab8181e8d",
+        "provenance": "Native Codex ImageGen call exec-91a1e955-8f0b-45e3-ba80-cf8470f1f56c; generated 2026-12-06",
+        "auditNotes": "Standalone single smooth river stone visually reviewed; manifest SHA-256, Git blob, and RGBA PNG decode verified. Water contact, scale, and placement remain pending."
+      },
     {
       "id": "DEC-02",
       "name": "Batu sedang",
