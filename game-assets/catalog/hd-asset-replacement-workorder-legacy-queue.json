@@ -2722,6 +2722,26 @@
     "qa": "RGBA 1312x1199; corner alpha [0, 0, 0, 0]; one seed packet, no text or price.",
     "auditNotes": "FRM-01 is a loose cucumber seed/planting asset, not a retail packet. Current seed-pack size=5 and price=40 remain unchanged.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 344,
+    "assetId": "FRM-06",
+    "name": "Ikon hasil panen timun",
+    "location": "Cucumber harvest inventory/market candidate",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-06-harvested-cucumber-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+    ],
+    "referenceSHA256": "f558b9b63a9a3ba46dc7b630d27c525ef4fd139258bdeef116151802cfb51531",
+    "referenceGitBlob": "d7ee5aa0b19ba2cc713093fc06015554e8afe6a7",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-06-harvested-cucumber-imagegen.png",
+    "candidateSHA256": "f558b9b63a9a3ba46dc7b630d27c525ef4fd139258bdeef116151802cfb51531",
+    "gitBlob": "d7ee5aa0b19ba2cc713093fc06015554e8afe6a7",
+    "provenance": "Existing ImageGen FRM-06 harvested-cucumber master; no new image generated.",
+    "qa": "Existing isolated cucumber produce master and source hash verified; legibility at inventory icon scale is not validated.",
+    "auditNotes": "FRM-06 exactly represents harvested cucumber produce and avoids a duplicate. It is a world/harvest prop candidate; icon crop and owner visual review remain pending. No runtime integration.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
