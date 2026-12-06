@@ -2129,6 +2129,28 @@
     "qa": "1254x1254 RGB; exact repeat-edge continuity recorded by source manifest; runtime/PSL-04 scale not tested.",
     "auditNotes": "An existing high-resolution riverbank-ground master matches the requested material role, so it was kept rather than duplicated. Its registered owner/placement is PSL-02 and runtime use is not approved; PSL-04-specific ownership/use/scale requires later review.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+  },
+  {
+    "workOrderNumber": 313,
+    "assetId": "INF-01",
+    "name": "Jalan sepanjang bantaran",
+    "location": "PSL-04 Bantaran Sungai / locked main-road corridor",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-01-main-road-asphalt-imagegen.png",
+      "public/game/assets/terrain/sungai/road-0.svg",
+      "public/game/assets/terrain/sungai/road-1.svg",
+      "src/lib/game/model.ts"
+    ],
+    "referenceSHA256": "e25771241c10791c89686e1d5e24ab8a6dcd689bc21994a8958fe66cb1bfec58",
+    "referenceGitBlob": "767059ffad7219c45e9841bfcbe20468de8476fc",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INF-01-main-road-asphalt-imagegen.png",
+    "candidateSHA256": "e25771241c10791c89686e1d5e24ab8a6dcd689bc21994a8958fe66cb1bfec58",
+    "gitBlob": "767059ffad7219c45e9841bfcbe20468de8476fc",
+    "provenance": "Existing PSL-02 INF-01 HD asphalt master; no new image generated.",
+    "qa": "1254x1254 RGB seamless material; repeat-edge QA recorded PASS in source manifest; runtime/PSL-04 mapping not run.",
+    "auditNotes": "The locked main-road corridor continues between Gang and Sungai, so the existing neutral unmarked asphalt master is the compatible material candidate. Do not invent new road width or route geometry. Existing owner is PSL-02; PSL-04 use remains review-only until cross-chunk material ownership/scale is approved.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
