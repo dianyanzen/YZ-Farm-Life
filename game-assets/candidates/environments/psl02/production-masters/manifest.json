@@ -9715,6 +9715,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "WRG-07",
+                       "ownerId": "inggit-warung-dried-tea-jar",
+                       "name": "Toples teh warung Inggit",
+                       "sourceFile": "masters/WRG-07-dried-tea-glass-jar-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-clear-glass-jar-of-dried-tea-leaves-with-dark-metal-lid",
+                       "canvasSize": [
+                           1199,
+                           1312
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           262,
+                           131,
+                           911,
+                           1184
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "441344630b7707f753150447f372d16c6989e64ba9a7a627b4a15a12e27177c2",
+                       "gitBlob": "c3b46789ccabee10a7a793d75db5f737f1b964a2",
+                       "provenance": "Native Codex ImageGen built-in call exec-42cc89f7-db2e-456f-8f2c-431645e43a43; generated 2026-12-06 with transparent background, referenced WRG-06 for jar style only. Existing tea crop and tea tumbler are separate assets, not jar masters. Original image preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-06-ground-coffee-glass-jar-imagegen.png",
+                       "generationPrompt": "Create one standalone traditional glass jar of dried black tea leaves for Inggit's Sundanese warung, visually distinct from the coffee jar reference by its leafy contents. A single clear cylindrical glass jar with thick glass base, dark curled tea leaves visible through glass, and a fitted warm brass or dark metal lid; no label or text. Premium hand-painted pixel-inspired cozy Sundanese farming RPG style matching the reference materials, 25-degree orthographic three-quarter view, complete isolated silhouette centered with transparent padding. One jar only, no cup, loose leaves, scoop, shelf, table, hands, character, background, cast shadow, glow, checkerboard, collage, frame, text or watermark. Genuine transparent background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Inggit warung dried-tea jar; shelf/counter placement, display scale and interaction unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Jar base center; support surface not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "Standalone dried-tea jar candidate for WRG-07; WRG-13 is a separate serving tumbler. No runtime integration performed.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1199,
+                               1312
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               262,
+                               131,
+                               911,
+                               1184
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one clear jar filled with dried tea leaves and fitted lid",
+                           "runtimeScale": "NOT_RUN",
+                           "supportSurfaceFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

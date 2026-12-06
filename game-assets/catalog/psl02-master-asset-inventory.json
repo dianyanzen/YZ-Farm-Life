@@ -3646,10 +3646,16 @@
       "name": "Toples teh",
       "category": "Inggit warung",
       "priority": "P1",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-07-dried-tea-glass-jar-imagegen.png"
+      ],
+      "sourceSHA256": "441344630b7707f753150447f372d16c6989e64ba9a7a627b4a15a12e27177c2",
+      "provenance": "Native Codex ImageGen call exec-42cc89f7-db2e-456f-8f2c-431645e43a43",
+      "auditNotes": "Existing tea plant and WRG-13 serving tumbler found; no dedicated jar of dried tea leaves found."
     },
     {
       "id": "WRG-08",
