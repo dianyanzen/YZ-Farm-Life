@@ -499,10 +499,36 @@
       "name": "Tanah berkerikil",
       "category": "Terrain",
       "priority": "P0",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_MASTER_CANDIDATE_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-11-gravelly-earth-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-11-gravelly-earth-seamless-v1.png"
+      ],
+      "consumerPaths": [
+        "src/lib/game/terrain-art.ts",
+        "src/lib/game/modular-outdoor.ts"
+      ],
+      "sourceSHA256": "f7d9242536eef99970093048c82ddb6c7d4ebf8ebb22c7cef2ef664fa5811bb0",
+      "candidateSHA256": "22c603285ce21af86dac9bc57712cfb645ab186faf2a4d4fe91a5b388e5c9d25",
+      "provenance": "Native Codex ImageGen exec-60ec0d10-96c2-4fdd-a7b4-f8238b6eb89b; CPU seam derivative from scripts/game-assets/seamless-material.py; 2026-12-06.",
+      "qa": {
+        "imageDecode": "PASS",
+        "visualReview": "PASS: compacted warm earth with small embedded gravel, distinct from riverbed boulders",
+        "seamMAE_RGB": [
+          0.0,
+          0.0
+        ],
+        "masterResolution": [
+          1254,
+          1254
+        ],
+        "runtimeScale": "NOT_RUN",
+        "runtimeIntegration": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "TER-12",

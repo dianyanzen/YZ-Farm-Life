@@ -6580,6 +6580,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "TER-11",
+                       "ownerId": "psl02-ground-gravelly-earth",
+                       "name": "Tanah berkerikil",
+                       "sourceFile": "masters/TER-11-gravelly-earth-imagegen.png",
+                       "candidateFile": "derived/TER-11-gravelly-earth-seamless-v1.png",
+                       "runtimeFile": null,
+                       "variant": "seamless-surface-v1",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "colorMode": "RGB",
+                       "sourceSHA256": "f7d9242536eef99970093048c82ddb6c7d4ebf8ebb22c7cef2ef664fa5811bb0",
+                       "sourceGitBlob": "15b52d88bbc3bfe7722e29991e6d52f0930e7e9d",
+                       "candidateSHA256": "22c603285ce21af86dac9bc57712cfb645ab186faf2a4d4fe91a5b388e5c9d25",
+                       "candidateGitBlob": "d91dc5a2db4ba0a82bf2f45d422a37510941744d",
+                       "gitBlob": "15b52d88bbc3bfe7722e29991e6d52f0930e7e9d",
+                       "provenance": "Native Codex ImageGen call exec-60ec0d10-96c2-4fdd-a7b4-f8238b6eb89b; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/TER-05-packed-yard-earth-imagegen.png; game-assets/candidates/environments/psl02/production-masters/masters/TER-09-muddy-farm-earth-imagegen.png",
+                       "generationPrompt": "Square seamless compacted warm tawny earth with many small embedded rounded gray-tan gravel grains and a few modest stones, flat top-down hand-painted RPG material; no water, riverbed, large boulders, piles, grass, paths, shadows or text.",
+                       "consumer": "No dedicated gravelly earth material master found; candidate isolated and not integrated.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 gravelly yard/path surface; exact use not verified",
+                           "surface": "repeatable full-bleed terrain material",
+                           "provisionalDisplayWorldPx": [
+                               20,
+                               20
+                           ],
+                           "repeatMode": "repeat",
+                           "anchor": "NOT_APPLICABLE",
+                           "depth": "ground",
+                           "scale": "NOT_VALIDATED"
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "candidateDimensions": [
+                               1254,
+                               1254
+                           ],
+                           "colorMode": "RGB",
+                           "edgeSeamMAE": [
+                               0,
+                               0
+                           ],
+                           "repeatPreview": "PASS: opposing edges match exactly after seam derivative",
+                           "visualReview": "PASS as isolated gravelly earth surface candidate",
+                           "consumer": "NOT_FOUND",
+                           "runtime": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
