@@ -7,14 +7,14 @@
   "status": "PLANNING_INVENTORY_NOT_ADMITTED",
   "count": 209,
   "methodCounts": {
-    "EX": 30,
+    "EX": 28,
     "EX+PY": 6,
     "EX/IG": 4,
     "IG": 95,
-    "IG+PY": 25,
+    "IG+PY": 27,
     "PY": 49
   },
-  "imagegenCount": 125,
+  "imagegenCount": 127,
   "imagegenLanes": {
     "CONDITIONAL_EXISTING_FIRST": 4,
     "HYBRID_MASTER": 13,
@@ -2244,20 +2244,72 @@
       "name": "Jendela kiri",
       "category": "Yanzen home",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_INDEPENDENT_SIDE_WINDOW_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-05-left-home-window-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/HOM-05-left-home-window-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "84693523bb3062d4fe1ba5e8503c0bcdbea99242e96d483a7a55d3bdb7451165",
+      "candidateSHA256": "0a611ee0f5ec161f8b7d2037632b1f061694d481ba574e70fce78342d55169a4",
+      "provenance": "Native Codex ImageGen call exec-9d3766c4-7a72-47aa-bacb-62111c733fbb; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; source unchanged.",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          430,
+          92,
+          1104,
+          916
+        ],
+        "visualReview": "PASS as left four-pane window",
+        "independentGeneration": "PASS; not mirrored",
+        "facadeFit": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "HOM-06",
       "name": "Jendela kanan",
       "category": "Yanzen home",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG+PY",
+      "status": "GENERATED_INDEPENDENT_SIDE_WINDOW_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-06-right-home-window-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/HOM-06-right-home-window-alpha-clean-v1.png"
+      ],
+      "sourceSHA256": "b86c18da37613f27cfb58813397bd3cf8825264c81b5e222d18c94d7695eb285",
+      "candidateSHA256": "77567f6e23036c043e49ae149a870d7aceaca52ebe4c2630fabed173cc294814",
+      "provenance": "Native Codex ImageGen call exec-704fb233-f728-4bdc-a1ec-545a1368ab37; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; source unchanged.",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          435,
+          106,
+          1099,
+          909
+        ],
+        "visualReview": "PASS as right four-pane window",
+        "independentGeneration": "PASS; not mirrored",
+        "facadeFit": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "HOM-07",

@@ -7676,6 +7676,114 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "HOM-05",
+                       "ownerId": "yanzen-home-left-window",
+                       "name": "Jendela left rumah",
+                       "sourceFile": "masters/HOM-05-left-home-window-imagegen.png",
+                       "candidateFile": "derived/HOM-05-left-home-window-alpha-clean-v1.png",
+                       "candidateSHA256": "0a611ee0f5ec161f8b7d2037632b1f061694d481ba574e70fce78342d55169a4",
+                       "candidateGitBlob": "d1a1c0c9b87b8182fe3f6fe0930295a3717c0843",
+                       "runtimeFile": null,
+                       "variant": "left-four-pane",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "84693523bb3062d4fe1ba5e8503c0bcdbea99242e96d483a7a55d3bdb7451165",
+                       "sourceGitBlob": "4111470a564dfb6a466f3627e601b3f201307252",
+                       "provenance": "Native Codex ImageGen call exec-9d3766c4-7a72-47aa-bacb-62111c733fbb; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; source unchanged.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-02-bamboo-house-facade-imagegen.png",
+                       "generationPrompt": "One independent square dark-teak four-pane green-glass window, fixed 25-degree orthographic view, perspective showing left jamb; true transparent RGBA, no wall or scene. Independently generated; not mirrored from the other side.",
+                       "consumer": "Standalone left home window candidate. Existing game-assets/masters/locations/yanzen/v2/home-window.png is pixel-art style and is not reused as current HD visual master.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "left window aperture in HOM-02 facade",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "NOT_VALIDATED",
+                           "zDepth": null
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               430,
+                               92,
+                               1104,
+                               916
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup",
+                           "visualReview": "PASS as isolated left four-pane window on green preview",
+                           "pairedConsistency": "PASS as matching material family; assets independently generated",
+                           "mirroring": "NOT_USED",
+                           "facadeFit": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "HOM-06",
+                       "ownerId": "yanzen-home-right-window",
+                       "name": "Jendela right rumah",
+                       "sourceFile": "masters/HOM-06-right-home-window-imagegen.png",
+                       "candidateFile": "derived/HOM-06-right-home-window-alpha-clean-v1.png",
+                       "candidateSHA256": "77567f6e23036c043e49ae149a870d7aceaca52ebe4c2630fabed173cc294814",
+                       "candidateGitBlob": "8b54692cc399cd9a6947cdc4ad1e451f68384744",
+                       "runtimeFile": null,
+                       "variant": "right-four-pane",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "b86c18da37613f27cfb58813397bd3cf8825264c81b5e222d18c94d7695eb285",
+                       "sourceGitBlob": "9021850f3959b621f8d79f20b0bee67b355bd7ae",
+                       "provenance": "Native Codex ImageGen call exec-704fb233-f728-4bdc-a1ec-545a1368ab37; generated 2026-12-06 with native transparency. CPU alpha cleanup below 32 stored separately; source unchanged.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-02-bamboo-house-facade-imagegen.png",
+                       "generationPrompt": "One independent square dark-teak four-pane green-glass window, fixed 25-degree orthographic view, perspective showing right jamb; true transparent RGBA, no wall or scene. Independently generated; not mirrored from the other side.",
+                       "consumer": "Standalone right home window candidate. Existing game-assets/masters/locations/yanzen/v2/home-window.png is pixel-art style and is not reused as current HD visual master.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "right window aperture in HOM-02 facade",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "NOT_VALIDATED",
+                           "zDepth": null
+                       },
+                       "qa": {
+                           "sourceImageDecode": "PASS",
+                           "candidateImageDecode": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               435,
+                               106,
+                               1099,
+                               909
+                           ],
+                           "boundaryCheck": "PASS after alpha cleanup",
+                           "visualReview": "PASS as isolated right four-pane window on green preview",
+                           "pairedConsistency": "PASS as matching material family; assets independently generated",
+                           "mirroring": "NOT_USED",
+                           "facadeFit": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
