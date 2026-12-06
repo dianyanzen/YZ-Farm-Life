@@ -355,6 +355,34 @@
       "provenance": "Existing homeLamp entry in game-assets/catalog/runtime-raster-exports.json; original YZ Farm Life artwork resized preserving transparency.",
       "qa": "Master/runtime PNG decode PASS; source and runtime aspect ratios preserved; runtime catalog confirms 20x18.33 world-px display; visual review PASS as one wall-mounted teak-and-brass lamp.",
       "auditNotes": "Existing integrated home lamp master already fulfills this owner and object. Keep; no duplicate generation. Separate runtime light glow is a different effects item and is not a substitute."
+    },
+    {
+      "workOrderNumber": 226,
+      "assetId": "INT-226",
+      "name": "Tanaman dalam pot rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior",
+      "method": "EX",
+      "status": "KEEP_EXISTING_HD_MASTER; RUNTIME_SOURCE_LINK_UNVERIFIED",
+      "runtimeApproved": false,
+      "sourceMasterPath": "public/game/assets/locations/yanzen/v3/home-plant.png",
+      "sourceMasterSHA256": "57fd78dfe58e398f9bf3a8ba1530482e29cbc5e0a34638a51f39ed5ae786a6e4",
+      "sourceMasterCanvasSize": [
+        1312,
+        1199
+      ],
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v8/home-potted-plant.png",
+      "existingRuntimeSHA256": "15dc85df5dee7ec4b00a5be11d2820be519860d5d6ad594f7afb97f7e3f3d5e3",
+      "existingRuntimeCanvasSize": [
+        30,
+        31
+      ],
+      "runtimeDisplaySizeWorldPx": [
+        30,
+        31
+      ],
+      "provenance": "Existing YFL project HD potted-plant artwork in public v3 directory; no regeneration or derivation performed. Runtime alias homePlant points to v8/home-potted-plant.png.",
+      "qa": "Both PNG files decode as RGBA; high-resolution source master 1312x1199; current runtime alias 30x31; visual review confirms same owner/category (potted interior plant), while exact source-to-runtime derivation is not established.",
+      "auditNotes": "An independent HD potted plant already exists, so no duplicate candidate was generated. Preserve both existing source and runtime. Do not assert that the runtime sprite is a verified resize of the HD master; owner-specific link/variant and scale require reconciliation before future integration."
     }
   ]
 }
