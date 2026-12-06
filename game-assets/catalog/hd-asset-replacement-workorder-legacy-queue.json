@@ -3889,6 +3889,25 @@
       "qa": "Existing manifest owner, source SHA-256, and Git blob verified.",
       "auditNotes": "Covered by existing owner VEG-22 (Lumut); linked as an instance; same-owner asset only.",
       "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+  },
+    {
+      "workOrderNumber": 406,
+      "assetId": "VEG-14",
+      "ownerId": "yanzen-vegetation-tropical-fern",
+      "name": "Ornamen pakis tepian kanal",
+      "location": "PSL-02 canal-side fern instance",
+      "method": "KEEP_EXISTING_CANDIDATE",
+      "existingAssetsReviewed": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-14-tropical-fern-clump-imagegen.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-14-tropical-fern-clump-imagegen.png",
+      "candidateSHA256": "d5b8ae9a20917700d940d1e763bc733598e1b30bd37b56ac4e2fb01c3abfab9c",
+      "gitBlob": "2bdf587e23aab895285563f66277d70a5d756678",
+      "provenance": "Existing registered VEG-14 candidate under owner yanzen-vegetation-tropical-fern; no asset generated or copied.",
+      "qa": "Existing manifest owner, source SHA-256, and Git blob verified.",
+      "auditNotes": "Covered by existing owner VEG-14 (Pakis); linked as an instance; same-owner asset only.",
+      "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
