@@ -10636,6 +10636,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+{
+                       "assetId": "DEC-15",
+                       "ownerId": "yanzen-decoration-fallen-banana-leaf",
+                       "name": "Daun pisang jatuh",
+                       "sourceFile": "masters/DEC-15-single-fallen-banana-leaf-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-broad-fallen-banana-leaf-green-to-ochre",
+                       "canvasSize": [
+                           1774,
+                           887
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           32,
+                           54,
+                           1756,
+                           846
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "0f7bea020171e5932043302ee21c402092d4d9146e13c0a705ee19cfdcd2c455",
+                       "gitBlob": "ab88afd24cfd5e1393d8656c594751805fc816d6",
+                       "provenance": "Native Codex ImageGen call exec-efee57f6-ddcd-49ab-9aa9-f0e2634e3797; generated 2026-12-06; generic fallen leaf is separate and not a banana leaf",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/VEG-23-single-fallen-leaf-imagegen.png",
+                       "generationPrompt": "Create one original standalone HD game asset for YZ Farm Life PSL-02: a single fallen Indonesian banana leaf (daun pisang), one independently placeable leaf only. Premium warm hand-painted 3D chibi farming-game botanical art, fixed 25-degree orthographic three-quarter view. A very broad elongated paddle-shaped banana leaf with a strong central rib and fine parallel veins, naturally curled and lightly torn along a few dried edges, muted olive green fading into warm yellow-brown and ochre as a fallen aging leaf. Full one-leaf silhouette visible. No banana bunch, stalk, other leaves, plant, grass, soil, stone, props, text, watermark, border, collage, shadow, glow, haze or background. True RGBA transparency and clean alpha edge.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Pasirluyu banana groves and path edge litter; orientation and scale pending",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": null,
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 fallen banana leaf HD master candidate only; not integrated",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               32,
+                               54,
+                               1756,
+                               846
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one broad banana leaf, distinct from general dry fallen leaf",
+                           "clearance": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

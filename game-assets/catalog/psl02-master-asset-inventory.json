@@ -4849,15 +4849,21 @@
         "auditNotes": "One deliberately bundled stack of bamboo poles tied together, a single storage prop; not an atlas. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Footprint, placement, and scale pending."
       },
     {
-      "id": "DEC-15",
-      "name": "Daun pisang jatuh",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "PY",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
-    },
+        "id": "DEC-15",
+        "name": "Daun pisang jatuh",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-15-single-fallen-banana-leaf-imagegen.png"
+        ],
+        "sourceSHA256": "0f7bea020171e5932043302ee21c402092d4d9146e13c0a705ee19cfdcd2c455",
+        "provenance": "Native Codex ImageGen call exec-efee57f6-ddcd-49ab-9aa9-f0e2634e3797; generated 2026-12-06; generic fallen leaf is separate and not a banana leaf",
+        "auditNotes": "Existing generic fallen leaf is not a banana leaf. New single banana leaf generated separately; SHA-256, Git blob, RGBA decode, and alpha bounds verified. Placement and owner approval pending."
+      },
     {
       "id": "ANI-01",
       "name": "Kupu-kupu",
