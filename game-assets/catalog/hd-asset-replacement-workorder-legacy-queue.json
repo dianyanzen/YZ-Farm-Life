@@ -1925,6 +1925,27 @@
     "qa": "1536x1024 RGBA; alpha bounds threshold 8 [222,139,1336,909]; one corner alpha=1; one grate cover; fit and walkability not tested.",
     "auditNotes": "No PSL-03 drain cover found in renderer. Candidate is a separate grate slab conceptually paired with TER-301; dimensions, fit, anchoring, safe crossing and drainage capacity require engineering review.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 303,
+    "assetId": "TER-303",
+    "name": "Pot tanaman gang",
+    "location": "PSL-03 Gang Pasirluyu / clear roadside or house-front margin, exact placement pending",
+    "method": "ImageGen",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/HOM-13-terracotta-flower-pot.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/DEC-05-empty-terracotta-pot.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/DEC-06-empty-cement-planter.png"
+    ],
+    "referenceSHA256": "8815d58c7a12b93892d1cf45b3b7e02c481c84f70d2ec8c5879a2bfb8bdd20d7",
+    "referenceGitBlob": "9d5f0c46310699090842e3e1ae2373141cf66927",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-303-gang-terracotta-planter-imagegen.png",
+    "candidateSHA256": "de3d46b47ca0ff41c514e27405efab853dc319d888ea62353eab14913d26fa8d",
+    "gitBlob": "93b71ad1b0276d4e17d10fb40f8bf8cf461e5513",
+    "provenance": "Native Codex ImageGen call exec-89295329-2ca8-497f-937a-c91e3dc8904b; generated 2026-12-07; original RGBA master preserved. Existing PSL-02 pots used as style references only.",
+    "qa": "1312x1199 RGBA; alpha bounds threshold 8 [203,241,1089,1058]; all corners transparent; one empty pot, no plant; scale and placement not tested.",
+    "auditNotes": "No PSL-03-owned public alley pot master exists. Existing HOM-13/DEC-05/DEC-06 are Yanzen-specific owners, not shared. Pot is an independent object with soil only; plants are separate. Specific location and player clearance are pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }

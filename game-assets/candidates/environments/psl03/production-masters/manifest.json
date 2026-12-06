@@ -1192,6 +1192,98 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "TER-303",
+      "workOrderNumber": 303,
+      "ownerId": "psl03-gang-public-decor",
+      "objectId": "psl03-public-planter-01",
+      "name": "Pot tanaman gang ? pot tanah liat kosong",
+      "sourceFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-303-gang-terracotta-planter-imagegen.png",
+      "runtimeFile": null,
+      "variant": "one rounded low terracotta planter with carved local geometric band and exposed soil, no plant",
+      "canvasSize": [
+        1312,
+        1199
+      ],
+      "colorMode": "RGBA",
+      "alphaBoundsThreshold8": [
+        203,
+        241,
+        1089,
+        1058
+      ],
+      "sourceSHA256": "de3d46b47ca0ff41c514e27405efab853dc319d888ea62353eab14913d26fa8d",
+      "gitBlob": "93b71ad1b0276d4e17d10fb40f8bf8cf461e5513",
+      "provenance": "Native Codex ImageGen call exec-89295329-2ca8-497f-937a-c91e3dc8904b; generated 2026-12-07; original RGBA master retained. PSL-02 pot candidates were style references only.",
+      "generationPrompt": "One standalone empty rounded terracotta planter pot for a public village alley: warm red-brown handmade clay, flared rim, visible soil only, carved restrained Sundanese-inspired geometric band; no plant, no second object; premium cozy chibi farming RPG painterly 3D, 25-degree orthographic 3/4 camera, transparent background.",
+      "consumer": "PSL-03 Gang Pasirluyu public-decor pot candidate; no runtime consumer registered.",
+      "placementBlueprint": {
+        "owner": "PSL-03 public alley decor, individual object instance 01",
+        "function": "Standalone planter vessel; plant artwork is a separate asset and is not included.",
+        "intendedLocation": "A cleared roadside/house-front margin in Gang Pasirluyu; exact tile/side and route clearance pending.",
+        "candidateFootprintReferenceTiles": [
+          1,
+          1
+        ],
+        "gridTileWorldPx": 20,
+        "candidateDisplayWorldPx": [
+          20,
+          20
+        ],
+        "scale": "Reference only; not calibrated in runtime.",
+        "perspective": "Three-quarter orthographic intended for 25-degree camera; fit pending.",
+        "anchor": "Bottom center at pot base; alpha-derived anchor not calibrated.",
+        "collisionHotspot": "None authored; must remain outside walkable path if placed.",
+        "zDepth": "Decorative prop; depth pass unverified.",
+        "atomicity": "Empty pot only; every plant or flowers asset remains independently authored."
+      },
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-03 public alley margin, specific placement pending",
+        "displaySizeWorldPx": null,
+        "depth": "DECOR",
+        "scale": "NOT_VALIDATED",
+        "reason": "No exact public-margin coordinates, player clearance, or plant pairing is registered."
+      },
+      "existingAssetsReviewed": [
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/HOM-13-terracotta-flower-pot.png",
+          "sourceSHA256": "8815d58c7a12b93892d1cf45b3b7e02c481c84f70d2ec8c5879a2bfb8bdd20d7",
+          "gitBlob": "9d5f0c46310699090842e3e1ae2373141cf66927",
+          "status": "Yanzen private-home owner, reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-05-empty-terracotta-pot.png",
+          "status": "Yanzen decoration owner, empty-pot style reference only."
+        },
+        {
+          "file": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-06-empty-cement-planter.png",
+          "status": "Yanzen decoration owner and different material/owner, reference only."
+        }
+      ],
+      "qa": {
+        "imageDecode": "PASS",
+        "sourceMode": "RGBA true alpha",
+        "alphaBoundsThreshold8Px": [
+          203,
+          241,
+          1089,
+          1058
+        ],
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "singleEmptyPot": "PASS by visual inspection",
+        "plantSeparate": "PASS",
+        "runtimeScale": "NOT_RUN",
+        "mobileReadability": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }
