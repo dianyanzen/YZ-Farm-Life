@@ -8358,6 +8358,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "FRM-11",
+                       "ownerId": "yanzen-cucumber-harvest-carrying-basket",
+                       "name": "Keranjang hasil panen",
+                       "sourceFile": "masters/FRM-11-cucumber-harvest-carrying-basket-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-empty-wide-mouth-woven-carrying-basket-with-arched-handle",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           153,
+                           18,
+                           1141,
+                           1172
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "5af1b1517d9fc6fc46217e1064f24fa42a9fa8c2de72dc56166f1efed6601484",
+                       "gitBlob": "df7721013c7fbb39a66b9cfeae6889a76417e70d",
+                       "provenance": "Native Codex ImageGen built-in call exec-2b79d9be-3f59-4d26-aeaa-c9e033e79c6c; generated 2026-12-06 with transparent background. DEC-08 referenced for material/style only. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-08-woven-bamboo-basket.png",
+                       "generationPrompt": "One empty practical cucumber-harvest carrying basket: medium-depth tapered woven bamboo body, broad stable base, one strong curved handle arching above the opening, clear open interior, reinforced rim, handmade Sundanese rural craft. Use DEC-08 only for weave/material/palette and cozy RPG finish; do not duplicate its bowl geometry or paired side handles. Original high-resolution stylized cozy RPG art, three-quarter 25-degree orthographic view showing opening and inside, complete silhouette, transparent padding, soft warm daylight, subtle shading, no glow or cast shadow. Genuine transparent background, one empty basket, no produce/tools/people/text/logo/watermark/second basket/ground plane/frame/collage/checkerboard/colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 harvest carrying prop; gameplay consumer, placement and scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Bottom center; exact pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 harvested-produce carrying basket master candidate. DEC-08 decorative basket and FRM-19 produce tray remain distinct owners and are not reused.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1312,
+                               1199
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               153,
+                               18,
+                               1141,
+                               1172
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one empty woven carrying basket with single arched handle",
+                           "runtimeScale": "NOT_RUN",
+                           "consumerFit": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

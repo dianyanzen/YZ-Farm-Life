@@ -3240,10 +3240,15 @@
       "name": "Keranjang hasil panen",
       "category": "Farming",
       "priority": "P0",
-      "method": "EX",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-11-cucumber-harvest-carrying-basket-imagegen.png"
+      ],
+      "sourceSHA256": "5af1b1517d9fc6fc46217e1064f24fa42a9fa8c2de72dc56166f1efed6601484",
+      "provenance": "Native Codex ImageGen call exec-2b79d9be-3f59-4d26-aeaa-c9e033e79c6c"
     },
     {
       "id": "FRM-12",
