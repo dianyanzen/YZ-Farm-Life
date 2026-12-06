@@ -633,6 +633,63 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WAT-04",
+                       "ownerId":  "CIK-natural-riverbank-edge",
+                       "name":  "Tepian sungai berbatu",
+                       "sourceFile":  "masters/WAT-04-natural-riverbank-edge.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-natural-bank-section",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             205,
+                                                             200,
+                                                             1324,
+                                                             793
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "0c00b448dda78a24516d1a3dab4e3dd940c7d253c3ab1eff69899dba5aee9216",
+                       "gitBlob":  "662724b6e843df166cdd8f4e9d5757f66840e122",
+                       "provenance":  "Native Codex ImageGen call exec-f0e0f991-6ba0-41f0-90fb-4e5c2e93bdd8; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "One original standalone HD candidate WAT-04, a natural rocky riverbank edge section. Warm hand-painted local stone, fixed 25-degree orthographic three-quarter view. Exactly one short irregular natural bank segment with compacted dark umber earth gently sloping toward the river edge, a few weathered rounded stones and small moss patches. Natural undeveloped bank, not built wall. Complete isolated terrain sample with visible ends, centered with transparent padding, true RGBA. No water, flow, retaining wall, concrete, drainage, pipe, bridge, road, scenery, text or props. Visual master only, no final placement or hydrology claim.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Existing CIK riverbank envelope; exact segment positions unresolved",
+                                                  "flowDirection":  null,
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 riparian bank candidate only; no flow or runtime integration",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 205,
+                                                                 200,
+                                                                 1324,
+                                                                 793
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as a natural bank sample distinct from masonry wall",
+                                  "hydrology":  "NOT_VALIDATED; water interface not included",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
