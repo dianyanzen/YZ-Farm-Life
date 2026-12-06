@@ -3905,11 +3905,17 @@
       "category": "Poultry and compost",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-02-closed-bamboo-coop-door.png"
+      ],
+      "sourceSHA256": "e80264a33ae59efa6abbec46b4f90a6b5d9988df4fa7fc88a509e28c0ff954d0",
+      "provenance": "Native Codex ImageGen call exec-f30d9d52-3ee8-4da5-8b2d-b0195c19c18d; generated 2026-12-06",
+      "auditNotes": "Existing independent closed bamboo coop door verified against manifest SHA-256 and Git blob; fit to new LST-01 shell still unvalidated."
     },
     {
       "id": "LST-03",
