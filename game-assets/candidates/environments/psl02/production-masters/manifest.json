@@ -5176,6 +5176,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-09",
+                       "ownerId":  "yanzen-decor-winnowing-tray",
+                       "name":  "Tampah",
+                       "sourceFile":  "masters/DEC-09-winnowing-tray.png",
+                       "runtimeFile":  null,
+                       "variant":  "empty-round-flat-woven-bamboo-winnowing-tray",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             140,
+                                                             82,
+                                                             1390,
+                                                             954
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "a2aa451694f9cbc9d39d459ba91cf53eff12a5c8b8f7281d98a3de9a6925cc4a",
+                       "gitBlob":  "272af058333faa1462dd830da321db9de839ffe3",
+                       "provenance":  "Native Codex ImageGen call exec-11539ea5-d6f9-4cbe-9457-1311d297d7db; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/DEC-08-woven-bamboo-basket.png",
+                       "generationPrompt":  "One empty traditional round flat woven bamboo winnowing tray with low raised rim and radial over-under weave, viewed slightly from above, painterly honey-brown material, isolated transparent cutout.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu kitchen/harvest workflow prop; usage owner and placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 winnowing tray HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 140,
+                                                                 82,
+                                                                 1390,
+                                                                 954
+                                                             ],
+                                  "boundaryCheck":  "PASS: transparent canvas edges; threshold 32 silhouette clears edges",
+                                  "visualReview":  "PASS as one empty flat radial-weave tampah distinct from deep basket",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
