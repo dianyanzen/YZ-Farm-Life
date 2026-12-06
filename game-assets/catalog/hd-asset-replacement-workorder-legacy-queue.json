@@ -2394,11 +2394,11 @@
     "location": "PSL-04 Bantaran Sungai; exact hydraulic placement pending",
     "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
     "candidateMasterFile": "game-assets/candidates/environments/psl04/production-masters/masters/PSL04-WO-326-single-wood-gate-open-imagegen.png",
-    "candidateSHA256": "8efa93c2824027537ae58537d0b1f697afedf1ebe0e8c28bd79eec6a5f668f55",
-    "gitBlob": "235cef19f63daa8f6ed6c868b8b441e15e496d0b",
+    "candidateSHA256": "7e3333f541495c67ddfaf4c4bc7adff965e2465a92d4baced5130d39cfc930b8",
+    "gitBlob": "aece3277904b49c184ac03ae7ccd1e62147c2995",
     "manifestFile": "game-assets/candidates/environments/psl04/production-masters/manifest.json",
-    "provenance": "Native Codex ImageGen edit call exec-2dfd4fec-2b55-49fb-8026-a1ed24b68131; source PNG preserved byte-for-byte. First attempt was rejected because the board partially blocked the opening.",
-    "qa": "RGBA 1536x1024; corners alpha [225, 208, 233, 229]; one unobstructed open aperture visually verified. Engineering layout, hydrology fit, edge quality and owner approval pending.",
+    "provenance": "Native Codex ImageGen edit call exec-c700bef1-59d8-41dd-9f2e-2db5ed4c56b5; source PNG preserved byte-for-byte. Earlier source had a semi-opaque background and failed alpha checks; corrected source has true transparency.",
+    "qa": "RGBA 1536x1024; corners alpha [0, 0, 0, 0]; one unobstructed open aperture visually verified. Engineering layout, hydrology fit, edge quality and owner approval pending.",
     "auditNotes": "No existing open single-gate master found. WAT-13 is the closed state and style reference; not duplicated. No runtime integration or deployment.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
 }

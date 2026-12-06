@@ -126,9 +126,9 @@
         1024
       ],
       "colorMode": "RGBA",
-      "sourceSHA256": "8efa93c2824027537ae58537d0b1f697afedf1ebe0e8c28bd79eec6a5f668f55",
-      "gitBlob": "235cef19f63daa8f6ed6c868b8b441e15e496d0b",
-      "provenance": "Native Codex ImageGen edit call exec-2dfd4fec-2b55-49fb-8026-a1ed24b68131; generated 2026-12-07 from existing WAT-13 style reference; source PNG preserved byte-for-byte. First output left the gate partially blocking the aperture and was rejected, not registered.",
+      "sourceSHA256": "7e3333f541495c67ddfaf4c4bc7adff965e2465a92d4baced5130d39cfc930b8",
+      "gitBlob": "aece3277904b49c184ac03ae7ccd1e62147c2995",
+      "provenance": "Native Codex ImageGen edit call exec-c700bef1-59d8-41dd-9f2e-2db5ed4c56b5; generated 2026-12-07 to correct alpha; source PNG preserved byte-for-byte. Earlier attempts had a partially closed gate or semi-opaque background and were rejected, not retained as current candidate.",
       "generationPrompt": "Edit only the gate position to make it unmistakably fully OPEN. Remove the entire wooden gate panel from the aperture and from the visible frame; there must be NO vertical boards between the side posts, from the top beam all the way down to the stone sill. Keep the lifting screw/hand crank and frame, but the single rectangular opening must be completely clear and empty, with no wood or panel occupying any part of it. Preserve this same stone-and-teak style, proportions, camera and transparency. No water, scene, extra gate, people, text, background, shadow, logo or watermark. The clear empty opening is the critical acceptance condition.",
       "consumer": "PSL-04 candidate master only; not integrated.",
       "candidatePlacement": {
@@ -152,23 +152,23 @@
         "imageDecode": "PASS",
         "sourceMode": "RGBA genuine alpha",
         "alphaBoundsThreshold8Px": [
-          0,
-          0,
-          1536,
-          1024
+          413,
+          25,
+          1102,
+          920
         ],
         "cornerAlpha": [
-          225,
-          208,
-          233,
-          229
+          0,
+          0,
+          0,
+          0
         ],
         "singleOpenAperture": "PASS by visual inspection; aperture contains no gate board",
         "noWaterOrScene": "PASS",
         "runtimeScale": "NOT_RUN",
         "hydrologyFit": "NOT_RUN",
         "ownerVisualApproval": "PENDING",
-        "edgeQuality": "PENDING visual review; candidate retains ImageGen soft edge pixels."
+        "edgeQuality": "PENDING visual review; true alpha verified after background removal."
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
