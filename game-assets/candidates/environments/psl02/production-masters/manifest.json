@@ -1312,6 +1312,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "HOM-11",
+                       "ownerId":  "yanzen-home-porch-wall-lantern",
+                       "name":  "Lampu teras",
+                       "sourceFile":  "masters/HOM-11-porch-wall-lantern.png",
+                       "runtimeFile":  null,
+                       "variant":  "unlit-wall-mounted-wood-brass-glass",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             490,
+                                                             106,
+                                                             1062,
+                                                             891
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "d286ba9b4672da5ba73a30ccc33dba6f7ebeb75f278b3c33982a8aa71361232c",
+                       "gitBlob":  "c3fa0e862eda923804722570ed9c117c23bb6f3e",
+                       "provenance":  "Native Codex ImageGen call exec-e6a43e53-3352-4c20-983c-ed24adcedc87; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate HOM-11: compact unlit porch wall lantern for the existing modest Sundanese YFL home. Fixed 25-degree orthographic three-quarter view. A simple dark teak rectangular lantern with restrained muted brass corner fittings, shallow plain rain cap, empty lightly frosted glass panels and a compact mounting bracket. No light source, flame, bulb, glow, halo, wall, red roof, wire, beam, text, watermark, collage or extra objects. Complete single lantern centered with generous transparent padding and true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Yanzen home terrace wall; side and clearance not assigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 porch lantern master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 490,
+                                                                 106,
+                                                                 1062,
+                                                                 891
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one compact unlit wood/brass/glass lantern; faint below-threshold alpha fringe",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
