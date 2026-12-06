@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "project": "YZ Farm Life",
+  "scene": "PSL-02",
+  "scope": "Isolated individual HD master candidates; not runtime registration or visual approval",
+  "assets": [
+    {
+      "assetId": "FRM-09",
+      "ownerId": "nursery",
+      "name": "Persemaian bibit",
+      "sourceFile": "masters/FRM-09-seedling-nursery.png",
+      "runtimeFile": null,
+      "variant": "default",
+      "canvasSize": [
+        1254,
+        1254
+      ],
+      "visibleAlphaBoundsThreshold32": [
+        177,
+        212,
+        1082,
+        1072
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+      "gitBlob": "fa283ed76259a74ccbfd2097cedc556e0afc160d",
+      "provenance": "Native Codex ImageGen call exec-4b84b21a-ae8d-4708-a07f-2ac4885e313d; generated 2026-12-06",
+      "styleReference": "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+      "generationPrompt": "Create exactly one original standalone high-resolution game-art master for YZ Farm Life asset FRM-09: a compact bamboo seedling nursery bench for a fictional Sundanese village farm in Pasirluyu, Bandung. Match the attached tank stand's hand-painted storybook material rendering, refined natural wood grain, soft warm lighting and clear HD silhouette. Fixed orthographic three-quarter view from 25 degrees above, same coherent light direction. One self-contained object only: sturdy low bamboo-and-weathered-wood nursery bench, single shallow rectangular earthenware growing tray integrated into its top, rich dark soil and a dozen small orderly leafy seedlings. Warm bamboo, honey wood, dark earth and fresh green leaves. Keep the asset visually compact and appropriate for a 1x1 tile owner footprint. Full object including every leg and foot visible, ground contact intact. Place the complete silhouette centered within the middle 72 percent of a square canvas, with at least 12 percent fully transparent padding on every edge, especially below the lowest feet. True transparent RGBA. No environment, floor, cast shadow outside object, scene, other tools or containers, text, watermark, checkerboard, crop, border, extra assets or collage.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "proposedTile": [
+          15,
+          1
+        ],
+        "footprintTiles": [
+          1,
+          1
+        ],
+        "displaySizeWorldPx": null,
+        "footAnchor": null,
+        "zDepth": null
+      },
+      "consumer": "Experimental PSL-02 nursery owner only; runtime integration not started",
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          177,
+          212,
+          1082,
+          1072
+        ],
+        "boundaryCheck": "PASS: no alpha >= 32 touches canvas edges",
+        "visualReview": "PASS as isolated master candidate on grass-color preview",
+        "runtimeScale": "NOT_RUN",
+        "desktopMobile": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    }
+  ]
+}
