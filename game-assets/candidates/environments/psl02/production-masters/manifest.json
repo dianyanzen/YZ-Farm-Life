@@ -3496,6 +3496,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-09",
+                       "ownerId":  "yanzen-livestock-kampung-hen",
+                       "name":  "Ayam betina",
+                       "sourceFile":  "masters/LST-09-kampung-hen.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-standing-cream-gold-speckled-hen-short-tail",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             234,
+                                                             45,
+                                                             1100,
+                                                             1152
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "7163723ba42bcac587b07a2444d88ab07a9c0a060ea456c27e877a7090e6557b",
+                       "gitBlob":  "142f803f9ce5279bfbd747d2a36157251fe87239",
+                       "provenance":  "Native Codex ImageGen call exec-585ed3bb-0b8d-46e5-952e-ff79c67b288d; generated 2026-12-06; existing small white chicken pixel sprite reviewed and found stylistically/scale incompatible with HD target",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate LST-09: gentle adult female kampung hen for PSL-02, YZ Farm Life. Warm hand-painted 3D chibi farm-asset style matching detailed Indonesian village world, fixed 25-degree orthographic three-quarter view. One full-bodied hen standing calmly, soft warm cream and golden-brown layered feathers with natural small speckles, modest red comb and wattle smaller than a rooster, short rounded tail, sturdy yellow legs, kind alert eye. Complete feet and silhouette, visibly hen rather than rooster or chick. No egg, nest, coop, ground, other birds, text, watermark, collage or background. Isolated with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Chicken yard roam area; flock spacing, scale and collision pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 hen master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 234,
+                                                                 45,
+                                                                 1100,
+                                                                 1152
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one cream/golden speckled adult hen with short rounded tail; existing tiny sprite not matching HD target",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
