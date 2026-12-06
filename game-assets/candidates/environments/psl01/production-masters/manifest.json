@@ -626,6 +626,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-272",
+      "workOrderNumber": 272,
+      "ownerId": "psl01-market-livestock-feed-sack",
+      "name": "Karung pakan ternak",
+      "sourceFile": "masters/MKT-272-livestock-feed-sack-imagegen.png",
+      "runtimeFile": null,
+      "variant": "broad-squat-tied-jute-feed-sack-with-muted-green-band",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        276,
+        84,
+        1187,
+        1007
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "e705c3821e8ef7e71e0d2d3bfd5584fe68855818fc6e9d67fa4598f7fd526804",
+      "gitBlob": "d12cf5a395809226ac804c38baf5a9419a9a74be",
+      "provenance": "Native Codex ImageGen base exec-149497a9-4ea9-408a-a0cb-1ad38768ce6a; closed-neck correction exec-b58a51e9-9448-4f06-9e2f-b72cd6d5daec; halo-removal edit exec-41941681-8e40-41a2-9cc4-53f4233543d9; deterministic CPU alpha cleanup set alpha<=8 to zero; no resampling or geometry change.",
+      "generationPrompt": "Broad squat filled tan jute livestock-feed sack with gathered closed neck tied securely, muted green woven stripe, no open cavity or text; 25-degree view; transparent isolated background.",
+      "consumer": "PSL-01 feed kiosk product master candidate only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 feed kiosk MKT-267, display/storage near counter MKT-268",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Product display count, counter/shelf location, inventory interaction and market scale are unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          276,
+          84,
+          1187,
+          1007
+        ],
+        "boundaryCheck": "PASS: full tied sack silhouette contained after removing <=8 alpha halo pixels",
+        "visualReview": "PASS: one closed broad feed sack with green stripe and no text/spill",
+        "alphaCleanup": "PASS: only alpha<=8 pixels removed; no resize/crop or color edits",
+        "atomicity": "PASS: one sack only",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

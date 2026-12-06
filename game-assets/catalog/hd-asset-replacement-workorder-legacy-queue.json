@@ -1269,6 +1269,24 @@
     "qa": "1312x1199 RGBA; alpha [0, 255]; alpha-32 bounds [164, 74, 1105, 1150]; closed sack and no loose bran verified visually.",
     "auditNotes": "Existing SHD-08 chicken-feed sack is for another scene/owner and cannot be reused. Bran sack remains distinct from general feed sack item 272. No text or product spill invented.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 272,
+    "assetId": "MKT-272",
+    "name": "Karung pakan ternak",
+    "location": "PSL-01 Pasar Warga / kios pakan",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/SHD-08-chicken-feed-sack.png",
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-271-bran-sack-imagegen.png"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-272-livestock-feed-sack-imagegen.png",
+    "candidateSHA256": "e705c3821e8ef7e71e0d2d3bfd5584fe68855818fc6e9d67fa4598f7fd526804",
+    "gitBlob": "d12cf5a395809226ac804c38baf5a9419a9a74be",
+    "provenance": "Native ImageGen exec-149497a9-4ea9-408a-a0cb-1ad38768ce6a; closed-neck correction exec-b58a51e9-9448-4f06-9e2f-b72cd6d5daec; alpha cleanup of values <=8; final hash recorded.",
+    "qa": "1536x1024 RGBA; alpha range [0, 254]; alpha-32 bounds [276, 84, 1187, 1007]; closed tied sack verified; low-alpha halo removed with threshold 8.",
+    "auditNotes": "SHD-08 chicken-feed sack and MKT-271 bran sack are different owners/products and remain separate. Candidate includes muted green non-text stripe, no logo/text. Placement/scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
