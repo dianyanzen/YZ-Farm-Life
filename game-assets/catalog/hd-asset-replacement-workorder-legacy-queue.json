@@ -2605,6 +2605,27 @@
     "qa": "RGBA 1536x1024; corner alpha [0, 0, 0, 0]; isolated single stone foothold visually verified. Placement, collision, scale, edge quality and owner approval pending.",
     "auditNotes": "No existing master matching a single flat fishing foothold found; DEC-13 is a row of four stepping stones, not substituted. Fishing runtime currently targets water tiles; this candidate does not add an interaction or new tile.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 337,
+    "assetId": "DEC-10",
+    "name": "Bangku pemancing",
+    "location": "PSL-04 Bantaran Sungai; exact tile pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/DEC-10-bamboo-bench.png",
+        "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+        "src/lib/game/model.ts"
+    ],
+    "referenceSHA256": "48b09cd0444cc33077e881c321b36b47a2f426eef5ed9909dbfaf5c67d14c2c7",
+    "referenceGitBlob": "b0979c6c33aebee2eabd6a96174fe5221a57cbaf",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-10-bamboo-bench.png",
+    "candidateSHA256": "48b09cd0444cc33077e881c321b36b47a2f426eef5ed9909dbfaf5c67d14c2c7",
+    "gitBlob": "b0979c6c33aebee2eabd6a96174fe5221a57cbaf",
+    "provenance": "Existing ImageGen DEC-10 master; no new image generated.",
+    "qa": "Existing source file and registered SHA verified; PSL-04 fit, scale, placement and owner visual review pending.",
+    "auditNotes": "generic bamboo-bench master; bank proximity, approach access and water-side clearance pending No runtime integration or deployment.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
