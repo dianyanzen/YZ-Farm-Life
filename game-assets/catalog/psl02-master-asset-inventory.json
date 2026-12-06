@@ -3799,11 +3799,17 @@
       "category": "Inggit warung",
       "priority": "P1",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-16-warung-glass-food-display-case.png"
+      ],
+      "sourceSHA256": "479b869149eca9828e774486a42218d23d4e2cd01eb3b52a42b610fb82e44ba5",
+      "provenance": "Native Codex ImageGen call exec-34ff6398-521d-4a58-882e-dbf68c165ee2; generated 2026-12-06",
+      "auditNotes": "Existing standalone glass food display-case master verified against manifest SHA-256 and Git blob; counter fit and service access remain pending."
     },
     {
       "id": "WRG-17",
