@@ -542,6 +542,42 @@
       "ownerVisualApproval": "PENDING"
     },
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "assetId": "PSL02-WO-382",
+    "workOrderNumber": 382,
+    "ownerId": "hud-weather-rain-icon",
+    "name": "Ikon cuaca hujan",
+    "sourceFile": "masters/PSL02-WO-382-weather-rain-icon.svg",
+    "runtimeFile": null,
+    "variant": "standalone vector weather-rain-icon in consistent warm cream, forest green and golden-brown HUD palette",
+    "canvasSize": [
+      128,
+      128
+    ],
+    "viewBox": "0 0 32 32",
+    "colorMode": "SVG vector",
+    "sourceSHA256": "001dc12ccd95691bbba32807d44a52da3d073c82fa96d76f605be9f52285ea9f",
+    "gitBlob": "ae143430f96c6837f3341445e8165e6a1e00340b",
+    "provenance": "Authored as a deterministic standalone SVG candidate per work-order UI rule; no runtime component modified.",
+    "consumer": "Ikon cuaca hujan HUD candidate only; runtime integration and scale review pending.",
+    "candidatePlacement": {
+      "status": "REVIEW_REQUIRED",
+      "location": "Game HUD screen-space control",
+      "displaySizeWorldPx": null,
+      "depth": "SCREEN_SPACE_UI",
+      "scale": "NOT_VALIDATED",
+      "reason": "Candidate master only; not integrated."
+    },
+    "qa": {
+      "xmlParse": "PASS",
+      "singleIndependentIcon": "PASS",
+      "viewBox": "0 0 32 32",
+      "background": "transparent",
+      "runtimeScale": "NOT_RUN",
+      "ownerVisualApproval": "PENDING"
+    },
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
