@@ -2814,6 +2814,23 @@
     "qa": "Existing transparent cup candidate and hash verified; icon/readability at gameplay scale not tested.",
     "auditNotes": "existing complete sweet-tea tumbler matches the served drink; gameplay value WARUNG_MENU price=10. No price, serving or consumption code changed; owner review and integration pending.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 349,
+    "name": "Telur konsumsi",
+    "location": "Global food inventory candidate",
+    "method": "BLOCKED_DESIGN_SPEC",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-05-single-kampung-chicken-egg.png",
+        "src/lib/game/model.ts"
+    ],
+    "referenceSHA256": "5600c4c54eadae1f76c012ce1b4dbcbab58ad4d5f59f5b37f1d9cf193de9b153",
+    "referenceGitBlob": "587cfdd3b11e97570ca98d4a73309d984b5e51aa",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/LST-05-single-kampung-chicken-egg.png",
+    "provenance": "Existing LST-05 raw kampung chicken-egg master reviewed; no new image generated.",
+    "qa": "Raw intact egg candidate exists; no cooked/consumption-state artwork was generated.",
+    "auditNotes": "Current runtime collects and sells raw eggs (POULTRY.eggPrice=8); no food consumption or cooking state defines this work-order item. Need owner decision whether raw LST-05 is intended or an explicitly cooked preparation is required. No gameplay change or duplicate artwork.",
+    "status": "BLOCKED_DESIGN_SPEC"
 }
   ]
 }
