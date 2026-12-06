@@ -1,4 +1,6 @@
 import { yanzenSprite } from "./yanzen-sprite";
+import { cameraOrigin } from "./world-projection.mjs";
+import { farmRenderCells } from "./farm-projection.mjs";
 import { npcAtomicQaFrame } from "./atomic-npc-motion";
 import { farmEffectKey } from "./farm-effect-art";
 import type { WeightPose } from "./footwork";
@@ -49,10 +51,7 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
   const W = isOutdoorLocation(state.location) ? WORLD.width : 24;
   // Interiors use the same stable center as Phaser so the complete room is
   // visible when entering or restoring an old save.
-  const cameraX = isOutdoorLocation(state.location) ?
-    Math.round(Math.min(W*T-canvas.width,Math.max(0,(camera.x+.5)*T-canvas.width/2))) : 250-canvas.width/2;
-  const cameraY = isOutdoorLocation(state.location) ?
-    Math.round(Math.min(H*T-canvas.height,Math.max(0,(camera.y+.5)*T-canvas.height/2))) : 200-canvas.height/2;
+  const {x:cameraX,y:cameraY}=cameraOrigin(WORLD,canvas,camera,isOutdoorLocation(state.location)?null:{x:250,y:200});
   ctx.setTransform(1, 0, 0, 1, -cameraX, -cameraY);
   ctx.imageSmoothingEnabled = false;
   ctx.font = "bold 8px monospace";
@@ -182,16 +181,14 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
     return;
   }
   // Keep farm art and terrain separate from other real, connected neighborhoods.
-  const byTile = new Map(plots.map(crop => [crop.x + "," + crop.y, crop]));
   drawModularGround(ctx,state.location,art.outdoor ?? {});
   if(state.location==="field")drawIrrigationChannel(ctx,!!state.irrigationOpen,
     art.outdoor?.[state.irrigationOpen?"faucet-open":"faucet-closed"]);
   if(state.location==="field"){
-  for(let y=8;y<=13;y++)for(let x=3;x<=10;x++){
+  for(const {x,y,canonicalX,canonicalY,plot} of farmRenderCells(plots)){
     const px=x*T, py=y*T;
-    const plot=byTile.get(x+","+y);
     if(!plot)continue;
-    const keys=plotArtKeys(x,y,plot.watered,plot.stage);
+    const keys=plotArtKeys(canonicalX,canonicalY,plot.watered,plot.stage);
     const soil=art.outdoor?.[keys.soil];
     if (soil) ctx.drawImage(soil,px,py,T,T);
     else box(ctx,px,py,T,T,plot.watered?"#927256":"#b48b61");
@@ -267,7 +264,7 @@ export function drawWorld(canvas: HTMLCanvasElement, state: GameState, art: Worl
   // Player and their current tile target.
   const target=facing(state.player);
   if(state.location==="field" && isFarm(target.x,target.y)){
-    const plot=byTile.get(target.x+","+target.y);
+    const plot=plots.find(p=>p.x===target.x&&p.y===target.y);
     ctx.strokeStyle=plot?.stage===3?"#ffd46e":plot?.watered?"#89dbe8":"#f9e5b3";
     ctx.lineWidth=1;
     ctx.strokeRect(target.x*T+1,target.y*T+1,T-2,T-2);

@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import {farmRenderCells,resolveFarmTile,psl02FarmProjection as projection} from "../src/lib/game/farm-projection.mjs";
+const plots=Array.from({length:48},(_,i)=>({x:3+i%8,y:8+Math.floor(i/8),stage:i%5-1,watered:i%2===0,harvests:i%4}));
+const before=JSON.stringify(plots);
+const legacy=farmRenderCells(plots),hd=farmRenderCells(plots,"hd");
+assert.equal(legacy.length,48);
+assert.equal(hd.length,48);
+assert.equal(new Set(hd.map(p=>p.x+","+p.y)).size,48);
+for(let i=0;i<48;i++){
+  const a=legacy[i],b=hd[i],p=plots[i];
+  assert.deepEqual([a.index,a.x,a.y,a.canonicalX,a.canonicalY],[i,p.x,p.y,p.x,p.y]);
+  assert.deepEqual([b.index,b.canonicalX,b.canonicalY],[i,p.x,p.y]);
+  assert.deepEqual(b.plot,p);
+  assert.deepEqual(resolveFarmTile("field","hd",b),{x:p.x,y:p.y});
+  assert.deepEqual(resolveFarmTile("field","legacy",a),{x:p.x,y:p.y});
+  assert.deepEqual(projection.toHd(p),{x:b.x,y:b.y});
+}
+assert.equal(JSON.stringify(plots),before);
+assert.equal(farmRenderCells([],"hd").filter(p=>p.plot).length,0);
+assert.equal(farmRenderCells([plots[47]],"hd")[47].plot,plots[47]);
+assert.equal(resolveFarmTile("home","hd",hd[0]),null);
+assert.equal(resolveFarmTile("field","hd",{x:2,y:11}),null);
+assert.equal(resolveFarmTile("field","legacy",{x:2,y:8}),null);
+assert.equal(resolveFarmTile("field","hd",{x:NaN,y:8}),null);
+assert.equal(resolveFarmTile("field","other",hd[0]),null);
+assert.throws(()=>farmRenderCells([],"other"));
+const edges=legacy.flatMap(a=>legacy.filter(b=>b.index>a.index&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1).map(b=>[a.index,b.index]));
+const broken=edges.filter(([i,j])=>Math.abs(hd[i].x-hd[j].x)+Math.abs(hd[i].y-hd[j].y)!==1);
+assert.equal(edges.length,82);
+assert.ok(broken.length>0,"HD layout must not silently reuse legacy movement adjacency");
+console.log("PASS: 48 stable farm slots, reverse mapping and crop state; non-preserved adjacency "+broken.length+"/"+edges.length);

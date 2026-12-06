@@ -1,5 +1,6 @@
 import { drawWorld, type WorldArt } from "./draw-world";
 import { WORLD, isOutdoorLocation } from "./model";
+import { cameraOrigin, screenFraction, pickCanvasTile } from "./world-projection.mjs";
 import { Footwork } from "./footwork";
 import { FieldAudio } from "./field-audio";
 import { type Direction, type FarmTool, type GameState } from "./model";
@@ -71,22 +72,11 @@ export class FieldEngine {
 
   /** Convert phone/desktop canvas taps into the currently visible world tile. */
   pickTile(canvas:HTMLCanvasElement,clientX:number,clientY:number,location:GameState["location"]="field"): WorldPick | null {
-    const bounds=canvas.getBoundingClientRect();
-    if(!bounds.width||!bounds.height)return null;
-    const scale = Math.min(bounds.width / canvas.width, bounds.height / canvas.height);
-    const paintedWidth = scale * canvas.width;
-    const paintedHeight = scale * canvas.height;
-    const u = (clientX - bounds.left - (bounds.width - paintedWidth) / 2) / paintedWidth;
-    const v = (clientY - bounds.top - (bounds.height - paintedHeight) / 2) / paintedHeight;
-    if (u < 0 || u >= 1 || v < 0 || v >= 1) return null;
-    /* WORLD is the same immutable grid used by the renderer. */
+    const fraction=screenFraction(canvas.getBoundingClientRect(),{x:clientX,y:clientY},canvas);
+    if(!fraction)return null;
     const camera=this.camera??{x:this.walk?.x??12,y:this.walk?.y??10};
-    const dx=isOutdoorLocation(location)?Math.round(Math.min(WORLD.width*WORLD.tile-canvas.width,
-      Math.max(0,(camera.x+.5)*WORLD.tile-canvas.width/2))):250-canvas.width/2;
-    const dy=isOutdoorLocation(location)?Math.round(Math.min(WORLD.height*WORLD.tile-canvas.height,
-      Math.max(0,(camera.y+.5)*WORLD.tile-canvas.height/2))):200-canvas.height/2;
-    const world = { x: dx + u * canvas.width, y: dy + v * canvas.height };
-    return { x: Math.floor(world.x / WORLD.tile), y: Math.floor(world.y / WORLD.tile), world };
+    const origin=cameraOrigin(WORLD,canvas,camera,isOutdoorLocation(location)?null:{x:250,y:200});
+    return pickCanvasTile(WORLD,canvas,origin,fraction);
   }
   setShift(value: boolean) { this.shift = value; }
   reset(player: GameState["player"]) { this.walk = new WalkPath(player); this.camera=undefined; this.feet=new Footwork(player.dir); this.scuff=undefined; }

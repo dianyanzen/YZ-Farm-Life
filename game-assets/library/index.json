@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "source": "game-assets/catalog/asset-database.json",
-  "totalMedia": 3619,
-  "uniqueContents": 2122,
-  "totalBytes": 456882104,
+  "totalMedia": 3721,
+  "uniqueContents": 2224,
+  "totalBytes": 475215987,
   "categories": [
     {
       "id": "characters",
       "label": "Karakter dan sprite gerak",
       "description": "Aktor, avatar, karakter dan konsep profesi",
-      "mediaCount": 956,
-      "bytes": 321096374,
+      "mediaCount": 1048,
+      "bytes": 326159687,
       "sections": [
         {
           "id": "aset/avatar",
@@ -43,6 +43,10 @@
         {
           "id": "candidates/A01-v2",
           "count": 432
+        },
+        {
+          "id": "candidates/A01-v3",
+          "count": 92
         },
         {
           "id": "candidates/npc-motion",
@@ -163,8 +167,8 @@
       "id": "plants",
       "label": "Tanaman dan komoditas",
       "description": "Sprite tahap tumbuh tanaman, tanaman prototipe",
-      "mediaCount": 804,
-      "bytes": 774922,
+      "mediaCount": 809,
+      "bytes": 7634233,
       "sections": [
         {
           "id": "aset/tanaman",
@@ -197,6 +201,10 @@
         {
           "id": "masters/plants/phase7",
           "count": 8
+        },
+        {
+          "id": "masters/psl02/candidates/plants",
+          "count": 5
         }
       ]
     },
@@ -443,8 +451,8 @@
       "id": "props",
       "label": "Properti lingkungan",
       "description": "Perabot, objek kecil dan dekorasi",
-      "mediaCount": 65,
-      "bytes": 18895,
+      "mediaCount": 70,
+      "bytes": 6430154,
       "sections": [
         {
           "id": "aset/properti",
@@ -461,6 +469,10 @@
         {
           "id": "explore-bandung/properti",
           "count": 15
+        },
+        {
+          "id": "masters/psl02/candidates/props",
+          "count": 5
         },
         {
           "id": "quests",

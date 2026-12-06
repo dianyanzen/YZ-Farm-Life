@@ -28,7 +28,7 @@ for(const path of ["game-assets/catalog/cast.json","docs/game-dev/STORY_SYSTEM.m
  assert.ok(adapter.includes(path),"Narrative adapter lacks reference: "+path);
 const guide=read("AGENTS.md");
 assert.ok(guide.includes("Humanizer"));
-assert.ok(guide.includes("Bahasa Indonesia"));
+assert.ok(guide.includes("English is the standard for README, documentation")&&guide.includes("Game dialogue, narrative, quests, cutscenes, UI, HUD, menus, tutorials, notices, YZ Phone, Warga and Kronik remain Indonesian"));
 assert.ok(guide.includes("game-assets/catalog/cast.json"));
 const characters=JSON.parse(read("game-assets/catalog/cast.json")).characters;
 assert.equal(characters.length,32);
