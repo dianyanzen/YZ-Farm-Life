@@ -4031,12 +4031,18 @@
       "name": "Ayam betina",
       "category": "Poultry and compost",
       "priority": "P1",
-      "method": "EX/IG",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "CONDITIONAL_EXISTING_FIRST",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/LST-09-kampung-hen.png"
+      ],
+      "sourceSHA256": "7163723ba42bcac587b07a2444d88ab07a9c0a060ea456c27e877a7090e6557b",
+      "provenance": "Native Codex ImageGen call exec-585ed3bb-0b8d-46e5-952e-ff79c67b288d; generated 2026-12-06; existing small white chicken pixel sprite reviewed and found stylistically/scale incompatible with HD target",
+      "auditNotes": "Existing standalone adult kampung hen master verified against manifest SHA-256 and Git blob; animation and scene scale remain pending."
     },
     {
       "id": "LST-10",
