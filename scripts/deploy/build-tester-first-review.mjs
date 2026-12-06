@@ -20,6 +20,99 @@ const git=(...a)=>execFileSync('git',a,{cwd:source,maxBuffer:64*1024*1024});
 const run=(cmd,args,cwd=source,env=process.env)=>execFileSync(cmd,args,{cwd,env,stdio:'inherit',timeout:600000});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Scoped production-art bindings: each asset belongs to one existing fixture.
+// These are presentation-only review placements in the existing blocked footprint.
+const bindingSpecs=[
+ {id:'WAT-14-CLOSED',owner:'psl02-faucet-closed-state',object:'faucet',state:'closed'},
+ {id:'WAT-14-OPEN',owner:'psl02-faucet-open-state',object:'faucet',state:'open'},
+ {id:'HOM-11',owner:'yanzen-home-porch-wall-lantern',object:'home',fraction:.67,inset:18,w:6,h:10},
+ {id:'SHD-11',owner:'yanzen-tool-shed-empty-bucket',object:'shed',fraction:.83,inset:2,w:9,h:10},
+ {id:'WRG-17',owner:'inggit-warung-menu-board',object:'warung',fraction:.85,inset:2,w:12,h:15},
+ {id:'LST-07',owner:'yanzen-livestock-chicken-waterer',object:'coop',fraction:.82,inset:2,w:10,h:13}
+];
+function transformProductionBindings(html,bindings){
+ const replace=(from,to)=>{assert.equal(html.split(from).length,2,'Production binding source marker changed');html=html.replace(from,to)};
+ const code='const productionBindings='+JSON.stringify(bindings)+';\n'+productionClient.toString()+'\nconst production=productionClient();\n';
+ replace('const reviewProps=',code+'const reviewProps=');
+ replace('function drawObject(o){if(drawReviewProp(o))return;', 'function drawObjectBaseline(o){if(drawReviewProp(o))return;');
+ replace('function actor(', 'function drawObject(o){if(production.paintFaucet(o))return;drawObjectBaseline(o);production.paintAttachments(o)}\n function actor(');
+ replace('await loadLivingMasters();$("world").hidden=false;', 'await loadLivingMasters();await production.load();$("world").hidden=false;');
+ replace('<small id="living-art-status" role="status">Memuat aset hidup terbaru...</small>', '<small id="living-art-status" role="status">Memuat aset hidup terbaru...</small><p><label><input id="production-art-toggle" type="checkbox" checked> Detail HD baru (kandidat)</label></p><small id="production-art-status" role="status">Memuat detail HD...</small>');
+ const coreBlock=t=>t.slice(t.indexOf('const core='),t.indexOf('})();const manifest=')+4);
+ const core=new Function(coreBlock(html)+';return core')();
+ for(const p of bindings){
+  const o=core.D.objects.find(o=>o[0]===p.object);assert.ok(o,p.object);
+  if(!p.state){
+   const [, ,x,y,w,h]=o,px=x+w*p.fraction,py=y+h-p.inset/20;
+   assert.ok(px>=x&&px<x+w&&py>=y&&py<y+h&&core.blocked(Math.floor(px),Math.floor(py)),'Attachment anchor outside protected object: '+p.id);
+  }
+ }
+ assert.equal(core.selfTest(),69);
+ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);new Function(scripts[0][1]);
+ return html;
+}
+function productionClient(){
+ const loaded=new Map(),errors=[],drawn=new Set();
+ let lastFaucet=null;
+ const enabled=()=>!$("blueprint-only").checked&&$("production-art-toggle").checked;
+ async function load(){
+  for(const p of productionBindings){
+   let im;
+   try{
+    const res=await fetch('/lab/psl02-review/masters/'+p.file,{credentials:'omit',redirect:'error'});
+    if(!res.ok)throw Error('missing');
+    const bytes=await res.arrayBuffer();
+    if(bytes.byteLength!==p.bytes||hex(await crypto.subtle.digest('SHA-256',bytes))!==p.sha256)throw Error('hash');
+    im=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+    if(im.width!==p.width||im.height!==p.height)throw Error('dimensions');
+    const bounds=livingBounds(im);
+    if(bounds.some((v,i)=>Math.abs(v-p.bounds[i])>2))throw Error('alpha bounds');
+    loaded.set(p.id,{im,bounds});
+   }catch(e){if(im)im.close();errors.push(p.id+': '+e.message)}
+  }
+  $("production-art-status").textContent=loaded.size+'/'+productionBindings.length+' detail HD • '+errors.length+' gagal; fallback lama/dummy aktif • visual PENDING';
+ }
+ function paint(p,x,y){
+  const a=loaded.get(p.id);if(!a)return false;
+  const [l,t,r,b]=a.bounds,k=Math.min(p.w/(r-l),p.h/(b-t));
+  ctx.save();ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(a.im,x-(l+r)*k/2,y-b*k,a.im.width*k,a.im.height*k);ctx.restore();
+  drawn.add(p.id);return true;
+ }
+ function paintAttachments(o){
+  if(!enabled())return;
+  for(const p of productionBindings.filter(p=>!p.state&&p.object===o[0])){
+   const x=(o[2]+o[4]*p.fraction)*TILE,y=(o[3]+o[5])*TILE-p.inset;
+   if(!paint(p,x,y)){
+    // Owner-authorized local review dummy; no final artwork or gameplay claim.
+    ctx.save();ctx.fillStyle='#a49a7d';ctx.fillRect(x-p.w/2,y-p.h,p.w,p.h);
+    ctx.strokeStyle='#615a48';ctx.strokeRect(x-p.w/2,y-p.h,p.w,p.h);ctx.restore();
+   }
+  }
+ }
+ function paintFaucet(o){
+  if(o[0]!=='faucet'||!enabled()||!$("living-art-toggle").checked){if(o[0]==='faucet')lastFaucet=null;return false}
+  const closed=loaded.get('WAT-14-CLOSED'),open=loaded.get('WAT-14-OPEN');
+  // Pair admission is atomic; never show the wrong state when one image is missing.
+  if(!closed||!open||closed.im.width!==open.im.width||closed.im.height!==open.im.height){lastFaucet=null;return false}
+  const key=s.irrigation?'WAT-14-OPEN':'WAT-14-CLOSED',a=loaded.get(key);
+  const [l,t,r,b]=closed.bounds,ob=open.bounds;
+  const k=Math.min(13/(Math.max(r,ob[2])-Math.min(l,ob[0])),15/(Math.max(b,ob[3])-Math.min(t,ob[1])));
+  const x=(o[2]+o[4]/2)*TILE,y=(o[3]+o[5])*TILE;
+  ctx.save();
+  // The new state art contains the tap only. Its basin/support is intentionally dummy.
+  ctx.fillStyle='#766d58';ctx.fillRect(x-8,y-6,16,5);
+  ctx.fillStyle='#b4a88d';ctx.fillRect(x-7,y-7,14,4);
+  ctx.fillStyle='#887e6c';ctx.fillRect(x-3,y-15,6,8);
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(a.im,x-(l+r)*k/2,y-6-b*k,a.im.width*k,a.im.height*k);ctx.restore();
+  drawn.add(key);lastFaucet=key;
+  // Keep the previous layer's diagnostics separate; no claim its artwork was drawn.
+  return true;
+ }
+ return {load,paintFaucet,paintAttachments,loaded,errors,drawn,get lastFaucet(){return lastFaucet}};
+}
+
 mkdirSync(source);
 try{
  run('git',['init','-q']);run('git',['remote','add','origin','https://github.com/dianyanzen/YZ-Farm-Life.git']);
@@ -41,7 +134,7 @@ try{
  const prefix='game-assets/candidates/environments/psl02/production-masters/';
  const manifest=JSON.parse(git('show',art+':'+prefix+'manifest.json').toString().replace(/^\uFEFF/,''));
  assert.equal(manifest.assets.length,136);
- const rows=[],seen=new Set(),rejected=[];
+ const rows=[],seen=new Set(),rejected=[],bindings=[];
  const assetsDir=join(release,'lab/psl02-review/masters');mkdirSync(assetsDir);
  for(const x of manifest.assets){
   const p=x.candidateFile||x.sourceFile,digest=x.candidateSHA256||x.sourceSHA256;
@@ -57,10 +150,25 @@ try{
   const file=x.assetId.toLowerCase()+'.png';assert.ok(!existsSync(join(assetsDir,file)));
   writeFileSync(join(assetsDir,file),small);
   rows.push({id:x.assetId,name:String(x.name),owner:String(x.ownerId),file,sha256:hash(small),sourceSHA256:digest.toLowerCase(),sourceWidth:meta.width,sourceHeight:meta.height,review:'PENDING'});
+  const spec=bindingSpecs.find(p=>p.id===x.assetId);
+  if(spec){
+   assert.equal(x.ownerId,spec.owner);assert.equal(meta.hasAlpha,true);
+   const {data,info}=await sharp(small).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+   const bounds=[info.width,info.height,0,0];let transparent=false;
+   for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++){const a=data[(y*info.width+x)*4+3];if(a===0)transparent=true;if(a>=16){bounds[0]=Math.min(bounds[0],x);bounds[1]=Math.min(bounds[1],y);bounds[2]=Math.max(bounds[2],x+1);bounds[3]=Math.max(bounds[3],y+1)}}
+   assert.ok(transparent&&bounds[2]>bounds[0]&&bounds[3]>bounds[1]);
+   bindings.push({...spec,file,sha256:hash(small),bytes:small.length,width:info.width,height:info.height,bounds});
+  }
  }
+ assert.equal(bindings.length,bindingSpecs.length);assert.equal(new Set(bindings.map(b=>b.sha256)).size,bindings.length);
+ const pair=bindings.filter(b=>b.state);assert.equal(pair.length,2);assert.equal(pair[0].width,pair[1].width);assert.equal(pair[0].height,pair[1].height);
+ const playable=join(release,'lab/psl02/index.html');
+ const baseline=readFileSync(playable,'utf8'),integrated=transformProductionBindings(baseline,bindings);
+ const coreBlock=t=>t.slice(t.indexOf('const core='),t.indexOf('})();const manifest=')+4);
+ assert.equal(coreBlock(integrated),coreBlock(baseline));writeFileSync(playable,integrated);
  const cards=rows.map(r=>'<article><img loading="lazy" src="masters/'+esc(r.file)+'" alt="'+esc(r.name)+'"><h2>'+esc(r.id)+' · '+esc(r.name)+'</h2><p>'+esc(r.owner)+' · '+r.sourceWidth+' × '+r.sourceHeight+'</p></article>').join('');
  const points=mapped.map(p=>'<div class="cell" style="grid-column:'+(p.x+1)+';grid-row:'+(p.y+1)+'" title="Legacy '+p.legacyX+','+p.legacyY+'">'+p.id+'</div>').join('');
- const html='<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PSL-02 — Review aset terbaru</title><style>body{font:15px system-ui;margin:0;padding:16px;background:#233229;color:#f9efd7}main{max-width:1200px;margin:auto}a{color:#ffe4a4}p{line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}article{padding:9px;background:#354b3a;border-radius:10px;overflow-wrap:anywhere}img{width:100%;aspect-ratio:1;object-fit:contain;background:#6d945e;border-radius:6px}h2{font-size:14px;margin:8px 0}article p{font-size:12px;margin:4px 0}.map{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(16,20px);max-width:440px;gap:2px}.cell{display:grid;place-items:center;background:#876849;color:white;border-radius:2px;font-size:11px}</style><main><h1>Review aset PSL-02</h1><p><a href="/lab/psl02/">Mainkan lab PSL-02</a> · <a href="/lab/psl02-review/">Bukti visual</a> · <a href="/lab/psl02-review/masters.json">Manifest QA</a></p><p>136 kandidat artwork terbaru. Belum seluruhnya terpasang di dunia; skala, penempatan dan persetujuan visual masih diperlukan. Lab playable tetap memakai kandidat yang sudah diuji.</p><p>Artwork: '+art.slice(0,12)+' · Engineering: '+engineering.slice(0,12)+'</p><div class="cards">'+cards+'</div><h2>48 identitas petak legacy → HD</h2><p>Pemetaan dari modul runtime yang sama; ini bukan aktivasi navigasi atau save HD.</p><div class="map">'+points+'</div></main></html>';
+ const html='<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PSL-02 — Review aset terbaru</title><style>body{font:15px system-ui;margin:0;padding:16px;background:#233229;color:#f9efd7}main{max-width:1200px;margin:auto}a{color:#ffe4a4}p{line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}article{padding:9px;background:#354b3a;border-radius:10px;overflow-wrap:anywhere}img{width:100%;aspect-ratio:1;object-fit:contain;background:#6d945e;border-radius:6px}h2{font-size:14px;margin:8px 0}article p{font-size:12px;margin:4px 0}.map{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(16,20px);max-width:440px;gap:2px}.cell{display:grid;place-items:center;background:#876849;color:white;border-radius:2px;font-size:11px}</style><main><h1>Review aset PSL-02</h1><p><a href="/lab/psl02/">Mainkan lab PSL-02</a> · <a href="/lab/psl02-review/">Bukti visual</a> · <a href="/lab/psl02-review/masters.json">Manifest QA</a></p><p>136 kandidat artwork terbaru. Enam file baru terhubung ke lab (dua state keran dan empat detail bangunan); skala, penempatan dan persetujuan visual masih diperlukan. Penyangga keran bersifat dummy.</p><p>Artwork: '+art.slice(0,12)+' · Engineering: '+engineering.slice(0,12)+'</p><div class="cards">'+cards+'</div><h2>48 identitas petak legacy → HD</h2><p>Pemetaan dari modul runtime yang sama; ini bukan aktivasi navigasi atau save HD.</p><div class="map">'+points+'</div></main></html>';
  writeFileSync(join(release,'lab/psl02-review/masters.html'),html);
  const links='<p><a href="/lab/psl02-review/masters">Review 136 aset Codex terbaru</a></p>';
  for(const p of ['index.html','lab/index.html','lab/psl02-review/index.html']){
@@ -71,8 +179,10 @@ try{
  const csp="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' blob: data:;connect-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none'";
  const server=createServer((req,res)=>{
   const p=new URL(req.url,'http://127.0.0.1').pathname;
-  if(req.method!=='GET'||!/^\/lab\/psl02-review\/masters(?:\.html|\/[a-z0-9-]+\.png)$/.test(p)){res.writeHead(404).end();return}
-  const file=join(release,p.slice(1));try{res.writeHead(200,{'Content-Type':p.endsWith('.png')?'image/png':'text/html; charset=utf-8','Content-Security-Policy':csp});res.end(readFileSync(file))}catch{res.writeHead(404).end()}
+  if(req.method!=='GET'||!/^\/lab\/(?:psl02\/|psl02-review\/)[A-Za-z0-9_./-]*$/.test(p)||p.split('/').includes('..')){res.writeHead(404).end();return}
+  const key=p.endsWith('/')?p+'index.html':p;
+  if(!/\.(?:html|png|json)$/.test(key)){res.writeHead(404).end();return}
+  const file=join(release,key.slice(1));try{const bytes=readFileSync(file);res.writeHead(200,{'Content-Type':key.endsWith('.png')?'image/png':key.endsWith('.json')?'application/json':'text/html; charset=utf-8','Content-Security-Policy':csp});res.end(bytes)}catch{res.writeHead(404).end()}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const origin='http://127.0.0.1:'+server.address().port;
@@ -89,11 +199,29 @@ try{
    const decoded=await page.evaluate(async()=>{const images=[...document.images];for(const i of images)i.loading='eager';await Promise.all(images.map(i=>i.decode()));return images.filter(i=>i.naturalWidth>0).length});
    assert.equal(decoded,136);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
    assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
-   results.push({device,decoded,status:'PASS',externalRequests:0,pageErrors:0});
+   await page.goto(origin+'/lab/psl02/');
+   await page.waitForFunction(()=>document.getElementById('tester-ready').textContent.startsWith('V3_READY'),null,{timeout:120000});
+   assert.deepEqual(await page.evaluate(()=>production.errors),[]);
+   assert.equal(await page.evaluate(()=>production.loaded.size),6);
+   await page.waitForFunction(()=>production.drawn.size===5&&production.lastFaucet==='WAT-14-CLOSED');
+   assert.equal(await page.evaluate(()=>core.selfTest()),69);
+   // Actual existing target/approach/action path, not a forced state assignment.
+   await page.evaluate(()=>{const o=core.D.objects.find(o=>o[0]==='faucet');target(o[2],o[3])});
+   await page.waitForFunction(()=>s.irrigation&&production.lastFaucet==='WAT-14-OPEN',null,{timeout:30000});
+   await page.screenshot({path:join(release,'lab/psl02-review/production-faucet-'+device+'.png')});
+   await page.evaluate(()=>{const o=core.D.objects.find(o=>o[0]==='faucet');target(o[2],o[3])});
+   await page.waitForFunction(()=>!s.irrigation&&production.lastFaucet==='WAT-14-CLOSED');
+   await page.evaluate(()=>{document.getElementById('production-art-toggle').checked=false;production.drawn.clear()});
+   await page.waitForFunction(()=>production.lastFaucet===null);
+   assert.equal(await page.evaluate(()=>production.drawn.size),0);
+   await page.evaluate(()=>{document.getElementById('production-art-toggle').checked=true});
+   await page.waitForFunction(()=>production.drawn.size===5);
+   assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
+   results.push({device,decoded,productionBindings:6,faucetToggle:'PASS',fallbackToggle:'PASS',status:'PASS',externalRequests:0,pageErrors:0});
    await page.close();
   }
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
- const report={status:'SCOPED_REVIEW_PASS',base,engineering,art,assets:rows.length,results,rows,plotMapping:mapped,visualApproval:'PENDING',runtimeAdmission:'NOT_GRANTED',officialRelease:'NOT_GRANTED'};
+ const report={status:'SCOPED_REVIEW_PASS',base,engineering,art,assets:rows.length,results,rows,plotMapping:mapped,productionBindings:bindings,visualApproval:'PENDING',runtimeAdmission:'NOT_GRANTED',officialRelease:'NOT_GRANTED'};
  writeFileSync(join(release,'lab/psl02-review/masters.json'),JSON.stringify(report,null,2));
  const out=join(tools,'dist');assert.ok(!existsSync(out));cpSync(release,out,{recursive:true});
  console.log('TESTER_REVIEW_BUILD_PASS '+JSON.stringify({base,engineering,art,assets:rows.length,results,visualApproval:'PENDING'}));
