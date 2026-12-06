@@ -921,6 +921,65 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-277",
+      "workOrderNumber": 277,
+      "ownerId": "psl01-communal-market-shade-canopy",
+      "name": "Kanopi pasar",
+      "sourceFile": "masters/MKT-277-market-shade-canopy-imagegen.png",
+      "runtimeFile": null,
+      "variant": "open-sided-four-post-communal-bamboo-thatch-market-shelter",
+      "canvasSize": [
+        1536,
+        1024
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        15,
+        12,
+        1521,
+        1005
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSHA256": "f758e3ba1c8e73d7dab7347e5d73ae9b29f0eb6a25d8f3fc88d7761b55cd9bc2",
+      "gitBlob": "60564d23b514f815f983ff3a650cc68f31923b28",
+      "provenance": "Native Codex ImageGen call exec-3ceeeb8d-11bc-4ddc-858b-06f6510cd86e; generated 2026-12-07; final PNG copied byte-for-byte.",
+      "generationPrompt": "One independent open-sided communal Pasar Warga shade canopy: four dark teak posts and cross-beams supporting a broad gently peaked woven bamboo and palm-thatch roof with subtle terracotta edge trim; no walls, counters, sign, products, people, ground or scene; 25-degree three-quarter view; premium hand-painted 2.5D YFL; transparent background.",
+      "consumer": "PSL-01 Pasar Warga communal shade candidate only; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "PSL-01 Pasar Warga common market area",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Market layout, footprint clearance, stall relationships, world scale, and depth order remain unverified."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "alphaBoundsThreshold32": [
+          15,
+          12,
+          1521,
+          1005
+        ],
+        "boundaryCheck": "PASS: roof and all four visible posts remain within canvas; corner pixels are transparent",
+        "visualReview": "PASS: one open-sided four-post communal shade canopy; no signage, counter, goods, people, or ground",
+        "atomicity": "PASS: one assembled canopy structure",
+        "gameplay": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

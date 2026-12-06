@@ -1361,5 +1361,25 @@
     "auditNotes": "Existing INF-14 is a directional signpost, not this market entrance nameboard. Wording remains blank pending owner-approved text. Placement, scale, and runtime use are pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
+,
+  {
+    "workOrderNumber": 277,
+    "assetId": "MKT-277",
+    "name": "Kanopi pasar",
+    "location": "PSL-01 Pasar Warga / shared market area",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json",
+      "game-assets/candidates/environments/psl02/production-masters/masters/WRG-19-woven-bamboo-warung-awning.png",
+      "game-assets/candidates/environments/psl01/production-masters/masters/MKT-270-feed-kiosk-canopy-imagegen.png"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-277-market-shade-canopy-imagegen.png",
+    "candidateSHA256": "f758e3ba1c8e73d7dab7347e5d73ae9b29f0eb6a25d8f3fc88d7761b55cd9bc2",
+    "gitBlob": "60564d23b514f815f983ff3a650cc68f31923b28",
+    "provenance": "Native Codex ImageGen call exec-3ceeeb8d-11bc-4ddc-858b-06f6510cd86e; generated 2026-12-07; final PNG copied byte-for-byte.",
+    "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [15, 12, 1521, 1005]; four-post roof shelter with transparent corners reviewed.",
+    "auditNotes": "MKT-270 is the feed-kiosk-specific canopy; WRG-19 is the Inggit warung awning. Both are separate owners and functions; neither substitutes the communal market shade structure. PSL-01 kiosk roof is integrated into its kiosk body. Footprint and placement pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  }
   ]
 }
