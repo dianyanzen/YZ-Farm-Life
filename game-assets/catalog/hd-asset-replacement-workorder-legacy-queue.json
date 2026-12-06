@@ -443,6 +443,24 @@
       "provenance": "Native Codex ImageGen call exec-e2b17adc-58ea-4ae0-87d2-b72673b9d270; generated 2026-12-06; no independent HD journal master found",
       "qa": "1536x1024 RGBA; alpha-32 bounds [407,202,1120,842]; one closed cloth journal; visual review PASS on neutral background.",
       "auditNotes": "Existing 20x10 runtime icon remains unchanged. No readable text was invented. Candidate awaits scale and owner review."
+    },
+    {
+      "workOrderNumber": 230,
+      "assetId": "INT-230",
+      "name": "Efek cahaya dari jendela rumah Yanzen",
+      "location": "PSL-02 / Yanzen home interior / daytime",
+      "method": "EX",
+      "status": "KEEP_EXISTING_RUNTIME_EFFECT",
+      "runtimeApproved": false,
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v7/home-window-light.png",
+      "existingRuntimeSHA256": "be4cd93d1237740365424992036d56f1ec2b8b414b6763b1503c6f73e32c48eb",
+      "existingRuntimeCanvasSize": [
+        66,
+        65
+      ],
+      "provenance": "Existing homeWindowLight key in src/lib/game/yanzen-interior-art.ts and day-phase placement in src/lib/game/yanzen-room-layout.json.",
+      "qa": "RGBA PNG decodes; alpha range 0..58 for translucent light; runtime layout matches 66x65 display and DAY phase; placement/phase evidence PASS.",
+      "auditNotes": "This is an integrated translucent window-light effect, not a decorative prop master. Preserve the existing CPU/runtime placement and no image generation was needed. Do not claim high-resolution source derivation or change lighting behavior."
     }
   ]
 }
