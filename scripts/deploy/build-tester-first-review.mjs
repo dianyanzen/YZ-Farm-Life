@@ -280,6 +280,174 @@ function standaloneChecks(model,mapped,core){
  return n;
 }
 
+const batchMaterialIds=["TER-01","TER-02","TER-03","TER-04","TER-05","TER-06","TER-07","TER-08","TER-09","TER-10","TER-11","TER-12","INF-01","INF-03","INF-04","INF-05","INF-08","WAT-02"];
+const batchHomeIds=["HOM-01","HOM-02","HOM-04","HOM-07","HOM-08","HOM-09"];
+const batchEffectIds=["WAT-08","WAT-09","WAT-10","WAT-11","ANI-02","ANI-03","ANI-04","ANI-05","ANI-07","ANI-08","ANI-10"];
+const batchGroundProps=[{"id":"VEG-15","x":1.4,"y":6.3,"w":18,"h":23},{"id":"VEG-18","x":6.8,"y":5.2,"w":22,"h":22},{"id":"VEG-20","x":13.7,"y":2.8,"w":23,"h":25},{"id":"VEG-12","x":46,"y":6.2,"w":22,"h":30},{"id":"VEG-07","x":0.8,"y":6,"w":48,"h":65,"boundary":true},{"id":"VEG-10","x":47.1,"y":8,"w":54,"h":70,"boundary":true},{"id":"VEG-24","x":0.65,"y":12.2,"w":15,"h":12,"boundary":true},{"id":"VEG-25","x":47.1,"y":16.2,"w":30,"h":13,"boundary":true},{"id":"DEC-02","x":0.65,"y":9.5,"w":16,"h":10,"boundary":true},{"id":"DEC-03","x":47.1,"y":4,"w":22,"h":16,"boundary":true},{"id":"DEC-04","x":0.65,"y":16.5,"w":16,"h":12,"boundary":true},{"id":"DEC-13","x":6.4,"y":6.5,"w":22,"h":10},{"id":"FRM-17","x":0.75,"y":14.8,"w":16,"h":30,"boundary":true},{"id":"FRM-13","x":0.7,"y":10.8,"w":22,"h":15,"boundary":true},{"id":"FRM-14","x":0.7,"y":17.7,"w":22,"h":16,"boundary":true},{"id":"FRM-15","x":0.7,"y":8.6,"w":5,"h":19,"boundary":true},{"id":"LST-03","x":47.1,"y":15,"w":22,"h":14,"boundary":true}];
+const batchIds=["TER-01","TER-02","TER-03","TER-04","TER-05","TER-06","TER-07","TER-08","TER-09","TER-10","TER-11","TER-12","INF-01","INF-03","INF-04","INF-05","INF-08","WAT-02","HOM-01","HOM-02","HOM-04","HOM-07","HOM-08","HOM-09","WAT-08","WAT-09","WAT-10","WAT-11","ANI-02","ANI-03","ANI-04","ANI-05","ANI-07","ANI-08","ANI-10","VEG-15","VEG-18","VEG-20","VEG-12","VEG-07","VEG-10","VEG-24","VEG-25","DEC-02","DEC-03","DEC-04","DEC-13","FRM-17","FRM-13","FRM-14","FRM-15","LST-03"];
+const baselineNativeIds=["FRM-09","LST-13","VEG-04","VEG-08","VEG-05","HOM-13","SHD-07","VEG-02","HOM-15","DEC-01","VEG-11","VEG-19","VEG-06","VEG-09","VEG-13","FRM-18","LST-08","LST-09","LST-10","ANI-06"];
+function batchClient(){
+ const loaded=new Map(),errors=[],drawn=new Set(),patterns=new Map();
+ const active=()=>!$("blueprint-only").checked&&$("batch-art-toggle").checked;
+ async function load(){
+  // Bounded concurrent fetches. Each asset retains its own file and owner.
+  for(let i=0;i<batchRows.length;i+=6)await Promise.all(batchRows.slice(i,i+6).map(async p=>{
+   let im;try{const res=await fetch('/lab/psl02-review/masters/'+p.file,{credentials:'omit',redirect:'error'});if(!res.ok)throw Error('missing');
+    const b=await res.arrayBuffer();if(b.byteLength!==p.bytes||hex(await crypto.subtle.digest('SHA-256',b))!==p.sha256)throw Error('hash');
+    im=await createImageBitmap(new Blob([b],{type:'image/png'}));if(im.width!==p.width||im.height!==p.height)throw Error('dimensions');
+    const bounds=p.material?[0,0,im.width,im.height]:livingBounds(im);
+    loaded.set(p.id,{im,bounds});
+   }catch(e){if(im)im.close();errors.push(p.id+': '+e.message)}
+  }));
+  $("batch-art-status").textContent=loaded.size+'/'+batchRows.length+' aset batch HD • '+errors.length+' gagal • skala/visual PENDING';
+ }
+ function pattern(id,normalized=false,repeat='repeat'){
+  if(!active())return null;const a=loaded.get(id);if(!a)return null;
+  const key=id+':'+normalized+':'+repeat;if(!patterns.has(key)){
+   const p=ctx.createPattern(a.im,repeat);if(!p)return null;
+   // Each pattern covers a continuous surface, not reusable sprite instances.
+   const scale=22/a.im.width,sy=22/a.im.height;
+   p.setTransform(new DOMMatrix([normalized?scale/MW:scale,0,0,normalized?sy/MH:sy,0,0]));patterns.set(key,p);
+  }
+  drawn.add(id);return patterns.get(key);
+ }
+ function paint(id,x,y,w,h,alpha=1){
+  if(!active())return false;const a=loaded.get(id);if(!a)return false;
+  const [l,t,r,b]=a.bounds,k=Math.min(w/(r-l),h/(b-t));
+  ctx.save();ctx.globalAlpha*=alpha;ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(a.im,x-(l+r)*k/2,y-b*k,a.im.width*k,a.im.height*k);ctx.restore();drawn.add(id);return true;
+ }
+ function softPatch(id,x,y,rx,ry,opacity){
+  const p=pattern(id);if(!p)return;
+  // A continuous material patch with a feathered, irregular perimeter; no new obstacle.
+  ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);ctx.beginPath();ctx.ellipse(0,0,1,1,0,0,Math.PI*2);ctx.clip();ctx.scale(1/rx,1/ry);ctx.translate(-x,-y);
+  ctx.globalAlpha=opacity;ctx.fillStyle=p;ctx.fillRect(x-rx,y-ry,2*rx,2*ry);ctx.restore();
+ }
+ function ground(){
+  if(!active())return;
+  const p=pattern('TER-01');if(p){ctx.save();ctx.globalAlpha=.8;ctx.fillStyle=p;ctx.fillRect(0,0,MW,MH);ctx.restore()}
+  softPatch('TER-02',4.8*TILE,6.0*TILE,3.8*TILE,2*TILE,.28);
+  softPatch('TER-03',13.4*TILE,15.5*TILE,2.1*TILE,2.7*TILE,.22);
+  softPatch('TER-04',7.3*TILE,5.0*TILE,5.6*TILE,2.0*TILE,.32);
+  softPatch('TER-05',3.5*TILE,4.9*TILE,3.0*TILE,1.6*TILE,.46);
+  softPatch('TER-11',11.5*TILE,5.0*TILE,2.1*TILE,1.5*TILE,.35);
+  if(life.weather(s)==='hujan')softPatch('TER-09',10.7*TILE,14.4*TILE,1.6*TILE,1.9*TILE,.46);
+ }
+ function material(name,fallback,normalized){
+  const id={road:'INF-01',bank:'TER-12',water:'WAT-02',bridge:'INF-08'}[name];
+  return id?pattern(id,normalized)||fallback:fallback;
+ }
+ function roads(roads){
+  if(!active())return false;
+  // All shoulders and surfaces follow the existing validated curves.
+  for(const r of roads)curve(r.c,r.w+.026,'#78905e66');
+  for(const r of roads)curve(r.c,r.w+.016,pattern('INF-05',true)||'#9e8e70');
+  roads.forEach((r,i)=>curve(r.c,r.w,pattern(i<2?'INF-01':'INF-03',true)||'#777467'));
+  return true;
+ }
+ function paths(){
+  if(!active()||!$("living-paths").checked)return false;
+  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+  for(const path of LIVING_PATHS){ctx.beginPath();path.forEach(([x,y],i)=>{const a=(x+.5)*TILE,b=(y+.5)*TILE;i?ctx.lineTo(a,b):ctx.moveTo(a,b)});
+   ctx.lineWidth=9;ctx.strokeStyle='#9d8c674f';ctx.stroke();ctx.lineWidth=6;ctx.strokeStyle=pattern('INF-04')||'#b7a27e';ctx.stroke();
+  }ctx.restore();return true;
+ }
+ function beds(){
+  if(!active())return;
+  // Continuous beds; individual plot state PNGs still own the crop/plot visuals.
+  for(const [x,y,w,h] of core.D.farms){
+   const X=x*TILE,Y=y*TILE,W=w*TILE,H=h*TILE;
+   rounded(ctx,X-3,Y-3,W+6,H+7,5,'#4e563a55');
+   rounded(ctx,X-2,Y-2,W+4,H+4,3,'#896547');
+   const p=pattern('TER-06');if(p)rounded(ctx,X-1,Y-1,W+2,H+2,2,p);
+  }
+  // The oriented transition is used on one horizontal edge, never repeated vertically.
+  const p=pattern('TER-10',false,'repeat-x');if(p){ctx.save();ctx.translate(2*TILE,7.65*TILE);ctx.globalAlpha=.55;ctx.fillStyle=p;ctx.fillRect(0,0,8*TILE,7);ctx.restore()}
+ }
+ function soil(x,y,p){
+  if(!active())return false;
+  const pat=pattern(!p?'TER-06':p.wet?'TER-08':'TER-07');
+  if(!pat)return false;ctx.fillStyle=pat;ctx.fillRect(x*TILE+.5,y*TILE+.5,TILE-1,TILE-1);return true;
+ }
+ function home(o){
+  if(o[0]!=='home'||!active()||!batchHomeIds.every(id=>loaded.has(id)))return false;
+  const x=(o[2]+o[4]/2)*TILE,y=(o[3]+o[5])*TILE;
+  // Atomic candidate group: ground levels are fixed; facade openings need owner visual review.
+  paint('HOM-07',x,y,100,12);
+  paint('HOM-08',x,y+3,104,17);
+  paint('HOM-09',x,y+9,24,13);
+  ctx.save();ctx.fillStyle='#6d5036';ctx.fillRect(x-42,y-40,84,38);ctx.restore();
+  paint('HOM-04',x,y-2,20,34);
+  paint('HOM-02',x,y-2,100,49);
+  paint('HOM-01',x,y-32,114,44);
+  return true;
+ }
+ function scenery(){
+  if(!active())return [];
+  return batchGroundProps.map((p,i)=>({depth:p.y*TILE,order:200+i,draw:()=>paint(p.id,p.x*TILE,p.y*TILE,p.w,p.h)}));
+ }
+ function effects(){
+  if(!active())return;
+  // Single independently owned effect per location. Positions follow the existing river centerline.
+  const riverAt=t=>roadCenterline(core.D.water,t).map((v,i)=>v*(i?MH:MW));
+  for(const [id,t,w,h] of [['WAT-08',.23,16,6],['WAT-09',.48,18,4],['WAT-10',.67,16,5],['ANI-08',.38,9,5]]){
+   const [x,y]=riverAt(t);paint(id,x,y,w,h,id==='ANI-08'?.45:.72)
+  }
+  if(s.irrigation)paint('WAT-11',9.3*TILE,11.9*TILE,15,5,.7);
+  // Small ambient fauna use a fixed owner and a modest deterministic drift, no NPC or capture mechanic.
+  const drift=lowMotion.matches?0:Math.sin(ambientTime*.8)*2;
+  for(const [id,x,y,w,h] of [['ANI-02',7.0,7.1,6,5],['ANI-03',6.8,5.5,4,4],['ANI-04',5.6,5.3,8,8],['ANI-05',44.3,5.8,9,8],['ANI-07',1.5,11.4,7,5],['ANI-10',1.5,6.8,5,4]])paint(id,x*TILE+drift,y*TILE,w,h);
+ }
+ return {load,ground,material,roads,paths,beds,soil,home,scenery,effects,loaded,errors,drawn};
+}
+function transformBatch(html,batchRows){
+ const replace=(a,b)=>{if(html.split(a).length!==2)throw Error('Batch source marker changed: '+a);html=html.replace(a,b)};
+ const code='const batchRows='+JSON.stringify(batchRows)+';\nconst batchHomeIds='+JSON.stringify(batchHomeIds)+';\nconst batchGroundProps='+JSON.stringify(batchGroundProps)+';\n'+batchClient.toString()+'\nconst batch=batchClient();\n';
+ replace('const productionBindings=',code+'const productionBindings=');
+ replace('await production.load();$("world").hidden=false;','await production.load();await batch.load();$("world").hidden=false;');
+ replace('function artMaterial(name,fallback,normalized=false){','function artMaterial(name,fallback,normalized=false){const native=batch.material(name,null,normalized);if(native)return native;');
+ replace('function paintRoadSurfaces(roads){','function paintRoadSurfaces(roads){if(batch.roads(roads))return;');
+ replace('function drawLivingPaths(){','function drawLivingPaths(){if(batch.paths())return;');
+ replace('const D=core.D;\n curve(D.water','batch.ground();const D=core.D;\n curve(D.water');
+ replace(' paintDoorLandings();\n for(const [a,b,w,h] of D.farms)',' paintDoorLandings();batch.beds();\n for(const [a,b,w,h] of D.farms)');
+ replace('ctx.drawImage(soil,x*TILE,y*TILE,TILE,TILE);if(p?.stage>=0)', 'if(batch.soil(x,y,p)){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(soil,x*TILE,y*TILE,TILE,TILE);ctx.restore()}else ctx.drawImage(soil,x*TILE,y*TILE,TILE,TILE);if(p?.stage>=0)');
+ replace('drawObjectBaseline(o);production.paintAttachments(o)','if(!batch.home(o))drawObjectBaseline(o);else drawReviewProp(o,"home-pot",.93);production.paintAttachments(o)');
+ replace('...reviewScenery.map(([id,px,py],i) => ({','...batch.scenery(),...reviewScenery.map(([id,px,py],i) => ({');
+ replace('livingInsects();if(!','livingInsects();batch.effects();if(!');
+ replace('<small id="production-art-status" role="status">Memuat detail HD...</small>','<small id="production-art-status" role="status">Memuat detail HD...</small><p><label><input id="batch-art-toggle" type="checkbox" checked> Material dan komposisi HD (kandidat)</label></p><small id="batch-art-status" role="status">Memuat batch HD...</small>');
+ // Fixed actor world scale; widen field of view without adding player-controlled zoom.
+ replace('let w=portrait?240*aspect:320,h=portrait?240:320/aspect;', 'let w=portrait?320*aspect:420,h=portrait?320:420/aspect;');
+ const core=new Function(html.slice(html.indexOf('const core='),html.indexOf('})();const manifest=')+4)+';return core')();
+ for(const p of batchGroundProps){
+  if(p.boundary){if(!core.blocked(Math.floor(p.x),Math.floor(p.y)))throw Error('Boundary prop not on closed seam: '+p.id)}
+  else if(core.blocked(Math.floor(p.x),Math.floor(p.y))||core.farm(Math.floor(p.x),Math.floor(p.y)))throw Error('Ground detail anchor overlaps solid or farm: '+p.id);
+ }
+ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];if(scripts.length!==1)throw Error('Unexpected scripts');new Function(scripts[0][1]);return html;
+}
+function classifyArt(rows){
+ const byId=new Map(rows.map(r=>[r.id,r]));
+ const existing=new Set(bindingSpecs.map(p=>p.id)),baseline=new Set(baselineNativeIds);
+ const defer={
+  'HOM-03':'Side wall fit and openings need architectural review','SHD-03':'Shed side wall needs matching facade and roof','SHD-05':'Door aperture fit needs measured placement','SHD-12':'Interior warehouse consumer not active',
+  'FRM-08':'Trellis footprint and individual crop ownership need validation','FRM-10':'Separate nursery rack requires footprint','FRM-16':'Garden gate needs open/closed collision and approach','FRM-19':'Harvest pile must depend on inventory, not static abundance',
+  'HOM-14':'Laundry rack needs solid footprint','HOM-16':'Gate needs collision and access','LST-02':'Coop door needs aperture and state','LST-05':'Egg display requires actual nest stock','LST-14':'Compost heap needs unique solid footprint','LST-15':'Shovel storage or held-item consumer not implemented',
+  'WRG-15':'Shelf socket needed','WRG-16':'Counter fit and service access','WRG-19':'Awning clearance and occlusion',
+  'INF-06':'One isolated dash cannot be duplicated into multiple owners','INF-07':'Curb segment alignment and unique instance files needed','INF-09':'Bridge railing alignment and passage clearance','INF-10':'Bridge foundation and elevation review','INF-11':'Ramp geometry and slope review','INF-12':'Drainage route and footprint unverified','INF-13':'Culvert connection unverified','INF-14':'Sign target and collision needed','INF-15':'Lamp footprint needed','INF-16':'Road barrier geometry and collision needed',
+  'WAT-03':'Oriented riverbank seam fit unverified','WAT-04':'Rocky bank alignment and footprint','WAT-05':'Retaining wall alignment and footprint','WAT-06':'River stone placement and clearance','WAT-07':'Large rock needs solid footprint','WAT-13':'Story sluice is outside current standalone scope','WAT-18':'Pipe attachment and water route','WAT-20':'Cistern footprint and hydraulic relationship',
+  'DEC-05':'Pot footprint and identity','DEC-06':'Planter footprint and identity','DEC-07':'Gentong footprint and identity','DEC-08':'Basket inventory/attachment','DEC-09':'Tray attachment','DEC-10':'Bench footprint and seat socket','DEC-11':'Lamp footprint','DEC-12':'Community board interaction','DEC-14':'Bamboo stack footprint'
+ };
+ return rows.map(r=>{
+  let status,reason;
+  if(batchMaterialIds.includes(r.id)){status='REPLACE';reason='Continuous surface or soil-state candidate; geometry unchanged'}
+  else if(batchHomeIds.includes(r.id)){status='REPLACE';reason='Atomic home candidate group; facade fit pending visual QA'}
+  else if(batchEffectIds.includes(r.id)){status=r.id==='WAT-11'?'VARIANT':'IMPLEMENT';reason='Individual visual-only effect/ambient owner; not new gameplay'}
+  else if(batchGroundProps.some(p=>p.id===r.id)){status='IMPLEMENT';reason='Boundary or low ground-cover review placement'}
+  else if(existing.has(r.id)){status=r.id.startsWith('WAT-14')?'VARIANT':'IMPLEMENT';reason='Existing production binding'}
+  else if(baseline.has(r.id)){status='BASELINE';reason='Existing native plan ID; may be superseded by a living-art owner; exact master bytes not assumed'}
+  else {status='DEFER';reason=defer[r.id]||'Owner placement or functional dependency not yet verified'}
+  return {id:r.id,owner:r.owner,status,reason};
+ });
+}
 mkdirSync(source);
 try{
  run('git',['init','-q']);run('git',['remote','add','origin','https://github.com/dianyanzen/YZ-Farm-Life.git']);
@@ -305,7 +473,7 @@ try{
  const manifest=JSON.parse(git('show',art+':'+prefix+'manifest.json').toString().replace(/^\uFEFF/,''));
  assert.equal(new Set(bindingSpecs.map(p=>p.id)).size,bindingSpecs.length);assert.equal(new Set(bindingSpecs.map(p=>p.owner)).size,bindingSpecs.length);
  assert.equal(manifest.assets.length,136);
- const rows=[],seen=new Set(),rejected=[],bindings=[];
+ const rows=[],seen=new Set(),rejected=[],bindings=[],batchRows=[];
  const assetsDir=join(release,'lab/psl02-review/masters');mkdirSync(assetsDir);
  for(const x of manifest.assets){
   const p=x.candidateFile||x.sourceFile,digest=x.candidateSHA256||x.sourceSHA256;
@@ -321,6 +489,11 @@ try{
   const file=x.assetId.toLowerCase()+'.png';assert.ok(!existsSync(join(assetsDir,file)));
   writeFileSync(join(assetsDir,file),small);
   rows.push({id:x.assetId,name:String(x.name),owner:String(x.ownerId),file,sha256:hash(small),sourceSHA256:digest.toLowerCase(),sourceWidth:meta.width,sourceHeight:meta.height,review:'PENDING'});
+  if(batchIds.includes(x.assetId)){
+   const sm=await sharp(small).metadata(),material=batchMaterialIds.includes(x.assetId);
+   if(!material)assert.equal(sm.hasAlpha,true,x.assetId+' requires alpha');
+   batchRows.push({id:x.assetId,owner:x.ownerId,file,sha256:hash(small),bytes:small.length,width:sm.width,height:sm.height,material});
+  }
   const spec=bindingSpecs.find(p=>p.id===x.assetId);
   if(spec){
    assert.equal(x.ownerId,spec.owner);assert.equal(meta.hasAlpha,true);
@@ -334,14 +507,18 @@ try{
  assert.equal(bindings.length,bindingSpecs.length);assert.equal(new Set(bindings.map(b=>b.sha256)).size,bindings.length);
  const pair=bindings.filter(b=>b.state);assert.equal(pair.length,2);assert.equal(pair[0].width,pair[1].width);assert.equal(pair[0].height,pair[1].height);
  const playable=join(release,'lab/psl02/index.html');
- const baseline=readFileSync(playable,'utf8'),integrated=transformStandalone(transformProductionBindings(baseline,bindings),modelCode,mapped);
+ assert.equal(batchRows.length,batchIds.length);assert.equal(new Set(batchRows.map(p=>p.owner)).size,batchRows.length);
+ const intake=classifyArt(rows);assert.equal(intake.length,136);
+ const counts=Object.fromEntries([...new Set(intake.map(p=>p.status))].map(k=>[k,intake.filter(p=>p.status===k).length]));
+ console.log('FULL_ART_INTAKE '+JSON.stringify({counts,batch:batchRows.length}));
+ const baseline=readFileSync(playable,'utf8'),integrated=transformBatch(transformStandalone(transformProductionBindings(baseline,bindings),modelCode,mapped),batchRows);
  const coreBlock=t=>t.slice(t.indexOf('const core='),t.indexOf('})();const manifest=')+4);
  assert.equal(coreBlock(integrated),coreBlock(baseline));
  const coreForTests=new Function(coreBlock(integrated)+';return core')();const standaloneAssertions=standaloneChecks(legacyModel,mapped,coreForTests);assert.ok(standaloneAssertions>=155);console.log('STANDALONE_LEGACY_MODEL_PASS '+standaloneAssertions);
  writeFileSync(playable,integrated);
- const cards=rows.map(r=>'<article><img loading="lazy" src="masters/'+esc(r.file)+'" alt="'+esc(r.name)+'"><h2>'+esc(r.id)+' · '+esc(r.name)+'</h2><p>'+esc(r.owner)+' · '+r.sourceWidth+' × '+r.sourceHeight+'</p></article>').join('');
+ const cards=rows.map(r=>'<article><img loading="lazy" src="masters/'+esc(r.file)+'" alt="'+esc(r.name)+'"><h2>'+esc(r.id)+' · '+esc(r.name)+'</h2><p>'+esc(r.owner)+' · '+r.sourceWidth+' × '+r.sourceHeight+'</p><p>'+esc(intake.find(p=>p.id===r.id).status)+' · '+esc(intake.find(p=>p.id===r.id).reason)+'</p></article>').join('');
  const points=mapped.map(p=>'<div class="cell" style="grid-column:'+(p.x+1)+';grid-row:'+(p.y+1)+'" title="Legacy '+p.legacyX+','+p.legacyY+'">'+p.id+'</div>').join('');
- const html='<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PSL-02 — Review aset terbaru</title><style>body{font:15px system-ui;margin:0;padding:16px;background:#233229;color:#f9efd7}main{max-width:1200px;margin:auto}a{color:#ffe4a4}p{line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}article{padding:9px;background:#354b3a;border-radius:10px;overflow-wrap:anywhere}img{width:100%;aspect-ratio:1;object-fit:contain;background:#6d945e;border-radius:6px}h2{font-size:14px;margin:8px 0}article p{font-size:12px;margin:4px 0}.map{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(16,20px);max-width:440px;gap:2px}.cell{display:grid;place-items:center;background:#876849;color:white;border-radius:2px;font-size:11px}</style><main><h1>Review aset PSL-02</h1><p><a href="/lab/psl02/">Mainkan lab PSL-02</a> · <a href="/lab/psl02-review/">Bukti visual</a> · <a href="/lab/psl02-review/masters.json">Manifest QA</a></p><p>136 kandidat artwork terbaru. '+bindings.length+' file kandidat terhubung ke lab (dua state keran dan detail bangunan/meja/kandang); skala, penempatan dan persetujuan visual masih diperlukan. Penyangga keran bersifat dummy.</p><p>Artwork: '+art.slice(0,12)+' · Engineering: '+engineering.slice(0,12)+'</p><div class="cards">'+cards+'</div><h2>48 identitas petak legacy → HD</h2><p>Pemetaan dari modul runtime yang sama; ini bukan aktivasi navigasi atau save HD.</p><div class="map">'+points+'</div></main></html>';
+ const html='<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PSL-02 — Review aset terbaru</title><style>body{font:15px system-ui;margin:0;padding:16px;background:#233229;color:#f9efd7}main{max-width:1200px;margin:auto}a{color:#ffe4a4}p{line-height:1.5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}article{padding:9px;background:#354b3a;border-radius:10px;overflow-wrap:anywhere}img{width:100%;aspect-ratio:1;object-fit:contain;background:#6d945e;border-radius:6px}h2{font-size:14px;margin:8px 0}article p{font-size:12px;margin:4px 0}.map{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(16,20px);max-width:440px;gap:2px}.cell{display:grid;place-items:center;background:#876849;color:white;border-radius:2px;font-size:11px}</style><main><h1>Review aset PSL-02</h1><p><a href="/lab/psl02/">Mainkan lab PSL-02</a> · <a href="/lab/psl02-review/">Bukti visual</a> · <a href="/lab/psl02-review/masters.json">Manifest QA</a></p><p>136 kandidat artwork terbaru. '+bindings.length+' file binding lama dan '+batchRows.length+' file batch baru terhubung ke lab; klasifikasi seluruh 136 kandidat tersedia di bawah; skala, penempatan dan persetujuan visual masih diperlukan. Penyangga keran bersifat dummy.</p><p>Artwork: '+art.slice(0,12)+' · Engineering: '+engineering.slice(0,12)+'</p><div class="cards">'+cards+'</div><h2>48 identitas petak legacy → HD</h2><p>Pemetaan dari modul runtime yang sama; ini bukan aktivasi navigasi atau save HD.</p><div class="map">'+points+'</div></main></html>';
  writeFileSync(join(release,'lab/psl02-review/masters.html'),html);
  const links='<p><a href="/lab/psl02-review/masters">Review 136 aset Codex terbaru</a></p><p><a href="/lab/psl02-review/production-faucet-desktop.png">Keran HD desktop</a> · <a href="/lab/psl02-review/production-east-desktop.png">Warung dan kandang HD desktop</a> · <a href="/lab/psl02-review/production-east-mobile.png">Warung HD mobile</a></p>';
  for(const p of ['index.html','lab/index.html','lab/psl02-review/index.html']){
@@ -375,6 +552,9 @@ try{
    await page.goto(origin+'/lab/psl02/');
    await page.waitForFunction(()=>document.getElementById('tester-ready').textContent.startsWith('V3_READY'),null,{timeout:120000});
    assert.deepEqual(await page.evaluate(()=>production.errors),[]);
+   assert.deepEqual(await page.evaluate(()=>batch.errors),[]);
+   assert.equal(await page.evaluate(()=>batch.loaded.size),batchRows.length);
+   await page.waitForFunction(()=>['TER-01','TER-06','INF-01','INF-03','INF-08','WAT-02','HOM-01','HOM-02','HOM-04','VEG-07'].every(id=>batch.drawn.has(id)));
    assert.equal(await page.evaluate(()=>production.loaded.size),bindings.length);
    await page.waitForFunction(n=>production.drawn.size===n&&production.lastFaucet==='WAT-14-CLOSED',bindings.length-1);
    assert.equal(await page.evaluate(()=>core.selfTest()),69);
@@ -386,6 +566,7 @@ try{
    // Drive actual lab action dispatch against a canonical plot; no production account/save.
    await page.evaluate(()=>{s={...life.initial(),x:2,y:7,dir:'front'};pos={x:s.x,y:s.y};$("tool").value="hoe";syncTools();act(2,8,"farm");act(2,8,"farm");$("tool").value="water";syncTools();act(2,8,"farm")});
    assert.equal(await page.evaluate(()=>s.game.plots[0].x===3&&s.game.plots[0].y===8&&s.game.plots[0].watered&&s.seeds===11&&s.game.minutes===389),true);
+   await page.waitForFunction(()=>batch.drawn.has('TER-08'));
    await page.screenshot({path:join(release,'lab/psl02-review/standalone-farm-'+device+'.png')});
    await page.evaluate(()=>{s=life.initial();pos={x:s.x,y:s.y};$("tool").value="hoe";syncTools();follow(true)});
    if(device==='mobile'){
@@ -397,6 +578,7 @@ try{
    // Actual existing target/approach/action path, not a forced state assignment.
    await page.evaluate(()=>{const o=core.D.objects.find(o=>o[0]==='faucet');target(o[2],o[3])});
    await page.waitForFunction(()=>s.irrigation&&production.lastFaucet==='WAT-14-OPEN',null,{timeout:30000});
+   await page.waitForFunction(()=>batch.drawn.has('WAT-11'));
    await page.screenshot({path:join(release,'lab/psl02-review/production-faucet-'+device+'.png')});
    await page.evaluate(()=>{const o=core.D.objects.find(o=>o[0]==='faucet');target(o[2],o[3])});
    await page.waitForFunction(()=>!s.irrigation&&production.lastFaucet==='WAT-14-CLOSED');
@@ -413,7 +595,7 @@ try{
    await page.waitForFunction(()=>s.x===core.D.targets.warung[0]&&s.y===core.D.targets.warung[1]&&pos.x===s.x&&pos.y===s.y,null,{timeout:30000});
    await page.screenshot({path:join(release,'lab/psl02-review/production-east-'+device+'.png')});
    assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
-   results.push({device,decoded,productionBindings:bindings.length,faucetToggle:'PASS',fallbackToggle:'PASS',eastRoute:'PASS',standaloneLegacy:'PASS',cleanHud:'PASS',status:'PASS',externalRequests:0,pageErrors:0});
+   results.push({device,decoded,productionBindings:bindings.length,faucetToggle:'PASS',fallbackToggle:'PASS',eastRoute:'PASS',standaloneLegacy:'PASS',cleanHud:'PASS',batchLoaded:batchRows.length,batchDrawn:await page.evaluate(()=>batch.drawn.size),status:'PASS',externalRequests:0,pageErrors:0});
    await page.close();
   }
   const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[],outbound=[];
@@ -431,8 +613,8 @@ try{
    results.push({device:'desktop-missing-assets-fixture',missing:2,gameplay:'PASS',baselineFaucet:'PASS',status:'PASS'});
   }finally{await page.close()}
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
- const report={status:'SCOPED_REVIEW_PASS',base,engineering,art,assets:rows.length,standaloneAssertions,results,rows,plotMapping:mapped,productionBindings:bindings,visualApproval:'PENDING',runtimeAdmission:'NOT_GRANTED',officialRelease:'NOT_GRANTED'};
+ const report={status:'SCOPED_REVIEW_PASS',base,engineering,art,assets:rows.length,standaloneAssertions,results,rows,plotMapping:mapped,productionBindings:bindings,batchRows,intake,counts,visualApproval:'PENDING',runtimeAdmission:'NOT_GRANTED',officialRelease:'NOT_GRANTED'};
  writeFileSync(join(release,'lab/psl02-review/masters.json'),JSON.stringify(report,null,2));
  const out=join(tools,'dist');assert.ok(!existsSync(out));cpSync(release,out,{recursive:true});
- console.log('TESTER_REVIEW_BUILD_PASS '+JSON.stringify({base,engineering,art,assets:rows.length,standaloneAssertions,results,visualApproval:'PENDING'}));
+ console.log('TESTER_REVIEW_BUILD_PASS '+JSON.stringify({base,engineering,art,assets:rows.length,standaloneAssertions,counts,batch:batchRows.length,results,visualApproval:'PENDING'}));
 }finally{rmSync(root,{recursive:true,force:true})}
