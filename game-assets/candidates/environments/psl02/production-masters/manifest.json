@@ -12160,6 +12160,65 @@
                                           "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
-    }
+    },
+                   {
+                       "assetId": "INT-247",
+                       "workOrderNumber": 247,
+                       "ownerId": "yanzen-shed-clay-storage-jar",
+                       "name": "Gentong tanah liat interior gudang Yanzen",
+                       "sourceFile": "masters/INT-247-shed-clay-jar-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "plain-lidded-terracotta-storage-jar",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           202,
+                           46,
+                           1085,
+                           1173
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "cf29903a506679d0370b668b4db698f46495795ec53763f7a7da2a912f529eb5",
+                       "gitBlob": "c1da73a4d422b03592e5ca73f5a704d694c7e9ac",
+                       "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-clay-jar.png",
+                       "existingRuntimeSHA256": "e1257c645db34c22025c7b511b8be0651303f405965850f68164b5c2480c5eb2",
+                       "provenance": "Native Codex ImageGen call exec-958ea50a-bd3a-4ba3-8101-6dac232c02f7; generated 2026-12-07; original PNG copied byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/DEC-07-traditional-gentong.png",
+                       "generationPrompt": "One plain lidded terracotta storage jar for Yanzen shed; compact stout round body, short neck, fitted knob lid, broad stable foot, restrained single incised band; distinct from the ornate DEC-07 decorative gentong; 25-degree three-quarter view; warm painterly 2.5D; isolated true transparent background; no handles, objects, text, or scene.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "Yanzen shed interior at existing shedClayJar asset anchor",
+                           "scale": "NOT_PROPOSED",
+                           "runtimeScale": "NOT_VALIDATED",
+                           "reason": "Existing 10x13 runtime icon remains. Anchor dimensions, footprint, display scale, and depth order are unverified."
+                       },
+                       "consumer": "Yanzen shed clay storage jar HD candidate only; DEC-07 remains separate household-decor owner; not integrated.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               202,
+                               46,
+                               1085,
+                               1173
+                           ],
+                           "boundaryCheck": "PASS: full jar silhouette inside canvas with transparent padding",
+                           "visualReview": "PASS: one lidded practical terracotta jar, distinct restrained surface from ornate DEC-07",
+                           "atomicity": "PASS: one independent jar master",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   }
                ]
 }

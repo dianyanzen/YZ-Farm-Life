@@ -799,6 +799,26 @@
       "qa": "1536x1024 RGBA; alpha range [0, 254]; alpha-32 bounds [235, 70, 1293, 979]; one empty deep basket with side grips visually reviewed.",
       "auditNotes": "Existing v3 shed-basket is a shallow top-down woven tray, not a storage basket. Existing v7 25x16 icon is retained. DEC-08 is a separate farm carrying-basket owner; not reused. Candidate isolated; placement/scale and owner approval pending.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 247,
+    "assetId": "INT-247",
+    "name": "Gentong tanah liat",
+    "location": "PSL-02 / interior gudang Yanzen",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "public/game/assets/locations/yanzen/v7/shed-clay-jar.png",
+      "game-assets/candidates/environments/psl02/production-masters/masters/DEC-07-traditional-gentong.png"
+    ],
+    "existingRuntimeReference": "public/game/assets/locations/yanzen/v7/shed-clay-jar.png",
+    "existingRuntimeSHA256": "e1257c645db34c22025c7b511b8be0651303f405965850f68164b5c2480c5eb2",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/INT-247-shed-clay-jar-imagegen.png",
+    "candidateSHA256": "cf29903a506679d0370b668b4db698f46495795ec53763f7a7da2a912f529eb5",
+    "gitBlob": "c1da73a4d422b03592e5ca73f5a704d694c7e9ac",
+    "provenance": "Native Codex ImageGen call exec-958ea50a-bd3a-4ba3-8101-6dac232c02f7; generated 2026-12-07; byte-for-byte copy.",
+    "qa": "1312x1199 RGBA; alpha [0, 255]; alpha-32 bounds [202, 46, 1085, 1173]; single lidded jar visually reviewed.",
+    "auditNotes": "Existing runtime is a 10x13 icon. DEC-07 is a separate yanzen-decor-gentong owner and ornate carved variant, not reused. New shed owner candidate remains isolated; placement and scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
