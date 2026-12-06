@@ -4831,17 +4831,23 @@
         "auditNotes": "Four coordinated stepping stones form one deliberately spaced path segment rather than an atlas or sprite sheet. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Exact spacing, collision, and placement pending."
       },
     {
-      "id": "DEC-14",
-      "name": "Tumpukan bambu",
-      "category": "Environmental props",
-      "priority": "P1",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "DEC-14",
+        "name": "Tumpukan bambu",
+        "category": "Environmental props",
+        "priority": "P1",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/DEC-14-tied-bamboo-pole-stack.png"
+        ],
+        "sourceSHA256": "5f98de6d0435630f0f6ca17b97e712ffa279cf33b920e7e549b1b0a6598dc03b",
+        "provenance": "Native Codex ImageGen call exec-504f1994-4ac0-49aa-af9d-93f5626e0806; generated 2026-12-06",
+        "auditNotes": "One deliberately bundled stack of bamboo poles tied together, a single storage prop; not an atlas. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Footprint, placement, and scale pending."
+      },
     {
       "id": "DEC-15",
       "name": "Daun pisang jatuh",
