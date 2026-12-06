@@ -3104,6 +3104,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "WRG-20",
+                       "ownerId":  "inggit-warung-waste-bin",
+                       "name":  "Tempat sampah",
+                       "sourceFile":  "masters/WRG-20-lidded-woven-bamboo-waste-bin.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-lidded-cylindrical-woven-bamboo-bin-side-handles",
+                       "canvasSize":  [
+                                          1312,
+                                          1199
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             258,
+                                                             106,
+                                                             1053,
+                                                             1117
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "d77d0b0f28582eac8e9ff8335efe1365c927f665d8e35d27dd81ebb2885e4bfc",
+                       "gitBlob":  "e83ce3e871f5a9f657e17b451fc88108504c11b6",
+                       "provenance":  "Native Codex ImageGen call exec-459d33dd-a856-44a4-a0d6-096671326b60; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate WRG-20: small lidded waste bin for clean side yard of Inggit village warung in PSL-02. Warm hand-painted 3D chibi Indonesian rural prop art, fixed 25-degree orthographic three-quarter view. One neat cylindrical woven bamboo waste basket with snug fitted lid, small side handles and subtle dark brown band; tidy sanitary, no trash. No second bin, rubbish, food, table, wall, floor, person, writing, symbols, watermark, collage or background. Complete basket isolated with padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Inggit warung waste point; customer path and collection access pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 lidded waste bin master candidate only; not placed",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 258,
+                                                                 106,
+                                                                 1053,
+                                                                 1117
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one lidded woven bamboo waste bin without visible trash",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
