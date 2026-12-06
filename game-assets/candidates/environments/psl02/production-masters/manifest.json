@@ -4896,6 +4896,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "DEC-03",
+                       "ownerId":  "yanzen-decor-large-boulder",
+                       "name":  "Batu besar",
+                       "sourceFile":  "masters/DEC-03-large-boulder.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-large-angular-weathered-boulder",
+                       "canvasSize":  [
+                                          1774,
+                                          887
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             12,
+                                                             11,
+                                                             1762,
+                                                             881
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "e3c72fcdcf6ba2ed6d42094989f0f3edccf0a2db1702ed4720ab079dca619ea9",
+                       "gitBlob":  "e0827dacee3de63fabb86fdace82e50d55fd79bc",
+                       "provenance":  "Native Codex ImageGen call exec-cdf89a7d-886a-4cfe-822e-ed203d9fe8ad; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/production-masters/masters/DEC-02-medium-river-stone.png",
+                       "generationPrompt":  "One large angular weathered boulder with broad planes and mineral flecks, warm gray-brown painterly material, isolated transparent RGBA cutout.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Pasirluyu river/forest boundary; scale, clearance and placement pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 large boulder HD master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 12,
+                                                                 11,
+                                                                 1762,
+                                                                 881
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one large distinct angular boulder with painterly rock planes",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
