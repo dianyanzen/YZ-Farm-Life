@@ -4303,17 +4303,23 @@
         "auditNotes": "Standalone jackfruit tree with fruit attached to trunk and branches; no separate ground props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-09",
-      "name": "Rumpun bambu",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-09",
+        "name": "Rumpun bambu",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-09-bamboo-clump.png"
+        ],
+        "sourceSHA256": "9677d96a9e03c3e63398531df524e1fcdb0699e84d4ee660d8aabbb8654b5af7",
+        "provenance": "Native Codex ImageGen call exec-07a1e73f-7b3a-455c-9d2e-d9c5d5222e91; generated 2026-12-06; content edit from call exec-2412fdb6-dc26-4b60-ab79-d3d1e9e919cf and framing edit from call exec-8d1ddff4-7ebd-463d-a24c-ef58c4c06b9b",
+        "auditNotes": "Standalone bamboo clump treated as one independently placeable vegetation group; culms and foliage form one natural cluster with no ground props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-10",
       "name": "Pohon peneduh",
