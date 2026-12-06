@@ -5792,6 +5792,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "ANI-08",
+                       "ownerId":  "yanzen-fauna-river-fish",
+                       "name":  "Ikan sungai",
+                       "sourceFile":  "masters/ANI-08-river-fish.png",
+                       "runtimeFile":  null,
+                       "variant":  "default",
+                       "canvasSize":  [
+                                          1774,
+                                          887
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             210,
+                                                             133,
+                                                             1657,
+                                                             740
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          255
+                                      ],
+                       "sourceSHA256":  "46c9690ac60e5b269c2fab98a0ab4a618ea334a700e3225bb301afa0c110deab",
+                       "gitBlob":  "84d65c12a6afbce98023c6b97798da97370aa4a5",
+                       "provenance":  "Native Codex ImageGen call exec-95147f78-8215-4a37-b1ad-6a82fea47e38; generated 2026-12-06",
+                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png",
+                       "generationPrompt":  "Single small West Java village river fish, slender silver-brown freshwater fish in three-quarter side view, hand-painted cozy 2.5D farming RPG art, isolated transparent cutout with no water or background.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "River fauna; habitat, scale and movement contract pending",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 freshwater fauna HD master candidate only; runtime integration not started",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     255
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 210,
+                                                                 133,
+                                                                 1657,
+                                                                 740
+                                                             ],
+                                  "boundaryCheck":  "PASS: no alpha \u003e= 32 touches canvas edges",
+                                  "visualReview":  "PASS as single isolated fish master candidate",
+                                  "habitatAndScale":  "NOT_VALIDATED",
+                                  "runtime":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
