@@ -4192,20 +4192,26 @@
         "auditNotes": "Standalone young banana plant visually reviewed as distinct from adult fruiting banana tree. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement and scale against adult banana remain pending."
       },
     {
-      "id": "VEG-03",
-      "name": "Pohon mangga",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "MASTER_CANDIDATE_REUSE_REVIEW",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "candidatePaths": [
-        "game-assets/masters/terrain/psl-02/revitalization-v2/mango-master.png"
-      ],
-      "imagegenLane": "REUSE_REVIEW",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-03",
+        "name": "Pohon mangga",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-03-mature-mango-tree-imagegen-v2.png"
+        ],
+        "imagegenLane": "REUSE_REVIEW",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "sourceSHA256": "b503a90dd50373f8ff6268aaafd8257309647e973b059c3a013b1f77ddb38391",
+        "provenance": "Native Codex ImageGen call exec-bd26fa67-e749-4e2e-9147-628d554e3cae; generated 2026-12-06; independent replacement for composite mango master reference",
+        "auditNotes": "Earlier mango master preserved but not admitted as atomic VEG-03 because it includes ground flowers, plants, and rocks. New single fruiting tree candidate visually reviewed; provenance, manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner approval pending.",
+        "supersededCandidatePaths": [
+          "game-assets/masters/terrain/psl-02/revitalization-v2/mango-master.png"
+        ]
+      },
     {
       "id": "VEG-04",
       "name": "Pohon jambu",

@@ -10244,6 +10244,62 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+{
+                       "assetId": "VEG-03-v2",
+                       "ownerId": "yanzen-vegetation-mango-tree",
+                       "name": "Pohon mangga",
+                       "sourceFile": "masters/VEG-03-mature-mango-tree-imagegen-v2.png",
+                       "runtimeFile": null,
+                       "variant": "single-mature-fruiting-mango-tree-without-ground-clutter",
+                       "canvasSize": [
+                           1312,
+                           1199
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           16,
+                           14,
+                           1297,
+                           1180
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "b503a90dd50373f8ff6268aaafd8257309647e973b059c3a013b1f77ddb38391",
+                       "gitBlob": "2b0a30bd4674ed9e07adcff34ab22c5000f4d3ba",
+                       "provenance": "Native Codex ImageGen call exec-bd26fa67-e749-4e2e-9147-628d554e3cae; generated 2026-12-06; independent replacement for composite mango master reference",
+                       "styleReference": "game-assets/masters/terrain/psl-02/revitalization-v2/mango-master.png",
+                       "generationPrompt": "Create one original standalone HD game asset for YZ Farm Life PSL-02: a single mature Indonesian kampung mango tree as one independently placeable tree. Match established YFL tropical masters: premium warm hand-painted 3D chibi farming-game artwork, realistic painterly bark and foliage, fixed 25-degree orthographic three-quarter view. A sturdy branching trunk with a broad dense lush canopy, a few ripe yellow-red mangoes naturally attached among the leaves. Complete tree from leaf tips to trunk base. No separate flowers, shrubs, ground cover, rocks, soil mound, pot, fence, other plants, props, text, watermark, border, collage or background. The trunk base itself is included; otherwise transparent. Centered with generous clear transparent padding, distinct natural silhouette, true RGBA transparency.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "Pasirluyu tropical garden; mango canopy spacing and tile footprint pending",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": null,
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 mango tree HD master candidate only; not integrated",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               16,
+                               14,
+                               1297,
+                               1180
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one fruiting mango tree with no ground clutter",
+                           "clearance": "NOT_VALIDATED",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
