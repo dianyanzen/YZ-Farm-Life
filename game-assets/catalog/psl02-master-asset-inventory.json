@@ -2738,11 +2738,34 @@
       "category": "Tool shed",
       "priority": "P0",
       "method": "IG",
-      "status": "AUDIT_REQUIRED",
+      "status": "KEEP_EXISTING_HD_MASTER_QA_PASS_OWNER_REVIEW_PENDING",
       "placement": "REVIEW_REQUIRED",
       "runtimeApproved": false,
       "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
+      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-03-bamboo-shed-side-wall.png"
+      ],
+      "sourceSHA256": "244c829e3759867e1c34e0b192ae826505cbd3b1dbc4b93b16db194d88252ae6",
+      "provenance": "Native Codex ImageGen call exec-b6f109d0-e557-4138-98df-c0a222ddd7e6; generated 2026-12-06",
+      "qa": {
+        "imageDecode": "PASS",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alphaBoundsThreshold32": [
+          326,
+          15,
+          1172,
+          1013
+        ],
+        "visualReview": "PASS as one bamboo wall panel with stone base",
+        "shedFacadeJoin": "NOT_VALIDATED",
+        "runtimeScale": "NOT_RUN",
+        "ownerVisualApproval": "PENDING"
+      }
     },
     {
       "id": "SHD-04",
