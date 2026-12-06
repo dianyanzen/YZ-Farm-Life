@@ -2772,6 +2772,27 @@
     "qa": "RGBA 1536x1024; corner alpha [0, 0, 0, 0]; single nasi tutug oncom mound with no plate or sides.",
     "auditNotes": "No exact nasi tutug oncom candidate found. Existing WRG-14 is a different plated meal; no recipe or gameplay price changes were made.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+},
+{
+    "workOrderNumber": 347,
+    "assetId": "WRG-12",
+    "name": "Kopi hitam",
+    "location": "Warung product candidate; global inventory consumer",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-12-tumbler-kopi-tubruk.png",
+        "game-assets/candidates/environments/psl02/production-masters/manifest.json",
+        "src/lib/game/model.ts"
+    ],
+    "referenceSHA256": "45dbf470e2f7755c2652c116d294cf9e6af2fae1a2ed0d078183fbecb42e960c",
+    "referenceGitBlob": "878d1fdd9990036d395a6187d598819e3d3c1da8",
+    "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/WRG-12-tumbler-kopi-tubruk.png",
+    "candidateSHA256": "45dbf470e2f7755c2652c116d294cf9e6af2fae1a2ed0d078183fbecb42e960c",
+    "gitBlob": "878d1fdd9990036d395a6187d598819e3d3c1da8",
+    "provenance": "Existing ImageGen WRG-12 served-drink master; no new image generated.",
+    "qa": "Existing transparent cup candidate and hash verified; icon/readability at gameplay scale not tested.",
+    "auditNotes": "existing complete black-coffee tumbler matches the served drink; gameplay value WARUNG_MENU price=12. No price, serving or consumption code changed; owner review and integration pending.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
