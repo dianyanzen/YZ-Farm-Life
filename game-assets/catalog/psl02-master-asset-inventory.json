@@ -4249,17 +4249,23 @@
         "auditNotes": "Standalone mature coconut palm with coconuts attached to the tree; no separate ground props. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
       },
     {
-      "id": "VEG-06",
-      "name": "Pohon pepaya",
-      "category": "Tropical vegetation",
-      "priority": "P0",
-      "method": "IG",
-      "status": "AUDIT_REQUIRED",
-      "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false,
-      "imagegenLane": "IMAGEGEN_MASTER",
-      "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST"
-    },
+        "id": "VEG-06",
+        "name": "Pohon pepaya",
+        "category": "Tropical vegetation",
+        "priority": "P0",
+        "method": "IG",
+        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+        "placement": "REVIEW_REQUIRED",
+        "runtimeApproved": false,
+        "imagegenLane": "IMAGEGEN_MASTER",
+        "executionGate": "PLACEMENT_AND_EXISTING_REVIEW_FIRST",
+        "candidatePaths": [
+          "game-assets/candidates/environments/psl02/production-masters/masters/VEG-06-papaya-tree.png"
+        ],
+        "sourceSHA256": "aadd7aed942bc720cf5ef8fdb129521123edfc9259112fd4b56451874bc534e1",
+        "provenance": "Native Codex ImageGen call exec-dff5ce8a-e5c4-4e63-a910-45ba15eace7b; generated 2026-12-06; framing edit from call exec-46a464a5-4312-4aa7-88bc-108b0e276783",
+        "auditNotes": "Standalone papaya tree with fruits attached directly to its trunk; no detached ground clutter. Manifest SHA-256, Git blob, and RGBA PNG decode verified. Placement, scale, and owner review remain pending."
+      },
     {
       "id": "VEG-07",
       "name": "Pohon rambutan",
