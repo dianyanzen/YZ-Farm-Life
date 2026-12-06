@@ -3608,6 +3608,62 @@
                                   "ownerVisualApproval":  "PENDING"
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId":  "LST-11",
+                       "ownerId":  "yanzen-livestock-rice-straw-bundle",
+                       "name":  "Jerami",
+                       "sourceFile":  "masters/LST-11-tied-rice-straw-bundle.png",
+                       "runtimeFile":  null,
+                       "variant":  "single-tidy-golden-rice-stalk-bundle-natural-fiber-tie",
+                       "canvasSize":  [
+                                          1536,
+                                          1024
+                                      ],
+                       "visibleAlphaBoundsThreshold32":  [
+                                                             140,
+                                                             153,
+                                                             1401,
+                                                             887
+                                                         ],
+                       "alphaRange":  [
+                                          0,
+                                          254
+                                      ],
+                       "sourceSHA256":  "816955744f1388863895886b45503e718366ad52c91aba28a1952283fb767eac",
+                       "gitBlob":  "9267edf73a6ff3089377567447f6d76eb6cac0ed",
+                       "provenance":  "Native Codex ImageGen call exec-72c171cd-b76d-4cc5-b80f-3670782f11b1; generated 2026-12-06",
+                       "styleReference":  "YZ-PSL02-Visual-Polish-20261205/Playable-Visual-QA/desktop-house-yard.png",
+                       "generationPrompt":  "One original standalone HD candidate LST-11: compact loose stack of clean golden rice straw for a small kampung chicken coop in PSL-02, YZ Farm Life. Warm hand-painted 3D chibi Indonesian farm prop art, fixed 25-degree orthographic three-quarter view. One tidy low bundle of dry cut rice stalks with visible stems and a simple natural-fiber tie around middle, fresh clean bedding quality, not messy. No chickens, nest, floor, coop wall, eggs, tools, sack, text, watermark, collage or background. Entire bundle isolated centered with transparent padding, true RGBA.",
+                       "candidatePlacement":  {
+                                                  "status":  "REVIEW_REQUIRED",
+                                                  "proposedOwner":  "Coop bedding and nest supply; clean storage and refresh schedule unassigned",
+                                                  "footprintTiles":  null,
+                                                  "displaySizeWorldPx":  null,
+                                                  "groundAnchor":  null,
+                                                  "zDepth":  null
+                                              },
+                       "consumer":  "PSL-02 rice straw bundle master candidate only; not integrated",
+                       "qa":  {
+                                  "imageDecode":  "PASS",
+                                  "nativeRGBA":  "PASS",
+                                  "alphaRange":  [
+                                                     0,
+                                                     254
+                                                 ],
+                                  "alphaBoundsThreshold32":  [
+                                                                 140,
+                                                                 153,
+                                                                 1401,
+                                                                 887
+                                                             ],
+                                  "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
+                                  "visualReview":  "PASS as one tidy tied bundle of golden rice stalks",
+                                  "clearance":  "NOT_VALIDATED",
+                                  "runtimeScale":  "NOT_RUN",
+                                  "ownerVisualApproval":  "PENDING"
+                              },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
