@@ -3114,6 +3114,25 @@
       "qa": "RGBA true alpha; threshold-32 bounds [287, 139, 1012, 1054] match WRG-13 within 2 px; corner alpha [0,0,0,0]; approximately half tea visually reviewed.",
       "auditNotes": "State variant paired with WRG-13 full; no runtime integration.",
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+    {
+      "workOrderNumber": 366,
+      "assetId": "PSL02-WO-366",
+      "name": "Gelas teh kosong",
+      "location": "Warung drink consumption state candidate",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-366-tea-empty-imagegen.png",
+      "candidateSHA256": "c4c95eba877ac182f92fbd57dcce23527240270c90130aaf50aa2ba9176dc7bb",
+      "gitBlob": "2688bff702d950dcf41170c877a6f3eb2f6e29ea",
+      "canvasSize": [
+          1312,
+          1199
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen edit call exec-15842e0f-7965-4c14-9dfc-dd8f4f4f9429; generated 2026-12-07 from WRG-13 full tea master; PNG copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold-32 bounds [288, 138, 1013, 1056] within 3 px of WRG-13; corners [0,0,0,0]; empty glass visually reviewed.",
+      "auditNotes": "State variant paired with WRG-13 full and WO-365 partial; no runtime integration.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
