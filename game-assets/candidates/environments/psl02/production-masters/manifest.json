@@ -13967,6 +13967,54 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "PSL02-WO-413",
+                       "workOrderNumber": 413,
+                       "ownerId": "psl02-canal-corner-retaining-wall",
+                       "name": "Talud sudut kanal",
+                       "sourceFile": "masters/PSL02-WO-413-canal-corner-retaining-wall-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single L-shaped corner retaining wall of warm-gray irregular river stones with fitted joints and modest moss in seams",
+                       "canvasSize": [
+                           1516,
+                           1037
+                       ],
+                       "colorMode": "RGBA",
+                       "sourceSHA256": "18032b1cc343a84162577c7ecb9698e7517bc54fa2abae5de7cfbf7452f65e9a",
+                       "gitBlob": "1434281da4ac7ce87917f74930ff19898ebe0f13",
+                       "provenance": "Native Codex ImageGen call exec-13b204c4-4ed3-4c52-a1a1-7c33f78e11fb; generated 2026-12-07 from the 38x26 legacy talud corner tile for shape/function reference; copied byte-for-byte.",
+                       "generationPrompt": "Redraw the tiny existing PSL-02 corner canal retaining-wall tile as an HD master preserving its L-shaped function. Sturdy right-angle wall of irregular warm-gray river stones with fitted joints and modest moss. Hand-painted 3D chibi Sundanese environment art, fixed 25-degree orthographic three-quarter view, one independent transparent RGBA corner object.",
+                       "consumer": "PSL-02 corner canal wall candidate only; runtime integration and placement validation pending.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "location": "PSL-02 canal corner",
+                           "displaySizeWorldPx": null,
+                           "depth": "ENVIRONMENT_STRUCTURE",
+                           "scale": "NOT_VALIDATED",
+                           "reason": "No runtime integration; corner orientation and modular tiling pending review."
+                       },
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "sourceMode": "RGBA true alpha",
+                           "alphaBoundsThreshold8Px": [
+                               74,
+                               87,
+                               1440,
+                               960
+                           ],
+                           "cornerAlpha": [
+                               0,
+                               0,
+                               0,
+                               0
+                           ],
+                           "oneRightAngleWall": "PASS by visual review",
+                           "stoneMaterial": "PASS",
+                           "runtimeScale": "NOT_RUN",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }

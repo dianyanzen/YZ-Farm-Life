@@ -4026,6 +4026,29 @@
       "qa": "Existing manifest owner, source SHA-256, and Git blob verified.",
       "auditNotes": "Same wildflower-clump owner covers this garden-edge instance; do not create a duplicate or share across another owner.",
       "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+  },
+    {
+      "workOrderNumber": 413,
+      "assetId": "PSL02-WO-413",
+      "name": "Talud sudut kanal",
+      "location": "PSL-02 canal corner",
+      "method": "IMAGEGEN_NEW_CANDIDATE_MASTER",
+      "existingAssetsReviewed": [
+          "public/game/assets/tiles/farm-kit/kebun-luas/talud-sudut.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/masters/PSL02-WO-413-canal-corner-retaining-wall-imagegen.png",
+      "candidateSHA256": "18032b1cc343a84162577c7ecb9698e7517bc54fa2abae5de7cfbf7452f65e9a",
+      "gitBlob": "1434281da4ac7ce87917f74930ff19898ebe0f13",
+      "canvasSize": [
+          1516,
+          1037
+      ],
+      "colorMode": "RGBA",
+      "provenance": "Native Codex ImageGen call exec-13b204c4-4ed3-4c52-a1a1-7c33f78e11fb; generated 2026-12-07 from the 38x26 legacy talud corner tile for shape/function reference; copied byte-for-byte.",
+      "qa": "RGBA true alpha; threshold8 bounds [74, 87, 1440, 960]; corner alpha zero; L-shaped retaining wall visually reviewed.",
+      "auditNotes": "Legacy source is 38x26; no independent HD canal-corner owner master found. Existing PSL04 stone walls are separate owners and were not reused.",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
