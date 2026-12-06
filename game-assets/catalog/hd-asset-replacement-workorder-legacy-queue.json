@@ -613,6 +613,34 @@
       "provenance": "Existing SHD-06 entry in game-assets/candidates/environments/psl02/production-masters/manifest.json; native ImageGen source already tracked.",
       "qa": "Manifest confirms one standalone rack with four tools; RGBA decode/hash/blob match; placement remains review-required; runtimeScale not run.",
       "auditNotes": "Same PSL-02 shed tool-rack owner and purpose. Link this work-order alias to SHD-06; do not generate or copy a duplicate. Candidate is not runtime-integrated or owner-approved."
+    },
+    {
+      "workOrderNumber": 239,
+      "assetId": "INT-239",
+      "name": "Meja kerja gudang Yanzen",
+      "location": "PSL-02 / Yanzen shed interior",
+      "method": "EX",
+      "status": "KEEP_EXISTING_MASTER_AND_RUNTIME",
+      "runtimeApproved": false,
+      "sourceMasterPath": "game-assets/masters/locations/yanzen/v2/shed-workbench.png",
+      "sourceMasterSHA256": "1d79efff2d41c3baf459a35ebdf2000783bbce528dd18c8585bafb2c86b8008d",
+      "sourceMasterCanvasSize": [
+        1536,
+        1024
+      ],
+      "existingRuntimeFile": "public/game/assets/locations/yanzen/v2/shed-workbench-runtime.png",
+      "existingRuntimeSHA256": "e011621be02521e5752de48493c0c7e00020bf6ad359ca7e334f78bd3a1dfa86",
+      "existingRuntimeCanvasSize": [
+        224,
+        149
+      ],
+      "runtimeDisplaySizeWorldPx": [
+        48,
+        32
+      ],
+      "provenance": "Existing shedWorkbench entry in game-assets/catalog/runtime-raster-exports.json; original YZ Farm Life artwork resized with transparency.",
+      "qa": "Master/runtime PNG decode PASS; high-resolution 1536x1024 RGBA source and 224x149 RGBA runtime; aspect ratio preserved; runtime catalog confirms 48x32 display; visual review PASS as one simple teak workbench.",
+      "auditNotes": "Existing Yanzen shed workbench master and runtime satisfy this asset owner. Keep; no duplicate generated. Do not confuse with a tool rack or separate production table."
     }
   ]
 }
