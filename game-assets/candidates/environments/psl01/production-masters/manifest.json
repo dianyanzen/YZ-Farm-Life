@@ -451,6 +451,64 @@
         "ownerVisualApproval": "PENDING"
       },
       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+    },
+    {
+      "assetId": "MKT-269",
+      "workOrderNumber": 269,
+      "ownerId": "psl01-feed-kiosk-nameboard",
+      "name": "Papan nama kios pakan",
+      "sourceFile": "masters/MKT-269-feed-kiosk-blank-nameboard-imagegen.png",
+      "runtimeFile": null,
+      "variant": "blank-horizontal-teak-frame-with-two-mounting-brackets",
+      "canvasSize": [
+        1774,
+        887
+      ],
+      "colorMode": "RGBA",
+      "visibleAlphaBoundsThreshold32": [
+        48,
+        20,
+        1726,
+        848
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSHA256": "623aa7cbaaeabd3803317009391609ae34cabb812b43015531e5a2db888451cb",
+      "gitBlob": "2d6d6521efe7921545b64eccef2321ad62505e4b",
+      "provenance": "Native Codex ImageGen call exec-749f7f4f-df55-4eb8-a42c-9a972c7b7f8b; generated 2026-12-07; copied byte-for-byte.",
+      "generationPrompt": "One blank horizontal framed wooden nameboard with two short mounting brackets for PSL-01 animal-feed kiosk; empty surface, no letters/symbols/prices/logo; 25-degree 3/4; warm painterly 2.5D; transparent background; no kiosk or props.",
+      "consumer": "PSL-01 feed kiosk nameboard candidate; wording awaits approved text; not integrated.",
+      "candidatePlacement": {
+        "status": "REVIEW_REQUIRED",
+        "location": "Above MKT-267 feed kiosk front opening",
+        "footprintTiles": null,
+        "displaySizeWorldPx": null,
+        "groundAnchor": null,
+        "depth": "NOT_VALIDATED",
+        "scale": "NOT_VALIDATED",
+        "reason": "Mount alignment, signage size, and approved Indonesian wording remain unresolved."
+      },
+      "qa": {
+        "imageDecode": "PASS",
+        "nativeRGBA": "PASS",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBoundsThreshold32": [
+          48,
+          20,
+          1726,
+          848
+        ],
+        "boundaryCheck": "PASS: full board and mounting tabs contained",
+        "visualReview": "PASS: blank board without generated text, symbol, price, or logo",
+        "atomicity": "PASS: one standalone signboard",
+        "ownerVisualApproval": "PENDING"
+      },
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
     }
   ]
 }

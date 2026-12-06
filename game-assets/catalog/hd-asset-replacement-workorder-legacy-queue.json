@@ -1216,6 +1216,24 @@
     "qa": "1536x1024 RGBA; alpha [0, 254]; alpha-32 bounds [28, 60, 1503, 977]; one clear-top service counter reviewed.",
     "auditNotes": "WRG-04 is another owner; no cross-owner reuse. Feed kiosk counter must remain a separate component from body, sign, canopy, and inventory. Fit and gameplay pending.",
     "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+  },
+  {
+    "workOrderNumber": 269,
+    "assetId": "MKT-269",
+    "name": "Papan nama kios pakan",
+    "location": "PSL-01 Pasar Warga",
+    "method": "IG",
+    "existingAssetsReviewed": [
+      "game-assets/candidates/environments/psl02/production-masters/masters/INF-14-village-direction-signpost-imagegen.png",
+      "game-assets/candidates/environments/psl01/production-masters/manifest.json"
+    ],
+    "candidateMasterFile": "game-assets/candidates/environments/psl01/production-masters/masters/MKT-269-feed-kiosk-blank-nameboard-imagegen.png",
+    "candidateSHA256": "623aa7cbaaeabd3803317009391609ae34cabb812b43015531e5a2db888451cb",
+    "gitBlob": "2d6d6521efe7921545b64eccef2321ad62505e4b",
+    "provenance": "Native Codex ImageGen call exec-749f7f4f-df55-4eb8-a42c-9a972c7b7f8b; generated 2026-12-07; copied byte-for-byte.",
+    "qa": "1774x887 RGBA; alpha [0, 255]; alpha-32 bounds [48, 20, 1726, 848]; one blank horizontal signboard reviewed.",
+    "auditNotes": "Existing INF-14 is a roadside direction sign owner, not a feed-kiosk nameboard. Text was not invented because no approved wording exists. Candidate mount/scale pending.",
+    "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
   }
   ]
 }
