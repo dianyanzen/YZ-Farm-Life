@@ -2626,6 +2626,27 @@
     "qa": "Existing source file and registered SHA verified; PSL-04 fit, scale, placement and owner visual review pending.",
     "auditNotes": "generic bamboo-bench master; bank proximity, approach access and water-side clearance pending No runtime integration or deployment.",
     "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
+},
+{
+    "workOrderNumber": 338,
+    "assetId": "TER-306",
+    "name": "Papan informasi sungai",
+    "location": "PSL-04 Bantaran Sungai; location and text scope pending",
+    "method": "KEEP_EXISTING_CANDIDATE",
+    "existingAssetsReviewed": [
+        "game-assets/candidates/environments/psl03/production-masters/masters/TER-306-gang-community-notice-board-imagegen.png",
+        "game-assets/candidates/environments/psl03/production-masters/manifest.json",
+        "src/lib/game/model.ts"
+    ],
+    "referenceSHA256": "9479203c99fdee5a94eb5660d1735d41380cbf0094f9b9f5a2079e308a99ed2a",
+    "referenceGitBlob": "5c42bc017a3a18023c89fcb3d20ce1a11ffffcf2",
+    "candidateMasterFile": "game-assets/candidates/environments/psl03/production-masters/masters/TER-306-gang-community-notice-board-imagegen.png",
+    "candidateSHA256": "9479203c99fdee5a94eb5660d1735d41380cbf0094f9b9f5a2079e308a99ed2a",
+    "gitBlob": "5c42bc017a3a18023c89fcb3d20ce1a11ffffcf2",
+    "provenance": "Existing ImageGen TER-306 blank neighborhood information-board master; no new image generated.",
+    "qa": "Existing transparent public-board candidate and hash verified; river-specific content, mounting, scale and placement remain pending.",
+    "auditNotes": "Reuse the generic blank notice board as a review candidate; no river text was fabricated and no runtime integration or deployment occurred.",
+    "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
 }
   ]
 }
