@@ -18,6 +18,7 @@ assert.equal(gitText('status','--porcelain'),'','Clean checkout required');
 const revision=gitText('rev-parse','HEAD');
 const plan=JSON.parse(readFileSync(join(root,'game-assets/candidates/environments/psl02/tester-integration-plan.json'),'utf8'));
 assert.equal(plan.rows.length,24);assert.equal(new Set(plan.rows.map(r=>r.owner)).size,24);assert.equal(new Set(plan.rows.map(r=>r.sha256)).size,24);
+const livingPlan={"schemaVersion":1,"sourceRevision":"feat/psl02-living-world-integration-20261206","rows":[{"owner":"nursery","name":"nursery-01.png","sourceBlob":"e216681f3053a8ff89d814d8c113708003875c87","width":36,"height":30},{"owner":"faucet","name":"faucet-01.png","sourceBlob":"4c3fdb7b19e3304b2e7ddf88165e3ef3b2eff365","width":30,"height":40},{"owner":"tank","name":"tank-stand-01.png","sourceBlob":"de878e58d08fea7558e34e865e7a3828c18ca58e","width":38,"height":42,"part":"stand"},{"owner":"tank","name":"water-tank-01.png","sourceBlob":"89c707264ab1261cb79abb32cf51b18a6d1e486e","width":36,"height":48,"part":"vessel"},{"owner":"compost","name":"compost-01.png","sourceBlob":"62f398822356f123bcd9a153dd2179a2b5b48d5e","width":36,"height":36},{"owner":"banana","name":"banana-01.png","sourceBlob":"2c9e6bbacc1fe8fbf25f5d7ff6c04a03284e3c1d","width":96,"height":82},{"owner":"tree1","name":"tree-01.png","sourceBlob":"a66577ad16b0fa76c6d92358a51904406c0c1544","width":120,"height":112},{"owner":"tree2","name":"tree-02.png","sourceBlob":"0489b293efb1c2ac71d34c2b669e5dc0de5a877e","width":112,"height":96},{"owner":"tree3","name":"tree-03.png","sourceBlob":"39d0a35b43b94b503b7e6c3d6b418b090f80102d","width":120,"height":108},{"owner":"tree4","name":"tree-04.png","sourceBlob":"6c36dcc37e42fd79dbb21f54ca299d624bc6a1f0","width":112,"height":126}]};
 const require=createRequire(process.env.YZ_QA_TOOLS?join(resolve(process.env.YZ_QA_TOOLS),'package.json'):join(root,'package.json'));
 const sharp=require('sharp');const {chromium}=require('@playwright/test');
 const hash=(alg,b)=>createHash(alg).update(b).digest('hex');
@@ -73,8 +74,30 @@ for(const r of plan.rows){
 const totalNativeBytes=rows.reduce((n,r)=>n+r.bytes,0);assert.ok(totalNativeBytes<=6*1024*1024,'Native asset budget exceeded');
 const manifest={schemaVersion:1,revision,sourceRevision:plan.sourceRevision,status:'REVIEW_CANDIDATE',rows};
 files.set('lab/psl02/assets/native/manifest.json',Buffer.from(JSON.stringify(manifest,null,2)));
+
+const livingRows=[];
+const alphaBounds=async bytes=>{
+ const {data,info}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+ let x0=info.width,y0=info.height,x1=0,y1=0;
+ for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++)if(data[(y*info.width+x)*4+3]>=16){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+1);y1=Math.max(y1,y+1)}
+ assert.ok(x0>0&&y0>0&&x1<info.width&&y1<info.height&&x1>x0&&y1>y0,"Living alpha edge or empty");
+ return [x0,y0,x1,y1];
+};
+for(const r of livingPlan.rows){
+ assert.match(r.path,/^game-assets\/masters\/psl02\/candidates\/[A-Za-z0-9-]+\.png$/);
+ const bytes=readFileSync(join(root,r.path));assert.equal(bytes.length,r.sourceBytes,"Living source bytes mismatch: "+r.name);
+ const blob=hash("sha1",Buffer.concat([Buffer.from("blob "+bytes.length+String.fromCharCode(0)),bytes]));assert.equal(blob,r.sourceBlob,"Living Git blob mismatch: "+r.name);
+ const meta=await sharp(bytes).metadata();assert.equal(meta.format,"png");assert.equal(meta.hasAlpha,true);assert.deepEqual([meta.width,meta.height],[r.width,r.height]);
+ const output=await sharp(bytes).ensureAlpha().png({compressionLevel:9,adaptiveFiltering:true}).toBuffer();
+ const outMeta=await sharp(output).metadata();assert.deepEqual([outMeta.width,outMeta.height],[r.width,r.height]);
+ const visibleAlphaBounds32=await alphaBounds(output);const file=r.name;files.set("lab/psl02/assets/living/"+file,output);
+ livingRows.push({owner:r.owner,name:r.name,part:r.part||null,file,sourceBlob:r.sourceBlob,sourceBytes:r.sourceBytes,sha256:hash("sha256",output),bytes:output.length,width:r.width,height:r.height,visibleAlphaBounds32});
+}
+const totalLivingBytes=livingRows.reduce((n,r)=>n+r.bytes,0);assert.ok(totalLivingBytes<=16*1024*1024,"Living asset budget exceeded");
+const livingManifest={schemaVersion:1,revision,sourceRevision:livingPlan.sourceRevision,status:"REVIEW_CANDIDATE",rows:livingRows};
+files.set("lab/psl02/assets/living/manifest.json",Buffer.from(JSON.stringify(livingManifest,null,2)));
 const reviewPrefix='lab/psl02-review/';
-const reviewHtml='<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\';img-src \'self\';style-src \'unsafe-inline\';base-uri \'none\';form-action \'none\'"><title>PSL-02 — Bukti visual</title><style>body{margin:24px auto;padding:0 16px;max-width:1000px;background:#17261a;color:#faefd6;font:16px system-ui}img{max-width:100%;height:auto;border-radius:8px}a{color:#ffe8b6}figure{margin:20px 0}figcaption{margin:8px 0}</style><h1>PSL-02 — HD Artwork Candidate</h1><p>24 master asli, ukuran dan posisi sementara. Hewan statis untuk tinjauan visual, bukan fitur baru. Persetujuan visual belum diberikan.</p><p><a href="/lab/psl02/">Mainkan PSL-02</a> · <a href="/lab/">Kembali ke Lab</a> · <a href="/lab/psl02-review/summary.json">Hasil QA</a></p><figure><figcaption>Baseline — kamera dan posisi yang sama</figcaption><img src="/lab/psl02-review/baseline-desktop.png" alt="Baseline kebun"></figure><figure><figcaption>Artwork HD — pekarangan dan kebun</figcaption><img src="/lab/psl02-review/hd-desktop.png" alt="Artwork kandidat kebun"></figure><figure><figcaption>Artwork HD — Warung dan lingkungan timur</figcaption><img src="/lab/psl02-review/hd-east.png" alt="Warung dan vegetasi timur"></figure><figure><figcaption>Mobile portrait</figcaption><img src="/lab/psl02-review/hd-mobile.png" alt="Tampilan portrait"></figure><figure><figcaption>Mobile landscape</figcaption><img src="/lab/psl02-review/hd-landscape.png" alt="Tampilan landscape"></figure></html>';
+const reviewHtml='<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\';img-src \'self\';style-src \'unsafe-inline\';base-uri \'none\';form-action \'none\'"><title>PSL-02 — Bukti visual</title><style>body{margin:24px auto;padding:0 16px;max-width:1000px;background:#17261a;color:#faefd6;font:16px system-ui}img{max-width:100%;height:auto;border-radius:8px}a{color:#ffe8b6}figure{margin:20px 0}figcaption{margin:8px 0}</style><h1>PSL-02 — HD Artwork Candidate</h1><p>24 master asli + 10 aset hidup terbaru, ukuran dan posisi sementara. Hewan statis untuk tinjauan visual, bukan fitur baru. Persetujuan visual belum diberikan.</p><p><a href="/lab/psl02/">Mainkan PSL-02</a> · <a href="/lab/">Kembali ke Lab</a> · <a href="/lab/psl02-review/summary.json">Hasil QA</a></p><figure><figcaption>Baseline — kamera dan posisi yang sama</figcaption><img src="/lab/psl02-review/baseline-desktop.png" alt="Baseline kebun"></figure><figure><figcaption>Artwork HD — pekarangan dan kebun</figcaption><img src="/lab/psl02-review/hd-desktop.png" alt="Artwork kandidat kebun"></figure><figure><figcaption>Artwork HD — Warung dan lingkungan timur</figcaption><img src="/lab/psl02-review/hd-east.png" alt="Warung dan vegetasi timur"></figure><figure><figcaption>Mobile portrait</figcaption><img src="/lab/psl02-review/hd-mobile.png" alt="Tampilan portrait"></figure><figure><figcaption>Mobile landscape</figcaption><img src="/lab/psl02-review/hd-landscape.png" alt="Tampilan landscape"></figure></html>';
 files.set(reviewPrefix+'index.html',Buffer.from(reviewHtml));
 function publicFile(p){return p==='/'?'index.html':p.endsWith('/')?p.slice(1)+'index.html':p.slice(1)}
 const csp=JSON.parse(config.toString()).headers[0].headers[0].value;
@@ -99,16 +122,18 @@ try{
    await page.goto(origin+'/');await page.getByRole('link',{name:'Mainkan PSL-02 — HD Artwork'}).click();
    await page.waitForFunction(()=>document.getElementById('tester-ready').textContent.startsWith('V3_READY'),null,{timeout:120000});
    assert.equal(await page.evaluate(()=>nativeMasterImages.size),24);assert.equal(await page.evaluate(()=>nativeMasterError),null);
-   await page.waitForFunction(()=>nativeMasterDrawn.size===24);
+   assert.equal(await page.evaluate(()=>livingMasterImages.size),10);assert.equal(await page.evaluate(()=>livingMasterError),null);
+   assert.ok(await page.evaluate(()=>livingPathCheck())>0);
+   await page.waitForFunction(()=>nativeMasterDrawn.size===24&&livingMasterDrawn.size===9);
    assert.deepEqual(await page.evaluate(()=>core.audit()),core.audit());
    const layout=async()=>{const m=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,ratio:Math.abs(world.getBoundingClientRect().width/world.getBoundingClientRect().height-camera.w/camera.h),width:world.getBoundingClientRect().width}));assert.ok(!m.overflow&&m.ratio<.02&&m.width>0);return m};
    await layout();
    if(device==='desktop'){
-    await page.evaluate(()=>{document.getElementById('native-art-toggle').checked=false;nativeMasterDrawn.clear()});
-    await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>nativeMasterDrawn.size),0);
+    await page.evaluate(()=>{document.getElementById('native-art-toggle').checked=false;document.getElementById('living-art-toggle').checked=false;nativeMasterDrawn.clear();livingMasterDrawn.clear()});
+    await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>nativeMasterDrawn.size),0);assert.equal(await page.evaluate(()=>livingMasterDrawn.size),0);
     files.set(reviewPrefix+'baseline-desktop.png',await page.screenshot());
-    await page.evaluate(()=>{document.getElementById('native-art-toggle').checked=true});
-    await page.waitForFunction(()=>nativeMasterDrawn.size===24);
+    await page.evaluate(()=>{document.getElementById('native-art-toggle').checked=true;document.getElementById('living-art-toggle').checked=true});
+    await page.waitForFunction(()=>nativeMasterDrawn.size===24&&livingMasterDrawn.size===9);
     files.set(reviewPrefix+'hd-desktop.png',await page.screenshot());
     await page.locator('#world').focus();await page.keyboard.press('ArrowDown');await page.waitForFunction(()=>s.x===9&&s.y===7&&pos.y===7);
     await page.locator('[data-tool="hoe"]').click();await page.locator('#world').focus();await page.keyboard.press('e');await page.waitForFunction(()=>s.plots['9,8']?.stage===-1);
@@ -139,11 +164,11 @@ try{
     await layout();assert.equal(await page.evaluate(()=>JSON.stringify(s)),before);
    }
    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(failed,[]);
-   results.push({device,status:'PASS',nativeLoaded:24,nativeDrawn:24,coreChecks:69,externalRequests:0,pageErrors:0,rotation:device==='mobile'?'PASS':'N/A',farming:'PASS',navigation:'PASS'});
+   results.push({device,status:'PASS',nativeLoaded:24,nativeDrawn:24,livingLoaded:10,livingDrawn:9,livingPaths:'PASS',coreChecks:69,externalRequests:0,pageErrors:0,rotation:device==='mobile'?'PASS':'N/A',farming:'PASS',navigation:'PASS'});
   }finally{await page.close()}
  }
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
-const report={revision,sourceRevision:plan.sourceRevision,status:'SCOPED_BROWSER_QA_PASS',nativeMasters:24,nativeBytes:totalNativeBytes,world:plan.world,geometry:core.audit(),results,visualApproval:'PENDING',officialRelease:'NOT_GRANTED',limitations:['Provisional scale and ground anchors','Static animal review only','No new collision, water geometry, mechanics or save data','Physical iOS/Android and performance benchmark pending']};
+const report={revision,sourceRevision:plan.sourceRevision,status:'SCOPED_BROWSER_QA_PASS',nativeMasters:24,nativeBytes:totalNativeBytes,livingMasters:10,livingBytes:totalLivingBytes,livingOwners:9,livingPaths:'PASS',world:plan.world,geometry:core.audit(),results,visualApproval:'PENDING',officialRelease:'NOT_GRANTED',limitations:['Provisional scale and ground anchors','Static animal review only','No new collision, water geometry, mechanics or save data','Physical iOS/Android and performance benchmark pending']};
 files.set(reviewPrefix+'summary.json',Buffer.from(JSON.stringify(report,null,2)));
 mkdirSync(out,{recursive:false});for(const [p,b] of files){const f=join(out,p);mkdirSync(dirname(f),{recursive:true});writeFileSync(f,b,{flag:'wx'})}
 const inventory=[...files].map(([file,b])=>({file,sha:hash('sha1',b),size:b.length})).sort((a,b)=>a.file.localeCompare(b.file));
