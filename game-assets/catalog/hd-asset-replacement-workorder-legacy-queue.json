@@ -3702,6 +3702,25 @@
       "qa": "PNG decodes; 1254x1254 RGBA; source SHA and Git blob verified.",
       "auditNotes": "Supplementary inventory explicitly calls this optional vegetation candidate, not a separate inventory type. No ownerId or dedicated production-master record found; do not duplicate or assign it across owners until owner mapping is verified.",
       "status": "EXISTING_CANDIDATE_OWNER_MAPPING_REQUIRED"
+  },
+    {
+      "workOrderNumber": 397,
+      "assetId": "INF-08",
+      "ownerId": "STRUCT-004-deck",
+      "name": "Deck kayu STRUCT-004",
+      "location": "PSL-02 bridge deck instance",
+      "method": "KEEP_EXISTING_CANDIDATE",
+      "existingAssetsReviewed": [
+          "game-assets/candidates/environments/psl02/production-masters/derived/INF-08-bridge-deck-seamless-v1.png",
+          "game-assets/candidates/environments/psl02/production-masters/manifest.json"
+      ],
+      "candidateMasterFile": "game-assets/candidates/environments/psl02/production-masters/derived/INF-08-bridge-deck-seamless-v1.png",
+      "candidateSHA256": "8fe3e259d416560e551a9ab5441c0d9ca4a9973eab4c2cc04c6140718ab81bf9",
+      "gitBlob": "c0ba2de55ec1a61c951406867bac7c809060f348",
+      "provenance": "Existing registered INF-08 deck candidate from earlier asset batch; no duplicate generated.",
+      "qa": "Candidate manifest owner STRUCT-004-deck and registered source hash/blob verified.",
+      "auditNotes": "Covered by prior work-order bridge-deck candidate; preserve owner; no runtime integration.",
+      "status": "KEEP_EXISTING_MASTER_REVIEW_REQUIRED"
   }
   ]
 }
