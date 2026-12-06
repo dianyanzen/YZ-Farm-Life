@@ -3129,10 +3129,15 @@
       "name": "Timun tahap berbunga",
       "category": "Farming",
       "priority": "P0",
-      "method": "EX+PY",
-      "status": "AUDIT_REQUIRED",
+      "method": "IG",
+      "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/FRM-04-cucumber-flowering-imagegen.png"
+      ],
+      "sourceSHA256": "5e6c7c81332628e46ed55ae196a64f62a1cfc92557c2776317ecbdefd74d1414",
+      "provenance": "Native Codex ImageGen call exec-d87df389-7b1b-48bf-bd5c-ff8fa7672e10"
     },
     {
       "id": "FRM-05",

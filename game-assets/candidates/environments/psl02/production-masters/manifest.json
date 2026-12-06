@@ -8122,6 +8122,65 @@
                            "ownerVisualApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "FRM-04",
+                       "ownerId": "yanzen-cucumber-stage-3-flowering",
+                       "name": "Timun tahap berbunga",
+                       "sourceFile": "masters/FRM-04-cucumber-flowering-imagegen.png",
+                       "runtimeFile": null,
+                       "variant": "single-flowering-cucumber-plant-two-yellow-blossoms",
+                       "canvasSize": [
+                           1536,
+                           1024
+                       ],
+                       "colorMode": "RGBA",
+                       "visibleAlphaBoundsThreshold32": [
+                           273,
+                           14,
+                           1206,
+                           991
+                       ],
+                       "alphaRange": [
+                           0,
+                           254
+                       ],
+                       "sourceSHA256": "5e6c7c81332628e46ed55ae196a64f62a1cfc92557c2776317ecbdefd74d1414",
+                       "gitBlob": "aecd8969af0ac85ce9580382362987bcce0befbf",
+                       "provenance": "Native Codex ImageGen built-in call exec-d87df389-7b1b-48bf-bd5c-ff8fa7672e10; generated 2026-12-06 with transparent background. FRM-03 used as style reference only. Original master preserved byte-for-byte; no post-processing.",
+                       "styleReference": "game-assets/candidates/environments/psl02/production-masters/masters/FRM-03-cucumber-leafy-growth-imagegen.png",
+                       "generationPrompt": "One cucumber plant at flowering stage: compact mature vine with broad green leaves and two small bright-yellow cucumber blossoms visible on short stems; no fruit. Original high-resolution stylized cozy farming RPG artwork, hand-painted pixel-inspired detail matching FRM-03 foliage shading, perspective and palette. One plant, orthographic 25-degree three-quarter view, stem base at bottom center, full silhouette, transparent margin. Soft warm daylight, natural highlights, no glow or cast shadow. Genuine transparent RGBA; no trellis, soil, pot, objects, text, watermark, frame, collage, checkerboard, or colored background.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "PSL-02 cucumber crop stage 3; plot instance/render scale unassigned",
+                           "footprintTiles": null,
+                           "displaySizeWorldPx": null,
+                           "groundAnchor": "Stem base; exact runtime pivot not validated",
+                           "zDepth": null
+                       },
+                       "consumer": "PSL-02 cucumber flowering-stage master candidate only; packed legacy crop sheet retained unchanged and not replaced.",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "sourceBytesPreserved": "PASS",
+                           "dimensions": [
+                               1536,
+                               1024
+                           ],
+                           "mode": "RGBA",
+                           "alphaBoundsThreshold32": [
+                               273,
+                               14,
+                               1206,
+                               991
+                           ],
+                           "boundaryCheck": "PASS: threshold 32 silhouette clears canvas edges",
+                           "visualReview": "PASS as one flowering cucumber plant with no fruit",
+                           "runtimeScale": "NOT_RUN",
+                           "cropStageContinuity": "NOT_VALIDATED",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    }
                ]
 }
