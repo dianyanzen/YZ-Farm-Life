@@ -5155,9 +5155,17 @@
       "category": "Living-world effects",
       "priority": "P1",
       "method": "PY",
-      "status": "AUDIT_REQUIRED",
+      "status": "CPU",
       "placement": "REVIEW_REQUIRED",
-      "runtimeApproved": false
+      "runtimeApproved": false,
+      "candidatePaths": [
+        "public/game/assets/effects/farm/water-0.svg",
+        "public/game/assets/effects/farm/water-1.svg",
+        "public/game/assets/effects/farm/water-2.svg",
+        "public/game/assets/effects/farm/water-3.svg"
+      ],
+      "provenance": "Existing 4-frame SVG effect is loaded by src/lib/game/phaser-world.ts and keyed by src/lib/game/farm-effect-art.ts; frame SHA-256: 0:93e5ffbf66823a63dcf67b795503dfa4c3f109890580a790a863deccd3c4812a; 1:7251908809123eff39d1cf5e27f606c917b40cb9b65cd084400edf9e8df714d8; 2:285dddb5ba168610eb7a6a2c43d5658646afe32576ae85eb6b4f9cb3a1e2f546; 3:a3accf164f175f9d8c2c0cc3754bf93abe5c57a98a45188333da990042724ebd",
+      "auditNotes": "Existing watering droplet effect executes in Phaser as four 16x16 SVG frames. This is functional legacy art, not an HD master. Keep the working effect intact; HD fidelity, rendered-scale review, and owner approval remain pending. No duplicate or generated substitute added."
     },
     {
       "id": "FX-10",
