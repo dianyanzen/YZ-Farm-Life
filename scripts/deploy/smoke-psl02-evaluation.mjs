@@ -403,6 +403,32 @@ try {
   assert.deepEqual(irrigationNetwork,{assets:["closed","elbow","open","ribbon","ripple","stand","tank"],
     sourceInRiver:true,riserOnBank:true,fixtureStatesAligned:true,chainContinuous:true,allOutsideBed:true});
   report.irrigationNetwork=irrigationNetwork;
+  phase="river movement, reduced motion and geometry";
+  const dynamicRiver=await desktop.evaluate(()=>{
+    const samples=riverParticles.length;
+    const direction=riverParticles.every(p=>{
+      const a=riverFlowSample(p,1),b=riverFlowSample(p,2);return b.y>a.y||a.y>MH-14&&b.y<14;
+    });
+    const positions=riverParticles.flatMap(p=>[0,4,14,35,51].map(t=>riverFlowSample(p,t)));
+    const withinWater=positions.every(p=>{
+      const g=closestBoundary(p.x,p.y,riverBoundary);return g.distance<g.segment.radius;
+    });
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);
+    const clipped=positions.every(({x,y})=>ctx.isPointInPath(riverSurfaceClip,x,y));
+    ctx.restore();
+    return {samples,direction,withinWater,clipped,
+      bankUntouched:!groundAt(...riverIntake)&&groundAt(...bankRiser),
+      foamNearRock:reviewScenery.some(([id,x,y])=>id==="river-rock"&&riverWakeAnchor(x*TILE,y*TILE)!==null)};
+  });
+  assert.deepEqual(dynamicRiver,{samples:56,direction:true,withinWater:true,clipped:true,bankUntouched:true,foamNearRock:true});
+  await desktop.emulateMedia({reducedMotion:"reduce"});
+  await desktop.waitForFunction(()=>lowMotion.matches,null,{timeout:5000});
+  const frozenTime=await desktop.evaluate(()=>ambientTime);
+  await desktop.waitForTimeout(160);
+  assert.equal(await desktop.evaluate(()=>ambientTime),frozenTime,"reduced motion freezes the river animation");
+  await desktop.emulateMedia({reducedMotion:"no-preference"});
+  report.dynamicRiver={...dynamicRiver,reducedMotion:true};
+
   phase="garden west lane, irrigation margin and coop utility placement";
   const placement = await desktop.evaluate(()=>{
     const get=id=>core.D.objects.find(row=>row[0]===id);
