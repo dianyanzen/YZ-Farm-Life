@@ -10,6 +10,8 @@ The pilot keeps the 48 x 24 tile / 1920 x 960 world, 40 px logical tiles, existi
 
 ## Character and environment loop
 
+The measured game, science, and UX acceptance values live in `docs/game-dev/PSL02_EVALUATION_PARAMETERS_20261207.json`. The browser smoke reads the desktop/mobile viewport sizes, rest tile, plot reachability, and interaction count from that contract. It is explicitly a pilot evaluation contract, not production game configuration or a claim that the water model is physically validated.
+
 - The existing player moves with desktop keyboard/tap navigation or the mobile joystick and is depth-sorted with the fixed environment.
 - The player can hoe a plot, plant a seed, water the plant, return to the existing home entrance to rest, advance one game day, and harvest a mature plant.
 - Rest is scoped to the existing home approach tile. It uses the pilot's existing one-stage-per-day crop rule and existing crop moisture flag; it adds no clock, stamina, save field, or economy.

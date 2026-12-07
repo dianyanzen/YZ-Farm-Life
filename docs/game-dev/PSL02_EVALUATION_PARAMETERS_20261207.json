@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "evaluation-contract-not-production-configuration",
+  "world": {
+    "gridTiles": [48, 24],
+    "logicalTilePixels": 40,
+    "referenceCameraDegrees": 25
+  },
+  "characterEnvironment": {
+    "npcActors": 0,
+    "characterUsesExistingPlayerAsset": true,
+    "depthSortedWithEnvironment": true,
+    "interactionTargets": 13
+  },
+  "gameLogic": {
+    "plots": 48,
+    "reachablePlots": 48,
+    "restTargetTile": [3, 4],
+    "actions": ["hoe", "plant", "water", "rest-at-home", "harvest"],
+    "cropStages": 4,
+    "wateredRestDaysPerGrowthStage": 1,
+    "waterRequiredForGrowth": true,
+    "harvestRequiresMatureCrop": true
+  },
+  "hydrologyScience": {
+    "faucetModel": "abstract plot moisture flag in this pilot",
+    "faucetSourceVerified": false,
+    "riverConnectedToGarden": false,
+    "pipeNetworkVerified": false,
+    "pressureOrFlowModeled": false,
+    "drainageModeled": false,
+    "scienceClaim": "The pilot does not establish real water source, infrastructure, pressure, flow, or drainage."
+  },
+  "uiUx": {
+    "desktopViewport": [1280, 900],
+    "mobileViewport": [390, 844],
+    "desktopKeyboardNavigation": true,
+    "mobileTouchJoystick": true,
+    "mobileHorizontalOverflow": false,
+    "cameraZoomEnabled": false,
+    "cameraFreeRotationEnabled": false
+  },
+  "anonymousTesterSecurity": {
+    "loginRequired": false,
+    "databaseRequests": 0,
+    "offOriginRequests": 0,
+    "externalServicesEnabled": false,
+    "persistentPlayerSaves": false
+  }
+}

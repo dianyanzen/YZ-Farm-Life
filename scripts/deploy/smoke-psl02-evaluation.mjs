@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { chromium } from "@playwright/test";
 
 const root = resolve("experiments/pasirluyu-hd-vertical-slice/tester-lab");
+const parameters = JSON.parse(readFileSync("docs/game-dev/PSL02_EVALUATION_PARAMETERS_20261207.json", "utf8"));
 const entry = "/lab/psl02/";
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -115,11 +116,14 @@ try {
     return page;
   }
 
-  const desktop = await newPage({ viewport: { width: 1280, height: 900 } });
+  const desktop = await newPage({ viewport: { width: parameters.uiUx.desktopViewport[0], height: parameters.uiUx.desktopViewport[1] } });
   assert.deepEqual(
     await desktop.evaluate(() => core.audit()),
     { footprints: 19, clear: 19, overlaps: 0, plots: 48, reachablePlots: 48, targets: 13, reachable: 814 },
   );
+  assert.equal(await desktop.evaluate(() => core.audit().plots), parameters.gameLogic.plots);
+  assert.equal(await desktop.evaluate(() => core.audit().reachablePlots), parameters.gameLogic.reachablePlots);
+  assert.equal(await desktop.evaluate(() => core.audit().targets), parameters.characterEnvironment.interactionTargets);
   report.game = {
     coreChecks: await desktop.evaluate(() => core.selfTest()),
     plots: 48,
@@ -154,7 +158,7 @@ try {
   for (const [day, stage] of [[2, 1], [3, 2], [4, 3]]) {
     await clickTile(desktop, 9, 8); // water current growth stage
     await desktop.waitForFunction(() => s.plots["9,8"]?.wet === true);
-    await clickTile(desktop, 3, 4); // rest at the existing home entrance
+    await clickTile(desktop, ...parameters.gameLogic.restTargetTile); // rest at the existing home entrance
     await waitForCrop(desktop, stage, day);
   }
   assert.match(await desktop.locator("#interaction").innerText(), /beristirahat di rumah/i);
@@ -165,7 +169,7 @@ try {
   await desktop.close();
 
   const mobile = await newPage({
-    viewport: { width: 390, height: 844 },
+    viewport: { width: parameters.uiUx.mobileViewport[0], height: parameters.uiUx.mobileViewport[1] },
     hasTouch: true,
     isMobile: true,
   });
