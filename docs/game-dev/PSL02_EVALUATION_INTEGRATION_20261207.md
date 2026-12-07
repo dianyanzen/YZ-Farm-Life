@@ -28,7 +28,7 @@ The master visual reference remains a composition reference only; it is not cut 
 
 ## Verification
 
-Command: `node scripts/deploy/smoke-psl02-evaluation.mjs <external-evidence-directory>`.
+Command: `node scripts/deploy/smoke-psl02-evaluation.mjs <external-evidence-directory>`. The smoke also checks the static lab landing page and its four linked candidate/reference routes.
 
 Observed on 7 December 2026: PASS. The exact browser run loaded 80 player frames, 22 existing environment files, and 355 pilot material/prop files. Core logic: 71 checks. Geometry: 19/19 footprints clear, zero overlap, 48/48 plots reachable, all 13 interaction targets reachable, 814 reachable tiles. Desktop executed hoe → plant → water → rest for three days → harvest, with harvest count 1. Mobile emulation at 390 x 844 exercised the joystick and primary action, with no horizontal overflow. Browser JavaScript errors: 0. Off-origin requests: 0. NPC actors: 0.
 

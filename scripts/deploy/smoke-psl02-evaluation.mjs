@@ -17,6 +17,7 @@ const mime = {
 };
 const args = process.argv.slice(2);
 const evidenceDir = resolve(args[0] || "tmp/psl02-evaluation-evidence");
+const configuredBaseUrl = process.env.PSL02_EVALUATION_BASE_URL;
 const relativeEvidence = relative(root, evidenceDir);
 assert.ok(
   relativeEvidence === ".." || relativeEvidence.startsWith(`..${sep}`) ||
@@ -79,11 +80,29 @@ const report = {
 let browser;
 
 try {
-  await new Promise((resolveListen, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", resolveListen);
-  });
-  const origin = `http://127.0.0.1:${server.address().port}`;
+  let origin;
+  if (configuredBaseUrl) {
+    const parsed = new URL(configuredBaseUrl);
+    assert.ok(parsed.protocol === "https:" || parsed.hostname === "127.0.0.1");
+    assert.equal(parsed.pathname, "/");
+    origin = parsed.origin;
+  } else {
+    await new Promise((resolveListen, reject) => {
+      server.once("error", reject);
+      server.listen(0, "127.0.0.1", resolveListen);
+    });
+    origin = `http://127.0.0.1:${server.address().port}`;
+  }
+  const landing = await fetch(origin + "/");
+  assert.equal(landing.status, 200, "Tester landing page must be anonymous and available");
+  const landingHtml = await landing.text();
+  const landingRoutes = ["/lab/psl02/", "/lab/psl02-revitalization.html", "/lab/hd-rendering.html", "/lab/psl02-master-v2.png"];
+  for (const route of landingRoutes) {
+    assert.ok(landingHtml.includes(route), "Tester landing page missing a required route");
+    const response = await fetch(origin + route);
+    assert.equal(response.status, 200, "Tester route unavailable: " + route);
+  }
+  report.testerLandingRoutes = landingRoutes;
   const executablePath = selectBrowser();
   browser = await chromium.launch({
     headless: true,
