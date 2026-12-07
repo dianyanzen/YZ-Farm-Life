@@ -429,14 +429,44 @@ try {
       throw new Error(`${error.message}; crop wait state=${JSON.stringify(state)}`);
     }
   };
-  // Rest uses the real tap-to-interact path, which already accounts for sub-tile collision.
-  // The separate held-key check below still exercises the real WASD inputs.
+  // Use visible world targets to follow the camera north before tapping the home entrance.
+  // This exercises actual input; it never relocates the player or forces the camera.
   const restAtHome = async (page) => {
     const [x,y]=parameters.gameLogic.restTargetTile;
-    const visible=await page.evaluate(([tx,ty])=>
-      (tx+.5)*TILE>=camera.x&&(tx+.5)*TILE<camera.x+camera.w&&
-      (ty+.5)*TILE>=camera.y&&(ty+.5)*TILE<camera.y+camera.h,[x,y]);
-    assert.equal(visible,true,"home entrance must be in the playable viewport");
+    const homeVisible=()=>page.evaluate(([tx,ty])=>{
+      const px=(tx+.5)*TILE,py=(ty+.5)*TILE;
+      return px>=camera.x+3&&px<=camera.x+camera.w-3&&py>=camera.y+3&&py<=camera.y+camera.h-3;
+    },[x,y]);
+    for(let n=0;n<5&&!(await homeVisible());n++){
+      const waypoint=await page.evaluate(([tx,ty])=>{
+        const from=center(),goal=[(tx+.5)*TILE,(ty+.5)*TILE],dist=(p)=>Math.hypot(p[0]-goal[0],p[1]-goal[1]);
+        const rect=world.getBoundingClientRect();
+        let best=null;
+        for(let py=camera.y+10;py<camera.y+camera.h-10;py+=7)
+         for(let px=camera.x+10;px<camera.x+camera.w-10;px+=7){
+          const p=[px,py],cell=[Math.floor(px/TILE),Math.floor(py/TILE)],d=dist(p);
+          const sx=(px-camera.x)/camera.w*world.clientWidth,sy=(py-camera.y)/camera.h*world.clientHeight;
+          if(d+8>dist(from)||best&&d>=best.d||
+             document.elementFromPoint(rect.left+sx,rect.top+sy)!==world||
+             context(...cell,p)||!groundAt(...p)||!segmentClear(from,p))continue;
+          best={x:sx,y:sy,d};
+         }
+        return best;
+      },[x,y]);
+      assert.ok(waypoint,"visible continuous walking waypoint towards the house");
+      const before=await page.evaluate(()=>center());
+      await page.locator("#world").click({position:{x:waypoint.x,y:waypoint.y}});
+      await page.waitForFunction(before=>{
+        const point=center();
+        return !queue.length&&Math.hypot(point[0]-before[0],point[1]-before[1])>5;
+      },before,{timeout:8_000,polling:100});
+      await page.waitForFunction(()=> {
+        const [x,y]=center();
+        const nextX=clamp(x-camera.w/2,0,MW-camera.w),nextY=clamp(y-camera.h/2,0,MH-camera.h);
+        return Math.abs(camera.x-nextX)+Math.abs(camera.y-nextY)<1.5;
+      },null,{timeout:3_000,polling:100});
+    }
+    assert.equal(await homeVisible(),true,"home entrance must be in the playable viewport");
     const day=await page.evaluate(()=>s.day);
     await clickTile(page,x,y);
     try{
