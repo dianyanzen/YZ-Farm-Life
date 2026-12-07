@@ -182,22 +182,50 @@ try {
     newNpcs: 0,
   };
 
-  const clickTile = async (page, x, y) => {
-    const point = await page.evaluate(([tileX, tileY]) => {
+  const tilePosition = (page, x, y) =>
+    page.evaluate(([tileX, tileY]) => {
       const bounds = world.getBoundingClientRect();
-      return {
-        x: bounds.left + ((tileX + 0.5) * TILE - camera.x) / camera.w * bounds.width,
-        y: bounds.top + ((tileY + 0.5) * TILE - camera.y) / camera.h * bounds.height,
-      };
+      const x = ((tileX + 0.5) * TILE - camera.x) / camera.w * bounds.width;
+      const y = ((tileY + 0.5) * TILE - camera.y) / camera.h * bounds.height;
+      return { x, y, width: bounds.width, height: bounds.height };
     }, [x, y]);
-    await page.mouse.click(point.x, point.y);
+  const isVisibleTile = ({x, y, width, height}) => x >= 0 && x < width && y >= 0 && y < height;
+  const waitForCamera = page => page.waitForFunction(() => {
+    const [x, y] = center();
+    return !queue.length && !pending && Math.abs(pos.x - s.x) < 0.01 && Math.abs(pos.y - s.y) < 0.01 &&
+      Math.abs(camera.x - clamp(x - camera.w / 2, 0, MW - camera.w)) < 0.1 &&
+      Math.abs(camera.y - clamp(y - camera.h / 2, 0, MH - camera.h)) < 0.1;
+  }, null, {timeout: 5000});
+  const clickTile = async (page, x, y) => {
+    await waitForCamera(page);
+    let position = await tilePosition(page, x, y);
+    if (!isVisibleTile(position)) {
+      // Navigate with real input when the previous action moved the camera away.
+      const path = await page.evaluate(([x, y]) => {
+        const approaches = Object.values(core.dirs).map(([dx, dy]) => [x - dx, y - dy]);
+        return core.route(s, approaches.filter(([tx, ty]) => !core.blocked(tx, ty)));
+      }, [x, y]);
+      assert.ok(path?.length, `No keyboard approach to tile ${x},${y}`);
+      const keys = {front: "ArrowDown", back: "ArrowUp", left: "ArrowLeft", right: "ArrowRight"};
+      await page.locator("#world").focus();
+      for (const step of path) {
+        const start = await page.evaluate(() => ({x: s.x, y: s.y}));
+        await page.keyboard.press(keys[step]);
+        await page.waitForFunction(({x, y}) => s.x !== x || s.y !== y, start, {timeout: 5000});
+        await waitForCamera(page);
+        position = await tilePosition(page, x, y);
+        if (isVisibleTile(position)) break;
+      }
+    }
+    assert.ok(isVisibleTile(position), `Tile ${x},${y} is outside the camera`);
+    await page.locator("#world").click({position: {x: position.x, y: position.y}});
   };
   const waitForCrop = async (page, stage, day, harvest) => {
     await page.waitForFunction(({ stage, day, harvest }) =>
       s.day === day &&
       s.plots["9,8"]?.stage === stage &&
       (harvest === undefined || s.harvest === harvest),
-    { stage, day, harvest }, { timeout: 20_000 });
+    { stage, day, harvest }, { timeout: 20_000 }).catch(error => { throw new Error(`Expected crop stage ${stage} on day ${day}`, {cause: error}); });
   };
 
   await clickTile(desktop, 9, 8); // hoe adjacent plot
