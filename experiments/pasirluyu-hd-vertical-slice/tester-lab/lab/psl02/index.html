@@ -615,7 +615,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function release(){keysDown.clear();held=null;shift=false;stopPad();clearHudTouches();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
  function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
- if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Dalam model uji ini, petak bertanaman dianggap tersiram.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
+ if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Air mengalir di saluran dan membasahi tanaman.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
  const p=s.plots[x+","+y],tool=$("tool").value,a=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
  if(!a){status("Pilih alat sesuai kondisi petak");return}const next=core.action(s,a);status(next===s?"Aksi tidak tersedia":next.message);s=next}
  function target(x,y,run=false,point=null){if(gameMenu.open||held||padId!==null)return;cancel();if(x<0||x>=core.W||y<0||y>=core.H)return;const kind=context(x,y,point),o=objectAt(x,y,point);
@@ -856,8 +856,48 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  // Soil state is shared by all 48 plots; only crop art is addressed by plot coordinates.
  const sharedSoilAssets=Object.freeze({dry:"plot-3-8-soil-dry.png",tilled:"plot-3-8-soil-tilled.png",wet:"plot-3-8-soil-wet.png"});
  const plotSoilAsset=p=>sharedSoilAssets[p?.wet?"wet":p?"tilled":"dry"];
+
+ // One visible bed; its two 48-cell logical blocks and projection remain unchanged.
+ const [upperFarm,lowerFarm]=core.D.farms;
+ const xLeft=upperFarm[0]*TILE,yTop=upperFarm[1]*TILE,xUpper=(upperFarm[0]+upperFarm[2])*TILE;
+ const yUpper=(upperFarm[1]+upperFarm[3])*TILE,xLower=(lowerFarm[0]+lowerFarm[2])*TILE;
+ const yBottom=(lowerFarm[1]+lowerFarm[3])*TILE;
+ const gardenBed=new Path2D();
+ gardenBed.moveTo(xLeft,yTop);gardenBed.lineTo(xUpper,yTop);gardenBed.lineTo(xUpper,yUpper);
+ gardenBed.lineTo(xLower,yUpper);gardenBed.lineTo(xLower,yBottom);gardenBed.lineTo(xLeft,yBottom);gardenBed.closePath();
+ function paintGardenBed(){
+  ctx.save();ctx.lineJoin="round";ctx.strokeStyle="#685537";ctx.lineWidth=6;ctx.stroke(gardenBed);
+  ctx.strokeStyle="#a18452";ctx.lineWidth=3.5;ctx.stroke(gardenBed);
+  const soil=artImage(sharedSoilAssets.dry),texture=soil&&ctx.createPattern(soil,"repeat");
+  if(texture)texture.setTransform(new DOMMatrix([.19,0,0,.19,0,0]));
+  ctx.fillStyle=texture||"#94784c";ctx.fill(gardenBed);
+  ctx.restore();
+ }
+ // Shallow channels run outside the crop cells and remain walkable like the Legacy channel.
+ const faucetTile=core.D.objects.find(o=>o[0]==="faucet");
+ const irrigationSource=[(faucetTile[2]+.5)*TILE,(faucetTile[3]+1)*TILE-9];
+ const channelX=xLower+8,channelTurnY=yUpper+9;
+ const irrigationBranches=[
+  [irrigationSource,[channelX,irrigationSource[1]]],
+  [[channelX,irrigationSource[1]],[channelX,channelTurnY],[xUpper+8,channelTurnY],[xUpper+8,yTop+7]],
+  [[channelX,irrigationSource[1]],[channelX,yBottom+7],[xLeft+6,yBottom+7]]
+ ];
+ const gardenChannel=new Path2D();
+ for(const branch of irrigationBranches){
+  branch.forEach(([x,y],i)=>i?gardenChannel.lineTo(x,y):gardenChannel.moveTo(x,y));
+ }
+ function paintGardenIrrigation(){
+  ctx.save();ctx.lineJoin="round";ctx.lineCap="round";
+  ctx.strokeStyle="#7b6747";ctx.lineWidth=6;ctx.stroke(gardenChannel);
+  ctx.strokeStyle=s.irrigation?"#538d86":"#a28861";ctx.lineWidth=3.5;ctx.stroke(gardenChannel);
+  if(s.irrigation){
+   ctx.lineWidth=1;ctx.strokeStyle="#b4ded0";ctx.setLineDash([3,9]);
+   ctx.lineDashOffset=-ambientTime*13;ctx.stroke(gardenChannel);
+  }
+  ctx.restore();
+ }
  function paintPlot(x,y,p){
-  if(proceduralImages.size){const prefix="plot-"+x+"-"+y,soil=artImage(plotSoilAsset(p));ctx.drawImage(soil,x*TILE,y*TILE,TILE,TILE);if(p?.stage>=0){const crop=artImage(prefix+"-crop-"+p.stage+".png");const displayScale=[1.06,1.16,1.19,1.20][p.stage];
+  if(proceduralImages.size){if(!p)return;const prefix="plot-"+x+"-"+y,soil=artImage(plotSoilAsset(p));ctx.drawImage(soil,x*TILE,y*TILE,TILE,TILE);if(p?.stage>=0){const crop=artImage(prefix+"-crop-"+p.stage+".png");const displayScale=[1.06,1.16,1.19,1.20][p.stage];
       const size=TILE*displayScale;
       // The existing 128 px individual crop images share a ground line at row 87.
       const groundAnchor=87/128;
@@ -1078,6 +1118,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  curve(D.deck,DECK_EDGE,artMaterial("bridge","#c7b38a",true));
 
  paintDoorLandings();
+ paintGardenBed();paintGardenIrrigation();
  for(const [a,b,w,h] of D.farms)for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++)paintPlot(x,y,s.plots[x+","+y]);
  livingPlants();
  const [x,y]=center();const ordered=[...D.objects.map((o,i)=>({depth:(o[3]+o[5])*TILE,order:i,draw:()=>drawObject(o)})),...reviewScenery.map(([id,px,py],i) => ({
