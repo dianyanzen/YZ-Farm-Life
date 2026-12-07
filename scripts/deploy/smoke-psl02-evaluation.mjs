@@ -346,7 +346,7 @@ try {
       .filter(([x, y]) => !core.blocked(x, y)));
     const path = await page.evaluate(goals => core.route(s, goals), goals);
     assert.ok(path, "home approach must be reachable from the current player position");
-    const movementKey = { front: "ArrowDown", back: "ArrowUp", left: "ArrowLeft", right: "ArrowRight" };
+    const movementKey = { front: "s", back: "w", left: "a", right: "d" };
     for (const direction of path) {
       const start = await page.evaluate(() => ({ x: s.x, y: s.y }));
       await page.keyboard.down(movementKey[direction]);
