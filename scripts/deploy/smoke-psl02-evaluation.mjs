@@ -337,7 +337,7 @@ try {
   const keyStep=await desktop.evaluate(()=>Object.entries(core.dirs).find(([,d])=>!core.blocked(s.x+d[0],s.y+d[1]))[0]);
   const keyStart=await desktop.evaluate(()=>({x:s.x,y:s.y}));
   // Continuous movement is applied on animation frames while the key is held.
-  const movementKey={front:"ArrowDown",back:"ArrowUp",left:"ArrowLeft",right:"ArrowRight"}[keyStep];
+  const movementKey={front:"s",back:"w",left:"a",right:"d"}[keyStep];
   await desktop.keyboard.down(movementKey);
   try {
     await desktop.waitForFunction(({x,y})=>s.x!==x||s.y!==y,keyStart,{timeout:5000});
@@ -368,25 +368,29 @@ try {
     isMobile: true,
   });
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  assert.equal(await mobile.locator("#stick").isVisible(), true);
-  assert.equal(await mobile.locator("#action-button").isVisible(), true);
+  assert.equal(await mobile.locator("#stick").count(),0);
+  assert.equal(await mobile.locator("#wasd-pad button").count(),4);
+  assert.equal(await mobile.locator("#action-button").isVisible(),true);
+  const right = mobile.getByRole("button",{name:"D: kanan",exact:true});
   const start = await mobile.evaluate(() => ({ x: s.x, y: s.y }));
-  const stick = await mobile.locator("#stick").boundingBox();
-  assert.ok(stick);
-  const cx = stick.x + stick.width / 2;
-  const cy = stick.y + stick.height / 2;
+  const button = await right.boundingBox();
+  assert.ok(button && button.width>=44 && button.height>=44,"D has a 44px touch target");
   const touch=await mobile.context().newCDPSession(mobile);
-  await touch.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:cx,y:cy,id:1}]});
-  try{
-    await touch.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:cx+stick.width*.42,y:cy,id:1}]});
-    await mobile.waitForFunction(({x,y})=>s.x!==x||s.y!==y,start,{timeout:5000});
-  }finally{
+  await touch.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:button.x+button.width/2,y:button.y+button.height/2,id:1}]});
+  try {
+    await mobile.waitForFunction(({x,y})=>s.x>x&&s.y===y,start,{timeout:5000});
+    assert.equal(await right.getAttribute("aria-pressed"),"true");
+  } finally {
     await touch.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
     await touch.detach();
   }
-  await mobile.waitForFunction(({ x, y }) => s.x !== x || s.y !== y, start, { timeout: 5_000 });
+  assert.equal(await right.getAttribute("aria-pressed"),"false");
+  await mobile.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const settled = await mobile.evaluate(()=>[...center()]);
+  await mobile.evaluate(()=>new Promise(resolve=>setTimeout(resolve,120)));
+  assert.deepEqual(await mobile.evaluate(()=>[...center()]),settled,"WASD button release stops movement");
   await mobile.screenshot({ path: resolve(evidenceDir, "mobile-390x844.png"), fullPage: true });
-  report.mobile = { status: "PASS", viewport: "390x844", joystick: "movement event observed", overflow: false };
+  report.mobile = { status: "PASS", viewport: "390x844", controls: "WASD touch press, move and release", overflow: false };
   await mobile.locator("#game-menu-button").tap();
   assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),true);
   await mobile.locator("#resume-game").tap();
@@ -395,6 +399,7 @@ try {
   await openDeviceBrowser();
   const landscape=await newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
   assert.equal(await landscape.evaluate(()=>{const w=document.getElementById("world").getBoundingClientRect(),c=document.getElementById("mobile-controls").getBoundingClientRect();return document.documentElement.scrollWidth<=innerWidth&&w.height>=120&&c.top>=w.bottom-1&&c.bottom<=innerHeight+1}),true,"landscape keeps controls outside the playfield");
+  assert.equal(await landscape.locator("#wasd-pad button:visible").count(),4);
   await landscape.screenshot({path:resolve(evidenceDir,"mobile-844x390.png"),fullPage:true});
   report.landscape={status:"PASS",viewport:"844x390"};
   assert.equal(report.npcActors, 0);
