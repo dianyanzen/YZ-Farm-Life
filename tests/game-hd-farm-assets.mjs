@@ -11,8 +11,8 @@ const html=read(lab+"index.html").toString("utf8");
 const rows=JSON.parse(html.match(/const codexCandidateRows=(\[[^\r\n]+\]);/)[1]);
 const manifest=JSON.parse(read(master+"manifest.json").toString("utf8").replace(/^\uFEFF/,""));
 const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
-assert.equal(rows.length,6);
-for(const key of ["id","owner","file","sha256"])assert.equal(new Set(rows.map(r=>r[key])).size,6,key+" must be unique");
+assert.equal(rows.length,14);
+for(const key of ["id","owner","file","sha256"])assert.equal(new Set(rows.map(r=>r[key])).size,14,key+" must be unique");
 const paeth=(a,b,c)=>{const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);return pa<=pb&&pa<=pc?a:pb<=pc?b:c;};
 function decodeAlpha(bytes,threshold){
  assert.ok(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
@@ -53,4 +53,4 @@ for(const row of rows){
  assert.ok(Number.isFinite(k)&&k>0);
  assert.ok((r-l)*k<=row.maxW+1e-6&&(b-t)*k<=row.maxH+1e-6);
 }
-console.log("PASS: six individual Codex PNGs, exact master SHA-256, native zlib RGBA decode, alpha bounds and uniform scale");
+console.log("PASS: fourteen individual Codex PNGs, exact master SHA-256, native zlib RGBA decode, alpha bounds and uniform scale");

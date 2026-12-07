@@ -135,7 +135,7 @@ try {
     await page.waitForFunction(() => codexCandidateState.state !== "PENDING", null, { timeout: 60_000 });
     const candidateStatus = await page.evaluate(() => ({state:codexCandidateState.state,loaded:codexCandidateState.loaded,errors:codexCandidateState.errors,geometry:codexCandidateRows.map(row=>({owner:row.owner,...codexCandidateGeometry(row)}))}));
     assert.equal(candidateStatus.state,"READY");
-    assert.deepEqual(candidateStatus.loaded,["banana","benchN","benchS","compost","feeder","nursery"]);
+    assert.deepEqual(candidateStatus.loaded,["banana","benchN","benchS","compost","coop","feeder","home-pot","nursery","shed-woodpile","table","tree1","tree2","tree3","tree4"]);
     assert.deepEqual(candidateStatus.errors,[]);
     for(const g of candidateStatus.geometry){const limit=await page.evaluate(owner=>codexCandidateRows.find(row=>row.owner===owner),g.owner);assert.ok(g.visibleWidth<=limit.maxW+.000001);assert.ok(g.visibleHeight<=limit.maxH+.000001);}
     assert.equal(await page.locator("#psl-map").count(),0);
