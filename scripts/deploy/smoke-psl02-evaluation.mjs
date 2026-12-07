@@ -531,7 +531,12 @@ try {
   for (const [day, stage] of [[2, 1], [3, 2], [4, 3]]) {
     phase = `desktop crop growth to stage ${stage}, day ${day}`;
     await clickTile(desktop, 9, 8); // water current growth stage
-    await desktop.waitForFunction(() => s.plots["9,8"]?.wet === true);
+    try{
+      await desktop.waitForFunction(() => s.plots["9,8"]?.wet === true,null,{timeout:12_000,polling:100});
+    }catch(error){
+      const state=await desktop.evaluate(()=>({x:s.x,y:s.y,day:s.day,plot:s.plots["9,8"],pending,queueLength:queue.length,notice:$("interaction").textContent}));
+      throw Error("Watering reachable plot failed: "+JSON.stringify(state)+"; "+error.message);
+    }
     await restAtHome(desktop); // navigate to the home approach and use the action control
     await waitForCrop(desktop, stage, day);
   }

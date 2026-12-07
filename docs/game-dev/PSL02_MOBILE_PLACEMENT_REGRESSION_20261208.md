@@ -11,4 +11,6 @@ Scope: isolated HD Tester only. Reported on iPhone on preview `38da44c`. Legacy,
 
 A desktop render also exposed a wheelbarrow drawn across the channel, tree roots on the border, an isolated fence segment and a bench crossing the banana silhouette. Move the wheelbarrow east onto firm ground, pull the shade tree back from the bed, move the bench toward the porch, keep the crate near the shed and exclude the standalone fence from the playable view. Keep its master available for future connected fencing.
 
+Tap-to-walk now checks each continuous edge while finding the route. It can go around an asset footprint instead of rejecting the first path selected by the tile grid. Door and plot interactions take priority over decorative canopy overlap.
+
 This is a first placement pass, not visual acceptance of every candidate. Next inspect tree and building silhouettes against walkways, coherent west/east working zones, and relative scale against A01. The 251-piece scale lab is a separate review tool, not a target count for the playable map.
