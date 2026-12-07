@@ -115,5 +115,5 @@ run("scripts/deploy/smoke-psl02-evaluation.mjs",[evidence],{...process.env,YZ_PS
 const browserReport=JSON.parse(readFileSync(join(evidence,"psl02-evaluation.json"),"utf8"));
 assert.equal(browserReport.status,"PASS");assert.equal(browserReport.externalRequests,0);assert.equal(browserReport.consoleErrors,0);
 for(const device of ["desktop","mobile","landscape"])assert.equal(browserReport[device]?.status,"PASS");
-writeFileSync(join(output,"lab/psl02/build-evidence.json"),JSON.stringify({sourceSha:sha,status:"PASS",scope:"anonymous static candidate only; visual approval pending",game:browserReport.game,desktop:browserReport.desktop,mobile:browserReport.mobile,landscape:browserReport.landscape,externalRequests:0,consoleErrors:0,sourceBytes,runtimeBytes},null,2)+"\n");
+writeFileSync(join(output,"lab/psl02/build-evidence.json"),JSON.stringify({sourceSha:sha,status:"PASS",scope:"anonymous static candidate only; visual approval pending",game:browserReport.game,desktop:browserReport.desktop,mobile:browserReport.mobile,landscape:browserReport.landscape,irrigation:browserReport.irrigation,assetScaleLab:browserReport.assetScaleLab,externalRequests:0,consoleErrors:0,sourceBytes,runtimeBytes},null,2)+"\n");
 console.log("PSL02_OPTIMIZED_TESTER=PASS; source="+sha);
