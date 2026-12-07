@@ -698,6 +698,18 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  g.fillStyle=gradient(g,0,0,MW,MH,[[0,"#a3b979"],[.48,"#91aa69"],[1,"#78965e"]]);g.fillRect(0,0,MW,MH);
  let rng=12345;function random(){rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296}
  for(let i=0;i<135;i++){const x=random()*MW,y=random()*MH,r=18+random()*65;const a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,i%2?"#d4df8b38":"#537b4035");a.addColorStop(1,"#7d9d6000");g.fillStyle=a;g.fillRect(x-r,y-r,2*r,2*r)}
+ const terrainZones=[
+  [76,90,100,54,"#d7bd764d"],[210,86,78,42,"#d9b36958"],
+  [89,254,159,112,"#b0bb6555"],[238,270,78,147,"#516a383e"],
+  [357,260,102,144,"#466b414a"],[564,188,110,115,"#547e4952"],
+  [707,143,138,92,"#c3b16e4f"],[806,328,163,102,"#667d3c61"]
+ ];
+ for(const [x,y,rx,ry,color] of terrainZones){
+  g.save();g.translate(x,y);g.scale(rx,ry);
+  const wash=g.createRadialGradient(0,0,.2,0,0,1);
+  wash.addColorStop(0,color);wash.addColorStop(.53,color);wash.addColorStop(1,color.slice(0,7)+"00");
+  g.fillStyle=wash;g.fillRect(-1,-1,2,2);g.restore();
+ }
  for(let i=0;i<9000;i++){const x=random()*MW,y=random()*MH,h=.8+random()*1.8;stroke(g,x,y,x+(random()-.5)*1.8,y-h,.45,["#658c4b60","#b6c98285","#e1d9a03b"][i%3])}
  let proceduralImages=new Map(),proceduralPatterns=new Map(),proceduralUsed=new Set();
  function artImage(name){const im=proceduralImages.get(name);if(im)proceduralUsed.add(name);return im}
@@ -712,44 +724,41 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   const u=1-t;
   return u**3*points[0][i]+3*u*u*t*points[1][i]+3*u*t*t*points[2][i]+t**3*points[3][i];
  });
- const roadSamples=core.D.roads.map(r=>Array.from({length:241},(_,i)=>roadCenterline(r.c,i/240)));
- const stoneTones=["#bead8a","#ccb995","#b6a382","#c3b08d"];
- const curbBands=core.D.roads.map((r,roadIndex)=>{
-  const paths=stoneTones.map(()=>new Path2D());
-  const points=roadSamples[roadIndex];
-  const edges=(i,sign)=> {
+ // Use circular world-space cross sections on every road heading.
+ const roadPoints=core.D.roads.map(r=>r.c.map(([x,y])=>[x*MW,y*MH]));
+ const roadWidths=[39,39,26,26];
+ const roadSamples=roadPoints.map(points=>Array.from({length:241},(_,i)=>roadCenterline(points,i/240)));
+ const junction=roadPoints[2].at(-1);
+ function worldCurve(points,width,material,cap="round"){
+  ctx.beginPath();ctx.moveTo(...points[0]);ctx.bezierCurveTo(...points[1],...points[2],...points[3]);
+  ctx.lineWidth=width;ctx.lineCap=cap;ctx.strokeStyle=material;ctx.stroke();
+ }
+ const stoneTones=["#b7a78a","#c2b090","#aa9a80","#c6b599"];
+ const curbBands=roadPoints.map((_,roadIndex)=>{
+  const paths=stoneTones.map(()=>new Path2D()),points=roadSamples[roadIndex],half=roadWidths[roadIndex]/2;
+  const offset=(i,side,radius)=>{
    const [x,y]=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)];
    const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
-   return [x,y,sign*-dy/len,sign*dx/len];
+   return [x-side*dy/len*radius,y+side*dx/len*radius];
   };
-  for(const sign of [-1,1]){
+  for(const side of [-1,1]){
    let start=0,distance=0,tone=0;
    for(let i=1;i<points.length;i++){
-    const a=points[i-1],b=points[i];
-    distance+=Math.hypot((b[0]-a[0])*MW,(b[1]-a[1])*MH);
+    distance+=Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]);
     if(distance<7+(tone%4)*.8)continue;
-    const e=edges(start,sign),f=edges(i,sign);
-    const xy=([x,y,nx,ny],radius)=>[(x+nx*radius)*MW,(y+ny*radius)*MH];
-    start=i;distance=0;
-    const mid=xy([(e[0]+f[0])/2,(e[1]+f[1])/2,(e[2]+f[2])/2,(e[3]+f[3])/2],r.w/2);
-    const throughJunction=core.D.roads.some((other,j)=>j!==roadIndex&&roadSamples[j].some(([x,y])=>
-     Math.hypot(mid[0]/MW-x,mid[1]/MH-y)<other.w/2+.002
-    ));
-    if(throughJunction)continue;
-    const inset=(a,b)=>a.map((v,i)=>v+(b[i]-v)*.05);
-    const inner=r.w/2-.0015,outer=r.w/2+.0068;
-    const eIn=xy(e,inner),fIn=xy(f,inner),eOut=xy(e,outer),fOut=xy(f,outer);
+    const first=start;start=i;distance=0;
+    const mid=offset(Math.floor((first+i)/2),side,half);
+    if(Math.hypot(mid[0]-junction[0],mid[1]-junction[1])<29)continue;
     const band=paths[tone++%paths.length];
-    band.moveTo(...inset(eIn,fIn));
-    band.lineTo(...inset(fIn,eIn));
-    band.lineTo(...inset(fOut,eOut));
-    band.lineTo(...inset(eOut,fOut));
+    band.moveTo(...offset(first,side,half));
+    band.lineTo(...offset(i,side,half));
+    band.lineTo(...offset(i,side,half+3));
+    band.lineTo(...offset(first,side,half+3));
     band.closePath();
    }
   }
   return paths;
  });
- // Each mask is a single scene surface, not an entity or a repeated sprite.
  const lushZones=new Path2D();
  lushZones.moveTo(8,54);lushZones.bezierCurveTo(30,30,62,34,76,62);lushZones.bezierCurveTo(65,82,32,86,8,76);lushZones.closePath();
  lushZones.moveTo(540,32);lushZones.bezierCurveTo(600,8,704,4,730,42);lushZones.bezierCurveTo(728,74,620,102,565,88);lushZones.closePath();
@@ -759,15 +768,21 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
    ctx.save();ctx.globalAlpha=.42;ctx.fillStyle=artMaterial("lush","#78965e");ctx.fill(lushZones);ctx.restore();
   }
  }
- function paintRoadSurfaces(roads){
-  for(const r of roads)curve(r.c,r.w+.026,"#6d83465c");
-  for(const r of roads)curve(r.c,r.w+.017,artMaterial("shoulder","#877c5e",true));
-  for(const r of roads)curve(r.c,r.w,"#615e56");
-  for(const [i,r] of roads.entries())curve(r.c,r.w*.94,artMaterial(i<2?"road":"village-road",artMaterial("road","#777467",true),true));
+ function paintRoadSurfaces(){
+  ctx.save();
+  const road=artMaterial("road","#665e50"), paving=artMaterial("village-road","#b9a588");
+  for(const [i,points] of roadPoints.entries())worldCurve(points,roadWidths[i]+12,"#77734864");
+  for(const [i,points] of roadPoints.entries())worldCurve(points,roadWidths[i]+6,"#ab9c79");
+  for(const i of [2,3,0,1])worldCurve(roadPoints[i],roadWidths[i],i<2?road:paving);
   for(const bands of curbBands)for(const [i,band] of bands.entries()){
-   ctx.fillStyle=stoneTones[i];
-   ctx.fill(band);
+   ctx.fillStyle=stoneTones[i];ctx.fill(band);
   }
+  const y=junction[1],bridgeX=core.D.deck[0][0]*MW;
+  for(let x=9;x<MW-9;x+=34){
+   if(Math.abs(x-junction[0])<34||(x>=bridgeX-8&&x<=core.D.deck[3][0]*MW+8))continue;
+   stroke(ctx,x,y,x+15,y,1.05,"#e5d8ac94");
+  }
+  ctx.restore();
  }
 
  // Door landings are flat surface treatments under existing objects and interactions.
@@ -779,41 +794,50 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  });
  function paintConnectedFootpath(){
   ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();
-  core.footpath.forEach(([x,y],i)=>{const a=(x+.5)*TILE,b=(y+.5)*TILE;i?ctx.lineTo(a,b):ctx.moveTo(a,b)});
-  ctx.lineWidth=10;ctx.strokeStyle="#897b5266";ctx.stroke();
-  ctx.lineWidth=8;ctx.strokeStyle="#a69670";ctx.stroke();
-  ctx.lineWidth=5.5;ctx.strokeStyle=artMaterial("footpath",artMaterial("bank","#c5b58d"));ctx.stroke();
+  const points=core.footpath.map(([x,y])=>[(x+.5)*TILE,(y+.5)*TILE]);
+  ctx.moveTo(...points[0]);
+  for(let i=1;i<points.length-1;i++){
+   const [x,y]=points[i],next=points[i+1];
+   ctx.arcTo(x,y,...next,8);
+  }
+  ctx.lineTo(...points.at(-1));
+  ctx.lineWidth=20;ctx.strokeStyle="#a18b5670";ctx.stroke();
+  ctx.lineWidth=16;ctx.strokeStyle="#ba9b65";ctx.stroke();
+  ctx.lineWidth=13;ctx.strokeStyle=artMaterial("yard","#c5aa75");ctx.stroke();
   ctx.restore();
  }
  function paintDoorLandings(){
   if($("blueprint-only").checked)return;
   for(const {x,w,centerX,groundY,endY} of yardLandings){
-   const ellipse=(cx,cy,rx,ry,stops)=>{
-    ctx.save();
-    ctx.translate(cx,cy);
-    ctx.scale(rx,ry);
-    const fill=ctx.createRadialGradient(0,0,0,0,0,1);
-    for(const [offset,color] of stops)fill.addColorStop(offset,color);
-    ctx.fillStyle=fill;
-    ctx.fillRect(-1,-1,2,2);
-    ctx.restore();
-   };
-   ellipse((x+w/2)*TILE,groundY,w*TILE/2+8,9,[[0,"#46553377"],[1,"#46553300"]]);
-   ellipse(centerX,(groundY+endY)/2,16,(endY-groundY)/2+7,[[0,"#ad8b49c7"],[.58,"#a68a4c6e"],[1,"#a68a4c00"]]);
-   const apron=new Path2D();
-   apron.roundRect(centerX-12,groundY-.5,24,6.5,[1,1,2,2]);
-   apron.roundRect(centerX-8.25,groundY+9,17,4.75,[2.5,1.5,2.5,1.5]);
-   apron.roundRect(centerX-5.5,groundY+16,10.75,3.75,[1.5,1.5,2,2]);
    ctx.save();
-   ctx.fillStyle=artMaterial("yard",artMaterial("bank","#a69660"));
-   ctx.fill(apron);
-   ctx.fillStyle="#c4b38b6e";
-   ctx.fill(apron);
-   ctx.strokeStyle="#5c54385c";
-   ctx.lineWidth=.72;
-   ctx.stroke(apron);
+   ctx.globalAlpha=.45;
+   oval(ctx,(x+w/2)*TILE,groundY+1,w*TILE/2+7,8,"#3f4b2c");
+   oval(ctx,centerX,(groundY+endY)/2,17,(endY-groundY)/2+8,"#ad925e");
+   ctx.globalAlpha=1;
+   const length=endY-groundY;
+   rounded(ctx,centerX-10,groundY,20,length,6,artMaterial("yard","#bd9e67"));
+   stroke(ctx,centerX-11,groundY+3,centerX+11,groundY+3,3,"#9e7c55");
    ctx.restore();
   }
+ }
+ function paintRiverDetails(){
+  ctx.save();
+  ctx.lineCap="round";
+  for(let i=1;i<45;i++){
+   const t=i/45,[x,y]=roadCenterline(core.D.water,t);
+   const ox=x*MW,oy=y*MH,side=i%2?1:-1;
+   const phase=i*2.399+ambientTime*.95;
+   const glint=(Math.sin(phase)+1)/2;
+   stroke(ctx,ox+side*(22+9*Math.sin(i)),oy,ox+side*(34+9*Math.sin(i)),oy-1,1,`rgba(159,210,185,${.08+glint*.28})`);
+   if(i%3!==0)continue;
+   const bankX=ox+side*(58+4*Math.sin(i*1.7));
+   oval(ctx,bankX,oy,9+(i%4),3.4,"#5d6f3e91");
+   for(let n=0;n<5;n++){
+    const x=bankX+(n-2)*2.4,top=oy-4-(i+n)%5;
+    stroke(ctx,x,oy,x+(n-2)*1.2,top,.8,n%2?"#8b9d54":"#526a37");
+   }
+  }
+  ctx.restore();
  }
 
  function paintPlot(x,y,p){
@@ -859,13 +883,13 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   }
   const plants=[];
   // Clusters near existing farm edges/buildings, then sparse patches elsewhere.
-  const focus=[[1.8,5],[5.9,4.6],[9.2,4.35],[12.85,4.9],[1.4,7.5],[1.4,10.4],[10.7,9.6],[11.9,14.2],[16,5],[30,9],[39,6],[43,18],[37,18]];
-  for(let i=0;i<1800&&plants.length<145;i++){
-   const [a,b]=focus[i%focus.length],local=i%5!==0;
+  const focus=[[1.8,5],[5.9,4.6],[12.85,4.9],[1.4,7.5],[1.4,10.4],[10.7,9.6],[11.9,14.2],[16,5],[16.5,14.6],[28.8,11.3],[30,9],[39,6],[43,18],[37,18]];
+  for(let i=0;i<1800&&plants.length<178;i++){
+   const [a,b]=focus[i%focus.length],local=i%7!==0;
    const x=(local?a+(rnd()-.5)*5:1.5+rnd()*(W-3))*tile;
    const y=(local?b+(rnd()-.5)*3:1.5+rnd()*(H-3))*tile;
    if(!safe(x,y)||reviewScenery.some(([,a,b])=>Math.hypot(x-a*tile,y-b*tile)<10)||plants.some(p=>Math.hypot(x-p.x,y-p.y)<9))continue;
-   plants.push({x,y,kind:rnd()<(local?.33:.19)?"flower":rnd()<(local?.34:.17)?"fern":"grass",size:(local?.9:.7)+rnd()*.68,phase:rnd()*Math.PI*2});
+   plants.push({x,y,kind:rnd()<(local?.33:.19)?"flower":rnd()<(local?.34:.17)?"fern":"grass",size:(local?1.04:.68)+rnd()*(local?1.13:.62),phase:rnd()*Math.PI*2});
   }
   const butterflies=plants.filter(p=>p.kind==="flower").slice(0,12).map((p,i)=>({x:p.x,y:p.y,phase:p.phase,tone:i%2?"#e9c76b":"#f4e6b9"}));
   return {plants,butterflies,safe};
@@ -881,7 +905,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
    if(!visibleAmbient(p.x,p.y))continue;
    const x=p.x,y=p.y,k=p.size,w=breeze(ambientTime,p.phase)*k;
    oval(ctx,x,y,3.6*k,1.15*k,"#4a633330");
-   const h=(p.kind==="fern"?5.5:3.8)*k;
+   const h=(p.kind==="fern"?6.7:4.1)*k;
    for(let n=-2;n<=2;n++){const tip=x+n*1.45*k+w,top=y-h+Math.abs(n)*.5*k;ctx.beginPath();ctx.moveTo(x+n*.35*k,y);ctx.quadraticCurveTo(x+n*.7*k,top+1.8*k,tip,top);ctx.lineTo(tip-.7*k,top+1.2*k);ctx.quadraticCurveTo(x+n*.45*k,top+2*k,x+n*.35*k,y);ctx.fillStyle=["#587b38","#779747","#99b35b","#648940","#adc16e"][n+2];ctx.fill()}
    if(p.kind==="flower"){stroke(ctx,x,y,x+w,y-5*k,.45*k,"#527a39");for(let j=0;j<5;j++){const a=j*Math.PI*2/5;oval(ctx,x+w+Math.cos(a)*1.1*k,y-5*k+Math.sin(a)*.8*k,.65*k,.5*k,p.phase>3?"#e9b8b0":"#f6e5b0")}oval(ctx,x+w,y-5*k,.5*k,.45*k,"#d2a451")}
   }
@@ -1019,19 +1043,19 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  if(!gameMenu.open&&now-lastStep>=interval&&(manual||queue.length)){const d=manual||queue.shift(),old=s;s=core.move(s,d);moved=old.x!==s.x||old.y!==s.y;if(!moved&&!manual)cancel();lastStep=now}
  const active=moved||pos.x!==s.x||pos.y!==s.y;clip=active?(run?"running":"walking"):"idle_9";const key=clip+s.dir;if(key!==previous){phase=0;previous=key}else phase+=dt/1000;const k=Math.min(1,dt/(interval*.45));pos.x+=(s.x-pos.x)*k;pos.y+=(s.y-pos.y)*k;if(Math.abs(s.x-pos.x)<.01)pos.x=s.x;if(Math.abs(s.y-pos.y)<.01)pos.y=s.y;
  if(!manual&&stickId===null&&!queue.length&&pending&&pos.x===s.x&&pos.y===s.y){const p=pending;pending=null;act(p.x,p.y,p.kind)}if(!queue.length&&!active)autoRun=false;
- follow();ctx.setTransform(4,0,0,4,-camera.x*4,-camera.y*4);ctx.imageSmoothingEnabled=true;ctx.drawImage(ground,0,0,MW,MH);if(proceduralImages.size){ctx.save();ctx.globalAlpha=.52;ctx.fillStyle=artMaterial("grass","#91aa69");ctx.fillRect(0,0,MW,MH);ctx.restore()}paintCodexGroundZones();const D=core.D;
+ follow();ctx.setTransform(4,0,0,4,-camera.x*4,-camera.y*4);ctx.imageSmoothingEnabled=true;ctx.drawImage(ground,0,0,MW,MH);if(proceduralImages.size){ctx.save();ctx.globalAlpha=.24;ctx.fillStyle=artMaterial("grass","#91aa69");ctx.fillRect(0,0,MW,MH);ctx.restore()}paintCodexGroundZones();const D=core.D;
  curve(D.water,.14,"#719052",[],true);
  curve(D.water,.13,artMaterial("bank","#a0ac77",true),[],true);
  curve(D.water,.111,"#336b68",[],true);
  curve(D.water,.101,artMaterial("water","#508b96",true),[],true);
- paintRoadSurfaces(D.roads);
- for(const road of D.roads.slice(0,2))curve(road.c,.0025,"#e1d8b198",[.018,.012]);
+ paintRiverDetails();
+ paintConnectedFootpath();
+ paintDoorLandings();
+ paintRoadSurfaces();
  curve(D.deck,.095,"#665d49");
  curve(D.deck,.086,"#a49774");
  curve(D.deck,.077,artMaterial("bridge","#c7b38a",true));
 
- paintConnectedFootpath();
- paintDoorLandings();
  for(const [a,b,w,h] of D.farms)for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++)paintPlot(x,y,s.plots[x+","+y]);
  livingPlants();
  const [x,y]=center();const ordered=[...D.objects.map((o,i)=>({depth:(o[3]+o[5])*TILE,order:i,draw:()=>drawObject(o)})),...reviewScenery.map(([id,px,py],i) => ({
