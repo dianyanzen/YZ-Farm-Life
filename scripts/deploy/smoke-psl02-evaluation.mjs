@@ -110,11 +110,16 @@ try {
     executablePath = await portable.executablePath();
     portableArgs = portable.args;
   }
-  browser = await chromium.launch({
+  const launchBrowser = () => chromium.launch({
     headless: true,
     ...(executablePath ? { executablePath } : {}),
     args: [...portableArgs, "--disable-extensions"],
   });
+  // Portable Chromium runs in one process: don't reuse it after closing a device context.
+  const openDeviceBrowser = async () => {
+    if (browser) await browser.close();
+    browser = await launchBrowser();
+  };
 
   const errors = [];
   const offOrigin = [];
@@ -186,6 +191,7 @@ try {
     return page;
   }
 
+  await openDeviceBrowser();
   const desktop = await newPage({ viewport: { width: parameters.uiUx.desktopViewport[0], height: parameters.uiUx.desktopViewport[1] } });
   const soilCheck = await desktop.evaluate(() => {
     const rows = [undefined, { stage: -1 }, { stage: -1, wet: true }];
@@ -283,7 +289,7 @@ try {
   await desktop.waitForFunction(() => s.harvest === 1 && s.plots["9,8"]?.stage === 1);
   assert.deepEqual(await desktop.evaluate(()=>s.canonicalPlots.map(p=>[p.x,p.y,p.stage,p.harvests])),[[10,8,1,1]]);
   report.desktop = { status: "PASS", loop: "hoe → plant → water → rest ×3 → ripe → harvest", harvest: 1 };
-  await desktop.close();
+  await openDeviceBrowser();
 
   const mobile = await newPage({
     viewport: { width: parameters.uiUx.mobileViewport[0], height: parameters.uiUx.mobileViewport[1] },
@@ -315,12 +321,11 @@ try {
   await mobile.locator("#resume-game").tap();
   assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),false);
   report.npcActors = await mobile.locator("[data-npc], .npc-actor, .npc-sprite").count();
-  await mobile.close();
+  await openDeviceBrowser();
   const landscape=await newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
   assert.equal(await landscape.evaluate(()=>{const w=document.getElementById("world").getBoundingClientRect(),c=document.getElementById("mobile-controls").getBoundingClientRect();return document.documentElement.scrollWidth<=innerWidth&&w.height>=120&&c.top>=w.bottom-1&&c.bottom<=innerHeight+1}),true,"landscape keeps controls outside the playfield");
   await landscape.screenshot({path:resolve(evidenceDir,"mobile-844x390.png"),fullPage:true});
   report.landscape={status:"PASS",viewport:"844x390"};
-  await landscape.close();
   assert.equal(report.npcActors, 0);
   assert.deepEqual(errors, []);
   assert.deepEqual(offOrigin, []);
