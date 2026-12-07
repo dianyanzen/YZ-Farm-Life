@@ -400,7 +400,7 @@ try {
         allOutsideBed:[riverIntake,bankRiser,...buriedSupply,...valveSupply,...irrigationBranches.flat()].every(p=>!within(p))};
     }finally{ctx.restore()}
   });
-  assert.deepEqual(irrigationNetwork,{assets:["closed","elbow","open","ribbon","stand","tank"],
+  assert.deepEqual(irrigationNetwork,{assets:["closed","elbow","open","ribbon","ripple","stand","tank"],
     sourceInRiver:true,riserOnBank:true,fixtureStatesAligned:true,chainContinuous:true,allOutsideBed:true});
   report.irrigationNetwork=irrigationNetwork;
   phase="garden west lane, irrigation margin and coop utility placement";

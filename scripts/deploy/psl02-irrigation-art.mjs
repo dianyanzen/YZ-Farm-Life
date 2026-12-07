@@ -10,6 +10,7 @@ export async function packageIrrigationArt(output,catalog,masterRoot){
     ["closed","WAT-14-CLOSED","candidate"],
     ["open","WAT-14-OPEN","candidate"],
     ["ribbon","WAT-11","candidate"],
+    ["ripple","WAT-08","candidate"],
     ["elbow","WAT-18","source"],
     ["tank","water-tank-01","direct","2eee590f89b57f3c2b9242382daa9ad6ea36284117587f2a61e8d560ab709335"],
     ["stand","tank-stand-01","direct","89a9d847a45feca5ef40f09a1f4c70ab9447e3705c15a8fad27a87d951044ff5"],
