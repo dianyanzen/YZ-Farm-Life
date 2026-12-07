@@ -13,6 +13,7 @@ const entry = "/lab/psl02/";
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".json": "application/json",
 };
 const args = process.argv.slice(2);
@@ -448,6 +449,19 @@ try {
   assert.equal(await landscape.locator("#wasd-pad button:visible").count(),4);
   await landscape.screenshot({path:resolve(evidenceDir,"mobile-844x390.png"),fullPage:true});
   report.landscape={status:"PASS",viewport:"844x390"};
+  await openDeviceBrowser();
+  const scaleLab = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  scaleLab.on("pageerror",error=>errors.push(String(error.message)));
+  scaleLab.on("request",request=>{if(new URL(request.url()).origin!==origin)offOrigin.push(request.url());});
+  const labResponse = await scaleLab.goto(origin+"/lab/psl02-asset-scale.html");
+  assert.equal(labResponse.status(),200);
+  await scaleLab.waitForFunction(() => document.querySelector("#asset")?.options.length===251,null,{timeout:30_000,polling:100});
+  await scaleLab.locator("#query").fill("PSL02-WO-403");
+  await scaleLab.waitForFunction(() => document.querySelector("#metrics")?.textContent.includes("PSL02-WO-403"),null,{timeout:20_000,polling:100});
+  assert.equal(await scaleLab.locator("#asset option").count(),1);
+  assert.equal(await scaleLab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await scaleLab.screenshot({path:resolve(evidenceDir,"mobile-asset-scale-lab.png"),fullPage:true});
+  report.assetScaleLab={status:"PASS",assets:251,check:"filter, compare with A01, no overflow"};
   assert.equal(report.npcActors, 0);
   assert.deepEqual(errors, []);
   assert.deepEqual(offOrigin, []);
