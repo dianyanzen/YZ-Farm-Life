@@ -99,6 +99,8 @@ export const LEGACY_SECTIONS = {
 };
 export const PSL02_MASTER_CANDIDATE_CATEGORIES = Object.freeze({
   "banana-01.png": "plants",
+  "grass-surface-20261207.png": "world",
+  "nursery-20261207.png": "props",
   "tree-01.png": "plants",
   "tree-02.png": "plants",
   "tree-03.png": "plants",
@@ -135,6 +137,10 @@ export function categorizeMedia(path){
   const category=PSL02_MASTER_CANDIDATE_CATEGORIES[p.at(-1)];
   if(!category)throw new Error("Unclassified PSL-02 master candidate: "+path);
   return {category,section:"masters/psl02/candidates/"+category};
+ }
+ if(path.startsWith("game-assets/candidates/environments/psl02/production-masters/")){
+  const kind=p[5]==="derived"?"derived":"masters";
+  return {category:"world",section:"candidates/environments/psl02/production-masters/"+kind};
  }
  if(path.startsWith("game-assets/masters/"))return {category:p[2]==="plants"?"plants":PUBLIC_SECTIONS[p[2]],section:"masters/"+p.slice(2,Math.min(p.length-1,6)).join("/")};
  if(path.startsWith("game-assets/candidates/characters/"))return {category:"characters",section:"candidates/"+p[3]};
