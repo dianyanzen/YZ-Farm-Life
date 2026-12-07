@@ -28,10 +28,13 @@ h1{font-family:Georgia,serif;font-size:clamp(22px,4vw,34px);color:#ffe5a5}
 #psl-hud{bottom:auto;height:auto}
 #mobile-controls button{box-sizing:border-box;margin:0;min-width:44px;min-height:44px;color:#fff0ca;background:#513822;border:1px solid #bc965f;border-radius:10px;font:600 14px system-ui;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #mobile-controls button[aria-pressed="true"]{background:#e9c780;color:#302414;border-color:#ffe3a3;box-shadow:inset 0 0 0 2px #7a532d}
-#mobile-controls button:focus-visible,#stick:focus-visible{outline:3px solid #ffe5a5;outline-offset:2px}
-#stick{position:relative;box-sizing:border-box;flex:none;width:104px;height:104px;border:2px solid #f6e7c6aa;border-radius:50%;background:#241c1485;box-shadow:0 2px 7px #0004;touch-action:none;user-select:none;-webkit-user-select:none}
-#stick::before{content:"";position:absolute;inset:13px;border:1px solid #f6e7c655;border-radius:50%}
-#stick-knob{pointer-events:none;position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);border-radius:50%;background:#f4e4bbdb;border:1px solid #fff2d3;box-shadow:0 2px 5px #0005}
+#mobile-controls button:focus-visible{outline:3px solid #ffe5a5;outline-offset:2px}
+#wasd-pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px;flex:none;touch-action:none;user-select:none}
+#wasd-pad button{width:44px;height:44px;padding:0;touch-action:none}
+#wasd-pad [data-move="back"]{grid-column:2;grid-row:1}
+#wasd-pad [data-move="left"]{grid-column:1;grid-row:2}
+#wasd-pad [data-move="front"]{grid-column:2;grid-row:2}
+#wasd-pad [data-move="right"]{grid-column:3;grid-row:2}
 #action-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
 #actions{display:flex;align-items:center;gap:8px}
 #mobile-controls #action-button{width:64px;height:64px;border-radius:50%;background:#34281de8;border:2px solid #e8d4a5}
@@ -57,9 +60,8 @@ h1{font-family:Georgia,serif;font-size:clamp(22px,4vw,34px);color:#ffe5a5}
  main{max-width:none}
  #world{height:clamp(160px,calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),680px)}
  #mobile-controls{display:block;position:absolute;left:8px;right:8px;bottom:8px;padding:0;background:none;pointer-events:none}
- #action-row{pointer-events:none}#stick,#actions button,#hotbar button{pointer-events:auto}
+ #action-row{pointer-events:none}#wasd-pad,#actions button,#hotbar button{pointer-events:auto}
  #hotbar{position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:4px;background:#49331de8;border:1px solid #bc965f;border-radius:10px;pointer-events:none}
- #stick{width:96px;height:96px}
  #mobile-controls #action-button{width:60px;height:60px}
  #actions{gap:6px}
  #hotbar button{padding:5px 8px}
@@ -67,7 +69,6 @@ h1{font-family:Georgia,serif;font-size:clamp(22px,4vw,34px);color:#ffe5a5}
 }
 @media (orientation:landscape) and (max-width:540px){
  #mobile-controls{left:4px;right:4px;bottom:4px}
- #stick{width:80px;height:80px}#stick-knob{width:34px;height:34px}
  #mobile-controls #action-button{width:52px;height:52px}
  #mobile-controls #run-button{width:44px;height:44px}
  #hotbar{gap:3px;padding:3px;bottom:0}#hotbar button{padding:4px;font-size:12px}
@@ -100,7 +101,6 @@ main.hud-ready:fullscreen{width:100%;height:100%}
  .hud-ready #mobile-controls{padding:6px 10px;gap:6px}
 }
 @media (orientation:portrait) and (max-height:560px){
- .hud-ready #stick{width:88px;height:88px}
  .hud-ready #mobile-controls{gap:4px;padding:4px 8px}
 }
 @media (orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (max-width:600px){
@@ -126,8 +126,6 @@ main.hud-ready:fullscreen{width:100%;height:100%}
  .hud-ready #mobile-controls{flex-direction:row;justify-content:space-between;align-items:center;padding:3px 6px}
  .hud-ready #hotbar{flex:1;gap:4px}
  .hud-ready #action-row{flex:0 0 auto;gap:4px}
- .hud-ready #stick{width:62px;height:62px}
- .hud-ready #stick-knob{width:27px;height:27px}
  .hud-ready #action-button,.hud-ready #run-button{width:44px;height:44px}
 }
 #boot-splash{position:fixed;inset:0;z-index:200;display:grid;place-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#294635,#14271e 70%);color:#f2d79a}
@@ -144,11 +142,16 @@ main.hud-ready:fullscreen{width:100%;height:100%}
     <button type="button" id="game-menu-button" aria-label="Menu permainan" aria-haspopup="dialog">Menu</button>
   </div>
   <div id="action-row">
-    <div id="stick" role="group" aria-label="Joystick gerakan. Geser untuk berjalan; keyboard juga tersedia."><span id="stick-knob"></span></div>
+    <div id="wasd-pad" role="group" aria-label="Tombol gerak WASD">
+      <button type="button" data-move="back" aria-label="W: atas" aria-pressed="false">W</button>
+      <button type="button" data-move="left" aria-label="A: kiri" aria-pressed="false">A</button>
+      <button type="button" data-move="front" aria-label="S: bawah" aria-pressed="false">S</button>
+      <button type="button" data-move="right" aria-label="D: kanan" aria-pressed="false">D</button>
+    </div>
     <div id="actions"><button type="button" id="run-button" aria-pressed="false" aria-label="Mode lari">Lari</button><button type="button" id="action-button" aria-label="Gunakan alat atau interaksi">Aksi</button></div>
   </div>
 </div>
-</section><div id="psl-controls"><p id="interaction" role="status">Geser joystick atau ketuk tujuan. Aksi: gunakan alat. Lari: ganti kecepatan.</p><p id="farm-note" class="farm-note">Cangkul, tanam, siram, lalu istirahat. Hujan dan keran menjaga kelembapan; timun dapat dipanen kembali hingga empat kali.</p><label id="psl-tool">Alat <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">Menu permainan</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD / panah, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
+</section><div id="psl-controls"><p id="interaction" role="status">Gunakan WASD atau ketuk tujuan. Aksi: gunakan alat. Lari: ganti kecepatan.</p><p id="farm-note" class="farm-note">Cangkul, tanam, siram, lalu istirahat. Hujan dan keran menjaga kelembapan; timun dapat dipanen kembali hingga empat kali.</p><label id="psl-tool">Alat <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">Menu permainan</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
 /* BEGIN SHARED FARM RULES */
 const sharedFarm=(()=>{const module={exports:{}};
 /** Shared crop rules: canonical coordinates, no navigation, authentication or persistence. */
@@ -469,7 +472,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
 
  // Legacy asset placement coordinates are half-world units; one unit = 2 world pixels.
  const TILE=20,MW=core.W*TILE,MH=core.H*TILE,BODY=58,DIR=core.dirs;
- let camera={x:0,y:0,w:320,h:180},queue=[],pending=null,autoRun=false,gesture=null,lastTap=null,multi=false,ids=new Set(),keysDown=new Map(),stickId=null,stickDir=null,touchRun=false,viewSize="";
+ let camera={x:0,y:0,w:320,h:180},queue=[],pending=null,autoRun=false,gesture=null,lastTap=null,multi=false,ids=new Set(),keysDown=new Map(),padId=null,padDir=null,padButton=null,touchRun=false,viewSize="";
  const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
  const FOOT_OFFSET=8, FOOT_RADIUS=1.5, WATER_EDGE=.111, DECK_EDGE=.077;
  const feet=(x,y)=>[(x+.5)*TILE,(y+.5)*TILE+FOOT_OFFSET];
@@ -580,12 +583,11 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   if(normalLength){const ux=nx/normalLength,uy=ny/normalLength,into=dx*ux+dy*uy;if(into<0&&groundAt(x+dx-into*ux,y+dy-into*uy))return [x+dx-into*ux,y+dy-into*uy]}
   if(dx&&groundAt(x+dx,y))return [x+dx,y];if(dy&&groundAt(x,y+dy))return [x,y+dy];return [x,y];
  }
- let stickMotion=[0,0];
  function updateWalk(dt,manual,run){
   const [startX,startY]=center(),speed=TILE/(run?140:230);
   let x=startX,y=startY;
   if(manual){
-   const [vx,vy]=held?DIR[held]:stickMotion;
+   const [vx,vy]=DIR[manual];
    const dx=vx*dt*speed,dy=vy*dt*speed,steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)));
    for(let i=0;i<steps;i++)[x,y]=slideStep(x,y,dx/steps,dy/steps);
   }else if(!gameMenu.open&&queue.length){
@@ -610,13 +612,13 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
  function status(t){$("interaction").textContent=t}
  function cancel(){queue=[];pending=null;autoRun=false}
- function release(){keysDown.clear();held=null;shift=false;stopStick();clearHudTouches();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
+ function release(){keysDown.clear();held=null;shift=false;stopPad();clearHudTouches();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
  function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
  if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Dalam model uji ini, petak bertanaman dianggap tersiram.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
  const p=s.plots[x+","+y],tool=$("tool").value,a=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
  if(!a){status("Pilih alat sesuai kondisi petak");return}const next=core.action(s,a);status(next===s?"Aksi tidak tersedia":next.message);s=next}
- function target(x,y,run=false,point=null){if(gameMenu.open||held||stickId!==null)return;cancel();if(x<0||x>=core.W||y<0||y>=core.H)return;const kind=context(x,y,point),o=objectAt(x,y,point);
+ function target(x,y,run=false,point=null){if(gameMenu.open||held||padId!==null)return;cancel();if(x<0||x>=core.W||y<0||y>=core.H)return;const kind=context(x,y,point),o=objectAt(x,y,point);
  if(!kind&&point&&segmentClear(center(),point)){
   queue=[point];autoRun=run;status("Menuju tujuan");return;
  }
@@ -657,14 +659,24 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function pointerCancel(e){if(!ids.has(e.pointerId))return;ids.delete(e.pointerId);gesture=null;lastTap=null;cancel();if(!ids.size)multi=false}
  world.addEventListener("pointercancel",pointerCancel);world.addEventListener("lostpointercapture",pointerCancel);world.addEventListener("wheel",e=>e.preventDefault(),{passive:false});world.addEventListener("contextmenu",e=>e.preventDefault());
  // One movement source at a time; the right-hand buttons retain independent pointer IDs.
- function stickVector(dx,dy,r,previous){const magnitude=Math.hypot(dx,dy);if(magnitude<=r*.18)return {dir:null,x:0,y:0};const k=Math.min(1,r/magnitude),ax=Math.abs(dx),ay=Math.abs(dy);let horizontal=ax>=ay;if(previous&&Math.abs(ax-ay)<r*.12&&ax>0&&ay>0)horizontal=previous==="left"||previous==="right";return {dir:horizontal?(dx<0?"left":"right"):(dy<0?"back":"front"),x:dx*k,y:dy*k}}
- function moveStick(e){if(e.pointerId!==stickId)return;e.preventDefault();const r=$("stick").getBoundingClientRect(),v=stickVector(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2,Math.min(r.width,r.height)*.32,stickDir);$("stick-knob").style.transform="translate(calc(-50% + "+v.x+"px),calc(-50% + "+v.y+"px))";stickDir=v.dir;const radius=Math.min(r.width,r.height)*.32;stickMotion=radius?[v.x/radius,v.y/radius]:[0,0]}
- function stopStick(e){if(e&&e.pointerId!==stickId)return;const id=stickId;stickId=null;stickDir=null;stickMotion=[0,0];$("stick-knob").style.transform="translate(-50%,-50%)";if(id!==null&&$("stick").hasPointerCapture(id))$("stick").releasePointerCapture(id)}
- const stick=$("stick");
- stick.addEventListener("pointerdown",e=>{if(e.button!==0||stickId!==null||world.hidden||gameMenu.open)return;e.preventDefault();cancel();lastTap=null;gesture=null;stickId=e.pointerId;stick.setPointerCapture(e.pointerId);moveStick(e)});
- stick.addEventListener("pointermove",moveStick);stick.addEventListener("pointerup",stopStick);stick.addEventListener("pointercancel",stopStick);stick.addEventListener("lostpointercapture",stopStick);
+ function stopPad(e){
+  if(e&&e.pointerId!==padId)return;
+  const id=padId,button=padButton;padId=null;padDir=null;padButton=null;
+  if(!button)return;
+  button.setAttribute("aria-pressed","false");
+  if(id!==null&&button.hasPointerCapture(id))button.releasePointerCapture(id);
+ }
+ for(const button of $("wasd-pad").querySelectorAll("[data-move]")){
+  button.addEventListener("pointerdown",e=>{
+   if(e.button!==0||padId!==null||world.hidden||gameMenu.open)return;
+   e.preventDefault();cancel();lastTap=null;gesture=null;
+   padId=e.pointerId;padDir=button.dataset.move;padButton=button;
+   button.setPointerCapture(e.pointerId);button.setAttribute("aria-pressed","true");
+  });
+  for(const event of ["pointerup","pointercancel","lostpointercapture"])button.addEventListener(event,stopPad);
+ }
  function facingAction(){if(world.hidden||gameMenu.open)return;cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);else status("Hadapkan Yanzen ke objek atau petak.")}
- // Touch activation must work for a second finger while the joystick is captured.
+ // Touch activation must work for a second finger while a movement button is held.
  const hudTouches=new Map();
  function clearHudTouches(){for(const [b,id] of hudTouches){hudTouches.delete(b);if(b.hasPointerCapture(id))b.releasePointerCapture(id)}}
  function bindHudButton(b,activate){let lastTouch=-Infinity;
@@ -689,7 +701,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  $("fullscreen-button").addEventListener("click",toggleFullscreen);
  gameMenu.addEventListener("close",()=>{release();world.focus({preventScroll:true})});
  for(const event of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(event,()=>{release();fullscreenLabel();resize()});
- const keys={ArrowUp:"back",w:"back",ArrowDown:"front",s:"front",ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right"};
+ const keys={w:"back",s:"front",a:"left",d:"right"};
  addEventListener("keydown",e=>{if(gameMenu.open||world.hidden||e.target.matches("input,select,textarea,button")||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift"){shift=true;return}if(k==="Escape"){e.preventDefault();openGameMenu();return}if(k==="e"&&!e.repeat){e.preventDefault();cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);return}const d=keys[k];if(d){e.preventDefault();if(!keysDown.has(k)){cancel();keysDown.set(k,d);held=d}}});
  addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift")shift=false;keysDown.delete(k);held=[...keysDown.values()].at(-1)||null});addEventListener("blur",release);document.addEventListener("visibilitychange",()=>{if(document.hidden)release()});
  function curve(c,w,color,dash=[],continueAtWorldEdge=false){
@@ -1046,11 +1058,11 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function draw(now){
  const dt=last?Math.min(100,now-last):0;last=now;
  if(!document.hidden&&!gameMenu.open&&!lowMotion.matches)ambientTime+=dt/1000;
- const manual=gameMenu.open?null:(held||stickDir),run=shift||autoRun||(!held&&stickDir&&touchRun);
+ const manual=gameMenu.open?null:(held||padDir),run=shift||autoRun||(!held&&padDir&&touchRun);
  const active=updateWalk(dt,manual,run);
  clip=active?(run?"running":"walking"):"idle_9";
  const key=clip+s.dir;if(key!==previous){phase=0;previous=key}else phase+=dt/1000;
- if(!manual&&stickId===null&&!queue.length&&pending){
+ if(!manual&&padId===null&&!queue.length&&pending){
   const action=pending;pending=null;act(action.x,action.y,action.kind);
  }
  if(!queue.length&&!active)autoRun=false;
