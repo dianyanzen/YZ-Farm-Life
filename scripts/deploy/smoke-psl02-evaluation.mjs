@@ -132,7 +132,7 @@ try {
       { timeout: 120_000 },
     );
     assert.match(await page.locator("#tester-ready").innerText(), /^V3_READY/);
-    await page.waitForFunction(() => codexCandidateState.state !== "PENDING", { timeout: 30_000 });
+    await page.waitForFunction(() => codexCandidateState.state !== "PENDING", null, { timeout: 60_000 });
     const candidateStatus = await page.evaluate(() => ({state:codexCandidateState.state,loaded:codexCandidateState.loaded,errors:codexCandidateState.errors,geometry:codexCandidateRows.map(row=>({owner:row.owner,...codexCandidateGeometry(row)}))}));
     assert.equal(candidateStatus.state,"READY");
     assert.deepEqual(candidateStatus.loaded,["banana","benchN","benchS","compost","feeder","nursery"]);
@@ -193,6 +193,15 @@ try {
   await clickTile(desktop, 9, 8); // plant
   await desktop.waitForFunction(() => s.plots["9,8"]?.stage === 0 && s.seeds === 11);
   await desktop.locator('[data-tool="water"]').click();
+  assert.equal(await desktop.evaluate(()=>document.activeElement===world),true,"tool selection returns keyboard focus to the playfield");
+  const keyStep=await desktop.evaluate(()=>Object.entries(core.dirs).find(([,d])=>!core.blocked(s.x+d[0],s.y+d[1]))[0]);
+  const keyStart=await desktop.evaluate(()=>({x:s.x,y:s.y}));
+  await desktop.keyboard.press({front:"ArrowDown",back:"ArrowUp",left:"ArrowLeft",right:"ArrowRight"}[keyStep]);
+  await desktop.waitForFunction(({x,y})=>s.x!==x||s.y!==y,keyStart,{timeout:5000});
+  await desktop.locator("#game-menu-button").click();
+  assert.equal(await desktop.locator("#game-menu").evaluate(d=>d.open),true);
+  await desktop.locator("#resume-game").click();
+  assert.equal(await desktop.evaluate(()=>document.activeElement===world),true);
   for (const [day, stage] of [[2, 1], [3, 2], [4, 3]]) {
     await clickTile(desktop, 9, 8); // water current growth stage
     await desktop.waitForFunction(() => s.plots["9,8"]?.wet === true);
@@ -220,15 +229,29 @@ try {
   assert.ok(stick);
   const cx = stick.x + stick.width / 2;
   const cy = stick.y + stick.height / 2;
-  await mobile.mouse.move(cx, cy);
-  await mobile.mouse.down();
-  await mobile.mouse.move(cx + stick.width * 0.42, cy, { steps: 5 });
-  await mobile.waitForTimeout(350);
-  await mobile.mouse.up();
+  const touch=await mobile.context().newCDPSession(mobile);
+  await touch.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:cx,y:cy,id:1}]});
+  try{
+    await touch.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:cx+stick.width*.42,y:cy,id:1}]});
+    await mobile.waitForFunction(({x,y})=>s.x!==x||s.y!==y,start,{timeout:5000});
+  }finally{
+    await touch.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+    await touch.detach();
+  }
   await mobile.waitForFunction(({ x, y }) => s.x !== x || s.y !== y, start, { timeout: 5_000 });
   await mobile.screenshot({ path: resolve(evidenceDir, "mobile-390x844.png"), fullPage: true });
   report.mobile = { status: "PASS", viewport: "390x844", joystick: "movement event observed", overflow: false };
+  await mobile.locator("#game-menu-button").tap();
+  assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),true);
+  await mobile.locator("#resume-game").tap();
+  assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),false);
   report.npcActors = await mobile.locator("[data-npc], .npc-actor, .npc-sprite").count();
+  await mobile.close();
+  const landscape=await newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+  assert.equal(await landscape.evaluate(()=>{const w=document.getElementById("world").getBoundingClientRect(),c=document.getElementById("mobile-controls").getBoundingClientRect();return document.documentElement.scrollWidth<=innerWidth&&w.height>=120&&c.top>=w.bottom-1&&c.bottom<=innerHeight+1}),true,"landscape keeps controls outside the playfield");
+  await landscape.screenshot({path:resolve(evidenceDir,"mobile-844x390.png"),fullPage:true});
+  report.landscape={status:"PASS",viewport:"844x390"};
+  await landscape.close();
   assert.equal(report.npcActors, 0);
   assert.deepEqual(errors, []);
   assert.deepEqual(offOrigin, []);

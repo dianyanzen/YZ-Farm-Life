@@ -26,4 +26,34 @@ assert.equal(farmMutation([],0,false,at,"seed").changed,false);
 assert.equal(advanceCropDay([{...at,stage:0,watered:false}],5,false)[0].watered,true);
 assert.equal(core.audit().reachablePlots,48);
 assert.equal(core.auditFootpath().conflicts.length,0);
+// Exhaustive navigation and crop identity checks across the locked 48 x 24 HD scene.
+const start=core.initial(),destinations=core.W*core.H;
+let reachable=0,blocked=0,routeSteps=0,edges=0,plotActions=0;
+for(let y=0;y<core.H;y++)for(let x=0;x<core.W;x++){
+ const route=core.route(start,[[x,y]]);
+ if(core.blocked(x,y)){assert.equal(route,null);blocked++;continue;}
+ assert.ok(Array.isArray(route),"open tile must be reachable: "+x+","+y);
+ let state=start;for(const direction of route){const next=core.move(state,direction);assert.ok(next.x!==state.x||next.y!==state.y);assert.equal(core.blocked(next.x,next.y),false);state=next;routeSteps++;}
+ assert.equal(state.x,x);assert.equal(state.y,y);reachable++;
+ for(const [direction,[dx,dy]] of Object.entries(core.dirs)){
+  const next=core.move(state,direction),obstacle=core.blocked(x+dx,y+dy);
+  assert.equal(next.x,obstacle?x:x+dx);assert.equal(next.y,obstacle?y:y+dy);
+  assert.equal(next.dir,direction);edges++;
+ }
+ if(core.farm(x,y)){
+  const approach=Object.entries(core.dirs).find(([,d])=>!core.blocked(x-d[0],y-d[1]));
+  assert.ok(approach,"plot needs an accessible approach");
+  const [dir,[dx,dy]]=approach,s={...start,x:x-dx,y:y-dy,dir};
+  const tilled=core.action(s,"hoe");assert.equal(tilled.canonicalPlots.length,1);assert.equal(tilled.plots[x+","+y].stage,-1);
+  const seeded=core.action(tilled,"plant");assert.equal(seeded.seeds,11);
+  assert.equal(seeded.plots[x+","+y].stage,0);assert.equal(core.action(seeded,"plant"),seeded);
+  plotActions++;
+ }
+}
+assert.equal(reachable,814);assert.equal(reachable+blocked,destinations);assert.equal(plotActions,48);
+for(const target of Object.values(core.D.targets))assert.ok(Array.isArray(core.route(start,[target])));
+assert.equal(core.action(start,"invalid"),start);
+assert.ok(!html.includes('id="psl-map"'));assert.ok(!html.includes('<strong>Yanzen</strong>'));
+assert.ok(html.includes('world.focus({preventScroll:true});ids.add'));
+console.log(JSON.stringify({reachable,blocked,routeSteps,edges,plotActions,targets:Object.keys(core.D.targets).length}));
 console.log("PASS: shared crop rules, canonical projection, four-harvest lifecycle, rain, immutable state and HD geometry");
