@@ -37,6 +37,30 @@ For local anonymous PSL-02 Tester Docker QA, do not use `YZ_SERVER7_ORIGIN`. Run
 
 HTTP does not encrypt traffic. Restrict Docker to the trusted LAN and use non-production QA accounts. Do not weaken authentication, cookies, RLS, origin checks or Vercel TLS. Verify the exact configured origin without redirects, compare SHA and roster, and test gameplay, login and saves. Report actual authentication or secure-context failures.
 
+## Server 7 Docker MCP Gateway
+
+Server 7 uses Docker Desktop 4.99.0, Engine 29.9.3, the `desktop-linux` context and MCP Toolkit v0.44.3. Codex and VS Code point to the `ai_coding` profile over stdio. Keep image signature verification and secret blocking enabled. Keep credentials in Docker Desktop's configured credential store and keep profile backups, raw tool output and diagnostic logs local. A client registration or successful image signature check alone does not establish that its tools respond.
+
+If gateway startup fails after a filesystem configuration change, back up the profile with `docker mcp profile export ai_coding <local-backup-file>`. On v0.44.3 the active profile is in `%USERPROFILE%/.docker/mcp/mcp-toolkit.db`. Use the SQLite online backup API for a consistent database snapshot while Docker Desktop is running. The catalog schemas for `desktop-commander.paths`, `git.paths` and `markitdown.paths` require arrays of strings. Pass structured values with a Windows-safe argument boundary. Windows PowerShell 5.1 can strip embedded quotes from arguments to native executables.
+
+```python
+import json
+import subprocess
+
+paths = json.dumps([r"C:\absolute\path\to\dedicated-yz-checkout"])
+keys = ("desktop-commander.paths", "git.paths", "markitdown.paths")
+command = ["docker.exe", "mcp", "profile", "config", "ai_coding"]
+set_args = [arg for key in keys for arg in ("--set", f"{key}={paths}")]
+get_args = [arg for key in keys for arg in ("--get", key)]
+subprocess.run(command + set_args, check=True)
+stored = json.loads(subprocess.check_output(command + get_args + ["--format", "json"]))
+assert stored == dict.fromkeys(keys, json.loads(paths))
+```
+
+Use native Windows backslashes so v0.44.3 translates the target to a Linux container path. Scope each bind to a dedicated YZ checkout with no credentials or unrelated repositories. Set `MCP_GATEWAY_DOCKER_BIND_ALLOWED_PATHS` to that exact host directory in each client's gateway environment and in the shell for direct tests. The gateway defaults those binds to read-only. Check actual container bind targets and permissions and use harmless in-scope and out-of-scope fixtures to verify the boundary. If GitHub and GitHub Official register duplicate tool names, back up the gateway configuration and run `docker mcp feature enable tool-name-prefix`. This setting applies to all gateway runs and changes exposed names to forms such as `github__get_file_contents` and `github-official__get_file_contents`. Preserve both GitHub servers. Verify which backend handles a call when tool names overlap. Run `docker mcp gateway run --profile ai_coding --dry-run`, then verify `initialize`, `tools/list` and an actual benign `tools/call` through each client. When cold startup pauses after image verification, check for pinned image downloads before restarting. Use `docker inspect` with selected fields and `docker stats --no-stream` for QA resource evidence.
+
+On 7 December 2026, the three stored values were repaired and verified as arrays. The prefixed gateway initialized over stdio and listed 165 tools. Sequential Thinking invocation passed through the Codex CLI, Codex Desktop bundled app-server and VS Code Codex extension backend. GUI invocation was not verified. Direct MCP calls read the YZ repository through both GitHub servers and exercised local Git, Desktop Commander, Context7, MarkItDown, public Docker Hub and headless Chromium. Docker inspection confirmed a read-only project bind, and a probe outside the bind returned path not found. Docker Hub account lookup and Google Maps reported missing or invalid credentials. The existing internal port proxy for the approved origin forwarded to an unavailable loopback port and the HTTP probe reset. The isolated read-only Tester container used a different loopback port and returned HTTP 200. At PR #25 head `7287f5791b2fb2beaf6a4587c37b265d975fd6b5`, desktop and mobile smoke passed, with 75 core checks, 48 reachable plots, a connected 30-tile footpath with zero conflicts and zero off-origin requests. The smoke report SHA-256 is `3e647f89330543a6c72a1ac420f78820c667fe173705c1adae1cebd6a9a1a7ee`. This evidence covers the anonymous static lab.
+
 ## End-to-end release authorization
 
 An owner instruction explicitly requesting implementation through deployment authorizes the scoped cycle: analysis, design, production, implementation, testing, remediation, review, commit/push, integration, final-SHA QA, controlled deployment, verification and documentation. See [END_TO_END_RELEASE_WORK_ORDER.md](game-dev/END_TO_END_RELEASE_WORK_ORDER.md).
