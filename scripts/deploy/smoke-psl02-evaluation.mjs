@@ -208,8 +208,14 @@ try {
   assert.equal(await desktop.evaluate(()=>document.activeElement===world),true,"tool selection returns keyboard focus to the playfield");
   const keyStep=await desktop.evaluate(()=>Object.entries(core.dirs).find(([,d])=>!core.blocked(s.x+d[0],s.y+d[1]))[0]);
   const keyStart=await desktop.evaluate(()=>({x:s.x,y:s.y}));
-  await desktop.keyboard.press({front:"ArrowDown",back:"ArrowUp",left:"ArrowLeft",right:"ArrowRight"}[keyStep]);
-  await desktop.waitForFunction(({x,y})=>s.x!==x||s.y!==y,keyStart,{timeout:5000});
+  // Continuous movement is applied on animation frames while the key is held.
+  const movementKey={front:"ArrowDown",back:"ArrowUp",left:"ArrowLeft",right:"ArrowRight"}[keyStep];
+  await desktop.keyboard.down(movementKey);
+  try {
+    await desktop.waitForFunction(({x,y})=>s.x!==x||s.y!==y,keyStart,{timeout:5000});
+  } finally {
+    await desktop.keyboard.up(movementKey);
+  }
   await desktop.locator("#game-menu-button").click();
   assert.equal(await desktop.locator("#game-menu").evaluate(d=>d.open),true);
   await desktop.locator("#resume-game").click();
