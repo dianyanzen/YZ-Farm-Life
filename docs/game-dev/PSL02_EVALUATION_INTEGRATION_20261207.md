@@ -6,7 +6,7 @@ Date: 7 December 2026. Status: local evaluation candidate / visual approval pend
 
 This candidate continues the existing isolated HD World V2 pilot from source branch checkpoint `49caf42bf7161e5c8d003cf0aac144e22f7b39df` on a clean worktree based on `origin/main` `9955146f12ed650d912cf47b12155203f6033c0a`. It does not merge that older branch or change the production game renderer.
 
-The pilot keeps the 48 x 24 tile / 1920 x 960 world, 40 px logical tiles, existing 25-degree camera reference, authored object footprints, two farm areas, 48 plots, 13 interaction targets, the CIK corridor, existing bridge, and locked scene boundaries. It adds no NPC, portal, new water infrastructure, resource cost, live database, login, save, or production API. The generated nursery art replaces only the experimental pilot's nursery image; the original candidate file and gameplay renderer remain otherwise intact.
+The pilot keeps the 48 x 24 tile / 1920 x 960 world, 40 px logical tiles, existing 25-degree camera reference, authored object footprints, two farm areas, 48 plots, 13 interaction targets, the CIK corridor, existing bridge, and locked scene boundaries. It adds no NPC, portal, new water infrastructure, resource cost, live database, login, save, or production API. Generated nursery and grass art replace only two visual candidates in the experimental pilot; production renderer and gameplay rules remain unchanged.
 
 ## Character and environment loop
 
@@ -20,6 +20,8 @@ The pilot keeps the 48 x 24 tile / 1920 x 960 world, 40 px logical tiles, existi
 
 One native ImageGen call produced an isolated bamboo seedling tray and five cucumber seedlings. The source master is `game-assets/masters/psl02/candidates/nursery-20261207.png` (1536 x 1024 RGBA; SHA-256 `e27b08a525685898a131efeb27a7e90faae6a489ecff6bb878617e99c52e8ba2`). The pilot uses a calibrated 256 x 256 transparent derivative at `experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/nursery.png` (SHA-256 `5a197fe5c10648c6fe473ea0bde0c1f40461bb036f9a6f6ff8621cc8f5c5d5ab`). The derivative preserves the full frame, clears alpha below 12, and scales the object to the pilot's existing one-tile nursery footprint. The hash and dimensions are checked by the pilot's embedded asset manifest when it loads.
 
+The second native ImageGen call produced a 1254 x 1254 RGB tropical village grass surface master at `game-assets/masters/psl02/candidates/grass-surface-20261207.png` (SHA-256 `d1f69806fd3941f23896811c86ee15dd619ff18ab8bb707e6503b62b96cd4a5f`). A CPU-only derivative replaces the pilot's existing 128 x 128 grass material: center-roll, feather the join, and downsample with Lanczos; runtime SHA-256 `311734b6dacd748097490bbfee1d6f444114203f70a97bb3c43775085e640a5c`. The repeated 3 x 3 edge diagnostic has exact 0 RGB boundary difference. Browser render is captured; visual approval remains pending.
+
 The master visual reference remains a composition reference only; it is not cut into runtime parts. Nursery art and the environment as a whole still require owner visual review at rendered desktop and mobile scale. The ground material, trees, house-yard density, and river-edge composition remain visually below that reference.
 
 ## Verification
@@ -28,7 +30,7 @@ Command: `node scripts/deploy/smoke-psl02-evaluation.mjs <external-evidence-dire
 
 Observed on 7 December 2026: PASS. The exact browser run loaded 80 player frames, 22 existing environment files, and 355 pilot material/prop files. Core logic: 71 checks. Geometry: 19/19 footprints clear, zero overlap, 48/48 plots reachable, all 13 interaction targets reachable, 814 reachable tiles. Desktop executed hoe → plant → water → rest for three days → harvest, with harvest count 1. Mobile emulation at 390 x 844 exercised the joystick and primary action, with no horizontal overflow. Browser JavaScript errors: 0. Off-origin requests: 0. NPC actors: 0.
 
-Evidence from that run is stored in `docs/game-dev/evidence/psl02-evaluation-20261207/`. This browser smoke is not physical-device QA, owner visual approval, a real hydraulic simulation, release QA, deployment verification, or proof that the legacy Vercel and Docker targets have been updated.
+The updated run verifies both image manifests and the grass material in rendered desktop/mobile sessions. Refreshed screenshots and report are stored in `docs/game-dev/evidence/psl02-evaluation-20261207/`. This browser smoke is not physical-device QA, owner visual approval, a real hydraulic simulation, release QA, deployment verification, or proof that the legacy Vercel and Docker targets have been updated.
 
 ## Remaining gates
 
