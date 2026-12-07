@@ -1,0 +1,38 @@
+services:
+  psl02-static-qa:
+    image: node:24-bookworm-slim
+    container_name: ${PSL02_CONTAINER_NAME:-yz-farm-life-psl02-qa}
+    command: ["node", "/srv/psl02-static-server.mjs"]
+    user: "1000:1000"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    ports:
+      - "127.0.0.1:${PSL02_HOST_PORT:-3002}:3000"
+    volumes:
+      - type: bind
+        source: ./experiments/pasirluyu-hd-vertical-slice/tester-lab
+        target: /srv/tester
+        read_only: true
+      - type: bind
+        source: ./scripts/deploy/psl02-static-server.mjs
+        target: /srv/psl02-static-server.mjs
+        read_only: true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/__health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 3s
+      retries: 3
