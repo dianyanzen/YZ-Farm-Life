@@ -617,8 +617,19 @@ try {
   }
   phase="portrait four-direction touch regression";
   const portraitControls=await testTouchDirections(mobile);
+  const fullFieldInPortrait=await mobile.evaluate(()=>{
+    const previous={...pos};
+    const [[fx,fy,fw,fh]]=core.D.farms;
+    const corners=[[fx,fy],[fx+fw-1,fy],[fx,fy+fh-1],[fx+fw-1,fy+fh-1]];
+    try{return corners.every(([x,y])=>{
+      pos={x,y};follow(true);
+      return camera.x<=xLeft-4&&camera.y<=yTop-4&&camera.x+camera.w>=channelX+3&&camera.y+camera.h>=channelSouth+3;
+    });}finally{pos=previous;follow(true);}
+  });
+  assert.equal(fullFieldInPortrait,true,"all field corners and irrigation stay in-frame across the 8x6 bed");
+
   await mobile.screenshot({ path: resolve(evidenceDir, "mobile-390x844.png"), fullPage: true });
-  report.mobile = { status: "PASS", viewport: "390x844", controls: portraitControls, overflow: false };
+  report.mobile = { status: "PASS", viewport: "390x844", controls: portraitControls, fullFieldInPortrait, overflow: false };
   await mobile.locator("#game-menu-button").tap();
   assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),true);
   await mobile.locator("#resume-game").tap();
