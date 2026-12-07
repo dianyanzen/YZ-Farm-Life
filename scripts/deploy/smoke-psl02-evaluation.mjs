@@ -132,7 +132,10 @@ try {
       { timeout: 120_000 },
     );
     assert.match(await page.locator("#tester-ready").innerText(), /^V3_READY/);
-    await page.evaluate(() => loadCodexCandidates()); // Explicit all-owner preload for QA only.
+    await page.evaluate(async () => {await loadCodexSurfaces();await loadCodexCandidates();}); // Explicit all-owner preload for QA only.
+    const surfaceStatus=await page.evaluate(()=>({state:codexSurfaceState.state,loaded:codexSurfaceState.loaded,errors:codexSurfaceState.errors}));
+    assert.equal(surfaceStatus.state,"READY");assert.deepEqual(surfaceStatus.errors,[]);
+    assert.deepEqual(surfaceStatus.loaded,["bank","footpath","grass","lush","road","shoulder","village-road","water","yard"]);
     await page.waitForFunction(() => codexCandidateState.state !== "PENDING", null, { timeout: 180_000 });
     const candidateStatus = await page.evaluate(() => ({state:codexCandidateState.state,loaded:codexCandidateState.loaded,errors:codexCandidateState.errors,geometry:codexCandidateRows.map(row=>({owner:row.owner,...codexCandidateGeometry(row)}))}));
     assert.equal(candidateStatus.state,"READY");

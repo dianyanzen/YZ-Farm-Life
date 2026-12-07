@@ -54,3 +54,20 @@ for(const row of rows){
  assert.ok((r-l)*k<=row.maxW+1e-6&&(b-t)*k<=row.maxH+1e-6);
 }
 console.log("PASS: 47 individual Codex PNGs, exact master SHA-256, native zlib RGBA decode, alpha bounds and uniform scale");
+
+// Independently authored scene-surface derivatives, no entity/instance sharing.
+const surfaceRows=JSON.parse(html.match(/const codexSurfaceRows=(\[[^\r\n]+\]);/)[1]);
+assert.equal(surfaceRows.length,9);
+for(const key of ["id","owner","file","sha256"])assert.equal(new Set(surfaceRows.map(r=>r[key])).size,9);
+for(const row of surfaceRows){
+ const a=manifest.assets.find(a=>a.assetId===row.id);assert.ok(a);assert.equal(a.candidateFile.split("/").at(-1),row.file);
+ const bytes=read(lab+"assets/codex/"+row.file),source=read(master+a.candidateFile);
+ assert.equal(hash(bytes),row.sha256);assert.equal(hash(source),row.sha256);assert.equal(a.candidateSHA256,row.sha256);
+ assert.ok(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));assert.equal(bytes.readUInt32BE(8),13);assert.equal(bytes.toString("ascii",12,16),"IHDR");
+ const w=bytes.readUInt32BE(16),h=bytes.readUInt32BE(20);assert.deepEqual([w,h],row.canvas);assert.deepEqual([...bytes.subarray(24,29)],[8,2,0,0,0]);
+ const chunks=[];let end=false;for(let p=8;p+12<=bytes.length;){const n=bytes.readUInt32BE(p),type=bytes.toString("ascii",p+4,p+8);assert.ok(p+12+n<=bytes.length);if(type==="IDAT")chunks.push(bytes.subarray(p+8,p+8+n));p+=12+n;if(type==="IEND"){assert.equal(p,bytes.length);end=true;break;}}
+ assert.ok(end&&chunks.length);const pitch=w*3,raw=inflateSync(Buffer.concat(chunks),{maxOutputLength:(pitch+1)*h});assert.equal(raw.length,(pitch+1)*h);let prev=new Uint8Array(pitch),curr=new Uint8Array(pitch),top;
+ for(let y=0;y<h;y++){const off=y*(pitch+1),filter=raw[off];assert.ok(filter<=4);for(let x=0;x<pitch;x++){const l=x>=3?curr[x-3]:0,u=prev[x],ul=x>=3?prev[x-3]:0;curr[x]=(raw[off+1+x]+(filter===0?0:filter===1?l:filter===2?u:filter===3?(l+u)>>1:paeth(l,u,ul)))&255;}assert.deepEqual(curr.slice(0,3),curr.slice(-3),"horizontal seam "+row.id);if(y===0)top=curr.slice();if(y===h-1)assert.deepEqual(curr,top,"vertical seam "+row.id);[prev,curr]=[curr,prev];}
+ assert.ok(Number.isFinite(row.period)&&row.period>0);
+}
+console.log("PASS: nine exact scene-surface RGB derivatives and opposing edge equality");

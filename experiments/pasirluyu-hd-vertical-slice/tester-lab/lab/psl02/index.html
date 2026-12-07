@@ -560,7 +560,11 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  for(let i=0;i<9000;i++){const x=random()*MW,y=random()*MH,h=.8+random()*1.8;stroke(g,x,y,x+(random()-.5)*1.8,y-h,.45,["#658c4b60","#b6c98285","#e1d9a03b"][i%3])}
  let proceduralImages=new Map(),proceduralPatterns=new Map(),proceduralUsed=new Set();
  function artImage(name){const im=proceduralImages.get(name);if(im)proceduralUsed.add(name);return im}
- function artMaterial(name,fallback,normalized=false){const key="material-"+name+".png",im=artImage(key);if(!im)return fallback;const cacheKey=key+normalized;if(!proceduralPatterns.has(cacheKey)){const pattern=ctx.createPattern(im,"repeat");if(!pattern)throw Error("Material unavailable: "+key);const scale=name==="grass"?.35:.25;pattern.setTransform(new DOMMatrix([normalized?1/(MW*4):scale,0,0,normalized?1/(MH*4):scale,0,0]));proceduralPatterns.set(cacheKey,pattern)}return proceduralPatterns.get(cacheKey)}
+ function artMaterial(name,fallback,normalized=false){const candidate=codexSurfaceImages.get(name);if(candidate&&!$("blueprint-only").checked){
+  const cacheKey="codex:"+name+":"+normalized;
+  if(!proceduralPatterns.has(cacheKey)){const p=ctx.createPattern(candidate.image,"repeat");if(p){const scale=candidate.period/candidate.image.width;p.setTransform(new DOMMatrix([normalized?scale/MW:scale,0,0,normalized?scale/MH:scale,0,0]));proceduralPatterns.set(cacheKey,p);}}
+  if(proceduralPatterns.has(cacheKey))return proceduralPatterns.get(cacheKey);
+ }const key="material-"+name+".png",im=artImage(key);if(!im)return fallback;const cacheKey=key+normalized;if(!proceduralPatterns.has(cacheKey)){const pattern=ctx.createPattern(im,"repeat");if(!pattern)throw Error("Material unavailable: "+key);const scale=name==="grass"?.35:.25;pattern.setTransform(new DOMMatrix([normalized?1/(MW*4):scale,0,0,normalized?1/(MH*4):scale,0,0]));proceduralPatterns.set(cacheKey,pattern)}return proceduralPatterns.get(cacheKey)}
 
  // The authored road geometry controls both rendering and navigation. Only its finish changes here.
  const roadCenterline=(points,t)=>points[0].map((_,i)=>{
@@ -604,11 +608,21 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   }
   return paths;
  });
+ // Each mask is a single scene surface, not an entity or a repeated sprite.
+ const lushZones=new Path2D();
+ lushZones.moveTo(8,54);lushZones.bezierCurveTo(30,30,62,34,76,62);lushZones.bezierCurveTo(65,82,32,86,8,76);lushZones.closePath();
+ lushZones.moveTo(540,32);lushZones.bezierCurveTo(600,8,704,4,730,42);lushZones.bezierCurveTo(728,74,620,102,565,88);lushZones.closePath();
+ lushZones.moveTo(29,330);lushZones.bezierCurveTo(68,310,123,322,164,350);lushZones.bezierCurveTo(152,381,48,388,20,358);lushZones.closePath();
+ function paintCodexGroundZones(){
+  if(!$("blueprint-only").checked&&codexSurfaceImages.has("lush")){
+   ctx.save();ctx.globalAlpha=.42;ctx.fillStyle=artMaterial("lush","#78965e");ctx.fill(lushZones);ctx.restore();
+  }
+ }
  function paintRoadSurfaces(roads){
   for(const r of roads)curve(r.c,r.w+.026,"#6d83465c");
-  for(const r of roads)curve(r.c,r.w+.017,"#877c5e");
+  for(const r of roads)curve(r.c,r.w+.017,artMaterial("shoulder","#877c5e",true));
   for(const r of roads)curve(r.c,r.w,"#615e56");
-  for(const r of roads)curve(r.c,r.w*.94,artMaterial("road","#777467",true));
+  for(const [i,r] of roads.entries())curve(r.c,r.w*.94,artMaterial(i<2?"road":"village-road",artMaterial("road","#777467",true),true));
   for(const bands of curbBands)for(const [i,band] of bands.entries()){
    ctx.fillStyle=stoneTones[i];
    ctx.fill(band);
@@ -627,7 +641,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   core.footpath.forEach(([x,y],i)=>{const a=(x+.5)*TILE,b=(y+.5)*TILE;i?ctx.lineTo(a,b):ctx.moveTo(a,b)});
   ctx.lineWidth=10;ctx.strokeStyle="#897b5266";ctx.stroke();
   ctx.lineWidth=8;ctx.strokeStyle="#a69670";ctx.stroke();
-  ctx.lineWidth=5.5;ctx.strokeStyle=artMaterial("bank","#c5b58d");ctx.stroke();
+  ctx.lineWidth=5.5;ctx.strokeStyle=artMaterial("footpath",artMaterial("bank","#c5b58d"));ctx.stroke();
   ctx.restore();
  }
  function paintDoorLandings(){
@@ -650,7 +664,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
    apron.roundRect(centerX-8.25,groundY+9,17,4.75,[2.5,1.5,2.5,1.5]);
    apron.roundRect(centerX-5.5,groundY+16,10.75,3.75,[1.5,1.5,2,2]);
    ctx.save();
-   ctx.fillStyle=artMaterial("bank","#a69660");
+   ctx.fillStyle=artMaterial("yard",artMaterial("bank","#a69660"));
    ctx.fill(apron);
    ctx.fillStyle="#c4b38b6e";
    ctx.fill(apron);
@@ -748,6 +762,25 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   if(!([w,h,l,t,r,b].every(Number.isSafeInteger)&&w>0&&h>0&&l>=0&&t>=0&&r>l&&b>t&&r<=w&&b<=h&&Number.isFinite(row.maxW)&&Number.isFinite(row.maxH)&&Number.isFinite(k)&&k>0))throw Error("Dimensi kandidat Codex tidak valid");
   return {width:w*k,height:h*k,pivotX:(l+r)/2*k,pivotY:b*k,visibleWidth:(r-l)*k,visibleHeight:(b-t)*k};
  }
+ const codexSurfaceRows=[{"id":"TER-01","owner":"grass","period":48,"file":"TER-01-short-tropical-grass-seamless-v1.png","sha256":"55d7766c380ff306b4b91e9f7425d3ff9f44a45ebc2d081edd5bf1d6dbb24cee","canvas":[1254,1254]},{"id":"TER-02","owner":"lush","period":54,"file":"TER-02-lush-green-grass-seamless-v1.png","sha256":"1b018df82b200640bdfea6ed58028a0688b2009bd1cc23f0b034ef1f83fe84bc","canvas":[1254,1254]},{"id":"TER-05","owner":"yard","period":42,"file":"TER-05-packed-yard-earth-seamless-v1.png","sha256":"29e532ca032150abca6b4862d774bcd673dfd64be8011737d0750f31c8aa28aa","canvas":[1254,1254]},{"id":"TER-12","owner":"bank","period":40,"file":"TER-12-riverbank-ground-soil-seamless-v1.png","sha256":"6cd882630fdf7d373b444b4ebbc07bf6d07f7ac7c2bc08790e525fbb9b4f1e1e","canvas":[1254,1254]},{"id":"INF-01","owner":"road","period":42,"file":"INF-01-main-road-asphalt-seamless-v1.png","sha256":"de78baeeabdcd22b59397b750ba073544ad54475cc98f9b9aa52f1ffd25b949d","canvas":[1254,1254]},{"id":"INF-03","owner":"village-road","period":36,"file":"INF-03-village-paving-seamless-v1.png","sha256":"a4810ed12c10d091ac2099775b8822dc759fcaf260e3874c977b48b8a6b4213f","canvas":[1254,1254]},{"id":"INF-04","owner":"footpath","period":28,"file":"INF-04-irregular-stone-footpath-seamless-v1.png","sha256":"213f57be540abc1d343ca9d349eacd7772f9cd2b8cc6718e407a2ecc87c4373a","canvas":[1254,1254]},{"id":"INF-05","owner":"shoulder","period":36,"file":"INF-05-road-shoulder-earth-seamless-v1.png","sha256":"fd6d3a6b3fd681cf0ab2bc532eda3f8c28ed83f4b8e0d0bb4b3a56545a512f24","canvas":[1254,1254]},{"id":"WAT-02","owner":"water","period":72,"file":"WAT-02-deep-river-water-seamless-v1.png","sha256":"f891420eb2659dc18f2b4aae8856b5000f67a9321e8a1cf7b96d70e4e16e581e","canvas":[1254,1254]}];
+ const codexSurfaceImages=new Map(),codexSurfaceState={state:"PENDING",loaded:[],errors:[]};
+ let codexSurfacesQueued=false;
+ function loadCodexSurfaces(){
+  if(codexSurfacesQueued)return codexLoadTail;
+  codexSurfacesQueued=true;
+  codexLoadTail=codexLoadTail.then(async()=>{
+   for(let i=0;i<codexSurfaceRows.length;i+=2)await Promise.all(codexSurfaceRows.slice(i,i+2).map(async row=>{try{
+    const response=await fetch("/lab/psl02/assets/codex/"+row.file,{credentials:"omit",redirect:"error"});if(!response.ok)throw Error("Material tidak tersedia");
+    const bytes=await response.arrayBuffer(),v=new DataView(bytes);
+    if(bytes.byteLength<33||v.getUint32(0)!==0x89504e47||v.getUint32(4)!==0x0d0a1a0a||v.getUint32(8)!==13||v.getUint32(12)!==0x49484452||v.getUint32(16)!==row.canvas[0]||v.getUint32(20)!==row.canvas[1]||v.getUint8(24)!==8||v.getUint8(25)!==2)throw Error("Header material tidak valid");
+    if(hex(await crypto.subtle.digest("SHA-256",bytes))!==row.sha256)throw Error("Hash material tidak cocok");
+    const image=await createImageBitmap(new Blob([bytes],{type:"image/png"}),{resizeWidth:256,resizeHeight:256,resizeQuality:"high"});
+    codexSurfaceImages.set(row.owner,{image,period:row.period});codexSurfaceState.loaded.push(row.owner);
+   }catch(error){codexSurfaceState.errors.push({owner:row.owner,message:String(error.message??error)});}}));
+   codexSurfaceState.loaded.sort();codexSurfaceState.state=codexSurfaceState.errors.length?"FALLBACK":"READY";
+  });
+  return codexLoadTail;
+ }
  const codexRequested=new Set();
  let codexLoadTail=Promise.resolve();
  function loadCodexCandidates(wanted=codexCandidateRows){
@@ -780,7 +813,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   for(const [id,x,y] of reviewScenery)anchors.set(id,[x*TILE,y*TILE]);
   const nearby=codexCandidateRows.filter(row=>{const a=anchors.get(row.owner);return a&&a[0]>=camera.x-50&&a[0]<=camera.x+camera.w+50&&a[1]>=camera.y-50&&a[1]<=camera.y+camera.h+70;});
   nearby.sort((a,b)=>{const dist=row=>{const [x,y]=anchors.get(row.owner);return Math.hypot(x-camera.x-camera.w/2,y-camera.y-camera.h/2)};return dist(a)-dist(b)});
-  void loadCodexCandidates(nearby);
+  void loadCodexCandidates(nearby);void loadCodexSurfaces();
  }
  function paintCodexCandidate(id,x,y){
   const candidate=codexCandidateImages.get(id);if(!candidate)return false;
@@ -825,7 +858,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  if(!gameMenu.open&&now-lastStep>=interval&&(manual||queue.length)){const d=manual||queue.shift(),old=s;s=core.move(s,d);moved=old.x!==s.x||old.y!==s.y;if(!moved&&!manual)cancel();lastStep=now}
  const active=moved||pos.x!==s.x||pos.y!==s.y;clip=active?(run?"running":"walking"):"idle_9";const key=clip+s.dir;if(key!==previous){phase=0;previous=key}else phase+=dt/1000;const k=Math.min(1,dt/(interval*.45));pos.x+=(s.x-pos.x)*k;pos.y+=(s.y-pos.y)*k;if(Math.abs(s.x-pos.x)<.01)pos.x=s.x;if(Math.abs(s.y-pos.y)<.01)pos.y=s.y;
  if(!manual&&stickId===null&&!queue.length&&pending&&pos.x===s.x&&pos.y===s.y){const p=pending;pending=null;act(p.x,p.y,p.kind)}if(!queue.length&&!active)autoRun=false;
- follow();ctx.setTransform(4,0,0,4,-camera.x*4,-camera.y*4);ctx.imageSmoothingEnabled=true;ctx.drawImage(ground,0,0,MW,MH);if(proceduralImages.size){ctx.save();ctx.globalAlpha=.52;ctx.fillStyle=artMaterial("grass","#91aa69");ctx.fillRect(0,0,MW,MH);ctx.restore()}const D=core.D;
+ follow();ctx.setTransform(4,0,0,4,-camera.x*4,-camera.y*4);ctx.imageSmoothingEnabled=true;ctx.drawImage(ground,0,0,MW,MH);if(proceduralImages.size){ctx.save();ctx.globalAlpha=.52;ctx.fillStyle=artMaterial("grass","#91aa69");ctx.fillRect(0,0,MW,MH);ctx.restore()}paintCodexGroundZones();const D=core.D;
  curve(D.water,.14,"#719052",[],true);
  curve(D.water,.13,artMaterial("bank","#a0ac77",true),[],true);
  curve(D.water,.111,"#336b68",[],true);
