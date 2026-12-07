@@ -270,7 +270,7 @@ try {
   const desktop = await newPage({ viewport: { width: parameters.uiUx.desktopViewport[0], height: parameters.uiUx.desktopViewport[1] } });
   phase = "desktop soil and geometry verification";
   const soilCheck = await desktop.evaluate(() => {
-    const rows = [undefined, { stage: -1 }, { stage: -1, wet: true }];
+    const rows = [{ stage: -1 }, { stage: -1, wet: true }];
     const textures = [sharedSoilAssets.dry, sharedSoilAssets.tilled, sharedSoilAssets.wet]
       .map(file => proceduralImages.get(file));
     const keys = Object.keys(s.plots);
@@ -284,13 +284,44 @@ try {
     try {
       for (const [a,b,w,h] of core.D.farms) for (let y=b;y<b+h;y++) for (let x=a;x<a+w;x++) {
         tx=x; ty=y; tiles++;
-        rows.forEach((plot,i) => { expected=textures[i]; paintPlot(x,y,plot); });
+        paintPlot(x,y,undefined); // Plain cells use the continuous underlayer, not a sprite stamp.
+        rows.forEach((plot,i) => { expected=textures[i+1]; paintPlot(x,y,plot); });
       }
     } finally { ctx.drawImage = drawImage; }
     return { tiles, draws, mismatches, textures: new Set(textures).size, savedPlotsUntouched: keys.join() === Object.keys(s.plots).join() };
   });
-  assert.deepEqual(soilCheck, { tiles: 48, draws: 144, mismatches: 0, textures: 3, savedPlotsUntouched: true }, "all plots use the same full-size soil art per state");
+  assert.deepEqual(soilCheck, { tiles: 48, draws: 96, mismatches: 0, textures: 3, savedPlotsUntouched: true }, "plain soil is continuous with shared tilled and wet overrides");
   report.soil = soilCheck;
+  const irrigationCheck=await desktop.evaluate(()=>{
+    const current=s, sides=[];
+    const oldStroke=ctx.stroke;
+    const source=[faucetTile[2],faucetTile[3]-1];
+    const seed=sharedProjection.toLegacy({x:2,y:8});
+    const before=core.withFarm({...core.initial(),x:source[0],y:source[1],dir:"front"},[{...seed,stage:0,watered:false}]);
+    const opened=core.action(before,"irrigation"),closed=core.action(opened,"irrigation");
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);
+    let continuous,channelOutside;
+    try{
+      const [upper,lower]=core.D.farms;
+      continuous=core.D.farms.every(([x,y,w,h])=>
+        [[x,y],[x+w-1,y+h-1]].every(([cx,cy])=>ctx.isPointInPath(gardenBed,(cx+.5)*TILE,(cy+.5)*TILE))) &&
+        ctx.isPointInPath(gardenBed,(lower[0]+.5)*TILE,(upper[1]+upper[3]+.5)*TILE);
+      channelOutside=irrigationBranches.every(branch=>branch.slice(1).every(([x,y],i)=>{
+        const [x0,y0]=branch[i];
+        return Array.from({length:33},(_,k)=>k/32).every(t=>!ctx.isPointInPath(gardenBed,x0+(x-x0)*t,y0+(y-y0)*t));
+      }));
+      ctx.stroke=()=>sides.push(ctx.strokeStyle);
+      s=opened;paintGardenIrrigation();
+      s=closed;paintGardenIrrigation();
+    }finally{s=current;ctx.stroke=oldStroke;ctx.restore();}
+    return {continuous,channelOutside,open:opened.irrigation,closed:!closed.irrigation,
+      wet:opened.plots["2,8"].wet,keptMoist:closed.plots["2,8"].wet,
+      openStroke:sides.includes("#538d86")&&sides.includes("#b4ded0"),
+      dryStroke:sides.includes("#a28861")};
+  });
+  assert.deepEqual(irrigationCheck,{continuous:true,channelOutside:true,open:true,closed:true,wet:true,
+    keptMoist:true,openStroke:true,dryStroke:true},"one visual bed and a working dry/wet channel outside planting cells");
+  report.irrigation=irrigationCheck;
   assert.deepEqual(
     await desktop.evaluate(() => core.audit()),
     { footprints: 36, clear: 36, overlaps: 0, plots: 48, reachablePlots: 48, targets: 13, reachable: 797 },
