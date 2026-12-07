@@ -965,6 +965,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  const faucetTile=core.D.objects.find(o=>o[0]==="faucet"),tankTile=core.D.objects.find(o=>o[0]==="tank");
  const fixtureOrigin=o=>[(o[2]+o[4]/2)*TILE,(o[3]+o[5])*TILE-2];
  const tapGround=fixtureOrigin(faucetTile),tankGround=fixtureOrigin(tankTile);
+ tapGround[0]-=9;tankGround[0]+=6;
  const tapPipeEnd=[tapGround[0]+3,tapGround[1]-3];
  // Same standing body scale and thread datum in both images. The open state has
  // the falling jet baked in. Its end lands on the mouth of the catch channel.
@@ -984,7 +985,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  const riverIntake=[inletEdge+5,intakeY],bankRiser=[inletEdge-13,intakeY];
  const tankInlet=[tankGround[0]+8,tankGround[1]-10],tankOutlet=[tankGround[0]-4,tankGround[1]-10];
  const buriedSupply=[bankRiser,[bankRiser[0],intakeY+3],[tankInlet[0]+4,intakeY+3],tankInlet];
- const valveSupply=[tankOutlet,[tapPipeEnd[0],tankOutlet[1]],[tapPipeEnd[0],tapPipeEnd[1]]];
+ const valveSupply=[tankOutlet,[tapPipeEnd[0],tankOutlet[1]],tapPipeEnd];
  const irrigationAssetRows=[];
  const irrigationArt=new Map();
  async function loadIrrigationArt(){
@@ -1021,7 +1022,10 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   oval(ctx,bankRiser[0],bankRiser[1]+1,4.3,2.4,"#33433260");
   rounded(ctx,bankRiser[0]-3,bankRiser[1]-5,6,5,1.2,"#596657");
   if(s.irrigation){
-   oval(ctx,riverIntake[0],riverIntake[1],3.2+Math.sin(ambientTime*9)*.7,1,"#b7e3d799");
+   const scale=.0043+Math.sin(ambientTime*7)*.00055;
+   ctx.globalAlpha=.76;
+   paintIrrigationSprite("ripple",riverIntake[0]+2,riverIntake[1],[656,600],scale);
+   ctx.globalAlpha=1;
   }
   pipeStroke([[tankInlet[0]+4,tankGround[1]+1],[tankInlet[0]+4,tankInlet[1]],tankInlet],"#42534d",2.7);
   pipeStroke([[tankInlet[0]+4,tankGround[1]+.5],[tankInlet[0]+4,tankInlet[1]],tankInlet],"#8c9b88",1);
