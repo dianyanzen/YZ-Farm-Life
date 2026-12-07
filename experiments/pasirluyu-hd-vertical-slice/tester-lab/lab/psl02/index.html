@@ -949,7 +949,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
 
 const refreshPslHud = (() => {
  let previous="";
- return function(){const key=[s.day,s.seeds,s.harvest].join(",");if(key===previous)return;previous=key;
+ return function(){const key=[s.day,s.seeds,s.harvest,s.poultry.feed,s.poultry.eggs].join(",");if(key===previous)return;previous=key;
  $("psl-day").textContent=s.day;$("psl-weather").textContent=sharedFarm.farmWeather(s.day);
  $("psl-seeds").textContent=s.seeds;$("psl-harvest").textContent=s.harvest;$("psl-feed").textContent=s.poultry.feed;$("psl-eggs").textContent=s.poultry.eggs;};
 })();

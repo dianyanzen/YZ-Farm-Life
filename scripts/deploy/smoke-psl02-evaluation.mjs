@@ -253,18 +253,19 @@ try {
   await clickTile(desktop, 9, 8); // harvest
   await desktop.waitForFunction(() => s.harvest === 1 && s.plots["9,8"]?.stage === 1);
   assert.deepEqual(await desktop.evaluate(()=>s.canonicalPlots.map(p=>[p.x,p.y,p.stage,p.harvests])),[[10,8,1,1]]);
-  report.desktop = { status: "PASS", loop: "hoe → plant → water → rest ×3 → ripe → harvest", harvest: 1 };
   const objectTile = id => desktop.evaluate(id => {
     const [,,x,y] = core.D.objects.find(([owner]) => owner === id);
     return [x,y];
   }, id);
   await clickTile(desktop, ...await objectTile("feeder"));
-  await desktop.waitForFunction(() => s.poultry.feed === 2 && s.poultry.fedDay === s.day);
+  await expect.poll(() => desktop.evaluate(() => [s.poultry.feed, s.poultry.fedDay, s.day]), {message:"Feeding consumes one portion on day four"}).toEqual([2,4,4]);
+  await expect(desktop.locator("#psl-feed")).toHaveText("2");
   await clickTile(desktop, ...parameters.gameLogic.restTargetTile);
-  await desktop.waitForFunction(() => s.day === 5 && s.poultry.nest === 1);
+  await expect.poll(() => desktop.evaluate(() => [s.day, s.poultry.nest]), {message:"The nest contains one egg on day five"}).toEqual([5,1]);
   await clickTile(desktop, ...await objectTile("coop"));
-  await desktop.waitForFunction(() => s.poultry.eggs === 1 && s.poultry.nest === 0);
-  report.desktop.coop = {status:"PASS", feed:2, eggs:1};
+  await expect.poll(() => desktop.evaluate(() => [s.poultry.eggs, s.poultry.nest]), {message:"Collecting transfers the egg to the bag"}).toEqual([1,0]);
+  await expect(desktop.locator("#psl-eggs")).toHaveText("1");
+  report.desktop = {status:"PASS", loop:"hoe → plant → water → rest ×3 → ripe → harvest", harvest:1, coop:{status:"PASS", feed:2, eggs:1}};
   await desktop.close();
 
   const mobile = await newPage({
