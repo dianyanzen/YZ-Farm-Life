@@ -3,10 +3,125 @@
   "category": "buildings",
   "label": "Bangunan dan interior",
   "description": "Bangunan, rumah dan desain interior",
-  "mediaCount": 156,
-  "bytes": 16677662,
+  "mediaCount": 241,
+  "bytes": 157849959,
   "source": "game-assets/catalog/asset-database.json",
   "sections": [
+    {
+      "id": "candidates/psl02/derived/HOM",
+      "files": [
+        "game-assets/candidates/environments/psl02/production-masters/derived/HOM-01-sundanese-terracotta-roof-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/HOM-02-bamboo-house-facade-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/HOM-04-wooden-home-door-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/HOM-05-left-home-window-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/HOM-06-right-home-window-alpha-clean-v1.png"
+      ]
+    },
+    {
+      "id": "candidates/psl02/derived/SHD",
+      "files": [
+        "game-assets/candidates/environments/psl02/production-masters/derived/SHD-01-sundanese-shed-roof-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/SHD-02-bamboo-shed-facade-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/SHD-04-open-bamboo-shed-door-alpha-clean-v1.png"
+      ]
+    },
+    {
+      "id": "candidates/psl02/masters/HOM",
+      "files": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-01-sundanese-terracotta-roof-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-02-bamboo-house-facade-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-03-bamboo-side-wall.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-04-wooden-home-door-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-05-left-home-window-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-06-right-home-window-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-07-stone-home-foundation.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-08-home-terrace.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-09-stone-entrance-steps.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-10-bamboo-porch-bench.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-11-porch-wall-lantern.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-12-door-doormat.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-13-terracotta-flower-pot.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-14-bamboo-clothes-drying-rack.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-15-bamboo-yard-fence-segment.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/HOM-16-single-leaf-yard-gate.png"
+      ]
+    },
+    {
+      "id": "candidates/psl02/masters/INT",
+      "files": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-210-home-floor-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-211-home-back-wall-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-216-home-pillow-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-217-home-blanket-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-221-home-window-curtains-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-222-woven-home-rug-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-223-home-low-shelf-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-224-home-teak-bench-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-227-home-entry-mat-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-228-home-hillside-frame-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-229-home-farm-journal-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-232-home-interior-door-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-233-shed-floor-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-234-shed-back-wall-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-242-shed-fertilizer-base-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-243-shed-fertilizer-top-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-244-shed-harvest-produce-crate-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-245-shed-water-barrel-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-246-shed-woven-storage-basket-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-247-shed-clay-jar-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-248-shed-rope-coil-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-249-shed-wall-lantern-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-250-shed-toolbox-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-251-shed-storage-shovel-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-252-shed-rake-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-253-shed-crop-ties-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-254-shed-small-box-rack-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-255-shed-vent-panel-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INT-258-shed-entry-mat-imagegen.png"
+      ]
+    },
+    {
+      "id": "candidates/psl02/masters/SHD",
+      "files": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-01-sundanese-shed-roof-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-02-bamboo-shed-facade-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-03-bamboo-shed-side-wall.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-04-open-bamboo-shed-door-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-05-closed-bamboo-shed-door.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-06-bamboo-shed-tool-rack.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-07-stacked-firewood.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-08-tied-fertilizer-sack.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-09-tied-seed-sack.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-10-empty-wooden-storage-crate.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-11-empty-galvanized-bucket.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/SHD-12-woven-tool-storage-cabinet.png"
+      ]
+    },
+    {
+      "id": "candidates/psl02/masters/WRG",
+      "files": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-01-warung-main-roof-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-02-warung-open-front-facade-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-03-warung-inggit-hanging-name-sign-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-04-warung-service-counter-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-05-warung-wall-display-shelf-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-06-ground-coffee-glass-jar-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-07-dried-tea-glass-jar-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-08-cream-enamel-serving-kettle-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-09-indigo-batik-warung-hanging-cloth-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-10-inggit-warung-visitor-bench-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-11-inggit-warung-visitor-table-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-12-tumbler-kopi-tubruk.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-13-tumbler-teh-manis.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-14-sundanese-warung-meal-plate.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-15-glass-kerupuk-jar.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-16-warung-glass-food-display-case.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-17-blank-warung-menu-board.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-18-teak-brass-hanging-lantern.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-19-woven-bamboo-warung-awning.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/WRG-20-lidded-woven-bamboo-waste-bin.png"
+      ]
+    },
     {
       "id": "locations/inggit/kebun",
       "files": [

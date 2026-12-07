@@ -106,8 +106,16 @@ export const PSL02_MASTER_CANDIDATE_CATEGORIES = Object.freeze({
   "compost-01.png": "props",
   "faucet-01.png": "props",
   "nursery-01.png": "props",
+  "nursery-20261207.png": "props",
+  "grass-surface-20261207.png": "world",
   "tank-stand-01.png": "props",
   "water-tank-01.png": "props"
+});
+const PSL02_PRODUCTION_CATEGORIES = Object.freeze({
+  ANI: "animals", DEC: "props", FX: "environment", FRM: "props",
+  HOM: "buildings", INF: "world", INT: "buildings", LST: "animals",
+  PSL02: "props", SHD: "buildings", TER: "world", TLS: "tools",
+  VEG: "plants", WAT: "environment", WRG: "buildings"
 });
 export const PUBLIC_SECTIONS = {
   "characters": "characters",
@@ -137,6 +145,12 @@ export function categorizeMedia(path){
   return {category,section:"masters/psl02/candidates/"+category};
  }
  if(path.startsWith("game-assets/masters/"))return {category:p[2]==="plants"?"plants":PUBLIC_SECTIONS[p[2]],section:"masters/"+p.slice(2,Math.min(p.length-1,6)).join("/")};
+ if(path.startsWith("game-assets/candidates/environments/psl02/production-masters/")){
+  const family=p.at(-1).split("-")[0];
+  const category=PSL02_PRODUCTION_CATEGORIES[family];
+  if(!category)throw new Error("Unclassified PSL-02 production candidate: "+path);
+  return {category,section:"candidates/psl02/"+p[5]+"/"+family};
+ }
  if(path.startsWith("game-assets/candidates/characters/"))return {category:"characters",section:"candidates/"+p[3]};
  if(/^public\/game\/assets\/tiles\/(ayu|widi)-shop-atlas\.png$/.test(path))return {category:"commerce",section:"tiles/shop-icons"};
  if(path.startsWith("game-assets/characters/"))return {category:"characters",section:p.slice(2,4).join("/")};

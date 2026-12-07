@@ -3,8 +3,8 @@
   "category": "world",
   "label": "Peta, tile dan wilayah",
   "description": "Peta Pasirluyu, Kota Bandung, kelurahan, lingkungan",
-  "mediaCount": 949,
-  "bytes": 21264266,
+  "mediaCount": 1004,
+  "bytes": 130144720,
   "source": "game-assets/catalog/asset-database.json",
   "sections": [
     {
@@ -661,6 +661,80 @@
       ]
     },
     {
+      "id": "candidates/psl02/derived/INF",
+      "files": [
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-01-main-road-asphalt-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-03-village-paving-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-04-irregular-stone-footpath-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-05-road-shoulder-earth-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-06-road-center-marking-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-07-road-curb-segment-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-08-bridge-deck-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-09-bridge-guardrail-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-10-bridge-stone-footing-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-11-bridge-approach-ramp-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-12-road-drainage-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-13-road-culvert-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-14-direction-signpost-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-15-road-lamp-post-alpha-clean-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/INF-16-roadside-barrier-alpha-clean-v1.png"
+      ]
+    },
+    {
+      "id": "candidates/psl02/derived/TER",
+      "files": [
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-01-short-tropical-grass-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-02-lush-green-grass-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-03-dry-grass-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-04-grass-exposed-soil-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-05-packed-yard-earth-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-06-natural-farmland-soil-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-07-hoed-farmland-soil-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-08-wet-hoed-farmland-soil-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-09-muddy-farm-earth-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-10-grass-to-earth-transition-horizontal-seam-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-11-gravelly-earth-seamless-v1.png",
+        "game-assets/candidates/environments/psl02/production-masters/derived/TER-12-riverbank-ground-soil-seamless-v1.png"
+      ]
+    },
+    {
+      "id": "candidates/psl02/masters/INF",
+      "files": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-01-main-road-asphalt-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-03-village-paving-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-04-irregular-stone-footpath-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-05-road-shoulder-earth-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-06-road-center-marking-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-07-road-curb-segment-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-08-bridge-deck-material.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-09-bridge-guardrail-segment.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-10-bridge-stone-footing.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-11-bridge-approach-ramp.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-12-road-drainage-channel.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-13-road-culvert.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-14-direction-signpost.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-15-road-lamp-post.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/INF-16-roadside-barrier.png"
+      ]
+    },
+    {
+      "id": "candidates/psl02/masters/TER",
+      "files": [
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-01-short-tropical-grass-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-02-lush-green-grass-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-03-dry-grass-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-04-grass-exposed-soil-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-05-packed-yard-earth-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-06-natural-farmland-soil-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-07-hoed-farmland-soil-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-08-wet-hoed-farmland-soil-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-09-muddy-farm-earth-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-10-grass-to-earth-transition-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-11-gravelly-earth-imagegen.png",
+        "game-assets/candidates/environments/psl02/production-masters/masters/TER-12-riverbank-ground-soil-imagegen.png"
+      ]
+    },
+    {
       "id": "explore-bandung/kelurahan",
       "files": [
         "game-assets/yz-farm-life/explore-bandung/kelurahan/kel-ancol.png",
@@ -857,6 +931,12 @@
       "files": [
         "game-assets/yz-farm-life/explore-bandung/runtime-asli/characters/stage1.png",
         "game-assets/yz-farm-life/explore-bandung/runtime-asli/tiles/cucumber.png"
+      ]
+    },
+    {
+      "id": "masters/psl02/candidates/world",
+      "files": [
+        "game-assets/masters/psl02/candidates/grass-surface-20261207.png"
       ]
     },
     {
