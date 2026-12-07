@@ -131,7 +131,7 @@ main.hud-ready:fullscreen{width:100%;height:100%}
  .hud-ready #action-button,.hud-ready #run-button{width:44px;height:44px}
 }
 </style><main><p id="tester-ready" role="status">Memuat A01 V3 kandidat lokal...</p><h1>Kebun Yanzen</h1><p class="psl-note">Pasirluyu · PSL-02 · Pratinjau eksperimental</p><details hidden><summary>Impor aset kandidat & debug renderer</summary><div class="asset-controls"><label>Folder frame (V3 / baseline lama) <input id="files" type="file" multiple webkitdirectory></label><label>Kamera v0.9 <select id="hd-camera"><option value="0">0°</option><option value="15">15°</option><option value="25" selected>25°</option></select></label><small id="camera-note">25° target; belum ada frame yang dimuat.</small></div><section class="asset-controls"><label>Artwork lingkungan (folder QA 22 PNG) <input id="environment-files" type="file" multiple webkitdirectory></label><label><span><input id="blueprint-only" type="checkbox"> Tampilkan blockout saja</span></label><small id="environment-status" role="status">22 komponen kandidat dari GitHub; belum dimuat. Blockout tidak dianggap artwork final.</small></section><section class="asset-controls"><label>Gait pilot 48 PNG (opsional)<input id="gait-files" type="file" multiple webkitdirectory></label><label><span><input id="gait-preview" type="checkbox" disabled> Bandingkan gait 6 fase</span></label><small id="gait-status" role="status">Pilot belum dimuat. 40 teknis lulus; 8 running anchor BLOCKED; bukan approval.</small></section><p id="status" role="status">Belum ada aset. Gerakan dan collision fixture tetap bisa diuji.</p></details><section id="psl-view" aria-label="Kebun Pasirluyu">
-<div id="psl-hud" role="group" aria-label="Status kebun"><p class="psl-stats"><span>Hari <b id="psl-day">1</b></span><span id="psl-weather">Cerah</span><span>Bibit <b id="psl-seeds">12</b></span><span>Panen <b id="psl-harvest">0</b></span></p></div>
+<div id="psl-hud" role="group" aria-label="Status kebun"><p class="psl-stats"><span>Hari <b id="psl-day">1</b></span><span id="psl-weather">Cerah</span><span>Bibit <b id="psl-seeds">12</b></span><span>Panen <b id="psl-harvest">0</b></span><span>Pakan <b id="psl-feed">3</b></span><span>Telur <b id="psl-eggs">0</b></span></p></div>
 <canvas hidden id="world" width="1280" height="640" aria-label="Kebun Pasirluyu, ketuk tujuan" tabindex="0"></canvas>
 <div id="mobile-controls" aria-label="Kontrol permainan">
   <div id="hotbar" role="group" aria-label="Pilih alat">
@@ -193,6 +193,44 @@ function farmMutation(plots,seeds,irrigation,at,tool){
     exhausted?"Panen berhasil! +1 timun. Tanaman sudah selesai masa produktifnya; petak bisa dicangkul lagi.":"Panen berhasil! +1 timun. Tanaman tetap hidup dan bisa dipanen lagi setelah dirawat.",seeds,1);
 }
 module.exports={FARM_MAX_HARVESTS,farmWeather,advanceCropDay,waterFarmPlots,farmMutation};
+return module.exports;})();
+const sharedCoop=(()=>{const module={exports:{}};
+/** Shared coop rules. Callers verify access and own persistence. */
+/** @typedef {import("./model").PoultryStock} PoultryStock */
+const POULTRY_LIMIT = 9999;
+
+/** @param {Readonly<PoultryStock>} stock @param {number} day */
+function feedChicken(stock, day) {
+  if (stock.fedDay === day) return {stock, message: "Ayam sudah makan. Cek sarangnya besok pagi."};
+  if (!stock.feed) return {stock, message: "Pakan habis. Iyan menjualnya di Pasar Warga."};
+  if (stock.nest >= POULTRY_LIMIT) return {stock, message: "Ambil telur dari sarang dulu."};
+  const quest = stock.quest === "feed" ? /** @type {const} */ ("wait") : stock.quest;
+  return {
+    stock: {...stock, feed: stock.feed - 1, fedDay: day, ...(quest ? {quest} : {})},
+    message: "Pakan sudah ditaruh. Besok pagi, cek sarangnya.",
+  };
+}
+
+/** @param {Readonly<PoultryStock>} stock */
+function collectEggs(stock) {
+  if (!stock.nest) return {stock, message: "Belum ada telur di sarang."};
+  const collected = Math.min(stock.nest, POULTRY_LIMIT - stock.eggs);
+  if (!collected) return {stock, message: "Tas telurmu sudah penuh."};
+  const quest = stock.quest === "collect" ? /** @type {const} */ ("sell") : stock.quest;
+  return {
+    stock: {...stock, eggs: stock.eggs + collected, nest: stock.nest - collected, ...(quest ? {quest} : {})},
+    message: `Kamu mengambil ${collected} telur.`,
+  };
+}
+
+/** @param {Readonly<PoultryStock>} stock @param {number} day */
+function advanceCoopDay(stock, day) {
+  if (stock.fedDay !== day) return stock;
+  const quest = stock.quest === "wait" && stock.nest < POULTRY_LIMIT
+    ? /** @type {const} */ ("collect") : stock.quest;
+  return {...stock, nest: Math.min(POULTRY_LIMIT, stock.nest + 1), ...(quest ? {quest} : {})};
+}
+module.exports = {POULTRY_LIMIT, feedChicken, collectEggs, advanceCoopDay};
 return module.exports;})();
 /* END SHARED FARM RULES */
 /* BEGIN SHARED FARM PROJECTION */
@@ -312,15 +350,21 @@ const core=(function core(){
   const joinsRoad=ends[0]===12&&ends[1]===20&&layers.slice(2,4).some(l=>near(...ends,l));
   return {tiles:tiles.length,conflicts,throughFrontages,joinsRoad,startsAtHome:starts.join(",")===D.targets.home.join(",")};
  }
- const initial=()=>({x:D.spawn[0],y:D.spawn[1],dir:"front",canonicalPlots:[],plots:{},irrigation:false,day:1,seeds:12,harvest:0,message:""});
+ const initial=()=>({x:D.spawn[0],y:D.spawn[1],dir:"front",canonicalPlots:[],plots:{},irrigation:false,day:1,seeds:12,harvest:0,poultry:{feed:3,eggs:0,nest:0,fedDay:0},message:""});
  const move=(s,d)=>{if(!dirs[d])return s;const [dx,dy]=dirs[d],x=s.x+dx,y=s.y+dy;return blocked(x,y)?{...s,dir:d}:{...s,x,y,dir:d}};
  // HD movement and reachability stay in display space. Only plot identity is translated.
  const withFarm=(s,canonicalPlots)=>({...s,canonicalPlots,plots:Object.fromEntries(sharedProjection.projectPlots(canonicalPlots).map(p=>[p.x+","+p.y,{stage:p.stage,wet:p.watered,yields:p.harvests??0}]))});
- const nextDay=s=>withFarm({...s,day:s.day+1,message:"Hari berikutnya."},sharedFarm.advanceCropDay(s.canonicalPlots,s.day+1,s.irrigation));
+ const nextDay=s=>withFarm({...s,day:s.day+1,poultry:sharedCoop.advanceCoopDay(s.poultry,s.day),message:"Hari berikutnya."},sharedFarm.advanceCropDay(s.canonicalPlots,s.day+1,s.irrigation));
  const action=(s,a)=>{const [dx,dy]=dirs[s.dir],x=s.x+dx,y=s.y+dy;
   const faucet=D.objects.find(o=>o[0]==="faucet");
   if(a==="irrigation"&&x===faucet[2]&&y===faucet[3])return withFarm({...s,irrigation:!s.irrigation},s.irrigation?s.canonicalPlots:sharedFarm.waterFarmPlots(s.canonicalPlots));
   if(a==="rest"&&x===3&&y===4)return nextDay(s);
+  if(a==="feed"||a==="collect"){
+   const [,,ox,oy,width,height]=D.objects.find(([id])=>id===(a==="feed"?"feeder":"coop"));
+   if(x<ox||x>=ox+width||y<oy||y>=oy+height)return s;
+   const result=a==="feed"?sharedCoop.feedChicken(s.poultry,s.day):sharedCoop.collectEggs(s.poultry);
+   return {...s,poultry:result.stock,message:result.message};
+  }
   if(!farm(x,y)||!["hoe","plant","water","harvest"].includes(a))return s;
   const at=sharedProjection.toLegacy({x,y}),result=sharedFarm.farmMutation(s.canonicalPlots,s.seeds,s.irrigation,at,a==="plant"?"seed":a);
   if(!result.changed)return s;
@@ -476,9 +520,9 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function status(t){$("interaction").textContent=t}
  function cancel(){queue=[];pending=null;autoRun=false}
  function release(){keysDown.clear();held=null;shift=false;stopStick();clearHudTouches();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
- function objectAt(x,y){return core.D.objects.find(o=>x>=o[2]&&x<o[2]+o[4]&&y>=o[3]&&y<o[3]+o[5])}function context(x,y){const o=objectAt(x,y);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}
+ function objectAt(x,y){return core.D.objects.find(o=>x>=o[2]&&x<o[2]+o[4]&&y>=o[3]&&y<o[3]+o[5])}function context(x,y){const o=objectAt(x,y);return o?["faucet","feeder","coop"].includes(o[0])?o[0]:o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
- if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Dalam model uji ini, petak bertanaman dianggap tersiram.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
+ if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Dalam model uji ini, petak bertanaman dianggap tersiram.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind==="feeder"||kind==="coop"){s=core.action(s,kind==="feeder"?"feed":"collect");status(s.message);return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
  const p=s.plots[x+","+y],tool=$("tool").value,a=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
  if(!a){status("Pilih alat sesuai kondisi petak");return}const next=core.action(s,a);status(next===s?"Aksi tidak tersedia":next.message);s=next}
  function target(x,y,run=false){if(gameMenu.open||held||stickId!==null)return;cancel();if(x<0||x>=core.W||y<0||y>=core.H)return;const kind=context(x,y),o=objectAt(x,y);
@@ -907,7 +951,7 @@ const refreshPslHud = (() => {
  let previous="";
  return function(){const key=[s.day,s.seeds,s.harvest].join(",");if(key===previous)return;previous=key;
  $("psl-day").textContent=s.day;$("psl-weather").textContent=sharedFarm.farmWeather(s.day);
- $("psl-seeds").textContent=s.seeds;$("psl-harvest").textContent=s.harvest;};
+ $("psl-seeds").textContent=s.seeds;$("psl-harvest").textContent=s.harvest;$("psl-feed").textContent=s.poultry.feed;$("psl-eggs").textContent=s.poultry.eggs;};
 })();
  async function v3Fetch(group,paths){
  const result=[];for(let i=0;i<paths.length;i+=8){result.push(...await Promise.all(paths.slice(i,i+8).map(async path=>{

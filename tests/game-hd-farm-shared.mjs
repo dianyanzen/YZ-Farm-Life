@@ -10,6 +10,31 @@ assert.ok(html.includes(projection.replace(/^export /gm,"")+"\nreturn psl02FarmP
 const begin=html.indexOf("/* BEGIN SHARED FARM RULES */"),end=html.indexOf("})();const manifest=",begin);
 const core=new Function(html.slice(begin,end+5)+";return core;")();
 assert.equal(core.selfTest(),78);
+const coopRules=readFileSync(new URL("../src/lib/game/coop-rules.cjs",import.meta.url),"utf8").replace(/\r\n/g,"\n");
+assert.ok(html.includes("const module={exports:{}};\n"+coopRules+"return module.exports;"),"embedded coop rules must equal canonical source");
+
+function faceCoopObject(state, id) {
+  const [,,ox,oy,width,height]=core.D.objects.find(([owner])=>owner===id);
+  for (const [dir,[dx,dy]] of Object.entries(core.dirs)) {
+    for (let x=ox;x<ox+width;x++) for (let y=oy;y<oy+height;y++) {
+      if (!core.blocked(x-dx,y-dy)) return {...state,x:x-dx,y:y-dy,dir};
+    }
+  }
+  assert.fail("No walkable approach for "+id);
+}
+const starter=core.initial();
+assert.equal(core.action(starter,"feed"),starter,"feeding requires facing the feeder");
+let coopState=core.action(faceCoopObject(starter,"feeder"),"feed");
+assert.deepEqual(coopState.poultry,{feed:2,eggs:0,nest:0,fedDay:1});
+assert.equal(core.action(coopState,"feed").poultry,coopState.poultry,"one feed per day");
+assert.equal(core.action(faceCoopObject(coopState,"coop"),"collect").poultry.eggs,0);
+coopState=core.nextDay(coopState);
+coopState=core.action(faceCoopObject(coopState,"coop"),"collect");
+assert.deepEqual(coopState.poultry,{feed:2,eggs:1,nest:0,fedDay:1});
+assert.equal(core.action(coopState,"collect").poultry.eggs,1,"eggs cannot be collected twice");
+assert.equal(core.nextDay(coopState).poultry.nest,0,"no egg on an unfed day");
+assert.equal(starter.poultry.feed,3,"fixture input is immutable");
+
 const {farmMutation,advanceCropDay}=rules;
 let plots=[],seeds=12;
 const at={x:3,y:8};

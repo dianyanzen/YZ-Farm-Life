@@ -9,6 +9,7 @@ import type { QuestBook, FollowUpBook } from "./personal-quests";
 import cast from "../../../game-assets/catalog/cast.json";
 import yanzenRoomLayout from "./yanzen-room-layout.json";
 import { FARM_MAX_HARVESTS, farmWeather, advanceCropDay, waterFarmPlots, farmMutation } from "./farm-rules.cjs";
+import { POULTRY_LIMIT, feedChicken, collectEggs, advanceCoopDay } from "./coop-rules.cjs";
 /** YZ Farm Life tool registry. Entries marked planned are design data, not playable mechanics. */
 export const TOOL_CATALOG = {
   hoe: {name:"Cangkul",category:"Bertani",function:"Mengolah petak tanah kosong untuk ditanami.",target:"Petak tanah",status:"active"},
@@ -347,7 +348,6 @@ export function iyanQuestObjective(quest: IyanQuest){
 }
 
 const EMPTY_POULTRY: Readonly<PoultryStock> = { feed: 0, eggs: 0, nest: 0, fedDay: 0 };
-const POULTRY_LIMIT = 9999;
 export function iyanMarketOpen(minutes: number) {
   return minutes >= IYAN_MARKET.opensAt && minutes < IYAN_MARKET.closesAt;
 }
@@ -396,16 +396,12 @@ export function interactPoultry(s: GameState, command: "buy-feed" | "feed" | "co
       if (stock.feed > POULTRY_LIMIT - POULTRY.feedPack) return {state:s,message:"Stok pakanmu sudah penuh."};
       return {state:{...s,coins:s.coins-POULTRY.feedPrice,poultry:{...stock,feed:stock.feed+POULTRY.feedPack}},message:"Kamu membeli 5 porsi pakan ayam."};
     case "feed":
-      if (target !== "chicken-feeder") return {state:s,message:"Dekati palung ayam di kebun."};
-      if (stock.fedDay === s.day) return {state:s,message:"Ayam sudah makan. Cek sarangnya besok pagi."};
-      if (!stock.feed) return {state:s,message:"Pakan habis. Iyan menjualnya di Pasar Warga."};
-      if (stock.nest >= POULTRY_LIMIT) return {state:s,message:"Ambil telur dari sarang dulu."};
-      return {state:{...s,poultry:{...stock,feed:stock.feed-1,fedDay:s.day,...(stock.quest==="feed"?{quest:"wait" as const}:{})}},message:"Pakan sudah ditaruh. Besok pagi, cek sarangnya."};
-    case "collect":
-      if (target !== "chicken-nest" || !stock.nest) return {state:s,message:"Belum ada telur di sarang."};
-      const collected=Math.min(stock.nest,POULTRY_LIMIT-stock.eggs);
-      if (!collected) return {state:s,message:"Tas telurmu sudah penuh."};
-      return {state:{...s,poultry:{...stock,eggs:stock.eggs+collected,nest:stock.nest-collected,...(stock.quest==="collect"?{quest:"sell" as const}:{})}},message:`Kamu mengambil ${collected} telur.`};
+    case "collect": {
+      if (command === "feed" && target !== "chicken-feeder") return {state:s,message:"Dekati palung ayam di kebun."};
+      if (command === "collect" && target !== "chicken-nest") return {state:s,message:"Belum ada telur di sarang."};
+      const result = command === "feed" ? feedChicken(stock, s.day) : collectEggs(stock);
+      return {state:result.stock === stock ? s : {...s,poultry:result.stock},message:result.message};
+    }
     case "sell-eggs-to-iyan": {
       const count = eggsAvailableForIyan(s);
       if (!count) return {state:s,message:stock.eggs ? "Simpan satu telur buat pesanan Inggit, ya." : "Belum ada telur di tasmu."};
@@ -930,8 +926,8 @@ function addMinutes(s: GameState, amount = 3): GameState {
 export function nextDay(s: GameState): GameState {
   if (!canSleep(s)) return s;
   const stock=poultryStock(s);
-  const poultry=stock.fedDay===s.day ? {...stock,nest:Math.min(POULTRY_LIMIT,stock.nest+1),
-    ...(stock.quest==="wait" && stock.nest<POULTRY_LIMIT?{quest:"collect" as const}:{})} : s.poultry;
+  const advancedStock=advanceCoopDay(stock,s.day);
+  const poultry=advancedStock===stock ? s.poultry : advancedStock;
   return { ...s, ...(poultry ? {poultry} : {}), stats: { ...s.stats, nights: Math.min(99999999,s.stats.nights + 1) }, day: s.day + 1, walkingSteps:0, minutes: 6 * 60 + 20,
     plots: advanceCropDay(s.plots,s.day+1,!!s.irrigationOpen) };
 }
