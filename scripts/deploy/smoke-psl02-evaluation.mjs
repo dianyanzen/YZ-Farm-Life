@@ -382,6 +382,27 @@ try {
   assert.deepEqual(irrigationCheck,{squarePlots:true,cropImages:true,plotHits:true,channelOutside:true,open:true,closed:true,wet:true,
     keptMoist:true,openStroke:true,dryStroke:true},"one visual bed and a working dry/wet channel outside planting cells");
   report.irrigation=irrigationCheck;
+  phase="river intake, paired fixture states and buried supply";
+  const irrigationNetwork=await desktop.evaluate(()=>{
+    const bank=(x,y)=>closestBoundary(x,y,riverBoundary);
+    const wetPoint=bank(...riverIntake),landPoint=bank(...bankRiser);
+    const assets=Array.from(irrigationArt.keys()).sort();
+    const open=irrigationSprite("open",...tapPipeEnd,tapSockets.open,tapK);
+    const closed=irrigationSprite("closed",...tapPipeEnd,tapSockets.closed,tapK);
+    const within=(p)=>ctx.isPointInPath(gardenBed,...p);
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);
+    try {
+      return {assets,sourceInRiver:wetPoint.distance<wetPoint.segment.radius,
+        riserOnBank:landPoint.distance>landPoint.segment.radius,
+        fixtureStatesAligned:!!open&&!!closed&&open.left===closed.left&&open.top+open.pivotY===closed.top+closed.pivotY,
+        chainContinuous:buriedSupply[0]===bankRiser&&buriedSupply.at(-1)===tankInlet&&
+          valveSupply[0]===tankOutlet&&valveSupply.at(-1)===tapPipeEnd&&irrigationBranches[0][0]===irrigationSource,
+        allOutsideBed:[riverIntake,bankRiser,...buriedSupply,...valveSupply,...irrigationBranches.flat()].every(p=>!within(p))};
+    }finally{ctx.restore()}
+  });
+  assert.deepEqual(irrigationNetwork,{assets:["closed","elbow","open","ribbon","stand","tank"],
+    sourceInRiver:true,riserOnBank:true,fixtureStatesAligned:true,chainContinuous:true,allOutsideBed:true});
+  report.irrigationNetwork=irrigationNetwork;
   phase="garden west lane, irrigation margin and coop utility placement";
   const placement = await desktop.evaluate(()=>{
     const get=id=>core.D.objects.find(row=>row[0]===id);
@@ -546,6 +567,17 @@ try {
   await clickTile(desktop, 9, 8); // harvest
   await desktop.waitForFunction(() => s.harvest === 1 && s.plots["9,8"]?.stage === 1);
   assert.deepEqual(await desktop.evaluate(()=>s.canonicalPlots.map(p=>[p.x,p.y,p.stage,p.harvests])),[[10,8,1,1]]);
+  phase="desktop tap opens irrigation and closes without losing moisture";
+  const testTap=await desktop.evaluate(()=>{
+    const [x,y]=core.D.targets.faucet;
+    release();pos={x,y};s={...s,x,y,dir:"left"};follow(true);
+    return faucetTile.slice(2,4);
+  });
+  await clickTile(desktop,...testTap);
+  await desktop.waitForFunction(()=>s.irrigation&&s.plots["9,8"].wet,null,{timeout:6500});
+  await clickTile(desktop,...testTap);
+  await desktop.waitForFunction(()=>!s.irrigation&&s.plots["9,8"].wet,null,{timeout:6500});
+  report.irrigationNetwork.realTapToggle=true;
   report.desktop = { status: "PASS", loop: "hoe → plant → water → rest ×3 → ripe → harvest", harvest: 1 };
   await openDeviceBrowser();
 
