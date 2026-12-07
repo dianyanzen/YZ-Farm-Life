@@ -7,7 +7,7 @@ import { resolve, extname, relative, sep, dirname } from "node:path";
 import { createHash } from "node:crypto";
 import { chromium } from "@playwright/test";
 
-const root = resolve("experiments/pasirluyu-hd-vertical-slice/tester-lab");
+const root = resolve(process.env.YZ_PSL02_TESTER_ROOT || "experiments/pasirluyu-hd-vertical-slice/tester-lab");
 const parameters = JSON.parse(readFileSync("docs/game-dev/PSL02_EVALUATION_PARAMETERS_20261207.json", "utf8"));
 const entry = "/lab/psl02/";
 const mime = {
@@ -103,11 +103,17 @@ try {
     assert.equal(response.status, 200, "Tester route unavailable: " + route);
   }
   report.testerLandingRoutes = landingRoutes;
-  const executablePath = selectBrowser();
+  let executablePath = selectBrowser();
+  let portableArgs = [];
+  if (!executablePath && process.env.YZ_PSL02_PORTABLE_CHROMIUM === "1") {
+    const portable = (await import("@sparticuz/chromium")).default;
+    executablePath = await portable.executablePath();
+    portableArgs = portable.args;
+  }
   browser = await chromium.launch({
     headless: true,
     ...(executablePath ? { executablePath } : {}),
-    args: ["--disable-extensions"],
+    args: [...portableArgs, "--disable-extensions"],
   });
 
   const errors = [];
