@@ -494,8 +494,17 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function curveSegments(curve,width,extend=false){
   const points=curve.map(([x,y])=>[x*MW,y*MH]),[a,b,c,d]=points,flattened=[a];
   flattenCubic(points,flattened);
-  if(extend)flattened.unshift([a[0]+(a[0]-b[0])*.35,a[1]+(a[1]-b[1])*.35]);
-  if(extend)flattened.push([d[0]+(d[0]-c[0])*.35,d[1]+(d[1]-c[1])*.35]);
+  if(extend){
+   // Rendering uses straight continuations. Subdivide those same lines for collision;
+   // neither their endpoints nor their normals change.
+   const start=[a[0]+(a[0]-b[0])*.35,a[1]+(a[1]-b[1])*.35];
+   const end=[d[0]+(d[0]-c[0])*.35,d[1]+(d[1]-c[1])*.35];
+   const nStart=Math.max(1,Math.ceil(Math.hypot(a[0]-start[0],a[1]-start[1])/CURVE_CHORD));
+   const nEnd=Math.max(1,Math.ceil(Math.hypot(end[0]-d[0],end[1]-d[1])/CURVE_CHORD));
+   const lerp=(u,v,t)=>[u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t];
+   flattened.unshift(...Array.from({length:nStart},(_,i)=>lerp(start,a,i/nStart)));
+   flattened.push(...Array.from({length:nEnd},(_,i)=>lerp(d,end,(i+1)/nEnd)));
+  }
   const segments=[];
   for(let i=1;i<flattened.length;i++){
    const from=flattened[i-1],to=flattened[i],dx=to[0]-from[0],dy=to[1]-from[1],worldLength=Math.hypot(dx,dy),normalizedLength=Math.hypot(dx/MW,dy/MH);
