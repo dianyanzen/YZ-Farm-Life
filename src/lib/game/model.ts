@@ -8,6 +8,7 @@ import type { QuestBook, FollowUpBook } from "./personal-quests";
 
 import cast from "../../../game-assets/catalog/cast.json";
 import yanzenRoomLayout from "./yanzen-room-layout.json";
+import { FARM_MAX_HARVESTS, farmWeather, advanceCropDay, waterFarmPlots, farmMutation } from "./farm-rules.cjs";
 /** YZ Farm Life tool registry. Entries marked planned are design data, not playable mechanics. */
 export const TOOL_CATALOG = {
   hoe: {name:"Cangkul",category:"Bertani",function:"Mengolah petak tanah kosong untuk ditanami.",target:"Petak tanah",status:"active"},
@@ -110,7 +111,7 @@ export function upgradeToolBag(s:GameState):{state:GameState;message:string}{
     message:"Tas Lv. "+next+" terbuka: "+bagCapacity(next)+" slot."};
 }
 export type Plot = { x: number; y: number; stage: number; watered: boolean; harvests?:number };
-export const CUCUMBER_MAX_HARVESTS=4;
+export const CUCUMBER_MAX_HARVESTS=FARM_MAX_HARVESTS;
 export type PhotoChoice = "nani" | "warung";
 export type StoryFlags = {
   orderAccepted: boolean; orderDone: boolean; canalClue: boolean; sarisStory: boolean;
@@ -556,8 +557,7 @@ export function areaTitle(location:GameLocation):string {
   return location==="home"?"Rumah Yanzen":location==="shed"?"Gudang Peralatan":AREAS[location].name;
 }
 export function weatherForDay(day:number):"cerah"|"berawan"|"hujan"{
-  const cycle=["cerah","cerah","berawan","cerah","hujan","cerah","berawan"] as const;
-  return cycle[(day-1)%cycle.length]??"cerah";
+  return farmWeather(day);
 }
 export function timeGreeting(minutes:number):string{
   return minutes<660?"Selamat pagi":minutes<900?"Selamat siang":
@@ -819,8 +819,7 @@ export function irrigateGarden(s:GameState):{state:GameState;message:string}{
     return {state:s,message:"Dekati keran di sisi kebun."};
   if(s.irrigationOpen)return {state:{...s,irrigationOpen:false},message:"Keran ditutup. Air di saluran berhenti mengalir."};
   const count=s.plots.filter(p=>p.stage>=0 && !p.watered).length;
-  const state={...s,irrigationOpen:true,plots:s.plots.map(p=>
-    p.stage>=0 && !p.watered ? {...p,watered:true}:p)};
+  const state={...s,irrigationOpen:true,plots:waterFarmPlots(s.plots)};
   return {state:count?addMinutes(state,10):state,message:count?
     `Keran dibuka. ${count} tanaman dialiri air.`:"Keran dibuka. Air mengalir di saluran kebun."};
 }
@@ -934,9 +933,7 @@ export function nextDay(s: GameState): GameState {
   const poultry=stock.fedDay===s.day ? {...stock,nest:Math.min(POULTRY_LIMIT,stock.nest+1),
     ...(stock.quest==="wait" && stock.nest<POULTRY_LIMIT?{quest:"collect" as const}:{})} : s.poultry;
   return { ...s, ...(poultry ? {poultry} : {}), stats: { ...s.stats, nights: Math.min(99999999,s.stats.nights + 1) }, day: s.day + 1, walkingSteps:0, minutes: 6 * 60 + 20,
-    plots: s.plots.map(p => ({ ...p,
-      stage: p.watered && p.stage >= 0 ? Math.min(3, p.stage + 1) : p.stage,
-      watered: p.stage>=0 && (weatherForDay(s.day+1)==="hujan" || !!s.irrigationOpen) })) };
+    plots: advanceCropDay(s.plots,s.day+1,!!s.irrigationOpen) };
 }
 export function applyFarmTool(s: GameState, tool: FarmTool): { state: GameState; message: string } {
   if(s.location!=="field")return {state:s,message:"Alat tani hanya digunakan di kebun."};
@@ -944,37 +941,12 @@ export function applyFarmTool(s: GameState, tool: FarmTool): { state: GameState;
     return {state:s,message:"Alat harus dibawa dari gudang sebelum digunakan."};
   const at = facing(s.player);
   if (!isFarm(at.x, at.y)) return { state: s, message: "Arahkan karakter ke petak kebun lalu gunakan alat." };
-  const index = s.plots.findIndex(p => p.x === at.x && p.y === at.y);
-  const p = index === -1 ? null : s.plots[index];
-  if (tool === "hoe") {
-    if (p) return { state: s, message: "Petak ini sudah siap atau sudah ditanami." };
-    return { state: addMinutes({ ...s, plots: [...s.plots, { ...at, stage: -1, watered: false }] }),
-      message: "Tanah dicangkul. Sekarang tanam bibit timun!" };
-  }
-  if (tool === "seed") {
-    if (!p || p.stage !== -1) return { state: s, message: "Cangkul petak kosong terlebih dahulu." };
-    if (s.seeds < 1) return { state: s, message: "Bibit habis. Temui Ayu di lapak benih Pasar Warga untuk membeli bibit." };
-    return { state: addMinutes({ ...s, seeds: s.seeds - 1,
-      plots: s.plots.map(q => q === p ? { ...q, stage: 0,watered:!!s.irrigationOpen } : q) }),
-      message: s.irrigationOpen ? "Bibit timun ditanam dan dialiri air." : "Bibit timun ditanam. Siram dan istirahat agar tumbuh." };
-  }
-  if (tool === "water") {
-    if (!p || p.stage < 0) return { state: s, message: "Belum ada tanaman yang bisa disiram." };
-    if (p.watered) return { state: s, message: "Tanaman sudah disiram hari ini." };
-    return { state: addMinutes({ ...s,
-      plots: s.plots.map(q => q === p ? { ...q, watered: true } : q) }),
-      message: "Tanaman disiram! Pertumbuhan terjadi setelah tidur." };
-  }
-  if (!p || p.stage < 3) return { state: s, message: "Timun belum siap dipanen." };
-  const cycles=(p.harvests??0)+1, exhausted=cycles>=CUCUMBER_MAX_HARVESTS;
-  return { state:addMinutes({ ...s,
-    stats:{...s.stats,harvests:Math.min(99999999,s.stats.harvests+1)},
-    harvested:s.harvested+1,
-    plots:exhausted?s.plots.filter(q=>q!==p):
-      s.plots.map(q=>q===p?{...q,stage:1,watered:p.watered || !!s.irrigationOpen,harvests:cycles}:q) }),
-    message:exhausted
-      ?"Panen berhasil! +1 timun. Tanaman sudah selesai masa produktifnya; petak bisa dicangkul lagi."
-      :"Panen berhasil! +1 timun. Tanaman tetap hidup dan bisa dipanen lagi setelah dirawat." };
+  const result=farmMutation(s.plots,s.seeds,!!s.irrigationOpen,at,tool);
+  if(!result.changed)return {state:s,message:result.message};
+  const changed={...s,plots:result.plots,seeds:result.seeds};
+  const state=result.harvestDelta?{...changed,harvested:s.harvested+result.harvestDelta,
+    stats:{...s.stats,harvests:Math.min(99999999,s.stats.harvests+result.harvestDelta)}}:changed;
+  return {state:addMinutes(state),message:result.message};
 }
 export function acceptOrder(s: GameState): GameState {
   return { ...s, phoneRead: true, story: { ...s.story, orderAccepted: true } };

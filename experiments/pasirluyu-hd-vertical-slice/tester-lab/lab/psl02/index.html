@@ -114,28 +114,170 @@ main.hud-ready:fullscreen{width:100%;height:100%}
  .hud-ready #hotbar{position:static;transform:none;padding:0;background:none;border:0}
  }
 }
+/* Clean Legacy-inspired HUD: status and controls occupy their own rows. */
+#psl-hud,.hud-ready #psl-hud{position:static;inset:auto;flex:none;pointer-events:auto;padding:4px 10px;background:#34291c;color:#fff0cb}
+#psl-hud .psl-stats{margin:0;justify-content:center;white-space:normal;flex-wrap:wrap;font-size:12px}
+.hud-ready #mobile-controls{display:flex;position:static;inset:auto;transform:none;flex:none;padding:6px 8px;background:#34291c;border:0;border-radius:0;pointer-events:auto;gap:6px}
+.hud-ready #hotbar{position:static;inset:auto;transform:none;padding:0;border:0;background:none;pointer-events:auto;flex-wrap:wrap}
+.hud-ready #game-menu-button{position:static;inset:auto;z-index:auto;min-height:44px;margin:0}
+.hud-ready #psl-controls{position:static;inset:auto;transform:none;max-width:none;pointer-events:auto;border-radius:0}
+.hud-ready #farm-note{display:none}
+@media (orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (max-width:600px){
+ .hud-ready #mobile-controls{flex-direction:row;justify-content:space-between;align-items:center;padding:3px 6px}
+ .hud-ready #hotbar{flex:1;gap:4px}
+ .hud-ready #action-row{flex:0 0 auto;gap:4px}
+ .hud-ready #stick{width:62px;height:62px}
+ .hud-ready #stick-knob{width:27px;height:27px}
+ .hud-ready #action-button,.hud-ready #run-button{width:44px;height:44px}
+}
 </style><main><p id="tester-ready" role="status">Memuat A01 V3 kandidat lokal...</p><h1>Kebun Yanzen</h1><p class="psl-note">Pasirluyu · PSL-02 · Pratinjau eksperimental</p><details hidden><summary>Impor aset kandidat & debug renderer</summary><div class="asset-controls"><label>Folder frame (V3 / baseline lama) <input id="files" type="file" multiple webkitdirectory></label><label>Kamera v0.9 <select id="hd-camera"><option value="0">0°</option><option value="15">15°</option><option value="25" selected>25°</option></select></label><small id="camera-note">25° target; belum ada frame yang dimuat.</small></div><section class="asset-controls"><label>Artwork lingkungan (folder QA 22 PNG) <input id="environment-files" type="file" multiple webkitdirectory></label><label><span><input id="blueprint-only" type="checkbox"> Tampilkan blockout saja</span></label><small id="environment-status" role="status">22 komponen kandidat dari GitHub; belum dimuat. Blockout tidak dianggap artwork final.</small></section><section class="asset-controls"><label>Gait pilot 48 PNG (opsional)<input id="gait-files" type="file" multiple webkitdirectory></label><label><span><input id="gait-preview" type="checkbox" disabled> Bandingkan gait 6 fase</span></label><small id="gait-status" role="status">Pilot belum dimuat. 40 teknis lulus; 8 running anchor BLOCKED; bukan approval.</small></section><p id="status" role="status">Belum ada aset. Gerakan dan collision fixture tetap bisa diuji.</p></details><section id="psl-view" aria-label="Kebun Pasirluyu">
+<div id="psl-hud" aria-label="Status kebun"><p class="psl-stats"><span>Hari <b id="psl-day">1</b></span><span id="psl-weather">Cerah</span><span>Bibit <b id="psl-seeds">12</b></span><span>Panen <b id="psl-harvest">0</b></span></p></div>
 <canvas hidden id="world" width="1280" height="640" aria-label="Kebun Pasirluyu, ketuk tujuan" tabindex="0"></canvas>
-<div id="psl-hud">
-  <aside class="psl-farm-card" aria-label="Status kebun">
-    <strong>Yanzen</strong>
-    <p class="psl-stats"><span>Hari <b id="psl-day">1</b></span><span>Bibit <b id="psl-seeds">12</b></span><span>Panen <b id="psl-harvest">0</b></span></p>
-  </aside>
-  <canvas id="psl-map" width="192" height="96" role="img" aria-label="Peta kecil posisi Yanzen, kebun, jalan, dan sungai"></canvas>
-</div>
-<button type="button" id="game-menu-button" aria-label="Menu permainan" aria-haspopup="dialog">Menu</button>
 <div id="mobile-controls" aria-label="Kontrol permainan">
   <div id="hotbar" role="group" aria-label="Pilih alat">
     <button type="button" data-tool="hand" aria-pressed="false">Tangan</button>
     <button type="button" data-tool="hoe" aria-pressed="true">Cangkul</button>
     <button type="button" data-tool="water" aria-pressed="false">Gembor</button>
+    <button type="button" id="game-menu-button" aria-label="Menu permainan" aria-haspopup="dialog">Menu</button>
   </div>
   <div id="action-row">
     <div id="stick" role="group" aria-label="Joystick gerakan. Geser untuk berjalan; keyboard juga tersedia."><span id="stick-knob"></span></div>
     <div id="actions"><button type="button" id="run-button" aria-pressed="false" aria-label="Mode lari">Lari</button><button type="button" id="action-button" aria-label="Gunakan alat atau interaksi">Aksi</button></div>
   </div>
 </div>
-</section><div id="psl-controls"><p id="interaction" role="status">Geser joystick atau ketuk tujuan. Aksi: gunakan alat. Lari: ganti kecepatan.</p><p id="farm-note" class="farm-note">Aturan kebun: cangkul, tanam, siram, lalu istirahat di rumah. Petak basah tumbuh; keran hanya menandai kelembapan dan sungai tidak disambungkan ke kebun.</p><label id="psl-tool">Alat <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">Menu permainan</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD / panah, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
+</section><div id="psl-controls"><p id="interaction" role="status">Geser joystick atau ketuk tujuan. Aksi: gunakan alat. Lari: ganti kecepatan.</p><p id="farm-note" class="farm-note">Cangkul, tanam, siram, lalu istirahat. Hujan dan keran menjaga kelembapan; timun dapat dipanen kembali hingga empat kali.</p><label id="psl-tool">Alat <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">Menu permainan</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD / panah, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
+/* BEGIN SHARED FARM RULES */
+const sharedFarm=(()=>{const module={exports:{}};
+/** Shared crop rules: canonical coordinates, no navigation, authentication or persistence. */
+/** @typedef {{x:number,y:number,stage:number,watered:boolean,harvests?:number}} FarmPlot */
+/** @typedef {{x:number,y:number}} FarmTile */
+/** @typedef {"hoe"|"seed"|"water"|"harvest"} FarmCommand */
+const FARM_MAX_HARVESTS=4;
+/** @param {number} day @returns {"cerah"|"berawan"|"hujan"} */
+function farmWeather(day){
+  return /** @type {const} */ (["cerah","cerah","berawan","cerah","hujan","cerah","berawan"])[(day-1)%7]??"cerah";
+}
+/** @param {FarmPlot[]} plots @param {number} day @param {boolean} irrigation */
+function advanceCropDay(plots,day,irrigation){
+  return plots.map(p=>({...p,stage:p.watered&&p.stage>=0?Math.min(3,p.stage+1):p.stage,
+    watered:p.stage>=0&&(farmWeather(day)==="hujan"||irrigation)}));
+}
+/** @param {FarmPlot[]} plots */
+function waterFarmPlots(plots){
+  return plots.map(p=>p.stage>=0&&!p.watered?{...p,watered:true}:p);
+}
+/** @param {FarmPlot[]} plots @param {number} seeds @param {boolean} irrigation @param {FarmTile} at @param {FarmCommand} tool */
+function farmMutation(plots,seeds,irrigation,at,tool){
+  const p=plots.find(p=>p.x===at.x&&p.y===at.y);
+  /** @param {string} message */
+  const deny=message=>({changed:false,plots,seeds,harvestDelta:0,message});
+  /** @param {FarmPlot[]} next @param {string} message @param {number} nextSeeds @param {number} harvestDelta */
+  const accept=(next,message,nextSeeds=seeds,harvestDelta=0)=>({changed:true,plots:next,seeds:nextSeeds,harvestDelta,message});
+  if(tool==="hoe"){
+    if(p)return deny("Petak ini sudah siap atau sudah ditanami.");
+    return accept([...plots,{...at,stage:-1,watered:false}],"Tanah dicangkul. Sekarang tanam bibit timun!");
+  }
+  if(tool==="seed"){
+    if(!p||p.stage!==-1)return deny("Cangkul petak kosong terlebih dahulu.");
+    if(seeds<1)return deny("Bibit habis. Temui Ayu di lapak benih Pasar Warga untuk membeli bibit.");
+    return accept(plots.map(q=>q===p?{...q,stage:0,watered:irrigation}:q),irrigation?"Bibit timun ditanam dan dialiri air.":"Bibit timun ditanam. Siram dan istirahat agar tumbuh.",seeds-1);
+  }
+  if(tool==="water"){
+    if(!p||p.stage<0)return deny("Belum ada tanaman yang bisa disiram.");
+    if(p.watered)return deny("Tanaman sudah disiram hari ini.");
+    return accept(plots.map(q=>q===p?{...q,watered:true}:q),"Tanaman disiram! Pertumbuhan terjadi setelah tidur.");
+  }
+  if(!p||p.stage<3)return deny("Timun belum siap dipanen.");
+  const cycles=(p.harvests??0)+1,exhausted=cycles>=FARM_MAX_HARVESTS;
+  return accept(exhausted?plots.filter(q=>q!==p):plots.map(q=>q===p?{...q,stage:1,watered:p.watered||irrigation,harvests:cycles}:q),
+    exhausted?"Panen berhasil! +1 timun. Tanaman sudah selesai masa produktifnya; petak bisa dicangkul lagi.":"Panen berhasil! +1 timun. Tanaman tetap hidup dan bisa dipanen lagi setelah dirawat.",seeds,1);
+}
+module.exports={FARM_MAX_HARVESTS,farmWeather,advanceCropDay,waterFarmPlots,farmMutation};
+return module.exports;})();
+/* END SHARED FARM RULES */
+/* BEGIN SHARED FARM PROJECTION */
+const sharedProjection=(()=>{
+// Canonical v1 farm identities and display-space bindings. No save mutation.
+/** @typedef {{x:number,y:number}} Tile */
+/** @typedef {Tile & {stage:number,watered:boolean,harvests?:number}} Plot */
+/** @typedef {readonly [number,number,number,number]} Rect */
+/** @typedef {"legacy"|"hd"} Layout */
+/** @param {Rect} rect @param {readonly Rect[]} rects */
+function makeFarmProjection(rect,rects) {
+  /** @param {readonly Rect[]} boxes */
+  function cells(boxes) {
+    /** @type {Tile[]} */
+    const result=[];
+    const seen=new Set();
+    for(const box of boxes){
+      if(!Array.isArray(box)||box.length!==4||!box.every(Number.isSafeInteger)||box[0]<0||box[1]<0||box[2]<1||box[3]<1||box[2]*box[3]>48)throw Error("Invalid farm rectangle");
+      const [x,y,w,h]=box;
+      for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++){
+        const p={x:x+dx,y:y+dy},k=key(p);
+        if(seen.has(k))throw Error("Overlapping farm rectangles");
+        seen.add(k);result.push(p);
+      }
+    }
+    return result;
+  }
+  /** @param {Tile} p */
+  function key(p){
+    if(!p||!Number.isSafeInteger(p.x)||!Number.isSafeInteger(p.y))throw Error("Invalid plot coordinate");
+    return p.x+","+p.y;
+  }
+  const legacy=cells([rect]),hd=cells(rects);
+  if(legacy.length!==48||hd.length!==48)throw Error("Expected 48 distinct farm plots in each layout");
+  const forward=new Map(legacy.map((p,i)=>[key(p),hd[i]])),reverse=new Map(hd.map((p,i)=>[key(p),legacy[i]]));
+  /** @param {Map<string,Tile>} map @param {Tile} p */
+  function lookup(map,p){const v=map.get(key(p));if(!v)throw Error("Plot coordinate outside mapped farm");return {...v};}
+  /** @template {Tile} T @param {readonly T[]} plots @param {Map<string,Tile>} map */
+  function project(plots,map){
+    if(!Array.isArray(plots)||plots.length>48)throw Error("Invalid plot array");
+    const seen=new Set();
+    return plots.map(p=>{const k=key(p);if(seen.has(k))throw Error("Duplicate plot coordinate");seen.add(k);return {...p,...lookup(map,p)};});
+  }
+  return {
+    /** @param {Tile} p */ toHd:p=>lookup(forward,p),
+    /** @param {Tile} p */ toLegacy:p=>lookup(reverse,p),
+    /** @template {Tile} T @param {readonly T[]} plots */ projectPlots:plots=>project(plots,forward),
+    /** @template {Tile} T @param {readonly T[]} plots */ restorePlots:plots=>project(plots,reverse),
+    /** @param {Layout} layout */ tiles:layout=>{
+      if(layout!=="legacy"&&layout!=="hd")throw Error("Unknown farm layout");
+      return (layout==="legacy"?legacy:hd).map(p=>({...p}));
+    }
+  };
+}
+/** @type {Rect} */
+const PSL02_LEGACY_FARM_RECT=Object.freeze([3,8,8,6]);
+/** @type {readonly Rect[]} */
+const PSL02_HD_FARM_RECTS=Object.freeze([Object.freeze(/** @type {[number,number,number,number]} */ ([2,8,8,3])),Object.freeze(/** @type {[number,number,number,number]} */ ([2,12,6,4]))]);
+const psl02FarmProjection=makeFarmProjection(PSL02_LEGACY_FARM_RECT,PSL02_HD_FARM_RECTS);
+
+/** Render slots preserve canonical order and crop identity, including empty plots.
+ * @param {readonly Plot[]} plots @param {Layout} layout
+ */
+function farmRenderCells(plots,layout="legacy"){
+  const lookup=new Map(plots.map(p=>[p.x+","+p.y,p]));
+  const canonical=psl02FarmProjection.tiles("legacy"),display=psl02FarmProjection.tiles(layout);
+  return canonical.map((p,index)=>({
+    index,x:display[index].x,y:display[index].y,canonicalX:p.x,canonicalY:p.y,
+    plot:lookup.get(p.x+","+p.y)
+  }));
+}
+/** Resolve a farm-only display selection to its canonical plot identity.
+ * This is NOT a movement or action authorization; consumers must validate reachability and facing.
+ * @param {string} location @param {Layout} layout @param {Tile} tile
+ * @returns {Tile|null}
+ */
+function resolveFarmTile(location,layout,tile){
+  if(location!=="field"||!tile||!Number.isSafeInteger(tile.x)||!Number.isSafeInteger(tile.y))return null;
+  if(layout!=="legacy"&&layout!=="hd")return null;
+  if(layout==="legacy")return tile.x>=3&&tile.x<=10&&tile.y>=8&&tile.y<=13?{x:tile.x,y:tile.y}:null;
+  try{return psl02FarmProjection.toLegacy(tile);}catch{return null;}
+}
+
+return psl02FarmProjection;})();
+/* END SHARED FARM PROJECTION */
 const core=(function core(){
  // Exact V4 data snapshot: main 95c359d, layout blob 19ddd03dc95a08b095c3910ab4c8c39349fead88; geometry blob f3f7329749229964e0e0c6e3b0ab4dfc7cd51cfa.
  const D={"source":"f3f7329749229964e0e0c6e3b0ab4dfc7cd51cfa","water":[[0.5,0],[0.5,0.304],[0.4364504,0.856378],[0.5,1]],"roads":[{"c":[[0,0.86],[0.16625,0.86],[0.3979131,0.86],[0.6020638,0.86]],"w":0.07},{"c":[[0.6020638,0.86],[0.7712172,0.86],[0.9214825,0.86],[1,0.86]],"w":0.07},{"c":[[0.4,0],[0.4,0.21],[0.26,0.6],[0.26,0.86]],"w":0.035},{"c":[[0.4,1],[0.4,0.965],[0.26,0.91],[0.26,0.86]],"w":0.035}],"deck":[[0.3458637,0.86],[0.43,0.86],[0.52,0.86],[0.6020638,0.86]],"oldRoads":[[[0.4,0],[0.4,0.1272124],[0.5766037,0.75164],[0.6020638,0.86]],[[0.4,1],[0.4,0.9646012],[0.5766037,0.87764],[0.6020638,0.86]]],"objects":[["home","Rumah",1,1,5,3,"building"],["shed","Gudang",10,1,3,3,"building"],["nursery","Bibit",7,6,1,1,"service"],["faucet","Keran",10,12,1,1,"water"],["tank","Tangki",10,13,1,1,"water"],["warung","Warung",31,3,5,4,"building"],["benchN","Bangku",33,9,1,1,"service"],["table","Meja",33,10,1,1,"service"],["benchS","Bangku",33,12,1,1,"service"],["coop","Kandang",36,13,3,2,"building"],["feeder","Palung",40,13,1,1,"service"],["compost","Kompos",43,15,1,1,"service"],["banana","Pisang",43,4,1,1,"tree"],["tree1","Pohon",39,9,1,1,"tree"],["tree2","Pohon",43,9,1,1,"tree"],["tree3","Pohon",42,12,1,1,"tree"],["tree4","Pohon",45,13,1,1,"tree"]],"farms":[[2,8,8,3],[2,12,6,4]],"spawn":[9,6],"targets":{"home":[3,4],"shed":[11,4],"nursery":[7,7],"faucet":[9,12],"tank":[9,13],"warung":[33,7],"benchN":[34,9],"table":[34,10],"benchS":[34,12],"nest":[37,15],"feeder":[40,14],"compost":[43,16],"east":[45,20]}};
@@ -170,28 +312,28 @@ const core=(function core(){
   const joinsRoad=ends[0]===12&&ends[1]===20&&layers.slice(2,4).some(l=>near(...ends,l));
   return {tiles:tiles.length,conflicts,throughFrontages,joinsRoad,startsAtHome:starts.join(",")===D.targets.home.join(",")};
  }
- const initial=()=>({x:D.spawn[0],y:D.spawn[1],dir:"front",plots:{},irrigation:false,day:1,seeds:12,harvest:0});
+ const initial=()=>({x:D.spawn[0],y:D.spawn[1],dir:"front",canonicalPlots:[],plots:{},irrigation:false,day:1,seeds:12,harvest:0,message:""});
  const move=(s,d)=>{if(!dirs[d])return s;const [dx,dy]=dirs[d],x=s.x+dx,y=s.y+dy;return blocked(x,y)?{...s,dir:d}:{...s,x,y,dir:d}};
- const action=(s,a)=>{const [dx,dy]=dirs[s.dir],x=s.x+dx,y=s.y+dy,k=x+","+y,p=s.plots[k];
+ // HD movement and reachability stay in display space. Only plot identity is translated.
+ const withFarm=(s,canonicalPlots)=>({...s,canonicalPlots,plots:Object.fromEntries(sharedProjection.projectPlots(canonicalPlots).map(p=>[p.x+","+p.y,{stage:p.stage,wet:p.watered,yields:p.harvests??0}]))});
+ const nextDay=s=>withFarm({...s,day:s.day+1,message:"Hari berikutnya."},sharedFarm.advanceCropDay(s.canonicalPlots,s.day+1,s.irrigation));
+ const action=(s,a)=>{const [dx,dy]=dirs[s.dir],x=s.x+dx,y=s.y+dy;
   const faucet=D.objects.find(o=>o[0]==="faucet");
-  if(a==="irrigation"&&x===faucet[2]&&y===faucet[3])return {...s,irrigation:!s.irrigation,plots:Object.fromEntries(Object.entries(s.plots).map(([k,v])=>[k,{...v,wet:(!s.irrigation&&v.stage>=0)||v.wet}]))};
+  if(a==="irrigation"&&x===faucet[2]&&y===faucet[3])return withFarm({...s,irrigation:!s.irrigation},s.irrigation?s.canonicalPlots:sharedFarm.waterFarmPlots(s.canonicalPlots));
   if(a==="rest"&&x===3&&y===4)return nextDay(s);
-  if(!farm(x,y))return s;
-  let n={...s,plots:{...s.plots}};
-  if(a==="hoe"&&!p)n.plots[k]={stage:-1,wet:false};
-  else if(a==="plant"&&p?.stage===-1&&s.seeds>0){n.plots[k]={stage:0,wet:s.irrigation,yields:0};n.seeds--}
-  else if(a==="water"&&p&&p.stage>=0)n.plots[k]={...p,wet:true};
-  else if(a==="harvest"&&p?.stage===3){const yields=(p.yields||0)+1;if(yields>=4)delete n.plots[k];else n.plots[k]={stage:1,wet:s.irrigation,yields};n.harvest++}
-  else return s;return n};
- const nextDay=s=>({...s,day:s.day+1,plots:Object.fromEntries(Object.entries(s.plots).map(([k,p])=>[k,{...p,stage:p.stage>=0&&p.wet?Math.min(3,p.stage+1):p.stage,wet:s.irrigation&&p.stage>=0}]))});
+  if(!farm(x,y)||!["hoe","plant","water","harvest"].includes(a))return s;
+  const at=sharedProjection.toLegacy({x,y}),result=sharedFarm.farmMutation(s.canonicalPlots,s.seeds,s.irrigation,at,a==="plant"?"seed":a);
+  if(!result.changed)return s;
+  return withFarm({...s,seeds:result.seeds,harvest:s.harvest+result.harvestDelta,message:result.message},result.plots);
+ };
  const frame=(clip,seconds,fps)=>Math.floor(Math.max(0,seconds)*fps)%counts[clip];
  const expected=()=>Object.entries(counts).flatMap(([clip,n])=>Object.keys(dirs).flatMap(d=>Array.from({length:n},(_,i)=>"A01-"+clip+"-"+d+"-"+String(i).padStart(2,"0")+".png")));
  function reach(){const q=[D.spawn],seen=new Set([D.spawn.join(",")]);for(let i=0;i<q.length;i++){const [x,y]=q[i];for(const [dx,dy] of Object.values(dirs)){const a=x+dx,b=y+dy,k=a+","+b;if(!blocked(a,b)&&!seen.has(k)){seen.add(k);q.push([a,b])}}}return seen}
  function audit(){const boxes=[...D.objects.map(o=>o.slice(2,6)),...D.farms];let overlaps=0;for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const [x,y,w,h]=boxes[i],[a,b,c,d]=boxes[j];if(x<a+c&&x+w>a&&y<b+d&&y+h>b)overlaps++}const seen=reach();return {footprints:boxes.length,clear:boxes.filter(b=>layers.every(l=>gap(b,l)>0)).length,overlaps,plots:D.farms.reduce((n,b)=>n+b[2]*b[3],0),reachablePlots:[...seen].filter(k=>farm(...k.split(",").map(Number))).length,targets:Object.values(D.targets).filter(p=>seen.has(p.join(","))).length,reachable:seen.size}}
 
  function route(s,goals){const target=new Set(goals.map(p=>p.join(","))),q=[[s.x,s.y]],prev=new Map([[q[0].join(","),null]]);for(let i=0;i<q.length;i++){const [x,y]=q[i],key=x+","+y;if(target.has(key)){let steps=[],k=key;while(prev.get(k)){let r=prev.get(k);steps.push(r.d);k=r.key}return steps.reverse()}for(const [d,[dx,dy]] of Object.entries(dirs)){const a=x+dx,b=y+dy,k=a+","+b;if(!blocked(a,b)&&!prev.has(k)){prev.set(k,{key,d});q.push([a,b])}}}return null}
- function selfTest(){let n=0;const check=(v,m)=>{if(!v)throw Error(m);n++};const a=audit();check(W*T===1920&&H*T===960,"dimensions");check(expected().length===128&&new Set(expected()).size===128,"frames");check(a.plots===48&&a.reachablePlots===48,"plots");check(a.footprints===19&&a.clear===19&&!a.overlaps,"footprints");check(a.targets===13,"approaches");check(!blocked(...D.spawn),"spawn");check(blocked(3,2)&&blocked(11,2)&&blocked(33,4),"buildings");check(blocked(23,10)&&!blocked(23,20),"water/deck");check(blocked(0,20)&&blocked(47,20)&&blocked(19,0)&&blocked(19,23),"locked seams");let s=initial();const steps=route(s,[[33,7]]);check(steps&&steps.length>0,"cross bank path");for(const d of steps){s=move(s,d);check(!blocked(s.x,s.y),"safe route step")}check(s.x===33&&s.y===7,"destination");check(route(initial(),[[23,10]])===null,"unreachable");s={...initial(),x:2,y:7,dir:"front"};s=action(s,"hoe");check(s.plots["2,8"]?.stage===-1,"hoe");s=action(s,"plant");check(s.seeds===11,"plant");for(let i=0;i<3;i++)s=nextDay(action(s,"water"));check(s.plots["2,8"].stage===3,"growth");s=action(s,"harvest");check(s.harvest===1,"harvest");check(!Object.keys(initial().plots).length,"reset");check(action({...initial(),dir:"back"},"hoe").plots!==undefined,"safe invalid action");check(action(initial(),"rest").day===1,"rest is limited to the home approach");const rested=action({ ...initial(), x:3, y:5, dir:"back", plots:{"2,8":{stage:0,wet:true,yields:0}} },"rest");check(rested.day===2&&rested.plots["2,8"].stage===1&&!rested.plots["2,8"].wet,"home rest advances one watered crop stage and rolls the day");const p=auditFootpath();check(p.tiles===30,"footpath tile count");check(p.conflicts.length===0,"footpath avoids collisions and farms");check(p.startsAtHome&&p.throughFrontages,"footpath home and shed access");check(p.joinsRoad,"footpath joins riverside road");return n}
- return {D,W,H,T,dirs,counts,farm,blocked,initial,move,action,nextDay,frame,expected,selfTest,audit,route,footpath,pathTiles,auditFootpath}
+ function selfTest(){let n=0;const check=(v,m)=>{if(!v)throw Error(m);n++};const a=audit();check(W*T===1920&&H*T===960,"dimensions");check(expected().length===128&&new Set(expected()).size===128,"frames");check(a.plots===48&&a.reachablePlots===48,"plots");check(a.footprints===19&&a.clear===19&&!a.overlaps,"footprints");check(a.targets===13,"approaches");check(!blocked(...D.spawn),"spawn");check(blocked(3,2)&&blocked(11,2)&&blocked(33,4),"buildings");check(blocked(23,10)&&!blocked(23,20),"water/deck");check(blocked(0,20)&&blocked(47,20)&&blocked(19,0)&&blocked(19,23),"locked seams");let s=initial();const steps=route(s,[[33,7]]);check(steps&&steps.length>0,"cross bank path");for(const d of steps){s=move(s,d);check(!blocked(s.x,s.y),"safe route step")}check(s.x===33&&s.y===7,"destination");check(route(initial(),[[23,10]])===null,"unreachable");s={...initial(),x:2,y:7,dir:"front"};s=action(s,"hoe");check(s.plots["2,8"]?.stage===-1,"hoe");s=action(s,"plant");check(s.seeds===11,"plant");for(let i=0;i<3;i++)s=nextDay(action(s,"water"));check(s.plots["2,8"].stage===3,"growth");s=action(s,"harvest");check(s.harvest===1,"harvest");check(s.canonicalPlots[0].x===3&&s.canonicalPlots[0].y===8&&s.canonicalPlots[0].stage===1,"canonical plot identity and regrowth");check(s.plots["2,8"].yields===1&&s.plots["2,8"].wet===s.canonicalPlots[0].watered,"projected visual state");check(sharedFarm.advanceCropDay([{x:3,y:8,stage:0,watered:false}],5,false)[0].watered,"legacy rainy day");check(!Object.keys(initial().plots).length,"reset");check(action({...initial(),dir:"back"},"hoe").plots!==undefined,"safe invalid action");check(action(initial(),"rest").day===1,"rest is limited to the home approach");const rested=action(withFarm({ ...initial(), x:3, y:5, dir:"back" },[{x:3,y:8,stage:0,watered:true}]),"rest");check(rested.day===2&&rested.plots["2,8"].stage===1&&!rested.plots["2,8"].wet,"home rest advances one watered crop stage and rolls the day");const p=auditFootpath();check(p.tiles===30,"footpath tile count");check(p.conflicts.length===0,"footpath avoids collisions and farms");check(p.startsAtHome&&p.throughFrontages,"footpath home and shed access");check(p.joinsRoad,"footpath joins riverside road");return n}
+ return {D,W,H,T,dirs,counts,farm,blocked,initial,move,action,nextDay,frame,expected,selfTest,audit,route,footpath,pathTiles,auditFootpath,withFarm}
 })();const manifest=[{"file":"A01-idle_9-back-00.png","sha256":"b51c19275618bd6e48443fc2af3ca783c054b8b0a981af8835bc462f734ab359","alpha_bounds":[166,56,342,480]},{"file":"A01-idle_9-back-01.png","sha256":"6eec6f1f8d4409c415b871e8569de7420a5f46df2cc5f61131ac1588cf70d05f","alpha_bounds":[169,55,343,480]},{"file":"A01-idle_9-back-02.png","sha256":"13542dce0fc8b86d996f26781846dabaa9b8ce06d536bbc62add5901505fa7da","alpha_bounds":[171,55,344,480]},{"file":"A01-idle_9-back-03.png","sha256":"085ac553b13adc64ba1d24c3d0ec2daf67e8da19ce6edfad2a323464ad55f259","alpha_bounds":[169,56,343,480]},{"file":"A01-idle_9-back-04.png","sha256":"f6760d23f99f9e0c2adc405325d8d9d42b8d97babb1b74b05873b164211ac502","alpha_bounds":[167,56,343,480]},{"file":"A01-idle_9-back-05.png","sha256":"4cdb5950c4eb025df9bb47d8d0942c160310521039f2cffd2307b28e6aa3385b","alpha_bounds":[164,55,341,480]},{"file":"A01-idle_9-back-06.png","sha256":"aef85fab78485d14c117b5fb355a17e27d80544a299bcae1ae3baf4d235bf8fa","alpha_bounds":[162,55,340,480]},{"file":"A01-idle_9-back-07.png","sha256":"b03e4da73d3374bfa3c1fc99b93bc5a797505408b937f701f0830e2626635de6","alpha_bounds":[164,56,341,480]},{"file":"A01-idle_9-front-00.png","sha256":"e62dd211ac6116253a8fe43c9d1c1602959737e3dd85dcc297d9d482d57cd2ee","alpha_bounds":[170,56,346,480]},{"file":"A01-idle_9-front-01.png","sha256":"25cd2451c50ae4fb49267cbf16ba792b338ce6deacee6f8dc9eb8e738420b417","alpha_bounds":[169,55,343,480]},{"file":"A01-idle_9-front-02.png","sha256":"8a6ad056fbd2aae55e42044fb8e62c9b5f7ddcc46b5426718eb8fdeabbe8bedc","alpha_bounds":[168,55,341,480]},{"file":"A01-idle_9-front-03.png","sha256":"09e156e9a38c94f11a862ae2d23dfaa05470ef5e86f249be5deac20da7ef638e","alpha_bounds":[169,56,343,480]},{"file":"A01-idle_9-front-04.png","sha256":"9d72ae717afc2f27ba41425e373babb40af79a1bddcc72698e65a536fbba3ebc","alpha_bounds":[169,56,345,480]},{"file":"A01-idle_9-front-05.png","sha256":"e6a1eea98143afd89e79ab6e94add47f1721ae9278f0b2fbc4b1a878e2667c8b","alpha_bounds":[171,55,348,480]},{"file":"A01-idle_9-front-06.png","sha256":"41ee64e5077982dbd6a8f0d0bedb2a4b1769c89e65a0f58ea5dc5df45de0d12a","alpha_bounds":[172,55,350,480]},{"file":"A01-idle_9-front-07.png","sha256":"be46c6856d589b361cb2b3266225d612c86c129604e5fba9d9bcadda323bda4c","alpha_bounds":[171,56,348,480]},{"file":"A01-idle_9-left-00.png","sha256":"3ffe0f595a05e08307a409efff3dfbd72034ad06dedf45aa682b94855997bccc","alpha_bounds":[224,56,317,480]},{"file":"A01-idle_9-left-01.png","sha256":"92242a4c2bfb92f0998a35f60d322b56a755aa0646e811867520d080dddabb49","alpha_bounds":[224,55,319,480]},{"file":"A01-idle_9-left-02.png","sha256":"ac07fcce7b6d1a47e1cb265fb346b14ea049fd4220b64db347887057dd50b72e","alpha_bounds":[224,55,319,480]},{"file":"A01-idle_9-left-03.png","sha256":"09d8779d2ec21661619e68e159e3518067b07189bd791aeec46b10367ee5d162","alpha_bounds":[224,56,319,480]},{"file":"A01-idle_9-left-04.png","sha256":"f9b1c053ef7944a1e4f0195385f4a08ea7b8b1031d42ddbde0bd0e96a6e3bff7","alpha_bounds":[224,56,316,480]},{"file":"A01-idle_9-left-05.png","sha256":"3e60244239240e61addbceff1dd648bbc9d887ccfb915be9540f277b688553e1","alpha_bounds":[224,55,316,480]},{"file":"A01-idle_9-left-06.png","sha256":"a0c8f4f4e4035f6c3ab427bd5f60a67ac79e6755d55fba7e3daa83513bfb3f65","alpha_bounds":[224,55,316,480]},{"file":"A01-idle_9-left-07.png","sha256":"879bae34a0af8daadc8a2e7d52af7c29228570003c6b52a3cd95a31f8d5c823c","alpha_bounds":[224,56,315,480]},{"file":"A01-idle_9-right-00.png","sha256":"7042f149a9979d53495173533b3bcd4ea509d21a77e883df4f2c67a2e8e37c27","alpha_bounds":[195,56,288,480]},{"file":"A01-idle_9-right-01.png","sha256":"abbe6617da9f27742eae28f7ccbb18142e21d9aba433ed1d195f9c9410463b75","alpha_bounds":[193,55,288,480]},{"file":"A01-idle_9-right-02.png","sha256":"3d8526d43beccafb24f271a9167cac222baa201f1cfb4e8c02c439ec09e88e8a","alpha_bounds":[193,55,288,480]},{"file":"A01-idle_9-right-03.png","sha256":"7f25857890b1a83857de282176c6b2aad98de54fe3b809c400c6168fcc7b16a5","alpha_bounds":[193,56,288,480]},{"file":"A01-idle_9-right-04.png","sha256":"c22966155a4bb15eacdbad3e9a922ca391b06535ac9da0591059961e97e11094","alpha_bounds":[196,56,288,480]},{"file":"A01-idle_9-right-05.png","sha256":"5276ef4fcd646b16d1a816c8a9105ebbbac3375809c77e127ff5f4d8bec5e36a","alpha_bounds":[196,55,288,480]},{"file":"A01-idle_9-right-06.png","sha256":"c8586bb75e1ff26af2f0cc5609c2efb3fb7c9e800a1faa14077f08ef4c928638","alpha_bounds":[196,55,288,480]},{"file":"A01-idle_9-right-07.png","sha256":"fc89fe3d3aaeacad40e9a490c4eec86899492ff9bf2677ceb63cebd1ef17d320","alpha_bounds":[197,56,288,480]},{"file":"A01-running-back-00.png","sha256":"976a190b93bebad682a7205208e5e91494998fdb323a5352aa8aa16eb89dff85","alpha_bounds":[168,59,337,473]},{"file":"A01-running-back-01.png","sha256":"33d6e1d213617ce9a243ff7037120bea8f8ff81c2669fea6b5e7a588967c6acf","alpha_bounds":[173,51,340,465]},{"file":"A01-running-back-02.png","sha256":"92820b25a64d196f79c4a6a5bf2a478a2510fb1faa3fc6b1f810762b0e9ea1eb","alpha_bounds":[171,46,338,452]},{"file":"A01-running-back-03.png","sha256":"9d9bb6d8cb7d5b9328197acd605e6c42b059b760653b660e924a666b6743597c","alpha_bounds":[171,50,337,456]},{"file":"A01-running-back-04.png","sha256":"53a846a7f9075997e5c82259018700b36a665a49799cafdd9ad30ad92d1ec5eb","alpha_bounds":[171,58,338,472]},{"file":"A01-running-back-05.png","sha256":"8d4aa162f69d96c1116184b47bc3781b0048fc934055edeb375810912e2e2bc2","alpha_bounds":[171,64,347,472]},{"file":"A01-running-back-06.png","sha256":"3c37d6d4fd3c86071930963c323e8765d2073cb62a8c677442ce546179a2d9ae","alpha_bounds":[171,61,347,477]},{"file":"A01-running-back-07.png","sha256":"bee21b4a9bc728e197b7b4c0f16ec6d9728883c76a89fc1ce505fefa07b21bb9","alpha_bounds":[171,52,342,452]},{"file":"A01-running-back-08.png","sha256":"a96dacf13ad309e860911829ac4b1d598d1b46b92a81ab23c401d58a03018a26","alpha_bounds":[171,46,344,455]},{"file":"A01-running-back-09.png","sha256":"6d6c422fd90c269fb9b79a4f48a8ef8984d096527ee6563cb7af3d609ab3c0a5","alpha_bounds":[169,47,351,457]},{"file":"A01-running-back-10.png","sha256":"c713aa761043061923bfbed33c5410d8724e08c4acc5d14a0218f5b8a9518409","alpha_bounds":[169,54,340,472]},{"file":"A01-running-back-11.png","sha256":"a3a71c790ff0ac51ce1fdca8bd6f49dae047f6d01fffadf77858ac3a52dbcb0b","alpha_bounds":[169,59,338,473]},{"file":"A01-running-front-00.png","sha256":"18ac801c3998f442d88f0d9032c95c9c79ea1b72253179578e9a52d9bcacd359","alpha_bounds":[175,59,344,473]},{"file":"A01-running-front-01.png","sha256":"f321dc505c7dfa825e7008dddb29be2521e89152b17bcb34fa28c4502c5b13be","alpha_bounds":[172,51,339,465]},{"file":"A01-running-front-02.png","sha256":"9b85d04753d8fbc77ad4bddaa1bf39e9ebe3c20fe7785b8bad05a2607d9a73e1","alpha_bounds":[174,46,341,452]},{"file":"A01-running-front-03.png","sha256":"73c4bbbc244de998082748edd0900e811c591e06235b21d2b77b1cec6600e458","alpha_bounds":[175,50,341,456]},{"file":"A01-running-front-04.png","sha256":"8e9a38df78635ecaae5eddccb2f74989a1d50becead77fa06ba83767b5ec4d66","alpha_bounds":[174,58,341,472]},{"file":"A01-running-front-05.png","sha256":"6b094f7874c23fa7b7ddc9a22ebd3949a1e9a686fa8277b20afa93c30cc00b2c","alpha_bounds":[165,64,341,472]},{"file":"A01-running-front-06.png","sha256":"4d667454c20b9bafa917e1fcae8771ff7fb1cb381b825f4d8ff3209ab995d41c","alpha_bounds":[165,61,341,477]},{"file":"A01-running-front-07.png","sha256":"40ba3338c820c2f720fcda6dd9f3206a8d2afb8eec5d2e85c02d43b457b570dd","alpha_bounds":[170,52,341,452]},{"file":"A01-running-front-08.png","sha256":"ca8b4f97aa663774a2767c9681df2ec925eb2f0a8ee220a690f020867c5234b1","alpha_bounds":[168,46,341,455]},{"file":"A01-running-front-09.png","sha256":"4f203b1dad5a1b8385493f74a8678db85de96614b9e0f8868db4ef0fd78bbb64","alpha_bounds":[161,47,343,457]},{"file":"A01-running-front-10.png","sha256":"494307dfae7c57125f05a911cb35183cdb5522ea1f0d3160327c4fc9465fb4e7","alpha_bounds":[172,54,343,472]},{"file":"A01-running-front-11.png","sha256":"83ae4787aaa704c3739f85674884b9e48ffa152b44813084b8dc1d108c6b30c3","alpha_bounds":[174,59,343,473]},{"file":"A01-running-left-00.png","sha256":"b3e03be8e6fefb6fca89cdb572af0fb59a47dbe70b4ff3e9f2df0134325a35c2","alpha_bounds":[132,59,373,473]},{"file":"A01-running-left-01.png","sha256":"053751c30e840ebff7b2ee1658700b18feb84c87a59a4f17c5ec17a458aeaec9","alpha_bounds":[146,51,420,465]},{"file":"A01-running-left-02.png","sha256":"f6e92bf936557709a37620888c27d4fc2069f0dc0cc203d5b66f1732d289ebaa","alpha_bounds":[154,46,456,452]},{"file":"A01-running-left-03.png","sha256":"752caebfdc00b4052c2b29a7ec8351bea3015a9d45cb3f557afe0236f9fdb8f8","alpha_bounds":[138,50,450,456]},{"file":"A01-running-left-04.png","sha256":"77c763393110856bca89bf4d89a8507f2579b560946ba7427a3f03c9e457318b","alpha_bounds":[185,58,407,472]},{"file":"A01-running-left-05.png","sha256":"c80d5a51edbb1dfb459d1d593dd515f07d5f32c32a8e94b0a01cafbfff134829","alpha_bounds":[145,64,359,472]},{"file":"A01-running-left-06.png","sha256":"7c12ae207c52d803159c5705fd5afca89babf0ead1c2cd1d674a0f5770a31b13","alpha_bounds":[137,61,390,477]},{"file":"A01-running-left-07.png","sha256":"4ef44837f300a1a801302b237d9fc6e211f9ac3befcd3a803a7f3a4794006763","alpha_bounds":[148,52,442,452]},{"file":"A01-running-left-08.png","sha256":"2b87be90fc83d024f09fc4abd2df5b5e4a155cfe6434d6be75a356483c7d0c2e","alpha_bounds":[153,46,471,455]},{"file":"A01-running-left-09.png","sha256":"392c47f60836b3d867a595d86fc70526ec5d03e1686db8234de52adbdd2b950f","alpha_bounds":[125,47,458,457]},{"file":"A01-running-left-10.png","sha256":"973e198906841ec4c8317907c3c3a41167d6219f1c239e71fead2c02376c0648","alpha_bounds":[167,54,417,472]},{"file":"A01-running-left-11.png","sha256":"109a6a194f11cf4388d02e87f753941673af5e804e3eac16b492bad3ecf91da7","alpha_bounds":[155,59,384,473]},{"file":"A01-running-right-00.png","sha256":"af388efadaedf8144058fbfafdf4866cc4980cb878e5503e50c4685473cc1d98","alpha_bounds":[139,59,380,473]},{"file":"A01-running-right-01.png","sha256":"e6e18a9ee1587915dffa335058e5a73c56565a113e2df058b512507aab656d80","alpha_bounds":[92,51,366,465]},{"file":"A01-running-right-02.png","sha256":"558a2c76c4352040255e3b5c24bd90fd69c8867d405b0b542fe33b191cb2d67f","alpha_bounds":[56,46,358,452]},{"file":"A01-running-right-03.png","sha256":"c51cc424114f327cf16379251e384ce6d29b2ea30cc68d5720e12655e2ffe1e4","alpha_bounds":[62,50,374,456]},{"file":"A01-running-right-04.png","sha256":"af5d887f1c86d18aca6c4b689ecf065e5d9febbff7caf9ace23c9736c685609b","alpha_bounds":[105,58,327,472]},{"file":"A01-running-right-05.png","sha256":"d6586d2b32ecffcd5ba00a27ffcb490105ee61d628a50e630b53f7c5deab2fb7","alpha_bounds":[153,64,367,472]},{"file":"A01-running-right-06.png","sha256":"8b33ad7f9da8bc2c3ebebeda4f640a4ed45b350e05d2b6d7bef0da948552e4fd","alpha_bounds":[122,61,375,477]},{"file":"A01-running-right-07.png","sha256":"fb21a0562b35f79650e71a3a607f2853f8f6e46939e37f7328c80a6f390a14c3","alpha_bounds":[70,52,364,452]},{"file":"A01-running-right-08.png","sha256":"7e2f9395c68f51db778b3850b5e9cba17da646ac1f4310bb9ebc58b4b4941e5d","alpha_bounds":[41,46,359,455]},{"file":"A01-running-right-09.png","sha256":"02a65946dd868fa78ff7277d3130bbb77c86465f5e87d780b3db022da3e310c9","alpha_bounds":[54,47,387,457]},{"file":"A01-running-right-10.png","sha256":"6cb9d0ff39e44b007bd7fd80a0093bce53e1f9b3ea140c9e94d9690db52e5cae","alpha_bounds":[95,54,345,472]},{"file":"A01-running-right-11.png","sha256":"440de0e38c6dda60a48775632a71eb36c182fec5b3955eb7297a52fc41df4daf","alpha_bounds":[128,59,357,473]},{"file":"A01-walking-back-00.png","sha256":"5865280ff07a7b554b78426ced823b9631f40083548d7c063bd264d680f745fd","alpha_bounds":[177,41,335,469]},{"file":"A01-walking-back-01.png","sha256":"2197a95e908bcd385be8ac6cb644990784d910dc5c78a38bbb870ce43fee1357","alpha_bounds":[179,40,340,468]},{"file":"A01-walking-back-02.png","sha256":"8a32a5e3bac70b0b32b3adc7cf207035a762be9d5ba2192b3fcaa5b0a0cfa214","alpha_bounds":[183,48,342,470]},{"file":"A01-walking-back-03.png","sha256":"2e562aed719ebef2d5a8fc8048e6e17bc928dd8acc7ca399bbe44e289d03b4df","alpha_bounds":[183,54,341,473]},{"file":"A01-walking-back-04.png","sha256":"10b3371d62451d74760709b8939b8e04360a02cadabc4d8afddb1fd9ddac5569","alpha_bounds":[178,55,340,472]},{"file":"A01-walking-back-05.png","sha256":"9a1dfdb8a43e0104ccc897ea05a9cfbda3a6be5ba803b5f9f36521b8d61b7206","alpha_bounds":[176,51,340,471]},{"file":"A01-walking-back-06.png","sha256":"148b61e522963758c0d8fc5302893339a5d9f2471053143e171ca16f2013d70b","alpha_bounds":[177,44,338,470]},{"file":"A01-walking-back-07.png","sha256":"8e856bfc5f57c6092c60a43181563ee96ea8512de4f3a92f7edb21b39db7a714","alpha_bounds":[179,43,332,470]},{"file":"A01-walking-back-08.png","sha256":"3d20d9f8e75e5d8d9428d5e5a48c8a4c0f84719e1194e2ff83af556d33762581","alpha_bounds":[180,47,327,470]},{"file":"A01-walking-back-09.png","sha256":"9b415397b732a7338387a817ad5d658e14ee2d5918a4e170bf3b5518b0b07ca1","alpha_bounds":[180,54,326,473]},{"file":"A01-walking-back-10.png","sha256":"11a3ddf49f68f66cf97b19789786b8e1c363b7506ebe1c732a017d8526007fa2","alpha_bounds":[177,55,330,470]},{"file":"A01-walking-back-11.png","sha256":"e9e5bf7ecdffe144178620b31cf67cc4fe80c42bf9a3140a45df561c802dadd4","alpha_bounds":[176,49,334,469]},{"file":"A01-walking-front-00.png","sha256":"d700640e726738a3729a16603c4811ee0e6461be877a011ca6d23e3b7ba3ea4c","alpha_bounds":[177,41,335,469]},{"file":"A01-walking-front-01.png","sha256":"5147d9bdbf1243b09fcbb05bca4b33b086198842185defa483f4bec6c6f26721","alpha_bounds":[172,40,333,468]},{"file":"A01-walking-front-02.png","sha256":"fdf06b60b498d2f442d3827a777fcf1211f4c03f47dee8e4af3348aa81e01f82","alpha_bounds":[170,48,329,470]},{"file":"A01-walking-front-03.png","sha256":"2a10e39e909601ff5fd29403a8b4ea3f0b0e357c5959bbd3463ee017d4bb6f8d","alpha_bounds":[171,54,329,473]},{"file":"A01-walking-front-04.png","sha256":"c1adf35ea1cd1bed605595224c63d67fbe3c7e19dbdd6c1f4d20611538ad78e0","alpha_bounds":[172,55,334,472]},{"file":"A01-walking-front-05.png","sha256":"c9f1a37c1ac4dcc44907566434f62f3e249efe7c480926b1c064838b02333917","alpha_bounds":[172,51,336,471]},{"file":"A01-walking-front-06.png","sha256":"e54cf2949ede61f836cb911c17aac90d30e9dd8ed1c3cd2ec3bf8040e3d68d80","alpha_bounds":[174,44,335,470]},{"file":"A01-walking-front-07.png","sha256":"899deb252875417b31539ccf37c0d4075a35bda4db4288ef2a5bd6be54d6cdb7","alpha_bounds":[180,43,333,470]},{"file":"A01-walking-front-08.png","sha256":"505e1ed06c6d610981d79d486af7085734284c099fe0b6b65e63060100f4ed98","alpha_bounds":[185,47,332,470]},{"file":"A01-walking-front-09.png","sha256":"334184a6f14c5d2af0167ceb62b0eb82769fbd1cc1403b18b8632ef5c1194335","alpha_bounds":[186,54,332,473]},{"file":"A01-walking-front-10.png","sha256":"f3983340bf05efcfce4599c6f38a141651e487b4178a77725acd173d278319c3","alpha_bounds":[182,55,335,470]},{"file":"A01-walking-front-11.png","sha256":"9d7d79ced6ea6b8851e2bfe728fb54590f1cb89b31d6f255cddf3919be107e60","alpha_bounds":[178,49,336,469]},{"file":"A01-walking-left-00.png","sha256":"58328cb288f14c813420fb9efe2930889cd646c91841fb639fc4dc82f53db130","alpha_bounds":[209,41,312,469]},{"file":"A01-walking-left-01.png","sha256":"93deb01efa726a9561f32219d4d3669992c5e34d96e53d32f95d093e83a64150","alpha_bounds":[153,40,314,468]},{"file":"A01-walking-left-02.png","sha256":"a1428c57f91e4d7ff4b52a2ca440d38a75c4f8fda018df7fe5daf08d64eedd1c","alpha_bounds":[106,48,342,470]},{"file":"A01-walking-left-03.png","sha256":"d0b2a740836df2b38fb60836b279aa75e1815f930afa0a553d73f9558b099931","alpha_bounds":[121,54,377,473]},{"file":"A01-walking-left-04.png","sha256":"e5467e139a45dbcb5f160810ab7463d2d22c49a8d9033d6ee11b38dee1115ca8","alpha_bounds":[156,55,397,472]},{"file":"A01-walking-left-05.png","sha256":"a518b748f7e8ebceed2e232b1bd1ff2fca8bc3b795a6110f30bf7c823be17591","alpha_bounds":[184,51,368,470]},{"file":"A01-walking-left-06.png","sha256":"8b4ec3351f5c7381f14742478cea6e3581a5e7267049e7f8bb4b1a4eb442ec94","alpha_bounds":[211,44,316,470]},{"file":"A01-walking-left-07.png","sha256":"fe4f6186b83bc158c2a1e6684ec60499b0cb0e6abc11b21a7559f566d982a87c","alpha_bounds":[166,43,316,470]},{"file":"A01-walking-left-08.png","sha256":"228c98fa447fbdb7c3167df15354dec12e78cc0bedfbc06f7f00d852a681bc66","alpha_bounds":[114,47,347,470]},{"file":"A01-walking-left-09.png","sha256":"360b879c322f0b1240d826933fa90467017cf1664d9cc71f1ff670fe44b903fa","alpha_bounds":[126,54,382,473]},{"file":"A01-walking-left-10.png","sha256":"115954165d66f9c61c25227f8c354dce3df0cf181e52f7b42f07e346df3a5f10","alpha_bounds":[158,55,400,470]},{"file":"A01-walking-left-11.png","sha256":"86e66f3bb225886e24a93af42d7e24d40c6fa96e473623a8f1bcca4d451c24fc","alpha_bounds":[184,49,368,469]},{"file":"A01-walking-right-00.png","sha256":"eb51a9e05fad53bb34346e6312604cc05e25e15751c29a2dd1ceb3a49a98b157","alpha_bounds":[200,41,303,469]},{"file":"A01-walking-right-01.png","sha256":"f8c32e955777553032c2bc9bb558c7dd6850175cf9e48168e06776a223dfce7c","alpha_bounds":[198,40,359,468]},{"file":"A01-walking-right-02.png","sha256":"f2799b020fa2fbcf575ef1dacbcae3de3b68bd51553c1f9f25c9a427b7c3ef8b","alpha_bounds":[170,48,406,470]},{"file":"A01-walking-right-03.png","sha256":"ca568d87314d876e94f23eba13f7e850db15690326bebff09d1acedb16e58e76","alpha_bounds":[135,54,391,473]},{"file":"A01-walking-right-04.png","sha256":"a87262c6c2be9466418484404f7a324eda8ae7501524d43483d2dcea5ae55b16","alpha_bounds":[115,55,356,472]},{"file":"A01-walking-right-05.png","sha256":"fd9ac26402730fedce5924c73485f66cfa40fdc13737723d729e0d85391dbd74","alpha_bounds":[144,51,328,470]},{"file":"A01-walking-right-06.png","sha256":"fbe3464084aa6ac0766114cf5fceca0be12b5c0ce45b422a7ea4e49d2c827501","alpha_bounds":[196,44,301,470]},{"file":"A01-walking-right-07.png","sha256":"88b9cae63687785ab04fc12478abd2ec969262c7e6c38f4958166cdaf5b8e731","alpha_bounds":[196,43,346,470]},{"file":"A01-walking-right-08.png","sha256":"45fe75b6e252068aef7b510de0faf98eabd8b962317fada410a92e235be1e375","alpha_bounds":[165,47,398,470]},{"file":"A01-walking-right-09.png","sha256":"91ff0ca2012fcbbd00a0ceb2080a95d58e84aa8ea0a7e0d384f6e96041928555","alpha_bounds":[130,54,386,473]},{"file":"A01-walking-right-10.png","sha256":"5422ea7d878b8687785a64a55771f4e0582fa15afd25e5965999ce9739c6db56","alpha_bounds":[112,55,354,470]},{"file":"A01-walking-right-11.png","sha256":"0fc18dd65b908769028f4ef39467c8253304623d2612e5e2804dcecba3ad01d5","alpha_bounds":[144,49,328,469]}];const $=id=>document.getElementById(id),world=$("world"),ctx=world.getContext("2d");let s=core.initial(),imgs=new Map(),busy=false,held=null,shift=false,lastStep=0,last=0,phase=0,previous="",clip="idle_9",lastReport=0,samples=[],pos={x:s.x,y:s.y};let fps={idle_9:8,walking:12,running:16},bodyReference=424.5,anchorY=480,loadedLabel="fixture tanpa aset",loadedCamera=null,activeCounts={...core.counts};const coreChecks=core.selfTest();$("readout").textContent="Core checks: "+coreChecks+" PASS";
 const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,"0")).join("");
 // Pinned individual PNGs from c3bda7376cfdab15fb2f224def500ea36215c48a. Same existing owners only; no new production asset admission.
@@ -338,7 +480,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
  if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Dalam model uji ini, petak bertanaman dianggap tersiram.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
  const p=s.plots[x+","+y],tool=$("tool").value,a=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
- if(!a){status("Pilih alat sesuai kondisi petak");return}const next=core.action(s,a);status(next===s?"Aksi tidak tersedia":"Aksi: "+a);s=next}
+ if(!a){status("Pilih alat sesuai kondisi petak");return}const next=core.action(s,a);status(next===s?"Aksi tidak tersedia":next.message);s=next}
  function target(x,y,run=false){if(gameMenu.open||held||stickId!==null)return;cancel();if(x<0||x>=core.W||y<0||y>=core.H)return;const kind=context(x,y),o=objectAt(x,y);
  let choices=[];
  if(o){const [id,,ox,oy,ow,oh]=o;const approaches=core.D.targets[id==="coop"?"nest":id];
@@ -598,7 +740,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  }
 
  // Codex candidate overlay: preserve the active owner footprint and full master aspect ratio.
- const codexCandidateRows=[{"id":"FRM-09","owner":"nursery","file":"FRM-09-seedling-nursery.png","sha256":"1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1","canvas":[1254,1254],"bounds":[177,212,1082,1072],"maxW":18,"maxH":16},{"id":"LST-13","owner":"compost","file":"LST-13-contained-compost-bin.png","sha256":"4bc385e9066c89fed646973d45a80872b09431416256c254830a448ee91057bb","canvas":[1536,1024],"bounds":[423,50,1113,963],"maxW":18,"maxH":22}];
+ const codexCandidateRows=[{"id":"FRM-09","owner":"nursery","file":"FRM-09-seedling-nursery.png","sha256":"1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1","canvas":[1254,1254],"bounds":[177,212,1082,1072],"maxW":18,"maxH":16},{"id":"LST-13","owner":"compost","file":"LST-13-contained-compost-bin.png","sha256":"4bc385e9066c89fed646973d45a80872b09431416256c254830a448ee91057bb","canvas":[1536,1024],"bounds":[423,50,1113,963],"maxW":18,"maxH":22},{"id":"VEG-01-v2","owner":"banana","file":"VEG-01-mature-banana-plant-imagegen-v2.png","sha256":"1e846ec9f95efccb5c1bd02905c4c3812b11753fa4ddc06a83160ea67db6fd1c","canvas":[1199,1312],"bounds":[9,8,1171,1300],"maxW":44,"maxH":60},{"id":"LST-06","owner":"feeder","file":"LST-06-empty-bamboo-chicken-feeder-imagegen.png","sha256":"35ad4ba2a0f74d84d6bf7ee100ed032c4ff6ba698183fedda5f92cfd92d2d3d7","canvas":[1774,887],"bounds":[144,78,1680,828],"maxW":18,"maxH":10},{"id":"PSL02-WO-398","owner":"benchN","file":"PSL02-WO-398-north-bench-imagegen.png","sha256":"31df6b9f705ead1b178c1499ac2a98d079960d0c81fe14b80bf85f26bea900a4","canvas":[1889,833],"bounds":[65,74,1817,796],"maxW":18,"maxH":12},{"id":"PSL02-WO-399","owner":"benchS","file":"PSL02-WO-399-south-bench-imagegen.png","sha256":"06b4d88ea3f8b4dded2dacf9657e6082707732f4550c519d4e1bfa1ea07d6556","canvas":[1888,833],"bounds":[235,80,1641,769],"maxW":18,"maxH":12}];
  const codexCandidateState={state:"PENDING",loaded:[],errors:[]},codexCandidateImages=new Map();
  function codexCandidateGeometry(row){
   const [w,h]=row.canvas,[l,t,r,b]=row.bounds,k=Math.min(row.maxW/(r-l),row.maxH/(b-t));
@@ -624,7 +766,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   ctx.drawImage(image,x-g.pivotX,y-g.pivotY,g.width,g.height);return true;
  }
  function paintReviewProp(id,x,y) {
-  if(paintCodexCandidate(id,x,y))return true;
+  if(!$("blueprint-only").checked&&paintCodexCandidate(id,x,y))return true;
   const placement=reviewProps[id];
   if(!placement)return false;
   const image=artImage(placement.image);
@@ -683,49 +825,10 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  addEventListener("resize",()=>{release();resize()});resize();requestAnimationFrame(draw);
 
 const refreshPslHud = (() => {
-  const map = $("psl-map");
-  const mapContext = map.getContext("2d");
-  const backdrop = document.createElement("canvas");
-  backdrop.width = map.width;
-  backdrop.height = map.height;
-  const terrain = backdrop.getContext("2d");
-  terrain.fillStyle = "#7f9a50";
-  terrain.fillRect(0, 0, map.width, map.height);
-  function traceMapCurve(points, color, width) {
-    const scaled = points.flatMap(([x, y]) => [x * map.width, y * map.height]);
-    terrain.strokeStyle = color;
-    terrain.lineWidth = width;
-    terrain.beginPath();
-    terrain.moveTo(...scaled.slice(0, 2));
-    terrain.bezierCurveTo(...scaled.slice(2));
-    terrain.stroke();
-  }
-  traceMapCurve(core.D.water, "#477e88", 19);
-  for (const road of core.D.roads) traceMapCurve(road.c, "#c6b286", road.w * map.height);
-  traceMapCurve(core.D.deck, "#d8be92", 9);
-  terrain.fillStyle = "#79563b";
-  for (const [x, y, width, height] of core.D.farms) terrain.fillRect(x * 4, y * 4, width * 4, height * 4);
-  terrain.fillStyle = "#9d4c32";
-  for (const [, , x, y, width, height, kind] of core.D.objects) {
-    if (kind === "building") terrain.fillRect(x * 4, y * 4, width * 4, height * 4);
-  }
-  let priorX, priorY, priorDay, priorSeeds, priorHarvest;
-  return function refreshHud() {
-    const { x, y, day, seeds, harvest } = s;
-    if (x === priorX && y === priorY && day === priorDay && seeds === priorSeeds && harvest === priorHarvest) return;
-    [priorX, priorY, priorDay, priorSeeds, priorHarvest] = [x, y, day, seeds, harvest];
-    $("psl-day").textContent = day;
-    $("psl-seeds").textContent = seeds;
-    $("psl-harvest").textContent = harvest;
-    mapContext.drawImage(backdrop, 0, 0);
-    mapContext.beginPath();
-    mapContext.arc((x + .5) * 4, (y + .5) * 4, 5, 0, Math.PI * 2);
-    mapContext.fillStyle = "#a22826";
-    mapContext.fill();
-    mapContext.strokeStyle = "#fff3be";
-    mapContext.lineWidth = 2;
-    mapContext.stroke();
-  };
+ let previous="";
+ return function(){const key=[s.day,s.seeds,s.harvest].join(",");if(key===previous)return;previous=key;
+ $("psl-day").textContent=s.day;$("psl-weather").textContent=sharedFarm.farmWeather(s.day);
+ $("psl-seeds").textContent=s.seeds;$("psl-harvest").textContent=s.harvest;};
 })();
  async function v3Fetch(group,paths){
  const result=[];for(let i=0;i<paths.length;i+=8){result.push(...await Promise.all(paths.slice(i,i+8).map(async path=>{

@@ -135,9 +135,12 @@ try {
     await page.waitForFunction(() => codexCandidateState.state !== "PENDING", { timeout: 30_000 });
     const candidateStatus = await page.evaluate(() => ({state:codexCandidateState.state,loaded:codexCandidateState.loaded,errors:codexCandidateState.errors,geometry:codexCandidateRows.map(row=>({owner:row.owner,...codexCandidateGeometry(row)}))}));
     assert.equal(candidateStatus.state,"READY");
-    assert.deepEqual(candidateStatus.loaded,["compost","nursery"]);
+    assert.deepEqual(candidateStatus.loaded,["banana","benchN","benchS","compost","feeder","nursery"]);
     assert.deepEqual(candidateStatus.errors,[]);
-    for(const g of candidateStatus.geometry){assert.ok(g.visibleWidth<=18.000001);assert.ok(g.visibleHeight<=(g.owner==="nursery"?16:22)+.000001);}
+    for(const g of candidateStatus.geometry){const limit=await page.evaluate(owner=>codexCandidateRows.find(row=>row.owner===owner),g.owner);assert.ok(g.visibleWidth<=limit.maxW+.000001);assert.ok(g.visibleHeight<=limit.maxH+.000001);}
+    assert.equal(await page.locator("#psl-map").count(),0);
+    assert.equal(await page.locator("#game-menu-button").isVisible(),true);
+    assert.equal(await page.evaluate(()=>{const world=document.getElementById("world").getBoundingClientRect(),hud=document.getElementById("psl-hud").getBoundingClientRect(),menu=document.getElementById("game-menu-button").getBoundingClientRect();return hud.bottom<=world.top+1&&menu.top>=world.bottom-1}),true);
 
     return page;
   }
@@ -200,6 +203,7 @@ try {
   await desktop.screenshot({ path: resolve(evidenceDir, "desktop-ripe-crop.png"), fullPage: true });
   await clickTile(desktop, 9, 8); // harvest
   await desktop.waitForFunction(() => s.harvest === 1 && s.plots["9,8"]?.stage === 1);
+  assert.deepEqual(await desktop.evaluate(()=>s.canonicalPlots.map(p=>[p.x,p.y,p.stage,p.harvests])),[[10,8,1,1]]);
   report.desktop = { status: "PASS", loop: "hoe → plant → water → rest ×3 → ripe → harvest", harvest: 1 };
   await desktop.close();
 
