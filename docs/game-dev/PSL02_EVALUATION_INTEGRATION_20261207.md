@@ -40,12 +40,13 @@ The local and deployed runs verify both image manifests and the grass material i
 - Vercel Tester project: `prj_ILDAG2g3JDJy9QzkXPZegbJF25e8`; domain: `https://yanzen-fl-tester.vercel.app`.
 - READY deployment: `dpl_Dr9gBiu2T6fpcY8uQkGRa3xAWyJH`, promoted from static candidate source commit `731ba92f8d4a404cefa23d92fb93aecb77e7bc74`. The 466-file dry run detected framework `Other`, no build command, and the deployment output had no function artifacts. This static package avoids the earlier project build failure caused by the Hobby plan's 12-function limit.
 - The existing stable domain was smoke-tested after promotion: `https://yanzen-fl-tester.vercel.app`. Previous production deployment kept for rollback: `dpl_AYDrbwfqcQMU5ircSdrfLyzz73WQ`.
-- Docker QA: BLOCKED because the owner-approved `YZ_SERVER7_ORIGIN` is unset. No fallback host was used and no Docker target was modified.
+- Local Docker Tester QA: PASS on 7 December 2026. The `yz-farm-life-tester-426eb97-qa` container served only the static Tester lab from a read-only bind mount on `127.0.0.1:3003:3000`; `PSL02_EVALUATION_BASE_URL=http://127.0.0.1:3003/` ran the existing smoke script against Docker. Results: 71 core checks, desktop PASS, mobile PASS at 390x844, zero NPC actors, zero off-origin requests and zero console errors. Evidence is in the external local directory `YZ-Docker-QA-evidence-426eb97` (desktop and mobile screenshots plus `psl02-evaluation.json`); it is not committed because it is machine-local QA evidence. Host port 3002 was occupied by Windows IP Helper Service, so it was left untouched and the Tester used loopback port 3003.
+- Server 7 release-target verification: BLOCKED because the owner-approved `YZ_SERVER7_ORIGIN` is unset. This variable remains reserved for the Server 7 private IPv4 target; local Tester Docker QA uses `PSL02_EVALUATION_BASE_URL` and does not substitute for Server 7 verification. No Server 7 target was modified.
 - Official remains blocked by strict motion, fidelity, atomic and visual-approval gates.
 
 ## Remaining gates
 
 1. Review the rendered artwork at the deployed desktop and mobile screenshots. The generated assets remain candidates, not approval of the whole scene.
 2. Verify the scene at a physical mobile device; only responsive mobile emulation was tested.
-3. Set the owner-approved internal Docker origin in the local environment, then run the isolated QA deploy and smoke; current Docker deployment is blocked.
+3. Set the owner-approved `YZ_SERVER7_ORIGIN` only when verifying the Server 7 release target, then run the isolated QA deploy and smoke. Local Docker Tester QA has passed separately and is not a Server 7 mirror.
 4. Run the repository's exact-SHA quality and security checks before any Official promotion. Official stays blocked by the existing strict motion, fidelity, and atomic gates until those gates pass.

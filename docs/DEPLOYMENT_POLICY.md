@@ -31,7 +31,9 @@ Official accepts only the final main SHA after all mandatory release gates pass:
 
 ### Internal HTTP origin
 
-Read `YZ_SERVER7_ORIGIN` from the owner-approved local environment (HTTP, private IPv4, port 3002; game at `/game`). Never commit its actual value or use a fallback; stop target verification when it is unset. Internal HTTPS is not required. Do not request a certificate, CA, domain or reverse proxy merely to satisfy a release check. Vercel continues to use HTTPS and normal TLS verification.
+Read `YZ_SERVER7_ORIGIN` from the owner-approved local environment (HTTP, private IPv4, port 3002; game at `/game`). This variable identifies Server 7 only: never set it to localhost, commit its actual value, or use a fallback. Stop Server 7 target verification when it is unset. Internal HTTPS is not required. Do not request a certificate, CA, domain or reverse proxy merely to satisfy a release check. Vercel continues to use HTTPS and normal TLS verification.
+
+For local anonymous PSL-02 Tester Docker QA, do not use `YZ_SERVER7_ORIGIN`. Run only the static `experiments/pasirluyu-hd-vertical-slice/tester-lab` package in a read-only container, bind the host port to loopback (prefer `127.0.0.1:3002:3000`; choose another free loopback port if 3002 is occupied), and set the existing smoke runner's `PSL02_EVALUATION_BASE_URL` to that exact `http://127.0.0.1:<port>/` origin. The smoke runner validates the landing page, linked routes, gameplay, desktop/mobile behavior, console errors and off-origin requests. This local Tester check has no application login, database, production API, credentials or real saves; it is not Server 7 release verification and does not prove authenticated `/game` behavior.
 
 HTTP does not encrypt traffic. Restrict Docker to the trusted LAN and use non-production QA accounts. Do not weaken authentication, cookies, RLS, origin checks or Vercel TLS. Verify the exact configured origin without redirects, compare SHA and roster, and test gameplay, login and saves. Report actual authentication or secure-context failures.
 
