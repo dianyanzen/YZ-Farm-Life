@@ -75,6 +75,7 @@ const report = {
   externalRequests: 0,
   consoleErrors: 0,
   game: null,
+  collision: null,
   desktop: null,
   mobile: null,
 };
@@ -244,6 +245,57 @@ try {
       walkableFootpath: true, bridgeContinuous: true, westApproach: true,
       shoreSlide: true, waterStopsMovement: true,
     }, "house–shed–bank–bridge respects loaded world geometry");
+    const collision = await page.evaluate(() => {
+      const maxChord = segments => Math.max(...segments.map(segment => Math.hypot(segment.dx, segment.dy)));
+      const tree = core.D.objects.find(object => object[0] === "tree2");
+      const sprite = tree && objectSprite(tree);
+      let alphaOpaqueHit = false, alphaTransparentPassThrough = false;
+      let alphaOpaqueFootBlocked = false, alphaTransparentFootWalkable = false;
+      if (sprite) {
+        const mask = alphaMask(sprite.image, sprite.width, sprite.height);
+        const threshold = Math.min(ALPHA_HIT, sprite.threshold ?? ALPHA_HIT);
+        const pointForPixel = (x, y) => [sprite.left + (x + 0.5) / mask.scaleX, sprite.top + (y + 0.5) / mask.scaleY];
+        let opaque = null, transparent = null;
+        for (let y = 0; y < mask.height && (!opaque || !transparent); y++) {
+          for (let x = 0; x < mask.width && (!opaque || !transparent); x++) {
+            const alpha = mask.alpha[y * mask.width + x];
+            if (!opaque && alpha >= threshold) opaque = pointForPixel(x, y);
+            if (!transparent && alpha < threshold) transparent = pointForPixel(x, y);
+          }
+        }
+        if (opaque) alphaOpaqueHit = objectAt(Math.floor(opaque[0] / TILE), Math.floor(opaque[1] / TILE), opaque) === tree;
+        if (transparent) alphaTransparentPassThrough = objectAt(Math.floor(transparent[0] / TILE), Math.floor(transparent[1] / TILE), transparent) === null;
+
+        const kind = tree[6], visibleBottom = sprite.top + sprite.pivotY;
+        const depth = Math.min(kind === "tree" ? 9 : 7, Math.max(kind === "tree" ? 4 : 2.5, sprite.visibleHeight * (kind === "tree" ? 0.22 : 0.3)));
+        let opaqueFoot = null, transparentFoot = null;
+        for (let y = visibleBottom - depth; y <= visibleBottom + 1 && (!opaqueFoot || !transparentFoot); y += 0.6) {
+          for (let x = sprite.left + 0.5; x < sprite.left + sprite.width - 0.5 && (!opaqueFoot || !transparentFoot); x += 0.6) {
+            const blocked = spriteFootBlocked(sprite, x, y, kind);
+            if (!opaqueFoot && blocked) opaqueFoot = [x, y];
+            if (!transparentFoot && !blocked && !spriteContains(sprite, x, y, threshold)) transparentFoot = [x, y];
+          }
+        }
+        if (opaqueFoot) alphaOpaqueFootBlocked = !groundAt(opaqueFoot[0], opaqueFoot[1]);
+        if (transparentFoot) alphaTransparentFootWalkable = groundAt(transparentFoot[0], transparentFoot[1]);
+      }
+      return {
+        riverSegments: riverBoundary.length,
+        deckSegments: deckBoundary.length,
+        maxRiverChord: maxChord(riverBoundary),
+        maxDeckChord: maxChord(deckBoundary),
+        alphaOpaqueHit,
+        alphaTransparentPassThrough,
+        alphaOpaqueFootBlocked,
+        alphaTransparentFootWalkable,
+      };
+    });
+    assert.ok(collision.riverSegments > 256 && collision.maxRiverChord <= 0.75, "river curve uses sub-pixel world-space collision segments");
+    assert.ok(collision.deckSegments > 128 && collision.maxDeckChord <= 0.75, "bridge collision follows its authored line at sub-pixel precision");
+    for (const key of ["alphaOpaqueHit", "alphaTransparentPassThrough", "alphaOpaqueFootBlocked", "alphaTransparentFootWalkable"]) {
+      assert.equal(collision[key], true, "PNG silhouette regression: " + key);
+    }
+    report.collision = { ...collision, ...route };
     const roadVisualRules = await page.evaluate(() => {
       const junctionX = core.D.roads[2].c[3][0] * MW;
       ctx.save();
