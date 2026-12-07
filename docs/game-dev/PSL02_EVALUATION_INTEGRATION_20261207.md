@@ -1,6 +1,6 @@
 # PSL-02 no-NPC evaluation integration
 
-Date: 7 December 2026. Status: local evaluation candidate / visual approval pending / deployment not run.
+Date: 7 December 2026. Status: Vercel Tester deployed from the latest candidate and smoke-verified / visual approval pending / Docker deployment blocked.
 
 ## Scope and rules
 
@@ -13,6 +13,7 @@ The pilot keeps the 48 x 24 tile / 1920 x 960 world, 40 px logical tiles, existi
 The measured game, science, and UX acceptance values live in `docs/game-dev/PSL02_EVALUATION_PARAMETERS_20261207.json`. The browser smoke reads the desktop/mobile viewport sizes, rest tile, plot reachability, and interaction count from that contract. It is explicitly a pilot evaluation contract, not production game configuration or a claim that the water model is physically validated.
 
 - The existing player moves with desktop keyboard/tap navigation or the mobile joystick and is depth-sorted with the fixed environment.
+- The nursery tray now sits in the open yard at tile (7,6), next to the player-to-garden path; its interaction target is (7,7), clear of the HUD and garden footprints.
 - The player can hoe a plot, plant a seed, water the plant, return to the existing home entrance to rest, advance one game day, and harvest a mature plant.
 - Rest is scoped to the existing home approach tile. It uses the pilot's existing one-stage-per-day crop rule and existing crop moisture flag; it adds no clock, stamina, save field, or economy.
 - The existing faucet interaction is an abstract gameplay flag. In this pilot it marks planted plots as watered. It does not establish a real source, pipeline, pressure, flow, or connection to the CIK river.
@@ -32,13 +33,19 @@ Command: `node scripts/deploy/smoke-psl02-evaluation.mjs <external-evidence-dire
 
 Observed on 7 December 2026: PASS. The exact browser run loaded 80 player frames, 22 existing environment files, and 355 pilot material/prop files. Core logic: 71 checks. Geometry: 19/19 footprints clear, zero overlap, 48/48 plots reachable, all 13 interaction targets reachable, 814 reachable tiles. Desktop executed hoe → plant → water → rest for three days → harvest, with harvest count 1. Mobile emulation at 390 x 844 exercised the joystick and primary action, with no horizontal overflow. Browser JavaScript errors: 0. Off-origin requests: 0. NPC actors: 0.
 
-The updated run verifies both image manifests and the grass material in rendered desktop/mobile sessions. Refreshed screenshots and report are stored in `docs/game-dev/evidence/psl02-evaluation-20261207/`. This browser smoke is not physical-device QA, owner visual approval, a real hydraulic simulation, release QA, deployment verification, or proof that the legacy Vercel and Docker targets have been updated.
+The local and deployed runs verify both image manifests and the grass material in rendered desktop/mobile sessions. On the deployed domain, the smoke passed with 71 core checks, 19/19 clear footprints, 48/48 reachable plots, 13/13 reachable interactions, no JS errors, no external requests and zero NPC actors. The root lab landing page and four linked routes returned HTTP 200 anonymously. The deployed grass and nursery response hashes exactly match their runtime catalog hashes. Refreshed screenshots and report are stored in `docs/game-dev/evidence/psl02-evaluation-20261207/`. Physical-device QA and owner visual approval remain pending; this is not a real hydraulic simulation or Official release QA.
+
+## Deployment record
+
+- Vercel Tester project: `prj_ILDAG2g3JDJy9QzkXPZegbJF25e8`; domain: `https://yanzen-fl-tester.vercel.app`.
+- READY deployment: `dpl_Dr9gBiu2T6fpcY8uQkGRa3xAWyJH`, promoted from static candidate source commit `731ba92f8d4a404cefa23d92fb93aecb77e7bc74`. The 466-file dry run detected framework `Other`, no build command, and the deployment output had no function artifacts. This static package avoids the earlier project build failure caused by the Hobby plan's 12-function limit.
+- The existing stable domain was smoke-tested after promotion: `https://yanzen-fl-tester.vercel.app`. Previous production deployment kept for rollback: `dpl_AYDrbwfqcQMU5ircSdrfLyzz73WQ`.
+- Docker QA: BLOCKED because the owner-approved `YZ_SERVER7_ORIGIN` is unset. No fallback host was used and no Docker target was modified.
+- Official remains blocked by strict motion, fidelity, atomic and visual-approval gates.
 
 ## Remaining gates
 
-1. Review the rendered art at real desktop and mobile scale. The generated nursery is one candidate, not approval of the whole scene.
-2. Complete visual and asset-rights review for the chosen Tester candidate.
-3. Assemble the candidate additively with the verified existing Tester root and confirm the old package is rollback-ready.
-4. Run the applicable anonymous Tester checks, including exact deployed bytes, no database traffic, no auth, and no external requests.
-5. Run the repository's exact-SHA quality and security checks before any Official promotion. Official stays blocked by the existing strict motion, fidelity, and atomic gates until those gates pass.
-6. Use only the owner-configured internal Docker origin; do not invent a fallback host or weaken its QA security configuration.
+1. Review the rendered artwork at the deployed desktop and mobile screenshots. The generated assets remain candidates, not approval of the whole scene.
+2. Verify the scene at a physical mobile device; only responsive mobile emulation was tested.
+3. Set the owner-approved internal Docker origin in the local environment, then run the isolated QA deploy and smoke; current Docker deployment is blocked.
+4. Run the repository's exact-SHA quality and security checks before any Official promotion. Official stays blocked by the existing strict motion, fidelity, and atomic gates until those gates pass.
