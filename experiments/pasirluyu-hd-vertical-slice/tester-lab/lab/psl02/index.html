@@ -29,7 +29,7 @@ h1{font-family:Georgia,serif;font-size:clamp(22px,4vw,34px);color:#ffe5a5}
 #mobile-controls button{box-sizing:border-box;margin:0;min-width:44px;min-height:44px;color:#fff0ca;background:#513822;border:1px solid #bc965f;border-radius:10px;font:600 14px system-ui;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #mobile-controls button[aria-pressed="true"]{background:#e9c780;color:#302414;border-color:#ffe3a3;box-shadow:inset 0 0 0 2px #7a532d}
 #mobile-controls button:focus-visible{outline:3px solid #ffe5a5;outline-offset:2px}
-#wasd-pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px;flex:none;touch-action:none;user-select:none}
+#wasd-pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px;flex:none;touch-action:none;user-select:none;-webkit-touch-callout:none}
 #wasd-pad button{width:44px;height:44px;padding:0;touch-action:none}
 #wasd-pad [data-move="back"]{grid-column:2;grid-row:1}
 #wasd-pad [data-move="left"]{grid-column:1;grid-row:2}
@@ -256,7 +256,7 @@ function makeFarmProjection(rect,rects) {
 /** @type {Rect} */
 const PSL02_LEGACY_FARM_RECT=Object.freeze([3,8,8,6]);
 /** @type {readonly Rect[]} */
-const PSL02_HD_FARM_RECTS=Object.freeze([Object.freeze(/** @type {[number,number,number,number]} */ ([2,8,8,3])),Object.freeze(/** @type {[number,number,number,number]} */ ([2,12,6,4]))]);
+const PSL02_HD_FARM_RECTS=Object.freeze([Object.freeze(/** @type {[number,number,number,number]} */ ([2,8,8,6]))]);
 const psl02FarmProjection=makeFarmProjection(PSL02_LEGACY_FARM_RECT,PSL02_HD_FARM_RECTS);
 
 /** Render slots preserve canonical order and crop identity, including empty plots.
@@ -285,8 +285,8 @@ function resolveFarmTile(location,layout,tile){
 return psl02FarmProjection;})();
 /* END SHARED FARM PROJECTION */
 const core=(function core(){
- // Exact V4 data snapshot: main 95c359d, layout blob 19ddd03dc95a08b095c3910ab4c8c39349fead88; geometry blob f3f7329749229964e0e0c6e3b0ab4dfc7cd51cfa.
- const D={"source":"f3f7329749229964e0e0c6e3b0ab4dfc7cd51cfa","water":[[0.5,0],[0.5,0.304],[0.4364504,0.856378],[0.5,1]],"roads":[{"c":[[0,0.86],[0.16625,0.86],[0.3979131,0.86],[0.6020638,0.86]],"w":0.07},{"c":[[0.6020638,0.86],[0.7712172,0.86],[0.9214825,0.86],[1,0.86]],"w":0.07},{"c":[[0.4,0],[0.4,0.21],[0.26,0.6],[0.26,0.86]],"w":0.035},{"c":[[0.4,1],[0.4,0.965],[0.26,0.91],[0.26,0.86]],"w":0.035}],"deck":[[0.3458637,0.86],[0.43,0.86],[0.52,0.86],[0.6020638,0.86]],"oldRoads":[[[0.4,0],[0.4,0.1272124],[0.5766037,0.75164],[0.6020638,0.86]],[[0.4,1],[0.4,0.9646012],[0.5766037,0.87764],[0.6020638,0.86]]],"objects":[["home","Rumah",1,1,5,3,"building"],["shed","Gudang",10,1,3,3,"building"],["nursery","Bibit",7,6,1,1,"service"],["faucet","Keran",10,12,1,1,"water"],["tank","Tangki",10,13,1,1,"water"],["warung","Warung",31,3,5,4,"building"],["benchN","Bangku",33,9,1,1,"service"],["table","Meja",33,10,1,1,"service"],["benchS","Bangku",33,12,1,1,"service"],["coop","Kandang",36,13,3,2,"building"],["feeder","Palung",40,13,1,1,"service"],["compost","Kompos",43,15,1,1,"service"],["banana","Pisang",43,4,1,1,"tree"],["tree1","Pohon",39,9,1,1,"tree"],["tree2","Pohon",43,9,1,1,"tree"],["tree3","Pohon",42,12,1,1,"tree"],["tree4","Pohon",45,13,1,1,"tree"],["shade-west","Pohon peneduh",3,7,1,1,"tree"],["guava-west","Pohon jambu",7,2,1,1,"tree"],["coconut-west","Pohon kelapa",2,18,1,1,"tree"],["papaya-west","Pohon pepaya",10,17,1,1,"tree"],["rambutan-north","Pohon rambutan",28,2,1,1,"tree"],["jackfruit-east","Pohon nangka",45,2,1,1,"tree"],["mango-south","Pohon mangga",31,16,1,1,"tree"],["porch-bench","Bangku teras",1,5,1,1,"decoration"],["laundry-rack","Jemuran pakaian",6,3,1,1,"decoration"],["fertilizer-sack","Karung pupuk",13,2,1,1,"decoration"],["seed-sack","Karung benih",14,2,1,1,"decoration"],["shed-crate","Peti kayu",11,6,1,1,"decoration"],["scarecrow","Orang-orangan sawah",1,11,1,1,"decoration"],["wheelbarrow","Gerobak dorong",10,8,1,1,"decoration"],["warung-bin","Tempat sampah",36,6,1,1,"decoration"],["chicken-waterer","Tempat minum ayam",39,16,1,1,"decoration"],["straw-bundle","Jerami",35,15,1,1,"decoration"]],"farms":[[2,8,8,3],[2,12,6,4]],"spawn":[9,6],"targets":{"home":[3,4],"shed":[11,4],"nursery":[7,7],"faucet":[9,12],"tank":[9,13],"warung":[33,7],"benchN":[34,9],"table":[34,10],"benchS":[34,12],"nest":[37,15],"feeder":[40,14],"compost":[43,16],"east":[45,20]}};
+ // V4 data snapshot plus Tester-only rectangular farm, fixture and prop placement adjustments: main 95c359d, layout blob 19ddd03dc95a08b095c3910ab4c8c39349fead88; geometry blob f3f7329749229964e0e0c6e3b0ab4dfc7cd51cfa.
+ const D={"source":"f3f7329749229964e0e0c6e3b0ab4dfc7cd51cfa","water":[[0.5,0],[0.5,0.304],[0.4364504,0.856378],[0.5,1]],"roads":[{"c":[[0,0.86],[0.16625,0.86],[0.3979131,0.86],[0.6020638,0.86]],"w":0.07},{"c":[[0.6020638,0.86],[0.7712172,0.86],[0.9214825,0.86],[1,0.86]],"w":0.07},{"c":[[0.4,0],[0.4,0.21],[0.26,0.6],[0.26,0.86]],"w":0.035},{"c":[[0.4,1],[0.4,0.965],[0.26,0.91],[0.26,0.86]],"w":0.035}],"deck":[[0.3458637,0.86],[0.43,0.86],[0.52,0.86],[0.6020638,0.86]],"oldRoads":[[[0.4,0],[0.4,0.1272124],[0.5766037,0.75164],[0.6020638,0.86]],[[0.4,1],[0.4,0.9646012],[0.5766037,0.87764],[0.6020638,0.86]]],"objects":[["home","Rumah",1,1,5,3,"building"],["shed","Gudang",10,1,3,3,"building"],["nursery","Bibit",7,6,1,1,"service"],["faucet","Keran",11,12,1,1,"water"],["tank","Tangki",11,13,1,1,"water"],["warung","Warung",31,3,5,4,"building"],["benchN","Bangku",33,9,1,1,"service"],["table","Meja",33,10,1,1,"service"],["benchS","Bangku",33,12,1,1,"service"],["coop","Kandang",36,13,3,2,"building"],["feeder","Palung",40,13,1,1,"service"],["compost","Kompos",43,15,1,1,"service"],["banana","Pisang",43,4,1,1,"tree"],["tree1","Pohon",39,9,1,1,"tree"],["tree2","Pohon",43,9,1,1,"tree"],["tree3","Pohon",42,12,1,1,"tree"],["tree4","Pohon",45,13,1,1,"tree"],["shade-west","Pohon peneduh",5,6,1,1,"tree"],["guava-west","Pohon jambu",7,2,1,1,"tree"],["coconut-west","Pohon kelapa",2,18,1,1,"tree"],["papaya-west","Pohon pepaya",10,17,1,1,"tree"],["rambutan-north","Pohon rambutan",28,2,1,1,"tree"],["jackfruit-east","Pohon nangka",45,2,1,1,"tree"],["mango-south","Pohon mangga",31,16,1,1,"tree"],["porch-bench","Bangku teras",2,5,1,1,"decoration"],["laundry-rack","Jemuran pakaian",6,3,1,1,"decoration"],["fertilizer-sack","Karung pupuk",13,2,1,1,"decoration"],["seed-sack","Karung benih",14,2,1,1,"decoration"],["shed-crate","Peti kayu",12,5,1,1,"decoration"],["scarecrow","Orang-orangan sawah",9,15,1,1,"decoration"],["wheelbarrow","Gerobak dorong",12,8,1,1,"decoration"],["warung-bin","Tempat sampah",36,6,1,1,"decoration"],["chicken-waterer","Tempat minum ayam",39,14,1,1,"decoration"],["straw-bundle","Jerami",35,15,1,1,"decoration"]],"farms":[[2,8,8,6]],"spawn":[9,6],"targets":{"home":[3,4],"shed":[11,4],"nursery":[7,7],"faucet":[12,12],"tank":[12,13],"warung":[33,7],"benchN":[34,9],"table":[34,10],"benchS":[34,12],"nest":[37,15],"feeder":[40,14],"compost":[43,16],"east":[45,20]}};
  const W=48,H=24,T=40;
  const dirs={front:[0,1],back:[0,-1],left:[-1,0],right:[1,0]}, counts={idle_9:8,walking:12,running:12};
  const at=(c,t)=>c[0].map((_,i)=>(1-t)**3*c[0][i]+3*(1-t)**2*t*c[1][i]+3*(1-t)*t*t*c[2][i]+t**3*c[3][i]);
@@ -338,7 +338,7 @@ const core=(function core(){
  function audit(){const boxes=[...D.objects.map(o=>o.slice(2,6)),...D.farms];let overlaps=0;for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const [x,y,w,h]=boxes[i],[a,b,c,d]=boxes[j];if(x<a+c&&x+w>a&&y<b+d&&y+h>b)overlaps++}const seen=reach();return {footprints:boxes.length,clear:boxes.filter(b=>layers.every(l=>gap(b,l)>0)).length,overlaps,plots:D.farms.reduce((n,b)=>n+b[2]*b[3],0),reachablePlots:[...seen].filter(k=>farm(...k.split(",").map(Number))).length,targets:Object.values(D.targets).filter(p=>seen.has(p.join(","))).length,reachable:seen.size}}
 
  function route(s,goals){const target=new Set(goals.map(p=>p.join(","))),q=[[s.x,s.y]],prev=new Map([[q[0].join(","),null]]);for(let i=0;i<q.length;i++){const [x,y]=q[i],key=x+","+y;if(target.has(key)){let steps=[],k=key;while(prev.get(k)){let r=prev.get(k);steps.push(r.d);k=r.key}return steps.reverse()}for(const [d,[dx,dy]] of Object.entries(dirs)){const a=x+dx,b=y+dy,k=a+","+b;if(!blocked(a,b)&&!prev.has(k)){prev.set(k,{key,d});q.push([a,b])}}}return null}
- function selfTest(){let n=0;const check=(v,m)=>{if(!v)throw Error(m);n++};const a=audit();check(W*T===1920&&H*T===960,"dimensions");check(expected().length===128&&new Set(expected()).size===128,"frames");check(a.plots===48&&a.reachablePlots===48,"plots");check(a.footprints===36&&a.clear===36&&!a.overlaps,"footprints");check(a.targets===13,"approaches");check(!blocked(...D.spawn),"spawn");check(blocked(3,2)&&blocked(11,2)&&blocked(33,4),"buildings");check(blocked(23,10)&&!blocked(23,20),"water/deck");check(blocked(0,20)&&blocked(47,20)&&blocked(19,0)&&blocked(19,23),"locked seams");let s=initial();const steps=route(s,[[33,7]]);check(steps&&steps.length>0,"cross bank path");for(const d of steps){s=move(s,d);check(!blocked(s.x,s.y),"safe route step")}check(s.x===33&&s.y===7,"destination");check(route(initial(),[[23,10]])===null,"unreachable");s={...initial(),x:2,y:7,dir:"front"};s=action(s,"hoe");check(s.plots["2,8"]?.stage===-1,"hoe");s=action(s,"plant");check(s.seeds===11,"plant");for(let i=0;i<3;i++)s=nextDay(action(s,"water"));check(s.plots["2,8"].stage===3,"growth");s=action(s,"harvest");check(s.harvest===1,"harvest");check(s.canonicalPlots[0].x===3&&s.canonicalPlots[0].y===8&&s.canonicalPlots[0].stage===1,"canonical plot identity and regrowth");check(s.plots["2,8"].yields===1&&s.plots["2,8"].wet===s.canonicalPlots[0].watered,"projected visual state");check(sharedFarm.advanceCropDay([{x:3,y:8,stage:0,watered:false}],5,false)[0].watered,"legacy rainy day");check(!Object.keys(initial().plots).length,"reset");check(action({...initial(),dir:"back"},"hoe").plots!==undefined,"safe invalid action");check(action(initial(),"rest").day===1,"rest is limited to the home approach");const rested=action(withFarm({ ...initial(), x:3, y:5, dir:"back" },[{x:3,y:8,stage:0,watered:true}]),"rest");check(rested.day===2&&rested.plots["2,8"].stage===1&&!rested.plots["2,8"].wet,"home rest advances one watered crop stage and rolls the day");const p=auditFootpath();check(p.tiles===30,"footpath tile count");check(p.conflicts.length===0,"footpath avoids collisions and farms");check(p.startsAtHome&&p.throughFrontages,"footpath home and shed access");check(p.joinsRoad,"footpath joins riverside road");return n}
+ function selfTest(){let n=0;const check=(v,m)=>{if(!v)throw Error(m);n++};const a=audit();check(W*T===1920&&H*T===960,"dimensions");check(expected().length===128&&new Set(expected()).size===128,"frames");check(a.plots===48&&a.reachablePlots===48,"plots");check(a.footprints===35&&a.clear===35&&!a.overlaps,"footprints");check(a.targets===13,"approaches");check(!blocked(...D.spawn),"spawn");check(blocked(3,2)&&blocked(11,2)&&blocked(33,4),"buildings");check(blocked(23,10)&&!blocked(23,20),"water/deck");check(blocked(0,20)&&blocked(47,20)&&blocked(19,0)&&blocked(19,23),"locked seams");let s=initial();const steps=route(s,[[33,7]]);check(steps&&steps.length>0,"cross bank path");for(const d of steps){s=move(s,d);check(!blocked(s.x,s.y),"safe route step")}check(s.x===33&&s.y===7,"destination");check(route(initial(),[[23,10]])===null,"unreachable");s={...initial(),x:2,y:7,dir:"front"};s=action(s,"hoe");check(s.plots["2,8"]?.stage===-1,"hoe");s=action(s,"plant");check(s.seeds===11,"plant");for(let i=0;i<3;i++)s=nextDay(action(s,"water"));check(s.plots["2,8"].stage===3,"growth");s=action(s,"harvest");check(s.harvest===1,"harvest");check(s.canonicalPlots[0].x===3&&s.canonicalPlots[0].y===8&&s.canonicalPlots[0].stage===1,"canonical plot identity and regrowth");check(s.plots["2,8"].yields===1&&s.plots["2,8"].wet===s.canonicalPlots[0].watered,"projected visual state");check(sharedFarm.advanceCropDay([{x:3,y:8,stage:0,watered:false}],5,false)[0].watered,"legacy rainy day");check(!Object.keys(initial().plots).length,"reset");check(action({...initial(),dir:"back"},"hoe").plots!==undefined,"safe invalid action");check(action(initial(),"rest").day===1,"rest is limited to the home approach");const rested=action(withFarm({ ...initial(), x:3, y:5, dir:"back" },[{x:3,y:8,stage:0,watered:true}]),"rest");check(rested.day===2&&rested.plots["2,8"].stage===1&&!rested.plots["2,8"].wet,"home rest advances one watered crop stage and rolls the day");const p=auditFootpath();check(p.tiles===30,"footpath tile count");check(p.conflicts.length===0,"footpath avoids collisions and farms");check(p.startsAtHome&&p.throughFrontages,"footpath home and shed access");check(p.joinsRoad,"footpath joins riverside road");return n}
  return {D,W,H,T,dirs,counts,farm,blocked,initial,move,action,nextDay,frame,expected,selfTest,audit,route,footpath,pathTiles,auditFootpath,withFarm}
 })();const manifest=[{"file":"A01-idle_9-back-00.png","sha256":"b51c19275618bd6e48443fc2af3ca783c054b8b0a981af8835bc462f734ab359","alpha_bounds":[166,56,342,480]},{"file":"A01-idle_9-back-01.png","sha256":"6eec6f1f8d4409c415b871e8569de7420a5f46df2cc5f61131ac1588cf70d05f","alpha_bounds":[169,55,343,480]},{"file":"A01-idle_9-back-02.png","sha256":"13542dce0fc8b86d996f26781846dabaa9b8ce06d536bbc62add5901505fa7da","alpha_bounds":[171,55,344,480]},{"file":"A01-idle_9-back-03.png","sha256":"085ac553b13adc64ba1d24c3d0ec2daf67e8da19ce6edfad2a323464ad55f259","alpha_bounds":[169,56,343,480]},{"file":"A01-idle_9-back-04.png","sha256":"f6760d23f99f9e0c2adc405325d8d9d42b8d97babb1b74b05873b164211ac502","alpha_bounds":[167,56,343,480]},{"file":"A01-idle_9-back-05.png","sha256":"4cdb5950c4eb025df9bb47d8d0942c160310521039f2cffd2307b28e6aa3385b","alpha_bounds":[164,55,341,480]},{"file":"A01-idle_9-back-06.png","sha256":"aef85fab78485d14c117b5fb355a17e27d80544a299bcae1ae3baf4d235bf8fa","alpha_bounds":[162,55,340,480]},{"file":"A01-idle_9-back-07.png","sha256":"b03e4da73d3374bfa3c1fc99b93bc5a797505408b937f701f0830e2626635de6","alpha_bounds":[164,56,341,480]},{"file":"A01-idle_9-front-00.png","sha256":"e62dd211ac6116253a8fe43c9d1c1602959737e3dd85dcc297d9d482d57cd2ee","alpha_bounds":[170,56,346,480]},{"file":"A01-idle_9-front-01.png","sha256":"25cd2451c50ae4fb49267cbf16ba792b338ce6deacee6f8dc9eb8e738420b417","alpha_bounds":[169,55,343,480]},{"file":"A01-idle_9-front-02.png","sha256":"8a6ad056fbd2aae55e42044fb8e62c9b5f7ddcc46b5426718eb8fdeabbe8bedc","alpha_bounds":[168,55,341,480]},{"file":"A01-idle_9-front-03.png","sha256":"09e156e9a38c94f11a862ae2d23dfaa05470ef5e86f249be5deac20da7ef638e","alpha_bounds":[169,56,343,480]},{"file":"A01-idle_9-front-04.png","sha256":"9d72ae717afc2f27ba41425e373babb40af79a1bddcc72698e65a536fbba3ebc","alpha_bounds":[169,56,345,480]},{"file":"A01-idle_9-front-05.png","sha256":"e6a1eea98143afd89e79ab6e94add47f1721ae9278f0b2fbc4b1a878e2667c8b","alpha_bounds":[171,55,348,480]},{"file":"A01-idle_9-front-06.png","sha256":"41ee64e5077982dbd6a8f0d0bedb2a4b1769c89e65a0f58ea5dc5df45de0d12a","alpha_bounds":[172,55,350,480]},{"file":"A01-idle_9-front-07.png","sha256":"be46c6856d589b361cb2b3266225d612c86c129604e5fba9d9bcadda323bda4c","alpha_bounds":[171,56,348,480]},{"file":"A01-idle_9-left-00.png","sha256":"3ffe0f595a05e08307a409efff3dfbd72034ad06dedf45aa682b94855997bccc","alpha_bounds":[224,56,317,480]},{"file":"A01-idle_9-left-01.png","sha256":"92242a4c2bfb92f0998a35f60d322b56a755aa0646e811867520d080dddabb49","alpha_bounds":[224,55,319,480]},{"file":"A01-idle_9-left-02.png","sha256":"ac07fcce7b6d1a47e1cb265fb346b14ea049fd4220b64db347887057dd50b72e","alpha_bounds":[224,55,319,480]},{"file":"A01-idle_9-left-03.png","sha256":"09d8779d2ec21661619e68e159e3518067b07189bd791aeec46b10367ee5d162","alpha_bounds":[224,56,319,480]},{"file":"A01-idle_9-left-04.png","sha256":"f9b1c053ef7944a1e4f0195385f4a08ea7b8b1031d42ddbde0bd0e96a6e3bff7","alpha_bounds":[224,56,316,480]},{"file":"A01-idle_9-left-05.png","sha256":"3e60244239240e61addbceff1dd648bbc9d887ccfb915be9540f277b688553e1","alpha_bounds":[224,55,316,480]},{"file":"A01-idle_9-left-06.png","sha256":"a0c8f4f4e4035f6c3ab427bd5f60a67ac79e6755d55fba7e3daa83513bfb3f65","alpha_bounds":[224,55,316,480]},{"file":"A01-idle_9-left-07.png","sha256":"879bae34a0af8daadc8a2e7d52af7c29228570003c6b52a3cd95a31f8d5c823c","alpha_bounds":[224,56,315,480]},{"file":"A01-idle_9-right-00.png","sha256":"7042f149a9979d53495173533b3bcd4ea509d21a77e883df4f2c67a2e8e37c27","alpha_bounds":[195,56,288,480]},{"file":"A01-idle_9-right-01.png","sha256":"abbe6617da9f27742eae28f7ccbb18142e21d9aba433ed1d195f9c9410463b75","alpha_bounds":[193,55,288,480]},{"file":"A01-idle_9-right-02.png","sha256":"3d8526d43beccafb24f271a9167cac222baa201f1cfb4e8c02c439ec09e88e8a","alpha_bounds":[193,55,288,480]},{"file":"A01-idle_9-right-03.png","sha256":"7f25857890b1a83857de282176c6b2aad98de54fe3b809c400c6168fcc7b16a5","alpha_bounds":[193,56,288,480]},{"file":"A01-idle_9-right-04.png","sha256":"c22966155a4bb15eacdbad3e9a922ca391b06535ac9da0591059961e97e11094","alpha_bounds":[196,56,288,480]},{"file":"A01-idle_9-right-05.png","sha256":"5276ef4fcd646b16d1a816c8a9105ebbbac3375809c77e127ff5f4d8bec5e36a","alpha_bounds":[196,55,288,480]},{"file":"A01-idle_9-right-06.png","sha256":"c8586bb75e1ff26af2f0cc5609c2efb3fb7c9e800a1faa14077f08ef4c928638","alpha_bounds":[196,55,288,480]},{"file":"A01-idle_9-right-07.png","sha256":"fc89fe3d3aaeacad40e9a490c4eec86899492ff9bf2677ceb63cebd1ef17d320","alpha_bounds":[197,56,288,480]},{"file":"A01-running-back-00.png","sha256":"976a190b93bebad682a7205208e5e91494998fdb323a5352aa8aa16eb89dff85","alpha_bounds":[168,59,337,473]},{"file":"A01-running-back-01.png","sha256":"33d6e1d213617ce9a243ff7037120bea8f8ff81c2669fea6b5e7a588967c6acf","alpha_bounds":[173,51,340,465]},{"file":"A01-running-back-02.png","sha256":"92820b25a64d196f79c4a6a5bf2a478a2510fb1faa3fc6b1f810762b0e9ea1eb","alpha_bounds":[171,46,338,452]},{"file":"A01-running-back-03.png","sha256":"9d9bb6d8cb7d5b9328197acd605e6c42b059b760653b660e924a666b6743597c","alpha_bounds":[171,50,337,456]},{"file":"A01-running-back-04.png","sha256":"53a846a7f9075997e5c82259018700b36a665a49799cafdd9ad30ad92d1ec5eb","alpha_bounds":[171,58,338,472]},{"file":"A01-running-back-05.png","sha256":"8d4aa162f69d96c1116184b47bc3781b0048fc934055edeb375810912e2e2bc2","alpha_bounds":[171,64,347,472]},{"file":"A01-running-back-06.png","sha256":"3c37d6d4fd3c86071930963c323e8765d2073cb62a8c677442ce546179a2d9ae","alpha_bounds":[171,61,347,477]},{"file":"A01-running-back-07.png","sha256":"bee21b4a9bc728e197b7b4c0f16ec6d9728883c76a89fc1ce505fefa07b21bb9","alpha_bounds":[171,52,342,452]},{"file":"A01-running-back-08.png","sha256":"a96dacf13ad309e860911829ac4b1d598d1b46b92a81ab23c401d58a03018a26","alpha_bounds":[171,46,344,455]},{"file":"A01-running-back-09.png","sha256":"6d6c422fd90c269fb9b79a4f48a8ef8984d096527ee6563cb7af3d609ab3c0a5","alpha_bounds":[169,47,351,457]},{"file":"A01-running-back-10.png","sha256":"c713aa761043061923bfbed33c5410d8724e08c4acc5d14a0218f5b8a9518409","alpha_bounds":[169,54,340,472]},{"file":"A01-running-back-11.png","sha256":"a3a71c790ff0ac51ce1fdca8bd6f49dae047f6d01fffadf77858ac3a52dbcb0b","alpha_bounds":[169,59,338,473]},{"file":"A01-running-front-00.png","sha256":"18ac801c3998f442d88f0d9032c95c9c79ea1b72253179578e9a52d9bcacd359","alpha_bounds":[175,59,344,473]},{"file":"A01-running-front-01.png","sha256":"f321dc505c7dfa825e7008dddb29be2521e89152b17bcb34fa28c4502c5b13be","alpha_bounds":[172,51,339,465]},{"file":"A01-running-front-02.png","sha256":"9b85d04753d8fbc77ad4bddaa1bf39e9ebe3c20fe7785b8bad05a2607d9a73e1","alpha_bounds":[174,46,341,452]},{"file":"A01-running-front-03.png","sha256":"73c4bbbc244de998082748edd0900e811c591e06235b21d2b77b1cec6600e458","alpha_bounds":[175,50,341,456]},{"file":"A01-running-front-04.png","sha256":"8e9a38df78635ecaae5eddccb2f74989a1d50becead77fa06ba83767b5ec4d66","alpha_bounds":[174,58,341,472]},{"file":"A01-running-front-05.png","sha256":"6b094f7874c23fa7b7ddc9a22ebd3949a1e9a686fa8277b20afa93c30cc00b2c","alpha_bounds":[165,64,341,472]},{"file":"A01-running-front-06.png","sha256":"4d667454c20b9bafa917e1fcae8771ff7fb1cb381b825f4d8ff3209ab995d41c","alpha_bounds":[165,61,341,477]},{"file":"A01-running-front-07.png","sha256":"40ba3338c820c2f720fcda6dd9f3206a8d2afb8eec5d2e85c02d43b457b570dd","alpha_bounds":[170,52,341,452]},{"file":"A01-running-front-08.png","sha256":"ca8b4f97aa663774a2767c9681df2ec925eb2f0a8ee220a690f020867c5234b1","alpha_bounds":[168,46,341,455]},{"file":"A01-running-front-09.png","sha256":"4f203b1dad5a1b8385493f74a8678db85de96614b9e0f8868db4ef0fd78bbb64","alpha_bounds":[161,47,343,457]},{"file":"A01-running-front-10.png","sha256":"494307dfae7c57125f05a911cb35183cdb5522ea1f0d3160327c4fc9465fb4e7","alpha_bounds":[172,54,343,472]},{"file":"A01-running-front-11.png","sha256":"83ae4787aaa704c3739f85674884b9e48ffa152b44813084b8dc1d108c6b30c3","alpha_bounds":[174,59,343,473]},{"file":"A01-running-left-00.png","sha256":"b3e03be8e6fefb6fca89cdb572af0fb59a47dbe70b4ff3e9f2df0134325a35c2","alpha_bounds":[132,59,373,473]},{"file":"A01-running-left-01.png","sha256":"053751c30e840ebff7b2ee1658700b18feb84c87a59a4f17c5ec17a458aeaec9","alpha_bounds":[146,51,420,465]},{"file":"A01-running-left-02.png","sha256":"f6e92bf936557709a37620888c27d4fc2069f0dc0cc203d5b66f1732d289ebaa","alpha_bounds":[154,46,456,452]},{"file":"A01-running-left-03.png","sha256":"752caebfdc00b4052c2b29a7ec8351bea3015a9d45cb3f557afe0236f9fdb8f8","alpha_bounds":[138,50,450,456]},{"file":"A01-running-left-04.png","sha256":"77c763393110856bca89bf4d89a8507f2579b560946ba7427a3f03c9e457318b","alpha_bounds":[185,58,407,472]},{"file":"A01-running-left-05.png","sha256":"c80d5a51edbb1dfb459d1d593dd515f07d5f32c32a8e94b0a01cafbfff134829","alpha_bounds":[145,64,359,472]},{"file":"A01-running-left-06.png","sha256":"7c12ae207c52d803159c5705fd5afca89babf0ead1c2cd1d674a0f5770a31b13","alpha_bounds":[137,61,390,477]},{"file":"A01-running-left-07.png","sha256":"4ef44837f300a1a801302b237d9fc6e211f9ac3befcd3a803a7f3a4794006763","alpha_bounds":[148,52,442,452]},{"file":"A01-running-left-08.png","sha256":"2b87be90fc83d024f09fc4abd2df5b5e4a155cfe6434d6be75a356483c7d0c2e","alpha_bounds":[153,46,471,455]},{"file":"A01-running-left-09.png","sha256":"392c47f60836b3d867a595d86fc70526ec5d03e1686db8234de52adbdd2b950f","alpha_bounds":[125,47,458,457]},{"file":"A01-running-left-10.png","sha256":"973e198906841ec4c8317907c3c3a41167d6219f1c239e71fead2c02376c0648","alpha_bounds":[167,54,417,472]},{"file":"A01-running-left-11.png","sha256":"109a6a194f11cf4388d02e87f753941673af5e804e3eac16b492bad3ecf91da7","alpha_bounds":[155,59,384,473]},{"file":"A01-running-right-00.png","sha256":"af388efadaedf8144058fbfafdf4866cc4980cb878e5503e50c4685473cc1d98","alpha_bounds":[139,59,380,473]},{"file":"A01-running-right-01.png","sha256":"e6e18a9ee1587915dffa335058e5a73c56565a113e2df058b512507aab656d80","alpha_bounds":[92,51,366,465]},{"file":"A01-running-right-02.png","sha256":"558a2c76c4352040255e3b5c24bd90fd69c8867d405b0b542fe33b191cb2d67f","alpha_bounds":[56,46,358,452]},{"file":"A01-running-right-03.png","sha256":"c51cc424114f327cf16379251e384ce6d29b2ea30cc68d5720e12655e2ffe1e4","alpha_bounds":[62,50,374,456]},{"file":"A01-running-right-04.png","sha256":"af5d887f1c86d18aca6c4b689ecf065e5d9febbff7caf9ace23c9736c685609b","alpha_bounds":[105,58,327,472]},{"file":"A01-running-right-05.png","sha256":"d6586d2b32ecffcd5ba00a27ffcb490105ee61d628a50e630b53f7c5deab2fb7","alpha_bounds":[153,64,367,472]},{"file":"A01-running-right-06.png","sha256":"8b33ad7f9da8bc2c3ebebeda4f640a4ed45b350e05d2b6d7bef0da948552e4fd","alpha_bounds":[122,61,375,477]},{"file":"A01-running-right-07.png","sha256":"fb21a0562b35f79650e71a3a607f2853f8f6e46939e37f7328c80a6f390a14c3","alpha_bounds":[70,52,364,452]},{"file":"A01-running-right-08.png","sha256":"7e2f9395c68f51db778b3850b5e9cba17da646ac1f4310bb9ebc58b4b4941e5d","alpha_bounds":[41,46,359,455]},{"file":"A01-running-right-09.png","sha256":"02a65946dd868fa78ff7277d3130bbb77c86465f5e87d780b3db022da3e310c9","alpha_bounds":[54,47,387,457]},{"file":"A01-running-right-10.png","sha256":"6cb9d0ff39e44b007bd7fd80a0093bce53e1f9b3ea140c9e94d9690db52e5cae","alpha_bounds":[95,54,345,472]},{"file":"A01-running-right-11.png","sha256":"440de0e38c6dda60a48775632a71eb36c182fec5b3955eb7297a52fc41df4daf","alpha_bounds":[128,59,357,473]},{"file":"A01-walking-back-00.png","sha256":"5865280ff07a7b554b78426ced823b9631f40083548d7c063bd264d680f745fd","alpha_bounds":[177,41,335,469]},{"file":"A01-walking-back-01.png","sha256":"2197a95e908bcd385be8ac6cb644990784d910dc5c78a38bbb870ce43fee1357","alpha_bounds":[179,40,340,468]},{"file":"A01-walking-back-02.png","sha256":"8a32a5e3bac70b0b32b3adc7cf207035a762be9d5ba2192b3fcaa5b0a0cfa214","alpha_bounds":[183,48,342,470]},{"file":"A01-walking-back-03.png","sha256":"2e562aed719ebef2d5a8fc8048e6e17bc928dd8acc7ca399bbe44e289d03b4df","alpha_bounds":[183,54,341,473]},{"file":"A01-walking-back-04.png","sha256":"10b3371d62451d74760709b8939b8e04360a02cadabc4d8afddb1fd9ddac5569","alpha_bounds":[178,55,340,472]},{"file":"A01-walking-back-05.png","sha256":"9a1dfdb8a43e0104ccc897ea05a9cfbda3a6be5ba803b5f9f36521b8d61b7206","alpha_bounds":[176,51,340,471]},{"file":"A01-walking-back-06.png","sha256":"148b61e522963758c0d8fc5302893339a5d9f2471053143e171ca16f2013d70b","alpha_bounds":[177,44,338,470]},{"file":"A01-walking-back-07.png","sha256":"8e856bfc5f57c6092c60a43181563ee96ea8512de4f3a92f7edb21b39db7a714","alpha_bounds":[179,43,332,470]},{"file":"A01-walking-back-08.png","sha256":"3d20d9f8e75e5d8d9428d5e5a48c8a4c0f84719e1194e2ff83af556d33762581","alpha_bounds":[180,47,327,470]},{"file":"A01-walking-back-09.png","sha256":"9b415397b732a7338387a817ad5d658e14ee2d5918a4e170bf3b5518b0b07ca1","alpha_bounds":[180,54,326,473]},{"file":"A01-walking-back-10.png","sha256":"11a3ddf49f68f66cf97b19789786b8e1c363b7506ebe1c732a017d8526007fa2","alpha_bounds":[177,55,330,470]},{"file":"A01-walking-back-11.png","sha256":"e9e5bf7ecdffe144178620b31cf67cc4fe80c42bf9a3140a45df561c802dadd4","alpha_bounds":[176,49,334,469]},{"file":"A01-walking-front-00.png","sha256":"d700640e726738a3729a16603c4811ee0e6461be877a011ca6d23e3b7ba3ea4c","alpha_bounds":[177,41,335,469]},{"file":"A01-walking-front-01.png","sha256":"5147d9bdbf1243b09fcbb05bca4b33b086198842185defa483f4bec6c6f26721","alpha_bounds":[172,40,333,468]},{"file":"A01-walking-front-02.png","sha256":"fdf06b60b498d2f442d3827a777fcf1211f4c03f47dee8e4af3348aa81e01f82","alpha_bounds":[170,48,329,470]},{"file":"A01-walking-front-03.png","sha256":"2a10e39e909601ff5fd29403a8b4ea3f0b0e357c5959bbd3463ee017d4bb6f8d","alpha_bounds":[171,54,329,473]},{"file":"A01-walking-front-04.png","sha256":"c1adf35ea1cd1bed605595224c63d67fbe3c7e19dbdd6c1f4d20611538ad78e0","alpha_bounds":[172,55,334,472]},{"file":"A01-walking-front-05.png","sha256":"c9f1a37c1ac4dcc44907566434f62f3e249efe7c480926b1c064838b02333917","alpha_bounds":[172,51,336,471]},{"file":"A01-walking-front-06.png","sha256":"e54cf2949ede61f836cb911c17aac90d30e9dd8ed1c3cd2ec3bf8040e3d68d80","alpha_bounds":[174,44,335,470]},{"file":"A01-walking-front-07.png","sha256":"899deb252875417b31539ccf37c0d4075a35bda4db4288ef2a5bd6be54d6cdb7","alpha_bounds":[180,43,333,470]},{"file":"A01-walking-front-08.png","sha256":"505e1ed06c6d610981d79d486af7085734284c099fe0b6b65e63060100f4ed98","alpha_bounds":[185,47,332,470]},{"file":"A01-walking-front-09.png","sha256":"334184a6f14c5d2af0167ceb62b0eb82769fbd1cc1403b18b8632ef5c1194335","alpha_bounds":[186,54,332,473]},{"file":"A01-walking-front-10.png","sha256":"f3983340bf05efcfce4599c6f38a141651e487b4178a77725acd173d278319c3","alpha_bounds":[182,55,335,470]},{"file":"A01-walking-front-11.png","sha256":"9d7d79ced6ea6b8851e2bfe728fb54590f1cb89b31d6f255cddf3919be107e60","alpha_bounds":[178,49,336,469]},{"file":"A01-walking-left-00.png","sha256":"58328cb288f14c813420fb9efe2930889cd646c91841fb639fc4dc82f53db130","alpha_bounds":[209,41,312,469]},{"file":"A01-walking-left-01.png","sha256":"93deb01efa726a9561f32219d4d3669992c5e34d96e53d32f95d093e83a64150","alpha_bounds":[153,40,314,468]},{"file":"A01-walking-left-02.png","sha256":"a1428c57f91e4d7ff4b52a2ca440d38a75c4f8fda018df7fe5daf08d64eedd1c","alpha_bounds":[106,48,342,470]},{"file":"A01-walking-left-03.png","sha256":"d0b2a740836df2b38fb60836b279aa75e1815f930afa0a553d73f9558b099931","alpha_bounds":[121,54,377,473]},{"file":"A01-walking-left-04.png","sha256":"e5467e139a45dbcb5f160810ab7463d2d22c49a8d9033d6ee11b38dee1115ca8","alpha_bounds":[156,55,397,472]},{"file":"A01-walking-left-05.png","sha256":"a518b748f7e8ebceed2e232b1bd1ff2fca8bc3b795a6110f30bf7c823be17591","alpha_bounds":[184,51,368,470]},{"file":"A01-walking-left-06.png","sha256":"8b4ec3351f5c7381f14742478cea6e3581a5e7267049e7f8bb4b1a4eb442ec94","alpha_bounds":[211,44,316,470]},{"file":"A01-walking-left-07.png","sha256":"fe4f6186b83bc158c2a1e6684ec60499b0cb0e6abc11b21a7559f566d982a87c","alpha_bounds":[166,43,316,470]},{"file":"A01-walking-left-08.png","sha256":"228c98fa447fbdb7c3167df15354dec12e78cc0bedfbc06f7f00d852a681bc66","alpha_bounds":[114,47,347,470]},{"file":"A01-walking-left-09.png","sha256":"360b879c322f0b1240d826933fa90467017cf1664d9cc71f1ff670fe44b903fa","alpha_bounds":[126,54,382,473]},{"file":"A01-walking-left-10.png","sha256":"115954165d66f9c61c25227f8c354dce3df0cf181e52f7b42f07e346df3a5f10","alpha_bounds":[158,55,400,470]},{"file":"A01-walking-left-11.png","sha256":"86e66f3bb225886e24a93af42d7e24d40c6fa96e473623a8f1bcca4d451c24fc","alpha_bounds":[184,49,368,469]},{"file":"A01-walking-right-00.png","sha256":"eb51a9e05fad53bb34346e6312604cc05e25e15751c29a2dd1ceb3a49a98b157","alpha_bounds":[200,41,303,469]},{"file":"A01-walking-right-01.png","sha256":"f8c32e955777553032c2bc9bb558c7dd6850175cf9e48168e06776a223dfce7c","alpha_bounds":[198,40,359,468]},{"file":"A01-walking-right-02.png","sha256":"f2799b020fa2fbcf575ef1dacbcae3de3b68bd51553c1f9f25c9a427b7c3ef8b","alpha_bounds":[170,48,406,470]},{"file":"A01-walking-right-03.png","sha256":"ca568d87314d876e94f23eba13f7e850db15690326bebff09d1acedb16e58e76","alpha_bounds":[135,54,391,473]},{"file":"A01-walking-right-04.png","sha256":"a87262c6c2be9466418484404f7a324eda8ae7501524d43483d2dcea5ae55b16","alpha_bounds":[115,55,356,472]},{"file":"A01-walking-right-05.png","sha256":"fd9ac26402730fedce5924c73485f66cfa40fdc13737723d729e0d85391dbd74","alpha_bounds":[144,51,328,470]},{"file":"A01-walking-right-06.png","sha256":"fbe3464084aa6ac0766114cf5fceca0be12b5c0ce45b422a7ea4e49d2c827501","alpha_bounds":[196,44,301,470]},{"file":"A01-walking-right-07.png","sha256":"88b9cae63687785ab04fc12478abd2ec969262c7e6c38f4958166cdaf5b8e731","alpha_bounds":[196,43,346,470]},{"file":"A01-walking-right-08.png","sha256":"45fe75b6e252068aef7b510de0faf98eabd8b962317fada410a92e235be1e375","alpha_bounds":[165,47,398,470]},{"file":"A01-walking-right-09.png","sha256":"91ff0ca2012fcbbd00a0ceb2080a95d58e84aa8ea0a7e0d384f6e96041928555","alpha_bounds":[130,54,386,473]},{"file":"A01-walking-right-10.png","sha256":"5422ea7d878b8687785a64a55771f4e0582fa15afd25e5965999ce9739c6db56","alpha_bounds":[112,55,354,470]},{"file":"A01-walking-right-11.png","sha256":"0fc18dd65b908769028f4ef39467c8253304623d2612e5e2804dcecba3ad01d5","alpha_bounds":[144,49,328,469]}];const $=id=>document.getElementById(id),world=$("world"),ctx=world.getContext("2d");let s=core.initial(),imgs=new Map(),busy=false,held=null,shift=false,last=0,phase=0,previous="",clip="idle_9",lastReport=0,samples=[],pos={x:s.x,y:s.y};let fps={idle_9:8,walking:12,running:16},bodyReference=424.5,anchorY=480,loadedLabel="fixture tanpa aset",loadedCamera=null,activeCounts={...core.counts};const coreChecks=core.selfTest();$("readout").textContent="Core checks: "+coreChecks+" PASS";
 const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,"0")).join("");
@@ -570,12 +570,13 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   return false;
  }
  function objectAt(x,y,point=null){
+  const [hx,hy]=core.D.targets.home;if(x===hx&&y===hy||core.farm(x,y))return null;
   const objects=core.D.objects;
   if(point){for(let i=objects.length-1;i>=0;i--){const o=objects[i];if(o[6]==="building"){if(objectBoxContains(o,point[0],point[1]))return o;continue}const sprite=objectSprite(o);if(sprite){if(spriteContains(sprite,point[0],point[1]))return o}else if(x>=o[2]&&x<o[2]+o[4]&&y>=o[3]&&y<o[3]+o[5])return o}return null}
   return objects.find(o=>x>=o[2]&&x<o[2]+o[4]&&y>=o[3]&&y<o[3]+o[5]);
  }
  function sceneryAt(id,x,y){return spriteDescriptor(id,x*TILE,y*TILE)}
- const SOLID_SCENERY=new Set(["yard-banana","yard-fence","river-rock","jasmine-yard","hibiscus-yard","bougainvillea-yard","low-shrub-west","flower-shrub-warung","fern-river","taro-river","reed-river","river-pebble","small-stone-west"]);
+ const SOLID_SCENERY=new Set(["yard-banana","river-rock","jasmine-yard","hibiscus-yard","bougainvillea-yard","low-shrub-west","flower-shrub-warung","fern-river","taro-river","reed-river","river-pebble","small-stone-west"]);
  function sceneryFootBlocked(x,y){for(const [id,sx,sy] of reviewScenery)if(SOLID_SCENERY.has(id)&&spriteFootBlocked(sceneryAt(id,sx,sy),x,y,"decoration"))return true;return false}
  function groundAt(x,y){
   if(x<TILE+FOOT_RADIUS||x>MW-TILE-FOOT_RADIUS||y<TILE+FOOT_OFFSET+FOOT_RADIUS||y>MH-TILE+FOOT_OFFSET-FOOT_RADIUS)return false;
@@ -667,23 +668,52 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  world.addEventListener("pointerup",e=>{e.preventDefault();if(!multi&&gesture?.id===e.pointerId&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)<12)tap(e);ids.delete(e.pointerId);gesture=null;if(!ids.size)multi=false});
  function pointerCancel(e){if(!ids.has(e.pointerId))return;ids.delete(e.pointerId);gesture=null;lastTap=null;cancel();if(!ids.size)multi=false}
  world.addEventListener("pointercancel",pointerCancel);world.addEventListener("lostpointercapture",pointerCancel);world.addEventListener("wheel",e=>e.preventDefault(),{passive:false});world.addEventListener("contextmenu",e=>e.preventDefault());
- // One movement source at a time; the right-hand buttons retain independent pointer IDs.
- function stopPad(e){
-  if(e&&e.pointerId!==padId)return;
-  const id=padId,button=padButton;padId=null;padDir=null;padButton=null;
-  if(!button)return;
-  button.setAttribute("aria-pressed","false");
-  if(id!==null&&button.hasPointerCapture(id))button.releasePointerCapture(id);
+ // Drive the mobile pad from Touch Events rather than implicit touch pointer capture.
+ // Safari may omit a button-local release when browser chrome or another touch intervenes.
+ const movementPad=$("wasd-pad");
+ const moveAt=(x,y)=>document.elementFromPoint(x,y)?.closest("#wasd-pad [data-move]")??null;
+ function showPad(button){
+  if(padButton===button)return;
+  padButton?.setAttribute("aria-pressed","false");
+  padButton=button;padDir=button?.dataset.move??null;
+  padButton?.setAttribute("aria-pressed","true");
  }
- for(const button of $("wasd-pad").querySelectorAll("[data-move]")){
-  button.addEventListener("pointerdown",e=>{
-   if(e.button!==0||padId!==null||world.hidden||gameMenu.open)return;
-   e.preventDefault();cancel();lastTap=null;gesture=null;
-   padId=e.pointerId;padDir=button.dataset.move;padButton=button;
-   button.setPointerCapture(e.pointerId);button.setAttribute("aria-pressed","true");
-  });
-  for(const event of ["pointerup","pointercancel","lostpointercapture"])button.addEventListener(event,stopPad);
+ function stopPad(){
+  padId=null;showPad(null);
  }
+ function startPad(id,button){
+  if(!button||world.hidden||gameMenu.open)return false;
+  cancel();lastTap=null;gesture=null;padId=id;showPad(button);return true;
+ }
+ movementPad.addEventListener("touchstart",e=>{
+  const touch=Array.from(e.changedTouches).at(-1);
+  if(touch&&startPad("touch:"+touch.identifier,moveAt(touch.clientX,touch.clientY)))e.preventDefault();
+ },{passive:false});
+ addEventListener("touchmove",e=>{
+  if(!padId?.startsWith("touch:"))return;
+  const touch=Array.from(e.touches).find(t=>"touch:"+t.identifier===padId);
+  if(!touch){stopPad();return}
+  showPad(moveAt(touch.clientX,touch.clientY));
+ },{capture:true,passive:true});
+ function reconcilePadTouches(e){
+  if(padId?.startsWith("touch:")&&!Array.from(e.touches).some(t=>"touch:"+t.identifier===padId))stopPad();
+ }
+ for(const event of ["touchend","touchcancel","touchstart"])addEventListener(event,reconcilePadTouches,{capture:true,passive:true});
+ movementPad.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="touch"||e.button!==0)return;
+  if(startPad("pointer:"+e.pointerId,e.target.closest("[data-move]")))e.preventDefault();
+ });
+ for(const event of ["pointerup","pointercancel","lostpointercapture"])addEventListener(event,e=>{
+  if(padId==="pointer:"+e.pointerId)stopPad();
+ },true);
+ addEventListener("pointermove",e=>{
+  if(padId!=="pointer:"+e.pointerId)return;
+  if(!(e.buttons&1)){stopPad();return}
+  showPad(moveAt(e.clientX,e.clientY));
+ },true);
+ movementPad.addEventListener("contextmenu",e=>{e.preventDefault();stopPad()});
+ addEventListener("pagehide",release);
+ for(const event of ["resize","scroll"])window.visualViewport?.addEventListener(event,stopPad);
  function facingAction(){if(world.hidden||gameMenu.open)return;cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);else status("Hadapkan Yanzen ke objek atau petak.")}
  // Touch activation must work for a second finger while a movement button is held.
  const hudTouches=new Map();
@@ -798,7 +828,6 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  const lushZones=new Path2D();
  lushZones.moveTo(8,54);lushZones.bezierCurveTo(30,30,62,34,76,62);lushZones.bezierCurveTo(65,82,32,86,8,76);lushZones.closePath();
  lushZones.moveTo(540,32);lushZones.bezierCurveTo(600,8,704,4,730,42);lushZones.bezierCurveTo(728,74,620,102,565,88);lushZones.closePath();
- lushZones.moveTo(29,330);lushZones.bezierCurveTo(68,310,123,322,164,350);lushZones.bezierCurveTo(152,381,48,388,20,358);lushZones.closePath();
  function paintCodexGroundZones(){
   if(!$("blueprint-only").checked&&codexSurfaceImages.has("lush")){
    ctx.save();ctx.globalAlpha=.42;ctx.fillStyle=artMaterial("lush","#78965e");ctx.fill(lushZones);ctx.restore();
@@ -864,35 +893,57 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
 
  // Soil state is shared by all 48 plots; only crop art is addressed by plot coordinates.
  const sharedSoilAssets=Object.freeze({dry:"plot-3-8-soil-dry.png",tilled:"plot-3-8-soil-tilled.png",wet:"plot-3-8-soil-wet.png"});
- const plotSoilAsset=p=>sharedSoilAssets[p?.wet?"wet":p?"tilled":"dry"];
 
- // One visible bed; its two 48-cell logical blocks and projection remain unchanged.
- const [upperFarm,lowerFarm]=core.D.farms;
- const xLeft=upperFarm[0]*TILE,yTop=upperFarm[1]*TILE,xUpper=(upperFarm[0]+upperFarm[2])*TILE;
- const yUpper=(upperFarm[1]+upperFarm[3])*TILE,xLower=(lowerFarm[0]+lowerFarm[2])*TILE;
- const yBottom=(lowerFarm[1]+lowerFarm[3])*TILE;
+ // One complete 8x6 rectangle. All 48 canonical Legacy plot keys stay intact.
+ const [[farmX,farmY,farmW,farmH]]=core.D.farms;
+ const xLeft=farmX*TILE,yTop=farmY*TILE,xRight=(farmX+farmW)*TILE,yBottom=(farmY+farmH)*TILE;
  const gardenBed=new Path2D();
- gardenBed.moveTo(xLeft,yTop);gardenBed.lineTo(xUpper,yTop);gardenBed.lineTo(xUpper,yUpper);
- gardenBed.lineTo(xLower,yUpper);gardenBed.lineTo(xLower,yBottom);gardenBed.lineTo(xLeft,yBottom);gardenBed.closePath();
+ gardenBed.rect(xLeft,yTop,xRight-xLeft,yBottom-yTop);
+ // Crop images were named for the old HD display grid. Select by stable canonical
+ // order rather than the new display address; do not duplicate or alter masters.
+ function cropImageKey(x,y,stage){
+  const index=(y-farmY)*farmW+x-farmX, upper=index<24, slot=upper?index:index-24;
+  return "plot-"+(2+slot%(upper?8:6))+"-"+((upper?8:12)+Math.floor(slot/(upper?8:6)))+"-crop-"+stage+".png";
+ }
+ const soilMatte=Object.freeze({dry:"#8c6945",tilled:"#7d512f",wet:"#563f2e"});
+ const soilTextures=new Map();
+ function flatSoil(state){
+  const key=sharedSoilAssets[state],im=artImage(key);
+  if(!im)return null;
+  if(!soilTextures.has(state)){
+   const layer=document.createElement("canvas");layer.width=im.width;layer.height=im.height;
+   const paint=layer.getContext("2d");
+   paint.fillStyle=soilMatte[state];paint.fillRect(0,0,layer.width,layer.height);
+   paint.drawImage(im,0,0);soilTextures.set(state,layer);
+  }
+  return soilTextures.get(state);
+ }
  let gardenBedTexture=null;
  function paintGardenBed(){
   ctx.save();ctx.lineJoin="round";ctx.strokeStyle="#685537";ctx.lineWidth=6;ctx.stroke(gardenBed);
   ctx.strokeStyle="#a18452";ctx.lineWidth=3.5;ctx.stroke(gardenBed);
   if(!gardenBedTexture){
-   const soil=artImage(sharedSoilAssets.dry);
+   const soil=flatSoil("dry");
    if(soil){gardenBedTexture=ctx.createPattern(soil,"repeat");gardenBedTexture?.setTransform(new DOMMatrix([.19,0,0,.19,0,0]));}
   }
-  ctx.fillStyle=gardenBedTexture||"#94784c";ctx.fill(gardenBed);
+  ctx.fillStyle=gardenBedTexture||soilMatte.dry;ctx.fill(gardenBed);
   ctx.restore();
+ }
+ const gardenGrid=new Path2D();
+ for(const [a,b,w,h] of core.D.farms)for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++){
+  gardenGrid.rect(x*TILE+.5,y*TILE+.5,TILE-1,TILE-1);
+ }
+ function paintGardenGrid(){
+  ctx.save();ctx.lineWidth=.55;ctx.strokeStyle="#38241465";ctx.stroke(gardenGrid);ctx.restore();
  }
  // Shallow channels run outside the crop cells and remain walkable like the Legacy channel.
  const faucetTile=core.D.objects.find(o=>o[0]==="faucet");
  const irrigationSource=[(faucetTile[2]+.5)*TILE,(faucetTile[3]+1)*TILE-9];
- const channelX=xLower+8,channelTurnY=yUpper+9;
+ const channelX=xRight+9,channelSouth=yBottom+9;
  const irrigationBranches=[
   [irrigationSource,[channelX,irrigationSource[1]]],
-  [[channelX,irrigationSource[1]],[channelX,channelTurnY],[xUpper+8,channelTurnY],[xUpper+8,yTop+7]],
-  [[channelX,irrigationSource[1]],[channelX,yBottom+7],[xLeft+6,yBottom+7]]
+  [[channelX,irrigationSource[1]],[channelX,yTop+6]],
+  [[channelX,irrigationSource[1]],[channelX,channelSouth],[xLeft+6,channelSouth]]
  ];
  const gardenChannel=new Path2D();
  for(const branch of irrigationBranches){
@@ -909,7 +960,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   ctx.restore();
  }
  function paintPlot(x,y,p){
-  if(proceduralImages.size){if(!p)return;const prefix="plot-"+x+"-"+y,soil=artImage(plotSoilAsset(p));ctx.drawImage(soil,x*TILE,y*TILE,TILE,TILE);if(p?.stage>=0){const crop=artImage(prefix+"-crop-"+p.stage+".png");const displayScale=[1.06,1.16,1.19,1.20][p.stage];
+  if(proceduralImages.size){if(!p)return;const soil=flatSoil(p.wet?"wet":"tilled");if(soil)ctx.drawImage(soil,x*TILE,y*TILE,TILE,TILE);if(p?.stage>=0){const crop=artImage(cropImageKey(x,y,p.stage));const displayScale=[1.06,1.16,1.19,1.20][p.stage];
       const size=TILE*displayScale;
       // The existing 128 px individual crop images share a ground line at row 87.
       const groundAnchor=87/128;
@@ -933,7 +984,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
 
  // Local visual-only living-world pilot. No gameplay entities or collision mutation.
  // All locations are deterministic, outside authored footprints and transport corridors.
- const reviewScenery=[["yard-banana",0.86,6.25],["yard-fence",8,0.88],["river-rock",19.83,17.6],["jasmine-yard",1.5,4.8],["hibiscus-yard",5.5,4.8],["bougainvillea-yard",6.5,1.8],["low-shrub-west",1.5,7.8],["flower-shrub-warung",30.5,6.8],["fern-river",27.5,8.8],["taro-river",27.5,12.8],["reed-river",27.5,16.8],["grass-farm-edge",1.5,15.8],["wildflower-north",29.5,4.8],["moss-river",27.5,10.8],["fallen-leaf-yard",5.5,6.8],["banana-leaf-east",43.5,6.8],["river-pebble",18.5,14.8],["small-stone-west",10.5,10.8],["farm-weed",1.5,16.8]];
+ const reviewScenery=[["yard-banana",0.86,6.25],["river-rock",19.83,17.6],["jasmine-yard",1.5,4.8],["hibiscus-yard",5.5,4.8],["bougainvillea-yard",6.5,1.8],["low-shrub-west",1.5,7.8],["flower-shrub-warung",30.5,6.8],["fern-river",27.5,8.8],["taro-river",27.5,12.8],["reed-river",27.5,16.8],["grass-farm-edge",1.5,15.8],["wildflower-north",29.5,4.8],["moss-river",27.5,10.8],["fallen-leaf-yard",5.5,6.8],["banana-leaf-east",43.5,6.8],["river-pebble",18.5,14.8],["small-stone-west",11.65,10.6],["farm-weed",1.5,16.8]];
  function makeLivingWorld(D,W,H,tile){
   let seed=7319021;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
   const at=(c,t)=>c[0].map((_,i)=>(1-t)**3*c[0][i]+3*(1-t)**2*t*c[1][i]+3*(1-t)*t*t*c[2][i]+t**3*c[3][i]);
@@ -945,6 +996,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
    const tx=x/tile,ty=y/tile,nx=tx/W,ny=ty/H;
    if(tx<1.4||ty<1.4||tx>W-1.4||ty>H-1.4)return false;
    if(boxes.some(([a,b,w,h])=>tx>a-.45&&tx<a+w+.45&&ty>b-.45&&ty<b+h+.45))return false;
+   if(x>=xLeft-10&&x<=xRight+10&&y>=yTop-10&&y<=yBottom+10)return false;
    if(targets.some(([a,b])=>Math.hypot(tx-a-.5,ty-b-.5)<1.15))return false;
    if(pathClearance.some(([a,b])=>Math.hypot(tx-a-.5,ty-b-.5)<.8))return false;
    return lanes.every(l=>l.points.every(([a,b])=>Math.hypot(nx-a,ny-b)>l.r+.022));
@@ -1132,7 +1184,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  paintDoorLandings();
  paintGardenBed();paintGardenIrrigation();
  for(const [a,b,w,h] of D.farms)for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++)paintPlot(x,y,s.plots[x+","+y]);
- livingPlants();
+  if(proceduralImages.size)paintGardenGrid();livingPlants();
  const [x,y]=center();const ordered=[...D.objects.map((o,i)=>({depth:(o[3]+o[5])*TILE,order:i,draw:()=>drawObject(o)})),...reviewScenery.map(([id,px,py],i) => ({
   depth:py*TILE,
   order:D.objects.length+i,

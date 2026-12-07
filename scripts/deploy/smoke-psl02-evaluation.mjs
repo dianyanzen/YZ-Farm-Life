@@ -323,8 +323,11 @@ try {
   phase = "desktop soil and geometry verification";
   const soilCheck = await desktop.evaluate(() => {
     const rows = [{ stage: -1 }, { stage: -1, wet: true }];
-    const textures = [sharedSoilAssets.dry, sharedSoilAssets.tilled, sharedSoilAssets.wet]
-      .map(file => proceduralImages.get(file));
+    const textures = ["dry","tilled","wet"].map(flatSoil);
+    const opaque = textures.every(layer => {
+      const rgba=layer.getContext("2d").getImageData(0,0,layer.width,layer.height).data;
+      return rgba.every((value,index)=>index%4!==3||value===255);
+    });
     const keys = Object.keys(s.plots);
     let tiles = 0, draws = 0, mismatches = 0, expected;
     const drawImage = ctx.drawImage;
@@ -340,9 +343,9 @@ try {
         rows.forEach((plot,i) => { expected=textures[i+1]; paintPlot(x,y,plot); });
       }
     } finally { ctx.drawImage = drawImage; }
-    return { tiles, draws, mismatches, textures: new Set(textures).size, savedPlotsUntouched: keys.join() === Object.keys(s.plots).join() };
+    return { tiles, draws, mismatches, opaque, textures: new Set(textures).size, savedPlotsUntouched: keys.join() === Object.keys(s.plots).join() };
   });
-  assert.deepEqual(soilCheck, { tiles: 48, draws: 96, mismatches: 0, textures: 3, savedPlotsUntouched: true }, "plain soil is continuous with shared tilled and wet overrides");
+  assert.deepEqual(soilCheck, { tiles: 48, draws: 96, mismatches: 0, opaque: true, textures: 3, savedPlotsUntouched: true }, "plain soil is continuous with shared tilled and wet overrides");
   report.soil = soilCheck;
   const irrigationCheck=await desktop.evaluate(()=>{
     const current=s, sides=[];
@@ -352,31 +355,57 @@ try {
     const before=core.withFarm({...core.initial(),x:source[0],y:source[1],dir:"front"},[{...seed,stage:0,watered:false}]);
     const opened=core.action(before,"irrigation"),closed=core.action(opened,"irrigation");
     ctx.save();ctx.setTransform(1,0,0,1,0,0);
-    let continuous,channelOutside;
+    let squarePlots,channelOutside,cropImages,plotHits;
     try{
-      const [upper,lower]=core.D.farms;
-      continuous=core.D.farms.every(([x,y,w,h])=>
-        [[x,y],[x+w-1,y+h-1]].every(([cx,cy])=>ctx.isPointInPath(gardenBed,(cx+.5)*TILE,(cy+.5)*TILE))) &&
-        ctx.isPointInPath(gardenBed,(lower[0]+.5)*TILE,(upper[1]+upper[3]+.5)*TILE);
+      const [[left,top,w,h]]=core.D.farms;
+      const all=sharedProjection.tiles("hd");
+      squarePlots=core.D.farms.length===1&&w===8&&h===6&&all.length===w*h&&all.every(({x,y},i)=>
+        x===left+i%w&&y===top+Math.floor(i/w)&&[[.01,.01],[.99,.01],[.01,.99],[.99,.99]].every(([dx,dy])=>
+        ctx.isPointInPath(gardenBed,(x+dx)*TILE,(y+dy)*TILE)&&ctx.isPointInPath(gardenGrid,(x+dx*.94+.03)*TILE,(y+dy*.94+.03)*TILE)));
+      cropImages=all.every(({x,y})=>[0,1,2,3].every(stage=>proceduralImages.has(cropImageKey(x,y,stage))));
+      plotHits=all.every(({x,y})=>[[.05,.05],[.95,.05],[.05,.95],[.95,.95]]
+        .every(([dx,dy])=>context(x,y,[(x+dx)*TILE,(y+dy)*TILE])==="farm"));
       channelOutside=irrigationBranches.every(branch=>branch.slice(1).every(([x,y],i)=>{
         const [x0,y0]=branch[i];
-        return Array.from({length:33},(_,k)=>k/32).every(t=>!ctx.isPointInPath(gardenBed,x0+(x-x0)*t,y0+(y-y0)*t));
+        return Array.from({length:33},(_,k)=>k/32).every(t=>[[-3,0],[3,0],[0,-3],[0,3]].every(([dx,dy])=>
+          !ctx.isPointInPath(gardenBed,x0+(x-x0)*t+dx,y0+(y-y0)*t+dy)));
       }));
       ctx.stroke=()=>sides.push(ctx.strokeStyle);
       s=opened;paintGardenIrrigation();
       s=closed;paintGardenIrrigation();
     }finally{s=current;ctx.stroke=oldStroke;ctx.restore();}
-    return {continuous,channelOutside,open:opened.irrigation,closed:!closed.irrigation,
+    return {squarePlots,cropImages,plotHits,channelOutside,open:opened.irrigation,closed:!closed.irrigation,
       wet:opened.plots["2,8"].wet,keptMoist:closed.plots["2,8"].wet,
       openStroke:sides.includes("#538d86")&&sides.includes("#b4ded0"),
       dryStroke:sides.includes("#a28861")};
   });
-  assert.deepEqual(irrigationCheck,{continuous:true,channelOutside:true,open:true,closed:true,wet:true,
+  assert.deepEqual(irrigationCheck,{squarePlots:true,cropImages:true,plotHits:true,channelOutside:true,open:true,closed:true,wet:true,
     keptMoist:true,openStroke:true,dryStroke:true},"one visual bed and a working dry/wet channel outside planting cells");
   report.irrigation=irrigationCheck;
+  phase="garden west lane, irrigation margin and coop utility placement";
+  const placement = await desktop.evaluate(()=>{
+    const get=id=>core.D.objects.find(row=>row[0]===id);
+    // Probe the exact continuous west lane alongside the former scarecrow.
+    const westLane=segmentClear([1.5*TILE,10.5*TILE+FOOT_OFFSET],[1.5*TILE,14.75*TILE+FOOT_OFFSET]);
+    const scarecrow=get("scarecrow"),waterer=get("chicken-waterer"),coop=get("coop");
+    const outsidePlanting=core.D.objects.every(row=>core.D.farms.every(([x,y,w,h])=>
+      row[2]>=x+w||row[2]+row[4]<=x||row[3]>=y+h||row[3]+row[5]<=y));
+    const unobstructedTargets=Object.values(core.D.targets).every(([x,y])=>groundAt((x+.5)*TILE,(y+.5)*TILE+FOOT_OFFSET));
+    return {westLane,outsidePlanting,unobstructedTargets,
+      scarecrowSouth:scarecrow[3]>=15,watererByCoop:waterer[2]===coop[2]+coop[4]&&waterer[3]<coop[3]+coop[5],
+      stoneOutOfChannel:reviewScenery.find(([id])=>id==="small-stone-west")[1]*TILE>channelX+10,
+      wheelbarrowClearOfChannel:get("wheelbarrow")[2]*TILE>xRight+20,
+      treetrunkClearOfBed:(get("shade-west")[3]+1)*TILE<yTop,
+      plantMarginClear:living.plants.every(({x,y})=>x<xLeft-10||x>xRight+10||y<yTop-10||y>yBottom+10),
+      authoredObjects:core.D.objects.length,sceneryAnchors:reviewScenery.length};
+  });
+  assert.deepEqual(placement,{westLane:true,outsidePlanting:true,unobstructedTargets:true,scarecrowSouth:true,
+    watererByCoop:true,stoneOutOfChannel:true,wheelbarrowClearOfChannel:true,treetrunkClearOfBed:true,plantMarginClear:true,authoredObjects:34,sceneryAnchors:18});
+  report.placement=placement;
+
   assert.deepEqual(
     await desktop.evaluate(() => core.audit()),
-    { footprints: 36, clear: 36, overlaps: 0, plots: 48, reachablePlots: 48, targets: 13, reachable: 797 },
+    { footprints: 35, clear: 35, overlaps: 0, plots: 48, reachablePlots: 48, targets: 13, reachable: 797 },
   );
   assert.equal(await desktop.evaluate(() => core.audit().plots), parameters.gameLogic.plots);
   assert.equal(await desktop.evaluate(() => core.audit().reachablePlots), parameters.gameLogic.reachablePlots);
@@ -524,26 +553,67 @@ try {
   assert.equal(await mobile.locator("#stick").count(),0);
   assert.equal(await mobile.locator("#wasd-pad button").count(),4);
   assert.equal(await mobile.locator("#action-button").isVisible(),true);
-  const right = mobile.getByRole("button",{name:"D: kanan",exact:true});
-  const start = await mobile.evaluate(() => ({ x: s.x, y: s.y }));
-  const button = await right.boundingBox();
-  assert.ok(button && button.width>=44 && button.height>=44,"D has a 44px touch target");
-  const touch=await mobile.context().newCDPSession(mobile);
-  await touch.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:button.x+button.width/2,y:button.y+button.height/2,id:1}]});
-  try {
-    await mobile.waitForFunction(({x,y})=>s.x>x&&s.y===y,start,{timeout:5000});
-    assert.equal(await right.getAttribute("aria-pressed"),"true");
-  } finally {
-    await touch.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
-    await touch.detach();
+  async function testTouchDirections(page) {
+    const buttons = {};
+    for (const [letter,key] of [["W","back"],["A","left"],["S","front"],["D","right"]]) {
+      const node=page.locator(`#wasd-pad [data-move="${key}"]`);
+      const box=await node.boundingBox();
+      assert.ok(box&&box.width>=44&&box.height>=44,letter+" target size");
+      buttons[letter]={node,x:box.x+box.width/2,y:box.y+box.height/2};
+    }
+    await page.evaluate(()=>{
+      // Start in a verified clear patch so nearby collision cannot mask a held-input bug.
+      const cell=Array.from({length:48},(_,i)=>[2+i%8,8+Math.floor(i/8)]).find(([x,y])=>{
+        const origin=[(x+.5)*TILE,(y+.5)*TILE+FOOT_OFFSET];
+        return Object.values(DIR).every(([dx,dy])=>segmentClear(origin,[origin[0]+dx*8,origin[1]+dy*8]));
+      });
+      if(!cell)throw Error("No clear four-way start");
+      release();pos={x:cell[0],y:cell[1]};s={...s,x:cell[0],y:cell[1]};follow(true);
+      // Regression: emulate the old failure mode where the button never saw pointerup.
+      for(const type of ["pointerup","lostpointercapture"])window.addEventListener(type,event=>{
+        if(event.pointerType==="touch"&&event.target instanceof Element&&event.target.closest("#wasd-pad"))event.stopImmediatePropagation();
+      },{capture:true});
+    });
+    const session=await page.context().newCDPSession(page);
+    const send=(type,letter,id=1)=>session.send("Input.dispatchTouchEvent",{
+      type,touchPoints:letter?[{x:buttons[letter].x,y:buttons[letter].y,id}]:[],
+    });
+    const noMovement=async(label)=>{
+      assert.deepEqual(await page.locator('#wasd-pad [aria-pressed="true"]').count(),0,label+" pressed UI cleared");
+      const point=await page.evaluate(()=>[...center()]);
+      await page.waitForTimeout(160);
+      assert.deepEqual(await page.evaluate(()=>[...center()]),point,label+" character comes to a full stop");
+    };
+    try {
+      for (const [letter,axis,sign] of [["A",0,-1],["D",0,1],["W",1,-1],["S",1,1]]) {
+        const before=await page.evaluate(()=>[...center()]);
+        await send("touchStart",letter);
+        await page.waitForFunction(({before,axis,sign})=>(center()[axis]-before[axis])*sign>3,{before,axis,sign},{timeout:4000});
+        assert.equal(await buttons[letter].node.getAttribute("aria-pressed"),"true");
+        await send("touchEnd");
+        await noMovement(letter+" release without pointerup");
+      }
+      await send("touchStart","A");
+      await send("touchCancel");
+      await noMovement("browser touch cancellation");
+      await send("touchStart","S");
+      const start=await page.evaluate(()=>[...center()]);
+      await send("touchMove","D");
+      await page.waitForFunction(start=>center()[0]>start[0]+3,start,{timeout:4000});
+      assert.equal(await buttons.S.node.getAttribute("aria-pressed"),"false");
+      assert.equal(await buttons.D.node.getAttribute("aria-pressed"),"true");
+      await send("touchEnd");
+      await noMovement("slide and release on another direction");
+    } finally {
+      await send("touchCancel").catch(()=>{});
+      await session.detach();
+    }
+    return {directions:["W","A","S","D"],releaseWithoutPointerUp:true,cancel:true,slide:true};
   }
-  assert.equal(await right.getAttribute("aria-pressed"),"false");
-  await mobile.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-  const settled = await mobile.evaluate(()=>[...center()]);
-  await mobile.evaluate(()=>new Promise(resolve=>setTimeout(resolve,120)));
-  assert.deepEqual(await mobile.evaluate(()=>[...center()]),settled,"WASD button release stops movement");
+  phase="portrait four-direction touch regression";
+  const portraitControls=await testTouchDirections(mobile);
   await mobile.screenshot({ path: resolve(evidenceDir, "mobile-390x844.png"), fullPage: true });
-  report.mobile = { status: "PASS", viewport: "390x844", controls: "WASD touch press, move and release", overflow: false };
+  report.mobile = { status: "PASS", viewport: "390x844", controls: portraitControls, overflow: false };
   await mobile.locator("#game-menu-button").tap();
   assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),true);
   await mobile.locator("#resume-game").tap();
@@ -554,8 +624,9 @@ try {
   phase = "landscape controls verification";
   assert.equal(await landscape.evaluate(()=>{const w=document.getElementById("world").getBoundingClientRect(),c=document.getElementById("mobile-controls").getBoundingClientRect();return document.documentElement.scrollWidth<=innerWidth&&w.height>=120&&c.top>=w.bottom-1&&c.bottom<=innerHeight+1}),true,"landscape keeps controls outside the playfield");
   assert.equal(await landscape.locator("#wasd-pad button:visible").count(),4);
+  const landscapeControls=await testTouchDirections(landscape);
   await landscape.screenshot({path:resolve(evidenceDir,"mobile-844x390.png"),fullPage:true});
-  report.landscape={status:"PASS",viewport:"844x390"};
+  report.landscape={status:"PASS",viewport:"844x390",controls:landscapeControls};
   await openDeviceBrowser();
   const scaleLab = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   scaleLab.on("pageerror",error=>errors.push(String(error.message)));
