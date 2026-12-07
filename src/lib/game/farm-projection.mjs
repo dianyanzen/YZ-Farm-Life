@@ -51,7 +51,7 @@ export function makeFarmProjection(rect,rects) {
 /** @type {Rect} */
 export const PSL02_LEGACY_FARM_RECT=Object.freeze([3,8,8,6]);
 /** @type {readonly Rect[]} */
-export const PSL02_HD_FARM_RECTS=Object.freeze([Object.freeze(/** @type {[number,number,number,number]} */ ([2,8,8,3])),Object.freeze(/** @type {[number,number,number,number]} */ ([2,12,6,4]))]);
+export const PSL02_HD_FARM_RECTS=Object.freeze([Object.freeze(/** @type {[number,number,number,number]} */ ([2,8,8,6]))]);
 export const psl02FarmProjection=makeFarmProjection(PSL02_LEGACY_FARM_RECT,PSL02_HD_FARM_RECTS);
 
 /** Render slots preserve canonical order and crop identity, including empty plots.
