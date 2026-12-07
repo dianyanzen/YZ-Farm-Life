@@ -188,6 +188,41 @@ try {
     assert.equal(await page.locator("#game-menu-button").isVisible(),true);
     assert.equal(await page.evaluate(()=>{const world=document.getElementById("world").getBoundingClientRect(),hud=document.getElementById("psl-hud").getBoundingClientRect(),menu=document.getElementById("game-menu-button").getBoundingClientRect();return hud.bottom<=world.top+1&&menu.top>=world.bottom-1}),true);
 
+    // Run the same world-space checks with the real sprites loaded on each device.
+    const route = await page.evaluate(() => {
+      const stops = core.footpath.map(point => feet(...point));
+      const walkableFootpath = core.pathTiles().every(point => groundAt(...feet(...point))) &&
+        stops.every((point, index) => index === 0 || segmentClear(stops[index - 1], point));
+      const deckY = core.D.deck[0][1] * MH;
+      const bridgeStart = core.D.deck[0][0] * MW - 24;
+      const bridgeEnd = core.D.deck[3][0] * MW - 28;
+      const bridgeContinuous = segmentClear([bridgeStart, deckY], [bridgeEnd, deckY]);
+      const bankY = 340;
+      const riverCenter = closestBoundary(MW / 2, bankY, riverBoundary).pointX;
+      let bank = null;
+      for (let x = riverCenter - 90; x < riverCenter; x += .25) {
+        const edge = closestBoundary(x, bankY, riverBoundary);
+        const clearance = edge.distance - edge.segment.radius;
+        if (clearance >= FOOT_RADIUS && clearance <= FOOT_RADIUS + .5 && groundAt(x, bankY)) {
+          bank = [x, bankY];
+          break;
+        }
+      }
+      const westApproach = bank !== null && segmentClear([bank[0] - 14, bankY], bank);
+      let slide = bank, keptFeetDry = bank !== null;
+      if (bank) for (let step = 0; step < 30; step++) {
+        slide = slideStep(...slide, .65, -.60);
+        keptFeetDry &&= groundAt(...slide);
+      }
+      const shoreSlide = keptFeetDry && bank[1] - slide[1] > 10;
+      const waterStopsMovement = !groundAt(riverCenter, bankY) &&
+        bank !== null && !segmentClear(bank, [riverCenter, bankY]);
+      return {walkableFootpath, bridgeContinuous, westApproach, shoreSlide, waterStopsMovement};
+    });
+    assert.deepEqual(route, {
+      walkableFootpath: true, bridgeContinuous: true, westApproach: true,
+      shoreSlide: true, waterStopsMovement: true,
+    }, "house–shed–bank–bridge respects loaded world geometry");
     return page;
   }
 
