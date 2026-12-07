@@ -35,6 +35,18 @@ assert.equal(core.action(coopState,"collect").poultry.eggs,1,"eggs cannot be col
 assert.equal(core.nextDay(coopState).poultry.nest,0,"no egg on an unfed day");
 assert.equal(starter.poultry.feed,3,"fixture input is immutable");
 
+const warehouseRules=readFileSync(new URL("../src/lib/game/warehouse-rules.cjs",import.meta.url),"utf8").replace(/\r\n/g,"\n");
+assert.ok(html.includes("const module={exports:{}};\n"+warehouseRules+"return module.exports;"),"embedded warehouse rules must equal canonical source");
+const {moveWarehouseTool}=require("../src/lib/game/warehouse-rules.cjs");
+const originalTools=core.initial().inventory,storedHoe=moveWarehouseTool(originalTools,"hoe","store","Cangkul").inventory;
+assert.equal(storedHoe.equippedTool,"water");
+assert.deepEqual(storedHoe.carriedTools,["water"]);
+assert.deepEqual(storedHoe.storedTools,["hoe"]);
+const noHoe={...core.initial(),inventory:storedHoe,x:9,y:7,dir:"front"};
+assert.equal(core.action(noHoe,"hoe"),noHoe);
+const withHoe={...noHoe,inventory:moveWarehouseTool(storedHoe,"hoe","take","Cangkul").inventory};
+assert.equal(core.action(withHoe,"hoe").plots["9,8"].stage,-1);
+assert.deepEqual(originalTools.carriedTools,["hoe","water"]);
 const {farmMutation,advanceCropDay}=rules;
 let plots=[],seeds=12;
 const at={x:3,y:8};

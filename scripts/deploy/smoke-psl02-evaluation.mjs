@@ -228,6 +228,25 @@ try {
     { stage, day, harvest }, { timeout: 20_000 }).catch(error => { throw new Error(`Expected crop stage ${stage} on day ${day}`, {cause: error}); });
   };
 
+  const shedTile = await desktop.evaluate(() => {
+    const [,,x,y] = core.D.objects.find(([id]) => id === "shed");
+    return [x,y];
+  });
+  const openShed = async () => {
+    await clickTile(desktop, ...shedTile);
+    await expect(desktop.locator("#warehouse")).toBeVisible({timeout:15000});
+  };
+  await openShed();
+  await desktop.getByRole("button", {name:"Simpan Cangkul", exact:true}).click();
+  await desktop.locator("#warehouse-save").click();
+  await expect(desktop.locator("#warehouse-feedback")).toHaveText("Isi tas dan rak disimpan di browser ini.");
+  await desktop.reload();
+  await expect(desktop.locator("#tester-ready")).toHaveText(/^V3_READY/, {timeout:120000});
+  await expect(desktop.locator('[data-tool="hoe"]')).toBeDisabled();
+  await openShed();
+  await desktop.getByRole("button", {name:"Ambil Cangkul", exact:true}).click();
+  await desktop.locator("#warehouse-exit").click();
+  await desktop.locator('[data-tool="hoe"]').click();
   await clickTile(desktop, 9, 8); // hoe adjacent plot
   await desktop.waitForFunction(() => s.plots["9,8"]?.stage === -1);
   await clickTile(desktop, 9, 8); // plant
@@ -265,7 +284,11 @@ try {
   await clickTile(desktop, ...await objectTile("coop"));
   await expect.poll(() => desktop.evaluate(() => [s.poultry.eggs, s.poultry.nest]), {message:"Collecting transfers the egg to the bag"}).toEqual([1,0]);
   await expect(desktop.locator("#psl-eggs")).toHaveText("1");
-  report.desktop = {status:"PASS", loop:"hoe → plant → water → rest ×3 → ripe → harvest", harvest:1, coop:{status:"PASS", feed:2, eggs:1}};
+  await openShed();
+  await desktop.getByRole("button", {name:"Simpan Cangkul", exact:true}).click();
+  await desktop.locator("#warehouse-exit").click();
+  await expect(desktop.locator('[data-tool="hoe"]')).toBeDisabled();
+  report.desktop = {status:"PASS", loop:"hoe → plant → water → rest ×3 → ripe → harvest", harvest:1, warehouse:{status:"PASS", inventoryReload:true}, coop:{status:"PASS", feed:2, eggs:1}};
   await desktop.close();
 
   const mobile = await newPage({

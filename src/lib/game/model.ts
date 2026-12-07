@@ -10,6 +10,7 @@ import cast from "../../../game-assets/catalog/cast.json";
 import yanzenRoomLayout from "./yanzen-room-layout.json";
 import { FARM_MAX_HARVESTS, farmWeather, advanceCropDay, waterFarmPlots, farmMutation } from "./farm-rules.cjs";
 import { POULTRY_LIMIT, feedChicken, collectEggs, advanceCoopDay } from "./coop-rules.cjs";
+import { BAG_CAPACITIES, moveWarehouseTool } from "./warehouse-rules.cjs";
 /** YZ Farm Life tool registry. Entries marked planned are design data, not playable mechanics. */
 export const TOOL_CATALOG = {
   hoe: {name:"Cangkul",category:"Bertani",function:"Mengolah petak tanah kosong untuk ditanami.",target:"Petak tanah",status:"active"},
@@ -69,7 +70,7 @@ export type FarmTool = "hoe" | "seed" | "water" | "harvest";
 export const FARM_TOOLS: readonly FarmTool[] = ["hoe","seed","water","harvest"];
 /** Legacy commands seed/harvest remain for save-independent model tests. */
 export const TOOL_LABELS: Record<FarmTool,string> = {hoe:"Cangkul",seed:"Tanam",water:"Gembor Penyiram",harvest:"Panen"};
-export const BAG_CAPACITIES=[0,3,5,8,12] as const;
+export { BAG_CAPACITIES };
 export const BAG_UPGRADE_COSTS=[0,0,120,400,1000] as const;
 export const BAG_UNLOCK_LEVELS=[0,1,2,4,7] as const;
 export type BagTier=1|2|3|4;
@@ -90,17 +91,8 @@ export function canManageTools(s:GameState):boolean{
 export function transferTool(s:GameState,tool:ToolId,direction:"store"|"take"):{state:GameState;message:string}{
   if(!canManageTools(s)) return {state:s,message:"Buka rak gudang dahulu untuk memindahkan alat."};
   if(!TOOL_IDS.includes(tool)) return {state:s,message:"Alat tidak dikenal."};
-  if(direction==="store"){
-    if(!s.carriedTools.includes(tool)) return {state:s,message:"Alat tidak berada dalam tas."};
-    const carrying=s.carriedTools.filter(id=>id!==tool);
-    return {state:{...s,carriedTools:carrying,storedTools:[...s.storedTools,tool],
-      equippedTool:s.equippedTool===tool ? (carrying[0]??null) : s.equippedTool},
-      message:toolName(tool)+" disimpan di gudang."};
-  }
-  if(!s.storedTools.includes(tool)) return {state:s,message:"Alat belum tersedia di gudang."};
-  if(s.carriedTools.length>=bagCapacity(s.bagTier)) return {state:s,message:"Tas penuh. Simpan alat atau upgrade tas."};
-  return {state:{...s,carriedTools:[...s.carriedTools,tool],storedTools:s.storedTools.filter(id=>id!==tool),
-    equippedTool:s.equippedTool??tool},message:toolName(tool)+" dimasukkan ke tas."};
+  const result=moveWarehouseTool(s,tool,direction,toolName(tool));
+  return {state:result.inventory===s?s:{...s,...result.inventory},message:result.message};
 }
 export function upgradeToolBag(s:GameState):{state:GameState;message:string}{
   if(!canManageTools(s))return {state:s,message:"Tas hanya dapat ditingkatkan melalui gudang."};

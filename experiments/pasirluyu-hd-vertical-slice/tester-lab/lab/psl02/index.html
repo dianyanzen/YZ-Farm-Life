@@ -86,11 +86,11 @@ main.hud-ready:fullscreen{width:100%;height:100%}
 .hud-ready #interaction{margin:0;min-height:0;line-height:1.3}
 .hud-ready #psl-tool{display:none}
 #game-menu-button{position:absolute;right:8px;top:calc(var(--map-width)/2 + 16px);z-index:4;margin:0;min-width:44px;min-height:44px;padding:7px 12px;background:#34281ded;color:#fff0cb;border:1px solid #b99057;border-radius:10px;font-weight:700;touch-action:manipulation}
-#game-menu{box-sizing:border-box;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);padding:18px;border:1px solid #b99057;border-radius:14px;background:#263526;color:#faefd6;overflow:auto;overscroll-behavior:contain}
-#game-menu::backdrop{background:#10190ed9}
+#warehouse,#game-menu{box-sizing:border-box;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);padding:18px;border:1px solid #b99057;border-radius:14px;background:#263526;color:#faefd6;overflow:auto;overscroll-behavior:contain}
+#warehouse::backdrop,#game-menu::backdrop{background:#10190ed9}
 #game-menu h2{margin:0 0 10px;color:#ffe5a5;font:700 24px Georgia,serif}
 #game-menu p{font-size:14px;line-height:1.4}
-#game-menu button,#game-menu a{box-sizing:border-box;min-height:44px;margin:0;padding:10px 12px;border-radius:8px}
+#warehouse button,#game-menu button,#game-menu a{box-sizing:border-box;min-height:44px;margin:0;padding:10px 12px;border-radius:8px}
 #game-menu button{background:#e7c68a;color:#302414;border:1px solid #af8551;font-weight:600}
 #game-menu .menu-actions{display:grid;gap:8px}
 #game-menu a{display:block;background:#513822;color:#fff0cb;text-align:center;text-decoration:none;border:1px solid #bc965f}
@@ -145,7 +145,15 @@ main.hud-ready:fullscreen{width:100%;height:100%}
     <div id="actions"><button type="button" id="run-button" aria-pressed="false" aria-label="Mode lari">Lari</button><button type="button" id="action-button" aria-label="Gunakan alat atau interaksi">Aksi</button></div>
   </div>
 </div>
-</section><div id="psl-controls"><p id="interaction" role="status">Geser joystick atau ketuk tujuan. Aksi: gunakan alat. Lari: ganti kecepatan.</p><p id="farm-note" class="farm-note">Cangkul, tanam, siram, lalu istirahat. Hujan dan keran menjaga kelembapan; timun dapat dipanen kembali hingga empat kali.</p><label id="psl-tool">Alat <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">Menu permainan</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD / panah, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
+</section><div id="psl-controls"><p id="interaction" role="status">Geser joystick atau ketuk tujuan. Aksi: gunakan alat. Lari: ganti kecepatan.</p><p id="farm-note" class="farm-note">Cangkul, tanam, siram, lalu istirahat. Hujan dan keran menjaga kelembapan; timun dapat dipanen kembali hingga empat kali.</p><label id="psl-tool">Alat <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">Menu permainan</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD / panah, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog>
+<dialog id="warehouse" aria-labelledby="warehouse-title">
+ <h2 id="warehouse-title">Rak Gudang</h2>
+ <p id="warehouse-capacity"></p>
+ <p id="warehouse-feedback" role="status"></p>
+ <ul id="warehouse-tools"></ul>
+ <button type="button" id="warehouse-save">Simpan isi tas dan rak</button>
+ <button type="button" id="warehouse-exit">Keluar ke kebun</button>
+</dialog></main><script>
 /* BEGIN SHARED FARM RULES */
 const sharedFarm=(()=>{const module={exports:{}};
 /** Shared crop rules: canonical coordinates, no navigation, authentication or persistence. */
@@ -231,6 +239,33 @@ function advanceCoopDay(stock, day) {
   return {...stock, nest: Math.min(POULTRY_LIMIT, stock.nest + 1), ...(quest ? {quest} : {})};
 }
 module.exports = {POULTRY_LIMIT, feedChicken, collectEggs, advanceCoopDay};
+return module.exports;})();
+const sharedWarehouse=(()=>{const module={exports:{}};
+/** Shared tool transfers. Callers enforce access to the warehouse rack. */
+/** @typedef {Pick<import("./model").GameState, "carriedTools"|"storedTools"|"equippedTool"|"bagTier">} ToolInventory */
+const BAG_CAPACITIES = /** @type {const} */ ([0,3,5,8,12]);
+
+/**
+ * @param {ToolInventory} s
+ * @param {import("./model").ToolId} tool
+ * @param {"store"|"take"} direction
+ * @param {string} label
+ * @returns {{inventory: ToolInventory, message: string}}
+ */
+function moveWarehouseTool(s, tool, direction, label) {
+  if(direction==="store"){
+    if(!s.carriedTools.includes(tool)) return {inventory:s,message:"Alat tidak berada dalam tas."};
+    const carrying=s.carriedTools.filter(id=>id!==tool);
+    return {inventory:{bagTier:s.bagTier,carriedTools:carrying,storedTools:[...s.storedTools,tool],
+      equippedTool:s.equippedTool===tool ? (carrying[0]??null) : s.equippedTool},
+      message:label+" disimpan di gudang."};
+  }
+  if(!s.storedTools.includes(tool)) return {inventory:s,message:"Alat belum tersedia di gudang."};
+  if(s.carriedTools.length>=BAG_CAPACITIES[s.bagTier]) return {inventory:s,message:"Tas penuh. Simpan alat atau upgrade tas."};
+  return {inventory:{bagTier:s.bagTier,carriedTools:[...s.carriedTools,tool],storedTools:s.storedTools.filter(id=>id!==tool),
+    equippedTool:s.equippedTool??tool},message:label+" dimasukkan ke tas."};
+}
+module.exports={BAG_CAPACITIES,moveWarehouseTool};
 return module.exports;})();
 /* END SHARED FARM RULES */
 /* BEGIN SHARED FARM PROJECTION */
@@ -350,7 +385,7 @@ const core=(function core(){
   const joinsRoad=ends[0]===12&&ends[1]===20&&layers.slice(2,4).some(l=>near(...ends,l));
   return {tiles:tiles.length,conflicts,throughFrontages,joinsRoad,startsAtHome:starts.join(",")===D.targets.home.join(",")};
  }
- const initial=()=>({x:D.spawn[0],y:D.spawn[1],dir:"front",canonicalPlots:[],plots:{},irrigation:false,day:1,seeds:12,harvest:0,poultry:{feed:3,eggs:0,nest:0,fedDay:0},message:""});
+ const initial=()=>({x:D.spawn[0],y:D.spawn[1],dir:"front",canonicalPlots:[],plots:{},irrigation:false,day:1,seeds:12,harvest:0,poultry:{feed:3,eggs:0,nest:0,fedDay:0},inventory:{carriedTools:["hoe","water"],storedTools:[],equippedTool:"hoe",bagTier:1},message:""});
  const move=(s,d)=>{if(!dirs[d])return s;const [dx,dy]=dirs[d],x=s.x+dx,y=s.y+dy;return blocked(x,y)?{...s,dir:d}:{...s,x,y,dir:d}};
  // HD movement and reachability stay in display space. Only plot identity is translated.
  const withFarm=(s,canonicalPlots)=>({...s,canonicalPlots,plots:Object.fromEntries(sharedProjection.projectPlots(canonicalPlots).map(p=>[p.x+","+p.y,{stage:p.stage,wet:p.watered,yields:p.harvests??0}]))});
@@ -365,6 +400,7 @@ const core=(function core(){
    const result=a==="feed"?sharedCoop.feedChicken(s.poultry,s.day):sharedCoop.collectEggs(s.poultry);
    return {...s,poultry:result.stock,message:result.message};
   }
+  if((a==="hoe"||a==="water")&&!s.inventory.carriedTools.includes(a))return s;
   if(!farm(x,y)||!["hoe","plant","water","harvest"].includes(a))return s;
   const at=sharedProjection.toLegacy({x,y}),result=sharedFarm.farmMutation(s.canonicalPlots,s.seeds,s.irrigation,at,a==="plant"?"seed":a);
   if(!result.changed)return s;
@@ -520,9 +556,9 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function status(t){$("interaction").textContent=t}
  function cancel(){queue=[];pending=null;autoRun=false}
  function release(){keysDown.clear();held=null;shift=false;stopStick();clearHudTouches();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
- function objectAt(x,y){return core.D.objects.find(o=>x>=o[2]&&x<o[2]+o[4]&&y>=o[3]&&y<o[3]+o[5])}function context(x,y){const o=objectAt(x,y);return o?["faucet","feeder","coop"].includes(o[0])?o[0]:o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}
+ function objectAt(x,y){return core.D.objects.find(o=>x>=o[2]&&x<o[2]+o[4]&&y>=o[3]&&y<o[3]+o[5])}function context(x,y){const o=objectAt(x,y);return o?["faucet","feeder","coop","shed"].includes(o[0])?o[0]:o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
- if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Dalam model uji ini, petak bertanaman dianggap tersiram.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind==="feeder"||kind==="coop"){s=core.action(s,kind==="feeder"?"feed":"collect");status(s.message);return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
+ if(kind==="shed"){openWarehouse();return}if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Dalam model uji ini, petak bertanaman dianggap tersiram.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind==="feeder"||kind==="coop"){s=core.action(s,kind==="feeder"?"feed":"collect");status(s.message);return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
  const p=s.plots[x+","+y],tool=$("tool").value,a=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
  if(!a){status("Pilih alat sesuai kondisi petak");return}const next=core.action(s,a);status(next===s?"Aksi tidak tersedia":next.message);s=next}
  function target(x,y,run=false){if(gameMenu.open||held||stickId!==null)return;cancel();if(x<0||x>=core.W||y<0||y>=core.H)return;const kind=context(x,y),o=objectAt(x,y);
@@ -562,9 +598,70 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  bindHudButton($("action-button"),facingAction);
  bindHudButton($("run-button"),()=>{if(world.hidden||gameMenu.open)return;touchRun=!touchRun;$("run-button").setAttribute("aria-pressed",String(touchRun))});
  const toolButtons=[...document.querySelectorAll("#hotbar [data-tool]")];
- function syncTools(){for(const b of toolButtons)b.setAttribute("aria-pressed",String(b.dataset.tool===$("tool").value))}
- for(const b of toolButtons)bindHudButton(b,()=>{if(gameMenu.open||world.hidden)return;$("tool").value=b.dataset.tool;syncTools();world.focus({preventScroll:true})});$("tool").addEventListener("change",syncTools);syncTools();
+ function syncTools(){for(const b of toolButtons){
+  b.disabled=b.dataset.tool!=="hand"&&!s.inventory.carriedTools.includes(b.dataset.tool);
+  b.setAttribute("aria-pressed",String(b.dataset.tool===$("tool").value));
+ }}
+ for(const b of toolButtons)bindHudButton(b,()=>{if(gameMenu.open||world.hidden||b.disabled)return;s={...s,inventory:{...s.inventory,equippedTool:b.dataset.tool==="hand"?null:b.dataset.tool}};$("tool").value=b.dataset.tool;syncTools();world.focus({preventScroll:true})});$("tool").addEventListener("change",syncTools);syncTools();
  const gameMenu=$("game-menu"),gameRoot=document.querySelector("main");
+ const warehouse=$("warehouse");
+ const warehouseToolLabels={hoe:"Cangkul",water:"Gembor Penyiram"};
+ const warehouseSaveKey="yz-fl-tester:psl02:warehouse:v1";
+ function loadWarehouseInventory(){
+  try{
+   const inventory=JSON.parse(localStorage.getItem(warehouseSaveKey));
+   if(!inventory||inventory.bagTier!==1||!Array.isArray(inventory.carriedTools)||!Array.isArray(inventory.storedTools))return;
+   const owned=[...inventory.carriedTools,...inventory.storedTools];
+   if(owned.length!==2||!owned.includes("hoe")||!owned.includes("water"))return;
+   if(inventory.equippedTool!==null&&!inventory.carriedTools.includes(inventory.equippedTool))return;
+   s={...s,inventory};
+   $("tool").value=inventory.equippedTool??"hand";
+   syncTools();
+  }catch{
+   // Local browser storage is optional in anonymous Tester.
+  }
+ }
+ loadWarehouseInventory();
+ $("warehouse-save").addEventListener("click",()=>{
+  try{
+   localStorage.setItem(warehouseSaveKey,JSON.stringify(s.inventory));
+   $("warehouse-feedback").textContent="Isi tas dan rak disimpan di browser ini.";
+  }catch{
+   $("warehouse-feedback").textContent="Browser ini tidak dapat menyimpan isi tas dan rak.";
+  }
+ });
+
+ function renderWarehouse(){
+  const {carriedTools,bagTier}=s.inventory;
+  $("warehouse-capacity").textContent=`Tas ${carriedTools.length}/${sharedWarehouse.BAG_CAPACITIES[bagTier]} slot`;
+  $("warehouse-tools").replaceChildren(...Object.entries(warehouseToolLabels).map(([tool,label])=>{
+   const carried=carriedTools.includes(tool),row=document.createElement("li"),button=document.createElement("button");
+   button.type="button";
+   button.textContent=(carried?"Simpan ":"Ambil ")+label;
+   button.dataset.warehouseTool=tool;
+   button.addEventListener("click",()=>{
+    const result=sharedWarehouse.moveWarehouseTool(s.inventory,tool,carried?"store":"take",label);
+    s={...s,inventory:result.inventory};
+    $("tool").value=s.inventory.equippedTool??"hand";
+    syncTools();
+    $("warehouse-feedback").textContent=result.message;
+    renderWarehouse();
+    $("warehouse-tools").querySelector(`[data-warehouse-tool="${tool}"]`).focus();
+   });
+   row.append(button);
+   return row;
+  }));
+ }
+ function openWarehouse(){
+  if(world.hidden||warehouse.open)return;
+  release();
+  $("warehouse-feedback").textContent="";
+  renderWarehouse();
+  warehouse.showModal();
+ }
+ $("warehouse-exit").addEventListener("click",()=>warehouse.close());
+ warehouse.addEventListener("close",()=>{release();world.focus({preventScroll:true})});
+
  function fullscreenLabel(){const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;const supported=Boolean(gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen);$("fullscreen-button").textContent=active?"Keluar layar penuh":"Layar penuh";$("fullscreen-button").disabled=!supported&&!active;$("fullscreen-state").textContent=active?"Layar penuh aktif.":supported?"Tampilan memenuhi viewport. Aktifkan layar penuh untuk menyembunyikan antarmuka browser jika didukung.":"Browser ini memakai tampilan imersif sesuai area layar yang tersedia."}
  async function toggleFullscreen(){release();if(gameMenu.open)gameMenu.close();try{const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;if(active){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document)}else{const enter=gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen;if(enter)await enter.call(gameRoot)}fullscreenLabel()}catch{$("fullscreen-state").textContent="Layar penuh tidak tersedia saat ini. Tampilan permainan tetap memenuhi viewport."}resize()}
  function openGameMenu(){if(world.hidden||gameMenu.open)return;release();fullscreenLabel();gameMenu.showModal()}
@@ -575,7 +672,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  gameMenu.addEventListener("close",()=>{release();world.focus({preventScroll:true})});
  for(const event of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(event,()=>{release();fullscreenLabel();resize()});
  const keys={ArrowUp:"back",w:"back",ArrowDown:"front",s:"front",ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right"};
- addEventListener("keydown",e=>{if(gameMenu.open||world.hidden||e.target.matches("input,select,textarea,button")||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift"){shift=true;return}if(k==="Escape"){e.preventDefault();openGameMenu();return}if(k==="e"&&!e.repeat){e.preventDefault();cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);return}const d=keys[k];if(d){e.preventDefault();if(!keysDown.has(k)){cancel();keysDown.set(k,d);held=d;s=core.move(s,d);lastStep=performance.now()}}});
+ addEventListener("keydown",e=>{if(gameMenu.open||warehouse.open||world.hidden||e.target.matches("input,select,textarea,button")||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift"){shift=true;return}if(k==="Escape"){e.preventDefault();openGameMenu();return}if(k==="e"&&!e.repeat){e.preventDefault();cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);return}const d=keys[k];if(d){e.preventDefault();if(!keysDown.has(k)){cancel();keysDown.set(k,d);held=d;s=core.move(s,d);lastStep=performance.now()}}});
  addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift")shift=false;keysDown.delete(k);held=[...keysDown.values()].at(-1)||null});addEventListener("blur",release);document.addEventListener("visibilitychange",()=>{if(document.hidden)release()});
  function curve(c,w,color,dash=[],continueAtWorldEdge=false){
   ctx.save();ctx.scale(MW,MH);ctx.beginPath();
@@ -944,7 +1041,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  })),{depth:y,order:D.objects.length+reviewScenery.length,draw:()=>actor(x,y,active)}].sort((a,b)=>a.depth-b.depth||a.order-b.order);for(const item of ordered)item.draw();livingInsects();paintAmbientFauna();
  if($("grid").checked){for(let j=0;j<core.H;j++)for(let i=0;i<core.W;i++){if(core.blocked(i,j))rect(i*TILE,j*TILE,TILE,TILE,"#a1292944");ctx.strokeStyle="#283c3433";ctx.lineWidth=.5;ctx.strokeRect(i*TILE,j*TILE,TILE,TILE)}}
  if(now-lastReport>250){lastReport=now;loadVisibleCodexCandidates();$("readout").textContent="HD V2 | "+s.x+","+s.y+" "+s.dir+" | "+clip+" | Hari "+s.day+" | Bibit "+s.seeds+" | Panen "+s.harvest+" | Core "+coreChecks+" PASS";$("perf").textContent="World 1920×960 · viewport "+camera.w*2+"×"+camera.h*2+" · A01 58 world px · "+imgs.size+"/"+(activeCounts.idle_9+activeCounts.walking+activeCounts.running)*4+" kandidat"}refreshPslHud();requestAnimationFrame(draw)}
- $("day").onclick=()=>{release();s=core.nextDay(s);status("Hari berikutnya")};$("reset").onclick=()=>{release();s=core.initial();pos={x:s.x,y:s.y};follow(true);status("Dummy reset")};
+ $("day").onclick=()=>{release();s=core.nextDay(s);status("Hari berikutnya")};$("reset").onclick=()=>{release();s=core.initial();$("tool").value=s.inventory.equippedTool;syncTools();pos={x:s.x,y:s.y};follow(true);status("Dummy reset")};
  addEventListener("resize",()=>{release();resize()});resize();requestAnimationFrame(draw);
 
 const refreshPslHud = (() => {
