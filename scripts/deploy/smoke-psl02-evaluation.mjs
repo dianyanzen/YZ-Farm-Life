@@ -223,6 +223,25 @@ try {
       walkableFootpath: true, bridgeContinuous: true, westApproach: true,
       shoreSlide: true, waterStopsMovement: true,
     }, "house–shed–bank–bridge respects loaded world geometry");
+    const roadVisualRules = await page.evaluate(() => {
+      const junctionX = core.D.roads[2].c[3][0] * MW;
+      ctx.save();
+      try {
+        ctx.setTransform(1,0,0,1,0,0);
+        return {
+          asphaltKeepsJunction: !ctx.isPointInPath(villageRoadClip, junctionX, mainRoadY),
+          bothApproachesPainted: [-1,1].every(side =>
+            ctx.isPointInPath(villageRoadClip, junctionX, mainRoadY+side*(mainRoadHalfWidth+2))),
+          laneNarrower: roadArtWidths[2]*MW < roadArtWidths[0]*MH,
+          extraTrailRemoved: typeof paintConnectedFootpath === "undefined",
+          papayaTallerThanA01: codexCandidateImages.get("papaya-west").geometry.visibleHeight >= BODY,
+        };
+      } finally { ctx.restore(); }
+    });
+    assert.deepEqual(roadVisualRules, {
+      asphaltKeepsJunction:true, bothApproachesPainted:true, laneNarrower:true,
+      extraTrailRemoved:true, papayaTallerThanA01:true,
+    }, "road hierarchy, front yard and papaya scale visual preflight");
     return page;
   }
 
