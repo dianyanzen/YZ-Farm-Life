@@ -125,6 +125,8 @@ try {
   const offOrigin = [];
   async function newPage(options) {
     const page = await browser.newPage(options);
+    let observedHeldAsset = false;
+    const exerciseColdBoot = !options.hasTouch;
     const startup = { pageErrors: [], failed: [], inFlight: new Set(), completedByGroup: {} };
     const assetGroup = (request) => new URL(request.url()).pathname.match(/^\/lab\/psl02\/assets\/([^/]+)\//)?.[1] || "page";
     page.on("pageerror", (error) => {
@@ -145,11 +147,18 @@ try {
     page.on("response", (response) => {
       if (response.status() >= 400 && startup.failed.length < 10) startup.failed.push(new URL(response.url()).pathname + ": " + response.status());
     });
-    await page.route("**/*", (route) => {
+    await page.route("**/*", async (route) => {
       const url = new URL(route.request().url());
       if (url.origin !== origin || route.request().method() !== "GET") {
         offOrigin.push(`${route.request().method()} ${url.origin}${url.pathname}`);
         return route.abort();
+      }
+      if (exerciseColdBoot && url.pathname.endsWith("/ANI-04-house-sparrow.png") && !observedHeldAsset) {
+        // Hold one late scene asset while the page is covered. No asset is stubbed.
+        await new Promise(resolve => setTimeout(resolve, 650));
+        observedHeldAsset = await page.evaluate(() =>
+          document.getElementById("world")?.hidden === true &&
+          document.getElementById("boot-splash")?.hidden === false);
       }
       return route.continue();
     });
@@ -171,7 +180,15 @@ try {
       }));
       throw error;
     }
-    assert.match(await page.locator("#tester-ready").innerText(), /^V3_READY/);
+    assert.match(await page.locator("#tester-ready").textContent(), /^V3_READY/);
+    const firstScene = await page.evaluate(() => ({
+      props: codexCandidateState.loaded.length, surfaces: codexSurfaceState.loaded.length,
+      splashHidden: document.getElementById("boot-splash").hidden,
+      worldVisible: !world.hidden, firstFrame: last > 0,
+    }));
+    assert.deepEqual(firstScene,{props:51,surfaces:9,splashHidden:true,worldVisible:true,firstFrame:true},
+      "reveal waits for an entire rendered area");
+    if(exerciseColdBoot) assert.equal(observedHeldAsset,true,"splash covers the world with an area asset pending");
     await page.evaluate(async () => {await loadCodexSurfaces();await loadCodexCandidates();}); // Explicit all-owner preload for QA only.
     const surfaceStatus=await page.evaluate(()=>({state:codexSurfaceState.state,loaded:codexSurfaceState.loaded,errors:codexSurfaceState.errors}));
     assert.equal(surfaceStatus.state,"READY");assert.deepEqual(surfaceStatus.errors,[]);
