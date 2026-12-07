@@ -4,6 +4,12 @@ import {execFileSync} from "node:child_process";
 import {ASSET_CATEGORIES,categorizeMedia,PSL02_MASTER_CANDIDATE_CATEGORIES} from "../scripts/game-assets/asset-category-rules.mjs";
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
 const source=read("game-assets/catalog/asset-database.json");
+const productionCandidates=source.rows.map(row=>row[0]).filter(path=>path.startsWith("game-assets/candidates/environments/psl02/production-masters/"));
+assert.ok(productionCandidates.length>0,"PSL-02 production masters are included in the source index");
+for(const path of productionCandidates){
+ const kind=path.includes("/production-masters/derived/")?"derived":"masters";
+ assert.deepEqual(categorizeMedia(path),{category:"world",section:"candidates/environments/psl02/production-masters/"+kind});
+}
 const psl02Candidates=source.rows.map(row=>row[0]).filter(path=>path.startsWith("game-assets/masters/psl02/candidates/"));
 assert.equal(psl02Candidates.length,Object.keys(PSL02_MASTER_CANDIDATE_CATEGORIES).length,"Every PSL-02 master candidate must be classified exactly once");
 for(const [filename,category] of Object.entries(PSL02_MASTER_CANDIDATE_CATEGORIES)){
