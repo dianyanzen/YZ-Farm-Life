@@ -525,8 +525,8 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  async function toggleFullscreen(){release();if(gameMenu.open)gameMenu.close();try{const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;if(active){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document)}else{const enter=gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen;if(enter)await enter.call(gameRoot)}fullscreenLabel()}catch{$("fullscreen-state").textContent="Layar penuh tidak tersedia saat ini. Tampilan permainan tetap memenuhi viewport."}resize()}
  function openGameMenu(){if(world.hidden||gameMenu.open)return;release();fullscreenLabel();gameMenu.showModal()}
  function closeGameMenu(){if(gameMenu.open)gameMenu.close()}
- $("game-menu-button").addEventListener("click",openGameMenu);
- $("resume-game").addEventListener("click",closeGameMenu);
+ bindHudButton($("game-menu-button"),openGameMenu);
+ bindHudButton($("resume-game"),closeGameMenu);
  $("fullscreen-button").addEventListener("click",toggleFullscreen);
  gameMenu.addEventListener("close",()=>{release();world.focus({preventScroll:true})});
  for(const event of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(event,()=>{release();fullscreenLabel();resize()});

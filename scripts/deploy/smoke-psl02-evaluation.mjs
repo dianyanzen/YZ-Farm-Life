@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import { readFileSync, statSync, mkdirSync } from "node:fs";
 import { resolve, extname, relative, sep, dirname } from "node:path";
 import { createHash } from "node:crypto";
-import { chromium } from "@playwright/test";
+import { chromium, expect } from "@playwright/test";
 
 const root = resolve(process.env.YZ_PSL02_TESTER_ROOT || "experiments/pasirluyu-hd-vertical-slice/tester-lab");
 const parameters = JSON.parse(readFileSync("docs/game-dev/PSL02_EVALUATION_PARAMETERS_20261207.json", "utf8"));
@@ -280,11 +280,11 @@ try {
   }
   await mobile.waitForFunction(({ x, y }) => s.x !== x || s.y !== y, start, { timeout: 5_000 });
   await mobile.screenshot({ path: resolve(evidenceDir, "mobile-390x844.png"), fullPage: true });
-  report.mobile = { status: "PASS", viewport: "390x844", joystick: "movement event observed", overflow: false };
   await mobile.locator("#game-menu-button").tap();
-  assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),true);
+  await expect(mobile.locator("#game-menu")).toHaveJSProperty("open", true);
   await mobile.locator("#resume-game").tap();
-  assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),false);
+  await expect(mobile.locator("#game-menu")).toHaveJSProperty("open", false);
+  report.mobile = { status: "PASS", viewport: "390x844", joystick: "movement event observed", overflow: false };
   report.npcActors = await mobile.locator("[data-npc], .npc-actor, .npc-sprite").count();
   await mobile.close();
   const landscape=await newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
