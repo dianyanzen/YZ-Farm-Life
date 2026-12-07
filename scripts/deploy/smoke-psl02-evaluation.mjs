@@ -120,7 +120,26 @@ try {
   const offOrigin = [];
   async function newPage(options) {
     const page = await browser.newPage(options);
-    page.on("pageerror", (error) => errors.push(String(error.message)));
+    const startup = { pageErrors: [], failed: [], inFlight: new Set(), completedByGroup: {} };
+    const assetGroup = (request) => new URL(request.url()).pathname.match(/^\/lab\/psl02\/assets\/([^/]+)\//)?.[1] || "page";
+    page.on("pageerror", (error) => {
+      const message = String(error.message);
+      errors.push(message);
+      if (startup.pageErrors.length < 10) startup.pageErrors.push(message);
+    });
+    page.on("request", (request) => startup.inFlight.add(request));
+    page.on("requestfinished", (request) => {
+      startup.inFlight.delete(request);
+      const group = assetGroup(request);
+      startup.completedByGroup[group] = (startup.completedByGroup[group] || 0) + 1;
+    });
+    page.on("requestfailed", (request) => {
+      startup.inFlight.delete(request);
+      if (startup.failed.length < 10) startup.failed.push(new URL(request.url()).pathname + ": " + request.failure()?.errorText);
+    });
+    page.on("response", (response) => {
+      if (response.status() >= 400 && startup.failed.length < 10) startup.failed.push(new URL(response.url()).pathname + ": " + response.status());
+    });
     await page.route("**/*", (route) => {
       const url = new URL(route.request().url());
       if (url.origin !== origin || route.request().method() !== "GET") {
@@ -130,13 +149,23 @@ try {
       return route.continue();
     });
     await page.goto(origin + entry);
-    await page.waitForFunction(
-      () => ["V3_READY", "V3_BLOCKED"].some((status) =>
-        document.querySelector("#tester-ready")?.textContent.startsWith(status)
-      ),
-      null,
-      { timeout: 120_000 },
-    );
+    try {
+      // Asset loading is asynchronous I/O: don't rely on render frames to observe startup.
+      await page.waitForFunction(
+        () => /^(V3_READY|V3_BLOCKED)/.test(document.querySelector("#tester-ready")?.textContent ?? ""),
+        null,
+        { timeout: 120_000, polling: 250 },
+      );
+    } catch (error) {
+      console.error("PSL02_STARTUP_DIAGNOSTIC=" + JSON.stringify({
+        phase: await page.locator("#tester-ready").textContent({timeout: 2000}).catch(() => "status unavailable"),
+        completedByGroup: startup.completedByGroup,
+        pending: [...startup.inFlight].slice(0, 12).map(request => new URL(request.url()).pathname),
+        failed: startup.failed,
+        pageErrors: startup.pageErrors,
+      }));
+      throw error;
+    }
     assert.match(await page.locator("#tester-ready").innerText(), /^V3_READY/);
     await page.evaluate(async () => {await loadCodexSurfaces();await loadCodexCandidates();}); // Explicit all-owner preload for QA only.
     const surfaceStatus=await page.evaluate(()=>({state:codexSurfaceState.state,loaded:codexSurfaceState.loaded,errors:codexSurfaceState.errors}));
