@@ -1,0 +1,5 @@
+# PSL-02 ambient fauna pilot — 7 December 2026
+
+Four unique HD artwork consumers: butterfly near an existing procedural flower, dragonfly over the river, bee near the northeast flower cluster, and sparrow near the rambutan area. Each has its own PNG, bounded deterministic translation, camera-local loading/culling, existing reduced-motion pause and blueprint exclusion. The butterfly replaces one procedural insect when loaded. The other existing procedural insects are unchanged. This is visual-only ambient motion, not frame animation, flight rigging, livestock AI, NPC logic or save state. The remaining chicken, fish, cat, frog and night fauna need dedicated behavioral or time-state integration.
+
+Exact inline script syntax compiled; 4800 sampled coordinate outputs remained finite and inside the world in isolated JS, using a representative flower anchor and equivalent cubic/hover fixtures. Core 78 checks and 797 reachable tiles unchanged. Native PNG and browser QA NOT RUN. Current totals: 51 individual prop/fauna candidates + 9 material derivatives = 60 master references. No deployment or owner visual approval.
