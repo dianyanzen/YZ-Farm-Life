@@ -1,0 +1,5835 @@
+{
+  "schemaVersion": 1,
+  "scope": "PSL-02 Codex production master metadata and current static scene geometry. Not visual QA, PNG re-decode, or production admission.",
+  "sourceRef": "0821971d31d687a41eaa1c76be53dd3bc914a1db",
+  "manifestBlob": "231de7f37f900eaae81749b20897f3de63753f86",
+  "counts": {
+    "masterCandidates": 251,
+    "distinctOwners": 245,
+    "exactObjectMatches": 2,
+    "positionMismatches": 1,
+    "missingRuntimeSize": 251,
+    "missingGroundAnchor": 251,
+    "selected": 2
+  },
+  "scene": {
+    "grid": [
+      48,
+      24
+    ],
+    "worldTile": 40,
+    "bodyReferenceWorldPx": 58,
+    "coreChecks": 75,
+    "geometry": {
+      "footprints": 19,
+      "clear": 19,
+      "overlaps": 0,
+      "plots": 48,
+      "reachablePlots": 48,
+      "targets": 13,
+      "reachable": 814
+    },
+    "footpath": {
+      "tiles": 30,
+      "conflicts": [],
+      "throughFrontages": true,
+      "joinsRoad": true,
+      "startsAtHome": true
+    },
+    "objects": [
+      {
+        "id": "home",
+        "name": "Rumah",
+        "footprint": [
+          1,
+          1,
+          5,
+          3
+        ],
+        "kind": "building",
+        "interaction": [
+          3,
+          4
+        ],
+        "logicalGroundAnchor": [
+          140,
+          156
+        ]
+      },
+      {
+        "id": "shed",
+        "name": "Gudang",
+        "footprint": [
+          10,
+          1,
+          3,
+          3
+        ],
+        "kind": "building",
+        "interaction": [
+          11,
+          4
+        ],
+        "logicalGroundAnchor": [
+          460,
+          156
+        ]
+      },
+      {
+        "id": "nursery",
+        "name": "Bibit",
+        "footprint": [
+          7,
+          6,
+          1,
+          1
+        ],
+        "kind": "service",
+        "interaction": [
+          7,
+          7
+        ],
+        "logicalGroundAnchor": [
+          300,
+          276
+        ]
+      },
+      {
+        "id": "faucet",
+        "name": "Keran",
+        "footprint": [
+          10,
+          12,
+          1,
+          1
+        ],
+        "kind": "water",
+        "interaction": [
+          9,
+          12
+        ],
+        "logicalGroundAnchor": [
+          420,
+          516
+        ]
+      },
+      {
+        "id": "tank",
+        "name": "Tangki",
+        "footprint": [
+          10,
+          13,
+          1,
+          1
+        ],
+        "kind": "water",
+        "interaction": [
+          9,
+          13
+        ],
+        "logicalGroundAnchor": [
+          420,
+          556
+        ]
+      },
+      {
+        "id": "warung",
+        "name": "Warung",
+        "footprint": [
+          31,
+          3,
+          5,
+          4
+        ],
+        "kind": "building",
+        "interaction": [
+          33,
+          7
+        ],
+        "logicalGroundAnchor": [
+          1340,
+          276
+        ]
+      },
+      {
+        "id": "benchN",
+        "name": "Bangku",
+        "footprint": [
+          33,
+          9,
+          1,
+          1
+        ],
+        "kind": "service",
+        "interaction": [
+          34,
+          9
+        ],
+        "logicalGroundAnchor": [
+          1340,
+          396
+        ]
+      },
+      {
+        "id": "table",
+        "name": "Meja",
+        "footprint": [
+          33,
+          10,
+          1,
+          1
+        ],
+        "kind": "service",
+        "interaction": [
+          34,
+          10
+        ],
+        "logicalGroundAnchor": [
+          1340,
+          436
+        ]
+      },
+      {
+        "id": "benchS",
+        "name": "Bangku",
+        "footprint": [
+          33,
+          12,
+          1,
+          1
+        ],
+        "kind": "service",
+        "interaction": [
+          34,
+          12
+        ],
+        "logicalGroundAnchor": [
+          1340,
+          516
+        ]
+      },
+      {
+        "id": "coop",
+        "name": "Kandang",
+        "footprint": [
+          36,
+          13,
+          3,
+          2
+        ],
+        "kind": "building",
+        "interaction": null,
+        "logicalGroundAnchor": [
+          1500,
+          596
+        ]
+      },
+      {
+        "id": "feeder",
+        "name": "Palung",
+        "footprint": [
+          40,
+          13,
+          1,
+          1
+        ],
+        "kind": "service",
+        "interaction": [
+          40,
+          14
+        ],
+        "logicalGroundAnchor": [
+          1620,
+          556
+        ]
+      },
+      {
+        "id": "compost",
+        "name": "Kompos",
+        "footprint": [
+          43,
+          15,
+          1,
+          1
+        ],
+        "kind": "service",
+        "interaction": [
+          43,
+          16
+        ],
+        "logicalGroundAnchor": [
+          1740,
+          636
+        ]
+      },
+      {
+        "id": "banana",
+        "name": "Pisang",
+        "footprint": [
+          43,
+          4,
+          1,
+          1
+        ],
+        "kind": "tree",
+        "interaction": null,
+        "logicalGroundAnchor": [
+          1740,
+          196
+        ]
+      },
+      {
+        "id": "tree1",
+        "name": "Pohon",
+        "footprint": [
+          39,
+          9,
+          1,
+          1
+        ],
+        "kind": "tree",
+        "interaction": null,
+        "logicalGroundAnchor": [
+          1580,
+          396
+        ]
+      },
+      {
+        "id": "tree2",
+        "name": "Pohon",
+        "footprint": [
+          43,
+          9,
+          1,
+          1
+        ],
+        "kind": "tree",
+        "interaction": null,
+        "logicalGroundAnchor": [
+          1740,
+          396
+        ]
+      },
+      {
+        "id": "tree3",
+        "name": "Pohon",
+        "footprint": [
+          42,
+          12,
+          1,
+          1
+        ],
+        "kind": "tree",
+        "interaction": null,
+        "logicalGroundAnchor": [
+          1700,
+          516
+        ]
+      },
+      {
+        "id": "tree4",
+        "name": "Pohon",
+        "footprint": [
+          45,
+          13,
+          1,
+          1
+        ],
+        "kind": "tree",
+        "interaction": null,
+        "logicalGroundAnchor": [
+          1820,
+          556
+        ]
+      }
+    ]
+  },
+  "selected": [
+    {
+      "id": "FRM-09",
+      "owner": "nursery",
+      "file": "FRM-09-seedling-nursery.png",
+      "sha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+      "gitBlob": "fa283ed76259a74ccbfd2097cedc556e0afc160d",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "bounds": [
+        177,
+        212,
+        1082,
+        1072
+      ],
+      "maxW": 18,
+      "maxH": 16,
+      "scale": 0.018604651162790697,
+      "worldVisible": [
+        33.67,
+        32
+      ],
+      "tile": [
+        7,
+        6
+      ]
+    },
+    {
+      "id": "LST-13",
+      "owner": "compost",
+      "file": "LST-13-contained-compost-bin.png",
+      "sha256": "4bc385e9066c89fed646973d45a80872b09431416256c254830a448ee91057bb",
+      "gitBlob": "0a464ba5a0873f8df4910412a2e2c7e7a7e71b9d",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "bounds": [
+        423,
+        50,
+        1113,
+        963
+      ],
+      "maxW": 18,
+      "maxH": 22,
+      "scale": 0.024096385542168676,
+      "worldVisible": [
+        33.25,
+        44
+      ],
+      "tile": [
+        43,
+        15
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "assetId": "FRM-09",
+      "owner": "nursery",
+      "sourceFile": "masters/FRM-09-seedling-nursery.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        177,
+        212,
+        1082,
+        1072
+      ],
+      "proposedTile": [
+        15,
+        1
+      ],
+      "activeFootprint": [
+        7,
+        6,
+        1,
+        1
+      ],
+      "positionMismatch": true,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "SCOPED_TESTER_CANDIDATE_PENDING_BROWSER_VISUAL_QA",
+      "reason": "Proposed tile differs from active canonical scene; preserve current footprint"
+    },
+    {
+      "assetId": "LST-13",
+      "owner": "compost",
+      "sourceFile": "masters/LST-13-contained-compost-bin.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        423,
+        50,
+        1113,
+        963
+      ],
+      "proposedTile": [
+        43,
+        15
+      ],
+      "activeFootprint": [
+        43,
+        15,
+        1,
+        1
+      ],
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "SCOPED_TESTER_CANDIDATE_PENDING_BROWSER_VISUAL_QA",
+      "reason": "Exact scene owner match; calibrate from alpha bounds"
+    },
+    {
+      "assetId": "INF-08",
+      "owner": "STRUCT-004-deck",
+      "sourceFile": "masters/INF-08-bridge-deck-material.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-09",
+      "owner": "STRUCT-004-deck-side",
+      "sourceFile": "masters/INF-09-bridge-guardrail-segment.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        340,
+        154,
+        1203,
+        887
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-10",
+      "owner": "STRUCT-004-support-candidate",
+      "sourceFile": "masters/INF-10-bridge-stone-footing.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        386,
+        133,
+        1139,
+        870
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-11",
+      "owner": "STRUCT-004-approach",
+      "sourceFile": "masters/INF-11-bridge-approach-ramp.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        226,
+        252,
+        1310,
+        836
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-12",
+      "owner": "road-drainage-segment",
+      "sourceFile": "masters/INF-12-road-drainage-channel.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        331,
+        215,
+        1205,
+        858
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-13",
+      "owner": "road-culvert",
+      "sourceFile": "masters/INF-13-road-culvert.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        379,
+        223,
+        1186,
+        858
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-14",
+      "owner": "psl02-roadside-sign",
+      "sourceFile": "masters/INF-14-direction-signpost.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "alphaBounds": [
+        218,
+        113,
+        812,
+        1427
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-15",
+      "owner": "psl02-road-lamp",
+      "sourceFile": "masters/INF-15-road-lamp-post.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "alphaBounds": [
+        246,
+        128,
+        765,
+        1421
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-16",
+      "owner": "psl02-roadside-boundary",
+      "sourceFile": "masters/INF-16-roadside-barrier.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        302,
+        251,
+        1234,
+        804
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-04",
+      "owner": "CIK-natural-riverbank-edge",
+      "sourceFile": "masters/WAT-04-natural-riverbank-edge.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        205,
+        200,
+        1324,
+        793
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-05",
+      "owner": "PSL02-retaining-wall",
+      "sourceFile": "masters/WAT-05-stone-retaining-wall.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        288,
+        272,
+        1246,
+        803
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-06",
+      "owner": "CIK-river-stone-small",
+      "sourceFile": "masters/WAT-06-small-river-stone.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        291,
+        402,
+        960,
+        884
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-07",
+      "owner": "CIK-river-stone-large",
+      "sourceFile": "masters/WAT-07-large-river-boulder.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        57,
+        216,
+        1215,
+        1059
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-13",
+      "owner": "PSL02-sluice-control",
+      "sourceFile": "masters/WAT-13-manual-sluice-gate.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        417,
+        127,
+        1097,
+        921
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-18",
+      "owner": "PSL02-clean-water-pipe-elbow",
+      "sourceFile": "masters/WAT-18-pipe-elbow.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        334,
+        106,
+        1134,
+        908
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-20",
+      "owner": "PSL02-clean-water-storage-cistern",
+      "sourceFile": "masters/WAT-20-covered-storage-cistern.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        317,
+        142,
+        1197,
+        887
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-03",
+      "owner": "yanzen-home-side-wall",
+      "sourceFile": "masters/HOM-03-bamboo-side-wall.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        283,
+        58,
+        1254,
+        972
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-07",
+      "owner": "yanzen-home-foundation",
+      "sourceFile": "masters/HOM-07-stone-home-foundation.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        170,
+        335,
+        1607,
+        559
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-08",
+      "owner": "yanzen-home-front-terrace",
+      "sourceFile": "masters/HOM-08-home-terrace.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        246,
+        286,
+        1530,
+        675
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-09",
+      "owner": "yanzen-home-entry-steps",
+      "sourceFile": "masters/HOM-09-stone-entrance-steps.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        230,
+        185,
+        1272,
+        847
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-10",
+      "owner": "yanzen-home-porch-bench",
+      "sourceFile": "masters/HOM-10-bamboo-porch-bench.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        299,
+        171,
+        1177,
+        911
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-11",
+      "owner": "yanzen-home-porch-wall-lantern",
+      "sourceFile": "masters/HOM-11-porch-wall-lantern.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        490,
+        106,
+        1062,
+        891
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-12",
+      "owner": "yanzen-home-door-doormat",
+      "sourceFile": "masters/HOM-12-door-doormat.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        233,
+        242,
+        1304,
+        862
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-13",
+      "owner": "yanzen-home-flower-pot",
+      "sourceFile": "masters/HOM-13-terracotta-flower-pot.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        242,
+        94,
+        1030,
+        1113
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-14",
+      "owner": "yanzen-home-laundry-rack",
+      "sourceFile": "masters/HOM-14-bamboo-clothes-drying-rack.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        126,
+        69,
+        1416,
+        983
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-15",
+      "owner": "yanzen-home-yard-fence",
+      "sourceFile": "masters/HOM-15-bamboo-yard-fence-segment.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        177,
+        76,
+        1364,
+        982
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-16",
+      "owner": "yanzen-home-yard-gate",
+      "sourceFile": "masters/HOM-16-single-leaf-yard-gate.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        322,
+        19,
+        1046,
+        1167
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-03",
+      "owner": "yanzen-tool-shed-side-wall",
+      "sourceFile": "masters/SHD-03-bamboo-shed-side-wall.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        326,
+        15,
+        1172,
+        1013
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-05",
+      "owner": "yanzen-tool-shed-closed-door",
+      "sourceFile": "masters/SHD-05-closed-bamboo-shed-door.png",
+      "canvas": [
+        1147,
+        1371
+      ],
+      "alphaBounds": [
+        240,
+        25,
+        898,
+        1349
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-06",
+      "owner": "yanzen-tool-shed-tool-rack",
+      "sourceFile": "masters/SHD-06-bamboo-shed-tool-rack.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        137,
+        18,
+        1168,
+        1186
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-07",
+      "owner": "yanzen-tool-shed-firewood-stack",
+      "sourceFile": "masters/SHD-07-stacked-firewood.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        59,
+        210,
+        1472,
+        872
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-08",
+      "owner": "yanzen-tool-shed-fertilizer-sack",
+      "sourceFile": "masters/SHD-08-tied-fertilizer-sack.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        165,
+        128,
+        1022,
+        1230
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-09",
+      "owner": "yanzen-tool-shed-seed-sack",
+      "sourceFile": "masters/SHD-09-tied-seed-sack.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        276,
+        204,
+        1007,
+        1070
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-10",
+      "owner": "yanzen-tool-shed-storage-crate",
+      "sourceFile": "masters/SHD-10-empty-wooden-storage-crate.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        197,
+        50,
+        1323,
+        982
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-11",
+      "owner": "yanzen-tool-shed-empty-bucket",
+      "sourceFile": "masters/SHD-11-empty-galvanized-bucket.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        185,
+        86,
+        1122,
+        1132
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-12",
+      "owner": "yanzen-tool-shed-tool-storage-cabinet",
+      "sourceFile": "masters/SHD-12-woven-tool-storage-cabinet.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        229,
+        30,
+        949,
+        1292
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-08",
+      "owner": "yanzen-farm-climbing-trellis",
+      "sourceFile": "masters/FRM-08-bamboo-climbing-trellis.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        317,
+        10,
+        1165,
+        1014
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-10",
+      "owner": "yanzen-farm-seedling-rack",
+      "sourceFile": "masters/FRM-10-bamboo-seedling-rack.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        124,
+        8,
+        1407,
+        1020
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-13",
+      "owner": "yanzen-farm-straight-bamboo-fence",
+      "sourceFile": "masters/FRM-13-straight-bamboo-crop-fence.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        302,
+        99,
+        1249,
+        942
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-14",
+      "owner": "yanzen-farm-bamboo-fence-corner",
+      "sourceFile": "masters/FRM-14-bamboo-crop-fence-corner.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        78,
+        132,
+        1452,
+        971
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-15",
+      "owner": "yanzen-farm-bamboo-fence-post",
+      "sourceFile": "masters/FRM-15-bamboo-fence-post.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "alphaBounds": [
+        407,
+        53,
+        621,
+        1503
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-16",
+      "owner": "yanzen-farm-bamboo-garden-gate",
+      "sourceFile": "masters/FRM-16-bamboo-garden-gate.png",
+      "canvas": [
+        1235,
+        1274
+      ],
+      "alphaBounds": [
+        227,
+        65,
+        1039,
+        1228
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-17",
+      "owner": "yanzen-farm-batik-scarecrow",
+      "sourceFile": "masters/FRM-17-friendly-batik-scarecrow.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "alphaBounds": [
+        67,
+        13,
+        955,
+        1523
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-18",
+      "owner": "yanzen-farm-wooden-wheelbarrow",
+      "sourceFile": "masters/FRM-18-empty-wooden-wheelbarrow.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        132,
+        79,
+        1502,
+        989
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-19",
+      "owner": "yanzen-farm-harvest-tray",
+      "sourceFile": "masters/FRM-19-woven-harvest-produce-tray.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        111,
+        50,
+        1433,
+        969
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-12",
+      "owner": "inggit-warung-coffee-glass",
+      "sourceFile": "masters/WRG-12-tumbler-kopi-tubruk.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        407,
+        82,
+        1103,
+        957
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-13",
+      "owner": "inggit-warung-tea-glass",
+      "sourceFile": "masters/WRG-13-tumbler-teh-manis.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        289,
+        141,
+        1011,
+        1052
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-14",
+      "owner": "inggit-warung-meal-plate",
+      "sourceFile": "masters/WRG-14-sundanese-warung-meal-plate.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        179,
+        47,
+        1357,
+        960
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-15",
+      "owner": "inggit-warung-kerupuk-jar",
+      "sourceFile": "masters/WRG-15-glass-kerupuk-jar.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        243,
+        31,
+        1055,
+        1169
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-16",
+      "owner": "inggit-warung-food-display-case",
+      "sourceFile": "masters/WRG-16-warung-glass-food-display-case.png",
+      "canvas": [
+        1402,
+        1122
+      ],
+      "alphaBounds": [
+        231,
+        32,
+        1134,
+        1103
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-17",
+      "owner": "inggit-warung-menu-board",
+      "sourceFile": "masters/WRG-17-blank-warung-menu-board.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        158,
+        28,
+        1135,
+        1160
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-18",
+      "owner": "inggit-warung-hanging-lantern",
+      "sourceFile": "masters/WRG-18-teak-brass-hanging-lantern.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        262,
+        176,
+        894,
+        1251
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-19",
+      "owner": "inggit-warung-add-on-awning",
+      "sourceFile": "masters/WRG-19-woven-bamboo-warung-awning.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        61,
+        98,
+        1488,
+        904
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-20",
+      "owner": "inggit-warung-waste-bin",
+      "sourceFile": "masters/WRG-20-lidded-woven-bamboo-waste-bin.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        258,
+        106,
+        1053,
+        1117
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-02",
+      "owner": "yanzen-livestock-coop-door",
+      "sourceFile": "masters/LST-02-closed-bamboo-coop-door.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        142,
+        45,
+        1166,
+        1156
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-03",
+      "owner": "yanzen-livestock-coop-fence",
+      "sourceFile": "masters/LST-03-coop-bamboo-wire-fence-panel.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        187,
+        119,
+        1349,
+        930
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-04",
+      "owner": "yanzen-livestock-chicken-nest",
+      "sourceFile": "masters/LST-04-woven-chicken-nest.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        227,
+        124,
+        1295,
+        912
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-05",
+      "owner": "yanzen-livestock-single-chicken-egg",
+      "sourceFile": "masters/LST-05-single-kampung-chicken-egg.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        438,
+        113,
+        1071,
+        961
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-07",
+      "owner": "yanzen-livestock-chicken-waterer",
+      "sourceFile": "masters/LST-07-translucent-chicken-waterer.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        370,
+        18,
+        1156,
+        989
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-08",
+      "owner": "yanzen-livestock-kampung-rooster",
+      "sourceFile": "masters/LST-08-kampung-rooster.png",
+      "canvas": [
+        1342,
+        1172
+      ],
+      "alphaBounds": [
+        135,
+        24,
+        1072,
+        1152
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-09",
+      "owner": "yanzen-livestock-kampung-hen",
+      "sourceFile": "masters/LST-09-kampung-hen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        234,
+        45,
+        1100,
+        1152
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-10",
+      "owner": "yanzen-livestock-kampung-chick",
+      "sourceFile": "masters/LST-10-kampung-chick.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        324,
+        113,
+        941,
+        1052
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-11",
+      "owner": "yanzen-livestock-rice-straw-bundle",
+      "sourceFile": "masters/LST-11-tied-rice-straw-bundle.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        140,
+        153,
+        1401,
+        887
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-12",
+      "owner": "yanzen-livestock-chicken-feed-sack",
+      "sourceFile": "masters/LST-12-closed-chicken-feed-sack.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        250,
+        100,
+        1057,
+        1132
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-14",
+      "owner": "yanzen-livestock-mature-compost-heap",
+      "sourceFile": "masters/LST-14-mature-compost-heap.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        67,
+        107,
+        1472,
+        920
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-15",
+      "owner": "yanzen-livestock-compost-shovel",
+      "sourceFile": "masters/LST-15-short-handled-compost-shovel.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        339,
+        32,
+        1291,
+        986
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-02",
+      "owner": "yanzen-vegetation-young-banana",
+      "sourceFile": "masters/VEG-02-young-banana-plant.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        93,
+        140,
+        1060,
+        1169
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-04",
+      "owner": "yanzen-vegetation-guava",
+      "sourceFile": "masters/VEG-04-guava-tree.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        27,
+        11,
+        1286,
+        1186
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-05",
+      "owner": "yanzen-vegetation-coconut",
+      "sourceFile": "masters/VEG-05-coconut-palm.png",
+      "canvas": [
+        1086,
+        1448
+      ],
+      "alphaBounds": [
+        120,
+        133,
+        972,
+        1302
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-06",
+      "owner": "yanzen-vegetation-papaya",
+      "sourceFile": "masters/VEG-06-papaya-tree.png",
+      "canvas": [
+        1086,
+        1448
+      ],
+      "alphaBounds": [
+        135,
+        150,
+        962,
+        1312
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-07",
+      "owner": "yanzen-vegetation-rambutan",
+      "sourceFile": "masters/VEG-07-rambutan-tree.png",
+      "canvas": [
+        1197,
+        1315
+      ],
+      "alphaBounds": [
+        114,
+        114,
+        1090,
+        1186
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-08",
+      "owner": "yanzen-vegetation-jackfruit",
+      "sourceFile": "masters/VEG-08-jackfruit-tree.png",
+      "canvas": [
+        1191,
+        1321
+      ],
+      "alphaBounds": [
+        149,
+        180,
+        1051,
+        1167
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-09",
+      "owner": "yanzen-vegetation-bamboo-clump",
+      "sourceFile": "masters/VEG-09-bamboo-clump.png",
+      "canvas": [
+        1086,
+        1448
+      ],
+      "alphaBounds": [
+        153,
+        181,
+        929,
+        1231
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-10",
+      "owner": "yanzen-vegetation-shade-tree",
+      "sourceFile": "masters/VEG-10-village-shade-tree.png",
+      "canvas": [
+        1209,
+        1301
+      ],
+      "alphaBounds": [
+        81,
+        91,
+        1148,
+        1208
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-11",
+      "owner": "yanzen-vegetation-low-shrub",
+      "sourceFile": "masters/VEG-11-low-tropical-shrub.png",
+      "canvas": [
+        1448,
+        1086
+      ],
+      "alphaBounds": [
+        122,
+        134,
+        1324,
+        909
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-12",
+      "owner": "yanzen-vegetation-tall-shrub",
+      "sourceFile": "masters/VEG-12-tall-tropical-shrub.png",
+      "canvas": [
+        1086,
+        1448
+      ],
+      "alphaBounds": [
+        93,
+        18,
+        993,
+        1428
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-13",
+      "owner": "yanzen-vegetation-flowering-shrub",
+      "sourceFile": "masters/VEG-13-flowering-shrub.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        40,
+        92,
+        1163,
+        1160
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-15",
+      "owner": "yanzen-vegetation-taro",
+      "sourceFile": "masters/VEG-15-taro-plant.png",
+      "canvas": [
+        1143,
+        1376
+      ],
+      "alphaBounds": [
+        194,
+        194,
+        952,
+        1111
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-18",
+      "owner": "yanzen-flora-jasmine",
+      "sourceFile": "masters/VEG-18-jasmine-shrub.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        20,
+        19,
+        1295,
+        1179
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-19",
+      "owner": "yanzen-flora-hibiscus",
+      "sourceFile": "masters/VEG-19-hibiscus-shrub.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        30,
+        55,
+        1172,
+        1246
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-20",
+      "owner": "yanzen-flora-bougainvillea",
+      "sourceFile": "masters/VEG-20-bougainvillea-shrub.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        25,
+        41,
+        1259,
+        1133
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-24",
+      "owner": "yanzen-vegetation-stump",
+      "sourceFile": "masters/VEG-24-tree-stump.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        140,
+        146,
+        1164,
+        1023
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-25",
+      "owner": "yanzen-vegetation-fallen-log",
+      "sourceFile": "masters/VEG-25-fallen-log.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        70,
+        88,
+        1705,
+        815
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-01",
+      "owner": "yanzen-decor-small-river-stone",
+      "sourceFile": "masters/DEC-01-small-river-stone.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        348,
+        229,
+        1181,
+        798
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-02",
+      "owner": "yanzen-decor-medium-river-stone",
+      "sourceFile": "masters/DEC-02-medium-river-stone.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        31,
+        16,
+        1743,
+        875
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-03",
+      "owner": "yanzen-decor-large-boulder",
+      "sourceFile": "masters/DEC-03-large-boulder.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        12,
+        11,
+        1762,
+        881
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-04",
+      "owner": "yanzen-decor-stone-pile",
+      "sourceFile": "masters/DEC-04-stone-pile.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        220,
+        121,
+        1271,
+        936
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-05",
+      "owner": "yanzen-decor-terracotta-pot",
+      "sourceFile": "masters/DEC-05-empty-terracotta-pot.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        287,
+        217,
+        1004,
+        1034
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-06",
+      "owner": "yanzen-decor-cement-planter",
+      "sourceFile": "masters/DEC-06-empty-cement-planter.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        261,
+        233,
+        1022,
+        1035
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-07",
+      "owner": "yanzen-decor-gentong",
+      "sourceFile": "masters/DEC-07-traditional-gentong.png",
+      "canvas": [
+        1289,
+        1221
+      ],
+      "alphaBounds": [
+        181,
+        60,
+        1092,
+        1173
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-09",
+      "owner": "yanzen-decor-winnowing-tray",
+      "sourceFile": "masters/DEC-09-winnowing-tray.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        140,
+        82,
+        1390,
+        954
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-10",
+      "owner": "yanzen-decor-bamboo-bench",
+      "sourceFile": "masters/DEC-10-bamboo-bench.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        172,
+        257,
+        1364,
+        818
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-11",
+      "owner": "yanzen-decor-garden-lamp",
+      "sourceFile": "masters/DEC-11-garden-lamp-post.png",
+      "canvas": [
+        1147,
+        1371
+      ],
+      "alphaBounds": [
+        287,
+        20,
+        857,
+        1355
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-12",
+      "owner": "yanzen-decor-community-board",
+      "sourceFile": "masters/DEC-12-community-notice-board.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        204,
+        7,
+        1325,
+        1015
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-13",
+      "owner": "yanzen-decor-stepping-stones",
+      "sourceFile": "masters/DEC-13-stepping-stones.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        58,
+        66,
+        1716,
+        818
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-14",
+      "owner": "yanzen-decor-bamboo-stack",
+      "sourceFile": "masters/DEC-14-tied-bamboo-pole-stack.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        63,
+        108,
+        1697,
+        783
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "ANI-02",
+      "owner": "yanzen-fauna-dragonfly",
+      "sourceFile": "masters/ANI-02-dragonfly.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        106,
+        130,
+        1431,
+        958
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "ANI-03",
+      "owner": "yanzen-fauna-bee",
+      "sourceFile": "masters/ANI-03-honeybee.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        188,
+        55,
+        1339,
+        919
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "ANI-04",
+      "owner": "yanzen-fauna-house-sparrow",
+      "sourceFile": "masters/ANI-04-house-sparrow.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        215,
+        74,
+        1318,
+        974
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "ANI-05",
+      "owner": "yanzen-fauna-bulbul",
+      "sourceFile": "masters/ANI-05-sooty-headed-bulbul.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        238,
+        34,
+        1293,
+        972
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "ANI-06",
+      "owner": "yanzen-fauna-kampung-cat",
+      "sourceFile": "masters/ANI-06-kampung-cat.png",
+      "canvas": [
+        1217,
+        1292
+      ],
+      "alphaBounds": [
+        253,
+        9,
+        961,
+        1243
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "ANI-08",
+      "owner": "yanzen-fauna-river-fish",
+      "sourceFile": "masters/ANI-08-river-fish.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        210,
+        133,
+        1657,
+        740
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "ANI-07",
+      "owner": "yanzen-fauna-rice-paddy-frog",
+      "sourceFile": "masters/ANI-07-rice-paddy-frog.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        257,
+        188,
+        1258,
+        880
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "ANI-10",
+      "owner": "yanzen-fauna-garden-snail",
+      "sourceFile": "masters/ANI-10-garden-snail.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        294,
+        191,
+        1281,
+        813
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-08",
+      "owner": "woven-bamboo-basket",
+      "sourceFile": "masters/DEC-08-woven-bamboo-basket.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        92,
+        120,
+        1219,
+        1102
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-01",
+      "owner": "psl02-ground-short-tropical-grass",
+      "sourceFile": "masters/TER-01-short-tropical-grass-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-02",
+      "owner": "psl02-ground-lush-green-grass",
+      "sourceFile": "masters/TER-02-lush-green-grass-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-03",
+      "owner": "psl02-ground-dry-grass",
+      "sourceFile": "masters/TER-03-dry-grass-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-04",
+      "owner": "psl02-ground-grass-exposed-soil",
+      "sourceFile": "masters/TER-04-grass-exposed-soil-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-05",
+      "owner": "psl02-ground-packed-yard-earth",
+      "sourceFile": "masters/TER-05-packed-yard-earth-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-06",
+      "owner": "psl02-ground-natural-farmland-soil",
+      "sourceFile": "masters/TER-06-natural-farmland-soil-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-07",
+      "owner": "psl02-ground-hoed-farmland-soil",
+      "sourceFile": "masters/TER-07-hoed-farmland-soil-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-08",
+      "owner": "psl02-ground-wet-hoed-farmland-soil",
+      "sourceFile": "masters/TER-08-wet-hoed-farmland-soil-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-09",
+      "owner": "psl02-ground-muddy-farm-earth",
+      "sourceFile": "masters/TER-09-muddy-farm-earth-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-10",
+      "owner": "psl02-transition-grass-to-earth",
+      "sourceFile": "masters/TER-10-grass-to-earth-transition-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-11",
+      "owner": "psl02-ground-gravelly-earth",
+      "sourceFile": "masters/TER-11-gravelly-earth-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TER-12",
+      "owner": "psl02-riverbank-ground-soil",
+      "sourceFile": "masters/TER-12-riverbank-ground-soil-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-01",
+      "owner": "psl02-main-road-asphalt",
+      "sourceFile": "masters/INF-01-main-road-asphalt-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-03",
+      "owner": "psl02-village-road-paving",
+      "sourceFile": "masters/INF-03-village-paving-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-04",
+      "owner": "psl02-irregular-stone-footpath",
+      "sourceFile": "masters/INF-04-irregular-stone-footpath-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-05",
+      "owner": "psl02-road-shoulder-earth",
+      "sourceFile": "masters/INF-05-road-shoulder-earth-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-06",
+      "owner": "psl02-road-center-marking-dash",
+      "sourceFile": "masters/INF-06-road-center-marking-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        364,
+        465,
+        1169,
+        572
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "center",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INF-07",
+      "owner": "psl02-road-curb-segment",
+      "sourceFile": "masters/INF-07-road-curb-segment-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        80,
+        359,
+        1175,
+        937
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "bottom-center",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-02",
+      "owner": "psl02-deep-river-surface",
+      "sourceFile": "masters/WAT-02-deep-river-water-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-03",
+      "owner": "psl02-natural-riverbank-edge",
+      "sourceFile": "masters/WAT-03-natural-riverbank-edge-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        18,
+        562,
+        1235,
+        801
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "NOT_VALIDATED",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-08",
+      "owner": "psl02-water-ripple-effect",
+      "sourceFile": "masters/WAT-08-water-ripple-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-09",
+      "owner": "psl02-river-foam-effect",
+      "sourceFile": "masters/WAT-09-river-foam-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        438,
+        374,
+        1279,
+        542
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-10",
+      "owner": "psl02-water-light-reflection",
+      "sourceFile": "masters/WAT-10-water-light-reflection-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-11",
+      "owner": "psl02-irrigation-flow-effect",
+      "sourceFile": "masters/WAT-11-irrigation-water-flow-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        124,
+        153,
+        1646,
+        740
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-14-CLOSED",
+      "owner": "psl02-faucet-closed-state",
+      "sourceFile": "masters/WAT-14-faucet-closed-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        332,
+        135,
+        959,
+        1041
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "NOT_VALIDATED",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WAT-14-OPEN",
+      "owner": "psl02-faucet-open-state",
+      "sourceFile": "masters/WAT-14-faucet-open-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        330,
+        88,
+        959,
+        1053
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "NOT_VALIDATED",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-01",
+      "owner": "yanzen-home-roof",
+      "sourceFile": "masters/HOM-01-sundanese-terracotta-roof-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        112,
+        166,
+        1656,
+        768
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-02",
+      "owner": "yanzen-home-front-facade",
+      "sourceFile": "masters/HOM-02-bamboo-house-facade-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        106,
+        43,
+        1417,
+        987
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-04",
+      "owner": "yanzen-home-front-door",
+      "sourceFile": "masters/HOM-04-wooden-home-door-imagegen.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "alphaBounds": [
+        190,
+        82,
+        825,
+        1451
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-05",
+      "owner": "yanzen-home-left-window",
+      "sourceFile": "masters/HOM-05-left-home-window-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        430,
+        92,
+        1104,
+        916
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "NOT_VALIDATED",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "HOM-06",
+      "owner": "yanzen-home-right-window",
+      "sourceFile": "masters/HOM-06-right-home-window-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        435,
+        106,
+        1099,
+        909
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "NOT_VALIDATED",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-01",
+      "owner": "yanzen-shed-roof",
+      "sourceFile": "masters/SHD-01-sundanese-shed-roof-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        149,
+        143,
+        1625,
+        758
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-02",
+      "owner": "yanzen-shed-front-facade",
+      "sourceFile": "masters/SHD-02-bamboo-shed-facade-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        173,
+        52,
+        1358,
+        976
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "SHD-04-OPEN",
+      "owner": "yanzen-shed-door-open-state",
+      "sourceFile": "masters/SHD-04-open-bamboo-shed-door-imagegen.png",
+      "canvas": [
+        1086,
+        1448
+      ],
+      "alphaBounds": [
+        256,
+        22,
+        775,
+        1431
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "NOT_VALIDATED",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-01",
+      "owner": "yanzen-cucumber-seed",
+      "sourceFile": "masters/FRM-01-cucumber-seed-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        390,
+        198,
+        1148,
+        791
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-02",
+      "owner": "yanzen-cucumber-stage-1-sprout",
+      "sourceFile": "masters/FRM-02-cucumber-sprout-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        417,
+        311,
+        1108,
+        812
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Stem base; exact runtime pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-03",
+      "owner": "yanzen-cucumber-stage-2-leafy-growth",
+      "sourceFile": "masters/FRM-03-cucumber-leafy-growth-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        288,
+        46,
+        1185,
+        968
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Stem base; exact runtime pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-04",
+      "owner": "yanzen-cucumber-stage-3-flowering",
+      "sourceFile": "masters/FRM-04-cucumber-flowering-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        273,
+        14,
+        1206,
+        991
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Stem base; exact runtime pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-05",
+      "owner": "yanzen-cucumber-stage-4-ready",
+      "sourceFile": "masters/FRM-05-cucumber-harvest-ready-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        283,
+        11,
+        1225,
+        1007
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Plant stem base; exact runtime pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-06",
+      "owner": "yanzen-harvested-cucumber-produce",
+      "sourceFile": "masters/FRM-06-harvested-cucumber-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        271,
+        78,
+        1267,
+        961
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Not applicable until consumer is assigned",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-07",
+      "owner": "yanzen-cucumber-single-bamboo-stake",
+      "sourceFile": "masters/FRM-07-single-bamboo-plant-stake-imagegen.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "alphaBounds": [
+        460,
+        21,
+        571,
+        1516
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Lower pointed tip; exact runtime pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-11",
+      "owner": "yanzen-cucumber-harvest-carrying-basket",
+      "sourceFile": "masters/FRM-11-cucumber-harvest-carrying-basket-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        153,
+        18,
+        1141,
+        1172
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Bottom center; exact pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-12",
+      "owner": "yanzen-traditional-caping-hat",
+      "sourceFile": "masters/FRM-12-traditional-caping-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        39,
+        57,
+        1498,
+        980
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Brim contact if placed; exact pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FRM-20",
+      "owner": "yanzen-psl02-farm-weed-clump",
+      "sourceFile": "masters/FRM-20-weed-clump-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        316,
+        48,
+        1197,
+        862
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Plant base; exact runtime pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-01",
+      "owner": "yanzen-hand-hoe-tool",
+      "sourceFile": "masters/TLS-01-hand-hoe-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        112,
+        33,
+        1488,
+        997
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Tool placement pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-02",
+      "owner": "yanzen-gembor-watering-can-tool",
+      "sourceFile": "masters/TLS-02-gembor-watering-can-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        32,
+        12,
+        1434,
+        1015
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Tool pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-03",
+      "owner": "yanzen-farm-sickle-tool",
+      "sourceFile": "masters/TLS-03-sickle-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        101,
+        40,
+        1443,
+        963
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Tool placement/grip pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-04",
+      "owner": "yanzen-hand-axe-tool",
+      "sourceFile": "masters/TLS-04-hand-axe-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        231,
+        47,
+        1438,
+        972
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Tool placement/grip pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-05",
+      "owner": "yanzen-bamboo-fishing-rod-tool",
+      "sourceFile": "masters/TLS-05-bamboo-fishing-rod-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        78,
+        47,
+        1504,
+        1004
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Grip pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-06",
+      "owner": "yanzen-dairy-milking-pail-tool",
+      "sourceFile": "masters/TLS-06-dairy-milking-pail-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        240,
+        19,
+        1053,
+        1171
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Base center; exact pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-07",
+      "owner": "yanzen-grass-clearing-scythe-tool",
+      "sourceFile": "masters/TLS-07-long-handled-scythe-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        44,
+        10,
+        1503,
+        1015
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Tool grip and blade pivot not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-08-01",
+      "owner": "yanzen-hand-hoe-tool-inventory-icon",
+      "sourceFile": "masters/TLS-08-01-hand-hoe-inventory-icon-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        179,
+        225,
+        1133,
+        1072
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Visual center; UI slot anchor unverified",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-08-02",
+      "owner": "yanzen-watering-can-tool-inventory-icon",
+      "sourceFile": "masters/TLS-08-02-watering-can-inventory-icon-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        68,
+        189,
+        1147,
+        1047
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Visual center; UI slot anchor unverified",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-08-03",
+      "owner": "yanzen-farm-sickle-tool-inventory-icon",
+      "sourceFile": "masters/TLS-08-03-sickle-inventory-icon-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        155,
+        211,
+        1119,
+        1035
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Visual center; UI slot anchor unverified",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-08-04",
+      "owner": "yanzen-hand-axe-tool-inventory-icon",
+      "sourceFile": "masters/TLS-08-04-axe-inventory-icon-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        153,
+        197,
+        1160,
+        1077
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Visual center; UI slot anchor unverified",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-08-05",
+      "owner": "yanzen-bamboo-fishing-rod-tool-inventory-icon",
+      "sourceFile": "masters/TLS-08-05-fishing-rod-inventory-icon-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        80,
+        106,
+        1205,
+        1165
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Visual center; UI slot anchor unverified",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-08-06",
+      "owner": "yanzen-dairy-milking-pail-tool-inventory-icon",
+      "sourceFile": "masters/TLS-08-06-milking-pail-inventory-icon-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        283,
+        97,
+        963,
+        1081
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Visual center; UI slot anchor unverified",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "TLS-08-07",
+      "owner": "yanzen-grass-clearing-scythe-tool-inventory-icon",
+      "sourceFile": "masters/TLS-08-07-scythe-inventory-icon-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": [
+        69,
+        135,
+        1209,
+        1125
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Visual center; UI slot anchor unverified",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-01",
+      "owner": "inggit-warung-main-roof",
+      "sourceFile": "masters/WRG-01-warung-main-roof-imagegen.png",
+      "canvas": [
+        1920,
+        819
+      ],
+      "alphaBounds": [
+        76,
+        145,
+        1843,
+        697
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Roof ridge/eave anchor not calibrated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-02",
+      "owner": "inggit-warung-open-front-facade",
+      "sourceFile": "masters/WRG-02-warung-open-front-facade-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        87,
+        47,
+        1451,
+        982
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Wall baseline and service sill anchor not calibrated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-03",
+      "owner": "inggit-warung-name-sign",
+      "sourceFile": "masters/WRG-03-warung-inggit-hanging-name-sign-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        173,
+        80,
+        1586,
+        805
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Upper rail/hanging loops; exact wall/roof mount points unvalidated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-04",
+      "owner": "inggit-warung-service-counter",
+      "sourceFile": "masters/WRG-04-warung-service-counter-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        67,
+        59,
+        1709,
+        840
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Counter base and interaction face not calibrated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-05",
+      "owner": "inggit-warung-wall-display-shelf",
+      "sourceFile": "masters/WRG-05-warung-wall-display-shelf-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        127,
+        28,
+        1443,
+        998
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Wall attachment points and z-depth not calibrated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-06",
+      "owner": "inggit-warung-ground-coffee-jar",
+      "sourceFile": "masters/WRG-06-ground-coffee-glass-jar-imagegen.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        272,
+        132,
+        913,
+        1173
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Jar base center; support surface not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-07",
+      "owner": "inggit-warung-dried-tea-jar",
+      "sourceFile": "masters/WRG-07-dried-tea-glass-jar-imagegen.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        262,
+        131,
+        911,
+        1184
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Jar base center; support surface not validated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-08",
+      "owner": "inggit-warung-enamel-kettle",
+      "sourceFile": "masters/WRG-08-cream-enamel-serving-kettle-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        189,
+        85,
+        1175,
+        1119
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Base center; exact counter anchor and scale unvalidated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-09",
+      "owner": "inggit-warung-hanging-batik-cloth",
+      "sourceFile": "masters/WRG-09-indigo-batik-warung-hanging-cloth-imagegen.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "alphaBounds": [
+        156,
+        99,
+        865,
+        1405
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Upper bamboo-rod mounting points; not calibrated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-10",
+      "owner": "inggit-warung-visitor-bench",
+      "sourceFile": "masters/WRG-10-inggit-warung-visitor-bench-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        214,
+        92,
+        1324,
+        963
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Seat base/floor contacts; collision and sit anchor unvalidated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "WRG-11",
+      "owner": "inggit-warung-visitor-table",
+      "sourceFile": "masters/WRG-11-inggit-warung-visitor-table-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        132,
+        146,
+        1407,
+        913
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Floor contacts and table edge approach not calibrated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-01",
+      "owner": "psl02-chicken-coop-shell",
+      "sourceFile": "masters/LST-01-bamboo-chicken-coop-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        139,
+        12,
+        1389,
+        1016
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Stilt feet and door threshold; ground contact and ramp requirement unvalidated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-04-v2",
+      "owner": "psl02-chicken-nest",
+      "sourceFile": "masters/LST-04-empty-woven-chicken-nest-imagegen-v2.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        224,
+        120,
+        1296,
+        912
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Basket base center; nesting mount and z-depth not calibrated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "LST-06",
+      "owner": "psl02-chicken-feed-trough",
+      "sourceFile": "masters/LST-06-empty-bamboo-chicken-feeder-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        144,
+        78,
+        1680,
+        828
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "Support feet and trough opening; ground contact and height unvalidated",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-01-v2",
+      "owner": "yanzen-vegetation-adult-banana",
+      "sourceFile": "masters/VEG-01-mature-banana-plant-imagegen-v2.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        9,
+        8,
+        1171,
+        1300
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-03-v2",
+      "owner": "yanzen-vegetation-mango-tree",
+      "sourceFile": "masters/VEG-03-mature-mango-tree-imagegen-v2.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        16,
+        14,
+        1297,
+        1180
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-14",
+      "owner": "yanzen-vegetation-tropical-fern",
+      "sourceFile": "masters/VEG-14-tropical-fern-clump-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        50,
+        41,
+        1466,
+        1008
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-16",
+      "owner": "yanzen-vegetation-wild-grass",
+      "sourceFile": "masters/VEG-16-wild-grass-tuft-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        362,
+        129,
+        1180,
+        862
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-17",
+      "owner": "yanzen-vegetation-imperata-reed",
+      "sourceFile": "masters/VEG-17-imperata-reed-clump-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        44,
+        32,
+        1269,
+        1152
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-21",
+      "owner": "yanzen-vegetation-wildflower-clump",
+      "sourceFile": "masters/VEG-21-wildflower-clump-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        40,
+        33,
+        1268,
+        1174
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-22",
+      "owner": "yanzen-vegetation-moss-patch",
+      "sourceFile": "masters/VEG-22-tropical-moss-patch-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        161,
+        168,
+        1366,
+        846
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "VEG-23",
+      "owner": "yanzen-vegetation-fallen-leaf",
+      "sourceFile": "masters/VEG-23-single-fallen-leaf-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        194,
+        130,
+        1343,
+        874
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "DEC-15",
+      "owner": "yanzen-decoration-fallen-banana-leaf",
+      "sourceFile": "masters/DEC-15-single-fallen-banana-leaf-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        32,
+        54,
+        1756,
+        846
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "ANI-01",
+      "owner": "yanzen-wildlife-orange-butterfly",
+      "sourceFile": "masters/ANI-01-orange-tropical-butterfly-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        231,
+        115,
+        1207,
+        873
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "ANI-09",
+      "owner": "yanzen-fauna-firefly",
+      "sourceFile": "masters/ANI-09-firefly-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        194,
+        122,
+        1349,
+        850
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FX-02",
+      "owner": "yanzen-veg-10-village-shade-tree",
+      "sourceFile": "derived/FX-02-village-shade-tree-ground-shadow-cpu.png",
+      "canvas": [
+        1209,
+        1301
+      ],
+      "alphaBounds": [
+        146,
+        881,
+        1080,
+        1194
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FX-13",
+      "owner": "psl02-rain-puddle",
+      "sourceFile": "masters/FX-13-rain-puddle-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        303,
+        321,
+        1237,
+        694
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "center",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FX-14",
+      "owner": "psl02-morning-fog",
+      "sourceFile": "masters/FX-14-morning-fog-imagegen.png",
+      "canvas": [
+        2172,
+        724
+      ],
+      "alphaBounds": [
+        102,
+        202,
+        2065,
+        546
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "FX-19",
+      "owner": "psl02-warung-coffee-steam",
+      "sourceFile": "masters/FX-19-warung-coffee-steam-imagegen.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        461,
+        236,
+        751,
+        1082
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "cup-center",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-210",
+      "owner": "yanzen-home-interior-floor",
+      "sourceFile": "masters/INT-210-home-floor-imagegen.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-211",
+      "owner": "yanzen-home-interior-back-wall",
+      "sourceFile": "masters/INT-211-home-back-wall-imagegen.png",
+      "canvas": [
+        2172,
+        724
+      ],
+      "alphaBounds": [
+        11,
+        16,
+        2162,
+        707
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-216",
+      "owner": "yanzen-home-interior-pillow",
+      "sourceFile": "masters/INT-216-home-pillow-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        148,
+        185,
+        1371,
+        855
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": "center",
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-217",
+      "owner": "yanzen-home-interior-blanket",
+      "sourceFile": "masters/INT-217-home-blanket-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        308,
+        131,
+        1226,
+        891
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-221",
+      "owner": "yanzen-home-interior-window-curtains",
+      "sourceFile": "masters/INT-221-home-window-curtains-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        304,
+        169,
+        1230,
+        884
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-222",
+      "owner": "yanzen-home-interior-woven-rug",
+      "sourceFile": "masters/INT-222-woven-home-rug-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        174,
+        237,
+        1597,
+        672
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-223",
+      "owner": "yanzen-home-interior-low-shelf",
+      "sourceFile": "masters/INT-223-home-low-shelf-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        212,
+        193,
+        1326,
+        859
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-224",
+      "owner": "yanzen-home-interior-teak-bench",
+      "sourceFile": "masters/INT-224-home-teak-bench-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        238,
+        237,
+        1318,
+        858
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-227",
+      "owner": "yanzen-home-interior-entry-mat",
+      "sourceFile": "masters/INT-227-home-entry-mat-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        432,
+        347,
+        1102,
+        679
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-228",
+      "owner": "yanzen-home-interior-hillside-frame",
+      "sourceFile": "masters/INT-228-home-hillside-frame-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        97,
+        169,
+        1435,
+        837
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-229",
+      "owner": "yanzen-home-interior-farm-journal",
+      "sourceFile": "masters/INT-229-home-farm-journal-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        407,
+        202,
+        1120,
+        842
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-232",
+      "owner": "yanzen-home-interior-door",
+      "sourceFile": "masters/INT-232-home-interior-door-imagegen.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "alphaBounds": [
+        173,
+        106,
+        852,
+        1427
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-233",
+      "owner": "yanzen-shed-interior-floor",
+      "sourceFile": "masters/INT-233-shed-floor-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        413,
+        211,
+        1121,
+        840
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-234",
+      "owner": "yanzen-shed-back-wall",
+      "sourceFile": "masters/INT-234-shed-back-wall-imagegen.png",
+      "canvas": [
+        2172,
+        724
+      ],
+      "alphaBounds": [
+        10,
+        263,
+        2162,
+        456
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-242",
+      "owner": "yanzen-shed-fertilizer-stack-base",
+      "sourceFile": "masters/INT-242-shed-fertilizer-base-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        121,
+        60,
+        1411,
+        964
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-243",
+      "owner": "yanzen-shed-fertilizer-stack-top",
+      "sourceFile": "masters/INT-243-shed-fertilizer-top-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        337,
+        126,
+        966,
+        1031
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-244",
+      "owner": "yanzen-shed-harvest-produce-crate",
+      "sourceFile": "masters/INT-244-shed-harvest-produce-crate-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        193,
+        45,
+        1321,
+        984
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-245",
+      "owner": "yanzen-shed-water-barrel",
+      "sourceFile": "masters/INT-245-shed-water-barrel-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        240,
+        114,
+        1054,
+        1095
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-246",
+      "owner": "yanzen-shed-woven-storage-basket",
+      "sourceFile": "masters/INT-246-shed-woven-storage-basket-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        235,
+        70,
+        1293,
+        979
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-247",
+      "owner": "yanzen-shed-clay-storage-jar",
+      "sourceFile": "masters/INT-247-shed-clay-jar-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        202,
+        46,
+        1085,
+        1173
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-248",
+      "owner": "yanzen-shed-rope-coil",
+      "sourceFile": "masters/INT-248-shed-rope-coil-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        202,
+        98,
+        1334,
+        927
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-249",
+      "owner": "yanzen-shed-wall-lantern",
+      "sourceFile": "masters/INT-249-shed-wall-lantern-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        309,
+        19,
+        912,
+        1164
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-250",
+      "owner": "yanzen-shed-portable-toolbox",
+      "sourceFile": "masters/INT-250-shed-toolbox-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        219,
+        116,
+        1310,
+        932
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-251",
+      "owner": "yanzen-shed-storage-shovel",
+      "sourceFile": "masters/INT-251-shed-storage-shovel-imagegen.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "alphaBounds": [
+        362,
+        15,
+        667,
+        1522
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-252",
+      "owner": "yanzen-shed-stored-rake",
+      "sourceFile": "masters/INT-252-shed-rake-imagegen.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        310,
+        16,
+        841,
+        1302
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-253",
+      "owner": "yanzen-shed-crop-tying-bundle",
+      "sourceFile": "masters/INT-253-shed-crop-ties-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        270,
+        234,
+        1275,
+        797
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-254",
+      "owner": "yanzen-shed-small-box-rack",
+      "sourceFile": "masters/INT-254-shed-small-box-rack-imagegen.png",
+      "canvas": [
+        1144,
+        1375
+      ],
+      "alphaBounds": [
+        242,
+        14,
+        877,
+        1328
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-255",
+      "owner": "yanzen-shed-vent-panel",
+      "sourceFile": "masters/INT-255-shed-vent-panel-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        274,
+        53,
+        1259,
+        984
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "INT-258",
+      "owner": "yanzen-shed-entry-mat",
+      "sourceFile": "masters/INT-258-shed-entry-mat-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        147,
+        224,
+        1390,
+        868
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-343",
+      "owner": "gameplay-cucumber-seed-package",
+      "sourceFile": "masters/PSL02-WO-343-cucumber-seed-packet-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        308,
+        134,
+        958,
+        1022
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-345",
+      "owner": "gameplay-warung-bala-bala",
+      "sourceFile": "masters/PSL02-WO-345-bala-bala-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        206,
+        82,
+        1307,
+        941
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-346",
+      "owner": "gameplay-warung-nasi-tutug-oncom",
+      "sourceFile": "masters/PSL02-WO-346-nasi-tutug-oncom-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        266,
+        96,
+        1245,
+        937
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-352",
+      "owner": "gameplay-fishing-bait-package",
+      "sourceFile": "masters/PSL02-WO-352-fishing-bait-packet-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        297,
+        117,
+        978,
+        1117
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-353",
+      "owner": "gameplay-fish-bandeng",
+      "sourceFile": "masters/PSL02-WO-353-bandeng-imagegen.png",
+      "canvas": [
+        2172,
+        724
+      ],
+      "alphaBounds": [
+        34,
+        26,
+        2103,
+        678
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-354",
+      "owner": "gameplay-fish-belanak",
+      "sourceFile": "masters/PSL02-WO-354-belanak-imagegen.png",
+      "canvas": [
+        2172,
+        724
+      ],
+      "alphaBounds": [
+        61,
+        18,
+        2126,
+        711
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-355",
+      "owner": "gameplay-fish-kakap-putih",
+      "sourceFile": "masters/PSL02-WO-355-kakap-putih-imagegen.png",
+      "canvas": [
+        2172,
+        724
+      ],
+      "alphaBounds": [
+        97,
+        11,
+        2050,
+        716
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-356",
+      "owner": "gameplay-fish-lele",
+      "sourceFile": "masters/PSL02-WO-356-lele-imagegen.png",
+      "canvas": [
+        2172,
+        724
+      ],
+      "alphaBounds": [
+        12,
+        24,
+        2156,
+        709
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-357",
+      "owner": "gameplay-fish-nila",
+      "sourceFile": "masters/PSL02-WO-357-nila-imagegen.png",
+      "canvas": [
+        1774,
+        887
+      ],
+      "alphaBounds": [
+        135,
+        48,
+        1695,
+        848
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-359",
+      "owner": "inggit-warung-meal-plate",
+      "sourceFile": "masters/PSL02-WO-359-meal-plate-partial-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        178,
+        76,
+        1358,
+        960
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-360",
+      "owner": "inggit-warung-meal-plate",
+      "sourceFile": "masters/PSL02-WO-360-meal-plate-empty-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        177,
+        105,
+        1359,
+        959
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-362",
+      "owner": "inggit-warung-coffee-glass",
+      "sourceFile": "masters/PSL02-WO-362-coffee-partial-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-363",
+      "owner": "inggit-warung-coffee-glass",
+      "sourceFile": "masters/PSL02-WO-363-coffee-empty-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-365",
+      "owner": "inggit-warung-tea-glass",
+      "sourceFile": "masters/PSL02-WO-365-tea-partial-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-366",
+      "owner": "inggit-warung-tea-glass",
+      "sourceFile": "masters/PSL02-WO-366-tea-empty-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": null,
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-398",
+      "owner": "psl02-north-bench",
+      "sourceFile": "masters/PSL02-WO-398-north-bench-imagegen.png",
+      "canvas": [
+        1889,
+        833
+      ],
+      "alphaBounds": [
+        65,
+        74,
+        1817,
+        796
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-399",
+      "owner": "psl02-south-bench",
+      "sourceFile": "masters/PSL02-WO-399-south-bench-imagegen.png",
+      "canvas": [
+        1888,
+        833
+      ],
+      "alphaBounds": [
+        235,
+        80,
+        1641,
+        769
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-400",
+      "owner": "psl02-outdoor-table",
+      "sourceFile": "masters/PSL02-WO-400-outdoor-table-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        203,
+        225,
+        1331,
+        846
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-401",
+      "owner": "Tree-01",
+      "sourceFile": "masters/PSL02-WO-401-tree-owner-01-imagegen.png",
+      "canvas": [
+        1312,
+        1199
+      ],
+      "alphaBounds": [
+        17,
+        11,
+        1295,
+        1184
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-402",
+      "owner": "Tree-02",
+      "sourceFile": "masters/PSL02-WO-402-tree-owner-02-imagegen.png",
+      "canvas": [
+        1219,
+        1290
+      ],
+      "alphaBounds": [
+        270,
+        48,
+        910,
+        1253
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-403",
+      "owner": "Tree-03",
+      "sourceFile": "masters/PSL02-WO-403-tree-owner-03-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        23,
+        59,
+        1513,
+        959
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-404",
+      "owner": "Tree-04",
+      "sourceFile": "masters/PSL02-WO-404-tree-owner-04-imagegen.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        191,
+        48,
+        1009,
+        1270
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-407",
+      "owner": "psl02-bright-tree-canopy",
+      "sourceFile": "masters/PSL02-WO-407-bright-tree-canopy-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        18,
+        32,
+        1519,
+        972
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-408",
+      "owner": "psl02-shaded-tree-canopy",
+      "sourceFile": "masters/PSL02-WO-408-shaded-tree-canopy-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        42,
+        24,
+        1484,
+        1014
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-411",
+      "owner": "psl02-chicken-coop-post",
+      "sourceFile": "masters/PSL02-WO-411-chicken-coop-post-imagegen.png",
+      "canvas": [
+        1024,
+        1536
+      ],
+      "alphaBounds": [
+        400,
+        70,
+        623,
+        1481
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-413",
+      "owner": "psl02-canal-corner-retaining-wall",
+      "sourceFile": "masters/PSL02-WO-413-canal-corner-retaining-wall-imagegen.png",
+      "canvas": [
+        1516,
+        1037
+      ],
+      "alphaBounds": [
+        74,
+        87,
+        1440,
+        960
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-414",
+      "owner": "psl02-north-south-footbridge",
+      "sourceFile": "masters/PSL02-WO-414-north-south-footbridge-imagegen.png",
+      "canvas": [
+        1199,
+        1312
+      ],
+      "alphaBounds": [
+        214,
+        69,
+        919,
+        1232
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    },
+    {
+      "assetId": "PSL02-WO-415",
+      "owner": "psl02-yard-ornamental-foliage",
+      "sourceFile": "masters/PSL02-WO-415-yard-ornamental-foliage-imagegen.png",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "alphaBounds": [
+        201,
+        34,
+        1274,
+        929
+      ],
+      "proposedTile": null,
+      "activeFootprint": null,
+      "positionMismatch": false,
+      "runtimeSize": null,
+      "groundAnchor": null,
+      "disposition": "REVIEW_REQUIRED",
+      "reason": "No exact owner binding; do not infer runtime placement from filename"
+    }
+  ],
+  "remaining": "Run actual browser desktop/mobile and visual scale/anchor review; bind remaining owners individually without moving locked geography or inventing new entities.",
+  "verification": {
+    "inlineJavaScriptSyntax": "PASS",
+    "selectedUniformScale": "PASS",
+    "coreChecks": "75 PASS",
+    "geometryUnchanged": "PASS",
+    "browserDesktopMobile": "NOT_RUN",
+    "actualImageDecode": "NOT_RUN",
+    "ownerVisualApproval": "PENDING"
+  }
+}

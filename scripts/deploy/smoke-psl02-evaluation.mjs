@@ -132,6 +132,13 @@ try {
       { timeout: 120_000 },
     );
     assert.match(await page.locator("#tester-ready").innerText(), /^V3_READY/);
+    await page.waitForFunction(() => codexCandidateState.state !== "PENDING", { timeout: 30_000 });
+    const candidateStatus = await page.evaluate(() => ({state:codexCandidateState.state,loaded:codexCandidateState.loaded,errors:codexCandidateState.errors,geometry:codexCandidateRows.map(row=>({owner:row.owner,...codexCandidateGeometry(row)}))}));
+    assert.equal(candidateStatus.state,"READY");
+    assert.deepEqual(candidateStatus.loaded,["compost","nursery"]);
+    assert.deepEqual(candidateStatus.errors,[]);
+    for(const g of candidateStatus.geometry){assert.ok(g.visibleWidth<=18.000001);assert.ok(g.visibleHeight<=(g.owner==="nursery"?16:22)+.000001);}
+
     return page;
   }
 
