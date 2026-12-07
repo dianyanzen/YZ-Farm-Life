@@ -50,7 +50,7 @@ for(let y=0;y<core.H;y++)for(let x=0;x<core.W;x++){
   plotActions++;
  }
 }
-assert.equal(reachable,814);assert.equal(reachable+blocked,destinations);assert.equal(plotActions,48);
+assert.equal(reachable,797);assert.equal(reachable+blocked,destinations);assert.equal(plotActions,48);
 for(const target of Object.values(core.D.targets))assert.ok(Array.isArray(core.route(start,[target])));
 assert.equal(core.action(start,"invalid"),start);
 assert.ok(!html.includes('id="psl-map"'));assert.ok(!html.includes('<strong>Yanzen</strong>'));

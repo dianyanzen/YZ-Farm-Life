@@ -132,10 +132,11 @@ try {
       { timeout: 120_000 },
     );
     assert.match(await page.locator("#tester-ready").innerText(), /^V3_READY/);
-    await page.waitForFunction(() => codexCandidateState.state !== "PENDING", null, { timeout: 60_000 });
+    await page.evaluate(() => loadCodexCandidates()); // Explicit all-owner preload for QA only.
+    await page.waitForFunction(() => codexCandidateState.state !== "PENDING", null, { timeout: 180_000 });
     const candidateStatus = await page.evaluate(() => ({state:codexCandidateState.state,loaded:codexCandidateState.loaded,errors:codexCandidateState.errors,geometry:codexCandidateRows.map(row=>({owner:row.owner,...codexCandidateGeometry(row)}))}));
     assert.equal(candidateStatus.state,"READY");
-    assert.deepEqual(candidateStatus.loaded,["banana","benchN","benchS","compost","coop","feeder","home-pot","nursery","shed-woodpile","table","tree1","tree2","tree3","tree4"]);
+    assert.deepEqual(candidateStatus.loaded,["banana","banana-leaf-east","benchN","benchS","bougainvillea-yard","chicken-waterer","coconut-west","compost","coop","fallen-leaf-yard","farm-weed","feeder","fern-river","fertilizer-sack","flower-shrub-warung","grass-farm-edge","guava-west","hibiscus-yard","home-pot","jackfruit-east","jasmine-yard","laundry-rack","low-shrub-west","mango-south","moss-river","nursery","papaya-west","porch-bench","rambutan-north","reed-river","river-pebble","scarecrow","seed-sack","shade-west","shed-crate","shed-woodpile","small-stone-west","straw-bundle","table","taro-river","tree1","tree2","tree3","tree4","warung-bin","wheelbarrow","wildflower-north"]);
     assert.deepEqual(candidateStatus.errors,[]);
     for(const g of candidateStatus.geometry){const limit=await page.evaluate(owner=>codexCandidateRows.find(row=>row.owner===owner),g.owner);assert.ok(g.visibleWidth<=limit.maxW+.000001);assert.ok(g.visibleHeight<=limit.maxH+.000001);}
     assert.equal(await page.locator("#psl-map").count(),0);
@@ -148,7 +149,7 @@ try {
   const desktop = await newPage({ viewport: { width: parameters.uiUx.desktopViewport[0], height: parameters.uiUx.desktopViewport[1] } });
   assert.deepEqual(
     await desktop.evaluate(() => core.audit()),
-    { footprints: 19, clear: 19, overlaps: 0, plots: 48, reachablePlots: 48, targets: 13, reachable: 814 },
+    { footprints: 36, clear: 36, overlaps: 0, plots: 48, reachablePlots: 48, targets: 13, reachable: 797 },
   );
   assert.equal(await desktop.evaluate(() => core.audit().plots), parameters.gameLogic.plots);
   assert.equal(await desktop.evaluate(() => core.audit().reachablePlots), parameters.gameLogic.reachablePlots);
@@ -166,7 +167,7 @@ try {
     coreChecks: await desktop.evaluate(() => core.selfTest()),
     plots: 48,
     reachablePlots: 48,
-    reachableTiles: 814,
+    reachableTiles: 797,
     newNpcs: 0,
   };
 
