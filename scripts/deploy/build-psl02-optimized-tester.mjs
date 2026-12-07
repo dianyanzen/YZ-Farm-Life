@@ -6,6 +6,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from "node:os";
 import { resolve, join, relative, sep } from "node:path";
 import sharp from "sharp";
+import {buildAssetScaleLab} from "./build-psl02-asset-scale-lab.mjs";
 
 const root = resolve("experiments/pasirluyu-hd-vertical-slice/tester-lab");
 const output = resolve("dist-psl02-tester");
@@ -106,6 +107,7 @@ assert.ok(runtimeBytes<=15*1024*1024,"60-asset transfer budget exceeded");
 const html=originalHtml.replace(propPattern,"const codexCandidateRows="+JSON.stringify(optimized)+";").replace(materialPattern,"const codexSurfaceRows="+JSON.stringify(optimizedSurfaces)+";");
 for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new Function(m[1]);
 writeFileSync(join(output,labPath),html);
+await buildAssetScaleLab(output, resolve(manifestPath,".."), manifest.assets, rows, sha);
 const report={schemaVersion:1,sourceSha:sha,scope:"anonymous static PSL-02 Tester, 60 Codex assets only",sourceBytes,runtimeBytes,records};
 writeFileSync(join(output,"lab/psl02/runtime-asset-manifest.json"),JSON.stringify(report,null,2)+"\n");
 console.log("PSL02_RUNTIME_OPTIMIZATION="+JSON.stringify({sourceSha:sha,sourceBytes,runtimeBytes,files:records.length}));
