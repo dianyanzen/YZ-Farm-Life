@@ -158,6 +158,28 @@ try {
   }
 
   const desktop = await newPage({ viewport: { width: parameters.uiUx.desktopViewport[0], height: parameters.uiUx.desktopViewport[1] } });
+  const soilCheck = await desktop.evaluate(() => {
+    const rows = [undefined, { stage: -1 }, { stage: -1, wet: true }];
+    const textures = [sharedSoilAssets.dry, sharedSoilAssets.tilled, sharedSoilAssets.wet]
+      .map(file => proceduralImages.get(file));
+    const keys = Object.keys(s.plots);
+    let tiles = 0, draws = 0, mismatches = 0, expected;
+    const drawImage = ctx.drawImage;
+    ctx.drawImage = (image, x, y, w, h) => {
+      draws++;
+      if (!expected || image !== expected || x !== tx*TILE || y !== ty*TILE || w !== TILE || h !== TILE) mismatches++;
+    };
+    let tx, ty;
+    try {
+      for (const [a,b,w,h] of core.D.farms) for (let y=b;y<b+h;y++) for (let x=a;x<a+w;x++) {
+        tx=x; ty=y; tiles++;
+        rows.forEach((plot,i) => { expected=textures[i]; paintPlot(x,y,plot); });
+      }
+    } finally { ctx.drawImage = drawImage; }
+    return { tiles, draws, mismatches, textures: new Set(textures).size, savedPlotsUntouched: keys.join() === Object.keys(s.plots).join() };
+  });
+  assert.deepEqual(soilCheck, { tiles: 48, draws: 144, mismatches: 0, textures: 3, savedPlotsUntouched: true }, "all plots use the same full-size soil art per state");
+  report.soil = soilCheck;
   assert.deepEqual(
     await desktop.evaluate(() => core.audit()),
     { footprints: 36, clear: 36, overlaps: 0, plots: 48, reachablePlots: 48, targets: 13, reachable: 797 },
