@@ -572,7 +572,12 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function objectAt(x,y,point=null){
   const [hx,hy]=core.D.targets.home;if(x===hx&&y===hy||core.farm(x,y))return null;
   const objects=core.D.objects;
-  if(point){for(let i=objects.length-1;i>=0;i--){const o=objects[i];if(o[6]==="building"){if(objectBoxContains(o,point[0],point[1]))return o;continue}const sprite=objectSprite(o);if(sprite){if(spriteContains(sprite,point[0],point[1]))return o}else if(x>=o[2]&&x<o[2]+o[4]&&y>=o[3]&&y<o[3]+o[5])return o}return null}
+  if(point){
+   for(const o of objects){
+    if(o[0]==="faucet"&&irrigationArt.size){const state=s.irrigation?"open":"closed";if(objectBoxContains(o,...point)||spriteContains(irrigationSprite(state,...tapPipeEnd,tapSockets[state],tapK),...point))return o}
+    if(o[0]==="tank"&&irrigationArt.size){if(objectBoxContains(o,...point)||spriteContains(irrigationSprite("tank",tankGround[0],tankGround[1]-12,[560,1258],.021),...point))return o}
+   }
+   for(let i=objects.length-1;i>=0;i--){const o=objects[i];if(o[6]==="building"){if(objectBoxContains(o,point[0],point[1]))return o;continue}const sprite=objectSprite(o);if(sprite){if(spriteContains(sprite,point[0],point[1]))return o}else if(x>=o[2]&&x<o[2]+o[4]&&y>=o[3]&&y<o[3]+o[5])return o}return null}
   return objects.find(o=>x>=o[2]&&x<o[2]+o[4]&&y>=o[3]&&y<o[3]+o[5]);
  }
  function sceneryAt(id,x,y){return spriteDescriptor(id,x*TILE,y*TILE)}
@@ -624,13 +629,13 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   // outer channel; outside the farm the usual tracking position applies.
   const [[fx,fy,fw,fh]]=core.D.farms,left=fx*TILE,top=fy*TILE,right=(fx+fw)*TILE,bottom=(fy+fh)*TILE;
   if(portraitFarmFrame&&x>=left-8&&x<=right+10&&y>=top-8&&y<=bottom+10){
-   a=clamp(a,right+15-camera.w,left-8);
+   a=clamp(a,right+49-camera.w,left-8);
    b=clamp(b,bottom+15-camera.h,top-8);
   }
   camera.x=snap?a:camera.x+(a-camera.x)*.18;camera.y=snap?b:camera.y+(b-camera.y)*.18;
  }
  function cameraForAspect(aspect,portrait){
-  const w=portrait?Math.max(190,240*aspect):320,h=w/aspect;
+  const w=portrait?Math.max(228,240*aspect):320,h=w/aspect;
   const scale=Math.min(1,MW/w,MH/h);
   return [Math.max(4,Math.round(w*scale*4)),Math.max(4,Math.round(h*scale*4))];
  }
@@ -641,7 +646,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function release(){keysDown.clear();held=null;shift=false;stopPad();clearHudTouches();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
  function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
- if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Air mengalir di saluran dan membasahi tanaman.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
+ if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Air dari tangki mengalir ke saluran kebun.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
  const p=s.plots[x+","+y],tool=$("tool").value,a=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
  if(!a){status("Pilih alat sesuai kondisi petak");return}const next=core.action(s,a);status(next===s?"Aksi tidak tersedia":next.message);s=next}
  function target(x,y,run=false,point=null){if(gameMenu.open||held||padId!==null)return;cancel();if(x<0||x>=core.W||y<0||y>=core.H)return;const kind=context(x,y,point),o=objectAt(x,y,point);
@@ -957,14 +962,88 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   ctx.save();ctx.lineWidth=.55;ctx.strokeStyle="#38241465";ctx.stroke(gardenGrid);ctx.restore();
  }
  // Shallow channels run outside the crop cells and remain walkable like the Legacy channel.
- const faucetTile=core.D.objects.find(o=>o[0]==="faucet");
- const irrigationSource=[(faucetTile[2]+.5)*TILE,(faucetTile[3]+1)*TILE-9];
+ const faucetTile=core.D.objects.find(o=>o[0]==="faucet"),tankTile=core.D.objects.find(o=>o[0]==="tank");
+ const fixtureOrigin=o=>[(o[2]+o[4]/2)*TILE,(o[3]+o[5])*TILE-2];
+ const tapGround=fixtureOrigin(faucetTile),tankGround=fixtureOrigin(tankTile);
+ const tapPipeEnd=[tapGround[0]+3,tapGround[1]-3];
+ // Same standing body scale and thread datum in both images. The open state has
+ // the falling jet baked in. Its end lands on the mouth of the catch channel.
+ const tapSockets={closed:[854,1030],open:[854,1041]},tapK=.019;
+ const irrigationSource=[tapPipeEnd[0]+(426-854)*tapK,tapPipeEnd[1]+(1048-1041)*tapK];
  const channelX=xRight+9,channelSouth=yBottom+9;
  const irrigationBranches=[
   [irrigationSource,[channelX,irrigationSource[1]]],
   [[channelX,irrigationSource[1]],[channelX,yTop+6]],
   [[channelX,irrigationSource[1]],[channelX,channelSouth],[xLeft+6,channelSouth]]
  ];
+ const intakeY=tankGround[1]+6;
+ const riverAt=x=>closestBoundary(x,intakeY,riverBoundary);
+ let inletEdge=0;
+ for(let x=tankGround[0];x<MW;x++){const bank=riverAt(x);if(bank.distance<bank.segment.radius){inletEdge=x;break}}
+ if(!inletEdge)throw Error("Garden intake must meet the river");
+ const riverIntake=[inletEdge+5,intakeY],bankRiser=[inletEdge-13,intakeY];
+ const tankInlet=[tankGround[0]+8,tankGround[1]-10],tankOutlet=[tankGround[0]-4,tankGround[1]-10];
+ const buriedSupply=[bankRiser,[bankRiser[0],intakeY+3],[tankInlet[0]+4,intakeY+3],tankInlet];
+ const valveSupply=[tankOutlet,[tapPipeEnd[0],tankOutlet[1]],[tapPipeEnd[0],tapPipeEnd[1]]];
+ const irrigationAssetRows=[];
+ const irrigationArt=new Map();
+ async function loadIrrigationArt(){
+  await Promise.all(irrigationAssetRows.map(async row=>{
+   const res=await fetch("/lab/psl02/assets/irrigation/"+row.file,{credentials:"omit",redirect:"error"});
+   if(!res.ok)throw Error("Aset irigasi "+row.id+" tidak tersedia");
+   const bytes=await res.arrayBuffer();
+   if(hex(await crypto.subtle.digest("SHA-256",bytes))!==row.sha256)throw Error("Hash aset irigasi tidak cocok: "+row.id);
+   const im=await createImageBitmap(new Blob([bytes],{type:"image/png"}));
+   irrigationArt.set(row.id,{im,canvas:row.canvas});
+  }));
+ }
+ function irrigationSprite(id,x,y,pivot,k){
+  const art=irrigationArt.get(id);if(!art)return null;
+  const [w,h]=art.canvas,kx=pivot[0]*k,ky=pivot[1]*k;
+  return {image:art.im,left:x-kx,top:y-ky,width:w*k,height:h*k,pivotX:kx,pivotY:ky,visibleHeight:h*k,threshold:32};
+ }
+ function paintIrrigationSprite(id,x,y,pivot,k){
+  const sprite=irrigationSprite(id,x,y,pivot,k);
+  if(!sprite)return false;
+  ctx.drawImage(sprite.image,sprite.left,sprite.top,sprite.width,sprite.height);return true;
+ }
+ function pipeStroke(points,color,width){
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+ }
+ function paintRiverSupply(){
+  if(!irrigationArt.size||$("blueprint-only").checked)return;
+  ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+  // Only the fixture ends are above ground. The long cross-village run is
+  // deliberately invisible under the access road and grass.
+  const mouth=[riverIntake,bankRiser];
+  pipeStroke(mouth,"#404943",3.3);pipeStroke(mouth,"#7f8a7d",1.75);
+  oval(ctx,bankRiser[0],bankRiser[1]+1,4.3,2.4,"#33433260");
+  rounded(ctx,bankRiser[0]-3,bankRiser[1]-5,6,5,1.2,"#596657");
+  if(s.irrigation){
+   oval(ctx,riverIntake[0],riverIntake[1],3.2+Math.sin(ambientTime*9)*.7,1,"#b7e3d799");
+  }
+  pipeStroke([[tankInlet[0]+4,tankGround[1]+1],[tankInlet[0]+4,tankInlet[1]],tankInlet],"#42534d",2.7);
+  pipeStroke([[tankInlet[0]+4,tankGround[1]+.5],[tankInlet[0]+4,tankInlet[1]],tankInlet],"#8c9b88",1);
+  pipeStroke(valveSupply,"#47544d",2.8);pipeStroke(valveSupply,"#8e9a8c",1.2);
+  paintIrrigationSprite("elbow",tankInlet[0]+4,tankInlet[1],[955,835],.008);
+  ctx.restore();
+ }
+ function paintIrrigationFixture(o){
+  if(!irrigationArt.size||$("blueprint-only").checked)return false;
+  if(o[0]==="tank"){
+   oval(ctx,tankGround[0],tankGround[1],11,3.3,"#344a3658");
+   paintIrrigationSprite("stand",...tankGround,[620,1139],.019);
+   paintIrrigationSprite("tank",tankGround[0],tankGround[1]-12,[560,1258],.021);
+   return true;
+  }
+  if(o[0]!=="faucet")return false;
+  const state=s.irrigation?"open":"closed";
+  oval(ctx,tapGround[0]+2,tapGround[1],6,1.6,"#364d3958");
+  rounded(ctx,tapPipeEnd[0]-2,tapGround[1]-2,4,2,1,"#827867");
+  paintIrrigationSprite(state,...tapPipeEnd,tapSockets[state],tapK);
+  return true;
+ }
  const gardenChannel=new Path2D();
  for(const branch of irrigationBranches){
   branch.forEach(([x,y],i)=>i?gardenChannel.lineTo(x,y):gardenChannel.moveTo(x,y));
@@ -976,6 +1055,11 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   if(s.irrigation){
    ctx.lineWidth=1;ctx.strokeStyle="#b4ded0";ctx.setLineDash([3,9]);
    ctx.lineDashOffset=-ambientTime*13;ctx.stroke(gardenChannel);
+   const splash=irrigationArt.get("ribbon");
+   if(splash){
+    ctx.save();ctx.setLineDash([]);ctx.translate(irrigationSource[0]-2,irrigationSource[1]);ctx.rotate(.3);
+    ctx.globalAlpha=.56;ctx.drawImage(splash.im,-4,-2,8,4);ctx.restore();
+   }
   }
   ctx.restore();
  }
@@ -1170,7 +1254,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   return true;
  }
  
- function drawObject(o){if(drawReviewProp(o))return;if(o[0]==="banana"&&proceduralImages.size){const im=artImage("banana.png");ctx.drawImage(im,(o[2]+o[4]/2)*TILE-17,(o[3]+o[5])*TILE-34,34,34);return}if(paintEnvironmentObject(o)){
+ function drawObject(o){if(paintIrrigationFixture(o)||drawReviewProp(o))return;if(o[0]==="banana"&&proceduralImages.size){const im=artImage("banana.png");ctx.drawImage(im,(o[2]+o[4]/2)*TILE-17,(o[3]+o[5])*TILE-34,34,34);return}if(paintEnvironmentObject(o)){
   if(o[0]==="home")drawReviewProp(o,"home-pot",.93);
   if(o[0]==="shed")drawReviewProp(o,"shed-woodpile",.13);
   return;
@@ -1202,7 +1286,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  curve(D.deck,DECK_EDGE,artMaterial("bridge","#c7b38a",true));
 
  paintDoorLandings();
- paintGardenBed();paintGardenIrrigation();
+ paintGardenBed();paintGardenIrrigation();paintRiverSupply();
  for(const [a,b,w,h] of D.farms)for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++)paintPlot(x,y,s.plots[x+","+y]);
   if(proceduralImages.size)paintGardenGrid();livingPlants();
  const [x,y]=center();const ordered=[...D.objects.map((o,i)=>({depth:(o[3]+o[5])*TILE,order:i,draw:()=>drawObject(o)})),...reviewScenery.map(([id,px,py],i) => ({
@@ -1230,7 +1314,7 @@ const refreshPslHud = (() => {
 }
 $("boot-retry").addEventListener("click",()=>location.reload());
 (async()=>{try{
- const worldArtReady=loadCodexSurfaces().then(()=>loadCodexCandidates());
+ const worldArtReady=loadCodexSurfaces().then(()=>loadCodexCandidates()).then(loadIrrigationArt);
  await loadFrames(await v3Fetch("frames",["manifest.json","A01-running-front-00.png","A01-running-front-01.png","A01-running-front-02.png","A01-running-front-03.png","A01-running-front-04.png","A01-running-front-05.png","A01-running-front-06.png","A01-running-front-07.png","A01-running-back-00.png","A01-running-back-01.png","A01-running-back-02.png","A01-running-back-03.png","A01-running-back-04.png","A01-running-back-05.png","A01-running-back-06.png","A01-running-back-07.png","A01-running-left-00.png","A01-running-left-01.png","A01-running-left-02.png","A01-running-left-03.png","A01-running-left-04.png","A01-running-left-05.png","A01-running-left-06.png","A01-running-left-07.png","A01-running-right-00.png","A01-running-right-01.png","A01-running-right-02.png","A01-running-right-03.png","A01-running-right-04.png","A01-running-right-05.png","A01-running-right-06.png","A01-running-right-07.png","A01-walking-front-00.png","A01-walking-front-01.png","A01-walking-front-02.png","A01-walking-front-03.png","A01-walking-front-04.png","A01-walking-front-05.png","A01-walking-front-06.png","A01-walking-front-07.png","A01-walking-back-00.png","A01-walking-back-01.png","A01-walking-back-02.png","A01-walking-back-03.png","A01-walking-back-04.png","A01-walking-back-05.png","A01-walking-back-06.png","A01-walking-back-07.png","A01-walking-left-00.png","A01-walking-left-01.png","A01-walking-left-02.png","A01-walking-left-03.png","A01-walking-left-04.png","A01-walking-left-05.png","A01-walking-left-06.png","A01-walking-left-07.png","A01-walking-right-00.png","A01-walking-right-01.png","A01-walking-right-02.png","A01-walking-right-03.png","A01-walking-right-04.png","A01-walking-right-05.png","A01-walking-right-06.png","A01-walking-right-07.png","A01-idle_9-front-00.png","A01-idle_9-front-01.png","A01-idle_9-front-02.png","A01-idle_9-front-03.png","A01-idle_9-back-00.png","A01-idle_9-back-01.png","A01-idle_9-back-02.png","A01-idle_9-back-03.png","A01-idle_9-left-00.png","A01-idle_9-left-01.png","A01-idle_9-left-02.png","A01-idle_9-left-03.png","A01-idle_9-right-00.png","A01-idle_9-right-01.png","A01-idle_9-right-02.png","A01-idle_9-right-03.png"]));
  if(imgs.size!==80||bodyReference!==331||anchorY!==448||!loadedLabel.startsWith("A01 V3"))throw Error("Validasi A01 V3 gagal");
  await loadEnvironment(await v3Fetch("environment",["locations/yanzen/exterior/home-front-door.png","locations/yanzen/exterior/home-west-window.png","locations/yanzen/exterior/home-east-window.png","locations/yanzen/exterior/home-facade.png","locations/yanzen/exterior/home-roof.png","locations/yanzen/exterior/shed-entry-shadow.png","locations/yanzen/exterior/shed-facade.png","locations/yanzen/exterior/shed-roof.png","locations/inggit/sunda/facade.png","locations/inggit/sunda/wall-shelf.png","locations/inggit/sunda/coffee-jar.png","locations/inggit/sunda/tea-jar.png","locations/inggit/sunda/hanging-cloth.png","locations/inggit/sunda/roof.png","locations/inggit/sunda/sign.png","locations/inggit/sunda/service-counter.png","locations/inggit/sunda/enamel-kettle.png","locations/inggit/sunda/north-bench.png","locations/inggit/sunda/south-bench.png","locations/inggit/sunda/coffee-table.png","tiles/farm-kit/objek/kandang-ayam.png","tiles/farm-kit/detail-kebun/palung.png"]));
