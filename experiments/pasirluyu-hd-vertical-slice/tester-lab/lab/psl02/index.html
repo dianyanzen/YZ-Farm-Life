@@ -1021,6 +1021,70 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
  }
+ // Reuse the collision centreline for visual placement; this layer is
+ // decorative and never edits river, bridge or bank geometry.
+ const riverFlowProfile=Array.from({length:121},(_,i)=>{
+  const y=i*MH/120;
+  const seg=riverBoundary.find(q=>q.ay<=y&&q.by>=y)??riverBoundary.at(-1);
+  return {x:seg.ax+(y-seg.ay)*seg.dx/seg.dy,y,r:seg.radius};
+ });
+ const riverSurfaceClip=new Path2D();
+ function riverSurfacePoint(i,side){
+  const p=riverFlowProfile[i];return [p.x+side*p.r*.85,p.y];
+ }
+ for(let i=0;i<riverFlowProfile.length;i++){
+  const p=riverSurfacePoint(i,-1);if(i)riverSurfaceClip.lineTo(...p);else riverSurfaceClip.moveTo(...p);
+ }
+ for(let i=riverFlowProfile.length-1;i>=0;i--)riverSurfaceClip.lineTo(...riverSurfacePoint(i,1));
+ riverSurfaceClip.closePath();
+ const riverParticles=Array.from({length:56},(_,i)=>({
+  phase:(i*83.45)%MH, side:(((i*29)%131)/130-.5)*1.29,
+  length:2.7+(i%7)*.78,speed:6+(i%6)*1.15,glint:i%3===0,
+ }));
+ function riverFlowSample(p,time){
+  const y=(p.phase+time*p.speed)%MH,index=Math.min(119,Math.floor(y/MH*120));
+  const a=riverFlowProfile[index],b=riverFlowProfile[index+1],t=(y-a.y)/(b.y-a.y);
+  const x=a.x+(b.x-a.x)*t;
+  return {x:x+(a.r+(b.r-a.r)*t)*p.side,y};
+ }
+ // A real nearby rock or inlet can disturb the local flow; don't scatter foam
+ // off the shoreline or turn the entire river into a white band.
+ function riverWakeAnchor(x,y){
+  const nearest=closestBoundary(x,y,riverBoundary);
+  if(nearest.distance>nearest.segment.radius+15)return null;
+  const n=nearest.distance||1,inside=nearest.segment.radius*.72;
+  return [nearest.pointX+nearest.offsetX/n*inside,nearest.pointY+nearest.offsetY/n*inside];
+ }
+ let riverWakes;
+ const riverFXLeft=Math.min(...riverFlowProfile.map(p=>p.x-p.r));
+ const riverFXRight=Math.max(...riverFlowProfile.map(p=>p.x+p.r));
+ function paintDynamicRiver(time){
+  if(camera.x+camera.w<riverFXLeft||camera.x>riverFXRight)return;
+  const drift=new Path2D(),glints=new Path2D(),wakes=new Path2D();
+  const visible=(x,y)=>x>=camera.x-12&&x<=camera.x+camera.w+12&&y>=camera.y-12&&y<=camera.y+camera.h+12;
+  for(const p of riverParticles){
+   const {x,y}=riverFlowSample(p,time);if(!visible(x,y))continue;
+   const path=p.glint?glints:drift;
+   const len=p.length*(p.glint?1+.18*Math.sin(time*1.2+p.phase):1);
+   path.moveTo(x-len/2,y);
+   path.quadraticCurveTo(x,y-(p.glint?1.5:.7),x+len/2,y+.4);
+  }
+  riverWakes??=reviewScenery.filter(([id])=>id==="river-rock")
+   .map(([,x,y])=>riverWakeAnchor(x*TILE,y*TILE)).filter(Boolean);
+  const anchors=s.irrigation?[...riverWakes,riverWakeAnchor(...riverIntake)].filter(Boolean):riverWakes;
+  for(const [x,y] of anchors){
+   if(!visible(x,y))continue;
+   for(let i=0;i<3;i++){
+    const d=(time*4+i*5)%15,yy=y+2+d,w=1.3+d*.23;
+    wakes.moveTo(x-w,yy);wakes.quadraticCurveTo(x,yy-1.65,x+w,yy+.5);
+   }
+  }
+  ctx.save();ctx.clip(riverSurfaceClip);ctx.lineCap="round";
+  ctx.lineWidth=.55;ctx.strokeStyle="#accfc373";ctx.stroke(drift);
+  ctx.lineWidth=.83;ctx.strokeStyle="#ccede7b3";ctx.stroke(glints);
+  ctx.lineWidth=.64;ctx.strokeStyle="#e1efdfad";ctx.stroke(wakes);
+  ctx.restore();
+ }
  function paintRiverSupply(){
   if(!irrigationArt.size||$("blueprint-only").checked)return;
   ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
@@ -1292,6 +1356,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  curve(D.water,.13,artMaterial("bank","#a0ac77",true),[],true);
  curve(D.water,WATER_EDGE,"#336b68",[],true);
  curve(D.water,.101,artMaterial("water","#508b96",true),[],true);
+ paintDynamicRiver(ambientTime);
  paintRoadSurfaces(D.roads);
  for(const road of D.roads.slice(0,2))curve(road.c,.0025,"#e1d8b198",[.018,.012]);
  curve(D.deck,.095,"#665d49");
