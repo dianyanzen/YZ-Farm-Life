@@ -7,7 +7,7 @@ import { resolve, extname, relative, sep, dirname } from "node:path";
 import { createHash } from "node:crypto";
 import { chromium } from "@playwright/test";
 
-const root = resolve("experiments/pasirluyu-hd-vertical-slice/tester-lab");
+const root = resolve(process.env.YZ_PSL02_TESTER_ROOT || "experiments/pasirluyu-hd-vertical-slice/tester-lab");
 const parameters = JSON.parse(readFileSync("docs/game-dev/PSL02_EVALUATION_PARAMETERS_20261207.json", "utf8"));
 const entry = "/lab/psl02/";
 const mime = {
@@ -78,6 +78,7 @@ const report = {
   mobile: null,
 };
 let browser;
+let phase = "initialization";
 
 try {
   let origin;
@@ -103,42 +104,195 @@ try {
     assert.equal(response.status, 200, "Tester route unavailable: " + route);
   }
   report.testerLandingRoutes = landingRoutes;
-  const executablePath = selectBrowser();
-  browser = await chromium.launch({
+  let executablePath = selectBrowser();
+  let portableArgs = [];
+  if (!executablePath && process.env.YZ_PSL02_PORTABLE_CHROMIUM === "1") {
+    const portable = (await import("@sparticuz/chromium")).default;
+    executablePath = await portable.executablePath();
+    portableArgs = portable.args;
+  }
+  const launchBrowser = () => chromium.launch({
     headless: true,
     ...(executablePath ? { executablePath } : {}),
-    args: ["--disable-extensions"],
+    args: [...portableArgs, "--disable-extensions"],
   });
+  // Portable Chromium runs in one process: don't reuse it after closing a device context.
+  const openDeviceBrowser = async () => {
+    if (browser) await browser.close();
+    browser = await launchBrowser();
+  };
 
   const errors = [];
   const offOrigin = [];
   async function newPage(options) {
     const page = await browser.newPage(options);
-    page.on("pageerror", (error) => errors.push(String(error.message)));
-    await page.route("**/*", (route) => {
+    let observedHeldAsset = false;
+    const exerciseColdBoot = !options.hasTouch;
+    const startup = { pageErrors: [], failed: [], inFlight: new Set(), completedByGroup: {} };
+    const assetGroup = (request) => new URL(request.url()).pathname.match(/^\/lab\/psl02\/assets\/([^/]+)\//)?.[1] || "page";
+    page.on("pageerror", (error) => {
+      const message = String(error.message);
+      errors.push(message);
+      if (startup.pageErrors.length < 10) startup.pageErrors.push(message);
+    });
+    page.on("request", (request) => startup.inFlight.add(request));
+    page.on("requestfinished", (request) => {
+      startup.inFlight.delete(request);
+      const group = assetGroup(request);
+      startup.completedByGroup[group] = (startup.completedByGroup[group] || 0) + 1;
+    });
+    page.on("requestfailed", (request) => {
+      startup.inFlight.delete(request);
+      if (startup.failed.length < 10) startup.failed.push(new URL(request.url()).pathname + ": " + request.failure()?.errorText);
+    });
+    page.on("response", (response) => {
+      if (response.status() >= 400 && startup.failed.length < 10) startup.failed.push(new URL(response.url()).pathname + ": " + response.status());
+    });
+    await page.route("**/*", async (route) => {
       const url = new URL(route.request().url());
       if (url.origin !== origin || route.request().method() !== "GET") {
         offOrigin.push(`${route.request().method()} ${url.origin}${url.pathname}`);
         return route.abort();
       }
+      if (exerciseColdBoot && url.pathname.endsWith("/ANI-04-house-sparrow.png") && !observedHeldAsset) {
+        // Hold one late scene asset while the page is covered. No asset is stubbed.
+        await new Promise(resolve => setTimeout(resolve, 650));
+        observedHeldAsset = await page.evaluate(() =>
+          document.getElementById("world")?.hidden === true &&
+          document.getElementById("boot-splash")?.hidden === false);
+      }
       return route.continue();
     });
-    await page.goto(origin + entry);
-    await page.waitForFunction(
-      () => ["V3_READY", "V3_BLOCKED"].some((status) =>
-        document.querySelector("#tester-ready")?.textContent.startsWith(status)
-      ),
-      null,
-      { timeout: 120_000 },
-    );
-    assert.match(await page.locator("#tester-ready").innerText(), /^V3_READY/);
+    // Runtime startup is measured by the explicit V3_READY signal below. Do not
+    // make navigation wait for every large candidate image's load event first.
+    await page.goto(origin + entry, { waitUntil: "domcontentloaded", timeout: 120_000 });
+    try {
+      // Asset loading is asynchronous I/O: don't rely on render frames to observe startup.
+      await page.waitForFunction(
+        () => /^(V3_READY|V3_BLOCKED)/.test(document.querySelector("#tester-ready")?.textContent ?? ""),
+        null,
+        { timeout: 120_000, polling: 250 },
+      );
+    } catch (error) {
+      console.error("PSL02_STARTUP_DIAGNOSTIC=" + JSON.stringify({
+        phase: await page.locator("#tester-ready").textContent({timeout: 2000}).catch(() => "status unavailable"),
+        completedByGroup: startup.completedByGroup,
+        pending: [...startup.inFlight].slice(0, 12).map(request => new URL(request.url()).pathname),
+        failed: startup.failed,
+        pageErrors: startup.pageErrors,
+      }));
+      throw error;
+    }
+    assert.match(await page.locator("#tester-ready").textContent(), /^V3_READY/);
+    const firstScene = await page.evaluate(() => ({
+      props: codexCandidateState.loaded.length, surfaces: codexSurfaceState.loaded.length,
+      splashHidden: document.getElementById("boot-splash").hidden,
+      worldVisible: !world.hidden, firstFrame: last > 0,
+    }));
+    assert.deepEqual(firstScene,{props:51,surfaces:9,splashHidden:true,worldVisible:true,firstFrame:true},
+      "reveal waits for an entire rendered area");
+    if(exerciseColdBoot) assert.equal(observedHeldAsset,true,"splash covers the world with an area asset pending");
+    await page.evaluate(async () => {await loadCodexSurfaces();await loadCodexCandidates();}); // Explicit all-owner preload for QA only.
+    const surfaceStatus=await page.evaluate(()=>({state:codexSurfaceState.state,loaded:codexSurfaceState.loaded,errors:codexSurfaceState.errors}));
+    assert.equal(surfaceStatus.state,"READY");assert.deepEqual(surfaceStatus.errors,[]);
+    assert.deepEqual(surfaceStatus.loaded,["bank","footpath","grass","lush","road","shoulder","village-road","water","yard"]);
+    await page.waitForFunction(() => codexCandidateState.state !== "PENDING", null, { timeout: 180_000 });
+    const candidateStatus = await page.evaluate(() => ({state:codexCandidateState.state,loaded:codexCandidateState.loaded,errors:codexCandidateState.errors,geometry:codexCandidateRows.map(row=>({owner:row.owner,...codexCandidateGeometry(row)}))}));
+    assert.equal(candidateStatus.state,"READY");
+    assert.deepEqual(candidateStatus.loaded,["ambient-bee","ambient-butterfly","ambient-dragonfly","ambient-sparrow","banana","banana-leaf-east","benchN","benchS","bougainvillea-yard","chicken-waterer","coconut-west","compost","coop","fallen-leaf-yard","farm-weed","feeder","fern-river","fertilizer-sack","flower-shrub-warung","grass-farm-edge","guava-west","hibiscus-yard","home-pot","jackfruit-east","jasmine-yard","laundry-rack","low-shrub-west","mango-south","moss-river","nursery","papaya-west","porch-bench","rambutan-north","reed-river","river-pebble","scarecrow","seed-sack","shade-west","shed-crate","shed-woodpile","small-stone-west","straw-bundle","table","taro-river","tree1","tree2","tree3","tree4","warung-bin","wheelbarrow","wildflower-north"]);
+    assert.deepEqual(candidateStatus.errors,[]);
+    assert.equal(await page.evaluate(()=>ambientActorPositions(0).length),4);
+    assert.equal(await page.evaluate(()=>ambientActorPositions(10).every(([,x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&x<=MW&&y<=MH)),true);
+    for(const g of candidateStatus.geometry){const limit=await page.evaluate(owner=>codexCandidateRows.find(row=>row.owner===owner),g.owner);assert.ok(g.visibleWidth<=limit.maxW+.000001);assert.ok(g.visibleHeight<=limit.maxH+.000001);}
+    assert.equal(await page.locator("#psl-map").count(),0);
+    assert.equal(await page.locator("#game-menu-button").isVisible(),true);
+    assert.equal(await page.evaluate(()=>{const world=document.getElementById("world").getBoundingClientRect(),hud=document.getElementById("psl-hud").getBoundingClientRect(),menu=document.getElementById("game-menu-button").getBoundingClientRect();return hud.bottom<=world.top+1&&menu.top>=world.bottom-1}),true);
+
+    // Run the same world-space checks with the real sprites loaded on each device.
+    const route = await page.evaluate(() => {
+      const stops = core.footpath.map(point => feet(...point));
+      const walkableFootpath = core.pathTiles().every(point => groundAt(...feet(...point))) &&
+        stops.every((point, index) => index === 0 || segmentClear(stops[index - 1], point));
+      const deckY = core.D.deck[0][1] * MH;
+      const bridgeStart = core.D.deck[0][0] * MW - 24;
+      const bridgeEnd = core.D.deck[3][0] * MW - 28;
+      const bridgeContinuous = segmentClear([bridgeStart, deckY], [bridgeEnd, deckY]);
+      const bankY = 340;
+      const riverCenter = closestBoundary(MW / 2, bankY, riverBoundary).pointX;
+      let bank = null;
+      for (let x = riverCenter - 90; x < riverCenter; x += .25) {
+        const edge = closestBoundary(x, bankY, riverBoundary);
+        const clearance = edge.distance - edge.segment.radius;
+        if (clearance >= FOOT_RADIUS && clearance <= FOOT_RADIUS + .5 && groundAt(x, bankY)) {
+          bank = [x, bankY];
+          break;
+        }
+      }
+      const westApproach = bank !== null && segmentClear([bank[0] - 14, bankY], bank);
+      let slide = bank, keptFeetDry = bank !== null;
+      if (bank) for (let step = 0; step < 30; step++) {
+        slide = slideStep(...slide, .65, -.60);
+        keptFeetDry &&= groundAt(...slide);
+      }
+      const shoreSlide = keptFeetDry && bank[1] - slide[1] > 10;
+      const waterStopsMovement = !groundAt(riverCenter, bankY) &&
+        bank !== null && !segmentClear(bank, [riverCenter, bankY]);
+      return {walkableFootpath, bridgeContinuous, westApproach, shoreSlide, waterStopsMovement};
+    });
+    assert.deepEqual(route, {
+      walkableFootpath: true, bridgeContinuous: true, westApproach: true,
+      shoreSlide: true, waterStopsMovement: true,
+    }, "house–shed–bank–bridge respects loaded world geometry");
+    const roadVisualRules = await page.evaluate(() => {
+      const junctionX = core.D.roads[2].c[3][0] * MW;
+      ctx.save();
+      try {
+        ctx.setTransform(1,0,0,1,0,0);
+        return {
+          asphaltKeepsJunction: !ctx.isPointInPath(villageRoadClip, junctionX, mainRoadY),
+          bothApproachesPainted: [-1,1].every(side =>
+            ctx.isPointInPath(villageRoadClip, junctionX, mainRoadY+side*(mainRoadHalfWidth+2))),
+          laneNarrower: roadArtWidths[2]*MW < roadArtWidths[0]*MH,
+          extraTrailRemoved: typeof paintConnectedFootpath === "undefined",
+          papayaTallerThanA01: codexCandidateImages.get("papaya-west").geometry.visibleHeight >= BODY,
+        };
+      } finally { ctx.restore(); }
+    });
+    assert.deepEqual(roadVisualRules, {
+      asphaltKeepsJunction:true, bothApproachesPainted:true, laneNarrower:true,
+      extraTrailRemoved:true, papayaTallerThanA01:true,
+    }, "road hierarchy, front yard and papaya scale visual preflight");
     return page;
   }
 
+  await openDeviceBrowser();
   const desktop = await newPage({ viewport: { width: parameters.uiUx.desktopViewport[0], height: parameters.uiUx.desktopViewport[1] } });
+  phase = "desktop soil and geometry verification";
+  const soilCheck = await desktop.evaluate(() => {
+    const rows = [undefined, { stage: -1 }, { stage: -1, wet: true }];
+    const textures = [sharedSoilAssets.dry, sharedSoilAssets.tilled, sharedSoilAssets.wet]
+      .map(file => proceduralImages.get(file));
+    const keys = Object.keys(s.plots);
+    let tiles = 0, draws = 0, mismatches = 0, expected;
+    const drawImage = ctx.drawImage;
+    ctx.drawImage = (image, x, y, w, h) => {
+      draws++;
+      if (!expected || image !== expected || x !== tx*TILE || y !== ty*TILE || w !== TILE || h !== TILE) mismatches++;
+    };
+    let tx, ty;
+    try {
+      for (const [a,b,w,h] of core.D.farms) for (let y=b;y<b+h;y++) for (let x=a;x<a+w;x++) {
+        tx=x; ty=y; tiles++;
+        rows.forEach((plot,i) => { expected=textures[i]; paintPlot(x,y,plot); });
+      }
+    } finally { ctx.drawImage = drawImage; }
+    return { tiles, draws, mismatches, textures: new Set(textures).size, savedPlotsUntouched: keys.join() === Object.keys(s.plots).join() };
+  });
+  assert.deepEqual(soilCheck, { tiles: 48, draws: 144, mismatches: 0, textures: 3, savedPlotsUntouched: true }, "all plots use the same full-size soil art per state");
+  report.soil = soilCheck;
   assert.deepEqual(
     await desktop.evaluate(() => core.audit()),
-    { footprints: 19, clear: 19, overlaps: 0, plots: 48, reachablePlots: 48, targets: 13, reachable: 814 },
+    { footprints: 36, clear: 36, overlaps: 0, plots: 48, reachablePlots: 48, targets: 13, reachable: 797 },
   );
   assert.equal(await desktop.evaluate(() => core.audit().plots), parameters.gameLogic.plots);
   assert.equal(await desktop.evaluate(() => core.audit().reachablePlots), parameters.gameLogic.reachablePlots);
@@ -156,7 +310,7 @@ try {
     coreChecks: await desktop.evaluate(() => core.selfTest()),
     plots: 48,
     reachablePlots: 48,
-    reachableTiles: 814,
+    reachableTiles: 797,
     newNpcs: 0,
   };
 
@@ -171,30 +325,87 @@ try {
     await page.mouse.click(point.x, point.y);
   };
   const waitForCrop = async (page, stage, day, harvest) => {
-    await page.waitForFunction(({ stage, day, harvest }) =>
-      s.day === day &&
-      s.plots["9,8"]?.stage === stage &&
-      (harvest === undefined || s.harvest === harvest),
-    { stage, day, harvest }, { timeout: 20_000 });
+    try {
+      await page.waitForFunction(({ stage, day, harvest }) =>
+        s.day === day &&
+        s.plots["9,8"]?.stage === stage &&
+        (harvest === undefined || s.harvest === harvest),
+      { stage, day, harvest }, { timeout: 20_000 });
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        day: s.day, x: s.x, y: s.y, dir: s.dir,
+        plot: s.plots["9,8"], interaction: document.querySelector("#interaction")?.textContent,
+        queueLength: queue.length, pending,
+      }));
+      throw new Error(`${error.message}; crop wait state=${JSON.stringify(state)}`);
+    }
+  };
+  const restAtHome = async (page) => {
+    const goals = await page.evaluate(() => Object.values(core.dirs)
+      .map(([dx, dy]) => [3 - dx, 4 - dy])
+      .filter(([x, y]) => !core.blocked(x, y)));
+    const path = await page.evaluate(goals => core.route(s, goals), goals);
+    assert.ok(path, "home approach must be reachable from the current player position");
+    const movementKey = { front: "s", back: "w", left: "a", right: "d" };
+    for (const direction of path) {
+      const start = await page.evaluate(() => ({ x: s.x, y: s.y }));
+      await page.keyboard.down(movementKey[direction]);
+      try {
+        await page.waitForFunction(({ x, y }) => s.x !== x || s.y !== y, start, { timeout: 8_000 });
+      } finally {
+        await page.keyboard.up(movementKey[direction]);
+      }
+    }
+    const face = await page.evaluate(() => {
+      const [direction] = Object.entries(core.dirs).find(([, [dx, dy]]) => s.x + dx === 3 && s.y + dy === 4) || [];
+      return direction;
+    });
+    assert.ok(face, "player must reach a tile adjacent to the home entrance");
+    await page.keyboard.down(movementKey[face]);
+    try {
+      await page.waitForFunction(direction => s.dir === direction, face, { timeout: 2_000 });
+    } finally {
+      await page.keyboard.up(movementKey[face]);
+    }
+    await page.keyboard.press("e");
   };
 
+  phase = "desktop farming interaction: hoe and plant";
   await clickTile(desktop, 9, 8); // hoe adjacent plot
   await desktop.waitForFunction(() => s.plots["9,8"]?.stage === -1);
   await clickTile(desktop, 9, 8); // plant
   await desktop.waitForFunction(() => s.plots["9,8"]?.stage === 0 && s.seeds === 11);
   await desktop.locator('[data-tool="water"]').click();
+  assert.equal(await desktop.evaluate(()=>document.activeElement===world),true,"tool selection returns keyboard focus to the playfield");
+  const keyStep=await desktop.evaluate(()=>Object.entries(core.dirs).find(([,d])=>!core.blocked(s.x+d[0],s.y+d[1]))[0]);
+  const keyStart=await desktop.evaluate(()=>({x:s.x,y:s.y}));
+  // Continuous movement is applied on animation frames while the key is held.
+  const movementKey={front:"s",back:"w",left:"a",right:"d"}[keyStep];
+  await desktop.keyboard.down(movementKey);
+  try {
+    await desktop.waitForFunction(({x,y})=>s.x!==x||s.y!==y,keyStart,{timeout:5000});
+  } finally {
+    await desktop.keyboard.up(movementKey);
+  }
+  await desktop.locator("#game-menu-button").click();
+  assert.equal(await desktop.locator("#game-menu").evaluate(d=>d.open),true);
+  await desktop.locator("#resume-game").click();
+  assert.equal(await desktop.evaluate(()=>document.activeElement===world),true);
   for (const [day, stage] of [[2, 1], [3, 2], [4, 3]]) {
+    phase = `desktop crop growth to stage ${stage}, day ${day}`;
     await clickTile(desktop, 9, 8); // water current growth stage
     await desktop.waitForFunction(() => s.plots["9,8"]?.wet === true);
-    await clickTile(desktop, ...parameters.gameLogic.restTargetTile); // rest at the existing home entrance
+    await restAtHome(desktop); // navigate to the home approach and use the action control
     await waitForCrop(desktop, stage, day);
   }
   assert.match(await desktop.locator("#interaction").innerText(), /beristirahat di rumah/i);
+  phase = "desktop harvest verification";
   await desktop.screenshot({ path: resolve(evidenceDir, "desktop-ripe-crop.png"), fullPage: true });
   await clickTile(desktop, 9, 8); // harvest
   await desktop.waitForFunction(() => s.harvest === 1 && s.plots["9,8"]?.stage === 1);
+  assert.deepEqual(await desktop.evaluate(()=>s.canonicalPlots.map(p=>[p.x,p.y,p.stage,p.harvests])),[[10,8,1,1]]);
   report.desktop = { status: "PASS", loop: "hoe → plant → water → rest ×3 → ripe → harvest", harvest: 1 };
-  await desktop.close();
+  await openDeviceBrowser();
 
   const mobile = await newPage({
     viewport: { width: parameters.uiUx.mobileViewport[0], height: parameters.uiUx.mobileViewport[1] },
@@ -202,22 +413,41 @@ try {
     isMobile: true,
   });
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  assert.equal(await mobile.locator("#stick").isVisible(), true);
-  assert.equal(await mobile.locator("#action-button").isVisible(), true);
+  assert.equal(await mobile.locator("#stick").count(),0);
+  assert.equal(await mobile.locator("#wasd-pad button").count(),4);
+  assert.equal(await mobile.locator("#action-button").isVisible(),true);
+  const right = mobile.getByRole("button",{name:"D: kanan",exact:true});
   const start = await mobile.evaluate(() => ({ x: s.x, y: s.y }));
-  const stick = await mobile.locator("#stick").boundingBox();
-  assert.ok(stick);
-  const cx = stick.x + stick.width / 2;
-  const cy = stick.y + stick.height / 2;
-  await mobile.mouse.move(cx, cy);
-  await mobile.mouse.down();
-  await mobile.mouse.move(cx + stick.width * 0.42, cy, { steps: 5 });
-  await mobile.waitForTimeout(350);
-  await mobile.mouse.up();
-  await mobile.waitForFunction(({ x, y }) => s.x !== x || s.y !== y, start, { timeout: 5_000 });
+  const button = await right.boundingBox();
+  assert.ok(button && button.width>=44 && button.height>=44,"D has a 44px touch target");
+  const touch=await mobile.context().newCDPSession(mobile);
+  await touch.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:button.x+button.width/2,y:button.y+button.height/2,id:1}]});
+  try {
+    await mobile.waitForFunction(({x,y})=>s.x>x&&s.y===y,start,{timeout:5000});
+    assert.equal(await right.getAttribute("aria-pressed"),"true");
+  } finally {
+    await touch.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+    await touch.detach();
+  }
+  assert.equal(await right.getAttribute("aria-pressed"),"false");
+  await mobile.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const settled = await mobile.evaluate(()=>[...center()]);
+  await mobile.evaluate(()=>new Promise(resolve=>setTimeout(resolve,120)));
+  assert.deepEqual(await mobile.evaluate(()=>[...center()]),settled,"WASD button release stops movement");
   await mobile.screenshot({ path: resolve(evidenceDir, "mobile-390x844.png"), fullPage: true });
-  report.mobile = { status: "PASS", viewport: "390x844", joystick: "movement event observed", overflow: false };
+  report.mobile = { status: "PASS", viewport: "390x844", controls: "WASD touch press, move and release", overflow: false };
+  await mobile.locator("#game-menu-button").tap();
+  assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),true);
+  await mobile.locator("#resume-game").tap();
+  assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),false);
   report.npcActors = await mobile.locator("[data-npc], .npc-actor, .npc-sprite").count();
+  await openDeviceBrowser();
+  const landscape=await newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+  phase = "landscape controls verification";
+  assert.equal(await landscape.evaluate(()=>{const w=document.getElementById("world").getBoundingClientRect(),c=document.getElementById("mobile-controls").getBoundingClientRect();return document.documentElement.scrollWidth<=innerWidth&&w.height>=120&&c.top>=w.bottom-1&&c.bottom<=innerHeight+1}),true,"landscape keeps controls outside the playfield");
+  assert.equal(await landscape.locator("#wasd-pad button:visible").count(),4);
+  await landscape.screenshot({path:resolve(evidenceDir,"mobile-844x390.png"),fullPage:true});
+  report.landscape={status:"PASS",viewport:"844x390"};
   assert.equal(report.npcActors, 0);
   assert.deepEqual(errors, []);
   assert.deepEqual(offOrigin, []);
@@ -226,6 +456,7 @@ try {
   report.status = "PASS";
 } catch (error) {
   report.error = String(error?.message || error);
+  report.phase = phase;
   console.error("PSL02_EVALUATION=FAIL | " + report.error);
   process.exitCode = 1;
 } finally {

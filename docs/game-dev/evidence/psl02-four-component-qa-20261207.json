@@ -1,0 +1,184 @@
+{
+  "scope": "Exact PR #29 candidate assets and core source; isolated JavaScript verification. Not native Node/TypeScript or browser visual approval.",
+  "source": "9f2d337638e9596cdc9e22167b6a3f4a9cdf7a69",
+  "assetVerification": {
+    "method": "Read candidate PNG bytes via GitHub; SHA-256 implementation self-tested against abc vector, DEFLATE decompression and all PNG scanline filters; verify declared alpha threshold bounds.",
+    "results": [
+      {
+        "id": "FRM-09",
+        "owner": "nursery",
+        "bytes": 1374738,
+        "canvas": [
+          1254,
+          1254
+        ],
+        "alphaThreshold": 32,
+        "bounds": [
+          177,
+          212,
+          1082,
+          1072
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "sha256": "MATCH",
+        "decode": "PASS",
+        "dimensions": "MATCH",
+        "boundsMatch": true
+      },
+      {
+        "id": "LST-13",
+        "owner": "compost",
+        "bytes": 1815389,
+        "canvas": [
+          1536,
+          1024
+        ],
+        "alphaThreshold": 32,
+        "bounds": [
+          423,
+          50,
+          1113,
+          963
+        ],
+        "alpha": [
+          0,
+          254
+        ],
+        "sha256": "MATCH",
+        "decode": "PASS",
+        "dimensions": "MATCH",
+        "boundsMatch": true
+      },
+      {
+        "id": "VEG-01-v2",
+        "owner": "banana",
+        "bytes": 1304881,
+        "canvas": [
+          1199,
+          1312
+        ],
+        "alphaThreshold": 32,
+        "bounds": [
+          9,
+          8,
+          1171,
+          1300
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "sha256": "MATCH",
+        "decode": "PASS",
+        "dimensions": "MATCH",
+        "boundsMatch": true
+      },
+      {
+        "id": "LST-06",
+        "owner": "feeder",
+        "bytes": 1223410,
+        "canvas": [
+          1774,
+          887
+        ],
+        "alphaThreshold": 32,
+        "bounds": [
+          144,
+          78,
+          1680,
+          828
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "sha256": "MATCH",
+        "decode": "PASS",
+        "dimensions": "MATCH",
+        "boundsMatch": true
+      },
+      {
+        "id": "PSL02-WO-398",
+        "owner": "benchN",
+        "bytes": 1430570,
+        "canvas": [
+          1889,
+          833
+        ],
+        "alphaThreshold": 8,
+        "bounds": [
+          65,
+          74,
+          1817,
+          796
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "sha256": "MATCH",
+        "decode": "PASS",
+        "dimensions": "MATCH",
+        "boundsMatch": true
+      },
+      {
+        "id": "PSL02-WO-399",
+        "owner": "benchS",
+        "bytes": 1073140,
+        "canvas": [
+          1888,
+          833
+        ],
+        "alphaThreshold": 8,
+        "bounds": [
+          235,
+          80,
+          1641,
+          769
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "sha256": "MATCH",
+        "decode": "PASS",
+        "dimensions": "MATCH",
+        "boundsMatch": true
+      }
+    ]
+  },
+  "navigation": {
+    "grid": [
+      48,
+      24
+    ],
+    "allTiles": 1152,
+    "reachable": 814,
+    "blocked": 338,
+    "routeSteps": 25538,
+    "directionalEdges": 3256,
+    "plotActions": 48,
+    "targets": 13,
+    "assertions": 63960,
+    "coreChecks": 78,
+    "status": "PASS"
+  },
+  "changes": [
+    "Restore playfield keyboard focus after selecting hotbar tool or tapping canvas.",
+    "Bound candidate full-resolution loading to two concurrent images.",
+    "Explicit alpha thresholds.",
+    "Native zlib RGBA/alpha test and exhaustive terrain regression.",
+    "Browser smoke now includes keyboard after hotbar, dialog resume, actual CDP touch, landscape layout."
+  ],
+  "remaining": {
+    "nativeNodeSuite": "NOT_RUN",
+    "typecheck": "NOT_RUN",
+    "fullBrowser": "NOT_RUN",
+    "ownerVisualApproval": "PENDING",
+    "catalogRegeneration": "PENDING",
+    "deployment": "NONE"
+  }
+}

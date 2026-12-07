@@ -1,5 +1,7 @@
 import "./game-world-projection.mjs";
 import "./game-farm-projection.mjs";
+import "./game-hd-farm-shared.mjs";
+import "./game-hd-farm-assets.mjs";
 import assert from "node:assert/strict";
 import { build } from "esbuild";
 

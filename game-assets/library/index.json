@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "game-assets/catalog/asset-database.json",
-  "totalMedia": 3721,
-  "uniqueContents": 2224,
-  "totalBytes": 475215987,
+  "totalMedia": 4017,
+  "uniqueContents": 2520,
+  "totalBytes": 948548136,
   "categories": [
     {
       "id": "characters",
@@ -233,8 +233,8 @@
       "id": "world",
       "label": "Peta, tile dan wilayah",
       "description": "Peta Pasirluyu, Kota Bandung, kelurahan, lingkungan",
-      "mediaCount": 949,
-      "bytes": 21264266,
+      "mediaCount": 1244,
+      "bytes": 492006607,
       "sections": [
         {
           "id": "aset/peta",
@@ -281,6 +281,14 @@
           "count": 2
         },
         {
+          "id": "candidates/environments/psl02/production-masters/derived",
+          "count": 43
+        },
+        {
+          "id": "candidates/environments/psl02/production-masters/masters",
+          "count": 251
+        },
+        {
           "id": "explore-bandung/kelurahan",
           "count": 151
         },
@@ -291,6 +299,10 @@
         {
           "id": "explore-bandung/runtime-asli",
           "count": 2
+        },
+        {
+          "id": "masters/psl02/candidates/world",
+          "count": 1
         },
         {
           "id": "masters/tiles/farm-kit/kebun",
@@ -451,8 +463,8 @@
       "id": "props",
       "label": "Properti lingkungan",
       "description": "Perabot, objek kecil dan dekorasi",
-      "mediaCount": 70,
-      "bytes": 6430154,
+      "mediaCount": 71,
+      "bytes": 9019962,
       "sections": [
         {
           "id": "aset/properti",
@@ -472,7 +484,7 @@
         },
         {
           "id": "masters/psl02/candidates/props",
-          "count": 5
+          "count": 6
         },
         {
           "id": "quests",

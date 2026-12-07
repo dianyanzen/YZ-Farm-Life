@@ -1,0 +1,375 @@
+{
+  "source": "27ed695469ac07f18594e43595015efe83816605",
+  "scope": "isolated candidate JS execution; not browser or native PNG decode",
+  "previous": {
+    "assets": 14,
+    "trees": 5,
+    "reachable": 814
+  },
+  "current": {
+    "assets": 47,
+    "trees": 12,
+    "addedSolid": 17,
+    "addedSoft": 16,
+    "audit": {
+      "footprints": 36,
+      "clear": 36,
+      "overlaps": 0,
+      "plots": 48,
+      "reachablePlots": 48,
+      "targets": 13,
+      "reachable": 797
+    },
+    "coreChecks": 78,
+    "reachable": 797,
+    "blocked": 355,
+    "routeSteps": 25171,
+    "directionalEdges": 3188,
+    "footpath": {
+      "tiles": 30,
+      "conflicts": [],
+      "throughFrontages": true,
+      "joinsRoad": true,
+      "startsAtHome": true
+    }
+  },
+  "placements": [
+    {
+      "id": "VEG-10",
+      "owner": "shade-west",
+      "kind": "tree",
+      "x": 3,
+      "y": 7,
+      "maxW": 58,
+      "maxH": 61,
+      "blob": "01dcd09218903d2175b35fc7d88ff8a12189ac21"
+    },
+    {
+      "id": "VEG-04",
+      "owner": "guava-west",
+      "kind": "tree",
+      "x": 7,
+      "y": 2,
+      "maxW": 45,
+      "maxH": 49,
+      "blob": "fa715b77ef481fac8330baec10ae76485556e9a0"
+    },
+    {
+      "id": "VEG-05",
+      "owner": "coconut-west",
+      "kind": "tree",
+      "x": 2,
+      "y": 18,
+      "maxW": 42,
+      "maxH": 64,
+      "blob": "62185ac8992a9eaa6265bd9c8da9782409fb13b1"
+    },
+    {
+      "id": "VEG-06",
+      "owner": "papaya-west",
+      "kind": "tree",
+      "x": 10,
+      "y": 17,
+      "maxW": 33,
+      "maxH": 49,
+      "blob": "84cd918e193662c8d154ad59a5265a8dd28fdd40"
+    },
+    {
+      "id": "VEG-07",
+      "owner": "rambutan-north",
+      "kind": "tree",
+      "x": 28,
+      "y": 2,
+      "maxW": 48,
+      "maxH": 52,
+      "blob": "2fd4db69e656a1d61df876fa6e540feecf58a319"
+    },
+    {
+      "id": "VEG-08",
+      "owner": "jackfruit-east",
+      "kind": "tree",
+      "x": 45,
+      "y": 2,
+      "maxW": 48,
+      "maxH": 53,
+      "blob": "d13ba8106ff06a78e800fbe1652e1bf718cefc7d"
+    },
+    {
+      "id": "VEG-03-v2",
+      "owner": "mango-south",
+      "kind": "tree",
+      "x": 31,
+      "y": 16,
+      "maxW": 54,
+      "maxH": 58,
+      "blob": "2b0a30bd4674ed9e07adcff34ab22c5000f4d3ba"
+    },
+    {
+      "id": "HOM-10",
+      "owner": "porch-bench",
+      "kind": "prop",
+      "x": 1,
+      "y": 5,
+      "maxW": 18,
+      "maxH": 14,
+      "blob": "62622c51f8466730c9ac0ae697f4e07b3880b400"
+    },
+    {
+      "id": "HOM-14",
+      "owner": "laundry-rack",
+      "kind": "prop",
+      "x": 6,
+      "y": 3,
+      "maxW": 19,
+      "maxH": 25,
+      "blob": "60dfad9d98b5716907e6aaaa887523d5b0bf1ff6"
+    },
+    {
+      "id": "SHD-08",
+      "owner": "fertilizer-sack",
+      "kind": "prop",
+      "x": 13,
+      "y": 2,
+      "maxW": 12,
+      "maxH": 14,
+      "blob": "c3a571b297445daa223553fb1e908cc91a9431fb"
+    },
+    {
+      "id": "SHD-09",
+      "owner": "seed-sack",
+      "kind": "prop",
+      "x": 14,
+      "y": 2,
+      "maxW": 11,
+      "maxH": 13,
+      "blob": "be5057e03146160cb0d202cf0c73f74f80c065b5"
+    },
+    {
+      "id": "SHD-10",
+      "owner": "shed-crate",
+      "kind": "prop",
+      "x": 11,
+      "y": 6,
+      "maxW": 16,
+      "maxH": 13,
+      "blob": "c9705cf408287e77bdb1991214ca004df8e305e9"
+    },
+    {
+      "id": "FRM-17",
+      "owner": "scarecrow",
+      "kind": "prop",
+      "x": 1,
+      "y": 11,
+      "maxW": 16,
+      "maxH": 28,
+      "blob": "8c9557bf5a9fa3375bbb683db2be51e47198afc9"
+    },
+    {
+      "id": "FRM-18",
+      "owner": "wheelbarrow",
+      "kind": "prop",
+      "x": 10,
+      "y": 8,
+      "maxW": 19,
+      "maxH": 15,
+      "blob": "6b2e53acf401c715f398b8b5206dcf10ef98427d"
+    },
+    {
+      "id": "WRG-20",
+      "owner": "warung-bin",
+      "kind": "prop",
+      "x": 36,
+      "y": 6,
+      "maxW": 13,
+      "maxH": 16,
+      "blob": "e83ce3e871f5a9f657e17b451fc88108504c11b6"
+    },
+    {
+      "id": "LST-07",
+      "owner": "chicken-waterer",
+      "kind": "prop",
+      "x": 39,
+      "y": 16,
+      "maxW": 13,
+      "maxH": 15,
+      "blob": "85b150e75a5dadf30256774d0f41f25b6e267e66"
+    },
+    {
+      "id": "LST-11",
+      "owner": "straw-bundle",
+      "kind": "prop",
+      "x": 35,
+      "y": 15,
+      "maxW": 18,
+      "maxH": 13,
+      "blob": "9267edf73a6ff3089377567447f6d76eb6cac0ed"
+    },
+    {
+      "id": "VEG-18",
+      "owner": "jasmine-yard",
+      "kind": "soft",
+      "x": 1,
+      "y": 4,
+      "maxW": 14,
+      "maxH": 13,
+      "blob": "53adbada5e7e31cb6e574db789fe0bdc5a31da4a"
+    },
+    {
+      "id": "VEG-19",
+      "owner": "hibiscus-yard",
+      "kind": "soft",
+      "x": 5,
+      "y": 4,
+      "maxW": 14,
+      "maxH": 15,
+      "blob": "ebd078f76fea21651c6935253aa00089324308ce"
+    },
+    {
+      "id": "VEG-20",
+      "owner": "bougainvillea-yard",
+      "kind": "soft",
+      "x": 6,
+      "y": 1,
+      "maxW": 18,
+      "maxH": 16,
+      "blob": "c28c9c20bfb3e5e22259e903d6b9b9433c0f54d8"
+    },
+    {
+      "id": "VEG-11",
+      "owner": "low-shrub-west",
+      "kind": "soft",
+      "x": 1,
+      "y": 7,
+      "maxW": 16,
+      "maxH": 9,
+      "blob": "3345b9f46e993122766792cbd4b166cf527261f6"
+    },
+    {
+      "id": "VEG-13",
+      "owner": "flower-shrub-warung",
+      "kind": "soft",
+      "x": 30,
+      "y": 6,
+      "maxW": 16,
+      "maxH": 14,
+      "blob": "c03a73a73132a472ceed701257945d54d204801e"
+    },
+    {
+      "id": "VEG-14",
+      "owner": "fern-river",
+      "kind": "soft",
+      "x": 27,
+      "y": 8,
+      "maxW": 15,
+      "maxH": 11,
+      "blob": "2bdf587e23aab895285563f66277d70a5d756678"
+    },
+    {
+      "id": "VEG-15",
+      "owner": "taro-river",
+      "kind": "soft",
+      "x": 27,
+      "y": 12,
+      "maxW": 14,
+      "maxH": 13,
+      "blob": "7b3c08416ae2c9597cb08773ba74035a74c88863"
+    },
+    {
+      "id": "VEG-17",
+      "owner": "reed-river",
+      "kind": "soft",
+      "x": 27,
+      "y": 16,
+      "maxW": 18,
+      "maxH": 16,
+      "blob": "7f04846200b600107d55a16fa4ec523d3fa3d959"
+    },
+    {
+      "id": "VEG-16",
+      "owner": "grass-farm-edge",
+      "kind": "soft",
+      "x": 1,
+      "y": 15,
+      "maxW": 12,
+      "maxH": 8,
+      "blob": "95b76a7c619f7bcc34a3c1a7bb8b789cd5c400b5"
+    },
+    {
+      "id": "VEG-21",
+      "owner": "wildflower-north",
+      "kind": "soft",
+      "x": 29,
+      "y": 4,
+      "maxW": 13,
+      "maxH": 10,
+      "blob": "caf2278c1eea21f3ddf3d52582b0aae4584789ee"
+    },
+    {
+      "id": "VEG-22",
+      "owner": "moss-river",
+      "kind": "soft",
+      "x": 27,
+      "y": 10,
+      "maxW": 12,
+      "maxH": 5,
+      "blob": "99ba692c36cc87861d1c6da6bf663f195add36c8"
+    },
+    {
+      "id": "VEG-23",
+      "owner": "fallen-leaf-yard",
+      "kind": "soft",
+      "x": 5,
+      "y": 6,
+      "maxW": 7,
+      "maxH": 4,
+      "blob": "8c16b196eeeaf4338799fe4631046c29d2d67b9e"
+    },
+    {
+      "id": "DEC-15",
+      "owner": "banana-leaf-east",
+      "kind": "soft",
+      "x": 43,
+      "y": 6,
+      "maxW": 12,
+      "maxH": 6,
+      "blob": "ab88afd24cfd5e1393d8656c594751805fc816d6"
+    },
+    {
+      "id": "WAT-06",
+      "owner": "river-pebble",
+      "kind": "soft",
+      "x": 18,
+      "y": 14,
+      "maxW": 10,
+      "maxH": 6,
+      "blob": "ca0dd4990f0fe60069328b634be4f526f50630e5"
+    },
+    {
+      "id": "DEC-01",
+      "owner": "small-stone-west",
+      "kind": "soft",
+      "x": 10,
+      "y": 10,
+      "maxW": 9,
+      "maxH": 5,
+      "blob": "92482eb5bcf451bb64988d01b70292a40f2c0c0b"
+    },
+    {
+      "id": "FRM-20",
+      "owner": "farm-weed",
+      "kind": "soft",
+      "x": 1,
+      "y": 16,
+      "maxW": 12,
+      "maxH": 9,
+      "blob": "a3e79a4fe0616b19f81a89de9c590606a503537b"
+    }
+  ],
+  "pending": [
+    "native PNG decode and exact-byte checks",
+    "browser desktop and mobile",
+    "visual scale, canopy and furniture occlusion",
+    "catalog regeneration and rights review",
+    "Tester deployment"
+  ]
+}
