@@ -16,6 +16,8 @@ import type { Direction } from "./model";
 import { activityAssets } from "./character-activities";
 import { farmEffectAssets, farmEffectKey } from "./farm-effect-art";
 import { RESIDENT_HOMES, isResidentHome, WORLD, facing, isOutdoorLocation, npcHere, activeQuestProps, weatherForDay, type GameLocation, type GameState } from "./model";
+import { screenFraction, pickWorldTile } from "./world-projection.mjs";
+import { farmRenderCells } from "./farm-projection.mjs";
 import type { FieldFrame, WorldPick } from "./field-engine";
 import { waterRipples } from "./pasirluyu-areas";
 import {fishingGeometry,fishingPopupPosition,fishingPopupLabel} from "./fishing-visuals";
@@ -208,17 +210,11 @@ class YZWorldScene extends Phaser.Scene {
   }
 
   pickTile(clientX: number, clientY: number) {
-    const bounds = this.game.canvas.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return null;
-    const u = (clientX - bounds.left) / bounds.width;
-    const v = (clientY - bounds.top) / bounds.height;
-    if (u < 0 || u >= 1 || v < 0 || v >= 1) return null;
-
-    const camera = this.cameras.main;
-    const point = camera.getWorldPoint(u * camera.width, v * camera.height);
-    const x = Math.floor(point.x / TILE);
-    const y = Math.floor(point.y / TILE);
-    return x >= 0 && x < WORLD.width && y >= 0 && y < WORLD.height ? { x, y, world: { x: point.x, y: point.y } } : null;
+    const fraction=screenFraction(this.game.canvas.getBoundingClientRect(),{x:clientX,y:clientY});
+    if(!fraction)return null;
+    const camera=this.cameras.main;
+    const point=camera.getWorldPoint(fraction.x*camera.width,fraction.y*camera.height);
+    return pickWorldTile(WORLD,point);
   }
 
   private changeLocation(location: GameLocation, minutes: number) {
@@ -293,17 +289,14 @@ class YZWorldScene extends Phaser.Scene {
     if (signature === this.lastFarmSignature) return;
     this.lastFarmSignature = signature;
     this.farm.clear();
-    const lookup = new Map(frame.plots.map(plot => [plot.x + "," + plot.y, plot]));
     const fill = (x: number, y: number, w: number, h: number, color: number) => {
       this.farm.fillStyle(color, 1);
       this.farm.fillRect(x, y, w, h);
     };
-    let i = 0;
-    for (let y = 8; y <= 13; y++) for (let x = 3; x <= 10; x++) {
+    for (const {index:i,x,y,canonicalX,canonicalY,plot} of farmRenderCells(frame.plots)) {
       const px = x*TILE, py = y*TILE;
-      const plot = lookup.get(x + "," + y);
       if (plot) {
-        const keys=plotArtKeys(x,y,plot.watered,plot.stage);
+        const keys=plotArtKeys(canonicalX,canonicalY,plot.watered,plot.stage);
         const soilKey="yz-map-"+keys.soil;
         if(this.textures.exists(soilKey)){
           if (!this.soil[i]) this.soil[i]=this.add.sprite(px,py,soilKey)
@@ -345,7 +338,6 @@ class YZWorldScene extends Phaser.Scene {
       if (!plot || plot.stage < 0) {
         if (this.crops[i]) this.crops[i].setVisible(false);
       }
-      i++;
     }
   }
 
