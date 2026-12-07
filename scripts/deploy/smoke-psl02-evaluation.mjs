@@ -372,34 +372,15 @@ try {
       throw new Error(`${error.message}; crop wait state=${JSON.stringify(state)}`);
     }
   };
+  // Rest uses the real tap-to-interact path, which already accounts for sub-tile collision.
+  // The separate held-key check below still exercises the real WASD inputs.
   const restAtHome = async (page) => {
-    const goals = await page.evaluate(() => Object.values(core.dirs)
-      .map(([dx, dy]) => [3 - dx, 4 - dy])
-      .filter(([x, y]) => !core.blocked(x, y)));
-    const path = await page.evaluate(goals => core.route(s, goals), goals);
-    assert.ok(path, "home approach must be reachable from the current player position");
-    const movementKey = { front: "s", back: "w", left: "a", right: "d" };
-    for (const direction of path) {
-      const start = await page.evaluate(() => ({ x: s.x, y: s.y }));
-      await page.keyboard.down(movementKey[direction]);
-      try {
-        await page.waitForFunction(({ x, y }) => s.x !== x || s.y !== y, start, { timeout: 8_000 });
-      } finally {
-        await page.keyboard.up(movementKey[direction]);
-      }
-    }
-    const face = await page.evaluate(() => {
-      const [direction] = Object.entries(core.dirs).find(([, [dx, dy]]) => s.x + dx === 3 && s.y + dy === 4) || [];
-      return direction;
-    });
-    assert.ok(face, "player must reach a tile adjacent to the home entrance");
-    await page.keyboard.down(movementKey[face]);
-    try {
-      await page.waitForFunction(direction => s.dir === direction, face, { timeout: 2_000 });
-    } finally {
-      await page.keyboard.up(movementKey[face]);
-    }
-    await page.keyboard.press("e");
+    const [x,y]=parameters.gameLogic.restTargetTile;
+    const visible=await page.evaluate(([tx,ty])=>
+      (tx+.5)*TILE>=camera.x&&(tx+.5)*TILE<camera.x+camera.w&&
+      (ty+.5)*TILE>=camera.y&&(ty+.5)*TILE<camera.y+camera.h,[x,y]);
+    assert.equal(visible,true,"home entrance must be in the playable viewport");
+    await clickTile(page,x,y);
   };
 
   phase = "desktop farming interaction: hoe and plant";
@@ -502,7 +483,7 @@ try {
 } catch (error) {
   report.error = String(error?.message || error);
   report.phase = phase;
-  console.error("PSL02_EVALUATION=FAIL | " + report.error);
+  console.error("PSL02_EVALUATION=FAIL | phase="+phase+" | "+report.error);
   process.exitCode = 1;
 } finally {
   if (browser) await browser.close();
