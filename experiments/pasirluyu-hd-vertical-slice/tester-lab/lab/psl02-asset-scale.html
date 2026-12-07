@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Lab Skala Aset PSL-02</title>
+<style>
+:root{color-scheme:dark;background:#17291f;color:#f4ead7;font:16px system-ui}*{box-sizing:border-box}
+body{margin:0}main{max-width:1050px;margin:auto;padding:16px}h1{margin:0 0 6px;font:700 32px Georgia,serif}p{margin:8px 0;color:#dfd4be}
+a{color:#f1d296}.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tools label{display:grid;gap:4px}
+button,select,input{min-height:44px;background:#2c4032;color:#f4ead7;border:1px solid #83917c;border-radius:8px;padding:7px 10px;font:inherit}
+button:disabled{opacity:.48}.asset-select{min-width:185px;flex:1} select{width:100%;max-width:100%}
+figure{background:#2c4a34;border:1px solid #789062;border-radius:14px;overflow:hidden;margin:10px 0}
+canvas{width:100%;height:auto;display:block}figcaption{padding:9px 13px;background:#273b2e}
+.legend{display:flex;justify-content:space-around;gap:8px;font-size:14px} .status{min-height:24px}
+@media(max-width:560px){main{padding:10px}h1{font-size:26px}.tools label{flex:1}.asset-select{flex-basis:100%}}
+</style>
+<main><a href="/lab/psl02/">Kembali ke permainan Tester</a>
+<h1>Lab Skala Aset PSL-02</h1>
+<p>Peta kosong untuk membandingkan aset dengan A01. A01 = 58 world-px. Satu petak grid = 40 world-px. Ini tempat kalibrasi, bukan penempatan final.</p>
+<section class="tools" aria-label="Pilih aset dan skala">
+<label>Kelompok<select id="group"><option value="">Semua</option></select></label>
+<label>Cari<input id="query" type="search" autocomplete="off" placeholder="ID atau nama"></label>
+<label class="asset-select">Aset<select id="asset"></select></label>
+</section>
+<section class="tools" aria-label="Sesuaikan perbandingan">
+<button id="prev" type="button" aria-label="Aset sebelumnya">←</button><button id="next" type="button" aria-label="Aset berikutnya">→</button>
+<label>Lebar maks.<input id="width" type="number" min="1" max="500" step="1"></label>
+<label>Tinggi maks.<input id="height" type="number" min="1" max="400" step="1"></label>
+<button id="reset" type="button">Kembali ke acuan</button>
+</section>
+<figure><canvas id="stage" width="960" height="520" role="img" aria-label="Aset di kiri, karakter A01 di kanan, satu skala"></canvas>
+<figcaption><div class="legend"><span>Aset yang dipilih</span><span>A01 · 58 world-px</span></div><p id="metrics"></p></figcaption></figure>
+<p id="status" class="status" role="status">Memuat daftar aset…</p>
+<p>Ukuran adalah siluet yang tampak, bukan ukuran file, meter, atau kotak collision. Material, ikon, dan efek tidak diperlakukan sebagai objek berjejak fisik. Perubahan di lab tidak mengubah permainan.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const a01={file:"/lab/psl02/assets/frames/A01-idle_9-front-00.png",bounds:[183,131,334,462],height:58};
+const canvas=$("stage"),ctx=canvas.getContext("2d");
+const labels={INF:"Infrastruktur",WAT:"Air",HOM:"Rumah",SHD:"Gudang",FRM:"Kebun",WRG:"Warung",LST:"Ternak",VEG:"Vegetasi",DEC:"Dekorasi",ANI:"Fauna",TER:"Terrain",TLS:"Alat dan ikon",FX:"Efek",INT:"Interior",PSL02:"Aset tambahan"};
+let all=[],visible=[],imageA01=null,selected=null,sprite=null,token=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const load=url=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error("Gambar tidak dapat dibuka: "+url));i.src=url});
+function compare(){
+ const w=canvas.width,h=canvas.height,ground=h-97;
+ ctx.fillStyle="#334f39";ctx.fillRect(0,0,w,h);
+ if(!selected||!imageA01||!sprite)return;
+ const box=selected.bounds,bw=box[2]-box[0],bh=box[3]-box[1];
+ const limitW=clamp(Number($("width").value)||selected.recommended[0],1,500),limitH=clamp(Number($("height").value)||selected.recommended[1],1,400);
+ const k=Math.min(limitW/bw,limitH/bh),visibleW=bw*k,visibleH=bh*k;
+ const zoom=Math.min(3.25,(ground-38)/Math.max(visibleH,a01.height),(w*.40)/Math.max(visibleW,36));
+ ctx.lineWidth=1;ctx.strokeStyle="#b9d7ba32";
+ const tile=40*zoom;ctx.beginPath();
+ for(let x=w*.29%tile;x<w;x+=tile){ctx.moveTo(x,0);ctx.lineTo(x,h)}
+ for(let y=ground%tile;y<h;y+=tile){ctx.moveTo(0,y);ctx.lineTo(w,y)}ctx.stroke();
+ ctx.strokeStyle="#ead9ae";ctx.beginPath();ctx.moveTo(16,ground);ctx.lineTo(w-16,ground);ctx.stroke();
+ function draw(image,bounds,scale,x){
+  const center=(bounds[0]+bounds[2])/2;
+  ctx.drawImage(image,x-center*scale,ground-bounds[3]*scale,image.width*scale,image.height*scale);
+ }
+ draw(sprite,box,k*zoom,w*.26);
+ draw(imageA01,a01.bounds,a01.height/(a01.bounds[3]-a01.bounds[1])*zoom,w*.75);
+ $("metrics").textContent=selected.id+" · "+selected.name+" · "+visibleW.toFixed(1)+" × "+visibleH.toFixed(1)+" world-px · tinggi "+(visibleH/a01.height).toFixed(2)+"× A01 · "+selected.basis;
+}
+async function choose(id){
+ selected=visible.find(r=>r.id===id)||null;const seen=++token;sprite=null;$("metrics").textContent="";compare();
+ if(!selected){$("status").textContent="Tidak ada hasil.";return}
+ const row=selected;$("width").value=row.recommended[0];$("height").value=row.recommended[1];
+ $("status").textContent=visible.indexOf(row)+1+" / "+visible.length+" pilihan (total "+all.length+") · "+row.kind;
+ try{const im=await load(row.file);if(seen!==token)return;sprite=im;compare();}
+ catch(err){if(seen===token)$("status").textContent=err.message}
+}
+function filter(){
+ const current=$("asset").value, needle=$("query").value.toLowerCase().trim();
+ visible=all.filter(r=>(!$("group").value||r.group===$("group").value)&&(!needle||(r.id+" "+r.name).toLowerCase().includes(needle)));
+ $("asset").replaceChildren(...visible.map(r=>new Option(r.id+" · "+r.name,r.id)));
+ if(visible.some(r=>r.id===current))$("asset").value=current;
+ $("prev").disabled=$("next").disabled=visible.length<2;void choose($("asset").value);
+}
+function step(i){if(!visible.length)return;const n=(visible.findIndex(r=>r.id===$("asset").value)+i+visible.length)%visible.length;$("asset").selectedIndex=n;void choose($("asset").value)}
+$("group").onchange=filter;$("query").oninput=filter;$("asset").onchange=()=>choose($("asset").value);
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("width").oninput=$("height").oninput=compare;
+$("reset").onclick=()=>choose($("asset").value);
+(async()=>{const [r,im]=await Promise.all([fetch("/lab/psl02-scale-assets/catalog.json"),load(a01.file)]);if(!r.ok)throw Error("Katalog belum diterbitkan");const data=await r.json();all=data.assets;imageA01=im;if(all.length!==251)throw Error("Katalog tidak lengkap");for(const g of new Set(all.map(r=>r.group)))$("group").add(new Option(labels[g]||g,g));filter();})().catch(e=>{$("status").textContent=e.message});
+</script></html>
