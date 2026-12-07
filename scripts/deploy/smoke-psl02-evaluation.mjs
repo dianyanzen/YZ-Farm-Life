@@ -78,6 +78,7 @@ const report = {
   mobile: null,
 };
 let browser;
+let phase = "initialization";
 
 try {
   let origin;
@@ -162,7 +163,9 @@ try {
       }
       return route.continue();
     });
-    await page.goto(origin + entry);
+    // Runtime startup is measured by the explicit V3_READY signal below. Do not
+    // make navigation wait for every large candidate image's load event first.
+    await page.goto(origin + entry, { waitUntil: "domcontentloaded", timeout: 120_000 });
     try {
       // Asset loading is asynchronous I/O: don't rely on render frames to observe startup.
       await page.waitForFunction(
@@ -264,6 +267,7 @@ try {
 
   await openDeviceBrowser();
   const desktop = await newPage({ viewport: { width: parameters.uiUx.desktopViewport[0], height: parameters.uiUx.desktopViewport[1] } });
+  phase = "desktop soil and geometry verification";
   const soilCheck = await desktop.evaluate(() => {
     const rows = [undefined, { stage: -1 }, { stage: -1, wet: true }];
     const textures = [sharedSoilAssets.dry, sharedSoilAssets.tilled, sharedSoilAssets.wet]
@@ -321,13 +325,52 @@ try {
     await page.mouse.click(point.x, point.y);
   };
   const waitForCrop = async (page, stage, day, harvest) => {
-    await page.waitForFunction(({ stage, day, harvest }) =>
-      s.day === day &&
-      s.plots["9,8"]?.stage === stage &&
-      (harvest === undefined || s.harvest === harvest),
-    { stage, day, harvest }, { timeout: 20_000 });
+    try {
+      await page.waitForFunction(({ stage, day, harvest }) =>
+        s.day === day &&
+        s.plots["9,8"]?.stage === stage &&
+        (harvest === undefined || s.harvest === harvest),
+      { stage, day, harvest }, { timeout: 20_000 });
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        day: s.day, x: s.x, y: s.y, dir: s.dir,
+        plot: s.plots["9,8"], interaction: document.querySelector("#interaction")?.textContent,
+        queueLength: queue.length, pending,
+      }));
+      throw new Error(`${error.message}; crop wait state=${JSON.stringify(state)}`);
+    }
+  };
+  const restAtHome = async (page) => {
+    const goals = await page.evaluate(() => Object.values(core.dirs)
+      .map(([dx, dy]) => [3 - dx, 4 - dy])
+      .filter(([x, y]) => !core.blocked(x, y)));
+    const path = await page.evaluate(goals => core.route(s, goals), goals);
+    assert.ok(path, "home approach must be reachable from the current player position");
+    const movementKey = { front: "ArrowDown", back: "ArrowUp", left: "ArrowLeft", right: "ArrowRight" };
+    for (const direction of path) {
+      const start = await page.evaluate(() => ({ x: s.x, y: s.y }));
+      await page.keyboard.down(movementKey[direction]);
+      try {
+        await page.waitForFunction(({ x, y }) => s.x !== x || s.y !== y, start, { timeout: 8_000 });
+      } finally {
+        await page.keyboard.up(movementKey[direction]);
+      }
+    }
+    const face = await page.evaluate(() => {
+      const [direction] = Object.entries(core.dirs).find(([, [dx, dy]]) => s.x + dx === 3 && s.y + dy === 4) || [];
+      return direction;
+    });
+    assert.ok(face, "player must reach a tile adjacent to the home entrance");
+    await page.keyboard.down(movementKey[face]);
+    try {
+      await page.waitForFunction(direction => s.dir === direction, face, { timeout: 2_000 });
+    } finally {
+      await page.keyboard.up(movementKey[face]);
+    }
+    await page.keyboard.press("e");
   };
 
+  phase = "desktop farming interaction: hoe and plant";
   await clickTile(desktop, 9, 8); // hoe adjacent plot
   await desktop.waitForFunction(() => s.plots["9,8"]?.stage === -1);
   await clickTile(desktop, 9, 8); // plant
@@ -349,12 +392,14 @@ try {
   await desktop.locator("#resume-game").click();
   assert.equal(await desktop.evaluate(()=>document.activeElement===world),true);
   for (const [day, stage] of [[2, 1], [3, 2], [4, 3]]) {
+    phase = `desktop crop growth to stage ${stage}, day ${day}`;
     await clickTile(desktop, 9, 8); // water current growth stage
     await desktop.waitForFunction(() => s.plots["9,8"]?.wet === true);
-    await clickTile(desktop, ...parameters.gameLogic.restTargetTile); // rest at the existing home entrance
+    await restAtHome(desktop); // navigate to the home approach and use the action control
     await waitForCrop(desktop, stage, day);
   }
   assert.match(await desktop.locator("#interaction").innerText(), /beristirahat di rumah/i);
+  phase = "desktop harvest verification";
   await desktop.screenshot({ path: resolve(evidenceDir, "desktop-ripe-crop.png"), fullPage: true });
   await clickTile(desktop, 9, 8); // harvest
   await desktop.waitForFunction(() => s.harvest === 1 && s.plots["9,8"]?.stage === 1);
@@ -394,6 +439,7 @@ try {
   report.npcActors = await mobile.locator("[data-npc], .npc-actor, .npc-sprite").count();
   await openDeviceBrowser();
   const landscape=await newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+  phase = "landscape controls verification";
   assert.equal(await landscape.evaluate(()=>{const w=document.getElementById("world").getBoundingClientRect(),c=document.getElementById("mobile-controls").getBoundingClientRect();return document.documentElement.scrollWidth<=innerWidth&&w.height>=120&&c.top>=w.bottom-1&&c.bottom<=innerHeight+1}),true,"landscape keeps controls outside the playfield");
   await landscape.screenshot({path:resolve(evidenceDir,"mobile-844x390.png"),fullPage:true});
   report.landscape={status:"PASS",viewport:"844x390"};
@@ -405,6 +451,7 @@ try {
   report.status = "PASS";
 } catch (error) {
   report.error = String(error?.message || error);
+  report.phase = phase;
   console.error("PSL02_EVALUATION=FAIL | " + report.error);
   process.exitCode = 1;
 } finally {
