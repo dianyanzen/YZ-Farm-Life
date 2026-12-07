@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "scope": "PSL-02 no-NPC evaluation candidate",
+  "status": "CANDIDATE_VISUAL_REVIEW_PENDING",
+  "generatedAtLocal": "2026-12-07",
+  "assets": [
+    {
+      "owner": "nursery",
+      "subject": "One woven bamboo seedling tray with five cucumber seedlings",
+      "generation": {
+        "tool": "native ImageGen",
+        "calls": 1,
+        "prompt": "Use case: stylized-concept. Asset type: one individual environment prop master for PSL-02 farming game. Primary request: create a premium, production-quality bamboo seedling nursery tray that can sit beside a small Sundanese home garden in Pasirluyu, Bandung. Subject: exactly one shallow woven bamboo nursery tray filled with dark rich soil and five distinct young cucumber seedlings, each with two to four fresh leaves; the tray and seedlings are one coherent service object; no other objects. Style: high-resolution painterly 3D cozy farming RPG prop, warm hand-crafted Sundanese village, 25-degree elevated three-quarter game camera. Composition: centered complete object, compact silhouette, generous transparent margin, soft ground contact shadow directly below, readable at about one 40-pixel world tile. Lighting: warm soft morning light from upper left. Palette: honey bamboo, moist umber soil, restrained fresh green. Materials: woven bamboo strips, moist soil, varied leaf highlights. Constraints: true transparent background; one indivisible prop; no floor plane, border, labels, text, UI, watermark, or unrelated objects.",
+        "masterPath": "game-assets/masters/psl02/candidates/nursery-20261207.png",
+        "masterSha256": "e27b08a525685898a131efeb27a7e90faae6a489ecff6bb878617e99c52e8ba2",
+        "masterDimensions": [
+          1536,
+          1024
+        ],
+        "masterMode": "RGBA",
+        "masterAlphaRange": [
+          0,
+          254
+        ],
+        "masterAlphaThreshold16Bounds": [
+          109,
+          57,
+          1413,
+          1005
+        ]
+      },
+      "runtimeCandidate": {
+        "path": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/nursery.png",
+        "sha256": "5a197fe5c10648c6fe473ea0bde0c1f40461bb036f9a6f6ff8621cc8f5c5d5ab",
+        "dimensions": [
+          256,
+          256
+        ],
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alphaBounds": [
+          29,
+          97,
+          225,
+          238
+        ],
+        "derivative": "Threshold alpha values below 12 to zero; preserve full frame; resize proportionally to 224 x 149 and center at 16 x 91. No crop or compositing.",
+        "placement": {
+          "pilotOwner": "nursery",
+          "existingTileFootprint": [
+            7,
+            6,
+            1,
+            1
+          ],
+          "existingDisplayAnchor": [
+            0.5,
+            0.9375
+          ],
+          "newGameplayEffect": false,
+          "interactionTargetTile": [
+            7,
+            7
+          ],
+          "previousTileFootprint": [
+            15,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "review": {
+        "visualApproval": "PENDING",
+        "scaleAndOcclusion": "PENDING",
+        "rights": "Original ImageGen output; owner review pending",
+        "runtimeAdmission": "EXPERIMENT_ONLY"
+      }
+    },
+    {
+      "owner": "world-ground",
+      "subject": "Seamless tropical village grass material",
+      "generation": {
+        "tool": "native ImageGen",
+        "calls": 1,
+        "prompt": "Use case: stylized-concept. Create one seamless repeatable ground surface tile for a premium cozy farming RPG set in a Sundanese village in Pasirluyu, Bandung. The texture will cover a broad playable lawn around bamboo houses and gardens. Subject: richly varied healthy tropical village grass with many tiny distinct blades, subtle clover, occasional tiny fallen yellow petals and gentle warm sunlight variation; no flowers large enough to read as separate props. Art direction: polished painterly 3D game environment, hand-crafted storybook realism with soft painted edges, rich but natural greens, warm highlights, slightly cooler shade variation, visible fine texture at 40-pixel game tiles. Camera: perfectly straight down orthographic 90-degree top-down material view, no horizon, no perspective, no objects, no shadows from external objects. Composition: uniform material with evenly balanced irregular detail at every edge so the image tiles seamlessly in both horizontal and vertical directions; edges must match without a seam, no focal point, no path, no soil, no weeds clumps, no character, no structure. Lighting: diffuse and even so repetition is invisible. No text, symbols, borders, grid, labels, UI or watermark. Native full-resolution square texture with true transparent background: false.",
+        "masterPath": "game-assets/masters/psl02/candidates/grass-surface-20261207.png",
+        "masterSha256": "d1f69806fd3941f23896811c86ee15dd619ff18ab8bb707e6503b62b96cd4a5f",
+        "masterDimensions": [
+          1254,
+          1254
+        ],
+        "masterMode": "RGB",
+        "masterAlphaRange": null,
+        "masterAlphaThreshold16Bounds": null
+      },
+      "runtimeCandidate": {
+        "path": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/material-grass.png",
+        "sha256": "311734b6dacd748097490bbfee1d6f444114203f70a97bb3c43775085e640a5c",
+        "dimensions": [
+          128,
+          128
+        ],
+        "mode": "RGB",
+        "alphaRange": null,
+        "alphaBounds": null,
+        "derivative": "Center-roll; feather blend the central crossing over 6% of each axis; downsample to existing 128 x 128 material budget with Lanczos; average boundary pixels to preserve exact repeat edges.",
+        "placement": {
+          "pilotOwner": "PSL-02 surface material",
+          "existingTileFootprint": "existing world grass art material",
+          "existingDisplayScale": 0.35,
+          "newGameplayEffect": false
+        },
+        "previousRuntimeSha256": "0341a4acb109c84784e0b24601e1e566fb033e4a2fd19290199e404b1dec3709"
+      },
+      "review": {
+        "visualApproval": "PENDING",
+        "tileSeamCheck": "PASS: exact 0 RGB delta at tile edges; repeated 3 x 3 diagnostic visually continuous",
+        "scaleAndRender": "PENDING browser evidence",
+        "rights": "Original ImageGen output; owner review pending",
+        "runtimeAdmission": "EXPERIMENT_ONLY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "candidate": "/lab/psl02/",
+  "npcActors": 0,
+  "externalRequests": 0,
+  "consoleErrors": 0,
+  "game": {
+    "coreChecks": 71,
+    "plots": 48,
+    "reachablePlots": 48,
+    "reachableTiles": 814,
+    "newNpcs": 0
+  },
+  "desktop": {
+    "status": "PASS",
+    "loop": "hoe → plant → water → rest ×3 → ripe → harvest",
+    "harvest": 1
+  },
+  "mobile": {
+    "status": "PASS",
+    "viewport": "390x844",
+    "joystick": "movement event observed",
+    "overflow": false
+  },
+  "testerLandingRoutes": [
+    "/lab/psl02/",
+    "/lab/psl02-revitalization.html",
+    "/lab/hd-rendering.html",
+    "/lab/psl02-master-v2.png"
+  ],
+  "completedAt": "2026-12-07T00:26:24.974Z",
+  "parametersSha256": "2bd6575a2a06f7ddcf155b592af7c5ad4ccb5a2b99d590d01a3c26d572adb8d3",
+  "vercel": {
+    "status": "READY_AND_PROMOTED",
+    "deploymentId": "dpl_Dr9gBiu2T6fpcY8uQkGRa3xAWyJH",
+    "sourceCommitSha": "731ba92f8d4a404cefa23d92fb93aecb77e7bc74",
+    "domain": "https://yanzen-fl-tester.vercel.app",
+    "projectId": "prj_ILDAG2g3JDJy9QzkXPZegbJF25e8",
+    "staticFiles": 466,
+    "nurseryFootprint": [
+      7,
+      6,
+      1,
+      1
+    ],
+    "nurseryTarget": [
+      7,
+      7
+    ],
+    "grassSha256": "311734b6dacd748097490bbfee1d6f444114203f70a97bb3c43775085e640a5c",
+    "nurserySha256": "5a197fe5c10648c6fe473ea0bde0c1f40461bb036f9a6f6ff8621cc8f5c5d5ab",
+    "rollbackDeploymentId": "dpl_AYDrbwfqcQMU5ircSdrfLyzz73WQ"
+  },
+  "docker": {
+    "status": "BLOCKED",
+    "reason": "Owner-approved YZ_SERVER7_ORIGIN is not configured in this environment"
+  }
+}

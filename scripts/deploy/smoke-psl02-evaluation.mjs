@@ -1,0 +1,237 @@
+// Local QA for the isolated, no-NPC PSL-02 evaluation candidate.
+// Serves only the checked-in static lab, blocks off-origin requests and never deploys.
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFileSync, statSync, mkdirSync } from "node:fs";
+import { resolve, extname, relative, sep, dirname } from "node:path";
+import { createHash } from "node:crypto";
+import { chromium } from "@playwright/test";
+
+const root = resolve("experiments/pasirluyu-hd-vertical-slice/tester-lab");
+const parameters = JSON.parse(readFileSync("docs/game-dev/PSL02_EVALUATION_PARAMETERS_20261207.json", "utf8"));
+const entry = "/lab/psl02/";
+const mime = {
+  ".html": "text/html; charset=utf-8",
+  ".png": "image/png",
+  ".json": "application/json",
+};
+const args = process.argv.slice(2);
+const evidenceDir = resolve(args[0] || "tmp/psl02-evaluation-evidence");
+const configuredBaseUrl = process.env.PSL02_EVALUATION_BASE_URL;
+const relativeEvidence = relative(root, evidenceDir);
+assert.ok(
+  relativeEvidence === ".." || relativeEvidence.startsWith(`..${sep}`) ||
+    relativeEvidence.startsWith(`${sep}${sep}`),
+  "Evidence must be outside the static Tester package",
+);
+mkdirSync(evidenceDir, { recursive: true });
+
+function selectBrowser() {
+  for (const candidate of [
+    process.env.CHROMIUM_PATH,
+    "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  ].filter(Boolean)) {
+    try {
+      if (statSync(candidate).isFile()) return candidate;
+    } catch {
+      // Try the next already-installed browser.
+    }
+  }
+  return undefined;
+}
+
+const server = createServer((request, response) => {
+  let path;
+  try {
+    path = new URL(request.url || "/", "http://127.0.0.1").pathname;
+  } catch {
+    response.writeHead(400).end();
+    return;
+  }
+  if (path === "/" || path.endsWith("/")) path += "index.html";
+  const file = resolve(root, `.${path}`);
+  if (
+    request.method !== "GET" ||
+    !(file === root || file.startsWith(root + sep)) ||
+    !statSync(file, { throwIfNoEntry: false })?.isFile()
+  ) {
+    response.writeHead(404).end();
+    return;
+  }
+  response.writeHead(200, {
+    "Content-Type": mime[extname(file)] || "application/octet-stream",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+  });
+  response.end(readFileSync(file));
+});
+
+const report = {
+  status: "FAIL",
+  candidate: entry,
+  npcActors: 0,
+  externalRequests: 0,
+  consoleErrors: 0,
+  game: null,
+  desktop: null,
+  mobile: null,
+};
+let browser;
+
+try {
+  let origin;
+  if (configuredBaseUrl) {
+    const parsed = new URL(configuredBaseUrl);
+    assert.ok(parsed.protocol === "https:" || parsed.hostname === "127.0.0.1");
+    assert.equal(parsed.pathname, "/");
+    origin = parsed.origin;
+  } else {
+    await new Promise((resolveListen, reject) => {
+      server.once("error", reject);
+      server.listen(0, "127.0.0.1", resolveListen);
+    });
+    origin = `http://127.0.0.1:${server.address().port}`;
+  }
+  const landing = await fetch(origin + "/");
+  assert.equal(landing.status, 200, "Tester landing page must be anonymous and available");
+  const landingHtml = await landing.text();
+  const landingRoutes = ["/lab/psl02/", "/lab/psl02-revitalization.html", "/lab/hd-rendering.html", "/lab/psl02-master-v2.png"];
+  for (const route of landingRoutes) {
+    assert.ok(landingHtml.includes(route), "Tester landing page missing a required route");
+    const response = await fetch(origin + route);
+    assert.equal(response.status, 200, "Tester route unavailable: " + route);
+  }
+  report.testerLandingRoutes = landingRoutes;
+  const executablePath = selectBrowser();
+  browser = await chromium.launch({
+    headless: true,
+    ...(executablePath ? { executablePath } : {}),
+    args: ["--disable-extensions"],
+  });
+
+  const errors = [];
+  const offOrigin = [];
+  async function newPage(options) {
+    const page = await browser.newPage(options);
+    page.on("pageerror", (error) => errors.push(String(error.message)));
+    await page.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin || route.request().method() !== "GET") {
+        offOrigin.push(`${route.request().method()} ${url.origin}${url.pathname}`);
+        return route.abort();
+      }
+      return route.continue();
+    });
+    await page.goto(origin + entry);
+    await page.waitForFunction(
+      () => ["V3_READY", "V3_BLOCKED"].some((status) =>
+        document.querySelector("#tester-ready")?.textContent.startsWith(status)
+      ),
+      null,
+      { timeout: 120_000 },
+    );
+    assert.match(await page.locator("#tester-ready").innerText(), /^V3_READY/);
+    return page;
+  }
+
+  const desktop = await newPage({ viewport: { width: parameters.uiUx.desktopViewport[0], height: parameters.uiUx.desktopViewport[1] } });
+  assert.deepEqual(
+    await desktop.evaluate(() => core.audit()),
+    { footprints: 19, clear: 19, overlaps: 0, plots: 48, reachablePlots: 48, targets: 13, reachable: 814 },
+  );
+  assert.equal(await desktop.evaluate(() => core.audit().plots), parameters.gameLogic.plots);
+  assert.equal(await desktop.evaluate(() => core.audit().reachablePlots), parameters.gameLogic.reachablePlots);
+  assert.equal(await desktop.evaluate(() => core.audit().targets), parameters.characterEnvironment.interactionTargets);
+  assert.deepEqual(
+    await desktop.evaluate(() => core.D.objects.find(([id]) => id === "nursery").slice(2, 6)),
+    parameters.characterEnvironment.nurseryFootprint,
+  );
+  assert.deepEqual(await desktop.evaluate(() => core.D.targets.nursery), parameters.characterEnvironment.nurseryInteractionTarget);
+  report.game = {
+    coreChecks: await desktop.evaluate(() => core.selfTest()),
+    plots: 48,
+    reachablePlots: 48,
+    reachableTiles: 814,
+    newNpcs: 0,
+  };
+
+  const clickTile = async (page, x, y) => {
+    const point = await page.evaluate(([tileX, tileY]) => {
+      const bounds = world.getBoundingClientRect();
+      return {
+        x: bounds.left + ((tileX + 0.5) * TILE - camera.x) / camera.w * bounds.width,
+        y: bounds.top + ((tileY + 0.5) * TILE - camera.y) / camera.h * bounds.height,
+      };
+    }, [x, y]);
+    await page.mouse.click(point.x, point.y);
+  };
+  const waitForCrop = async (page, stage, day, harvest) => {
+    await page.waitForFunction(({ stage, day, harvest }) =>
+      s.day === day &&
+      s.plots["9,8"]?.stage === stage &&
+      (harvest === undefined || s.harvest === harvest),
+    { stage, day, harvest }, { timeout: 20_000 });
+  };
+
+  await clickTile(desktop, 9, 8); // hoe adjacent plot
+  await desktop.waitForFunction(() => s.plots["9,8"]?.stage === -1);
+  await clickTile(desktop, 9, 8); // plant
+  await desktop.waitForFunction(() => s.plots["9,8"]?.stage === 0 && s.seeds === 11);
+  await desktop.locator('[data-tool="water"]').click();
+  for (const [day, stage] of [[2, 1], [3, 2], [4, 3]]) {
+    await clickTile(desktop, 9, 8); // water current growth stage
+    await desktop.waitForFunction(() => s.plots["9,8"]?.wet === true);
+    await clickTile(desktop, ...parameters.gameLogic.restTargetTile); // rest at the existing home entrance
+    await waitForCrop(desktop, stage, day);
+  }
+  assert.match(await desktop.locator("#interaction").innerText(), /beristirahat di rumah/i);
+  await desktop.screenshot({ path: resolve(evidenceDir, "desktop-ripe-crop.png"), fullPage: true });
+  await clickTile(desktop, 9, 8); // harvest
+  await desktop.waitForFunction(() => s.harvest === 1 && s.plots["9,8"]?.stage === 1);
+  report.desktop = { status: "PASS", loop: "hoe → plant → water → rest ×3 → ripe → harvest", harvest: 1 };
+  await desktop.close();
+
+  const mobile = await newPage({
+    viewport: { width: parameters.uiUx.mobileViewport[0], height: parameters.uiUx.mobileViewport[1] },
+    hasTouch: true,
+    isMobile: true,
+  });
+  assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assert.equal(await mobile.locator("#stick").isVisible(), true);
+  assert.equal(await mobile.locator("#action-button").isVisible(), true);
+  const start = await mobile.evaluate(() => ({ x: s.x, y: s.y }));
+  const stick = await mobile.locator("#stick").boundingBox();
+  assert.ok(stick);
+  const cx = stick.x + stick.width / 2;
+  const cy = stick.y + stick.height / 2;
+  await mobile.mouse.move(cx, cy);
+  await mobile.mouse.down();
+  await mobile.mouse.move(cx + stick.width * 0.42, cy, { steps: 5 });
+  await mobile.waitForTimeout(350);
+  await mobile.mouse.up();
+  await mobile.waitForFunction(({ x, y }) => s.x !== x || s.y !== y, start, { timeout: 5_000 });
+  await mobile.screenshot({ path: resolve(evidenceDir, "mobile-390x844.png"), fullPage: true });
+  report.mobile = { status: "PASS", viewport: "390x844", joystick: "movement event observed", overflow: false };
+  report.npcActors = await mobile.locator("[data-npc], .npc-actor, .npc-sprite").count();
+  assert.equal(report.npcActors, 0);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(offOrigin, []);
+  report.consoleErrors = errors.length;
+  report.externalRequests = offOrigin.length;
+  report.status = "PASS";
+} catch (error) {
+  report.error = String(error?.message || error);
+  console.error("PSL02_EVALUATION=FAIL | " + report.error);
+  process.exitCode = 1;
+} finally {
+  if (browser) await browser.close();
+  if (server.listening) await new Promise((resolveClose) => server.close(resolveClose));
+  report.completedAt = new Date().toISOString();
+  const reportPath = resolve(evidenceDir, "psl02-evaluation.json");
+  mkdirSync(dirname(reportPath), { recursive: true });
+  await import("node:fs/promises").then(({ writeFile }) =>
+    writeFile(reportPath, JSON.stringify(report, null, 2) + "\n", { flag: "w" })
+  );
+  console.log(`PSL02_EVALUATION=${report.status} | CORE=${report.game?.coreChecks ?? 0} | DESKTOP=${report.desktop?.status ?? "NOT_RUN"} | MOBILE=${report.mobile?.status ?? "NOT_RUN"} | NPC=${report.npcActors} | EXTERNAL=${report.externalRequests}`);
+}
