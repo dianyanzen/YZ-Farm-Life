@@ -148,7 +148,11 @@ try {
     parameters.characterEnvironment.nurseryFootprint,
   );
   assert.deepEqual(await desktop.evaluate(() => core.D.targets.nursery), parameters.characterEnvironment.nurseryInteractionTarget);
+  const footpath = await desktop.evaluate(() => core.auditFootpath());
+  assert.deepEqual(footpath, { tiles: 30, conflicts: [], throughFrontages: true, joinsRoad: true, startsAtHome: true });
+  assert.equal(await desktop.evaluate(() => living.plants.every(p => core.pathTiles().every(([x,y]) => Math.hypot(p.x / TILE - x - .5, p.y / TILE - y - .5) >= .8))), true);
   report.game = {
+    footpath,
     coreChecks: await desktop.evaluate(() => core.selfTest()),
     plots: 48,
     reachablePlots: 48,
