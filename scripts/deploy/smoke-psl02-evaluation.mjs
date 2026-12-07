@@ -347,14 +347,19 @@ try {
   };
 
   const clickTile = async (page, x, y) => {
-    const point = await page.evaluate(([tileX, tileY]) => {
-      const bounds = world.getBoundingClientRect();
-      return {
-        x: bounds.left + ((tileX + 0.5) * TILE - camera.x) / camera.w * bounds.width,
-        y: bounds.top + ((tileY + 0.5) * TILE - camera.y) / camera.h * bounds.height,
-      };
-    }, [x, y]);
-    await page.mouse.click(point.x, point.y);
+    const canvas=page.locator("#world");
+    await canvas.scrollIntoViewIfNeeded();
+    const point=await page.evaluate(([tx,ty])=>{
+      const box=world.getBoundingClientRect();
+      const fx=((tx+.5)*TILE-camera.x)/camera.w,fy=((ty+.5)*TILE-camera.y)/camera.h;
+      const px=world.clientLeft+fx*world.clientWidth,py=world.clientTop+fy*world.clientHeight;
+      const hit=document.elementFromPoint(box.left+px,box.top+py);
+      return { x:px,y:py,hit:hit?.id||hit?.tagName,fx,fy };
+    },[x,y]);
+    assert.ok(point.fx>=0&&point.fx<1&&point.fy>=0&&point.fy<1,
+      "tile must be in the visible camera: "+JSON.stringify({x,y,point}));
+    assert.equal(point.hit,"world","tile pointer must hit the game canvas: "+JSON.stringify({x,y,point}));
+    await canvas.click({position:{x:point.x,y:point.y}});
   };
   const waitForCrop = async (page, stage, day, harvest) => {
     try {
@@ -380,7 +385,15 @@ try {
       (tx+.5)*TILE>=camera.x&&(tx+.5)*TILE<camera.x+camera.w&&
       (ty+.5)*TILE>=camera.y&&(ty+.5)*TILE<camera.y+camera.h,[x,y]);
     assert.equal(visible,true,"home entrance must be in the playable viewport");
+    const day=await page.evaluate(()=>s.day);
     await clickTile(page,x,y);
+    try{
+      await page.waitForFunction(day=>s.day!==day||pending?.kind==="home",day,{timeout:3500,polling:100});
+    }catch(error){
+      const diag=await page.evaluate(()=>({fingerCount:ids.size,held,padId,menu:gameMenu.open,
+        state:[s.x,s.y,s.dir,s.day],queueLength:queue.length,pending,notice:document.getElementById("interaction").textContent}));
+      throw Error("Home tap did not enter the rest route: "+JSON.stringify(diag)+"; "+error.message);
+    }
   };
 
   phase = "desktop farming interaction: hoe and plant";
