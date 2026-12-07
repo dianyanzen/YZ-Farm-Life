@@ -143,6 +143,11 @@ try {
   assert.equal(await desktop.evaluate(() => core.audit().plots), parameters.gameLogic.plots);
   assert.equal(await desktop.evaluate(() => core.audit().reachablePlots), parameters.gameLogic.reachablePlots);
   assert.equal(await desktop.evaluate(() => core.audit().targets), parameters.characterEnvironment.interactionTargets);
+  assert.deepEqual(
+    await desktop.evaluate(() => core.D.objects.find(([id]) => id === "nursery").slice(2, 6)),
+    parameters.characterEnvironment.nurseryFootprint,
+  );
+  assert.deepEqual(await desktop.evaluate(() => core.D.targets.nursery), parameters.characterEnvironment.nurseryInteractionTarget);
   report.game = {
     coreChecks: await desktop.evaluate(() => core.selfTest()),
     plots: 48,

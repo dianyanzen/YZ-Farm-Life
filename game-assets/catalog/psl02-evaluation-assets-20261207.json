@@ -51,8 +51,8 @@
         "placement": {
           "pilotOwner": "nursery",
           "existingTileFootprint": [
-            15,
-            1,
+            7,
+            6,
             1,
             1
           ],
@@ -60,7 +60,17 @@
             0.5,
             0.9375
           ],
-          "newGameplayEffect": false
+          "newGameplayEffect": false,
+          "interactionTargetTile": [
+            7,
+            7
+          ],
+          "previousTileFootprint": [
+            15,
+            1,
+            1,
+            1
+          ]
         }
       },
       "review": {
