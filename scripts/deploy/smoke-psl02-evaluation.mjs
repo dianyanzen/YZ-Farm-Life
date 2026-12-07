@@ -649,19 +649,40 @@ try {
   }
   phase="portrait four-direction touch regression";
   const portraitControls=await testTouchDirections(mobile);
-  const fullFieldInPortrait=await mobile.evaluate(()=>{
-    const previous={...pos};
+  const cameraContinuity=await mobile.evaluate(()=>{
+    const previous={...pos},before={x:camera.x,y:camera.y};
     const [[fx,fy,fw,fh]]=core.D.farms;
-    const corners=[[fx,fy],[fx+fw-1,fy],[fx,fy+fh-1],[fx+fw-1,fy+fh-1]];
-    try{return corners.every(([x,y])=>{
-      pos={x,y};follow(true);
-      return camera.x<=xLeft-4&&camera.y<=yTop-4&&camera.x+camera.w>=channelX+3&&camera.y+camera.h>=channelSouth+3;
-    });}finally{pos=previous;follow(true);}
+    const l=fx*TILE,t=fy*TILE,r=(fx+fw)*TILE,b=(fy+fh)*TILE;
+    const midX=(l+r)/2,midY=(t+b)/2;
+    const setFeet=(x,y)=>{pos={x:x/TILE-.5,y:(y-FOOT_OFFSET)/TILE-.5}};
+    const beforeScale=[world.width,world.height,camera.w,camera.h].join();
+    try{
+      setFeet(midX,midY);follow(true);
+      const fullFieldFromCenter=camera.x<=l-4&&camera.y<=t-4&&camera.x+camera.w>=channelX+3&&camera.y+camera.h>=channelSouth+3;
+      // Cross each former framing threshold in both directions. One unit of
+      // character travel can never produce a camera leap or a zoom change.
+      const pairs=[
+        [[l-8.5,midY],[l-7.5,midY]],[[r+9.5,midY],[r+10.5,midY]],
+        [[midX,t-8.5],[midX,t-7.5]],[[midX,b+9.5],[midX,b+10.5]],
+      ];
+      let crossings=0;
+      for(const pair of pairs)for(const [from,to] of [pair,[pair[1],pair[0]]]){
+        setFeet(...from);follow(true);
+        const [x,y]=[camera.x,camera.y];
+        setFeet(...to);follow();
+        const expectedX=clamp(to[0]-camera.w/2,0,MW-camera.w),expectedY=clamp(to[1]-camera.h/2,0,MH-camera.h);
+        if(Math.hypot(camera.x-x,camera.y-y)>.181||
+           Math.abs(camera.x-(x+(expectedX-x)*.18))>.0001||
+           Math.abs(camera.y-(y+(expectedY-y)*.18))>.0001)return {fullFieldFromCenter,crossings,stableScale:false};
+        crossings++;
+      }
+      return {fullFieldFromCenter,crossings,stableScale:[world.width,world.height,camera.w,camera.h].join()===beforeScale};
+    }finally{pos=previous;camera.x=before.x;camera.y=before.y;}
   });
-  assert.equal(fullFieldInPortrait,true,"all field corners and irrigation stay in-frame across the 8x6 bed");
-
+  assert.deepEqual(cameraContinuity,{fullFieldFromCenter:true,crossings:8,stableScale:true},
+    "character remains the only portrait camera focus while crossing field boundaries");
   await mobile.screenshot({ path: resolve(evidenceDir, "mobile-390x844.png"), fullPage: true });
-  report.mobile = { status: "PASS", viewport: "390x844", controls: portraitControls, fullFieldInPortrait, overflow: false };
+  report.mobile = { status: "PASS", viewport: "390x844", controls: portraitControls, cameraContinuity, fullFieldInPortrait:cameraContinuity.fullFieldFromCenter, overflow: false };
   await mobile.locator("#game-menu-button").tap();
   assert.equal(await mobile.locator("#game-menu").evaluate(d=>d.open),true);
   await mobile.locator("#resume-game").tap();

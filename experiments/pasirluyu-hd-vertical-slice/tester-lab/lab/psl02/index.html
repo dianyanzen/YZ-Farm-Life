@@ -621,25 +621,34 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   s={...s,x:Math.floor(x/TILE),y:Math.floor((y-FOOT_OFFSET)/TILE),dir};
   return true;
  }
- let portraitFarmFrame=false;
+ // The character is the sole camera target. Map borders clamp view movement,
+ // but farm, bridge and object proximity must not substitute another target.
+ function cameraTarget(x,y){
+  return [clamp(x-camera.w/2,0,MW-camera.w),clamp(y-camera.h/2,0,MH-camera.h)];
+ }
  function follow(snap=false){
-  const [x,y]=center();
-  let a=clamp(x-camera.w/2,0,MW-camera.w),b=clamp(y-camera.h/2,0,MH-camera.h);
-  // A phone still shows the complete field when standing on it, including the
-  // outer channel; outside the farm the usual tracking position applies.
-  const [[fx,fy,fw,fh]]=core.D.farms,left=fx*TILE,top=fy*TILE,right=(fx+fw)*TILE,bottom=(fy+fh)*TILE;
-  if(portraitFarmFrame&&x>=left-8&&x<=right+10&&y>=top-8&&y<=bottom+10){
-   a=clamp(a,right+49-camera.w,left-8);
-   b=clamp(b,bottom+15-camera.h,top-8);
-  }
-  camera.x=snap?a:camera.x+(a-camera.x)*.18;camera.y=snap?b:camera.y+(b-camera.y)*.18;
+  const [x,y]=cameraTarget(...center());
+  camera.x=snap?x:camera.x+(x-camera.x)*.18;
+  camera.y=snap?y:camera.y+(y-camera.y)*.18;
  }
  function cameraForAspect(aspect,portrait){
   const w=portrait?Math.max(228,240*aspect):320,h=w/aspect;
   const scale=Math.min(1,MW/w,MH/h);
   return [Math.max(4,Math.round(w*scale*4)),Math.max(4,Math.round(h*scale*4))];
  }
- function resize(){const touch=matchMedia("(any-pointer:coarse),(max-width:600px)").matches,portrait=touch&&matchMedia("(orientation:portrait)").matches;const r=world.getBoundingClientRect();const aspect=r.width>0&&r.height>0?r.width/r.height:(portrait?0.75:16/9);const [w,h]=cameraForAspect(aspect,portrait),key=w+","+h;if(viewSize&&viewSize!==key)release();viewSize=key;camera.w=w/4;camera.h=h/4;portraitFarmFrame=portrait;world.width=w;world.height=h;follow(true)}
+ function resize(){
+  const touch=matchMedia("(any-pointer:coarse),(max-width:600px)").matches;
+  const portrait=touch&&matchMedia("(orientation:portrait)").matches;
+  const r=world.getBoundingClientRect();
+  const aspect=r.width>0&&r.height>0?r.width/r.height:(portrait?.75:16/9);
+  const [w,h]=cameraForAspect(aspect,portrait),key=w+","+h;
+  if(viewSize===key)return;
+  const first=!viewSize,prior=[camera.x+camera.w/2,camera.y+camera.h/2];
+  if(!first)release();
+  viewSize=key;camera.w=w/4;camera.h=h/4;world.width=w;world.height=h;
+  if(first)follow(true);
+  else [camera.x,camera.y]=cameraTarget(...prior);
+ }
  function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
  function status(t){$("interaction").textContent=t}
  function cancel(){queue=[];pending=null;autoRun=false}
