@@ -13,8 +13,10 @@ Reviewed the actual isolated PSL-02 Tester scene at desktop and mobile scale. Re
 ## Upper canopy and vegetation-only borders
 
 - Added a continuous upper forest edge using 19 alternating existing `shade-west` and `tree1` candidates, with 32 staggered understory plants. The eastern dry edge now has 31 plants arranged in clustered groups; the existing west-bank planting remains on its collision-aware path with 14 plants. No ordinary scenery sprites were added over the west embankment face.
-- These are review-scene anchors only. Authored gameplay objects, geography, routes, plot access, and collision behavior are unchanged. The placement checks report 112 scenery anchors and no unsafe anchors.
-- The new desktop evidence is framed to show both the upper canopy and east vegetation edge. Review [the screenshot](evidence/psl02-environment-art-20261208/north-canopy-east-vegetation-desktop.png) and [the browser evaluation](evidence/psl02-environment-art-20261208/forest-border-v1-evaluation.json).
+- Added two partial `shade-west` canopy overhangs beyond the east map boundary, so the edge feels wooded without placing their trunks on playable tiles.
+- The home-side crop garden has a review-only bamboo fence on its north edge (8 HOM-15 segments) and west edge (6 rotated segments). East and south remain open. The fence uses the existing ImageGen master `HOM-15`; the master is still an unapproved candidate and this integration is limited to the isolated Tester scene.
+- These are review-scene anchors only. Authored gameplay objects, geography, routes, plot access, and collision behavior are unchanged. The placement checks report 128 scenery anchors; the 12 separately tracked additions have no unsafe anchors.
+- The new desktop evidence is framed to show both the upper canopy and east vegetation edge. Review [the border screenshot](evidence/psl02-environment-art-20261208/forest-border-v2-desktop.png), [the garden fence screenshot](evidence/psl02-environment-art-20261208/home-garden-fence-v1-desktop.png), and [the browser evaluation](evidence/psl02-environment-art-20261208/vegetation-fence-v1-evaluation.json).
 - The optimized anonymous Tester build and browser evaluation passed: 78 core checks; desktop and mobile pass; all 48 plots reachable; 0 console errors, external requests, or NPCs. The forest placement checks confirm the 19-tree canopy, 32 understory anchors, 31 east-edge plants, and unchanged gameplay collision.
 
 ## Verification

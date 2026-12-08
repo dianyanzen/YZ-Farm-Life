@@ -191,7 +191,7 @@ try {
       splashHidden: document.getElementById("boot-splash").hidden,
       worldVisible: !world.hidden, firstFrame: last > 0,
     }));
-     assert.deepEqual(firstScene,{props:52,surfaces:9,splashHidden:true,worldVisible:true,firstFrame:true},
+     assert.deepEqual(firstScene,{props:53,surfaces:9,splashHidden:true,worldVisible:true,firstFrame:true},
       "reveal waits for an entire rendered area");
     if(exerciseColdBoot) assert.equal(observedHeldAsset,true,"splash covers the world with an area asset pending");
     await page.evaluate(async () => {await loadCodexSurfaces();await loadCodexCandidates();}); // Explicit all-owner preload for QA only.
@@ -201,7 +201,7 @@ try {
     await page.waitForFunction(() => codexCandidateState.state !== "PENDING", null, { timeout: 180_000 });
     const candidateStatus = await page.evaluate(() => ({state:codexCandidateState.state,loaded:codexCandidateState.loaded,errors:codexCandidateState.errors,geometry:codexCandidateRows.map(row=>({owner:row.owner,...codexCandidateGeometry(row)}))}));
     assert.equal(candidateStatus.state,"READY");
-    assert.deepEqual(candidateStatus.loaded,["ambient-bee","ambient-butterfly","ambient-dragonfly","ambient-sparrow","banana","banana-leaf-east","benchN","benchS","bougainvillea-yard","chicken-waterer","coconut-west","compost","coop","fallen-leaf-yard","farm-weed","feeder","fern-river","fertilizer-sack","flower-shrub-warung","grass-farm-edge","guava-west","hibiscus-yard","home-pot","jackfruit-east","jasmine-yard","laundry-rack","low-shrub-west","mango-south","moss-river","nursery","papaya-west","plot-rim","porch-bench","rambutan-north","reed-river","river-pebble","scarecrow","seed-sack","shade-west","shed-crate","shed-woodpile","small-stone-west","straw-bundle","table","taro-river","tree1","tree2","tree3","tree4","warung-bin","wheelbarrow","wildflower-north"]);
+    assert.deepEqual(candidateStatus.loaded,["ambient-bee","ambient-butterfly","ambient-dragonfly","ambient-sparrow","banana","banana-leaf-east","benchN","benchS","bougainvillea-yard","chicken-waterer","coconut-west","compost","coop","fallen-leaf-yard","farm-weed","feeder","fern-river","fertilizer-sack","flower-shrub-warung","grass-farm-edge","guava-west","hibiscus-yard","home-pot","jackfruit-east","jasmine-yard","laundry-rack","low-shrub-west","mango-south","moss-river","nursery","papaya-west","plot-rim","porch-bench","rambutan-north","reed-river","river-pebble","scarecrow","seed-sack","shade-west","shed-crate","shed-woodpile","small-stone-west","straw-bundle","table","taro-river","tree1","tree2","tree3","tree4","warung-bin","wheelbarrow","wildflower-north","yard-fence"]);
     assert.deepEqual(candidateStatus.errors,[]);
     assert.equal(await page.evaluate(()=>ambientActorPositions(0).length),4);
     assert.equal(await page.evaluate(()=>ambientActorPositions(10).every(([,x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&x<=MW&&y<=MH)),true);
@@ -474,13 +474,20 @@ try {
     const get=id=>core.D.objects.find(row=>row[0]===id);
     const borderZones=sceneryZones.filter(zone=>zone.id.endsWith("-vegetation-border")||zone.id==="north-forest-border");
     const borderAnchors=borderZones.flatMap(zone=>zone.placements),north=borderZones.find(zone=>zone.id==="north-forest-border").placements;
+    const east=borderZones.find(zone=>zone.id==="east-vegetation-border").placements;
+    const overhang=east.filter(([,x])=>x>=core.W),fence=sceneryZones.find(zone=>zone.id==="house-garden-fence").placements;
+    const northFence=fence.filter(([,x,y,rotation])=>y===7.9&&rotation===0);
+    const westFence=fence.filter(([,x,y,rotation])=>x===.8&&Math.abs(rotation-Math.PI/2)<1e-8);
     const canopy=north.filter(([,x,y])=>y===2.35),understory=north.filter(([,x,y])=>y===3.35);
     const borderOwners=new Set(["tree1","shade-west","fern-river","low-shrub-west","taro-river","reed-river","jasmine-yard","grass-farm-edge","hibiscus-yard","flower-shrub-warung","farm-weed","banana-leaf-east","bougainvillea-yard"]);
     const forestBorder={northCanopyTrees:canopy.length,northUnderstory:understory.length,
       westBankPlants:westBankPlanting.length,
-      eastPlants:borderZones.find(zone=>zone.id==="east-vegetation-border").placements.length,
+      eastPlants:east.length-overhang.length,eastOverhangs:overhang.length,
       canopySpansWorld:Math.min(...canopy.map(([,x])=>x))<3.1&&Math.max(...canopy.map(([,x])=>x))>47,
-      vegetationOnly:borderAnchors.every(([id])=>borderOwners.has(id))};
+      partlyOffMap:overhang.every(([id,x])=>id==="shade-west"&&x>core.W&&x-core.W<.5),
+      vegetationOnly:borderAnchors.every(([id])=>borderOwners.has(id)),
+      gardenFence:{northSegments:northFence.length,westSegments:westFence.length,otherSides:fence.length-northFence.length-westFence.length,
+        northRunsAcrossBeds:northFence.length===8,westRunsBesideBeds:westFence.length===6,verticalSegmentsRotated:westFence.every(([,x,y,r])=>Math.abs(r-Math.PI/2)<1e-8)}};
     // Probe the exact continuous west lane alongside the former scarecrow.
     const westLane=segmentClear([1.5*TILE,10.5*TILE+FOOT_OFFSET],[1.5*TILE,14.75*TILE+FOOT_OFFSET]);
     const scarecrow=get("scarecrow"),waterer=get("chicken-waterer"),coop=get("coop");
@@ -501,10 +508,11 @@ try {
   });
   assert.deepEqual(placement,{westLane:true,outsidePlanting:true,unobstructedTargets:true,scarecrowSouth:true,
     watererByCoop:true,stoneOutOfChannel:true,wheelbarrowClearOfChannel:true,treetrunkClearOfBed:true,plantMarginClear:true,
-     authoredObjects:34,sceneryAnchors:112,addedAnchors:12,addedAnchorsClear:true,
+     authoredObjects:34,sceneryAnchors:128,addedAnchors:12,addedAnchorsClear:true,
     unsafeAnchors:[],
-     forestBorder:{northCanopyTrees:19,northUnderstory:32,westBankPlants:14,eastPlants:31,canopySpansWorld:true,vegetationOnly:true},
-     zoneCounts:{"house-garden":7,"west-boundary":5,"working-field-margin":5,"riverbank-habitat":9,"east-orchard-edge":4,"north-forest-border":51,"east-vegetation-border":31}});
+     forestBorder:{northCanopyTrees:19,northUnderstory:32,westBankPlants:14,eastPlants:31,eastOverhangs:2,canopySpansWorld:true,partlyOffMap:true,vegetationOnly:true,
+       gardenFence:{northSegments:8,westSegments:6,otherSides:0,northRunsAcrossBeds:true,westRunsBesideBeds:true,verticalSegmentsRotated:true}},
+     zoneCounts:{"house-garden":7,"west-boundary":5,"working-field-margin":5,"riverbank-habitat":9,"east-orchard-edge":4,"north-forest-border":51,"east-vegetation-border":33,"house-garden-fence":14}});
   report.placement=placement;
 
   assert.deepEqual(
@@ -801,7 +809,16 @@ try {
    await borderPage.evaluate(()=>{pos={x:45,y:3.2};s={...s,x:45,y:3};follow(true);loadVisibleCodexCandidates();});
    await borderPage.waitForFunction(()=>["tree1","shade-west","fern-river","low-shrub-west","reed-river"].every(owner=>codexCandidateImages.has(owner)),null,{timeout:20_000,polling:100});
    await borderPage.screenshot({path:resolve(evidenceDir,"north-canopy-east-vegetation-desktop.png"),fullPage:true});
-   report.forestBorderPreview={status:"PASS",viewport:"1280x720",northCanopyTrees:19,northUnderstory:32,eastVegetationClusters:31,westBankVegetation:14,gameplayCollisionChanged:false};
+   report.forestBorderPreview={status:"PASS",viewport:"1280x720",northCanopyTrees:19,northUnderstory:32,eastVegetationClusters:31,westBankVegetation:14,eastOverhangTrees:2,gameplayCollisionChanged:false};
+   phase="north and west bamboo fence around home garden screenshot";
+   await openDeviceBrowser();
+   const fencePage=await newPage({viewport:{width:1280,height:720}});
+   const fenceResponse=await fencePage.goto(origin+"/lab/psl02/");assert.equal(fenceResponse.status(),200);
+   await fencePage.waitForFunction(()=>document.getElementById("world")?.getBoundingClientRect().width>0,null,{timeout:15_000});
+   await fencePage.evaluate(()=>{pos={x:5.5,y:10};s={...s,x:5,y:10};follow(true);loadVisibleCodexCandidates();});
+   await fencePage.waitForFunction(()=>codexCandidateImages.has("yard-fence"),null,{timeout:20_000,polling:100});
+   await fencePage.screenshot({path:resolve(evidenceDir,"home-garden-north-west-fence-desktop.png"),fullPage:true});
+   report.homeGardenFencePreview={status:"PASS",viewport:"1280x720",candidate:"HOM-15",northSegments:8,westSegments:6,eastAndSouthOpen:true,gameplayCollisionChanged:false};
   assert.equal(report.npcActors, 0);
   assert.deepEqual(errors, []);
   assert.deepEqual(offOrigin, []);
