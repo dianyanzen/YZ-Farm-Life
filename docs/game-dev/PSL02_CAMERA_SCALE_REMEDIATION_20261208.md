@@ -25,7 +25,7 @@ The crop area is 8 × 6 tiles. Four HOM-20 modules span its north side; two HOM-
 ## Evidence
 
 - Native ImageGen source files and provenance are recorded in `game-assets/candidates/environments/psl02/production-masters/manifest.json`.
-- Desktop and mobile screenshots plus the full browser report are in `evidence/psl02-environment-art-20261208/fence-calibrated-v6/`.
+- Desktop and mobile screenshots plus the full browser report are in `evidence/psl02-environment-art-20261208/fence-calibrated-v7/`. The code under test is commit `5de06b93ffbd90bed4be2a399005701f164a7068`.
 - The screenshot review confirms straight horizontal north rails and a straight vertical west run, no diagonal fence members, and lower scale relative to the rendered character. The exact 25-degree source camera remains unmeasurable from these 2D images; owner visual approval is still pending.
 - `node tests/game-hd-farm-assets.mjs`: PASS — 54 exact PNG master hashes, RGBA decoding, alpha bounds and uniform scaling; 9 surface-material hashes and seamless edges.
 - Optimized isolated Tester build: PASS — 78 core checks; desktop, mobile portrait and mobile landscape PASS; 48/48 plots reachable; 0 console errors; 0 off-origin requests; 0 NPCs.
