@@ -22,7 +22,7 @@ The latest direction is adult chibi characters and compact miniature buildings, 
 | Dimension | Standard |
 |---|---|
 | Medium | Coherent HD stylized / pixel-inspired game art, not realistic objects mixed indiscriminately with small sprites |
-| Perspective | Shared camera/grid; compatible three-quarter exterior and top-down/three-quarter interior; review 25° orthographic candidate |
+| Perspective | Shared square grid and original 2D HD pixel art; top-down ground with readable front facades; cardinal built footprints and character views |
 | Palette | Warm earth, wood, cream, foliage green, terracotta and muted teal/blue water; brighter accents serve narrative and interaction; calibrate final values visually |
 | Materials | Consistent form and lighting response for wood, stone, tile, glass, water, soil, vegetation and metal |
 | Lighting | Coherent environmental source, grounded building contact shadows, consistent day/afternoon/night system |

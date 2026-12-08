@@ -16,7 +16,7 @@ The 24 November individual asset rule applies: distinct files for each entity, i
 
 ## HD stylized calibration
 
-Use high-resolution masters and coherent stylized adult chibi proportions. Compact buildings, oversized readable roofs, simplified furniture, vegetation and animals should be evaluated relative to the same character height. Natural layout and accessible routes remain mandatory. Start with a 25-degree orthographic camera as a comparison candidate. Preserve existing dialogue portraits. Set final ratios in the lab before mass production; do not hardcode proposed visual ratios into production collision or grids.
+Use high-resolution masters and coherent stylized adult chibi proportions. Compact buildings, oversized readable roofs, simplified furniture, vegetation and animals should be evaluated relative to the same character height. Natural layout and accessible routes remain mandatory. Calibrate original 2D HD pixel art on the shared square grid, using 58 visible standing world px per 40 world-px tile for the PSL-02 pilot. Record canvas size, visible body bounds, display size, pivot and footprint independently. Preserve existing dialogue portraits. Set final ratios in the lab before mass production; do not hardcode proposed visual ratios into production collision or grids.
 
 ## Related standards
 
