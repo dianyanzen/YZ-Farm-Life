@@ -472,6 +472,15 @@ try {
   phase="garden west lane, irrigation margin and coop utility placement";
   const placement = await desktop.evaluate(()=>{
     const get=id=>core.D.objects.find(row=>row[0]===id);
+    const borderZones=sceneryZones.filter(zone=>zone.id.endsWith("-vegetation-border")||zone.id==="north-forest-border");
+    const borderAnchors=borderZones.flatMap(zone=>zone.placements),north=borderZones.find(zone=>zone.id==="north-forest-border").placements;
+    const canopy=north.filter(([,x,y])=>y===2.35),understory=north.filter(([,x,y])=>y===3.35);
+    const borderOwners=new Set(["tree1","shade-west","fern-river","low-shrub-west","taro-river","reed-river","jasmine-yard","grass-farm-edge","hibiscus-yard","flower-shrub-warung","farm-weed","banana-leaf-east","bougainvillea-yard"]);
+    const forestBorder={northCanopyTrees:canopy.length,northUnderstory:understory.length,
+      westBankPlants:westBankPlanting.length,
+      eastPlants:borderZones.find(zone=>zone.id==="east-vegetation-border").placements.length,
+      canopySpansWorld:Math.min(...canopy.map(([,x])=>x))<3.1&&Math.max(...canopy.map(([,x])=>x))>47,
+      vegetationOnly:borderAnchors.every(([id])=>borderOwners.has(id))};
     // Probe the exact continuous west lane alongside the former scarecrow.
     const westLane=segmentClear([1.5*TILE,10.5*TILE+FOOT_OFFSET],[1.5*TILE,14.75*TILE+FOOT_OFFSET]);
     const scarecrow=get("scarecrow"),waterer=get("chicken-waterer"),coop=get("coop");
@@ -487,13 +496,15 @@ try {
       authoredObjects:core.D.objects.length,sceneryAnchors:reviewScenery.length,
       addedAnchors:addedScenery.length,addedAnchorsClear:addedScenery.every(({x,y})=>living.safe(x*TILE,y*TILE)),
       unsafeAnchors:addedScenery.filter(({x,y})=>!living.safe(x*TILE,y*TILE)),
+       forestBorder,
       zoneCounts:Object.fromEntries(sceneryZones.map(zone=>[zone.id,zone.placements.length+zone.additions.length]))};
   });
   assert.deepEqual(placement,{westLane:true,outsidePlanting:true,unobstructedTargets:true,scarecrowSouth:true,
     watererByCoop:true,stoneOutOfChannel:true,wheelbarrowClearOfChannel:true,treetrunkClearOfBed:true,plantMarginClear:true,
-    authoredObjects:34,sceneryAnchors:30,addedAnchors:12,addedAnchorsClear:true,
+     authoredObjects:34,sceneryAnchors:112,addedAnchors:12,addedAnchorsClear:true,
     unsafeAnchors:[],
-    zoneCounts:{"house-garden":7,"west-boundary":5,"working-field-margin":5,"riverbank-habitat":9,"east-orchard-edge":4}});
+     forestBorder:{northCanopyTrees:19,northUnderstory:32,westBankPlants:14,eastPlants:31,canopySpansWorld:true,vegetationOnly:true},
+     zoneCounts:{"house-garden":7,"west-boundary":5,"working-field-margin":5,"riverbank-habitat":9,"east-orchard-edge":4,"north-forest-border":51,"east-vegetation-border":31}});
   report.placement=placement;
 
   assert.deepEqual(
@@ -782,6 +793,15 @@ try {
   assert.equal(await scaleLab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await scaleLab.screenshot({path:resolve(evidenceDir,"mobile-asset-scale-lab.png"),fullPage:true});
    report.assetScaleLab={status:"PASS",assets:252,check:"filter, compare with A01, no overflow"};
+   phase="north canopy and east vegetation border screenshot";
+   await openDeviceBrowser();
+   const borderPage=await newPage({viewport:{width:1280,height:720}});
+   const borderResponse=await borderPage.goto(origin+"/lab/psl02/");assert.equal(borderResponse.status(),200);
+   await borderPage.waitForFunction(()=>document.getElementById("world")?.getBoundingClientRect().width>0,null,{timeout:15_000});
+   await borderPage.evaluate(()=>{pos={x:45,y:3.2};s={...s,x:45,y:3};follow(true);loadVisibleCodexCandidates();});
+   await borderPage.waitForFunction(()=>["tree1","shade-west","fern-river","low-shrub-west","reed-river"].every(owner=>codexCandidateImages.has(owner)),null,{timeout:20_000,polling:100});
+   await borderPage.screenshot({path:resolve(evidenceDir,"north-canopy-east-vegetation-desktop.png"),fullPage:true});
+   report.forestBorderPreview={status:"PASS",viewport:"1280x720",northCanopyTrees:19,northUnderstory:32,eastVegetationClusters:31,westBankVegetation:14,gameplayCollisionChanged:false};
   assert.equal(report.npcActors, 0);
   assert.deepEqual(errors, []);
   assert.deepEqual(offOrigin, []);

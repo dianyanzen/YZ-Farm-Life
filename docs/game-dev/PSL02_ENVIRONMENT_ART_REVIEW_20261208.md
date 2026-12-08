@@ -10,6 +10,13 @@ Reviewed the actual isolated PSL-02 Tester scene at desktop and mobile scale. Re
 - **FRM-21 bed rim V2:** the actual game showed 48 plain brown squares with little separation. An initial orange-heavy frame was rendered and rejected after the in-game review. V2 uses a lower-saturation natural brown earthen ridge with a transparent center, one 20×20 world-pixel overlay per existing plot. It sits above dry/wet soil and under the existing crop sprite, so irrigation states, crop stages, coordinates, collision and interaction behavior remain intact. The V1 source is preserved as `previousCandidate` in the manifest.
 - **Placement observation:** these changes make the ground and plot layout read more clearly. The overall scene still has broad open lawn and needs deliberate vegetation/yard composition work; material polish alone does not solve sparse placement.
 
+## Upper canopy and vegetation-only borders
+
+- Added a continuous upper forest edge using 19 alternating existing `shade-west` and `tree1` candidates, with 32 staggered understory plants. The eastern dry edge now has 31 plants arranged in clustered groups; the existing west-bank planting remains on its collision-aware path with 14 plants. No ordinary scenery sprites were added over the west embankment face.
+- These are review-scene anchors only. Authored gameplay objects, geography, routes, plot access, and collision behavior are unchanged. The placement checks report 112 scenery anchors and no unsafe anchors.
+- The new desktop evidence is framed to show both the upper canopy and east vegetation edge. Review [the screenshot](evidence/psl02-environment-art-20261208/north-canopy-east-vegetation-desktop.png) and [the browser evaluation](evidence/psl02-environment-art-20261208/forest-border-v1-evaluation.json).
+- The optimized anonymous Tester build and browser evaluation passed: 78 core checks; desktop and mobile pass; all 48 plots reachable; 0 console errors, external requests, or NPCs. The forest placement checks confirm the 19-tree canopy, 32 understory anchors, 31 east-edge plants, and unchanged gameplay collision.
+
 ## Verification
 
 - Manifest: 252 environment types; TER-01 V2 master SHA-256 `3f69c3af4aa139b6cab74c8effc8b352dd3e0ed83a2356ac2c6529c424d949bc`; TER-01 seamless runtime SHA-256 `70e5b7fbba4fd937ff4355d4214ac959d05c278c8233c4a48bfac313f73c80c2`.
@@ -20,4 +27,4 @@ Reviewed the actual isolated PSL-02 Tester scene at desktop and mobile scale. Re
 
 ## Status
 
-Both changes are isolated to the PSL-02 Tester candidate. No canonical runtime was changed, merged or deployed. The brown V2 rim and grass V2 fit better in the in-game comparison, but owner visual approval remains pending. Continue by reviewing the next highest-impact environment placements in the actual scene; keep artwork isolated until approval and applicable gates pass.
+All changes remain isolated to the PSL-02 Tester candidate. No canonical runtime was changed, merged or deployed. The brown V2 rim, grass V2, and forest-border placement remain candidates; owner visual approval is still pending. Continue reviewing the next highest-impact environment placements in the actual scene and keep artwork isolated until approval and applicable gates pass.

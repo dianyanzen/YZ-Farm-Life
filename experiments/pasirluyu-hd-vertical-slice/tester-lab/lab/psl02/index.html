@@ -1204,12 +1204,24 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
 
  // Local visual-only living-world pilot. No gameplay entities or collision mutation.
  // All locations are deterministic, outside authored footprints and transport corridors.
+ const northCanopy=Array.from({length:19},(_,i)=>[i%2===0?"shade-west":"tree1",i===18?47.3:3+i*(44.3/18),2.35]);
+ const understoryKinds=["fern-river","low-shrub-west","taro-river","reed-river","jasmine-yard","grass-farm-edge","hibiscus-yard","flower-shrub-warung"];
+ const northUnderstory=Array.from({length:32},(_,i)=>[understoryKinds[i%understoryKinds.length],.5+i*1.5,3.35]);
+ const eastEdgeKinds=["fern-river","low-shrub-west","banana-leaf-east","flower-shrub-warung","taro-river","reed-river","bougainvillea-yard","grass-farm-edge","hibiscus-yard"];
+ const eastEdge=Array.from({length:13},(_,i)=>[eastEdgeKinds[i%eastEdgeKinds.length],47.15,5.2+i]);
+ const eastClusters=Array.from({length:6},(_,i)=>[
+  ["fern-river",45.9,6.1+i*2.1],
+  ["low-shrub-west",46.7,6.45+i*2.1],
+  ["reed-river",47.35,5.85+i*2.1]
+ ]).flat();
  const sceneryZones=[
   {id:"house-garden",placements:[["yard-banana",.86,6.25],["jasmine-yard",1.5,4.8],["hibiscus-yard",5.5,4.8],["bougainvillea-yard",6.5,1.8],["fallen-leaf-yard",5.5,6.8]],additions:[["jasmine-yard",8,3.5],["hibiscus-yard",8.5,4.5]]},
   {id:"west-boundary",placements:[["low-shrub-west",1.5,7.8],["grass-farm-edge",1.5,15.8],["farm-weed",1.5,16.8]],additions:[["low-shrub-west",3,7],["grass-farm-edge",3,15]]},
   {id:"working-field-margin",placements:[["river-rock",19.83,17.6],["small-stone-west",11.65,10.6],["wildflower-north",29.5,4.8]],additions:[["wildflower-north",14.5,3.5],["grass-farm-edge",15.5,4]]},
   {id:"riverbank-habitat",placements:[["fern-river",27.5,8.8],["taro-river",27.5,12.8],["reed-river",27.5,16.8],["moss-river",27.5,10.8],["river-pebble",18.5,14.8]],additions:[["fern-river",28.5,3.5],["taro-river",29.5,4.5],["reed-river",30.5,5.5],["moss-river",28.5,6]]},
-  {id:"east-orchard-edge",placements:[["flower-shrub-warung",30.5,6.8],["banana-leaf-east",43.5,6.8]],additions:[["grass-farm-edge",40,4],["wildflower-north",41,4.5]]}
+  {id:"east-orchard-edge",placements:[["flower-shrub-warung",30.5,6.8],["banana-leaf-east",43.5,6.8]],additions:[["grass-farm-edge",40,4],["wildflower-north",41,4.5]]},
+  {id:"north-forest-border",placements:[...northCanopy,...northUnderstory],additions:[]},
+  {id:"east-vegetation-border",placements:[...eastEdge,...eastClusters],additions:[]}
  ];
  const reviewScenery=sceneryZones.flatMap(zone=>[...zone.placements,...zone.additions]);
  const addedScenery=sceneryZones.flatMap(zone=>zone.additions.map(([asset,x,y])=>({zone:zone.id,asset,x,y})));
