@@ -79,3 +79,11 @@ Integration boundary: the playable scene remains a static HTML Tester package un
 - **Production / Official readiness:** NOT APPROVED. Keep the Tester experiment isolated until owner visual review and applicable release gates.
 
 Next actionable work: finish a 251-row asset disposition matrix; improve the environment through purposeful zone clusters and boundary transitions; integrate the accepted scene into the canonical renderer with Legacy state; then capture real desktop/iPhone visual comparison and request owner art approval. Do not increase the catalog count to compensate for weak composition.
+
+## Follow-up: purposeful living-map composition
+
+The audit branch was consolidated into `main` by PR #31 at `6e19cc39273a2ad95ec96a20b5f16c93a4575fd6`. A clean follow-up branch adds 12 deterministic placements using existing, hash-verified master candidates. The scene now has 30 total scenery anchors across five purpose-labeled zones: house garden (7), west boundary (5), working-field margin (5), riverbank habitat (9), and east orchard edge (4). No new source art, NPCs, gameplay entities, collision changes, or procedural art were added.
+
+The smoke test checks every new anchor against building and farm footprints, interaction targets, the home footpath, road, river and bridge clearances. All 12 pass; the west route remains open; all 48 plots remain reachable. Candidate loading now tracks all repeated owner anchors so an image is fetched when any instance enters view. Updated screenshots and the complete report are in [`evidence/psl02-audit-20261208/`](evidence/psl02-audit-20261208/).
+
+The optimized build and browser smoke pass on this branch: desktop crop loop, mobile portrait/landscape controls, 78 core checks, 0 console errors, 0 off-origin requests, and 0 NPCs. This remains an anonymous static Tester experiment. The screenshot shows improved grouping but still large grass areas and incomplete zone dressing; visual acceptance against the owner reference is still pending. The 251-row matrix is unchanged: only the 60 candidates admitted to the isolated Tester are packaged, and this pass does not approve all scales or placements.
