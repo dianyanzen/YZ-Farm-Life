@@ -13,6 +13,7 @@ const caps={
 function target(asset, runtime){
  const id=asset.assetId, name=asset.name.toLowerCase(), group=id.split("-")[0];
  const current=runtime ? [Math.round(runtime.maxW*2),Math.round(runtime.maxH*2)] : null;
+ if(id==="FRM-21")return [[20,20],"Single 20×20 world-pixel overlay per existing crop tile; soil and crop state remain unchanged"];
  if(group==="TER"||/^INF-(01|03|04|05)$/.test(id)||/^WAT-(02|03)$/.test(id))
    return [[40,40],"Satu swatch tile; bukan skala fisik"];
  if(/pohon|rumpun bambu/.test(name)&&!/muda|bayangan|tajuk/.test(name)&&group!=="FX")
@@ -30,7 +31,7 @@ function target(asset, runtime){
 }
 
 export async function buildAssetScaleLab(output, masters, assets, runtimeRows, sha){
- assert.equal(assets.length,251,"Lab must cover the full HD master catalog");
+ assert.ok(assets.length>=251,"Lab must cover the full HD master catalog");
  const out=join(output,"lab/psl02-scale-assets");
  mkdirSync(out,{recursive:true});
  const runtime=new Map(runtimeRows.map(r=>[r.id,r]));
@@ -64,7 +65,7 @@ export async function buildAssetScaleLab(output, masters, assets, runtimeRows, s
   }));
   for(const row of batch){assert.ok(!seen.has(row.id),row.id);seen.add(row.id);total+=row.bytes;exported.push(row);}
  }
- assert.equal(seen.size,251);
+  assert.equal(seen.size,assets.length);
  assert.ok(total<=22*1024*1024,"Asset lab exceeded its isolated transfer budget");
  writeFileSync(join(out,"catalog.json"),JSON.stringify({sourceSha:sha,assets:exported,aggregateBytes:total},null,2)+"\n");
  console.log("PSL02_ASSET_SCALE_LAB=PASS "+JSON.stringify({sha,files:exported.length,aggregateBytes:total}));

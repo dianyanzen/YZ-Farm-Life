@@ -191,7 +191,7 @@ try {
       splashHidden: document.getElementById("boot-splash").hidden,
       worldVisible: !world.hidden, firstFrame: last > 0,
     }));
-    assert.deepEqual(firstScene,{props:51,surfaces:9,splashHidden:true,worldVisible:true,firstFrame:true},
+     assert.deepEqual(firstScene,{props:52,surfaces:9,splashHidden:true,worldVisible:true,firstFrame:true},
       "reveal waits for an entire rendered area");
     if(exerciseColdBoot) assert.equal(observedHeldAsset,true,"splash covers the world with an area asset pending");
     await page.evaluate(async () => {await loadCodexSurfaces();await loadCodexCandidates();}); // Explicit all-owner preload for QA only.
@@ -201,7 +201,7 @@ try {
     await page.waitForFunction(() => codexCandidateState.state !== "PENDING", null, { timeout: 180_000 });
     const candidateStatus = await page.evaluate(() => ({state:codexCandidateState.state,loaded:codexCandidateState.loaded,errors:codexCandidateState.errors,geometry:codexCandidateRows.map(row=>({owner:row.owner,...codexCandidateGeometry(row)}))}));
     assert.equal(candidateStatus.state,"READY");
-    assert.deepEqual(candidateStatus.loaded,["ambient-bee","ambient-butterfly","ambient-dragonfly","ambient-sparrow","banana","banana-leaf-east","benchN","benchS","bougainvillea-yard","chicken-waterer","coconut-west","compost","coop","fallen-leaf-yard","farm-weed","feeder","fern-river","fertilizer-sack","flower-shrub-warung","grass-farm-edge","guava-west","hibiscus-yard","home-pot","jackfruit-east","jasmine-yard","laundry-rack","low-shrub-west","mango-south","moss-river","nursery","papaya-west","porch-bench","rambutan-north","reed-river","river-pebble","scarecrow","seed-sack","shade-west","shed-crate","shed-woodpile","small-stone-west","straw-bundle","table","taro-river","tree1","tree2","tree3","tree4","warung-bin","wheelbarrow","wildflower-north"]);
+    assert.deepEqual(candidateStatus.loaded,["ambient-bee","ambient-butterfly","ambient-dragonfly","ambient-sparrow","banana","banana-leaf-east","benchN","benchS","bougainvillea-yard","chicken-waterer","coconut-west","compost","coop","fallen-leaf-yard","farm-weed","feeder","fern-river","fertilizer-sack","flower-shrub-warung","grass-farm-edge","guava-west","hibiscus-yard","home-pot","jackfruit-east","jasmine-yard","laundry-rack","low-shrub-west","mango-south","moss-river","nursery","papaya-west","plot-rim","porch-bench","rambutan-north","reed-river","river-pebble","scarecrow","seed-sack","shade-west","shed-crate","shed-woodpile","small-stone-west","straw-bundle","table","taro-river","tree1","tree2","tree3","tree4","warung-bin","wheelbarrow","wildflower-north"]);
     assert.deepEqual(candidateStatus.errors,[]);
     assert.equal(await page.evaluate(()=>ambientActorPositions(0).length),4);
     assert.equal(await page.evaluate(()=>ambientActorPositions(10).every(([,x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&x<=MW&&y<=MH)),true);
@@ -329,9 +329,11 @@ try {
       return rgba.every((value,index)=>index%4!==3||value===255);
     });
     const keys = Object.keys(s.plots);
-    let tiles = 0, draws = 0, mismatches = 0, expected;
+    let tiles = 0, draws = 0, bedRims = 0, mismatches = 0, expected;
+    const rim = codexCandidateImages.get("plot-rim");
     const drawImage = ctx.drawImage;
     ctx.drawImage = (image, x, y, w, h) => {
+      if (image === rim?.image) { bedRims++; const g=rim.geometry; if(x!==tx*TILE-g.pivotX||y!==ty*TILE+TILE-g.pivotY||w!==g.width||h!==g.height)mismatches++; return; }
       draws++;
       if (!expected || image !== expected || x !== tx*TILE || y !== ty*TILE || w !== TILE || h !== TILE) mismatches++;
     };
@@ -343,9 +345,9 @@ try {
         rows.forEach((plot,i) => { expected=textures[i+1]; paintPlot(x,y,plot); });
       }
     } finally { ctx.drawImage = drawImage; }
-    return { tiles, draws, mismatches, opaque, textures: new Set(textures).size, savedPlotsUntouched: keys.join() === Object.keys(s.plots).join() };
+    return { tiles, draws, bedRims, mismatches, opaque, textures: new Set(textures).size, savedPlotsUntouched: keys.join() === Object.keys(s.plots).join() };
   });
-  assert.deepEqual(soilCheck, { tiles: 48, draws: 96, mismatches: 0, opaque: true, textures: 3, savedPlotsUntouched: true }, "plain soil is continuous with shared tilled and wet overrides");
+  assert.deepEqual(soilCheck, { tiles: 48, draws: 96, bedRims:144, mismatches: 0, opaque: true, textures: 3, savedPlotsUntouched: true }, "plain soil is continuous with shared tilled and wet overrides plus one art rim per plot");
   report.soil = soilCheck;
   const irrigationCheck=await desktop.evaluate(()=>{
     const current=s, sides=[];
@@ -773,13 +775,13 @@ try {
   scaleLab.on("request",request=>{if(new URL(request.url()).origin!==origin)offOrigin.push(request.url());});
   const labResponse = await scaleLab.goto(origin+"/lab/psl02-asset-scale.html");
   assert.equal(labResponse.status(),200);
-  await scaleLab.waitForFunction(() => document.querySelector("#asset")?.options.length===251,null,{timeout:30_000,polling:100});
+   await scaleLab.waitForFunction(() => document.querySelector("#asset")?.options.length===252,null,{timeout:30_000,polling:100});
   await scaleLab.locator("#query").fill("PSL02-WO-403");
   await scaleLab.waitForFunction(() => document.querySelector("#metrics")?.textContent.includes("PSL02-WO-403"),null,{timeout:20_000,polling:100});
   assert.equal(await scaleLab.locator("#asset option").count(),1);
   assert.equal(await scaleLab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await scaleLab.screenshot({path:resolve(evidenceDir,"mobile-asset-scale-lab.png"),fullPage:true});
-  report.assetScaleLab={status:"PASS",assets:251,check:"filter, compare with A01, no overflow"};
+   report.assetScaleLab={status:"PASS",assets:252,check:"filter, compare with A01, no overflow"};
   assert.equal(report.npcActors, 0);
   assert.deepEqual(errors, []);
   assert.deepEqual(offOrigin, []);

@@ -1,4 +1,4 @@
-﻿{
+{
     "schemaVersion":  1,
     "project":  "YZ Farm Life",
     "scene":  "PSL-02",
@@ -14097,6 +14097,106 @@
                            "speciesOwnerApproval": "PENDING"
                        },
                        "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                   },
+                   {
+                       "assetId": "FRM-21",
+                       "ownerId": "yanzen-farm-plot-earthen-rim",
+                       "name": "Raised earthen crop-bed rim",
+                       "sourceFile": "masters/FRM-21-raised-earthen-bed-rim-v2.png",
+                       "runtimeFile": null,
+                       "variant": "single-transparent-rounded-square-natural-brown-soil-rim-v2",
+                       "canvasSize": [
+                           1254,
+                           1254
+                       ],
+                       "visibleAlphaBoundsThreshold32": [
+                           148,
+                           164,
+                           1103,
+                           1100
+                       ],
+                       "alphaRange": [
+                           0,
+                           255
+                       ],
+                       "sourceSHA256": "2f0cae291be3644124320707ab5f32e29a7fb803f28af4b47d0d2a3a98903342",
+                       "gitBlob": "92d1e2aab5d8ce48de25e3081512e64d2e6c65e1",
+                       "provenance": "Native Codex ImageGen call exec-229006f5-209e-41a4-97f1-2d8d51c85dfd; generated 2026-12-08",
+                       "styleReference": "PSL-02 Tester in-game grass-v2 desktop/mobile screenshots 2026-12-08; 25-degree fixed-camera environment",
+                       "generationPrompt": "Create one original transparent game-art asset: a single square garden plot rim for YZ Farm Life, matching the game's warm hand-painted 3D chibi rural Indonesian world. Top-down orthographic crop-bed tile aligned to the square game grid, viewed 25 degrees above ground as in the fixed game camera. Show only a complete low raised organic earthen ridge forming a rounded square frame around an EMPTY CENTER. Keep the soil ridge thin and low, only 7 percent of the tile width on each side; at 40 world pixels it must read as a subtle compacted dark-brown soil lip, not a wall, brick, wood, or masonry. Use natural low-saturation deep chocolate umber and warm dark loam with subtle soft painterly highlights, no orange, red, terracotta, or saturated colors. The central opening must be fully transparent RGBA so the game's existing dry soil, tilled soil, wet soil, and crops show through cleanly; outer area also transparent. Softly uneven hand-packed texture, rounded corners, restrained detail, readable at small game scale and consistent with refined farm materials. Keep the rim centered with generous 10 percent transparent canvas padding, full silhouette visible. No soil fill in the center, no ground plane, shadow, plants, stones, wood, tools, seeds, weeds, water, text, symbols, collage, or background. One independent object only.",
+                       "candidatePlacement": {
+                           "status": "REVIEW_REQUIRED",
+                           "proposedOwner": "All 48 established crop plot cells in the isolated PSL-02 lab",
+                           "footprintTiles": [
+                               1,
+                               1
+                           ],
+                           "displaySizeWorldPx": [
+                               20,
+                               20
+                           ],
+                           "footAnchor": "bottom-center at tile ground anchor",
+                           "zDepth": "soil rim overlays soil and is under crop sprite"
+                       },
+                       "consumer": "Isolated PSL-02 Tester lab only; no canonical game runtime use",
+                       "qa": {
+                           "imageDecode": "PASS",
+                           "nativeRGBA": "PASS",
+                           "alphaRange": [
+                               0,
+                               255
+                           ],
+                           "alphaBoundsThreshold32": [
+                               148,
+                               164,
+                               1103,
+                               1100
+                           ],
+                           "centerHole": "PASS: center pixel alpha 0; empty transparent center",
+                           "boundaryCheck": "PASS: no alpha >= 32 touches canvas edges",
+                           "visualReview": "PASS as isolated V2 framed plots in desktop and mobile game screenshots; V1 rejected for orange-heavy color",
+                           "runtimeScale": "PASS: one 20?20 world-pixel frame per fixed 20?20 world-pixel plot tile",
+                           "desktopMobile": "PASS: PSL-02 optimized Tester desktop, portrait mobile and landscape; gameplay, plot reachability and crop states retained",
+                           "ownerVisualApproval": "PENDING"
+                       },
+                       "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+                       "previousCandidate": {
+                           "sourceFile": "masters/FRM-21-raised-earthen-bed-rim.png",
+                           "sourceSHA256": "645bb2b0ea7f4294e13f6d64198e84c64e7d1cfc6c078c59dbbd1bf6e3ed4e91",
+                           "gitBlob": "7962ef626f55b29597b3605fe71ceedf02072a74",
+                           "provenance": "Native Codex ImageGen call exec-62265a65-1a9f-448a-ae99-54159f7c16da; generated 2026-12-08",
+                           "generationPrompt": "Create one original high-resolution game asset: a single square low raised earthen garden-bed rim for YZ Farm Life, a refined warm painterly 3D chibi rural Indonesian farming game. Strict overhead/top-down orthographic view aligned to a square 1x1 gameplay tile; viewed from 25 degrees above the ground plane, consistent with the game's fixed camera. Show only an irregular hand-packed dark umber soil ridge that forms a complete rounded-square frame around an EMPTY CENTER. The center opening must be completely transparent, as must all outer canvas area beyond the soil ridge. The central opening has clean transparent RGBA with no soil, color, shadow, plants, or checker pattern. The bed rim is earthy and softly sculpted, with small clumps and subtle terracotta-brown highlights, but a simple readable silhouette at 40 world pixels; no wood, stones, straw, crops, seeds, weeds, footprints, water, tools, text, ground plane, cast shadow, second object, scene, collage, or border. All four sides and corners are visible, symmetric enough to repeat in a tidy 8-by-6 cultivated plot grid. Keep the ridge narrow, approximately 10% of the tile width on each side, to leave room for existing crop art in the transparent center. Center the complete outline with 8% transparent padding on each canvas edge. True transparent RGBA.",
+                           "canvasSize": [
+                               1254,
+                               1254
+                           ],
+                           "visibleAlphaBoundsThreshold32": [
+                               100,
+                               103,
+                               1149,
+                               1135
+                           ],
+                           "qa": {
+                               "imageDecode": "PASS",
+                               "nativeRGBA": "PASS",
+                               "alphaRange": [
+                                   0,
+                                   255
+                               ],
+                               "alphaBoundsThreshold32": [
+                                   100,
+                                   103,
+                                   1149,
+                                   1135
+                               ],
+                               "centerHole": "PASS: center pixel alpha 0; empty transparent center",
+                               "boundaryCheck": "PASS: no alpha >= 32 touches canvas edges",
+                               "visualReview": "REJECTED after in-game review: too orange and visually heavy against the established PSL-02 soil and grass",
+                               "runtimeScale": "PENDING",
+                               "desktopMobile": "PENDING",
+                               "ownerVisualApproval": "PENDING"
+                           }
+                       }
                    }
                ]
 }

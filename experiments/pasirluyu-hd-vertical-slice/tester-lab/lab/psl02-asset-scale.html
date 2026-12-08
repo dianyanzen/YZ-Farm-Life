@@ -80,5 +80,5 @@ function step(i){if(!visible.length)return;const n=(visible.findIndex(r=>r.id===
 $("group").onchange=filter;$("query").oninput=filter;$("asset").onchange=()=>choose($("asset").value);
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("width").oninput=$("height").oninput=compare;
 $("reset").onclick=()=>choose($("asset").value);
-(async()=>{const [r,im]=await Promise.all([fetch("/lab/psl02-scale-assets/catalog.json"),load(a01.file)]);if(!r.ok)throw Error("Katalog belum diterbitkan");const data=await r.json();all=data.assets;imageA01=im;if(all.length!==251)throw Error("Katalog tidak lengkap");for(const g of new Set(all.map(r=>r.group)))$("group").add(new Option(labels[g]||g,g));filter();})().catch(e=>{$("status").textContent=e.message});
+(async()=>{const [r,im]=await Promise.all([fetch("/lab/psl02-scale-assets/catalog.json"),load(a01.file)]);if(!r.ok)throw Error("Katalog belum diterbitkan");const data=await r.json();all=data.assets;imageA01=im;if(all.length<251)throw Error("Katalog tidak lengkap");for(const g of new Set(all.map(r=>r.group)))$("group").add(new Option(labels[g]||g,g));filter();})().catch(e=>{$("status").textContent=e.message});
 </script></html>
