@@ -2,7 +2,10 @@
   "schemaVersion": 1,
   "status": "evaluation-contract-not-production-configuration",
   "world": {
-    "gridTiles": [48, 24],
+    "gridTiles": [
+      48,
+      24
+    ],
     "logicalTilePixels": 40,
     "referenceCameraDegrees": 25
   },
@@ -11,14 +14,31 @@
     "characterUsesExistingPlayerAsset": true,
     "depthSortedWithEnvironment": true,
     "interactionTargets": 13,
-    "nurseryFootprint": [7, 6, 1, 1],
-    "nurseryInteractionTarget": [7, 7]
+    "nurseryFootprint": [
+      7,
+      6,
+      1,
+      1
+    ],
+    "nurseryInteractionTarget": [
+      7,
+      7
+    ]
   },
   "gameLogic": {
     "plots": 48,
     "reachablePlots": 48,
-    "restTargetTile": [3, 4],
-    "actions": ["hoe", "plant", "water", "rest-at-home", "harvest"],
+    "restTargetTile": [
+      3,
+      4
+    ],
+    "actions": [
+      "hoe",
+      "plant",
+      "water",
+      "rest-at-home",
+      "harvest"
+    ],
     "cropStages": 4,
     "wateredRestDaysPerGrowthStage": 1,
     "waterRequiredForGrowth": true,
@@ -31,11 +51,26 @@
     "pipeNetworkVerified": false,
     "pressureOrFlowModeled": false,
     "drainageModeled": false,
-    "scienceClaim": "The pilot does not establish real water source, infrastructure, pressure, flow, or drainage."
+    "scienceClaim": "The pilot does not establish real water source, infrastructure, pressure, flow, or drainage.",
+    "renderedNetworkQA": {
+      "sourceInRiver": true,
+      "riserOnBank": true,
+      "intakeToTankToTapToChannelContinuous": true,
+      "irrigationOutsideAll48Plots": true,
+      "playerToggleChangesPlotMoisture": true,
+      "evidence": "docs/game-dev/evidence/psl02-audit-20261208/build-evidence.json",
+      "limitation": "Visual connection and moisture-state interaction are verified; source supply, pressure, flow, distribution hydraulics, and drainage are not simulated."
+    }
   },
   "uiUx": {
-    "desktopViewport": [1280, 900],
-    "mobileViewport": [390, 844],
+    "desktopViewport": [
+      1280,
+      900
+    ],
+    "mobileViewport": [
+      390,
+      844
+    ],
     "desktopKeyboardNavigation": true,
     "mobileTouchJoystick": true,
     "mobileHorizontalOverflow": false,

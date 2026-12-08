@@ -6,6 +6,8 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from "node:os";
 import { resolve, join, relative, sep } from "node:path";
 import sharp from "sharp";
+import {packageIrrigationArt} from "./psl02-irrigation-art.mjs";
+import {buildAssetScaleLab} from "./build-psl02-asset-scale-lab.mjs";
 
 const root = resolve("experiments/pasirluyu-hd-vertical-slice/tester-lab");
 const output = resolve("dist-psl02-tester");
@@ -103,15 +105,19 @@ assert.equal(new Set(records.map(a=>a.runtimeSHA256)).size,60,"Runtime files mus
 const sourceBytes=records.reduce((n,r)=>n+r.sourceBytes,0);
 const runtimeBytes=records.reduce((n,r)=>n+r.runtimeBytes,0);
 assert.ok(runtimeBytes<=15*1024*1024,"60-asset transfer budget exceeded");
-const html=originalHtml.replace(propPattern,"const codexCandidateRows="+JSON.stringify(optimized)+";").replace(materialPattern,"const codexSurfaceRows="+JSON.stringify(optimizedSurfaces)+";");
+const fixtureRows=await packageIrrigationArt(output,catalog,resolve(manifestPath,".."));
+const irrigationPattern=/const irrigationAssetRows=\[\];/;
+assert.match(originalHtml,irrigationPattern);
+const html=originalHtml.replace(irrigationPattern,"const irrigationAssetRows="+JSON.stringify(fixtureRows)+";").replace(propPattern,"const codexCandidateRows="+JSON.stringify(optimized)+";").replace(materialPattern,"const codexSurfaceRows="+JSON.stringify(optimizedSurfaces)+";");
 for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new Function(m[1]);
 writeFileSync(join(output,labPath),html);
-const report={schemaVersion:1,sourceSha:sha,scope:"anonymous static PSL-02 Tester, 60 Codex assets only",sourceBytes,runtimeBytes,records};
+await buildAssetScaleLab(output, resolve(manifestPath,".."), manifest.assets, rows, sha);
+const report={schemaVersion:1,sourceSha:sha,scope:"anonymous static PSL-02 Tester, 60 Codex assets only",sourceBytes,runtimeBytes,records,irrigationArt:fixtureRows};
 writeFileSync(join(output,"lab/psl02/runtime-asset-manifest.json"),JSON.stringify(report,null,2)+"\n");
 console.log("PSL02_RUNTIME_OPTIMIZATION="+JSON.stringify({sourceSha:sha,sourceBytes,runtimeBytes,files:records.length}));
 run("scripts/deploy/smoke-psl02-evaluation.mjs",[evidence],{...process.env,YZ_PSL02_TESTER_ROOT:output,YZ_PSL02_PORTABLE_CHROMIUM:"1",PSL02_EVALUATION_BASE_URL:""});
 const browserReport=JSON.parse(readFileSync(join(evidence,"psl02-evaluation.json"),"utf8"));
-assert.equal(browserReport.status,"PASS");assert.equal(browserReport.externalRequests,0);assert.equal(browserReport.consoleErrors,0);
+assert.equal(browserReport.status,"PASS");assert.equal(browserReport.externalRequests,0);assert.equal(browserReport.consoleErrors,0);assert.ok(browserReport.collision,"collision report must be included in Tester evidence");
 for(const device of ["desktop","mobile","landscape"])assert.equal(browserReport[device]?.status,"PASS");
-writeFileSync(join(output,"lab/psl02/build-evidence.json"),JSON.stringify({sourceSha:sha,status:"PASS",scope:"anonymous static candidate only; visual approval pending",game:browserReport.game,desktop:browserReport.desktop,mobile:browserReport.mobile,landscape:browserReport.landscape,externalRequests:0,consoleErrors:0,sourceBytes,runtimeBytes},null,2)+"\n");
+writeFileSync(join(output,"lab/psl02/build-evidence.json"),JSON.stringify({sourceSha:sha,status:"PASS",scope:"anonymous static candidate only; visual approval pending",game:browserReport.game,soil:browserReport.soil,placement:browserReport.placement,collision:browserReport.collision,desktop:browserReport.desktop,mobile:browserReport.mobile,landscape:browserReport.landscape,irrigation:browserReport.irrigation,irrigationNetwork:browserReport.irrigationNetwork,dynamicRiver:browserReport.dynamicRiver,westBoundary:browserReport.westBoundary,assetScaleLab:browserReport.assetScaleLab,externalRequests:0,consoleErrors:0,sourceBytes,runtimeBytes},null,2)+"\n");
 console.log("PSL02_OPTIMIZED_TESTER=PASS; source="+sha);
