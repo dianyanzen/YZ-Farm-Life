@@ -583,8 +583,47 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function sceneryAt(id,x,y){return spriteDescriptor(id,x*TILE,y*TILE)}
  const SOLID_SCENERY=new Set(["yard-banana","river-rock","jasmine-yard","hibiscus-yard","bougainvillea-yard","low-shrub-west","flower-shrub-warung","fern-river","taro-river","reed-river","river-pebble","small-stone-west"]);
  function sceneryFootBlocked(x,y){for(const [id,sx,sy] of reviewScenery)if(SOLID_SCENERY.has(id)&&spriteFootBlocked(sceneryAt(id,sx,sy),x,y,"decoration"))return true;return false}
+ // One authored boundary: the west embankment above the main road. No new exit or route.
+ const westBankEnd=core.D.roads[0].c[0][1]*MH-.07*MH/2-5;
+ const westBankKnots=[[0,TILE],[45,16],[90,19],[138,16],[183,20],[225,17],[278,19],[325,16],[westBankEnd,TILE]];
+ function westBankX(y){
+  if(y<=0||y>=westBankEnd)return TILE;
+  let i=1;while(y>westBankKnots[i][0])i++;
+  const [a,x]=westBankKnots[i-1],[b,z]=westBankKnots[i],t=(y-a)/(b-a);
+  return x+(z-x)*t*t*(3-2*t);
+ }
+ const westBankProfile=Array.from({length:Math.ceil(westBankEnd)+1},(_,i)=>{
+  const y=Math.min(i,westBankEnd);return [westBankX(y),y];
+ });
+ function westBankPath(inset=0){
+  const p=new Path2D();p.moveTo(0,0);
+  for(const [x,y] of westBankProfile)p.lineTo(Math.max(0,x-inset),y);
+  p.lineTo(0,westBankEnd);p.closePath();return p;
+ }
+ const westBankFace=westBankPath(),westBankCrown=westBankPath(4);
+ const westBankPlanting=[["fern-river",91],["low-shrub-west",102],["grass-farm-edge",119],
+  ["fern-river",173],["low-shrub-west",179],["fern-river",207],["grass-farm-edge",228],
+  ["low-shrub-west",251],["fern-river",267],["low-shrub-west",283],["grass-farm-edge",316],
+  ["fern-river",336],["low-shrub-west",350],["grass-farm-edge",367]];
+ function paintWestBank(){
+  if(camera.x>30)return;
+  ctx.fillStyle="#66563a";ctx.fill(westBankFace);
+  ctx.save();ctx.clip(westBankFace);
+  ctx.globalAlpha=.28;ctx.fillStyle=artMaterial("bank","#9b8158");ctx.fill(westBankFace);
+  ctx.globalAlpha=1;ctx.fillStyle="#657641";ctx.fill(westBankCrown);
+  ctx.globalAlpha=.26;ctx.fillStyle=artMaterial("grass","#849655");ctx.fill(westBankCrown);
+  ctx.globalAlpha=1;
+  for(let i=0;i<westBankPlanting.length;i++){
+   const [,y]=westBankPlanting[i],x=westBankX(y);
+   oval(ctx,x-9,y-2,6.5+i%3,4+i%4,i%2?"#415b3b78":"#78904e66");
+   if(i%3===0)oval(ctx,x-2.5,y+7,1.4,3.5,"#b0976659");
+  }
+  ctx.restore();
+  // Roots sit behind the scarp. Overhanging leaves do not create more collision.
+  for(const [id,y] of westBankPlanting)paintReviewProp(id,westBankX(y)-3.5,y);
+ }
  function groundAt(x,y){
-  if(x<TILE+FOOT_RADIUS||x>MW-TILE-FOOT_RADIUS||y<TILE+FOOT_OFFSET+FOOT_RADIUS||y>MH-TILE+FOOT_OFFSET-FOOT_RADIUS)return false;
+  if(x<westBankX(y)+FOOT_RADIUS||x>MW-TILE-FOOT_RADIUS||y<TILE+FOOT_OFFSET+FOOT_RADIUS||y>MH-TILE+FOOT_OFFSET-FOOT_RADIUS)return false;
   for(const o of core.D.objects){if(o[6]==="building"){if(objectBoxContains(o,x,y,FOOT_RADIUS))return false;continue}const sprite=objectSprite(o);if(sprite?spriteFootBlocked(sprite,x,y,o[6]):objectBoxContains(o,x,y,FOOT_RADIUS))return false}
   if(sceneryFootBlocked(x,y))return false;
   const river=closestBoundary(x,y,riverBoundary),deck=closestBoundary(x,y,deckBoundary);
@@ -1357,6 +1396,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  curve(D.water,WATER_EDGE,"#336b68",[],true);
  curve(D.water,.101,artMaterial("water","#508b96",true),[],true);
  paintDynamicRiver(ambientTime);
+ paintWestBank();
  paintRoadSurfaces(D.roads);
  for(const road of D.roads.slice(0,2))curve(road.c,.0025,"#e1d8b198",[.018,.012]);
  curve(D.deck,.095,"#665d49");

@@ -429,6 +429,44 @@ try {
   await desktop.emulateMedia({reducedMotion:"no-preference"});
   report.dynamicRiver={...dynamicRiver,reducedMotion:true};
 
+  phase="west embankment, road clearance and visual evidence";
+  async function auditWestBank(page, label) {
+    const result=await page.evaluate(()=>{
+      const samples=[145,151,160,198,214,237,244,258,273,292,301,320,330,358,374];
+      ctx.save();ctx.setTransform(1,0,0,1,0,0);
+      const visibleFaceMatchesCollision=samples.every(y=>{
+        const x=westBankX(y);
+        return ctx.isPointInPath(westBankFace,x-1,y)&&!groundAt(x-1,y)&&
+          !ctx.isPointInPath(westBankFace,x+2,y)&&groundAt(x+2,y);
+      });
+      ctx.restore();
+      const roadY=core.D.roads[0].c[0][1]*MH;
+      const roadStaysOpen=westBankEnd<roadY-mainRoadHalfWidth&&
+        segmentClear([TILE+FOOT_RADIUS+.2,roadY],[TILE*5,roadY]);
+      const decorCanOverhang=westBankPlanting.some(([id,y])=>{
+        const sp=spriteDescriptor(id,westBankX(y)-3.5,y);
+        for(let sy=y-14;sy<y-2;sy++)for(let sx=Math.ceil(westBankX(sy)+2);sx<28;sx++){
+          if(spriteContains(sp,sx,sy)&&groundAt(sx,sy))return true;
+        }
+        return false;
+      });
+      const x=westBankX(237)+4;
+      const stop=slideStep(x,237,-8,0);
+      const doesNotCross=stop[0]>=westBankX(stop[1])+FOOT_RADIUS&&groundAt(...stop);
+      return {samples:samples.length,visibleFaceMatchesCollision,roadStaysOpen,decorCanOverhang,doesNotCross};
+    });
+    assert.deepEqual(result,{samples:15,visibleFaceMatchesCollision:true,roadStaysOpen:true,
+      decorCanOverhang:true,doesNotCross:true},label);
+    const previous=await page.evaluate(()=>{
+      const previous={...pos};release();pos={x:2,y:11};follow(true);return previous;
+    });
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await page.screenshot({path:resolve(evidenceDir,`west-embankment-${label}.png`),fullPage:true});
+    await page.evaluate(previous=>{pos=previous;follow(true)},previous);
+    return result;
+  }
+  report.westBoundary={desktop:await auditWestBank(desktop,"desktop")};
+
   phase="garden west lane, irrigation margin and coop utility placement";
   const placement = await desktop.evaluate(()=>{
     const get=id=>core.D.objects.find(row=>row[0]===id);
@@ -612,6 +650,7 @@ try {
     hasTouch: true,
     isMobile: true,
   });
+  report.westBoundary.mobile=await auditWestBank(mobile,"mobile");
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.equal(await mobile.locator("#stick").count(),0);
   assert.equal(await mobile.locator("#wasd-pad button").count(),4);
