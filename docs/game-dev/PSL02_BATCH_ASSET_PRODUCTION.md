@@ -30,7 +30,7 @@ These nine objects currently have procedural fallback in this lab. Search the ex
 | tree3 | 42,12 | Distinct individual tree | P0 |
 | tree4 | 45,13 | Distinct individual tree | P0 |
 
-Pilot candidates: banana, tree1, faucet. Use existing 25-degree camera direction as calibration reference, original warm Sundanese stylized chibi artwork, isolated transparent background, no labels or other objects. HD V2 reference is 58 world px standing character and 40 world px tile; these are lab targets, not a new production scale contract. Define exact displayed dimensions and pivots by comparison in the lab rather than guessing from generation canvas size. Preserve ground footprints and target access.
+Pilot candidates: banana, tree1, faucet. Author original warm Sundanese 2D HD pixel art on the shared square grid, with cardinal placement for built props, isolated transparent background, and one object per file. HD V2 reference is 58 world px standing character and 40 world px tile; these are lab targets, not a new production scale contract. Define exact displayed dimensions and pivots by comparison in the lab rather than guessing from generation canvas size. Preserve ground footprints and target access.
 
 P1 after pilot: remaining P0 bindings, then evaluate terrain, riverbank, road and bridge surfaces and vegetation against approved geography. Keep water and road seams, bridge dependencies and farming access unchanged. P2: density and decorative details only after layout approval; establish one owner per instance and collision/occlusion rules. Do not add new buildings, NPCs, portals, animals or gameplay merely to reach an arbitrary asset count. The earlier conversational 130-file estimate is not an inventory or a commitment.
 
