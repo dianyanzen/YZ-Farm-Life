@@ -6033,65 +6033,80 @@
                               },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
                    },
-                   {
+                                      {
                        "assetId":  "TER-01",
                        "ownerId":  "psl02-ground-short-tropical-grass",
-                       "name":  "Rumput pendek tropis",
-                       "sourceFile":  "masters/TER-01-short-tropical-grass-imagegen.png",
-                       "candidateFile":  "derived/TER-01-short-tropical-grass-seamless-v1.png",
+                       "name":  "Rumput pendek tropis ImageGen V2",
+                       "sourceFile":  "masters/TER-01-imagegen-v2.png",
+                       "candidateFile":  "derived/TER-01-short-tropical-grass-imagegen-v2.png",
                        "runtimeFile":  null,
-                       "variant":  "seamless-surface-v1",
+                       "variant":  "imagegen-v2-seamless-64px-edge-blend",
                        "canvasSize":  [
-                                          1254,
-                                          1254
-                                      ],
+                           1254,
+                           1254
+                       ],
                        "colorMode":  "RGB",
-                       "sourceSHA256":  "97691852aeff197032ae85fe9de108d3b9b0b1c839c3ad1c6e6e7218a853010e",
-                       "sourceGitBlob":  "9ea499931712a54c412480fb4b415c21918c1dfd",
-                       "candidateSHA256":  "55d7766c380ff306b4b91e9f7425d3ff9f44a45ebc2d081edd5bf1d6dbb24cee",
-                       "candidateGitBlob":  "6e19147c83074c27cf397550e1d473b1ac1abae2",
-                       "gitBlob":  "9ea499931712a54c412480fb4b415c21918c1dfd",
-                       "provenance":  "Native Codex ImageGen call exec-d456cc0c-5079-48e2-ad7d-5965fc20974a; generated 2026-12-06. Deterministic CPU seam derivative by scripts/game-assets/seamless-material.py --blend-px 64; original preserved byte-for-byte.",
-                       "styleReference":  "game-assets/candidates/environments/psl02/ywis-hd/masters/W03-tank-stand.png; game-assets/masters/terrain/psl-02/revitalization-v2/grass-master.png",
-                       "generationPrompt":  "Square seamless short tropical grass ground material, subtle painterly fine blades and small low-profile grass clumps, medium green base, calm even detail, no focal objects.",
-                       "consumer":  "Current baseline: src/lib/game/modular-outdoor.ts meadow()/paintTerrain() called via drawModularGround() by Canvas src/lib/game/draw-world.ts and Phaser src/lib/game/phaser-world.ts; candidate not integrated.",
+                       "sourceSHA256":  "3f69c3af4aa139b6cab74c8effc8b352dd3e0ed83a2356ac2c6529c424d949bc",
+                       "sourceGitBlob":  "82b48543b84a6780f069d72e59cd7033a8a6a21e",
+                       "candidateSHA256":  "70e5b7fbba4fd937ff4355d4214ac959d05c278c8233c4a48bfac313f73c80c2",
+                       "candidateGitBlob":  "e153b5eb4d63e2c66114b8c29b362bc96cd385a5",
+                       "gitBlob":  "82b48543b84a6780f069d72e59cd7033a8a6a21e",
+                       "provenance":  "Built-in ImageGen call exec-17f359ab-488a-4e40-87d6-e842ba37d885; generated 2026-12-08 and preserved unchanged. CPU-only 64px toroidal edge blend with sharp produced the separate seamless candidate. Original TER-01 master and derived candidate are preserved at their prior paths and hashes.",
+                       "styleReference":  "PSL-02 current in-game ground and the existing 251-row asset review contact sheets.",
+                       "generationPrompt":  "Use case: stylized-concept. Asset type: seamless repeating top-down ground material for the YZ Farm Life PSL-02 HD game world. Primary request: create one premium, natural Indonesian village-farm lawn texture tile that can repeat seamlessly across a large playable field. Style/medium: richly illustrated hand-painted 2D game environment art, warm soft painterly shading, cohesive with the in-game environment style; not photorealistic, not 3D render, not pixel art. Composition/framing: perfectly orthographic straight-down ground view, uniform tile coverage edge-to-edge, no horizon or perspective, no single focal point; details distributed evenly so repeated tiling is unobtrusive. Materials/textures: dense but readable fine tropical lawn, varied deep and mid greens, delicate leaf blades, subtle small patches of warm sunlit green, understated soil/leaf variation; natural, cared-for village yard. Lighting/mood: warm daylight, soft ambient contrast. Constraints: square opaque texture tile; tileable on all four edges; balanced moderate saturation to preserve sprite contrast; designed to sit behind small chibi characters, crops and objects at 40-pixel tile scale. Avoid: flowers, weeds, bushes, trees, stones, soil plots, paths, water, buildings, objects, characters, shadows cast by objects, visible seams, grid patterns, repeated obvious motifs, text, borders, watermark.",
+                       "consumer":  "Isolated PSL-02 static Tester surface experiment only; not canonical runtime.",
                        "candidatePlacement":  {
-                                                  "status":  "REVIEW_REQUIRED",
-                                                  "location":  "PSL-02 world ground",
-                                                  "surface":  "repeatable full-bleed terrain material",
-                                                  "provisionalDisplayWorldPx":  [
-                                                                                    20,
-                                                                                    20
-                                                                                ],
-                                                  "repeatMode":  "repeat",
-                                                  "anchor":  "NOT_APPLICABLE",
-                                                  "depth":  "ground",
-                                                  "scale":  "NOT_VALIDATED"
-                                              },
+                           "status":  "REVIEW_REQUIRED",
+                           "location":  "PSL-02 world ground",
+                           "surface":  "repeatable full-bleed terrain material",
+                           "provisionalDisplayWorldPx":  [
+                               20,
+                               20
+                           ],
+                           "repeatMode":  "repeat",
+                           "anchor":  "NOT_APPLICABLE",
+                           "depth":  "ground",
+                           "scale":  "NOT_VALIDATED"
+                       },
                        "qa":  {
-                                  "sourceImageDecode":  "PASS",
-                                  "candidateImageDecode":  "PASS",
-                                  "sourceBytesPreserved":  "PASS",
-                                  "candidateDimensions":  [
-                                                              1254,
-                                                              1254
-                                                          ],
-                                  "colorMode":  "RGB",
-                                  "edgeSeamMAE":  [
-                                                      0,
-                                                      0
-                                                  ],
-                                  "repeatPreview":  "PASS: 2x2 grass-color-independent visual review, no visible joins",
-                                  "interiorNeighborMAE":  [
-                                                              2.572,
-                                                              2.768
-                                                          ],
-                                  "visualReview":  "PASS as calm single-surface master candidate",
-                                  "consumerScale":  "NOT_RUN",
-                                  "runtime":  "NOT_RUN",
-                                  "ownerVisualApproval":  "PENDING"
-                              },
-                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+                           "sourceImageDecode":  "PASS",
+                           "candidateImageDecode":  "PASS",
+                           "sourceBytesPreserved":  "PASS",
+                           "candidateDimensions":  [
+                               1254,
+                               1254
+                           ],
+                           "colorMode":  "RGB",
+                           "edgeSeamMAE":  [
+                               0,
+                               0
+                           ],
+                           "repeatPreview":  "PASS: 2x2 candidate has exact edge equality and no visible joins",
+                           "consumerScale":  "PASS for isolated Tester comparison; retained existing 48 world-pixel repeat and 40-pixel tile context against 58-pixel A01 reference",
+                           "runtime":  "PASS in isolated anonymous Tester only; canonical runtime not changed",
+                           "ownerVisualApproval":  "PENDING",
+                           "visualReview":  "PASS for current PSL-02 scene: grass definition is richer, sprite contrast and crop readability preserved; broad empty map composition remains a separate issue"
+                       },
+                       "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED",
+                       "previousCandidate":  {
+                           "sourceFile":  "masters/TER-01-short-tropical-grass-imagegen.png",
+                           "candidateFile":  "derived/TER-01-short-tropical-grass-seamless-v1.png",
+                           "sourceSHA256":  "97691852aeff197032ae85fe9de108d3b9b0b1c839c3ad1c6e6e7218a853010e",
+                           "candidateSHA256":  "55d7766c380ff306b4b91e9f7425d3ff9f44a45ebc2d081edd5bf1d6dbb24cee",
+                           "sourceGitBlob":  "9ea499931712a54c412480fb4b415c21918c1dfd",
+                           "candidateGitBlob":  "6e19147c83074c27cf397550e1d473b1ac1abae2",
+                           "variant":  "seamless-surface-v1"
+                       },
+                       "inGameReview":  {
+                           "status":  "PASS_FOR_ISOLATED_TESTER_REVIEW",
+                           "buildEvidence":  "docs/game-dev/evidence/psl02-environment-art-20261208/grass-v2-evaluation.json",
+                           "screenshots":  [
+                               "grass-v2-desktop.png",
+                               "grass-v2-mobile.png"
+                           ],
+                           "comparison":  "V1 was flatter at gameplay scale. V2 adds fine painterly tropical grass detail without adding object sprites, altering tile size, camera, collisions, gameplay or player controls.",
+                           "limits":  "Visual approval pending; no canonical runtime promotion or deployment."
+                       }
                    },
                    {
                        "assetId":  "TER-02",
