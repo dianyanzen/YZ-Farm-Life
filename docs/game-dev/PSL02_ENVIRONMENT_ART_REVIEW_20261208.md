@@ -30,3 +30,7 @@ Reviewed the actual isolated PSL-02 Tester scene at desktop and mobile scale. Re
 ## Status
 
 All changes remain isolated to the PSL-02 Tester candidate. No canonical runtime was changed, merged or deployed. The brown V2 rim, grass V2, and forest-border placement remain candidates; owner visual approval is still pending. Continue reviewing the next highest-impact environment placements in the actual scene and keep artwork isolated until approval and applicable gates pass.
+
+## Camera and fence scale correction — later 8 December checkpoint
+
+The earlier HOM-15 north fence / six-rotated-segment west fence preview is superseded. In-game review found the rails visually slanted and the fence too large for the actual rendered character. The renderer uses a 20 px tile and draws the A01 visible sprite at `BODY / 2` (29 px), while 58 px is the actor reference/collision diameter. See [`PSL02_CAMERA_SCALE_REMEDIATION_20261208.md`](PSL02_CAMERA_SCALE_REMEDIATION_20261208.md) and the `fence-calibrated-v6` evidence. The current candidate manifest has 256 assets; this remains isolated Tester work and visual approval is pending.

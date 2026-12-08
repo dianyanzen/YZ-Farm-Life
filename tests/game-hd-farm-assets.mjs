@@ -11,8 +11,8 @@ const html=read(lab+"index.html").toString("utf8");
 const rows=JSON.parse(html.match(/const codexCandidateRows=(\[[^\r\n]+\]);/)[1]);
 const manifest=JSON.parse(read(master+"manifest.json").toString("utf8").replace(/^\uFEFF/,""));
 const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
-assert.equal(rows.length,53);
-for(const key of ["id","owner","file","sha256"])assert.equal(new Set(rows.map(r=>r[key])).size,53,key+" must be unique");
+assert.equal(rows.length,54);
+for(const key of ["id","owner","file","sha256"])assert.equal(new Set(rows.map(r=>r[key])).size,54,key+" must be unique");
 const paeth=(a,b,c)=>{const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);return pa<=pb&&pa<=pc?a:pb<=pc?b:c;};
 function decodeAlpha(bytes,threshold){
  assert.ok(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
@@ -41,6 +41,7 @@ function decodeAlpha(bytes,threshold){
  }
  return {canvas:[w,h],bounds,min,max};
 }
+assert.equal(manifest.assets.length,256);
 for(const row of rows){
  assert.ok([8,32].includes(row.alphaThreshold));
  const asset=manifest.assets.find(a=>a.assetId===row.id);assert.ok(asset);
@@ -53,7 +54,7 @@ for(const row of rows){
  assert.ok(Number.isFinite(k)&&k>0);
  assert.ok((r-l)*k<=row.maxW+1e-6&&(b-t)*k<=row.maxH+1e-6);
 }
-console.log("PASS: 53 individual Codex PNGs, exact master SHA-256, native zlib RGBA decode, alpha bounds and uniform scale");
+console.log("PASS: 54 individual Codex PNGs (including calibrated HOM-19/20), exact master SHA-256, native zlib RGBA decode, alpha bounds and uniform scale");
 
 // Independently authored scene-surface derivatives, no entity/instance sharing.
 const surfaceRows=JSON.parse(html.match(/const codexSurfaceRows=(\[[^\r\n]+\]);/)[1]);

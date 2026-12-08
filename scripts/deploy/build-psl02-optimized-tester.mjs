@@ -24,10 +24,10 @@ const materialPattern = /const codexSurfaceRows=(\[[^\r\n]+\]);/;
 const originalHtml = readFileSync(join(root,labPath),"utf8");
 const rows = JSON.parse(originalHtml.match(propPattern)[1]);
 const surfaces = JSON.parse(originalHtml.match(materialPattern)[1]);
-assert.equal(rows.length,53);
+assert.equal(rows.length,54);
 assert.equal(surfaces.length,9);
 const allRows=[...rows,...surfaces];
-for(const key of ["id","owner","file","sha256"])assert.equal(new Set(allRows.map(a=>a[key])).size,62);
+for(const key of ["id","owner","file","sha256"])assert.equal(new Set(allRows.map(a=>a[key])).size,63);
 let sha;
 try{sha=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();}catch{
  sha=process.env.VERCEL_GIT_COMMIT_SHA;
@@ -101,10 +101,10 @@ for(const row of surfaces){
  writeFileSync(join(output,assetPath,row.file),bytes);optimizedSurfaces.push(updated);
  records.push({id:row.id,owner:row.owner,file:row.file,sourceSHA256:row.sha256,runtimeSHA256:updated.sha256,sourceCanvas:row.canvas,runtimeCanvas:updated.canvas,sourceBytes:source.length,runtimeBytes:bytes.length});
 }
-assert.equal(new Set(records.map(a=>a.runtimeSHA256)).size,62,"Runtime files must remain independently owned");
+assert.equal(new Set(records.map(a=>a.runtimeSHA256)).size,63,"Runtime files must remain independently owned");
 const sourceBytes=records.reduce((n,r)=>n+r.sourceBytes,0);
 const runtimeBytes=records.reduce((n,r)=>n+r.runtimeBytes,0);
-assert.ok(runtimeBytes<=15*1024*1024,"61-asset transfer budget exceeded");
+assert.ok(runtimeBytes<=15*1024*1024,"63-asset transfer budget exceeded");
 const fixtureRows=await packageIrrigationArt(output,catalog,resolve(manifestPath,".."));
 const irrigationPattern=/const irrigationAssetRows=\[\];/;
 assert.match(originalHtml,irrigationPattern);
@@ -112,7 +112,7 @@ const html=originalHtml.replace(irrigationPattern,"const irrigationAssetRows="+J
 for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new Function(m[1]);
 writeFileSync(join(output,labPath),html);
 await buildAssetScaleLab(output, resolve(manifestPath,".."), manifest.assets, rows, sha);
-const report={schemaVersion:1,sourceSha:sha,scope:"anonymous static PSL-02 Tester, 62 Codex assets only",sourceBytes,runtimeBytes,records,irrigationArt:fixtureRows};
+const report={schemaVersion:1,sourceSha:sha,scope:"anonymous static PSL-02 Tester, 63 Codex assets only",sourceBytes,runtimeBytes,records,irrigationArt:fixtureRows};
 writeFileSync(join(output,"lab/psl02/runtime-asset-manifest.json"),JSON.stringify(report,null,2)+"\n");
 console.log("PSL02_RUNTIME_OPTIMIZATION="+JSON.stringify({sourceSha:sha,sourceBytes,runtimeBytes,files:records.length}));
 run("scripts/deploy/smoke-psl02-evaluation.mjs",[evidence],{...process.env,YZ_PSL02_TESTER_ROOT:output,YZ_PSL02_PORTABLE_CHROMIUM:"1",PSL02_EVALUATION_BASE_URL:""});
