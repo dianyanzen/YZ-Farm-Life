@@ -14,7 +14,7 @@ Reviewed the actual isolated PSL-02 Tester scene at desktop and mobile scale. Re
 
 - Manifest: 252 environment types; TER-01 V2 master SHA-256 `3f69c3af4aa139b6cab74c8effc8b352dd3e0ed83a2356ac2c6529c424d949bc`; TER-01 seamless runtime SHA-256 `70e5b7fbba4fd937ff4355d4214ac959d05c278c8233c4a48bfac313f73c80c2`.
 - FRM-21 V2 master and runtime source SHA-256 `2f0cae291be3644124320707ab5f32e29a7fb803f28af4b47d0d2a3a98903342`; source is native RGBA 1254×1254, alpha bounds `[148,164,1103,1100]`, and the center opening is transparent.
-- Optimized Tester: **PASS**; 61 runtime assets (52 object PNGs and 9 surface materials), 101,552,841 source bytes to 2,315,181 runtime bytes.
+- Optimized Tester: **PASS** on source commit `eadf0940ff62f70bd0b40b9f2ce46a6f795e81dc`; 61 runtime assets (52 object PNGs and 9 surface materials), 101,552,841 source bytes to 2,315,181 runtime bytes.
 - Browser evaluation: **PASS**; 78 core checks, desktop and mobile portrait/landscape, all 48 plot cells reachable, soil overlays verified, 0 console errors, 0 off-origin requests, and 0 NPC actors.
 - Screenshots: [desktop](evidence/psl02-environment-art-20261208/bed-rim-v2-desktop.png), [mobile](evidence/psl02-environment-art-20261208/bed-rim-v2-mobile.png), [browser report](evidence/psl02-environment-art-20261208/bed-rim-v2-evaluation.json).
 
