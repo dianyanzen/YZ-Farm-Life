@@ -443,9 +443,10 @@ try {
       const roadY=core.D.roads[0].c[0][1]*MH;
       const roadStaysOpen=westBankEnd<roadY-mainRoadHalfWidth&&
         segmentClear([TILE+FOOT_RADIUS+.2,roadY],[TILE*5,roadY]);
-      const decorCanOverhang=westBankPlanting.some(([id,y])=>{
-        const sp=spriteDescriptor(id,westBankX(y)-3.5,y);
-        for(let sy=y-14;sy<y-2;sy++)for(let sx=Math.ceil(westBankX(sy)+2);sx<28;sx++){
+      const decorCanOverhang=northwestGrove.some(([id,x,y])=>{
+        const sp=spriteDescriptor(id,x,y);
+        if(!sp)return false;
+        for(let sy=Math.max(0,y-40);sy<y-4;sy++)for(let sx=Math.ceil(westBankX(sy)+2);sx<38;sx++){
           if(spriteContains(sp,sx,sy)&&groundAt(sx,sy))return true;
         }
         return false;
@@ -453,15 +454,20 @@ try {
       const x=westBankX(237)+4;
       const stop=slideStep(x,237,-8,0);
       const doesNotCross=stop[0]>=westBankX(stop[1])+FOOT_RADIUS&&groundAt(...stop);
-      return {samples:samples.length,visibleFaceMatchesCollision,roadStaysOpen,decorCanOverhang,doesNotCross};
+      const trunksBehindEdge=northwestGrove.filter(([id])=>id.startsWith("tree")).every(([,x,y])=>x<westBankX(y)&&!groundAt(x,y));
+      const westYardClear=segmentClear([27,92],[27,143]);
+      return {samples:samples.length,visibleFaceMatchesCollision,roadStaysOpen,decorCanOverhang,doesNotCross,trunksBehindEdge,westYardClear};
     });
     assert.deepEqual(result,{samples:15,visibleFaceMatchesCollision:true,roadStaysOpen:true,
-      decorCanOverhang:true,doesNotCross:true},label);
+      decorCanOverhang:true,doesNotCross:true,trunksBehindEdge:true,westYardClear:true},label);
     const previous=await page.evaluate(()=>{
       const previous={...pos};release();pos={x:2,y:11};follow(true);return previous;
     });
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     await page.screenshot({path:resolve(evidenceDir,`west-embankment-${label}.png`),fullPage:true});
+    await page.evaluate(()=>{pos={x:4,y:5};follow(true)});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await page.locator("#world").screenshot({path:resolve(evidenceDir,`northwest-frontage-${label}.png`)});
     await page.evaluate(previous=>{pos=previous;follow(true)},previous);
     return result;
   }
@@ -489,9 +495,9 @@ try {
   });
   assert.deepEqual(placement,{westLane:true,outsidePlanting:true,unobstructedTargets:true,scarecrowSouth:true,
     watererByCoop:true,stoneOutOfChannel:true,wheelbarrowClearOfChannel:true,treetrunkClearOfBed:true,plantMarginClear:true,
-    authoredObjects:34,sceneryAnchors:30,addedAnchors:12,addedAnchorsClear:true,
+    authoredObjects:34,sceneryAnchors:26,addedAnchors:10,addedAnchorsClear:true,
     unsafeAnchors:[],
-    zoneCounts:{"house-garden":7,"west-boundary":5,"working-field-margin":5,"riverbank-habitat":9,"east-orchard-edge":4}});
+    zoneCounts:{"house-garden":7,"west-boundary":1,"working-field-margin":5,"riverbank-habitat":9,"east-orchard-edge":4}});
   report.placement=placement;
 
   assert.deepEqual(

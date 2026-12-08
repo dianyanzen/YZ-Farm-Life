@@ -18,3 +18,9 @@ Reference: owner's 8 December 2026 screenshot of the playable Legacy farm. It sh
 ## Acceptance
 
 A still frame should make the entrances, work routes and reasons for each blocked edge legible without a debug overlay. Reject repeated edge dressing that reads as a line even if collision tests pass. In motion, preserve all 48 plot collisions/actions and reachable interactions, WASD release, tap movement, existing road/bridge access, camera follow and faucet behavior. Compare visuals separately from automated pass/fail. Keep Official and player saves unchanged.
+
+## Northwest first pass
+
+- Replace the continuous visible scarp and single-file planting with uneven ground tones, a tall grove beside the house, and sparse low clusters with quieter gaps toward the road. Tree bases are outside the existing boundary; leaves can extend over walkable ground. The meadow, bank, and working lane remain visibly distinct without outlining the map frame.
+- Move the front garden plants toward the walls and remove redundant shrubs from the west working lane. Keep the house and shed doors and the connected roads clear; do not add a second driveway, move the field or irrigation, or introduce a new exit.
+- Compare the same hero and camera position on desktop and mobile. The west boundary QA checks visible face geometry, canopy clearance, the cleared lane and the existing road; it does not establish that the other three map edges are visually ready.

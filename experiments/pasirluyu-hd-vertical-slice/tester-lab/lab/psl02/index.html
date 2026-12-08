@@ -600,27 +600,43 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   for(const [x,y] of westBankProfile)p.lineTo(Math.max(0,x-inset),y);
   p.lineTo(0,westBankEnd);p.closePath();return p;
  }
- const westBankFace=westBankPath(),westBankCrown=westBankPath(4);
- const westBankPlanting=[["fern-river",91],["low-shrub-west",102],["grass-farm-edge",119],
-  ["fern-river",173],["low-shrub-west",179],["fern-river",207],["grass-farm-edge",228],
-  ["low-shrub-west",251],["fern-river",267],["low-shrub-west",283],["grass-farm-edge",316],
-  ["fern-river",336],["low-shrub-west",350],["grass-farm-edge",367]];
+ const westBankFace=westBankPath();
+ // Compose uneven groves outside the existing walkable yard. No new collisions:
+ // tall trunks are beyond the west boundary; only their canopy reaches the yard.
+ const northwestGrove=[
+  ["tree3",6,32],["tree1",14,57],["tree2",1,76],
+  ["tree4",7,110],["yard-banana",13,129],
+  ["fern-river",6,62],["low-shrub-west",12,71],["fern-river",4,117],
+  ["low-shrub-west",10,131],["grass-farm-edge",18,146]
+ ];
+ // Soil only shows through in short places between irregular green shoulders.
+ // The paint never draws an uninterrupted outline along the gameplay boundary.
+ const westShoulders=[[62,35,16],[122,47,19],[241,29,15],[318,38,17],[359,23,12]];
  function paintWestBank(){
-  if(camera.x>30)return;
-  ctx.fillStyle="#66563a";ctx.fill(westBankFace);
+  if(camera.x>66)return;
   ctx.save();ctx.clip(westBankFace);
-  ctx.globalAlpha=.28;ctx.fillStyle=artMaterial("bank","#9b8158");ctx.fill(westBankFace);
-  ctx.globalAlpha=1;ctx.fillStyle="#657641";ctx.fill(westBankCrown);
-  ctx.globalAlpha=.26;ctx.fillStyle=artMaterial("grass","#849655");ctx.fill(westBankCrown);
+  const slope=ctx.createLinearGradient(0,0,24,0);
+  slope.addColorStop(0,"#4d613e");slope.addColorStop(.57,"#67794b55");slope.addColorStop(.67,"#80945500");slope.addColorStop(1,"#80945500");
+  rect(0,0,24,westBankEnd,slope);
+  ctx.globalAlpha=.18;ctx.fillStyle=artMaterial("grass","#849655");ctx.fill(westBankFace);
   ctx.globalAlpha=1;
-  for(let i=0;i<westBankPlanting.length;i++){
-   const [,y]=westBankPlanting[i],x=westBankX(y);
-   oval(ctx,x-9,y-2,6.5+i%3,4+i%4,i%2?"#415b3b78":"#78904e66");
-   if(i%3===0)oval(ctx,x-2.5,y+7,1.4,3.5,"#b0976659");
+  for(const [y,r,depth] of westShoulders){
+   const x=westBankX(y);
+   oval(ctx,x-2,y,depth,r,"#695c4260");
+   oval(ctx,x-9,y-5,depth*.68,r*.75,"#8492507a");
   }
   ctx.restore();
-  // Roots sit behind the scarp. Overhanging leaves do not create more collision.
-  for(const [id,y] of westBankPlanting)paintReviewProp(id,westBankX(y)-3.5,y);
+  // Soft vegetation shadows extend across flat ground, never marking a hard edge.
+  for(const [y,r,depth] of westShoulders){
+   const x=westBankX(y);
+   ctx.save();ctx.translate(x-3,y+2);ctx.scale(depth*1.5,r*.96);
+   const shade=ctx.createRadialGradient(0,0,0,0,0,1);
+   shade.addColorStop(0,"#455f4038");shade.addColorStop(.62,"#55724622");shade.addColorStop(1,"#55724600");
+   ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  }
+  for(const [id,x,y] of northwestGrove)paintReviewProp(id,x,y);
+  for(const [id,x,y] of [["fern-river",8,244],["low-shrub-west",12,261],
+   ["fern-river",4,315],["grass-farm-edge",16,337],["low-shrub-west",8,356]])paintReviewProp(id,x,y);
  }
  function groundAt(x,y){
   if(x<westBankX(y)+FOOT_RADIUS||x>MW-TILE-FOOT_RADIUS||y<TILE+FOOT_OFFSET+FOOT_RADIUS||y>MH-TILE+FOOT_OFFSET-FOOT_RADIUS)return false;
@@ -1205,8 +1221,8 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  // Local visual-only living-world pilot. No gameplay entities or collision mutation.
  // All locations are deterministic, outside authored footprints and transport corridors.
  const sceneryZones=[
-  {id:"house-garden",placements:[["yard-banana",.86,6.25],["jasmine-yard",1.5,4.8],["hibiscus-yard",5.5,4.8],["bougainvillea-yard",6.5,1.8],["fallen-leaf-yard",5.5,6.8]],additions:[["jasmine-yard",8,3.5],["hibiscus-yard",8.5,4.5]]},
-  {id:"west-boundary",placements:[["low-shrub-west",1.5,7.8],["grass-farm-edge",1.5,15.8],["farm-weed",1.5,16.8]],additions:[["low-shrub-west",3,7],["grass-farm-edge",3,15]]},
+  {id:"house-garden",placements:[["yard-banana",.86,6.25],["jasmine-yard",2.25,4.65],["hibiscus-yard",5.8,4.65],["bougainvillea-yard",6.5,1.8],["fallen-leaf-yard",5.5,6.8]],additions:[["jasmine-yard",8,3.5],["hibiscus-yard",8.5,4.5]]},
+  {id:"west-boundary",placements:[["grass-farm-edge",2.25,15.2]],additions:[]},
   {id:"working-field-margin",placements:[["river-rock",19.83,17.6],["small-stone-west",11.65,10.6],["wildflower-north",29.5,4.8]],additions:[["wildflower-north",14.5,3.5],["grass-farm-edge",15.5,4]]},
   {id:"riverbank-habitat",placements:[["fern-river",27.5,8.8],["taro-river",27.5,12.8],["reed-river",27.5,16.8],["moss-river",27.5,10.8],["river-pebble",18.5,14.8]],additions:[["fern-river",28.5,3.5],["taro-river",29.5,4.5],["reed-river",30.5,5.5],["moss-river",28.5,6]]},
   {id:"east-orchard-edge",placements:[["flower-shrub-warung",30.5,6.8],["banana-leaf-east",43.5,6.8]],additions:[["grass-farm-edge",40,4],["wildflower-north",41,4.5]]}
