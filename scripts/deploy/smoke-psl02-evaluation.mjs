@@ -482,10 +482,16 @@ try {
       wheelbarrowClearOfChannel:get("wheelbarrow")[2]*TILE>xRight+20,
       treetrunkClearOfBed:(get("shade-west")[3]+1)*TILE<yTop,
       plantMarginClear:living.plants.every(({x,y})=>x<xLeft-10||x>xRight+10||y<yTop-10||y>yBottom+10),
-      authoredObjects:core.D.objects.length,sceneryAnchors:reviewScenery.length};
+      authoredObjects:core.D.objects.length,sceneryAnchors:reviewScenery.length,
+      addedAnchors:addedScenery.length,addedAnchorsClear:addedScenery.every(({x,y})=>living.safe(x*TILE,y*TILE)),
+      unsafeAnchors:addedScenery.filter(({x,y})=>!living.safe(x*TILE,y*TILE)),
+      zoneCounts:Object.fromEntries(sceneryZones.map(zone=>[zone.id,zone.placements.length+zone.additions.length]))};
   });
   assert.deepEqual(placement,{westLane:true,outsidePlanting:true,unobstructedTargets:true,scarecrowSouth:true,
-    watererByCoop:true,stoneOutOfChannel:true,wheelbarrowClearOfChannel:true,treetrunkClearOfBed:true,plantMarginClear:true,authoredObjects:34,sceneryAnchors:18});
+    watererByCoop:true,stoneOutOfChannel:true,wheelbarrowClearOfChannel:true,treetrunkClearOfBed:true,plantMarginClear:true,
+    authoredObjects:34,sceneryAnchors:30,addedAnchors:12,addedAnchorsClear:true,
+    unsafeAnchors:[],
+    zoneCounts:{"house-garden":7,"west-boundary":5,"working-field-margin":5,"riverbank-habitat":9,"east-orchard-edge":4}});
   report.placement=placement;
 
   assert.deepEqual(

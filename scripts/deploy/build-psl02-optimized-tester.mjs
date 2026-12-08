@@ -10,7 +10,7 @@ import {packageIrrigationArt} from "./psl02-irrigation-art.mjs";
 import {buildAssetScaleLab} from "./build-psl02-asset-scale-lab.mjs";
 
 const root = resolve("experiments/pasirluyu-hd-vertical-slice/tester-lab");
-const output = resolve("dist-psl02-tester");
+const output = resolve(process.env.YZ_PSL02_OUTPUT || "dist-psl02-tester");
 const evidence = mkdtempSync(join(tmpdir(), "yz-psl02-optimized-"));
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const run = (file, args=[], env=process.env) => execFileSync(process.execPath,[file,...args],{stdio:"inherit",env,timeout:600000});

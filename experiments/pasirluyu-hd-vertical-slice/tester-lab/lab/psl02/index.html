@@ -1204,7 +1204,15 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
 
  // Local visual-only living-world pilot. No gameplay entities or collision mutation.
  // All locations are deterministic, outside authored footprints and transport corridors.
- const reviewScenery=[["yard-banana",0.86,6.25],["river-rock",19.83,17.6],["jasmine-yard",1.5,4.8],["hibiscus-yard",5.5,4.8],["bougainvillea-yard",6.5,1.8],["low-shrub-west",1.5,7.8],["flower-shrub-warung",30.5,6.8],["fern-river",27.5,8.8],["taro-river",27.5,12.8],["reed-river",27.5,16.8],["grass-farm-edge",1.5,15.8],["wildflower-north",29.5,4.8],["moss-river",27.5,10.8],["fallen-leaf-yard",5.5,6.8],["banana-leaf-east",43.5,6.8],["river-pebble",18.5,14.8],["small-stone-west",11.65,10.6],["farm-weed",1.5,16.8]];
+ const sceneryZones=[
+  {id:"house-garden",placements:[["yard-banana",.86,6.25],["jasmine-yard",1.5,4.8],["hibiscus-yard",5.5,4.8],["bougainvillea-yard",6.5,1.8],["fallen-leaf-yard",5.5,6.8]],additions:[["jasmine-yard",8,3.5],["hibiscus-yard",8.5,4.5]]},
+  {id:"west-boundary",placements:[["low-shrub-west",1.5,7.8],["grass-farm-edge",1.5,15.8],["farm-weed",1.5,16.8]],additions:[["low-shrub-west",3,7],["grass-farm-edge",3,15]]},
+  {id:"working-field-margin",placements:[["river-rock",19.83,17.6],["small-stone-west",11.65,10.6],["wildflower-north",29.5,4.8]],additions:[["wildflower-north",14.5,3.5],["grass-farm-edge",15.5,4]]},
+  {id:"riverbank-habitat",placements:[["fern-river",27.5,8.8],["taro-river",27.5,12.8],["reed-river",27.5,16.8],["moss-river",27.5,10.8],["river-pebble",18.5,14.8]],additions:[["fern-river",28.5,3.5],["taro-river",29.5,4.5],["reed-river",30.5,5.5],["moss-river",28.5,6]]},
+  {id:"east-orchard-edge",placements:[["flower-shrub-warung",30.5,6.8],["banana-leaf-east",43.5,6.8]],additions:[["grass-farm-edge",40,4],["wildflower-north",41,4.5]]}
+ ];
+ const reviewScenery=sceneryZones.flatMap(zone=>[...zone.placements,...zone.additions]);
+ const addedScenery=sceneryZones.flatMap(zone=>zone.additions.map(([asset,x,y])=>({zone:zone.id,asset,x,y})));
  function makeLivingWorld(D,W,H,tile){
   let seed=7319021;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
   const at=(c,t)=>c[0].map((_,i)=>(1-t)**3*c[0][i]+3*(1-t)**2*t*c[1][i]+3*(1-t)*t*t*c[2][i]+t**3*c[3][i]);
@@ -1330,14 +1338,15 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  }
  function loadVisibleCodexCandidates(){
   if(world.hidden||document.hidden)return;
-  const anchors=new Map(core.D.objects.map(o=>[o[0],[(o[2]+o[4]/2)*TILE,(o[3]+o[5])*TILE-2]]));
+  const anchors=new Map(core.D.objects.map(o=>[o[0],[[(o[2]+o[4]/2)*TILE,(o[3]+o[5])*TILE-2]]]));
   const home=core.D.objects.find(o=>o[0]==="home"),shed=core.D.objects.find(o=>o[0]==="shed");
-  anchors.set("home-pot",[(home[2]+home[4]*.93)*TILE,(home[3]+home[5])*TILE-2]);
-  anchors.set("shed-woodpile",[(shed[2]+shed[4]*.13)*TILE,(shed[3]+shed[5])*TILE-2]);
-  for(const [id,x,y] of reviewScenery)anchors.set(id,[x*TILE,y*TILE]);
-  for(const [id,x,y] of ambientActorPositions(ambientTime))anchors.set(id,[x,y]);
-  const nearby=codexCandidateRows.filter(row=>{const a=anchors.get(row.owner);return a&&a[0]>=camera.x-50&&a[0]<=camera.x+camera.w+50&&a[1]>=camera.y-50&&a[1]<=camera.y+camera.h+70;});
-  nearby.sort((a,b)=>{const dist=row=>{const [x,y]=anchors.get(row.owner);return Math.hypot(x-camera.x-camera.w/2,y-camera.y-camera.h/2)};return dist(a)-dist(b)});
+  anchors.set("home-pot",[[(home[2]+home[4]*.93)*TILE,(home[3]+home[5])*TILE-2]]);
+  anchors.set("shed-woodpile",[[(shed[2]+shed[4]*.13)*TILE,(shed[3]+shed[5])*TILE-2]]);
+  for(const [id,x,y] of reviewScenery){if(!anchors.has(id))anchors.set(id,[]);anchors.get(id).push([x*TILE,y*TILE]);}
+  for(const [id,x,y] of ambientActorPositions(ambientTime))anchors.set(id,[[x,y]]);
+  const visibleAnchor=points=>points.find(([x,y])=>x>=camera.x-50&&x<=camera.x+camera.w+50&&y>=camera.y-50&&y<=camera.y+camera.h+70);
+  const nearby=codexCandidateRows.filter(row=>visibleAnchor(anchors.get(row.owner)??[]));
+  nearby.sort((a,b)=>{const dist=row=>Math.min(...(anchors.get(row.owner)??[]).map(([x,y])=>Math.hypot(x-camera.x-camera.w/2,y-camera.y-camera.h/2)));return dist(a)-dist(b)});
   void loadCodexCandidates(nearby);void loadCodexSurfaces();
  }
  function paintCodexCandidate(id,x,y){
