@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--blender",type=Path,default=Path(r"C:\app\Tools\Blender\blender-4.5.17-windows-x64\blender.exe"))
     ap.add_argument("--max-wait-seconds",type=int,default=300)
     ap.add_argument("--build-only",action="store_true")
+    ap.add_argument("--mode",choices=("motion","templates"),default="motion")
     a=ap.parse_args()
     scheduler_path=a.factory_root/"tools/asset-worker-v2/resource_queue.py"
     spec=importlib.util.spec_from_file_location("yz_existing_scheduler",scheduler_path)
@@ -59,8 +60,11 @@ def main():
             return 2
         print(json.dumps({"status":"backpressure","reasons":reasons}),flush=True)
         time.sleep(min(20,config["backpressurePollSeconds"]))
-    command=[str(a.blender),"--background","--python-exit-code","1","--python",str(Path(__file__).resolve().parents[1]/"blender/banana_natural_motion.py"),"--","--source",str(a.source.resolve()),"--output-dir",str(out),"--threads",str(threads)]
-    if a.build_only:
+    script="banana_natural_motion.py" if a.mode=="motion" else "build_reference_templates.py"
+    command=[str(a.blender),"--background","--python-exit-code","1","--python",str(Path(__file__).resolve().parents[1]/"blender"/script),"--","--source",str(a.source.resolve()),"--output-dir",str(out),"--threads",str(threads)]
+    if a.mode=="templates":
+        command.extend(["--factory-root",str(a.factory_root.resolve())])
+    if a.build_only and a.mode=="motion":
         command.append("--build-only")
     active=out/"motion-job.active.json"
     cancel=out/"motion-job.cancel.json"
