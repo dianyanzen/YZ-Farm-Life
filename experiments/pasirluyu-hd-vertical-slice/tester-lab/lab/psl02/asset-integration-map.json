@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "scope": "isolated PSL-02 Docker Tester candidate",
+  "sourceCommit": "36c3d7cb73188e1abaf88f22d5738cf057e36115",
+  "candidateRuntime": "http://127.0.0.1:3005/lab/psl02/",
+  "integrationPolicy": "Only assets with an existing verified runtime object and safe placement were installed. Other artwork remains candidate-only pending placement review.",
+  "technicalQa": {
+    "status": "PASS",
+    "evidence": "tmp/psl02-evaluation-evidence/psl02-evaluation.json",
+    "smoke": "PSL02_EVALUATION=PASS | CORE=71 | DESKTOP=PASS | MOBILE=PASS | NPC=0 | EXTERNAL=0"
+  },
+  "visualApproval": "PENDING_OWNER_REVIEW",
+  "knownAssetReview": "The three plot-2-8 soil states were visually harmonized by reusing the matching plot-8-9 images. This is a pilot-only visual correction; per-plot atomic asset ownership and fidelity remain unverified.",
+  "items": [
+    {
+      "assetId": "PSL02-WO-001",
+      "ownerId": "nursery",
+      "objectInstance": "nursery",
+      "variant": "existing-HD-master-runtime",
+      "worldTile": [7, 6],
+      "sourceMaster": "game-assets/masters/psl02/candidates/nursery-20261207.png",
+      "sourceMasterSha256": "e27b08a525685898a131efeb27a7e90faae6a489ecff6bb878617e99c52e8ba2",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/nursery.png",
+      "runtimeSha256": "5a197fe5c10648c6fe473ea0bde0c1f40461bb036f9a6f6ff8621cc8f5c5d5ab",
+      "rendererSlot": "nursery plot-stage renderer",
+      "status": "EXISTING_MASTER_IN_RUNTIME",
+      "technicalQa": "PASS",
+      "visualApproval": "PENDING"
+    },
+    {
+      "assetId": "PSL02-WO-002",
+      "ownerId": "grass-ground",
+      "objectInstance": "world-ground-material",
+      "variant": "existing-HD-master-runtime",
+      "worldTile": null,
+      "sourceMaster": "game-assets/masters/psl02/candidates/grass-surface-20261207.png",
+      "sourceMasterSha256": "d1f69806fd3941f23896811c86ee15dd619ff18ab8bb707e6503b62b96cd4a5f",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/material-grass.png",
+      "runtimeSha256": "311734b6dacd748097490bbfee1d6f444114203f70a97bb3c43775085e640a5c",
+      "rendererSlot": "world ground material renderer",
+      "status": "EXISTING_MASTER_IN_RUNTIME",
+      "technicalQa": "PASS",
+      "visualApproval": "PENDING"
+    },
+    {
+      "assetId": "W01",
+      "ownerId": "tank",
+      "objectInstance": "tank",
+      "variant": "HD-master-downsample-256",
+      "worldTile": [
+        10,
+        13
+      ],
+      "sourceMaster": "game-assets/masters/psl02/candidates/water-tank-01.png",
+      "sourceMasterSha256": "2eee590f89b57f3c2b9242382daa9ad6ea36284117587f2a61e8d560ab709335",
+      "oldRuntimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tank.png",
+      "oldRuntimeSha256": "c55de138ce3e3fa23500ff93a09e2df313b8a282b8d5be034f123e905d8b102a",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tank.png",
+      "runtimeSha256": "aa3ba360e6e52df49a381466232dcc1ca8f31f0c567da03ec3831ff9e9a891c1",
+      "canvas": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        47,
+        18,
+        205,
+        243
+      ],
+      "anchor": [
+        0.492188,
+        0.949219
+      ],
+      "drawSize": 18.77333,
+      "rendererSlot": "reviewProps.tank -> core.D.objects[tank]",
+      "interaction": "legacy slot preserved; behavior unchanged",
+      "status": "TESTER_CANDIDATE_INSTALLED",
+      "visualApproval": "PENDING",
+      "technicalQa": "PASS: smoke + asset delivery/hash verified"
+    },
+    {
+      "assetId": "W02",
+      "ownerId": "faucet",
+      "objectInstance": "faucet",
+      "variant": "HD-master-downsample-256",
+      "worldTile": [
+        10,
+        12
+      ],
+      "sourceMaster": "game-assets/masters/psl02/candidates/faucet-01.png",
+      "sourceMasterSha256": "0acdeafe86122a82ff69df415f7d8f3ba7cc567c70ad7717b32d8c65653cc7cf",
+      "oldRuntimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/faucet.png",
+      "oldRuntimeSha256": "e717f4544ffa6349c167f2a5248a65fbe8ccb7cf956b64638b54d8daa8fa98ab",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/faucet.png",
+      "runtimeSha256": "d5f5f6dc2e1fafe359f0c8c3a8ee91c805a4751a74df722bdf1b0fc7d1f1d8e5",
+      "canvas": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        55,
+        21,
+        194,
+        240
+      ],
+      "anchor": [
+        0.486328,
+        0.9375
+      ],
+      "drawSize": 21.67514,
+      "rendererSlot": "reviewProps.faucet -> core.D.objects[faucet]",
+      "interaction": "legacy slot preserved; behavior unchanged",
+      "status": "TESTER_CANDIDATE_INSTALLED",
+      "visualApproval": "PENDING",
+      "technicalQa": "PASS: smoke + asset delivery/hash verified"
+    },
+    {
+      "assetId": "W03",
+      "ownerId": "tank-stand",
+      "objectInstance": "tank (support sub-object)",
+      "variant": "HD-master-downsample-256",
+      "worldTile": [
+        10,
+        13
+      ],
+      "sourceMaster": "game-assets/masters/psl02/candidates/tank-stand-01.png",
+      "sourceMasterSha256": "89a9d847a45feca5ef40f09a1f4c70ab9447e3705c15a8fad27a87d951044ff5",
+      "oldRuntimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tank-stand.png",
+      "oldRuntimeSha256": "4ac2b57efc9216a95426c23ad2e1559d39c318566f355a597f08d73a975e2e4f",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tank-stand.png",
+      "runtimeSha256": "7c4ffb81528eb0fb74573ba3d3d75d076c8c6c5e09d6788ac98bd08b597be445",
+      "canvas": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        12,
+        22,
+        245,
+        244
+      ],
+      "anchor": [
+        0.501953,
+        0.953125
+      ],
+      "drawSize": 15.5,
+      "rendererSlot": "tank assembly: drawReviewProp tank-stand beside core.D.objects[tank]",
+      "interaction": "legacy slot preserved; behavior unchanged",
+      "status": "TESTER_CANDIDATE_INSTALLED",
+      "visualApproval": "PENDING",
+      "technicalQa": "PASS: smoke + asset delivery/hash verified",
+      "groundOffsetWorldY": 0
+    },
+    {
+      "assetId": "PSL02-WO-401",
+      "ownerId": "tree1",
+      "objectInstance": "tree1",
+      "variant": "HD-master-downsample-256",
+      "worldTile": [
+        39,
+        9
+      ],
+      "sourceMaster": "game-assets/masters/psl02/candidates/tree-01.png",
+      "sourceMasterSha256": "d9a87625e9943c6ecee328e8c76ca397b5705ef3332b8bd18e8ae9440db081a6",
+      "oldRuntimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree1.png",
+      "oldRuntimeSha256": "cdfbc03151924f0beadb011af9fbf6d23befcba095446b3e766c09b24df16cea",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree1.png",
+      "runtimeSha256": "4489d2274a5f1e812a8a5759ed855e60fd9a075b202124a29955d7d6f194c8a0",
+      "canvas": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        12,
+        13,
+        245,
+        244
+      ],
+      "anchor": [
+        0.501953,
+        0.953125
+      ],
+      "drawSize": 64.27705,
+      "rendererSlot": "reviewProps.tree1 -> core.D.objects[tree1]",
+      "interaction": "legacy slot preserved; behavior unchanged",
+      "status": "TESTER_CANDIDATE_INSTALLED",
+      "visualApproval": "PENDING",
+      "technicalQa": "PASS: smoke + asset delivery/hash verified"
+    },
+    {
+      "assetId": "PSL02-WO-402",
+      "ownerId": "tree2",
+      "objectInstance": "tree2",
+      "variant": "HD-master-downsample-256",
+      "worldTile": [
+        43,
+        9
+      ],
+      "sourceMaster": "game-assets/masters/psl02/candidates/tree-02.png",
+      "sourceMasterSha256": "bb52780018514543bdae01bdcd70afc11d213be6b2672a17c7afcdd10142680d",
+      "oldRuntimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree2.png",
+      "oldRuntimeSha256": "831e2c5f13e30e5b6b550b30ffc0e3556fa9fe5183ac5695ef546bf51276dce7",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree2.png",
+      "runtimeSha256": "ba59527cba635aed3615c3ad6ad50963776af1632e9585701af8f69925f627c8",
+      "canvas": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        3,
+        11,
+        247,
+        236
+      ],
+      "anchor": [
+        0.488281,
+        0.921875
+      ],
+      "drawSize": 46.95873,
+      "rendererSlot": "reviewProps.tree2 -> core.D.objects[tree2]",
+      "interaction": "legacy slot preserved; behavior unchanged",
+      "status": "TESTER_CANDIDATE_INSTALLED",
+      "visualApproval": "PENDING",
+      "technicalQa": "PASS: smoke + asset delivery/hash verified"
+    },
+    {
+      "assetId": "PSL02-WO-403",
+      "ownerId": "tree3",
+      "objectInstance": "tree3",
+      "variant": "HD-master-downsample-256",
+      "worldTile": [
+        42,
+        12
+      ],
+      "sourceMaster": "game-assets/masters/psl02/candidates/tree-03.png",
+      "sourceMasterSha256": "e3c6c8b749a6aea1abb760a2bf802438c366cee3f6d562f6df621ccda2d218ba",
+      "oldRuntimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree3.png",
+      "oldRuntimeSha256": "af0295df796b1bafa902af2171a0834b176d3c518376423738c26403034fdeef",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree3.png",
+      "runtimeSha256": "a35c21410c212d2588d341ffb13eb9319e222709ffdeeb02f7f454dbcfd17904",
+      "canvas": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        15,
+        13,
+        241,
+        244
+      ],
+      "anchor": [
+        0.5,
+        0.953125
+      ],
+      "drawSize": 50.97836,
+      "rendererSlot": "reviewProps.tree3 -> core.D.objects[tree3]",
+      "interaction": "legacy slot preserved; behavior unchanged",
+      "status": "TESTER_CANDIDATE_INSTALLED",
+      "visualApproval": "PENDING",
+      "technicalQa": "PASS: smoke + asset delivery/hash verified"
+    },
+    {
+      "assetId": "PSL02-WO-404",
+      "ownerId": "tree4",
+      "objectInstance": "tree4",
+      "variant": "HD-master-downsample-256",
+      "worldTile": [
+        45,
+        13
+      ],
+      "sourceMaster": "game-assets/masters/psl02/candidates/tree-04.png",
+      "sourceMasterSha256": "7e9677bbadc025c44de0d3a04e0588a4c054c33130827a8dd2de298fb95eabcb",
+      "oldRuntimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree4.png",
+      "oldRuntimeSha256": "49df03216d4e324b7d188f3b8a89ef6ae6ca7806341ce435a0826376d886c8a8",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree4.png",
+      "runtimeSha256": "59ad9909aa4ff98671a0a4e5a83fbec6be33b25c0cf0687ea3f7f95ac7f69080",
+      "canvas": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        19,
+        0,
+        246,
+        254
+      ],
+      "anchor": [
+        0.517578,
+        0.992188
+      ],
+      "drawSize": 40.31496,
+      "rendererSlot": "reviewProps.tree4 -> core.D.objects[tree4]",
+      "interaction": "legacy slot preserved; behavior unchanged",
+      "status": "TESTER_CANDIDATE_INSTALLED",
+      "visualApproval": "PENDING",
+      "technicalQa": "PASS: smoke + asset delivery/hash verified"
+    },
+    {
+      "assetId": "LST-13",
+      "ownerId": "compost",
+      "objectInstance": "compost",
+      "variant": "HD-master-downsample-256",
+      "worldTile": [
+        43,
+        15
+      ],
+      "sourceMaster": "game-assets/masters/psl02/candidates/compost-01.png",
+      "sourceMasterSha256": "92f8c6b15c80dfc7799e7319353dcd0eaa474ca248cde90e9bc674c246f0f23a",
+      "oldRuntimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/compost.png",
+      "oldRuntimeSha256": "71599610bd849acda9112cc263c534e5d39eb98b3c34fe7d31a14e462493126e",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/compost.png",
+      "runtimeSha256": "34d51b352c08f9a2a1e1f2c2663ca1e4026869f568ee9e6f688706762718acac",
+      "canvas": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        10,
+        7,
+        246,
+        255
+      ],
+      "anchor": [
+        0.5,
+        0.996094
+      ],
+      "drawSize": 19.61291,
+      "rendererSlot": "reviewProps.compost -> core.D.objects[compost]",
+      "interaction": "legacy slot preserved; behavior unchanged",
+      "status": "TESTER_CANDIDATE_INSTALLED",
+      "visualApproval": "PENDING",
+      "technicalQa": "PASS: smoke + asset delivery/hash verified"
+    },
+    {
+      "assetId": null,
+      "ownerId": "yard-banana",
+      "objectInstance": "banana",
+      "variant": "HD-master-downsample-256",
+      "worldTile": [
+        43,
+        4
+      ],
+      "sourceMaster": "game-assets/masters/psl02/candidates/banana-01.png",
+      "sourceMasterSha256": "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+      "oldRuntimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/yard-banana.png",
+      "oldRuntimeSha256": "169b172b77765d6123c1447b20162693020115bab3a7f2705a7878f7f361ed49",
+      "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/yard-banana.png",
+      "runtimeSha256": "dab86f0a612c46bba258007560d1726cedf2f062e059d28d3e6c3af27fc7d4c8",
+      "canvas": [
+        256,
+        256
+      ],
+      "alphaBounds": [
+        5,
+        11,
+        251,
+        244
+      ],
+      "anchor": [
+        0.5,
+        0.953125
+      ],
+      "drawSize": 36.35561,
+      "rendererSlot": "reviewProps.yard-banana -> core.D.objects[banana]",
+      "interaction": "legacy slot preserved; behavior unchanged",
+      "status": "TESTER_CANDIDATE_INSTALLED",
+      "visualApproval": "PENDING",
+      "technicalQa": "PASS: smoke + asset delivery/hash verified",
+      "assetIdNote": "The main candidate master folder has no catalog AssetId for banana-01."
+    }
+  ]
+}
