@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yz-farm-life.local/schemas/asset-spatial-v1.json",
+  "title": "YZ Asset Spatial Contract V1",
+  "description": "Local asset contract; null geometry means unmeasured and cannot satisfy a relevant acceptance gate.",
+  "type": "object",
+  "required": ["schemaVersion", "assetId", "assetCategory", "profileId", "status", "units", "worldScale", "groundAnchor", "visualBounds", "footprint", "collisionPolygon", "navigationGeometry", "occlusionBounds", "depthAnchor", "interactionPoints", "allowedZones", "placementRules", "clearance", "animationProfiles", "environmentalTags", "runtimeDependencies", "ownerApproved"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "assetId": {"type": "string", "minLength": 1},
+    "assetCategory": {"type": "string", "enum": ["vegetation", "crop", "rock", "building", "fence", "water", "mechanical", "humanoid", "animal", "ambient", "prop"]},
+    "profileId": {"type": "string", "minLength": 1},
+    "status": {"enum": ["NOT_STARTED", "IN_PROGRESS", "TECHNICAL_PASS", "DOCKER_INTEGRATED", "RUNTIME_PASS", "VISUAL_REVIEW_REQUIRED", "OWNER_APPROVAL_REQUIRED", "APPROVED", "BLOCKED"]},
+    "units": {"enum": ["logical-pixels", "world-units"]},
+    "worldScale": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "exclusiveMinimum": 0}},
+    "groundAnchor": {"$ref": "#/$defs/point"},
+    "visualBounds": {"$ref": "#/$defs/nullablePolygon"},
+    "footprint": {"$ref": "#/$defs/nullablePolygon"},
+    "collisionPolygon": {"$ref": "#/$defs/nullablePolygon"},
+    "navigationGeometry": {"$ref": "#/$defs/nullablePolygon"},
+    "occlusionBounds": {"$ref": "#/$defs/nullablePolygon"},
+    "depthAnchor": {"$ref": "#/$defs/point"},
+    "interactionPoints": {"type": "array", "items": {"type": "object", "required": ["id", "point", "approach", "kind"], "properties": {"id": {"type": "string"}, "point": {"$ref": "#/$defs/point"}, "approach": {"$ref": "#/$defs/point"}, "kind": {"type": "string"}}}},
+    "allowedZones": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "placementRules": {"type": "array", "items": {"type": "string"}},
+    "clearance": {"type": "object", "required": ["minimum", "status"], "properties": {"minimum": {"type": ["number", "null"], "minimum": 0}, "status": {"enum": ["MEASURED", "REVIEW_REQUIRED", "NOT_APPLICABLE"]}}},
+    "animationProfiles": {"type": "array", "items": {"type": "string"}},
+    "environmentalTags": {"type": "array", "items": {"type": "string"}},
+    "runtimeDependencies": {"type": "array", "items": {"type": "string"}},
+    "orientation": {"enum": ["cardinal", "organic", "unrestricted"]},
+    "rotationDegrees": {"type": "number"},
+    "ownerApproved": {"type": "boolean"},
+    "evidence": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "point": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "nullablePolygon": {"anyOf": [{"type": "null"}, {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/point"}}]}
+  }
+}

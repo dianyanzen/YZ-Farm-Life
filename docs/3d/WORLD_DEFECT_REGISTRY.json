@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "capturedDate": "2026-12-12",
+  "sourceCommit": "12ffc2ca9d63b1839742a3070f476d3c18f989ab",
+  "status": "MEASURED_SOURCE_REVIEW_RUNTIME_VISUAL_OPEN",
+  "defects": [
+    {
+      "defectId": "WORLD-V4-001",
+      "description": "Shared 32x16 field and inherited 48x24 HD fixture use different coordinate and collision profiles.",
+      "affectedAsset": "All migrated scenery",
+      "affectedMapRegion": "PSL-02",
+      "rootCause": "The inherited HD lab is an independent fixture; no complete automatic world-coordinate migration is established.",
+      "severity": "high",
+      "evidence": ["docs/3d/ASSET_PLACEMENT_AUDIT.json", "src/lib/game/model.ts", "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/index.html"],
+      "correctiveAction": "Require explicit profileId and retain the actual selected runtime's source anchor/collision.",
+      "preventionRule": "Do not copy coordinates between profiles without a measured transform and semantic validation.",
+      "regressionTest": "tools/asset-factory-v4/world/test-spatial.mjs plus actual Docker placement review",
+      "verificationStatus": "PREVENTION_IMPLEMENTED_RUNTIME_REVIEW_REQUIRED",
+      "commitReference": "12ffc2ca9d63b1839742a3070f476d3c18f989ab"
+    },
+    {
+      "defectId": "WORLD-V4-002",
+      "description": "Three rendered-road-center cells are blocked in the shared Legacy source model.",
+      "affectedAsset": "Road/entrance surfaces",
+      "affectedMapRegion": "Home (5,4), shed (11,4), western boundary (1,14)",
+      "rootCause": "Rendered roads reach building thresholds and a boundary area; the overlap alone does not establish unintended collision.",
+      "severity": "review",
+      "evidence": ["docs/3d/ASSET_PLACEMENT_AUDIT.json#legacy.roadsOverlappingCollisionTiles"],
+      "correctiveAction": "Inspect current Docker junction/threshold views; modify only a confirmed mismatch.",
+      "preventionRule": "Classify intended endpoints before treating road/solid intersections as defects.",
+      "regressionTest": "Actual home-shed-farm walkthrough and boundary screenshots",
+      "verificationStatus": "MEASURED_REVIEW_REQUIRED",
+      "commitReference": "12ffc2ca9d63b1839742a3070f476d3c18f989ab"
+    },
+    {
+      "defectId": "WORLD-V4-003",
+      "description": "Thirty-one scenery ground anchors lie outside the 640x320 field rectangle.",
+      "affectedAsset": "Perimeter foliage and southern banana",
+      "affectedMapRegion": "South/east perimeter",
+      "rootCause": "Source placement deliberately frames edges with partially clipped sprites; generic clamp logic could move them into routes.",
+      "severity": "review",
+      "evidence": ["docs/3d/ASSET_PLACEMENT_AUDIT.json#legacy.groundAnchorsOutsideMap"],
+      "correctiveAction": "Preserve baseline while reviewing clipped edge foliage and visible physical boundaries in the real camera.",
+      "preventionRule": "Outside-map decorative anchors are review flags, not automatic placement failures or relocation requests.",
+      "regressionTest": "Full-map and map-boundary Docker screenshots; source outside-anchor inventory",
+      "verificationStatus": "MEASURED_REVIEW_REQUIRED",
+      "commitReference": "12ffc2ca9d63b1839742a3070f476d3c18f989ab"
+    },
+    {
+      "defectId": "WORLD-V4-004",
+      "description": "Tile-center navigation evidence cannot certify continuous swept collision against curved rivers and sprite solids.",
+      "affectedAsset": "HD bank/deck/navigation",
+      "affectedMapRegion": "River banks, bridge, narrow service routes",
+      "rootCause": "The fixture source core and continuous renderer perform different geometric checks.",
+      "severity": "high",
+      "evidence": ["docs/3d/COLLISION_NAVIGATION_REPORT.md", "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/index.html"],
+      "correctiveAction": "Run actual edge-swept browser paths and keep this source audit scoped to its measured layer.",
+      "preventionRule": "Do not promote source/BFS PASS to runtime collision or owner visual approval.",
+      "regressionTest": "Browser walkthrough with continuous bank/deck traversal and collision overlay",
+      "verificationStatus": "RUNTIME_EVIDENCE_REQUIRED",
+      "commitReference": "12ffc2ca9d63b1839742a3070f476d3c18f989ab"
+    }
+  ]
+}
