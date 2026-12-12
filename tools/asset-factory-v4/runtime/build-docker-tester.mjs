@@ -25,7 +25,7 @@ patched=once(patched,'if (sprite.texture.key !== "yz-map-"+prop.asset) sprite.se
 patched=once(patched,'  update(time: number, delta: number) {','  update(time: number, delta: number) { updateVegetation(time);');
 patched=once(patched,'    this.drawNPCs(frame);','    updateVegetation(this.game.loop.time,frame); this.drawNPCs(frame);');
 // Expose the real scene for screenshot instrumentation only; production source is byte-preserved.
-patched=once(patched,'    const route = frame.route ?? [];','    if ((window as any).__YZ_V4_OVERVIEW) { this.cameras.main.setZoom(Math.min(this.cameras.main.width/640,this.cameras.main.height/320)); this.cameras.main.setScroll(0,0); } const route = frame.route ?? [];');
+patched=once(patched,'    const zoom = Math.max(RENDER_SCALE, camera.width / WIDTH, camera.height / HEIGHT);','    if ((window as any).__YZ_V4_OVERVIEW) { camera.setZoom(Math.min(camera.width/WIDTH,camera.height/HEIGHT)); camera.centerOn(WIDTH/2,HEIGHT/2); return; } const zoom = Math.max(RENDER_SCALE, camera.width / WIDTH, camera.height / HEIGHT);');
 patched=`import {preloadVegetation,resetVegetation,createVegetation,updateVegetation,preserveVegetationTexture} from ${JSON.stringify(overlay)};\n`+patched;
 const sha=git('rev-parse','HEAD');
 const identity={sourceCommit:sha,sourceDirty:git('status','--porcelain').length>0,
@@ -37,7 +37,7 @@ const built=await build({absWorkingDir:root,stdin:{contents:`import React from '
   plugins:[{name:'local-tester-adapters',setup(b){
     b.onLoad({filter:/[\\/]phaser-world\.ts$/},()=>({contents:patched,loader:'ts',resolveDir:resolve(root,'src/lib/game')}));
     b.onResolve({filter:/^next\/(link|image|navigation)$/},a=>({path:a.path,namespace:'qa'}));
-    b.onLoad({filter:/.*/,namespace:'qa'},a=>({contents:a.path==='next/navigation'?`export function useRouter(){return {replace:url=>window.__redirect=url}}`:`import React from 'react';export default function Adapter({sizes,priority,...p}){return React.createElement('${a.path==='next/link'?'a':'img'}',p)}`,resolveDir:root}));
+    b.onLoad({filter:/.*/,namespace:'qa'},a=>({contents:a.path==='next/navigation'?`const router={replace:url=>window.__redirect=url};export function useRouter(){return router}`:`import React from 'react';export default function Adapter({sizes,priority,...p}){return React.createElement('${a.path==='next/link'?'a':'img'}',p)}`,resolveDir:root}));
   }}]});
 const forbidden=Object.keys(built.metafile.inputs).filter(x=>/supabase|server-only|[\\/]api[\\/]/.test(x));
 if(forbidden.length)throw Error('Forbidden server/auth bundle dependency '+forbidden.join(','));
