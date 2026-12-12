@@ -48,6 +48,27 @@ const errors = [];
 async function saved(page, predicate) {
   await page.waitForFunction(predicate, null, { timeout: 10000 });
 }
+async function finishDialogue(page) {
+  for (let n = 0; n < 16; n++) {
+    const advance = page.locator('.yzg-dialog-copy button').first();
+    if (!(await advance.count())) return;
+    const label = (await advance.innerText()).trim();
+    const pageLabel = await page.locator('.yzg-dialog-head .yzg-sr-only').innerText();
+    await advance.click();
+    if (label.includes('Tampilkan teks')) {
+      await page.waitForFunction(() => {
+        const text = document.querySelector('.yzg-dialog-copy button')?.textContent ?? '';
+        return text.includes('Lanjut') || !text;
+      }, null, {timeout:3000});
+    } else {
+      await page.waitForFunction(previous => {
+        const current = document.querySelector('.yzg-dialog-head .yzg-sr-only')?.textContent ?? '';
+        return current !== previous || !document.querySelector('.yzg-dialog-copy button');
+      }, pageLabel, {timeout:3000});
+    }
+  }
+  throw new Error('Dialogue did not reach its interaction options');
+}
 async function go(page, key, count = 1) {
   for (let n = 0; n < count; n++) { await page.keyboard.press(key); await page.waitForTimeout(170); }
 }
@@ -105,6 +126,29 @@ async function loadLegacyCheckpoint(page, fields) {
 try {
   const hdPage = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion:"reduce" });
   await start(hdPage);
+  if (process.env.FARM_GAME_UI_HD_WARUNG_ONLY === '1') {
+    await loadCheckpoint(hdPage, { minutes:7*60,hdPosition:{x:33,y:7,dir:'up'},coins:280,poultry:{feed:0,eggs:0,nest:0,fedDay:0} });
+    await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+    const warungFrame = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+    await warungFrame.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 33 && Math.floor(pos.y) === 7 && s.x === 33 && s.y === 7, null, {timeout:10000});
+    await hdPage.locator('.yzg-context-button').click();
+    await hdPage.locator('.yzg-dialog-copy button').waitFor({state:'attached',timeout:10000});
+    await finishDialogue(hdPage);
+    await hdPage.locator('.yzg-market').waitFor({state:'attached',timeout:10000});
+    await hdPage.locator('.yzg-market summary').click();
+    await hdPage.getByRole('button',{name:/Bala-bala/}).click();
+    await saved(hdPage, () => JSON.parse(localStorage.getItem('yz-test-save')).data.coins === 265);
+    await loadCheckpoint(hdPage, { minutes:7*60,hdPosition:{x:33,y:7,dir:'up'},coins:280,poultry:{feed:0,eggs:1,nest:0,fedDay:0,quest:'sell'} });
+    await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+    const eggFrame = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+    await eggFrame.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 33 && Math.floor(pos.y) === 7 && s.x === 33 && s.y === 7, null, {timeout:10000});
+    await hdPage.locator('.yzg-context-button').click();
+    await hdPage.locator('.yzg-dialog-copy button').waitFor({state:'attached',timeout:10000});
+    await finishDialogue(hdPage);
+    await hdPage.getByRole('button',{name:/Jual 1 telur/}).click();
+    await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.coins===288&&s.poultry?.eggs===0&&s.poultry.quest==='report'; });
+    await hdPage.close();
+  } else {
   await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout: 30000 });
   await assertShellFillsViewport(hdPage, 'HD desktop');
   let hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
@@ -182,11 +226,33 @@ try {
   assert.equal(hdSave.location, 'field', 'HD farming must preserve the canonical Legacy scene');
   assert.equal(hdSave.poultry.eggs,1,'HD coop collection persists through the canonical game save');
   assert.ok(hdSave.hdPosition && hdSave.hdPosition.y >= 7, 'HD movement position was not saved');
+  await loadCheckpoint(hdPage, { minutes:7*60,hdPosition:{x:33,y:7,dir:'up'},coins:280,poultry:{feed:0,eggs:0,nest:0,fedDay:0} });
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 33 && Math.floor(pos.y) === 7 && s.x === 33 && s.y === 7, null, {timeout:10000});
+  assert.equal(await hdPage.getByRole('button',{name:'Peta Klasik',exact:true}).getAttribute('aria-pressed'),'true','Warung interaction is tested in HD mode');
+  await hdPage.locator('.yzg-context-button').click();
+  await hdPage.locator('.yzg-dialog-copy button').waitFor({state:'attached',timeout:10000});
+  await finishDialogue(hdPage);
+  await hdPage.locator('.yzg-market').waitFor({state:'attached',timeout:10000});
+  await hdPage.locator('.yzg-market summary').click();
+  await hdPage.getByRole('button',{name:/Bala-bala/}).click();
+  await saved(hdPage, () => JSON.parse(localStorage.getItem('yz-test-save')).data.coins === 265);
+  await loadCheckpoint(hdPage, { minutes:7*60,hdPosition:{x:33,y:7,dir:'up'},coins:280,poultry:{feed:0,eggs:1,nest:0,fedDay:0,quest:'sell'} });
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 33 && Math.floor(pos.y) === 7 && s.x === 33 && s.y === 7, null, {timeout:10000});
+  await hdPage.locator('.yzg-context-button').click();
+  await hdPage.locator('.yzg-dialog-copy button').waitFor({state:'attached',timeout:10000});
+  await finishDialogue(hdPage);
+  await hdPage.getByRole('button',{name:/Jual 1 telur/}).click();
+  await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.coins===288&&s.poultry?.eggs===0&&s.poultry.quest==='report'; });
   await hdPage.close();
+  }
 
   if (process.env.FARM_GAME_UI_HD_ONLY === '1') {
     assert.equal(errors.length,0,errors.join('\n'));
-    console.log('PSL-02 HD desktop/mobile, farm lifecycle, irrigation and door actions: PASS');
+    console.log('PSL-02 HD desktop/mobile, farm, poultry, warung trade and door actions: PASS');
   } else {
 
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion:"reduce" });
