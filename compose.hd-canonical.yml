@@ -1,0 +1,27 @@
+services:
+  hd-tester:
+    image: node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+    user: "1000:1000"
+    init: true
+    read_only: true
+    command: ["node", "/srv/server.mjs"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0
+    ports: ["127.0.0.1:3014:3000"]
+    volumes:
+      - type: bind
+        source: ../YZ-ProjectLab-PSL02-HD-Docker-Package-20261212-integrated
+        target: /srv/tester
+        read_only: true
+      - type: bind
+        source: ./tools/asset-factory-v4/runtime/psl02-hd-static-server.mjs
+        target: /srv/server.mjs
+        read_only: true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/__health').then(r=>r.json()).then(x=>process.exit(x.ok&&x.sceneId==='psl02-hd-living-map'?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3

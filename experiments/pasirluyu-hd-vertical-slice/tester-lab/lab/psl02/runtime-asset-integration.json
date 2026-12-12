@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "canonicalBaseBranch": "codex/psl02-living-map-20261208",
+    "canonicalBaseCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+    "sceneId": "psl02-hd-living-map"
+  },
+  "productionReplacement": false,
+  "ownerVisualApproval": false,
+  "assets": [
+    {
+      "id": "banana-tree-v3.1",
+      "function": "mature banana tree",
+      "mapObject": "banana",
+      "grid": {
+        "tile": [
+          43,
+          4
+        ],
+        "footprint": [
+          1,
+          1
+        ]
+      },
+      "runtime": {
+        "file": "assets/banana-tree-v3-1/runtime-hd/banana-tree-v3-1-final-angle-000.png",
+        "cameraAngleDegrees": 0,
+        "canvasPixels": [
+          1024,
+          1024
+        ],
+        "alphaBoundsPixels": [
+          142,
+          138,
+          901,
+          897
+        ],
+        "maxVisibleSizeWorldPixels": [
+          60,
+          60
+        ],
+        "sha256": "6255fe6945011f2401bb5daab982380e710a544d1d4c23fc79ec2e253cabe13a"
+      },
+      "master": {
+        "blend": "assets/banana-tree-v3-1/master/banana-tree-v3-1-master.blend",
+        "blendSha256": "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989",
+        "glb": "assets/banana-tree-v3-1/master/banana-tree-v3-1-master.glb",
+        "glbSha256": "dd0d85e7ea170586b8265449152fd685b37c7cb34c83210bbeef4b1ceccedf6d"
+      },
+      "directionalRenderCount": 8,
+      "visualApproval": "pending owner review"
+    },
+    {
+      "id": "FRM-09",
+      "function": "seedling nursery",
+      "mapObject": "nursery",
+      "grid": {
+        "tile": [
+          7,
+          6
+        ],
+        "footprint": [
+          1,
+          1
+        ]
+      },
+      "runtime": {
+        "file": "assets/codex/FRM-09-seedling-nursery.png",
+        "sha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+        "canvasPixels": [
+          1254,
+          1254
+        ],
+        "maxVisibleSizeWorldPixels": [
+          18,
+          16
+        ]
+      },
+      "status": "existing canonical f59 row retained and SHA-verified"
+    },
+    {
+      "id": "WAT-14-closed",
+      "function": "irrigation faucet closed visual state",
+      "mapObject": "faucet",
+      "grid": {
+        "tile": [
+          11,
+          12
+        ],
+        "footprint": [
+          1,
+          1
+        ]
+      },
+      "runtime": {
+        "file": "assets/codex/WAT-14-faucet-closed-imagegen.png",
+        "sha256": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+        "canvasPixels": [
+          1312,
+          1199
+        ],
+        "socketPixels": [
+          854,
+          1030
+        ],
+        "scale": 0.019
+      }
+    },
+    {
+      "id": "WAT-14-open",
+      "function": "irrigation faucet open visual state with water stream",
+      "mapObject": "faucet",
+      "grid": {
+        "tile": [
+          11,
+          12
+        ],
+        "footprint": [
+          1,
+          1
+        ]
+      },
+      "runtime": {
+        "file": "assets/codex/WAT-14-faucet-open-imagegen.png",
+        "sha256": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194",
+        "canvasPixels": [
+          1312,
+          1199
+        ],
+        "socketPixels": [
+          854,
+          1041
+        ],
+        "scale": 0.019
+      },
+      "stateDrivenBy": "shared irrigation toggle"
+    }
+  ],
+  "sceneGeometryPolicy": "HD PSL-02 map grid, object placement, pivots and collision remain authoritative; Legacy coordinates are not imported.",
+  "assessment": "Runtime integration candidate; visual review required. Canvas 2D uses fixed-angle render from the existing 3D master because the game camera does not rotate. The GLB and BLEND masters are preserved alongside eight directional renders."
+}
