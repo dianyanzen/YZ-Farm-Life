@@ -1,0 +1,27 @@
+services:
+  tester:
+    image: node:24-bookworm-slim
+    user: "1000:1000"
+    init: true
+    read_only: true
+    command: ["node", "/srv/server.mjs"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0
+    ports: ["127.0.0.1:${YZ_V4_PORT:-3013}:3000"]
+    volumes:
+      - type: bind
+        source: ${YZ_V4_PACKAGE:-../YZ-V4-Docker-Package-20261212}
+        target: /srv/tester
+        read_only: true
+      - type: bind
+        source: ./scripts/deploy/psl02-static-server.mjs
+        target: /srv/server.mjs
+        read_only: true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/__health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
