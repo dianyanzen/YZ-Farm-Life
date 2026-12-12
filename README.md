@@ -38,13 +38,15 @@ The game remains Indonesian-language, including dialogue, narrative, quests, men
 
 ## Development status
 
-As of 3 December 2026, the primary integration work has been consolidated into `main` through [PR #19](https://github.com/dianyanzen/YZ-Farm-Life/pull/19). The branch is an unreleased source candidate. Previous asset-validation failures and final release checks remain unresolved; see [Issue #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10).
+`main` is an unreleased source candidate. The 3 December integration through [PR #19](https://github.com/dianyanzen/YZ-Farm-Life/pull/19) was followed by additional HD source consolidation. As of 12 December 2026, [Issue #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10) tracks the current PSL-02 HD integration cycle. The focus is a playable HD farm with the existing gameplay and save model, using existing assets before producing more. Actual HD runtime parity, final release checks and owner visual approval are not established by static Lab or historical test results.
+
+Project Lab is the source for HD assets, scene composition and placement contracts. The game repository integrates versioned Lab inputs with the canonical gameplay model. Docker is the current validation environment; both Vercel endpoints are frozen until the owner separately authorizes further activity.
 
 | Component | Purpose |
 | --- | --- |
 | [Official game](https://yanzen-fl.vercel.app/) | Public release target; may run an older approved revision |
-| [Tester](https://yanzen-fl-tester.vercel.app/) | Experimental, anonymous, client-only test environment |
-| Docker | Internal development and QA |
+| [Tester](https://yanzen-fl-tester.vercel.app/) | Existing anonymous, client-only endpoint; deployments currently frozen |
+| Docker | Internal development and current runtime QA target |
 | Application | Next.js, React and TypeScript |
 | Rendering | Phaser and Canvas |
 | Persistence | Supabase PostgreSQL, Auth and Row Level Security |
