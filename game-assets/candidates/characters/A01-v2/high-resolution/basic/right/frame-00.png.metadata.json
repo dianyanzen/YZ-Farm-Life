@@ -1,0 +1,41 @@
+{
+  "assetId": "motion:A01/basic/right/frame-00",
+  "ownerId": "A01",
+  "sourceFile": "game-assets/candidates/characters/A01-v2/high-resolution/basic/right/frame-00.png",
+  "action": "basic",
+  "direction": "right",
+  "frameIndex": 0,
+  "pose": "left-step",
+  "canvasSize": [
+    1086,
+    1448
+  ],
+  "format": "PNG RGBA",
+  "alphaBoundsThresholdGreaterThanOne": [
+    354,
+    1,
+    730,
+    1431
+  ],
+  "sourceSHA256": "ce458dcb58a2148e3e9a217f86f543b66241ff97a7c7dcb6a6109472500ecd36",
+  "referenceFiles": [
+    "game-assets/masters/characters/A01/identity-v2/portrait-front.png",
+    "game-assets/masters/characters/A01/identity-v2/body-right.png",
+    "game-assets/candidates/characters/A01-v2/high-resolution/basic/right/frame-01.png"
+  ],
+  "provenance": "Built-in image generation; one individual pose; no crop or mirror.",
+  "technicalCleanup": {
+    "alphaOnePixelsCleared": 9510,
+    "fullyTransparentRGBPixelsNormalized": 10059
+  },
+  "runtimeCanvas": [
+    24,
+    32
+  ],
+  "footAnchor": [
+    12,
+    30
+  ],
+  "qaStatus": "CANDIDATE_VISUAL_AND_RUNTIME_QA_REQUIRED",
+  "runtimeApproval": false
+}
