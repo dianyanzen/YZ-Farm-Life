@@ -8,7 +8,10 @@ export function preloadVegetation(scene: any) {
   state.registry = (window as any).__YZ_V4_REGISTRY;
   if (!state.manifest || new URLSearchParams(location.search).get('baseline') === '1') return;
   for (const a of state.registry?.assets || []) {
-    if (!a.delivery?.path || !['RUNTIME_READY','DOCKER_INTEGRATED','RUNTIME_PASS','VISUAL_REVIEW_REQUIRED'].includes(a.status)) continue;
+    // A technical-pass candidate may still require visual/owner review.  It
+    // is intentionally admissible in the isolated Tester so the Lab can be
+    // inspected before any Legacy promotion; admission is not approval.
+    if (!a.delivery?.path || !['RUNTIME_READY','DOCKER_INTEGRATED','RUNTIME_PASS','VISUAL_REVIEW_REQUIRED','TECHNICAL_PASS_RUNTIME_REGISTRY_REVIEW_REQUIRED'].includes(a.status)) continue;
     const path = a.delivery.path;
     if (path.startsWith('/') || path.includes('..') || path.includes(':')) throw Error('Unsafe registry path');
     scene.load.image('yz-v4-registry-' + a.assetId, '/lab/asset-factory-v4/runtime-registry/' + path);

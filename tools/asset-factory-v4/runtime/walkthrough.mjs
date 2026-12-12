@@ -41,7 +41,13 @@ try{
  await page.screenshot({path:resolve(out,'05-farming.png'),fullPage:true});
  await action('sow actual facing plot');
  const planted=(await state()).plots.find(p=>p.x===plotTarget.x&&p.y===plotTarget.y);assert.equal(planted?.stage,0);report.events.push({label:'plant result',plot:planted});
- await walk('faucet approach',3,8);await face('left');await action('open faucet');assert.equal((await state()).irrigationOpen,true);
+ // End the route on (3,8) with the last step facing west.  A second
+ // directional key would move onto the faucet tile, so validate the actual
+ // action context before pressing E.
+ await walk('faucet approach',3,8);const faucetState=await state();
+ assert.equal(model.getActionContext(faucetState).kind,'irrigate');
+ report.events.push({label:'faucet action context',context:model.getActionContext(faucetState),player:faucetState.player});
+ await action('open faucet');assert.equal((await state()).irrigationOpen,true);
  await page.screenshot({path:resolve(out,'06-irrigation.png'),fullPage:true});
  await walk('return home approach',5,5);await face('up');
  await page.getByRole('button',{name:/Simpan/}).click();await page.waitForTimeout(800);
