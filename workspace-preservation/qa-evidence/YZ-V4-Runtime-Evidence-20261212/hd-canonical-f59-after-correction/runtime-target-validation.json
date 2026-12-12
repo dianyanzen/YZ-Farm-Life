@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "baseUrl": "http://127.0.0.1:3014",
+  "beforeUrl": "http://127.0.0.1:3013",
+  "evidenceDir": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-V4-Runtime-Evidence-20261212\\hd-canonical-f59-after-correction",
+  "expected": {
+    "sceneId": "psl02-hd-living-map",
+    "mapRevision": "psl02-living-map-f59f46d5",
+    "mapSourceCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+    "grid": {
+      "columns": 48,
+      "rows": 24,
+      "tilePixels": 40
+    },
+    "farmPlotCount": 48
+  },
+  "before": {
+    "desktop": {
+      "url": "http://127.0.0.1:3013/",
+      "title": "YZ Farm Life — Docker V4",
+      "canvas": [
+        {
+          "width": 300,
+          "height": 200,
+          "cssWidth": 1280,
+          "cssHeight": 771
+        },
+        {
+          "width": 996,
+          "height": 600,
+          "cssWidth": 1280,
+          "cssHeight": 771
+        }
+      ],
+      "buildIdentity": {
+        "sourceCommit": "3af43f5a0b3057d4c5ff2fe31ea47ea56635bb96",
+        "sourceDirty": true,
+        "sharedRendererSha256": "7db8cf68730d84784493af52a7283f44d3d38d753a654c34a7a2ec0622bec0f0",
+        "testerAdapterSha256": "bbc8608a962c99011f76d0af9e189638d2aeb59e99738d704e93ea0d5c3c7462",
+        "spriteManifestSha256": "5ad65e029e1eebc0b268bbdba249e4faa7a9c3c700e524d6680ac666b5bbc5ad",
+        "createdUtc": "2026-12-12T06:59:46.579Z",
+        "scope": "LOCAL_DOCKER_ONLY",
+        "transport": "browser-local synthetic save",
+        "ownerApproved": false
+      },
+      "observedHDIdentity": null
+    },
+    "mobile": {
+      "url": "http://127.0.0.1:3013/",
+      "title": "YZ Farm Life — Docker V4",
+      "canvas": [
+        {
+          "width": 300,
+          "height": 200,
+          "cssWidth": 393,
+          "cssHeight": 459
+        },
+        {
+          "width": 900,
+          "height": 1051,
+          "cssWidth": 393,
+          "cssHeight": 459
+        }
+      ],
+      "buildIdentity": {
+        "sourceCommit": "3af43f5a0b3057d4c5ff2fe31ea47ea56635bb96",
+        "sourceDirty": true,
+        "sharedRendererSha256": "7db8cf68730d84784493af52a7283f44d3d38d753a654c34a7a2ec0622bec0f0",
+        "testerAdapterSha256": "bbc8608a962c99011f76d0af9e189638d2aeb59e99738d704e93ea0d5c3c7462",
+        "spriteManifestSha256": "5ad65e029e1eebc0b268bbdba249e4faa7a9c3c700e524d6680ac666b5bbc5ad",
+        "createdUtc": "2026-12-12T06:59:46.579Z",
+        "scope": "LOCAL_DOCKER_ONLY",
+        "transport": "browser-local synthetic save",
+        "ownerApproved": false
+      },
+      "observedHDIdentity": null
+    }
+  },
+  "after": {
+    "desktop": {
+      "url": "http://127.0.0.1:3014/lab/psl02/",
+      "title": "YZ Farm Life | Pasirluyu HD QA",
+      "buildId": "2ffa0651ba2aa8339ce426474b4ac5795cc0d9982fd2d263409069ed4dc26cff",
+      "sourceCommit": "3af43f5a0b3057d4c5ff2fe31ea47ea56635bb96",
+      "labSha": "cc72beafd379e40e297a9d7892386b79d6023389",
+      "gameSha": "227fa5466bf6bb695825d342bf0ad3dfedffcc27",
+      "mapRevision": "psl02-living-map-f59f46d5",
+      "mapSourceCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+      "renderer": "Project Lab PSL-02 Canvas 2D",
+      "sceneId": "psl02-hd-living-map",
+      "dimensions": {
+        "columns": 48,
+        "rows": 24,
+        "tilePixels": 40,
+        "worldPixels": [
+          1920,
+          960
+        ]
+      },
+      "farmPlotCount": 48,
+      "selfTestChecks": 78,
+      "audit": {
+        "footprints": 35,
+        "clear": 35,
+        "overlaps": 0,
+        "plots": 48,
+        "reachablePlots": 48,
+        "targets": 13,
+        "reachable": 797
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 796,
+        "cssWidth": 1280,
+        "cssHeight": 796,
+        "visible": true
+      },
+      "mobile": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "overflow": false
+      },
+      "waterPathPoints": 4,
+      "roadPaths": 4,
+      "deckPoints": 4,
+      "objects": [
+        {
+          "id": "home",
+          "x": 1,
+          "y": 1,
+          "kind": "building"
+        },
+        {
+          "id": "shed",
+          "x": 10,
+          "y": 1,
+          "kind": "building"
+        },
+        {
+          "id": "nursery",
+          "x": 7,
+          "y": 6,
+          "kind": "service"
+        },
+        {
+          "id": "faucet",
+          "x": 11,
+          "y": 12,
+          "kind": "water"
+        },
+        {
+          "id": "tank",
+          "x": 11,
+          "y": 13,
+          "kind": "water"
+        },
+        {
+          "id": "warung",
+          "x": 31,
+          "y": 3,
+          "kind": "building"
+        },
+        {
+          "id": "benchN",
+          "x": 33,
+          "y": 9,
+          "kind": "service"
+        },
+        {
+          "id": "table",
+          "x": 33,
+          "y": 10,
+          "kind": "service"
+        },
+        {
+          "id": "benchS",
+          "x": 33,
+          "y": 12,
+          "kind": "service"
+        },
+        {
+          "id": "coop",
+          "x": 36,
+          "y": 13,
+          "kind": "building"
+        },
+        {
+          "id": "feeder",
+          "x": 40,
+          "y": 13,
+          "kind": "service"
+        },
+        {
+          "id": "compost",
+          "x": 43,
+          "y": 15,
+          "kind": "service"
+        },
+        {
+          "id": "banana",
+          "x": 43,
+          "y": 4,
+          "kind": "tree"
+        },
+        {
+          "id": "tree1",
+          "x": 39,
+          "y": 9,
+          "kind": "tree"
+        },
+        {
+          "id": "tree2",
+          "x": 43,
+          "y": 9,
+          "kind": "tree"
+        },
+        {
+          "id": "tree3",
+          "x": 42,
+          "y": 12,
+          "kind": "tree"
+        },
+        {
+          "id": "tree4",
+          "x": 45,
+          "y": 13,
+          "kind": "tree"
+        },
+        {
+          "id": "shade-west",
+          "x": 5,
+          "y": 6,
+          "kind": "tree"
+        },
+        {
+          "id": "guava-west",
+          "x": 7,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "coconut-west",
+          "x": 2,
+          "y": 18,
+          "kind": "tree"
+        },
+        {
+          "id": "papaya-west",
+          "x": 10,
+          "y": 17,
+          "kind": "tree"
+        },
+        {
+          "id": "rambutan-north",
+          "x": 28,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "jackfruit-east",
+          "x": 45,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "mango-south",
+          "x": 31,
+          "y": 16,
+          "kind": "tree"
+        },
+        {
+          "id": "porch-bench",
+          "x": 2,
+          "y": 5,
+          "kind": "decoration"
+        },
+        {
+          "id": "laundry-rack",
+          "x": 6,
+          "y": 3,
+          "kind": "decoration"
+        },
+        {
+          "id": "fertilizer-sack",
+          "x": 13,
+          "y": 2,
+          "kind": "decoration"
+        },
+        {
+          "id": "seed-sack",
+          "x": 14,
+          "y": 2,
+          "kind": "decoration"
+        },
+        {
+          "id": "shed-crate",
+          "x": 12,
+          "y": 5,
+          "kind": "decoration"
+        },
+        {
+          "id": "scarecrow",
+          "x": 9,
+          "y": 15,
+          "kind": "decoration"
+        },
+        {
+          "id": "wheelbarrow",
+          "x": 12,
+          "y": 8,
+          "kind": "decoration"
+        },
+        {
+          "id": "warung-bin",
+          "x": 36,
+          "y": 6,
+          "kind": "decoration"
+        },
+        {
+          "id": "chicken-waterer",
+          "x": 39,
+          "y": 14,
+          "kind": "decoration"
+        },
+        {
+          "id": "straw-bundle",
+          "x": 35,
+          "y": 15,
+          "kind": "decoration"
+        }
+      ],
+      "contacts": {
+        "blockedRiver": true,
+        "walkableDeckApproach": true,
+        "blockedMapEdge": true
+      },
+      "errors": [],
+      "offOriginRequests": []
+    },
+    "mobile": {
+      "url": "http://127.0.0.1:3014/lab/psl02/",
+      "title": "YZ Farm Life | Pasirluyu HD QA",
+      "buildId": "2ffa0651ba2aa8339ce426474b4ac5795cc0d9982fd2d263409069ed4dc26cff",
+      "sourceCommit": "3af43f5a0b3057d4c5ff2fe31ea47ea56635bb96",
+      "labSha": "cc72beafd379e40e297a9d7892386b79d6023389",
+      "gameSha": "227fa5466bf6bb695825d342bf0ad3dfedffcc27",
+      "mapRevision": "psl02-living-map-f59f46d5",
+      "mapSourceCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+      "renderer": "Project Lab PSL-02 Canvas 2D",
+      "sceneId": "psl02-hd-living-map",
+      "dimensions": {
+        "columns": 48,
+        "rows": 24,
+        "tilePixels": 40,
+        "worldPixels": [
+          1920,
+          960
+        ]
+      },
+      "farmPlotCount": 48,
+      "selfTestChecks": 78,
+      "audit": {
+        "footprints": 35,
+        "clear": 35,
+        "overlaps": 0,
+        "plots": 48,
+        "reachablePlots": 48,
+        "targets": 13,
+        "reachable": 797
+      },
+      "canvas": {
+        "width": 912,
+        "height": 1467,
+        "cssWidth": 393,
+        "cssHeight": 632,
+        "visible": true
+      },
+      "mobile": {
+        "viewport": 393,
+        "scrollWidth": 393,
+        "overflow": false
+      },
+      "waterPathPoints": 4,
+      "roadPaths": 4,
+      "deckPoints": 4,
+      "objects": [
+        {
+          "id": "home",
+          "x": 1,
+          "y": 1,
+          "kind": "building"
+        },
+        {
+          "id": "shed",
+          "x": 10,
+          "y": 1,
+          "kind": "building"
+        },
+        {
+          "id": "nursery",
+          "x": 7,
+          "y": 6,
+          "kind": "service"
+        },
+        {
+          "id": "faucet",
+          "x": 11,
+          "y": 12,
+          "kind": "water"
+        },
+        {
+          "id": "tank",
+          "x": 11,
+          "y": 13,
+          "kind": "water"
+        },
+        {
+          "id": "warung",
+          "x": 31,
+          "y": 3,
+          "kind": "building"
+        },
+        {
+          "id": "benchN",
+          "x": 33,
+          "y": 9,
+          "kind": "service"
+        },
+        {
+          "id": "table",
+          "x": 33,
+          "y": 10,
+          "kind": "service"
+        },
+        {
+          "id": "benchS",
+          "x": 33,
+          "y": 12,
+          "kind": "service"
+        },
+        {
+          "id": "coop",
+          "x": 36,
+          "y": 13,
+          "kind": "building"
+        },
+        {
+          "id": "feeder",
+          "x": 40,
+          "y": 13,
+          "kind": "service"
+        },
+        {
+          "id": "compost",
+          "x": 43,
+          "y": 15,
+          "kind": "service"
+        },
+        {
+          "id": "banana",
+          "x": 43,
+          "y": 4,
+          "kind": "tree"
+        },
+        {
+          "id": "tree1",
+          "x": 39,
+          "y": 9,
+          "kind": "tree"
+        },
+        {
+          "id": "tree2",
+          "x": 43,
+          "y": 9,
+          "kind": "tree"
+        },
+        {
+          "id": "tree3",
+          "x": 42,
+          "y": 12,
+          "kind": "tree"
+        },
+        {
+          "id": "tree4",
+          "x": 45,
+          "y": 13,
+          "kind": "tree"
+        },
+        {
+          "id": "shade-west",
+          "x": 5,
+          "y": 6,
+          "kind": "tree"
+        },
+        {
+          "id": "guava-west",
+          "x": 7,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "coconut-west",
+          "x": 2,
+          "y": 18,
+          "kind": "tree"
+        },
+        {
+          "id": "papaya-west",
+          "x": 10,
+          "y": 17,
+          "kind": "tree"
+        },
+        {
+          "id": "rambutan-north",
+          "x": 28,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "jackfruit-east",
+          "x": 45,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "mango-south",
+          "x": 31,
+          "y": 16,
+          "kind": "tree"
+        },
+        {
+          "id": "porch-bench",
+          "x": 2,
+          "y": 5,
+          "kind": "decoration"
+        },
+        {
+          "id": "laundry-rack",
+          "x": 6,
+          "y": 3,
+          "kind": "decoration"
+        },
+        {
+          "id": "fertilizer-sack",
+          "x": 13,
+          "y": 2,
+          "kind": "decoration"
+        },
+        {
+          "id": "seed-sack",
+          "x": 14,
+          "y": 2,
+          "kind": "decoration"
+        },
+        {
+          "id": "shed-crate",
+          "x": 12,
+          "y": 5,
+          "kind": "decoration"
+        },
+        {
+          "id": "scarecrow",
+          "x": 9,
+          "y": 15,
+          "kind": "decoration"
+        },
+        {
+          "id": "wheelbarrow",
+          "x": 12,
+          "y": 8,
+          "kind": "decoration"
+        },
+        {
+          "id": "warung-bin",
+          "x": 36,
+          "y": 6,
+          "kind": "decoration"
+        },
+        {
+          "id": "chicken-waterer",
+          "x": 39,
+          "y": 14,
+          "kind": "decoration"
+        },
+        {
+          "id": "straw-bundle",
+          "x": 35,
+          "y": 15,
+          "kind": "decoration"
+        }
+      ],
+      "contacts": {
+        "blockedRiver": true,
+        "walkableDeckApproach": true,
+        "blockedMapEdge": true
+      },
+      "errors": [],
+      "offOriginRequests": []
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "completedAt": "2026-12-12T07:32:03.855Z"
+}

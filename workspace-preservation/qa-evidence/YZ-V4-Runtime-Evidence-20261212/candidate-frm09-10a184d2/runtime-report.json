@@ -1,0 +1,1025 @@
+{
+  "capturedUtc": "2026-12-12T06:17:38.091Z",
+  "url": "http://127.0.0.1:3013",
+  "baseline": false,
+  "hardwareScope": "desktop browser and mobile viewport emulation on Server7 CPU; no mobile hardware claim",
+  "viewports": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "readyMs": 4345.6368,
+      "initial": {
+        "engine": "shared Phaser renderer + shared React game + synthetic local save transport",
+        "baseline": false,
+        "profile": "breeze",
+        "ready": true,
+        "time": 4722.4,
+        "location": "field",
+        "player": {
+          "x": 12,
+          "y": 6,
+          "dir": "left"
+        },
+        "plots": [],
+        "camera": {
+          "zoom": 3,
+          "width": 996.1089494163425,
+          "height": 600,
+          "scrollX": -248.05447470817126,
+          "scrollY": -170
+        },
+        "actor": {
+          "x": 238,
+          "y": 108,
+          "depth": 1121
+        },
+        "bananas": [
+          {
+            "x": 288,
+            "y": 100,
+            "scale": 0.6826415094339623,
+            "depth": 1080,
+            "frame": 11,
+            "texture": "yz-v4-banana-breeze",
+            "visible": true,
+            "alpha": 1
+          },
+          {
+            "x": 90,
+            "y": 324,
+            "scale": 0.6724528301886793,
+            "depth": 1304,
+            "frame": 4,
+            "texture": "yz-v4-banana-breeze",
+            "visible": true,
+            "alpha": 1
+          }
+        ],
+        "fps": 39.796875,
+        "children": 196,
+        "registryAssets": [
+          {
+            "assetId": "FRM-09-seedling-nursery",
+            "sourceSha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+            "x": 170,
+            "y": 103,
+            "width": 33.67,
+            "height": 32,
+            "depth": 1083
+          },
+          {
+            "assetId": "legacy-tall-grass-registry-pilot",
+            "sourceSha256": "922e6e52daeecd390bd27b5f5a545fd308e45a1ae6026121213b031f5dd52cc1",
+            "x": 192,
+            "y": 93,
+            "width": 10.8,
+            "height": 9.18,
+            "depth": 1073
+          },
+          {
+            "assetId": "legacy-twin-rock-registry-pilot",
+            "sourceSha256": "f2bac82f6428831b8b46da7d4ee41dead35c3305bf00c933e612ac7b74723175",
+            "x": 291,
+            "y": 110,
+            "width": 20.28,
+            "height": 11.7,
+            "depth": 1090
+          }
+        ],
+        "build": {
+          "sourceCommit": "10a184d2bbbcbef7f656c31dc5ba6cb705370511",
+          "sourceDirty": true,
+          "sharedRendererSha256": "7db8cf68730d84784493af52a7283f44d3d38d753a654c34a7a2ec0622bec0f0",
+          "testerAdapterSha256": "9123854dcf938290530f40b89186a7dcd5f6570058d9081c482c0d49c5e1157b",
+          "spriteManifestSha256": "5ad65e029e1eebc0b268bbdba249e4faa7a9c3c700e524d6680ac666b5bbc5ad",
+          "createdUtc": "2026-12-12T06:17:24.752Z",
+          "scope": "LOCAL_DOCKER_ONLY",
+          "transport": "browser-local synthetic save",
+          "ownerApproved": false
+        }
+      },
+      "controls": [
+        {
+          "key": "ArrowDown",
+          "before": {
+            "x": 12,
+            "y": 6,
+            "dir": "left"
+          },
+          "after": {
+            "x": 12,
+            "y": 8,
+            "dir": "down"
+          },
+          "moved": true
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "x": 12,
+            "y": 8,
+            "dir": "down"
+          },
+          "after": {
+            "x": 15,
+            "y": 8,
+            "dir": "right"
+          },
+          "moved": true
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "x": 15,
+            "y": 8,
+            "dir": "right"
+          },
+          "after": {
+            "x": 12,
+            "y": 8,
+            "dir": "left"
+          },
+          "moved": true
+        },
+        {
+          "key": "s",
+          "before": {
+            "x": 12,
+            "y": 8,
+            "dir": "left"
+          },
+          "after": {
+            "x": 12,
+            "y": 11,
+            "dir": "down"
+          },
+          "moved": true
+        },
+        {
+          "key": "w",
+          "before": {
+            "x": 12,
+            "y": 11,
+            "dir": "down"
+          },
+          "after": {
+            "x": 12,
+            "y": 8,
+            "dir": "up"
+          },
+          "moved": true
+        }
+      ],
+      "releaseStable": true,
+      "touch": null,
+      "motion": [
+        {
+          "clip": "idle",
+          "before": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 5,
+              "texture": "yz-v4-banana-idle",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 5,
+              "texture": "yz-v4-banana-idle",
+              "visible": true,
+              "alpha": 1
+            }
+          ],
+          "after": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 12,
+              "texture": "yz-v4-banana-idle",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 13,
+              "texture": "yz-v4-banana-idle",
+              "visible": true,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "clip": "breeze",
+          "before": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 20,
+              "texture": "yz-v4-banana-breeze",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 21,
+              "texture": "yz-v4-banana-breeze",
+              "visible": true,
+              "alpha": 1
+            }
+          ],
+          "after": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 4,
+              "texture": "yz-v4-banana-breeze",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 6,
+              "texture": "yz-v4-banana-breeze",
+              "visible": true,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "clip": "wind",
+          "before": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 11,
+              "texture": "yz-v4-banana-wind",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 14,
+              "texture": "yz-v4-banana-wind",
+              "visible": true,
+              "alpha": 1
+            }
+          ],
+          "after": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 19,
+              "texture": "yz-v4-banana-wind",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 22,
+              "texture": "yz-v4-banana-wind",
+              "visible": true,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "clip": "strong-wind",
+          "before": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 2,
+              "texture": "yz-v4-banana-strong-wind",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 6,
+              "texture": "yz-v4-banana-strong-wind",
+              "visible": true,
+              "alpha": 1
+            }
+          ],
+          "after": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 10,
+              "texture": "yz-v4-banana-strong-wind",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 14,
+              "texture": "yz-v4-banana-strong-wind",
+              "visible": true,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "clip": "rain",
+          "before": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 18,
+              "texture": "yz-v4-banana-rain",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 22,
+              "texture": "yz-v4-banana-rain",
+              "visible": true,
+              "alpha": 1
+            }
+          ],
+          "after": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 1,
+              "texture": "yz-v4-banana-rain",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 7,
+              "texture": "yz-v4-banana-rain",
+              "visible": true,
+              "alpha": 1
+            }
+          ]
+        }
+      ],
+      "clippedControls": [],
+      "final": {
+        "engine": "shared Phaser renderer + shared React game + synthetic local save transport",
+        "baseline": false,
+        "profile": "rain",
+        "ready": true,
+        "time": 19305.1,
+        "location": "field",
+        "player": {
+          "x": 12,
+          "y": 8,
+          "dir": "up"
+        },
+        "plots": [],
+        "camera": {
+          "zoom": 3,
+          "width": 996.1089494163425,
+          "height": 600,
+          "scrollX": -242.05447470817126,
+          "scrollY": -124.39999999999998
+        },
+        "actor": {
+          "x": 238,
+          "y": 148,
+          "depth": 1161
+        },
+        "bananas": [
+          {
+            "x": 288,
+            "y": 100,
+            "scale": 0.6826415094339623,
+            "depth": 1080,
+            "frame": 12,
+            "texture": "yz-v4-banana-rain",
+            "visible": true,
+            "alpha": 1
+          },
+          {
+            "x": 90,
+            "y": 324,
+            "scale": 0.6724528301886793,
+            "depth": 1304,
+            "frame": 18,
+            "texture": "yz-v4-banana-rain",
+            "visible": true,
+            "alpha": 1
+          }
+        ],
+        "fps": 25.82236110350641,
+        "children": 196,
+        "registryAssets": [
+          {
+            "assetId": "FRM-09-seedling-nursery",
+            "sourceSha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+            "x": 170,
+            "y": 103,
+            "width": 33.67,
+            "height": 32,
+            "depth": 1083
+          },
+          {
+            "assetId": "legacy-tall-grass-registry-pilot",
+            "sourceSha256": "922e6e52daeecd390bd27b5f5a545fd308e45a1ae6026121213b031f5dd52cc1",
+            "x": 192,
+            "y": 93,
+            "width": 10.8,
+            "height": 9.18,
+            "depth": 1073
+          },
+          {
+            "assetId": "legacy-twin-rock-registry-pilot",
+            "sourceSha256": "f2bac82f6428831b8b46da7d4ee41dead35c3305bf00c933e612ac7b74723175",
+            "x": 291,
+            "y": 110,
+            "width": 20.28,
+            "height": 11.7,
+            "depth": 1090
+          }
+        ],
+        "build": {
+          "sourceCommit": "10a184d2bbbcbef7f656c31dc5ba6cb705370511",
+          "sourceDirty": true,
+          "sharedRendererSha256": "7db8cf68730d84784493af52a7283f44d3d38d753a654c34a7a2ec0622bec0f0",
+          "testerAdapterSha256": "9123854dcf938290530f40b89186a7dcd5f6570058d9081c482c0d49c5e1157b",
+          "spriteManifestSha256": "5ad65e029e1eebc0b268bbdba249e4faa7a9c3c700e524d6680ac666b5bbc5ad",
+          "createdUtc": "2026-12-12T06:17:24.752Z",
+          "scope": "LOCAL_DOCKER_ONLY",
+          "transport": "browser-local synthetic save",
+          "ownerApproved": false
+        }
+      },
+      "errors": [],
+      "failedRequests": [],
+      "outbound": []
+    },
+    {
+      "name": "mobile",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "readyMs": 4687.751,
+      "initial": {
+        "engine": "shared Phaser renderer + shared React game + synthetic local save transport",
+        "baseline": false,
+        "profile": "breeze",
+        "ready": true,
+        "time": 5190.2,
+        "location": "field",
+        "player": {
+          "x": 12,
+          "y": 6,
+          "dir": "left"
+        },
+        "plots": [],
+        "camera": {
+          "zoom": 3.2848282442748094,
+          "width": 900,
+          "height": 1051.145038167939,
+          "scrollX": -200,
+          "scrollY": -365.5725190839695
+        },
+        "actor": {
+          "x": 238,
+          "y": 108,
+          "depth": 1121
+        },
+        "bananas": [
+          {
+            "x": 288,
+            "y": 100,
+            "scale": 0.6826415094339623,
+            "depth": 1080,
+            "frame": 17,
+            "texture": "yz-v4-banana-breeze",
+            "visible": true,
+            "alpha": 1
+          },
+          {
+            "x": 90,
+            "y": 324,
+            "scale": 0.6724528301886793,
+            "depth": 1304,
+            "frame": 10,
+            "texture": "yz-v4-banana-breeze",
+            "visible": true,
+            "alpha": 1
+          }
+        ],
+        "fps": 37.796875,
+        "children": 196,
+        "registryAssets": [
+          {
+            "assetId": "FRM-09-seedling-nursery",
+            "sourceSha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+            "x": 170,
+            "y": 103,
+            "width": 33.67,
+            "height": 32,
+            "depth": 1083
+          },
+          {
+            "assetId": "legacy-tall-grass-registry-pilot",
+            "sourceSha256": "922e6e52daeecd390bd27b5f5a545fd308e45a1ae6026121213b031f5dd52cc1",
+            "x": 192,
+            "y": 93,
+            "width": 10.8,
+            "height": 9.18,
+            "depth": 1073
+          },
+          {
+            "assetId": "legacy-twin-rock-registry-pilot",
+            "sourceSha256": "f2bac82f6428831b8b46da7d4ee41dead35c3305bf00c933e612ac7b74723175",
+            "x": 291,
+            "y": 110,
+            "width": 20.28,
+            "height": 11.7,
+            "depth": 1090
+          }
+        ],
+        "build": {
+          "sourceCommit": "10a184d2bbbcbef7f656c31dc5ba6cb705370511",
+          "sourceDirty": true,
+          "sharedRendererSha256": "7db8cf68730d84784493af52a7283f44d3d38d753a654c34a7a2ec0622bec0f0",
+          "testerAdapterSha256": "9123854dcf938290530f40b89186a7dcd5f6570058d9081c482c0d49c5e1157b",
+          "spriteManifestSha256": "5ad65e029e1eebc0b268bbdba249e4faa7a9c3c700e524d6680ac666b5bbc5ad",
+          "createdUtc": "2026-12-12T06:17:24.752Z",
+          "scope": "LOCAL_DOCKER_ONLY",
+          "transport": "browser-local synthetic save",
+          "ownerApproved": false
+        }
+      },
+      "controls": [
+        {
+          "key": "ArrowDown",
+          "before": {
+            "x": 12,
+            "y": 6,
+            "dir": "left"
+          },
+          "after": {
+            "x": 12,
+            "y": 8,
+            "dir": "down"
+          },
+          "moved": true
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "x": 12,
+            "y": 8,
+            "dir": "down"
+          },
+          "after": {
+            "x": 14,
+            "y": 8,
+            "dir": "right"
+          },
+          "moved": true
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "x": 14,
+            "y": 8,
+            "dir": "right"
+          },
+          "after": {
+            "x": 11,
+            "y": 8,
+            "dir": "left"
+          },
+          "moved": true
+        },
+        {
+          "key": "s",
+          "before": {
+            "x": 11,
+            "y": 8,
+            "dir": "left"
+          },
+          "after": {
+            "x": 11,
+            "y": 10,
+            "dir": "down"
+          },
+          "moved": true
+        },
+        {
+          "key": "w",
+          "before": {
+            "x": 11,
+            "y": 10,
+            "dir": "down"
+          },
+          "after": {
+            "x": 11,
+            "y": 7,
+            "dir": "up"
+          },
+          "moved": true
+        }
+      ],
+      "releaseStable": true,
+      "touch": {
+        "before": {
+          "x": 11,
+          "y": 7,
+          "dir": "up"
+        },
+        "after": {
+          "x": 11,
+          "y": 8,
+          "dir": "down"
+        }
+      },
+      "motion": [
+        {
+          "clip": "idle",
+          "before": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 1,
+              "texture": "yz-v4-banana-idle",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 2,
+              "texture": "yz-v4-banana-idle",
+              "visible": true,
+              "alpha": 1
+            }
+          ],
+          "after": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 9,
+              "texture": "yz-v4-banana-idle",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 11,
+              "texture": "yz-v4-banana-idle",
+              "visible": true,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "clip": "breeze",
+          "before": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 11,
+              "texture": "yz-v4-banana-breeze",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 14,
+              "texture": "yz-v4-banana-breeze",
+              "visible": true,
+              "alpha": 1
+            }
+          ],
+          "after": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 20,
+              "texture": "yz-v4-banana-breeze",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 23,
+              "texture": "yz-v4-banana-breeze",
+              "visible": true,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "clip": "wind",
+          "before": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 22,
+              "texture": "yz-v4-banana-wind",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 1,
+              "texture": "yz-v4-banana-wind",
+              "visible": true,
+              "alpha": 1
+            }
+          ],
+          "after": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 6,
+              "texture": "yz-v4-banana-wind",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 10,
+              "texture": "yz-v4-banana-wind",
+              "visible": true,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "clip": "strong-wind",
+          "before": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 8,
+              "texture": "yz-v4-banana-strong-wind",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 12,
+              "texture": "yz-v4-banana-strong-wind",
+              "visible": true,
+              "alpha": 1
+            }
+          ],
+          "after": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 16,
+              "texture": "yz-v4-banana-strong-wind",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 21,
+              "texture": "yz-v4-banana-strong-wind",
+              "visible": true,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "clip": "rain",
+          "before": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 19,
+              "texture": "yz-v4-banana-rain",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 0,
+              "texture": "yz-v4-banana-rain",
+              "visible": true,
+              "alpha": 1
+            }
+          ],
+          "after": [
+            {
+              "x": 288,
+              "y": 100,
+              "scale": 0.6826415094339623,
+              "depth": 1080,
+              "frame": 2,
+              "texture": "yz-v4-banana-rain",
+              "visible": true,
+              "alpha": 1
+            },
+            {
+              "x": 90,
+              "y": 324,
+              "scale": 0.6724528301886793,
+              "depth": 1304,
+              "frame": 8,
+              "texture": "yz-v4-banana-rain",
+              "visible": true,
+              "alpha": 1
+            }
+          ]
+        }
+      ],
+      "clippedControls": [],
+      "final": {
+        "engine": "shared Phaser renderer + shared React game + synthetic local save transport",
+        "baseline": false,
+        "profile": "rain",
+        "ready": true,
+        "time": 19006.3,
+        "location": "field",
+        "player": {
+          "x": 11,
+          "y": 8,
+          "dir": "down"
+        },
+        "plots": [],
+        "camera": {
+          "zoom": 3.2848282442748094,
+          "width": 900,
+          "height": 1051.145038167939,
+          "scrollX": -214,
+          "scrollY": -365.5725190839695
+        },
+        "actor": {
+          "x": 218,
+          "y": 148,
+          "depth": 1161
+        },
+        "bananas": [
+          {
+            "x": 288,
+            "y": 100,
+            "scale": 0.6826415094339623,
+            "depth": 1080,
+            "frame": 9,
+            "texture": "yz-v4-banana-rain",
+            "visible": true,
+            "alpha": 1
+          },
+          {
+            "x": 90,
+            "y": 324,
+            "scale": 0.6724528301886793,
+            "depth": 1304,
+            "frame": 15,
+            "texture": "yz-v4-banana-rain",
+            "visible": true,
+            "alpha": 1
+          }
+        ],
+        "fps": 16.47788720362587,
+        "children": 196,
+        "registryAssets": [
+          {
+            "assetId": "FRM-09-seedling-nursery",
+            "sourceSha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+            "x": 170,
+            "y": 103,
+            "width": 33.67,
+            "height": 32,
+            "depth": 1083
+          },
+          {
+            "assetId": "legacy-tall-grass-registry-pilot",
+            "sourceSha256": "922e6e52daeecd390bd27b5f5a545fd308e45a1ae6026121213b031f5dd52cc1",
+            "x": 192,
+            "y": 93,
+            "width": 10.8,
+            "height": 9.18,
+            "depth": 1073
+          },
+          {
+            "assetId": "legacy-twin-rock-registry-pilot",
+            "sourceSha256": "f2bac82f6428831b8b46da7d4ee41dead35c3305bf00c933e612ac7b74723175",
+            "x": 291,
+            "y": 110,
+            "width": 20.28,
+            "height": 11.7,
+            "depth": 1090
+          }
+        ],
+        "build": {
+          "sourceCommit": "10a184d2bbbcbef7f656c31dc5ba6cb705370511",
+          "sourceDirty": true,
+          "sharedRendererSha256": "7db8cf68730d84784493af52a7283f44d3d38d753a654c34a7a2ec0622bec0f0",
+          "testerAdapterSha256": "9123854dcf938290530f40b89186a7dcd5f6570058d9081c482c0d49c5e1157b",
+          "spriteManifestSha256": "5ad65e029e1eebc0b268bbdba249e4faa7a9c3c700e524d6680ac666b5bbc5ad",
+          "createdUtc": "2026-12-12T06:17:24.752Z",
+          "scope": "LOCAL_DOCKER_ONLY",
+          "transport": "browser-local synthetic save",
+          "ownerApproved": false
+        }
+      },
+      "errors": [],
+      "failedRequests": [],
+      "outbound": []
+    }
+  ]
+}

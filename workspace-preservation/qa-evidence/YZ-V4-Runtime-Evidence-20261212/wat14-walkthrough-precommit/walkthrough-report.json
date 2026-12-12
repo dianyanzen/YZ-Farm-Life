@@ -1,0 +1,1210 @@
+{
+  "url": "http://127.0.0.1:3013",
+  "startedUtc": "2026-12-12T07:01:26.132Z",
+  "events": [
+    {
+      "label": "faucet pair loaded into shared irrigation canvas",
+      "status": "RUNTIME_PASS",
+      "states": [
+        {
+          "assetId": "WAT-14-CLOSED",
+          "state": "closed",
+          "sourceSha256": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+          "textureKey": "yz-v4-faucet-closed"
+        },
+        {
+          "assetId": "WAT-14-OPEN",
+          "state": "open",
+          "sourceSha256": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194",
+          "textureKey": "yz-v4-faucet-open"
+        }
+      ],
+      "initialState": "closed"
+    },
+    {
+      "label": "home approach",
+      "path": [
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "up",
+        "left",
+        "left"
+      ],
+      "actualPlayer": {
+        "x": 5,
+        "y": 5,
+        "dir": "left"
+      },
+      "location": "field"
+    },
+    {
+      "label": "enter home",
+      "actual": {
+        "fishing": {
+          "bait": 0,
+          "caught": 0,
+          "sold": 0,
+          "seedPacks": 0,
+          "cropsSold": 0,
+          "line": null,
+          "stats": {
+            "casts": 0,
+            "bites": 0,
+            "missed": 0,
+            "escaped": 0,
+            "noBite": 0,
+            "cancelled": 0,
+            "caughtBySpecies": {
+              "lele": 0,
+              "nila": 0
+            }
+          },
+          "fish": {
+            "bandeng": 0,
+            "kakap_putih": 0,
+            "belanak": 0,
+            "lele": 0,
+            "nila": 0
+          }
+        },
+        "version": 1,
+        "location": "home",
+        "equippedTool": "hoe",
+        "carriedTools": [
+          "hoe",
+          "water"
+        ],
+        "storedTools": [
+          "axe",
+          "sickle",
+          "fishing_rod",
+          "pickaxe"
+        ],
+        "bagTier": 1,
+        "bonds": {
+          "A03": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C01": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C08": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "A04": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C07": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          }
+        },
+        "stats": {
+          "stamina": 100,
+          "xp": 0,
+          "actions": 0,
+          "harvests": 0,
+          "conversations": 0,
+          "nights": 0
+        },
+        "day": 1,
+        "minutes": 382,
+        "player": {
+          "x": 12,
+          "y": 12,
+          "dir": "up"
+        },
+        "plots": [],
+        "seeds": 12,
+        "harvested": 0,
+        "coins": 280,
+        "phoneRead": true,
+        "story": {
+          "orderAccepted": false,
+          "orderDone": false,
+          "canalClue": false,
+          "sarisStory": false,
+          "photoSeen": false,
+          "photoChoice": null,
+          "completedDay": null
+        },
+        "walkingSteps": 0
+      }
+    },
+    {
+      "label": "home exit",
+      "path": [
+        "down"
+      ],
+      "actualPlayer": {
+        "x": 12,
+        "y": 13,
+        "dir": "down"
+      },
+      "location": "home"
+    },
+    {
+      "label": "leave home",
+      "actual": {
+        "fishing": {
+          "bait": 0,
+          "caught": 0,
+          "sold": 0,
+          "seedPacks": 0,
+          "cropsSold": 0,
+          "line": null,
+          "stats": {
+            "casts": 0,
+            "bites": 0,
+            "missed": 0,
+            "escaped": 0,
+            "noBite": 0,
+            "cancelled": 0,
+            "caughtBySpecies": {
+              "lele": 0,
+              "nila": 0
+            }
+          },
+          "fish": {
+            "bandeng": 0,
+            "kakap_putih": 0,
+            "belanak": 0,
+            "lele": 0,
+            "nila": 0
+          }
+        },
+        "version": 1,
+        "location": "field",
+        "equippedTool": "hoe",
+        "carriedTools": [
+          "hoe",
+          "water"
+        ],
+        "storedTools": [
+          "axe",
+          "sickle",
+          "fishing_rod",
+          "pickaxe"
+        ],
+        "bagTier": 1,
+        "bonds": {
+          "A03": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C01": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C08": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "A04": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C07": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          }
+        },
+        "stats": {
+          "stamina": 100,
+          "xp": 0,
+          "actions": 0,
+          "harvests": 0,
+          "conversations": 0,
+          "nights": 0
+        },
+        "day": 1,
+        "minutes": 382,
+        "player": {
+          "x": 5,
+          "y": 5,
+          "dir": "down"
+        },
+        "plots": [],
+        "seeds": 12,
+        "harvested": 0,
+        "coins": 280,
+        "phoneRead": true,
+        "story": {
+          "orderAccepted": false,
+          "orderDone": false,
+          "canalClue": false,
+          "sarisStory": false,
+          "photoSeen": false,
+          "photoChoice": null,
+          "completedDay": null
+        },
+        "walkingSteps": 0
+      }
+    },
+    {
+      "label": "shed approach",
+      "path": [
+        "right",
+        "right",
+        "down",
+        "right",
+        "right",
+        "up",
+        "right",
+        "right"
+      ],
+      "actualPlayer": {
+        "x": 11,
+        "y": 5,
+        "dir": "right"
+      },
+      "location": "field"
+    },
+    {
+      "label": "enter shed",
+      "actual": {
+        "fishing": {
+          "bait": 0,
+          "caught": 0,
+          "sold": 0,
+          "seedPacks": 0,
+          "cropsSold": 0,
+          "line": null,
+          "stats": {
+            "casts": 0,
+            "bites": 0,
+            "missed": 0,
+            "escaped": 0,
+            "noBite": 0,
+            "cancelled": 0,
+            "caughtBySpecies": {
+              "lele": 0,
+              "nila": 0
+            }
+          },
+          "fish": {
+            "bandeng": 0,
+            "kakap_putih": 0,
+            "belanak": 0,
+            "lele": 0,
+            "nila": 0
+          }
+        },
+        "version": 1,
+        "location": "shed",
+        "equippedTool": "hoe",
+        "carriedTools": [
+          "hoe",
+          "water"
+        ],
+        "storedTools": [
+          "axe",
+          "sickle",
+          "fishing_rod",
+          "pickaxe"
+        ],
+        "bagTier": 1,
+        "bonds": {
+          "A03": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C01": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C08": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "A04": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C07": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          }
+        },
+        "stats": {
+          "stamina": 100,
+          "xp": 0,
+          "actions": 0,
+          "harvests": 0,
+          "conversations": 0,
+          "nights": 0
+        },
+        "day": 1,
+        "minutes": 384,
+        "player": {
+          "x": 12,
+          "y": 12,
+          "dir": "up"
+        },
+        "plots": [],
+        "seeds": 12,
+        "harvested": 0,
+        "coins": 280,
+        "phoneRead": true,
+        "story": {
+          "orderAccepted": false,
+          "orderDone": false,
+          "canalClue": false,
+          "sarisStory": false,
+          "photoSeen": false,
+          "photoChoice": null,
+          "completedDay": null
+        },
+        "walkingSteps": 0
+      }
+    },
+    {
+      "label": "shed exit",
+      "path": [
+        "down"
+      ],
+      "actualPlayer": {
+        "x": 12,
+        "y": 13,
+        "dir": "down"
+      },
+      "location": "shed"
+    },
+    {
+      "label": "leave shed",
+      "actual": {
+        "fishing": {
+          "bait": 0,
+          "caught": 0,
+          "sold": 0,
+          "seedPacks": 0,
+          "cropsSold": 0,
+          "line": null,
+          "stats": {
+            "casts": 0,
+            "bites": 0,
+            "missed": 0,
+            "escaped": 0,
+            "noBite": 0,
+            "cancelled": 0,
+            "caughtBySpecies": {
+              "lele": 0,
+              "nila": 0
+            }
+          },
+          "fish": {
+            "bandeng": 0,
+            "kakap_putih": 0,
+            "belanak": 0,
+            "lele": 0,
+            "nila": 0
+          }
+        },
+        "version": 1,
+        "location": "field",
+        "equippedTool": "hoe",
+        "carriedTools": [
+          "hoe",
+          "water"
+        ],
+        "storedTools": [
+          "axe",
+          "sickle",
+          "fishing_rod",
+          "pickaxe"
+        ],
+        "bagTier": 1,
+        "bonds": {
+          "A03": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C01": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C08": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "A04": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C07": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          }
+        },
+        "stats": {
+          "stamina": 100,
+          "xp": 0,
+          "actions": 0,
+          "harvests": 0,
+          "conversations": 0,
+          "nights": 0
+        },
+        "day": 1,
+        "minutes": 384,
+        "player": {
+          "x": 11,
+          "y": 5,
+          "dir": "down"
+        },
+        "plots": [],
+        "seeds": 12,
+        "harvested": 0,
+        "coins": 280,
+        "phoneRead": true,
+        "story": {
+          "orderAccepted": false,
+          "orderDone": false,
+          "canalClue": false,
+          "sarisStory": false,
+          "photoSeen": false,
+          "photoChoice": null,
+          "completedDay": null
+        },
+        "walkingSteps": 0
+      }
+    },
+    {
+      "label": "banana front",
+      "path": [
+        "right",
+        "right",
+        "right"
+      ],
+      "actualPlayer": {
+        "x": 14,
+        "y": 5,
+        "dir": "right"
+      },
+      "location": "field"
+    },
+    {
+      "label": "banana trunk collision",
+      "status": "RUNTIME_PASS",
+      "before": {
+        "x": 14,
+        "y": 5,
+        "dir": "right"
+      },
+      "after": {
+        "x": 14,
+        "y": 5,
+        "dir": "up"
+      }
+    },
+    {
+      "label": "banana behind",
+      "path": [
+        "right",
+        "up",
+        "up",
+        "left"
+      ],
+      "actualPlayer": {
+        "x": 14,
+        "y": 3,
+        "dir": "left"
+      },
+      "location": "field"
+    },
+    {
+      "label": "foot-based depth ordering",
+      "status": "RUNTIME_PASS",
+      "front": {
+        "actor": 1101,
+        "tree": 1080
+      },
+      "behind": {
+        "actor": 1061,
+        "tree": 1080
+      }
+    },
+    {
+      "label": "nursery approach",
+      "path": [
+        "left",
+        "down",
+        "down",
+        "down",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left"
+      ],
+      "actualPlayer": {
+        "x": 8,
+        "y": 6,
+        "dir": "left"
+      },
+      "location": "field"
+    },
+    {
+      "label": "nursery actual interaction",
+      "context": {
+        "kind": "nursery",
+        "label": "Periksa meja semai"
+      }
+    },
+    {
+      "label": "farm approach",
+      "path": [
+        "right",
+        "right",
+        "right",
+        "down",
+        "down",
+        "down",
+        "down"
+      ],
+      "actualPlayer": {
+        "x": 11,
+        "y": 10,
+        "dir": "down"
+      },
+      "location": "field"
+    },
+    {
+      "label": "hoe actual facing plot",
+      "actual": {
+        "fishing": {
+          "bait": 0,
+          "caught": 0,
+          "sold": 0,
+          "seedPacks": 0,
+          "cropsSold": 0,
+          "line": null,
+          "stats": {
+            "casts": 0,
+            "bites": 0,
+            "missed": 0,
+            "escaped": 0,
+            "noBite": 0,
+            "cancelled": 0,
+            "caughtBySpecies": {
+              "lele": 0,
+              "nila": 0
+            }
+          },
+          "fish": {
+            "bandeng": 0,
+            "kakap_putih": 0,
+            "belanak": 0,
+            "lele": 0,
+            "nila": 0
+          }
+        },
+        "version": 1,
+        "location": "field",
+        "equippedTool": "hoe",
+        "carriedTools": [
+          "hoe",
+          "water"
+        ],
+        "storedTools": [
+          "axe",
+          "sickle",
+          "fishing_rod",
+          "pickaxe"
+        ],
+        "bagTier": 1,
+        "bonds": {
+          "A03": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C01": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C08": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "A04": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C07": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          }
+        },
+        "stats": {
+          "stamina": 100,
+          "xp": 5,
+          "actions": 1,
+          "harvests": 0,
+          "conversations": 0,
+          "nights": 0
+        },
+        "day": 1,
+        "minutes": 393,
+        "player": {
+          "x": 10,
+          "y": 10,
+          "dir": "left"
+        },
+        "plots": [
+          {
+            "x": 9,
+            "y": 10,
+            "stage": -1,
+            "watered": false
+          }
+        ],
+        "seeds": 12,
+        "harvested": 0,
+        "coins": 280,
+        "phoneRead": true,
+        "story": {
+          "orderAccepted": false,
+          "orderDone": false,
+          "canalClue": false,
+          "sarisStory": false,
+          "photoSeen": false,
+          "photoChoice": null,
+          "completedDay": null
+        },
+        "walkingSteps": 0
+      }
+    },
+    {
+      "label": "sow actual facing plot",
+      "actual": {
+        "fishing": {
+          "bait": 0,
+          "caught": 0,
+          "sold": 0,
+          "seedPacks": 0,
+          "cropsSold": 0,
+          "line": null,
+          "stats": {
+            "casts": 0,
+            "bites": 0,
+            "missed": 0,
+            "escaped": 0,
+            "noBite": 0,
+            "cancelled": 0,
+            "caughtBySpecies": {
+              "lele": 0,
+              "nila": 0
+            }
+          },
+          "fish": {
+            "bandeng": 0,
+            "kakap_putih": 0,
+            "belanak": 0,
+            "lele": 0,
+            "nila": 0
+          }
+        },
+        "version": 1,
+        "location": "field",
+        "equippedTool": "hoe",
+        "carriedTools": [
+          "hoe",
+          "water"
+        ],
+        "storedTools": [
+          "axe",
+          "sickle",
+          "fishing_rod",
+          "pickaxe"
+        ],
+        "bagTier": 1,
+        "bonds": {
+          "A03": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C01": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C08": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "A04": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C07": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          }
+        },
+        "stats": {
+          "stamina": 100,
+          "xp": 10,
+          "actions": 2,
+          "harvests": 0,
+          "conversations": 0,
+          "nights": 0
+        },
+        "day": 1,
+        "minutes": 396,
+        "player": {
+          "x": 10,
+          "y": 10,
+          "dir": "left"
+        },
+        "plots": [
+          {
+            "x": 9,
+            "y": 10,
+            "stage": 0,
+            "watered": false
+          }
+        ],
+        "seeds": 11,
+        "harvested": 0,
+        "coins": 280,
+        "phoneRead": true,
+        "story": {
+          "orderAccepted": false,
+          "orderDone": false,
+          "canalClue": false,
+          "sarisStory": false,
+          "photoSeen": false,
+          "photoChoice": null,
+          "completedDay": null
+        },
+        "walkingSteps": 0
+      }
+    },
+    {
+      "label": "plant result",
+      "plot": {
+        "x": 9,
+        "y": 10,
+        "stage": 0,
+        "watered": false
+      }
+    },
+    {
+      "label": "faucet approach",
+      "path": [
+        "up",
+        "up",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left"
+      ],
+      "actualPlayer": {
+        "x": 3,
+        "y": 8,
+        "dir": "left"
+      },
+      "location": "field"
+    },
+    {
+      "label": "faucet action context",
+      "context": {
+        "kind": "irrigate",
+        "label": "Buka keran"
+      },
+      "player": {
+        "x": 3,
+        "y": 8,
+        "dir": "left"
+      }
+    },
+    {
+      "label": "open faucet",
+      "actual": {
+        "fishing": {
+          "bait": 0,
+          "caught": 0,
+          "sold": 0,
+          "seedPacks": 0,
+          "cropsSold": 0,
+          "line": null,
+          "stats": {
+            "casts": 0,
+            "bites": 0,
+            "missed": 0,
+            "escaped": 0,
+            "noBite": 0,
+            "cancelled": 0,
+            "caughtBySpecies": {
+              "lele": 0,
+              "nila": 0
+            }
+          },
+          "fish": {
+            "bandeng": 0,
+            "kakap_putih": 0,
+            "belanak": 0,
+            "lele": 0,
+            "nila": 0
+          }
+        },
+        "version": 1,
+        "location": "field",
+        "equippedTool": "hoe",
+        "carriedTools": [
+          "hoe",
+          "water"
+        ],
+        "storedTools": [
+          "axe",
+          "sickle",
+          "fishing_rod",
+          "pickaxe"
+        ],
+        "bagTier": 1,
+        "bonds": {
+          "A03": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C01": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C08": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "A04": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          },
+          "C07": {
+            "points": 0,
+            "lastTalkDay": 0,
+            "talks": 0,
+            "mood": "neutral",
+            "lastChoice": null
+          }
+        },
+        "stats": {
+          "stamina": 100,
+          "xp": 15,
+          "actions": 3,
+          "harvests": 0,
+          "conversations": 0,
+          "nights": 0
+        },
+        "day": 1,
+        "minutes": 408,
+        "player": {
+          "x": 3,
+          "y": 8,
+          "dir": "left"
+        },
+        "plots": [
+          {
+            "x": 9,
+            "y": 10,
+            "stage": 0,
+            "watered": true
+          }
+        ],
+        "seeds": 11,
+        "harvested": 0,
+        "coins": 280,
+        "phoneRead": true,
+        "story": {
+          "orderAccepted": false,
+          "orderDone": false,
+          "canalClue": false,
+          "sarisStory": false,
+          "photoSeen": false,
+          "photoChoice": null,
+          "completedDay": null
+        },
+        "walkingSteps": 1,
+        "irrigationOpen": true
+      }
+    },
+    {
+      "label": "open faucet visual follows canonical model state",
+      "status": "RUNTIME_PASS",
+      "state": "open",
+      "overrides": [
+        {
+          "assetId": "WAT-14-CLOSED",
+          "state": "closed",
+          "sourceSha256": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+          "textureKey": "yz-v4-faucet-closed"
+        },
+        {
+          "assetId": "WAT-14-OPEN",
+          "state": "open",
+          "sourceSha256": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194",
+          "textureKey": "yz-v4-faucet-open"
+        }
+      ]
+    },
+    {
+      "label": "return home approach",
+      "path": [
+        "up",
+        "up",
+        "up",
+        "right",
+        "right"
+      ],
+      "actualPlayer": {
+        "x": 5,
+        "y": 5,
+        "dir": "right"
+      },
+      "location": "field"
+    },
+    {
+      "label": "dummy save/reload",
+      "status": "RUNTIME_PASS"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Synthetic local save transport; no production authentication or real save validation.",
+    "River/bridge walkthrough is subject to actual story/portal prerequisites; no bypass."
+  ],
+  "build": {
+    "sourceCommit": "3af43f5a0b3057d4c5ff2fe31ea47ea56635bb96",
+    "sourceDirty": true,
+    "sharedRendererSha256": "7db8cf68730d84784493af52a7283f44d3d38d753a654c34a7a2ec0622bec0f0",
+    "testerAdapterSha256": "bbc8608a962c99011f76d0af9e189638d2aeb59e99738d704e93ea0d5c3c7462",
+    "spriteManifestSha256": "5ad65e029e1eebc0b268bbdba249e4faa7a9c3c700e524d6680ac666b5bbc5ad",
+    "createdUtc": "2026-12-12T06:59:46.579Z",
+    "scope": "LOCAL_DOCKER_ONLY",
+    "transport": "browser-local synthetic save",
+    "ownerApproved": false
+  },
+  "final": {
+    "engine": "shared Phaser renderer + shared React game + synthetic local save transport",
+    "baseline": false,
+    "profile": "breeze",
+    "ready": true,
+    "time": 2811.4,
+    "location": "field",
+    "player": {
+      "x": 5,
+      "y": 5,
+      "dir": "up"
+    },
+    "plots": [
+      {
+        "x": 9,
+        "y": 10,
+        "stage": 0,
+        "watered": true,
+        "harvests": 0
+      }
+    ],
+    "camera": {
+      "zoom": 3,
+      "width": 996.1089494163425,
+      "height": 600,
+      "scrollX": -332.0363164721142,
+      "scrollY": -190
+    },
+    "actor": {
+      "x": 98,
+      "y": 88,
+      "depth": 1101
+    },
+    "bananas": [
+      {
+        "x": 288,
+        "y": 100,
+        "scale": 0.6826415094339623,
+        "depth": 1080,
+        "frame": 13,
+        "texture": "yz-v4-banana-breeze",
+        "visible": true,
+        "alpha": 1
+      },
+      {
+        "x": 90,
+        "y": 324,
+        "scale": 0.6724528301886793,
+        "depth": 1304,
+        "frame": 5,
+        "texture": "yz-v4-banana-breeze",
+        "visible": true,
+        "alpha": 1
+      }
+    ],
+    "fps": 45.5,
+    "children": 198,
+    "registryAssets": [
+      {
+        "assetId": "FRM-09-seedling-nursery",
+        "sourceSha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+        "x": 170,
+        "y": 103,
+        "width": 33.67,
+        "height": 32,
+        "depth": 1083
+      },
+      {
+        "assetId": "legacy-tall-grass-registry-pilot",
+        "sourceSha256": "922e6e52daeecd390bd27b5f5a545fd308e45a1ae6026121213b031f5dd52cc1",
+        "x": 192,
+        "y": 93,
+        "width": 10.8,
+        "height": 9.18,
+        "depth": 1073
+      },
+      {
+        "assetId": "legacy-twin-rock-registry-pilot",
+        "sourceSha256": "f2bac82f6428831b8b46da7d4ee41dead35c3305bf00c933e612ac7b74723175",
+        "x": 291,
+        "y": 110,
+        "width": 20.28,
+        "height": 11.7,
+        "depth": 1090
+      }
+    ],
+    "faucetOverrides": [
+      {
+        "assetId": "WAT-14-CLOSED",
+        "state": "closed",
+        "sourceSha256": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+        "textureKey": "yz-v4-faucet-closed"
+      },
+      {
+        "assetId": "WAT-14-OPEN",
+        "state": "open",
+        "sourceSha256": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194",
+        "textureKey": "yz-v4-faucet-open"
+      }
+    ],
+    "activeIrrigationState": "open",
+    "build": {
+      "sourceCommit": "3af43f5a0b3057d4c5ff2fe31ea47ea56635bb96",
+      "sourceDirty": true,
+      "sharedRendererSha256": "7db8cf68730d84784493af52a7283f44d3d38d753a654c34a7a2ec0622bec0f0",
+      "testerAdapterSha256": "bbc8608a962c99011f76d0af9e189638d2aeb59e99738d704e93ea0d5c3c7462",
+      "spriteManifestSha256": "5ad65e029e1eebc0b268bbdba249e4faa7a9c3c700e524d6680ac666b5bbc5ad",
+      "createdUtc": "2026-12-12T06:59:46.579Z",
+      "scope": "LOCAL_DOCKER_ONLY",
+      "transport": "browser-local synthetic save",
+      "ownerApproved": false
+    }
+  },
+  "status": "RUNTIME_PASS_SCOPED_FIELD_HOME_SHED_FARM_IRRIGATION"
+}
