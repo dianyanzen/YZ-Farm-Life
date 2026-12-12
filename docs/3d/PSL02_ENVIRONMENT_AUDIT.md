@@ -1,6 +1,6 @@
 # PSL-02 Environment Audit
 
-Audit date: 12 December 2026. Source base: `12ffc2ca9d63b1839742a3070f476d3c18f989ab`. This report executes the existing game model and placement modules. It does not claim a current browser walkthrough or owner visual approval. Runtime screenshots and recording from the Lead Integrator must be reviewed before closing visual findings.
+Audit date: 12 December 2026. Source geometry base: `12ffc2ca9d63b1839742a3070f476d3c18f989ab`. The source audit executes the existing game model and placement modules. Codex additionally inspected the actual baseline-verified and candidate-native Docker desktop/mobile gameplay and full-map screenshots supplied by the Lead Integrator. Their build reports identify source commit `0d77dae637cd92dd6f815fae2ea32efde3933c94`, `sourceDirty=true`, and exact renderer/adapter/sprite hashes; these captures are intermediate evidence. No owner visual approval is claimed.
 
 ## Measured baseline
 
@@ -39,4 +39,14 @@ The six Legacy checks route from the actual spawn to home, shed, nursery, faucet
 - [Actual-source placement report](ASSET_PLACEMENT_AUDIT.json) stores source hashes, tile masks, routes, actions and measured PNG canvas dimensions for all 176 instances.
 - [Legacy source geometry overlay](../../tools/asset-factory-v4/world/evidence/legacy-spatial-source-overlay.svg) and [HD fixture source overlay](../../tools/asset-factory-v4/world/evidence/hd-fixture-spatial-source-overlay.svg) show derivation, not rendered game artwork.
 - Historical 7/8 December screenshots and audits remain historical; no screenshot is relabeled as a new V4 Docker result.
-- Current style approval, actual full-map visual assessment, mobile hardware performance, collision walkthrough and owner approval remain open.
+- The actual full-map and gameplay visual observations below are Codex assessments. Natural animation, final corrected build review, physical mobile hardware performance and owner approval remain separate.
+
+## Actual Docker visual inspection
+
+The [baseline desktop gameplay](evidence/v4/baseline/desktop-gameplay.png) and [candidate desktop gameplay](evidence/v4/candidate/desktop-gameplay.png) show the same actual shared game environment and a changed banana at the shed/warung edge. The broad farming rectangle is an unplanted activity area; it is purposeful negative space and does not justify filling it with decoration. Warm terracotta roofs, yellow-green foliage, muted ground and readable winding access routes form a coherent Legacy palette. No obvious duplicate road strip is visible in the captured house/shed-to-main-road junction. These are visual findings from the views listed, not proof that every edge of the map is navigable.
+
+V3.1 remains recognizable as a banana in the candidate normal camera. Its trunk looks thinner and its leaf highlights more banded/smooth than the original Legacy sprite. Dense flowers/foliage behind the first instance reduce small fruit readability; distinguish asset texture refinement from moving the whole cluster or enlarging collision. The normal [mobile candidate view](evidence/v4/candidate/mobile-gameplay.png) preserves scene readability at the captured scale, while the bottom Save button is visibly clipped at the right edge in this intermediate build. The Lead Integrator is correcting responsive Tester CSS; this report does not close that defect before a new capture.
+
+Both full-map debug captures fit the 2:1 map across the canvas width and leave a flat green region below: about 130px on desktop and about 560px on the portrait capture. The [mobile full map](evidence/v4/baseline/mobile-full-map.png) is a diagnostic view and cannot establish normal mobile gameplay readability. The normal gameplay captures use the actual following camera and have no corresponding large empty green area. Correct debug framing/canvas handling if needed; do not add world assets to cover non-world space.
+
+All eight inspected PNG hashes, dimensions, capture timestamps and build metadata are in [the reviewed evidence index](../../tools/asset-factory-v4/world/evidence/reviewed-captures.json). The baseline input harness rejection in the older `baseline` directory is excluded; only `baseline-verified` images are indexed. Animated naturalness requires a recording or frame-sequence inspection rather than these stills.

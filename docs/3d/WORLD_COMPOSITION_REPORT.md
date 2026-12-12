@@ -1,6 +1,6 @@
 # World Composition Report
 
-The 12 December V4 baseline retains existing PSL-02 geography and placement. This is a source-backed composition review plan; current candidate artwork needs the Lead Integrator's actual Docker captures before a visual outcome can be assigned.
+The 12 December V4 baseline retains existing PSL-02 geography and placement. Codex inspected actual baseline-verified and candidate-native desktop/mobile gameplay and full-map captures. Their build reports point to `0d77dae637cd92dd6f815fae2ea32efde3933c94` with `sourceDirty=true` and exact module hashes. The reviewed PNGs are indexed by SHA-256 in [reviewed-captures.json](../../tools/asset-factory-v4/world/evidence/reviewed-captures.json); they precede later responsive corrections and are not owner acceptance.
 
 ## Functional composition
 
@@ -29,4 +29,12 @@ The southern banana at (90,324) is partly outside the world. It serves boundary 
 
 The new spatial contract and source overlays make placement review repeatable. Existing measured navigation has no disconnected service route among the six selected Legacy targets, so a global path or collision rewrite is unsupported. Hold the map geometry while the Lead Integrator introduces the actual animated banana. If gameplay captures show a local canopy overlap, change that instance's visual size/orientation or component shape first, then rerun source and runtime QA. Any road seam or boundary correction must identify the exact current screenshot and geometry cause before implementation.
 
-Current gate: `VISUAL_REVIEW_REQUIRED`. No new full-map visual score or owner approval is assigned here.
+## Findings from the actual captures
+
+- The normal desktop camera shows a legible house/shed/nursery/warung hierarchy and a clear winding route into the broad main road. The unplanted field is a large functional quiet area; it should stay available for farming rather than receive filler props.
+- The dense northern tree line and low southern shrubs frame the working area. Individual south/east anchors outside the map serve this framing; generic clamping would damage it.
+- The candidate banana reads as a young plant in the existing cluster. Its finer, smooth leaf bands and thin trunk are visible differences from the chunky Legacy sprite. Fruit detail is hard to read amid flowers and foliage at normal zoom; refine sprite clusters/material contrast before adding size or moving roots.
+- Actual normal portrait gameplay is readable in the captured viewport. The intermediate mobile controls show the Save button clipped on the right; this is a Tester responsive layout defect under correction by the Lead Integrator.
+- Full-map diagnostic views show a large green area below the map, especially on portrait. This is viewport/aspect framing outside the 2:1 world; no new world density is needed to fill it. Do not confuse that diagnostic capture with normal gameplay camera behavior.
+
+Current gate: `VISUAL_REVIEW_REQUIRED`. Review the corrected final Docker build and motion recording, then obtain owner approval. No numeric aesthetic score is assigned.
