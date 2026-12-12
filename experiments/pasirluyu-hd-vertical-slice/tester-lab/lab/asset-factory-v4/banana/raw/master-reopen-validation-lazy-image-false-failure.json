@@ -1,0 +1,190 @@
+{
+  "status": "FAIL",
+  "blenderVersion": "4.5.17 LTS",
+  "checks": {
+    "blender4517": true,
+    "cpu": true,
+    "fiveClips": true,
+    "sixBlades": true,
+    "allBladesDeform": true,
+    "noMissingImagePixels": false,
+    "seamsAndGround": true
+  },
+  "meshObjects": 47,
+  "animatedMeshObjects": 36,
+  "shapeKeys": 54,
+  "fileImages": 26,
+  "missingImages": [
+    {
+      "name": "V3_SourceIsland_blossom",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_01_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_02_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_03_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_04_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_05_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_06_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_07_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_08_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_09_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_10_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_11_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_12_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_13_OpaqueSurface",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_calyx",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_fruit_crown",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_leaf_left_upper",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_leaf_low_left",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_leaf_right_middle",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_leaf_small_low_left",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_leaf_upper_center",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_leaf_upper_right",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_sheath_center",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_sheath_left",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_sheath_right",
+      "hasPixels": false,
+      "packed": true
+    },
+    {
+      "name": "V3_SourceIsland_trunk_core",
+      "hasPixels": false,
+      "packed": true
+    }
+  ],
+  "clips": [
+    {
+      "clip": "idle",
+      "allAnimatedComponentsSeamMaxVertexDistance": 0.0,
+      "all24FramesTrunkDrift": 0.0,
+      "seamPass": true,
+      "groundAnchorPass": true
+    },
+    {
+      "clip": "breeze",
+      "allAnimatedComponentsSeamMaxVertexDistance": 0.0,
+      "all24FramesTrunkDrift": 0.0,
+      "seamPass": true,
+      "groundAnchorPass": true
+    },
+    {
+      "clip": "wind",
+      "allAnimatedComponentsSeamMaxVertexDistance": 0.0,
+      "all24FramesTrunkDrift": 0.0,
+      "seamPass": true,
+      "groundAnchorPass": true
+    },
+    {
+      "clip": "strong-wind",
+      "allAnimatedComponentsSeamMaxVertexDistance": 0.0,
+      "all24FramesTrunkDrift": 0.0,
+      "seamPass": true,
+      "groundAnchorPass": true
+    },
+    {
+      "clip": "rain",
+      "allAnimatedComponentsSeamMaxVertexDistance": 0.0,
+      "all24FramesTrunkDrift": 0.0,
+      "seamPass": true,
+      "groundAnchorPass": true
+    }
+  ],
+  "limitations": [
+    "No rendered image or runtime quality gate is implied by master reopen.",
+    "Retargeting template to other species and exhaustive intersection checks remain unvalidated."
+  ]
+}

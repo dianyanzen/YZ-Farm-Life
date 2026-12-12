@@ -1,0 +1,268 @@
+{
+  "status": "COMPLETE",
+  "preflight": {
+    "timestampUtc": "2026-12-12T05:55:07+00:00",
+    "hostCpuPercent": 25.798,
+    "cpuByProcessorGroup": [
+      {
+        "group": 0,
+        "logicalProcessors": 56,
+        "averageCpuPercent": 1.659
+      },
+      {
+        "group": 1,
+        "logicalProcessors": 56,
+        "averageCpuPercent": 49.938
+      }
+    ],
+    "memory": {
+      "availableBytes": 19371253760,
+      "committedBytes": 69412134912,
+      "commitLimitBytes": 112701177856,
+      "commitAvailableBytes": 43289042944,
+      "memoryLoadPercent": 71,
+      "numaNodes": [
+        {
+          "node": 0,
+          "freePagesBytes": 1170706432,
+          "processorGroup": 0,
+          "processorMaskHex": "FFFFFFFFFFFFFF"
+        },
+        {
+          "node": 1,
+          "freePagesBytes": 979857408,
+          "processorGroup": 1,
+          "processorMaskHex": "FFFFFFFFFFFFFF"
+        }
+      ],
+      "pagingInBytesSinceBoot": 0,
+      "pagingOutBytesSinceBoot": 0
+    },
+    "performanceCounters": {
+      "pagesInputPerSecond": 0.998576,
+      "pageReadsPerSecond": 0.998576,
+      "pageWritesPerSecond": 0.0,
+      "committedPercent": 61.592762,
+      "pageFileUsagePercent": 21.775821,
+      "numaAvailableMB": {
+        "0": 13309.0,
+        "1": 5096.0
+      }
+    },
+    "pagingDelta": null,
+    "protectedServiceCpu": {
+      "oracle.exe": [
+        {
+          "pid": 6764,
+          "cpuPercentOfOneLogicalProcessor": 8.7
+        }
+      ],
+      "java.exe": [
+        {
+          "pid": 43836,
+          "cpuPercentOfOneLogicalProcessor": 0.0
+        },
+        {
+          "pid": 81192,
+          "cpuPercentOfOneLogicalProcessor": 0.0
+        }
+      ],
+      "sqldeveloper64w.exe": [
+        {
+          "pid": 59552,
+          "cpuPercentOfOneLogicalProcessor": 4.8
+        },
+        {
+          "pid": 59988,
+          "cpuPercentOfOneLogicalProcessor": 4.5
+        }
+      ]
+    }
+  },
+  "threads": 16,
+  "threadDecision": "default worker profile",
+  "telemetry": {
+    "returnCode": 0,
+    "durationSeconds": 3.843,
+    "peakProcessRssBytesSampled": 458797056,
+    "processSampleCount": 15,
+    "processSamples": [
+      {
+        "timestampUtc": "2026-12-12T05:55:09+00:00",
+        "pid": 133932,
+        "rssBytes": 2506752,
+        "cpuPercentOfOneLogicalProcessor": 0.0
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:09+00:00",
+        "pid": 133932,
+        "rssBytes": 129449984,
+        "cpuPercentOfOneLogicalProcessor": 118.8
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:09+00:00",
+        "pid": 133932,
+        "rssBytes": 153432064,
+        "cpuPercentOfOneLogicalProcessor": 100.0
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:09+00:00",
+        "pid": 133932,
+        "rssBytes": 172769280,
+        "cpuPercentOfOneLogicalProcessor": 87.5
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:10+00:00",
+        "pid": 133932,
+        "rssBytes": 265764864,
+        "cpuPercentOfOneLogicalProcessor": 125.0
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:10+00:00",
+        "pid": 133932,
+        "rssBytes": 267358208,
+        "cpuPercentOfOneLogicalProcessor": 100.0
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:10+00:00",
+        "pid": 133932,
+        "rssBytes": 269586432,
+        "cpuPercentOfOneLogicalProcessor": 100.0
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:10+00:00",
+        "pid": 133932,
+        "rssBytes": 295493632,
+        "cpuPercentOfOneLogicalProcessor": 143.8
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:11+00:00",
+        "pid": 133932,
+        "rssBytes": 458797056,
+        "cpuPercentOfOneLogicalProcessor": 956.2
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:11+00:00",
+        "pid": 133932,
+        "rssBytes": 458797056,
+        "cpuPercentOfOneLogicalProcessor": 1593.8
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:11+00:00",
+        "pid": 133932,
+        "rssBytes": 458797056,
+        "cpuPercentOfOneLogicalProcessor": 1600.0
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:11+00:00",
+        "pid": 133932,
+        "rssBytes": 412041216,
+        "cpuPercentOfOneLogicalProcessor": 1425.3
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:12+00:00",
+        "pid": 133932,
+        "rssBytes": 420335616,
+        "cpuPercentOfOneLogicalProcessor": 99.7
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:12+00:00",
+        "pid": 133932,
+        "rssBytes": 420335616,
+        "cpuPercentOfOneLogicalProcessor": 106.2
+      },
+      {
+        "timestampUtc": "2026-12-12T05:55:12+00:00",
+        "pid": 133932,
+        "rssBytes": 192778240,
+        "cpuPercentOfOneLogicalProcessor": 76.7
+      }
+    ],
+    "hostResourceSamples": [
+      {
+        "timestampUtc": "2026-12-12T05:55:10+00:00",
+        "hostCpuPercent": 0.628,
+        "cpuByProcessorGroup": [
+          {
+            "group": 0,
+            "logicalProcessors": 56,
+            "averageCpuPercent": 1.255
+          },
+          {
+            "group": 1,
+            "logicalProcessors": 56,
+            "averageCpuPercent": 0.0
+          }
+        ],
+        "memory": {
+          "availableBytes": 19310444544,
+          "committedBytes": 69428056064,
+          "commitLimitBytes": 112701177856,
+          "commitAvailableBytes": 43273121792,
+          "memoryLoadPercent": 71,
+          "numaNodes": [
+            {
+              "node": 0,
+              "freePagesBytes": 1120886784,
+              "processorGroup": 0,
+              "processorMaskHex": "FFFFFFFFFFFFFF"
+            },
+            {
+              "node": 1,
+              "freePagesBytes": 980684800,
+              "processorGroup": 1,
+              "processorMaskHex": "FFFFFFFFFFFFFF"
+            }
+          ],
+          "pagingInBytesSinceBoot": 0,
+          "pagingOutBytesSinceBoot": 0
+        },
+        "performanceCounters": {
+          "pagesInputPerSecond": 0.998583,
+          "pageReadsPerSecond": 0.998583,
+          "pageWritesPerSecond": 0.0,
+          "committedPercent": 62.118047,
+          "pageFileUsagePercent": 21.775821,
+          "numaAvailableMB": {
+            "0": 12980.0,
+            "1": 5025.0
+          }
+        },
+        "pagingDelta": {
+          "pagingInBytesPerSample": 0,
+          "pagingOutBytesPerSample": 0
+        },
+        "protectedServiceCpu": {
+          "oracle.exe": [
+            {
+              "pid": 6764,
+              "cpuPercentOfOneLogicalProcessor": 4.3
+            }
+          ],
+          "java.exe": [
+            {
+              "pid": 43836,
+              "cpuPercentOfOneLogicalProcessor": 0.0
+            },
+            {
+              "pid": 81192,
+              "cpuPercentOfOneLogicalProcessor": 0.0
+            }
+          ],
+          "sqldeveloper64w.exe": [
+            {
+              "pid": 59552,
+              "cpuPercentOfOneLogicalProcessor": 12.5
+            },
+            {
+              "pid": 59988,
+              "cpuPercentOfOneLogicalProcessor": 0.0
+            }
+          ]
+        }
+      }
+    ],
+    "cancelled": false,
+    "resourceBreach": null
+  }
+}

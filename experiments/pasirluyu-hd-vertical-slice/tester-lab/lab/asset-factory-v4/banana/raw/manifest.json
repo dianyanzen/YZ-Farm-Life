@@ -1,0 +1,2487 @@
+{
+  "schemaVersion": 1,
+  "status": "TECHNICAL_PASS_VISUAL_REVIEW_REQUIRED",
+  "source": {
+    "path": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\master\\banana-tree-v3-1-master.blend",
+    "sha256": "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989"
+  },
+  "blenderVersion": "4.5.17 LTS",
+  "cpuOnly": true,
+  "threads": 16,
+  "samples": 32,
+  "denoise": false,
+  "technique": "component shape-key deformation, unmodified anchored trunk; no whole-PNG transform",
+  "frameCount": 24,
+  "fps": 12,
+  "nativeSize": [
+    64,
+    80
+  ],
+  "supersampledSize": [
+    256,
+    320
+  ],
+  "nativeGroundAnchor": [
+    32.0,
+    68.148857
+  ],
+  "fixedCamera": true,
+  "camera": {
+    "projection": "ORTHOGRAPHIC",
+    "elevationDegrees": 25,
+    "azimuthDegrees": 0,
+    "orthographicScale": 4.25
+  },
+  "groups": [
+    {
+      "leaf": "leaf_left_upper",
+      "members": [
+        "V3_Textured_leaf_left_upper",
+        "V3_LeafMidrib_leaf_left_upper",
+        "V3_Petiole_UpperLeft"
+      ],
+      "anchorWorld": [
+        -0.005212326068431139,
+        -0.0006110654794611037,
+        2.3248443603515625
+      ],
+      "reachWorld": 1.4356528595089912,
+      "phaseRadians": 0.0
+    },
+    {
+      "leaf": "leaf_upper_center",
+      "members": [
+        "V3_Textured_leaf_upper_center",
+        "V3_LeafMidrib_leaf_upper_center",
+        "V3_Petiole_Upright"
+      ],
+      "anchorWorld": [
+        0.0018128962256014347,
+        0.0006394692463800311,
+        2.1149227619171143
+      ],
+      "reachWorld": 0.6595527864992619,
+      "phaseRadians": 0.79
+    },
+    {
+      "leaf": "leaf_upper_right",
+      "members": [
+        "V3_Textured_leaf_upper_right",
+        "V3_LeafMidrib_leaf_upper_right",
+        "V3_Petiole_UpperRight"
+      ],
+      "anchorWorld": [
+        0.12007567286491394,
+        0.1747763752937317,
+        1.6826814413070679
+      ],
+      "reachWorld": 1.3968961238861084,
+      "phaseRadians": 1.58
+    },
+    {
+      "leaf": "leaf_right_middle",
+      "members": [
+        "V3_Textured_leaf_right_middle",
+        "V3_LeafMidrib_leaf_right_middle",
+        "V3_Petiole_RightMiddle"
+      ],
+      "anchorWorld": [
+        0.004831477999687195,
+        -0.005028965417295694,
+        1.4471622705459595
+      ],
+      "reachWorld": 1.4872545935213566,
+      "phaseRadians": 2.37
+    },
+    {
+      "leaf": "leaf_low_left",
+      "members": [
+        "V3_Textured_leaf_low_left",
+        "V3_LeafMidrib_leaf_low_left",
+        "V3_Petiole_LowLeft"
+      ],
+      "anchorWorld": [
+        -0.10756820440292358,
+        0.12124772369861603,
+        1.8222957849502563
+      ],
+      "reachWorld": 0.6785189844667912,
+      "phaseRadians": 3.16
+    },
+    {
+      "leaf": "leaf_small_low_left",
+      "members": [
+        "V3_Textured_leaf_small_low_left",
+        "V3_LeafMidrib_leaf_small_low_left",
+        "V3_Petiole_SmallLowLeft"
+      ],
+      "anchorWorld": [
+        -0.014348230324685574,
+        -0.0810924768447876,
+        1.3218843936920166
+      ],
+      "reachWorld": 0.8577554523944855,
+      "phaseRadians": 3.95
+    }
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "start": 1,
+      "end": 24,
+      "seamFrame": 25,
+      "frameCount": 24,
+      "fps": 12,
+      "durationSeconds": 2.0,
+      "parameters": {
+        "strength": 0.12,
+        "flutter": 0.06,
+        "fruitDegrees": 0.08
+      }
+    },
+    {
+      "name": "breeze",
+      "start": 26,
+      "end": 49,
+      "seamFrame": 50,
+      "frameCount": 24,
+      "fps": 12,
+      "durationSeconds": 2.0,
+      "parameters": {
+        "strength": 0.4,
+        "flutter": 0.2,
+        "fruitDegrees": 0.22
+      }
+    },
+    {
+      "name": "wind",
+      "start": 51,
+      "end": 74,
+      "seamFrame": 75,
+      "frameCount": 24,
+      "fps": 12,
+      "durationSeconds": 2.0,
+      "parameters": {
+        "strength": 0.75,
+        "flutter": 0.36,
+        "fruitDegrees": 0.45
+      }
+    },
+    {
+      "name": "strong-wind",
+      "start": 76,
+      "end": 99,
+      "seamFrame": 100,
+      "frameCount": 24,
+      "fps": 12,
+      "durationSeconds": 2.0,
+      "parameters": {
+        "strength": 1.2,
+        "flutter": 0.58,
+        "fruitDegrees": 0.8
+      }
+    },
+    {
+      "name": "rain",
+      "start": 101,
+      "end": 124,
+      "seamFrame": 125,
+      "frameCount": 24,
+      "fps": 12,
+      "durationSeconds": 2.0,
+      "parameters": {
+        "strength": 0.46,
+        "flutter": 0.26,
+        "fruitDegrees": 0.28,
+        "droop": 0.2
+      }
+    }
+  ],
+  "motionQA": [
+    {
+      "clip": "idle",
+      "measurements": {
+        "trunk": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.0
+        },
+        "leaf": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.05580532087131364
+        },
+        "fruit": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.000658345160306272
+        },
+        "groundMinZ": 0.0
+      },
+      "anchorInvariant": true,
+      "seamWithinTolerance": true,
+      "limits": "sampled representative components; no artistic approval or exhaustive mesh-intersection proof"
+    },
+    {
+      "clip": "breeze",
+      "measurements": {
+        "trunk": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.0
+        },
+        "leaf": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.18601141745941302
+        },
+        "fruit": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.0018104139250729732
+        },
+        "groundMinZ": 0.0
+      },
+      "anchorInvariant": true,
+      "seamWithinTolerance": true,
+      "limits": "sampled representative components; no artistic approval or exhaustive mesh-intersection proof"
+    },
+    {
+      "clip": "wind",
+      "measurements": {
+        "trunk": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.0
+        },
+        "leaf": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.34875929231830266
+        },
+        "fruit": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.0037030927488779235
+        },
+        "groundMinZ": 0.0
+      },
+      "anchorInvariant": true,
+      "seamWithinTolerance": true,
+      "limits": "sampled representative components; no artistic approval or exhaustive mesh-intersection proof"
+    },
+    {
+      "clip": "strong-wind",
+      "measurements": {
+        "trunk": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.0
+        },
+        "leaf": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.5579934771254907
+        },
+        "fruit": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.006583310582039406
+        },
+        "groundMinZ": 0.0
+      },
+      "anchorInvariant": true,
+      "seamWithinTolerance": true,
+      "limits": "sampled representative components; no artistic approval or exhaustive mesh-intersection proof"
+    },
+    {
+      "clip": "rain",
+      "measurements": {
+        "trunk": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.0
+        },
+        "leaf": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.21389127676218203
+        },
+        "fruit": {
+          "seamMaxVertexDistance": 0.0,
+          "sampledMaxVertexTravel": 0.002304149827458234
+        },
+        "groundMinZ": 0.0
+      },
+      "anchorInvariant": true,
+      "seamWithinTolerance": true,
+      "limits": "sampled representative components; no artistic approval or exhaustive mesh-intersection proof"
+    }
+  ],
+  "renders": [
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 0,
+      "sceneFrame": 1,
+      "file": "native/idle/frame-000.png",
+      "seconds": 0.2536,
+      "bytes": 8072
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 1,
+      "sceneFrame": 2,
+      "file": "native/idle/frame-001.png",
+      "seconds": 0.2106,
+      "bytes": 8058
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 2,
+      "sceneFrame": 3,
+      "file": "native/idle/frame-002.png",
+      "seconds": 0.2011,
+      "bytes": 8031
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 3,
+      "sceneFrame": 4,
+      "file": "native/idle/frame-003.png",
+      "seconds": 0.1981,
+      "bytes": 8065
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 4,
+      "sceneFrame": 5,
+      "file": "native/idle/frame-004.png",
+      "seconds": 0.1992,
+      "bytes": 8070
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 5,
+      "sceneFrame": 6,
+      "file": "native/idle/frame-005.png",
+      "seconds": 0.1981,
+      "bytes": 8105
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 6,
+      "sceneFrame": 7,
+      "file": "native/idle/frame-006.png",
+      "seconds": 0.1989,
+      "bytes": 8065
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 7,
+      "sceneFrame": 8,
+      "file": "native/idle/frame-007.png",
+      "seconds": 0.1982,
+      "bytes": 8037
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 8,
+      "sceneFrame": 9,
+      "file": "native/idle/frame-008.png",
+      "seconds": 0.2091,
+      "bytes": 8048
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 9,
+      "sceneFrame": 10,
+      "file": "native/idle/frame-009.png",
+      "seconds": 0.2036,
+      "bytes": 8044
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 10,
+      "sceneFrame": 11,
+      "file": "native/idle/frame-010.png",
+      "seconds": 0.2098,
+      "bytes": 8037
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 11,
+      "sceneFrame": 12,
+      "file": "native/idle/frame-011.png",
+      "seconds": 0.2085,
+      "bytes": 8052
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 12,
+      "sceneFrame": 13,
+      "file": "native/idle/frame-012.png",
+      "seconds": 0.2002,
+      "bytes": 8071
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 13,
+      "sceneFrame": 14,
+      "file": "native/idle/frame-013.png",
+      "seconds": 0.1986,
+      "bytes": 8036
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 14,
+      "sceneFrame": 15,
+      "file": "native/idle/frame-014.png",
+      "seconds": 0.2048,
+      "bytes": 8039
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 15,
+      "sceneFrame": 16,
+      "file": "native/idle/frame-015.png",
+      "seconds": 0.1837,
+      "bytes": 8046
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 16,
+      "sceneFrame": 17,
+      "file": "native/idle/frame-016.png",
+      "seconds": 0.1925,
+      "bytes": 8024
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 17,
+      "sceneFrame": 18,
+      "file": "native/idle/frame-017.png",
+      "seconds": 0.2044,
+      "bytes": 8047
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 18,
+      "sceneFrame": 19,
+      "file": "native/idle/frame-018.png",
+      "seconds": 0.2127,
+      "bytes": 8032
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 19,
+      "sceneFrame": 20,
+      "file": "native/idle/frame-019.png",
+      "seconds": 0.1982,
+      "bytes": 8038
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 20,
+      "sceneFrame": 21,
+      "file": "native/idle/frame-020.png",
+      "seconds": 0.2064,
+      "bytes": 8044
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 21,
+      "sceneFrame": 22,
+      "file": "native/idle/frame-021.png",
+      "seconds": 0.2064,
+      "bytes": 8030
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 22,
+      "sceneFrame": 23,
+      "file": "native/idle/frame-022.png",
+      "seconds": 0.2023,
+      "bytes": 8062
+    },
+    {
+      "profile": "native",
+      "clip": "idle",
+      "frame": 23,
+      "sceneFrame": 24,
+      "file": "native/idle/frame-023.png",
+      "seconds": 0.2135,
+      "bytes": 8092
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 0,
+      "sceneFrame": 26,
+      "file": "native/breeze/frame-000.png",
+      "seconds": 0.1981,
+      "bytes": 8053
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 1,
+      "sceneFrame": 27,
+      "file": "native/breeze/frame-001.png",
+      "seconds": 0.1983,
+      "bytes": 8098
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 2,
+      "sceneFrame": 28,
+      "file": "native/breeze/frame-002.png",
+      "seconds": 0.1865,
+      "bytes": 8100
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 3,
+      "sceneFrame": 29,
+      "file": "native/breeze/frame-003.png",
+      "seconds": 0.2009,
+      "bytes": 8116
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 4,
+      "sceneFrame": 30,
+      "file": "native/breeze/frame-004.png",
+      "seconds": 0.2061,
+      "bytes": 8118
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 5,
+      "sceneFrame": 31,
+      "file": "native/breeze/frame-005.png",
+      "seconds": 0.2092,
+      "bytes": 8090
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 6,
+      "sceneFrame": 32,
+      "file": "native/breeze/frame-006.png",
+      "seconds": 0.2065,
+      "bytes": 8034
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 7,
+      "sceneFrame": 33,
+      "file": "native/breeze/frame-007.png",
+      "seconds": 0.1997,
+      "bytes": 8049
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 8,
+      "sceneFrame": 34,
+      "file": "native/breeze/frame-008.png",
+      "seconds": 0.2074,
+      "bytes": 8058
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 9,
+      "sceneFrame": 35,
+      "file": "native/breeze/frame-009.png",
+      "seconds": 0.2087,
+      "bytes": 8017
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 10,
+      "sceneFrame": 36,
+      "file": "native/breeze/frame-010.png",
+      "seconds": 0.202,
+      "bytes": 8035
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 11,
+      "sceneFrame": 37,
+      "file": "native/breeze/frame-011.png",
+      "seconds": 0.2028,
+      "bytes": 8034
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 12,
+      "sceneFrame": 38,
+      "file": "native/breeze/frame-012.png",
+      "seconds": 0.2029,
+      "bytes": 8053
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 13,
+      "sceneFrame": 39,
+      "file": "native/breeze/frame-013.png",
+      "seconds": 0.2071,
+      "bytes": 8051
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 14,
+      "sceneFrame": 40,
+      "file": "native/breeze/frame-014.png",
+      "seconds": 0.1951,
+      "bytes": 8070
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 15,
+      "sceneFrame": 41,
+      "file": "native/breeze/frame-015.png",
+      "seconds": 0.1964,
+      "bytes": 8093
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 16,
+      "sceneFrame": 42,
+      "file": "native/breeze/frame-016.png",
+      "seconds": 0.2001,
+      "bytes": 8083
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 17,
+      "sceneFrame": 43,
+      "file": "native/breeze/frame-017.png",
+      "seconds": 0.2127,
+      "bytes": 8060
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 18,
+      "sceneFrame": 44,
+      "file": "native/breeze/frame-018.png",
+      "seconds": 0.1947,
+      "bytes": 8046
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 19,
+      "sceneFrame": 45,
+      "file": "native/breeze/frame-019.png",
+      "seconds": 0.2102,
+      "bytes": 8026
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 20,
+      "sceneFrame": 46,
+      "file": "native/breeze/frame-020.png",
+      "seconds": 0.1932,
+      "bytes": 8051
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 21,
+      "sceneFrame": 47,
+      "file": "native/breeze/frame-021.png",
+      "seconds": 0.2136,
+      "bytes": 8038
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 22,
+      "sceneFrame": 48,
+      "file": "native/breeze/frame-022.png",
+      "seconds": 0.1944,
+      "bytes": 8086
+    },
+    {
+      "profile": "native",
+      "clip": "breeze",
+      "frame": 23,
+      "sceneFrame": 49,
+      "file": "native/breeze/frame-023.png",
+      "seconds": 0.2084,
+      "bytes": 8052
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 0,
+      "sceneFrame": 51,
+      "file": "native/wind/frame-000.png",
+      "seconds": 0.1975,
+      "bytes": 8029
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 1,
+      "sceneFrame": 52,
+      "file": "native/wind/frame-001.png",
+      "seconds": 0.2032,
+      "bytes": 8074
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 2,
+      "sceneFrame": 53,
+      "file": "native/wind/frame-002.png",
+      "seconds": 0.1947,
+      "bytes": 8048
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 3,
+      "sceneFrame": 54,
+      "file": "native/wind/frame-003.png",
+      "seconds": 0.1975,
+      "bytes": 8068
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 4,
+      "sceneFrame": 55,
+      "file": "native/wind/frame-004.png",
+      "seconds": 0.213,
+      "bytes": 8109
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 5,
+      "sceneFrame": 56,
+      "file": "native/wind/frame-005.png",
+      "seconds": 0.2122,
+      "bytes": 8074
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 6,
+      "sceneFrame": 57,
+      "file": "native/wind/frame-006.png",
+      "seconds": 0.2173,
+      "bytes": 8058
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 7,
+      "sceneFrame": 58,
+      "file": "native/wind/frame-007.png",
+      "seconds": 0.2117,
+      "bytes": 7998
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 8,
+      "sceneFrame": 59,
+      "file": "native/wind/frame-008.png",
+      "seconds": 0.2133,
+      "bytes": 8020
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 9,
+      "sceneFrame": 60,
+      "file": "native/wind/frame-009.png",
+      "seconds": 0.2163,
+      "bytes": 7955
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 10,
+      "sceneFrame": 61,
+      "file": "native/wind/frame-010.png",
+      "seconds": 0.2152,
+      "bytes": 7952
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 11,
+      "sceneFrame": 62,
+      "file": "native/wind/frame-011.png",
+      "seconds": 0.2232,
+      "bytes": 8020
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 12,
+      "sceneFrame": 63,
+      "file": "native/wind/frame-012.png",
+      "seconds": 0.2048,
+      "bytes": 8077
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 13,
+      "sceneFrame": 64,
+      "file": "native/wind/frame-013.png",
+      "seconds": 0.1972,
+      "bytes": 8082
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 14,
+      "sceneFrame": 65,
+      "file": "native/wind/frame-014.png",
+      "seconds": 0.2044,
+      "bytes": 8089
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 15,
+      "sceneFrame": 66,
+      "file": "native/wind/frame-015.png",
+      "seconds": 0.2206,
+      "bytes": 8101
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 16,
+      "sceneFrame": 67,
+      "file": "native/wind/frame-016.png",
+      "seconds": 0.2169,
+      "bytes": 8058
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 17,
+      "sceneFrame": 68,
+      "file": "native/wind/frame-017.png",
+      "seconds": 0.1956,
+      "bytes": 8122
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 18,
+      "sceneFrame": 69,
+      "file": "native/wind/frame-018.png",
+      "seconds": 0.215,
+      "bytes": 8067
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 19,
+      "sceneFrame": 70,
+      "file": "native/wind/frame-019.png",
+      "seconds": 0.2144,
+      "bytes": 8072
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 20,
+      "sceneFrame": 71,
+      "file": "native/wind/frame-020.png",
+      "seconds": 0.222,
+      "bytes": 8056
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 21,
+      "sceneFrame": 72,
+      "file": "native/wind/frame-021.png",
+      "seconds": 0.2223,
+      "bytes": 8014
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 22,
+      "sceneFrame": 73,
+      "file": "native/wind/frame-022.png",
+      "seconds": 0.2186,
+      "bytes": 8070
+    },
+    {
+      "profile": "native",
+      "clip": "wind",
+      "frame": 23,
+      "sceneFrame": 74,
+      "file": "native/wind/frame-023.png",
+      "seconds": 0.2162,
+      "bytes": 8117
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 0,
+      "sceneFrame": 76,
+      "file": "native/strong-wind/frame-000.png",
+      "seconds": 0.2182,
+      "bytes": 8060
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 1,
+      "sceneFrame": 77,
+      "file": "native/strong-wind/frame-001.png",
+      "seconds": 0.2251,
+      "bytes": 8094
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 2,
+      "sceneFrame": 78,
+      "file": "native/strong-wind/frame-002.png",
+      "seconds": 0.2117,
+      "bytes": 8069
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 3,
+      "sceneFrame": 79,
+      "file": "native/strong-wind/frame-003.png",
+      "seconds": 0.2041,
+      "bytes": 8049
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 4,
+      "sceneFrame": 80,
+      "file": "native/strong-wind/frame-004.png",
+      "seconds": 0.2133,
+      "bytes": 8104
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 5,
+      "sceneFrame": 81,
+      "file": "native/strong-wind/frame-005.png",
+      "seconds": 0.2058,
+      "bytes": 8016
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 6,
+      "sceneFrame": 82,
+      "file": "native/strong-wind/frame-006.png",
+      "seconds": 0.203,
+      "bytes": 8043
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 7,
+      "sceneFrame": 83,
+      "file": "native/strong-wind/frame-007.png",
+      "seconds": 0.1981,
+      "bytes": 7980
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 8,
+      "sceneFrame": 84,
+      "file": "native/strong-wind/frame-008.png",
+      "seconds": 0.1981,
+      "bytes": 7984
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 9,
+      "sceneFrame": 85,
+      "file": "native/strong-wind/frame-009.png",
+      "seconds": 0.2051,
+      "bytes": 7950
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 10,
+      "sceneFrame": 86,
+      "file": "native/strong-wind/frame-010.png",
+      "seconds": 0.2075,
+      "bytes": 7936
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 11,
+      "sceneFrame": 87,
+      "file": "native/strong-wind/frame-011.png",
+      "seconds": 0.2168,
+      "bytes": 7949
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 12,
+      "sceneFrame": 88,
+      "file": "native/strong-wind/frame-012.png",
+      "seconds": 0.2094,
+      "bytes": 7999
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 13,
+      "sceneFrame": 89,
+      "file": "native/strong-wind/frame-013.png",
+      "seconds": 0.1978,
+      "bytes": 8049
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 14,
+      "sceneFrame": 90,
+      "file": "native/strong-wind/frame-014.png",
+      "seconds": 0.1913,
+      "bytes": 8082
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 15,
+      "sceneFrame": 91,
+      "file": "native/strong-wind/frame-015.png",
+      "seconds": 0.1915,
+      "bytes": 8025
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 16,
+      "sceneFrame": 92,
+      "file": "native/strong-wind/frame-016.png",
+      "seconds": 0.2024,
+      "bytes": 8088
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 17,
+      "sceneFrame": 93,
+      "file": "native/strong-wind/frame-017.png",
+      "seconds": 0.2085,
+      "bytes": 8088
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 18,
+      "sceneFrame": 94,
+      "file": "native/strong-wind/frame-018.png",
+      "seconds": 0.211,
+      "bytes": 8071
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 19,
+      "sceneFrame": 95,
+      "file": "native/strong-wind/frame-019.png",
+      "seconds": 0.2008,
+      "bytes": 8139
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 20,
+      "sceneFrame": 96,
+      "file": "native/strong-wind/frame-020.png",
+      "seconds": 0.2102,
+      "bytes": 8118
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 21,
+      "sceneFrame": 97,
+      "file": "native/strong-wind/frame-021.png",
+      "seconds": 0.2006,
+      "bytes": 8119
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 22,
+      "sceneFrame": 98,
+      "file": "native/strong-wind/frame-022.png",
+      "seconds": 0.1966,
+      "bytes": 8143
+    },
+    {
+      "profile": "native",
+      "clip": "strong-wind",
+      "frame": 23,
+      "sceneFrame": 99,
+      "file": "native/strong-wind/frame-023.png",
+      "seconds": 0.2012,
+      "bytes": 8095
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 0,
+      "sceneFrame": 101,
+      "file": "native/rain/frame-000.png",
+      "seconds": 0.2011,
+      "bytes": 8068
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 1,
+      "sceneFrame": 102,
+      "file": "native/rain/frame-001.png",
+      "seconds": 0.2042,
+      "bytes": 8040
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 2,
+      "sceneFrame": 103,
+      "file": "native/rain/frame-002.png",
+      "seconds": 0.1959,
+      "bytes": 8043
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 3,
+      "sceneFrame": 104,
+      "file": "native/rain/frame-003.png",
+      "seconds": 0.192,
+      "bytes": 8044
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 4,
+      "sceneFrame": 105,
+      "file": "native/rain/frame-004.png",
+      "seconds": 0.2086,
+      "bytes": 8066
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 5,
+      "sceneFrame": 106,
+      "file": "native/rain/frame-005.png",
+      "seconds": 0.1979,
+      "bytes": 8068
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 6,
+      "sceneFrame": 107,
+      "file": "native/rain/frame-006.png",
+      "seconds": 0.2062,
+      "bytes": 8042
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 7,
+      "sceneFrame": 108,
+      "file": "native/rain/frame-007.png",
+      "seconds": 0.2009,
+      "bytes": 8035
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 8,
+      "sceneFrame": 109,
+      "file": "native/rain/frame-008.png",
+      "seconds": 0.2035,
+      "bytes": 8006
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 9,
+      "sceneFrame": 110,
+      "file": "native/rain/frame-009.png",
+      "seconds": 0.1968,
+      "bytes": 8008
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 10,
+      "sceneFrame": 111,
+      "file": "native/rain/frame-010.png",
+      "seconds": 0.1981,
+      "bytes": 8004
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 11,
+      "sceneFrame": 112,
+      "file": "native/rain/frame-011.png",
+      "seconds": 0.1962,
+      "bytes": 8020
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 12,
+      "sceneFrame": 113,
+      "file": "native/rain/frame-012.png",
+      "seconds": 0.1936,
+      "bytes": 8050
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 13,
+      "sceneFrame": 114,
+      "file": "native/rain/frame-013.png",
+      "seconds": 0.2109,
+      "bytes": 8026
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 14,
+      "sceneFrame": 115,
+      "file": "native/rain/frame-014.png",
+      "seconds": 0.1956,
+      "bytes": 8024
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 15,
+      "sceneFrame": 116,
+      "file": "native/rain/frame-015.png",
+      "seconds": 0.1968,
+      "bytes": 8044
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 16,
+      "sceneFrame": 117,
+      "file": "native/rain/frame-016.png",
+      "seconds": 0.19,
+      "bytes": 8049
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 17,
+      "sceneFrame": 118,
+      "file": "native/rain/frame-017.png",
+      "seconds": 0.197,
+      "bytes": 8076
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 18,
+      "sceneFrame": 119,
+      "file": "native/rain/frame-018.png",
+      "seconds": 0.2035,
+      "bytes": 8078
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 19,
+      "sceneFrame": 120,
+      "file": "native/rain/frame-019.png",
+      "seconds": 0.2022,
+      "bytes": 8042
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 20,
+      "sceneFrame": 121,
+      "file": "native/rain/frame-020.png",
+      "seconds": 0.1958,
+      "bytes": 8054
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 21,
+      "sceneFrame": 122,
+      "file": "native/rain/frame-021.png",
+      "seconds": 0.1906,
+      "bytes": 8043
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 22,
+      "sceneFrame": 123,
+      "file": "native/rain/frame-022.png",
+      "seconds": 0.1985,
+      "bytes": 8061
+    },
+    {
+      "profile": "native",
+      "clip": "rain",
+      "frame": 23,
+      "sceneFrame": 124,
+      "file": "native/rain/frame-023.png",
+      "seconds": 0.198,
+      "bytes": 8043
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 0,
+      "sceneFrame": 1,
+      "file": "supersampled/idle/frame-000.png",
+      "seconds": 0.4266,
+      "bytes": 86042
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 1,
+      "sceneFrame": 2,
+      "file": "supersampled/idle/frame-001.png",
+      "seconds": 0.4232,
+      "bytes": 85811
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 2,
+      "sceneFrame": 3,
+      "file": "supersampled/idle/frame-002.png",
+      "seconds": 0.419,
+      "bytes": 86016
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 3,
+      "sceneFrame": 4,
+      "file": "supersampled/idle/frame-003.png",
+      "seconds": 0.4164,
+      "bytes": 85948
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 4,
+      "sceneFrame": 5,
+      "file": "supersampled/idle/frame-004.png",
+      "seconds": 0.4287,
+      "bytes": 85950
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 5,
+      "sceneFrame": 6,
+      "file": "supersampled/idle/frame-005.png",
+      "seconds": 0.4204,
+      "bytes": 85911
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 6,
+      "sceneFrame": 7,
+      "file": "supersampled/idle/frame-006.png",
+      "seconds": 0.4315,
+      "bytes": 85956
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 7,
+      "sceneFrame": 8,
+      "file": "supersampled/idle/frame-007.png",
+      "seconds": 0.4343,
+      "bytes": 85977
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 8,
+      "sceneFrame": 9,
+      "file": "supersampled/idle/frame-008.png",
+      "seconds": 0.4424,
+      "bytes": 85900
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 9,
+      "sceneFrame": 10,
+      "file": "supersampled/idle/frame-009.png",
+      "seconds": 0.4305,
+      "bytes": 85998
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 10,
+      "sceneFrame": 11,
+      "file": "supersampled/idle/frame-010.png",
+      "seconds": 0.4247,
+      "bytes": 86070
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 11,
+      "sceneFrame": 12,
+      "file": "supersampled/idle/frame-011.png",
+      "seconds": 0.4611,
+      "bytes": 86068
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 12,
+      "sceneFrame": 13,
+      "file": "supersampled/idle/frame-012.png",
+      "seconds": 0.4345,
+      "bytes": 86056
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 13,
+      "sceneFrame": 14,
+      "file": "supersampled/idle/frame-013.png",
+      "seconds": 0.4332,
+      "bytes": 85922
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 14,
+      "sceneFrame": 15,
+      "file": "supersampled/idle/frame-014.png",
+      "seconds": 0.4341,
+      "bytes": 86062
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 15,
+      "sceneFrame": 16,
+      "file": "supersampled/idle/frame-015.png",
+      "seconds": 0.4247,
+      "bytes": 86118
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 16,
+      "sceneFrame": 17,
+      "file": "supersampled/idle/frame-016.png",
+      "seconds": 0.4362,
+      "bytes": 86199
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 17,
+      "sceneFrame": 18,
+      "file": "supersampled/idle/frame-017.png",
+      "seconds": 0.4326,
+      "bytes": 85916
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 18,
+      "sceneFrame": 19,
+      "file": "supersampled/idle/frame-018.png",
+      "seconds": 0.4366,
+      "bytes": 86101
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 19,
+      "sceneFrame": 20,
+      "file": "supersampled/idle/frame-019.png",
+      "seconds": 0.4309,
+      "bytes": 86048
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 20,
+      "sceneFrame": 21,
+      "file": "supersampled/idle/frame-020.png",
+      "seconds": 0.4259,
+      "bytes": 86140
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 21,
+      "sceneFrame": 22,
+      "file": "supersampled/idle/frame-021.png",
+      "seconds": 0.4245,
+      "bytes": 85960
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 22,
+      "sceneFrame": 23,
+      "file": "supersampled/idle/frame-022.png",
+      "seconds": 0.439,
+      "bytes": 86144
+    },
+    {
+      "profile": "supersampled",
+      "clip": "idle",
+      "frame": 23,
+      "sceneFrame": 24,
+      "file": "supersampled/idle/frame-023.png",
+      "seconds": 0.4118,
+      "bytes": 85924
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 0,
+      "sceneFrame": 26,
+      "file": "supersampled/breeze/frame-000.png",
+      "seconds": 0.4172,
+      "bytes": 86014
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 1,
+      "sceneFrame": 27,
+      "file": "supersampled/breeze/frame-001.png",
+      "seconds": 0.4286,
+      "bytes": 85893
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 2,
+      "sceneFrame": 28,
+      "file": "supersampled/breeze/frame-002.png",
+      "seconds": 0.4211,
+      "bytes": 86085
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 3,
+      "sceneFrame": 29,
+      "file": "supersampled/breeze/frame-003.png",
+      "seconds": 0.4199,
+      "bytes": 86202
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 4,
+      "sceneFrame": 30,
+      "file": "supersampled/breeze/frame-004.png",
+      "seconds": 0.4238,
+      "bytes": 86130
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 5,
+      "sceneFrame": 31,
+      "file": "supersampled/breeze/frame-005.png",
+      "seconds": 0.4183,
+      "bytes": 85909
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 6,
+      "sceneFrame": 32,
+      "file": "supersampled/breeze/frame-006.png",
+      "seconds": 0.4356,
+      "bytes": 85893
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 7,
+      "sceneFrame": 33,
+      "file": "supersampled/breeze/frame-007.png",
+      "seconds": 0.4418,
+      "bytes": 85841
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 8,
+      "sceneFrame": 34,
+      "file": "supersampled/breeze/frame-008.png",
+      "seconds": 0.4374,
+      "bytes": 85843
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 9,
+      "sceneFrame": 35,
+      "file": "supersampled/breeze/frame-009.png",
+      "seconds": 0.424,
+      "bytes": 85876
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 10,
+      "sceneFrame": 36,
+      "file": "supersampled/breeze/frame-010.png",
+      "seconds": 0.4225,
+      "bytes": 85804
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 11,
+      "sceneFrame": 37,
+      "file": "supersampled/breeze/frame-011.png",
+      "seconds": 0.4215,
+      "bytes": 85755
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 12,
+      "sceneFrame": 38,
+      "file": "supersampled/breeze/frame-012.png",
+      "seconds": 0.4185,
+      "bytes": 86022
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 13,
+      "sceneFrame": 39,
+      "file": "supersampled/breeze/frame-013.png",
+      "seconds": 0.4107,
+      "bytes": 85986
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 14,
+      "sceneFrame": 40,
+      "file": "supersampled/breeze/frame-014.png",
+      "seconds": 0.4492,
+      "bytes": 86113
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 15,
+      "sceneFrame": 41,
+      "file": "supersampled/breeze/frame-015.png",
+      "seconds": 0.4248,
+      "bytes": 86081
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 16,
+      "sceneFrame": 42,
+      "file": "supersampled/breeze/frame-016.png",
+      "seconds": 0.4244,
+      "bytes": 86334
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 17,
+      "sceneFrame": 43,
+      "file": "supersampled/breeze/frame-017.png",
+      "seconds": 0.4423,
+      "bytes": 86258
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 18,
+      "sceneFrame": 44,
+      "file": "supersampled/breeze/frame-018.png",
+      "seconds": 0.4243,
+      "bytes": 86214
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 19,
+      "sceneFrame": 45,
+      "file": "supersampled/breeze/frame-019.png",
+      "seconds": 0.4302,
+      "bytes": 86252
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 20,
+      "sceneFrame": 46,
+      "file": "supersampled/breeze/frame-020.png",
+      "seconds": 0.4283,
+      "bytes": 86107
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 21,
+      "sceneFrame": 47,
+      "file": "supersampled/breeze/frame-021.png",
+      "seconds": 0.4352,
+      "bytes": 86132
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 22,
+      "sceneFrame": 48,
+      "file": "supersampled/breeze/frame-022.png",
+      "seconds": 0.429,
+      "bytes": 86096
+    },
+    {
+      "profile": "supersampled",
+      "clip": "breeze",
+      "frame": 23,
+      "sceneFrame": 49,
+      "file": "supersampled/breeze/frame-023.png",
+      "seconds": 0.4171,
+      "bytes": 85919
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 0,
+      "sceneFrame": 51,
+      "file": "supersampled/wind/frame-000.png",
+      "seconds": 0.4489,
+      "bytes": 86232
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 1,
+      "sceneFrame": 52,
+      "file": "supersampled/wind/frame-001.png",
+      "seconds": 0.4245,
+      "bytes": 86223
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 2,
+      "sceneFrame": 53,
+      "file": "supersampled/wind/frame-002.png",
+      "seconds": 0.4177,
+      "bytes": 86308
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 3,
+      "sceneFrame": 54,
+      "file": "supersampled/wind/frame-003.png",
+      "seconds": 0.4384,
+      "bytes": 86409
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 4,
+      "sceneFrame": 55,
+      "file": "supersampled/wind/frame-004.png",
+      "seconds": 0.4369,
+      "bytes": 86406
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 5,
+      "sceneFrame": 56,
+      "file": "supersampled/wind/frame-005.png",
+      "seconds": 0.4444,
+      "bytes": 86098
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 6,
+      "sceneFrame": 57,
+      "file": "supersampled/wind/frame-006.png",
+      "seconds": 0.4222,
+      "bytes": 85767
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 7,
+      "sceneFrame": 58,
+      "file": "supersampled/wind/frame-007.png",
+      "seconds": 0.4369,
+      "bytes": 85676
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 8,
+      "sceneFrame": 59,
+      "file": "supersampled/wind/frame-008.png",
+      "seconds": 0.4266,
+      "bytes": 85442
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 9,
+      "sceneFrame": 60,
+      "file": "supersampled/wind/frame-009.png",
+      "seconds": 0.4242,
+      "bytes": 85592
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 10,
+      "sceneFrame": 61,
+      "file": "supersampled/wind/frame-010.png",
+      "seconds": 0.4129,
+      "bytes": 85656
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 11,
+      "sceneFrame": 62,
+      "file": "supersampled/wind/frame-011.png",
+      "seconds": 0.4377,
+      "bytes": 85686
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 12,
+      "sceneFrame": 63,
+      "file": "supersampled/wind/frame-012.png",
+      "seconds": 0.4523,
+      "bytes": 85834
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 13,
+      "sceneFrame": 64,
+      "file": "supersampled/wind/frame-013.png",
+      "seconds": 0.4221,
+      "bytes": 85922
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 14,
+      "sceneFrame": 65,
+      "file": "supersampled/wind/frame-014.png",
+      "seconds": 0.4346,
+      "bytes": 86093
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 15,
+      "sceneFrame": 66,
+      "file": "supersampled/wind/frame-015.png",
+      "seconds": 0.4459,
+      "bytes": 86272
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 16,
+      "sceneFrame": 67,
+      "file": "supersampled/wind/frame-016.png",
+      "seconds": 0.4322,
+      "bytes": 86483
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 17,
+      "sceneFrame": 68,
+      "file": "supersampled/wind/frame-017.png",
+      "seconds": 0.4322,
+      "bytes": 86509
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 18,
+      "sceneFrame": 69,
+      "file": "supersampled/wind/frame-018.png",
+      "seconds": 0.4279,
+      "bytes": 86637
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 19,
+      "sceneFrame": 70,
+      "file": "supersampled/wind/frame-019.png",
+      "seconds": 0.4457,
+      "bytes": 86601
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 20,
+      "sceneFrame": 71,
+      "file": "supersampled/wind/frame-020.png",
+      "seconds": 0.4214,
+      "bytes": 86384
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 21,
+      "sceneFrame": 72,
+      "file": "supersampled/wind/frame-021.png",
+      "seconds": 0.4364,
+      "bytes": 86481
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 22,
+      "sceneFrame": 73,
+      "file": "supersampled/wind/frame-022.png",
+      "seconds": 0.442,
+      "bytes": 86296
+    },
+    {
+      "profile": "supersampled",
+      "clip": "wind",
+      "frame": 23,
+      "sceneFrame": 74,
+      "file": "supersampled/wind/frame-023.png",
+      "seconds": 0.4377,
+      "bytes": 85990
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 0,
+      "sceneFrame": 76,
+      "file": "supersampled/strong-wind/frame-000.png",
+      "seconds": 0.4345,
+      "bytes": 86692
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 1,
+      "sceneFrame": 77,
+      "file": "supersampled/strong-wind/frame-001.png",
+      "seconds": 0.4319,
+      "bytes": 86810
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 2,
+      "sceneFrame": 78,
+      "file": "supersampled/strong-wind/frame-002.png",
+      "seconds": 0.4287,
+      "bytes": 86769
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 3,
+      "sceneFrame": 79,
+      "file": "supersampled/strong-wind/frame-003.png",
+      "seconds": 0.4584,
+      "bytes": 86736
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 4,
+      "sceneFrame": 80,
+      "file": "supersampled/strong-wind/frame-004.png",
+      "seconds": 0.4345,
+      "bytes": 86521
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 5,
+      "sceneFrame": 81,
+      "file": "supersampled/strong-wind/frame-005.png",
+      "seconds": 0.4357,
+      "bytes": 86223
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 6,
+      "sceneFrame": 82,
+      "file": "supersampled/strong-wind/frame-006.png",
+      "seconds": 0.4491,
+      "bytes": 86103
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 7,
+      "sceneFrame": 83,
+      "file": "supersampled/strong-wind/frame-007.png",
+      "seconds": 0.451,
+      "bytes": 85763
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 8,
+      "sceneFrame": 84,
+      "file": "supersampled/strong-wind/frame-008.png",
+      "seconds": 0.4207,
+      "bytes": 85257
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 9,
+      "sceneFrame": 85,
+      "file": "supersampled/strong-wind/frame-009.png",
+      "seconds": 0.4525,
+      "bytes": 85359
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 10,
+      "sceneFrame": 86,
+      "file": "supersampled/strong-wind/frame-010.png",
+      "seconds": 0.4286,
+      "bytes": 85470
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 11,
+      "sceneFrame": 87,
+      "file": "supersampled/strong-wind/frame-011.png",
+      "seconds": 0.4423,
+      "bytes": 85716
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 12,
+      "sceneFrame": 88,
+      "file": "supersampled/strong-wind/frame-012.png",
+      "seconds": 0.447,
+      "bytes": 85821
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 13,
+      "sceneFrame": 89,
+      "file": "supersampled/strong-wind/frame-013.png",
+      "seconds": 0.4611,
+      "bytes": 86144
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 14,
+      "sceneFrame": 90,
+      "file": "supersampled/strong-wind/frame-014.png",
+      "seconds": 0.4343,
+      "bytes": 86193
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 15,
+      "sceneFrame": 91,
+      "file": "supersampled/strong-wind/frame-015.png",
+      "seconds": 0.4479,
+      "bytes": 86581
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 16,
+      "sceneFrame": 92,
+      "file": "supersampled/strong-wind/frame-016.png",
+      "seconds": 0.4399,
+      "bytes": 86730
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 17,
+      "sceneFrame": 93,
+      "file": "supersampled/strong-wind/frame-017.png",
+      "seconds": 0.4301,
+      "bytes": 86844
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 18,
+      "sceneFrame": 94,
+      "file": "supersampled/strong-wind/frame-018.png",
+      "seconds": 0.4396,
+      "bytes": 86952
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 19,
+      "sceneFrame": 95,
+      "file": "supersampled/strong-wind/frame-019.png",
+      "seconds": 0.4496,
+      "bytes": 86934
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 20,
+      "sceneFrame": 96,
+      "file": "supersampled/strong-wind/frame-020.png",
+      "seconds": 0.4343,
+      "bytes": 86822
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 21,
+      "sceneFrame": 97,
+      "file": "supersampled/strong-wind/frame-021.png",
+      "seconds": 0.4514,
+      "bytes": 86776
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 22,
+      "sceneFrame": 98,
+      "file": "supersampled/strong-wind/frame-022.png",
+      "seconds": 0.4533,
+      "bytes": 86731
+    },
+    {
+      "profile": "supersampled",
+      "clip": "strong-wind",
+      "frame": 23,
+      "sceneFrame": 99,
+      "file": "supersampled/strong-wind/frame-023.png",
+      "seconds": 0.4426,
+      "bytes": 86730
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 0,
+      "sceneFrame": 101,
+      "file": "supersampled/rain/frame-000.png",
+      "seconds": 0.4393,
+      "bytes": 86009
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 1,
+      "sceneFrame": 102,
+      "file": "supersampled/rain/frame-001.png",
+      "seconds": 0.4422,
+      "bytes": 86060
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 2,
+      "sceneFrame": 103,
+      "file": "supersampled/rain/frame-002.png",
+      "seconds": 0.4375,
+      "bytes": 86236
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 3,
+      "sceneFrame": 104,
+      "file": "supersampled/rain/frame-003.png",
+      "seconds": 0.4352,
+      "bytes": 86004
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 4,
+      "sceneFrame": 105,
+      "file": "supersampled/rain/frame-004.png",
+      "seconds": 0.4451,
+      "bytes": 85917
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 5,
+      "sceneFrame": 106,
+      "file": "supersampled/rain/frame-005.png",
+      "seconds": 0.4364,
+      "bytes": 85980
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 6,
+      "sceneFrame": 107,
+      "file": "supersampled/rain/frame-006.png",
+      "seconds": 0.4301,
+      "bytes": 85774
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 7,
+      "sceneFrame": 108,
+      "file": "supersampled/rain/frame-007.png",
+      "seconds": 0.4323,
+      "bytes": 85576
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 8,
+      "sceneFrame": 109,
+      "file": "supersampled/rain/frame-008.png",
+      "seconds": 0.4374,
+      "bytes": 85573
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 9,
+      "sceneFrame": 110,
+      "file": "supersampled/rain/frame-009.png",
+      "seconds": 0.4504,
+      "bytes": 85421
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 10,
+      "sceneFrame": 111,
+      "file": "supersampled/rain/frame-010.png",
+      "seconds": 0.4373,
+      "bytes": 85511
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 11,
+      "sceneFrame": 112,
+      "file": "supersampled/rain/frame-011.png",
+      "seconds": 0.4457,
+      "bytes": 85650
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 12,
+      "sceneFrame": 113,
+      "file": "supersampled/rain/frame-012.png",
+      "seconds": 0.448,
+      "bytes": 85672
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 13,
+      "sceneFrame": 114,
+      "file": "supersampled/rain/frame-013.png",
+      "seconds": 0.4267,
+      "bytes": 85907
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 14,
+      "sceneFrame": 115,
+      "file": "supersampled/rain/frame-014.png",
+      "seconds": 0.4292,
+      "bytes": 86001
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 15,
+      "sceneFrame": 116,
+      "file": "supersampled/rain/frame-015.png",
+      "seconds": 0.4233,
+      "bytes": 86016
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 16,
+      "sceneFrame": 117,
+      "file": "supersampled/rain/frame-016.png",
+      "seconds": 0.452,
+      "bytes": 86084
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 17,
+      "sceneFrame": 118,
+      "file": "supersampled/rain/frame-017.png",
+      "seconds": 0.434,
+      "bytes": 86096
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 18,
+      "sceneFrame": 119,
+      "file": "supersampled/rain/frame-018.png",
+      "seconds": 0.4415,
+      "bytes": 86241
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 19,
+      "sceneFrame": 120,
+      "file": "supersampled/rain/frame-019.png",
+      "seconds": 0.4499,
+      "bytes": 85999
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 20,
+      "sceneFrame": 121,
+      "file": "supersampled/rain/frame-020.png",
+      "seconds": 0.4443,
+      "bytes": 85986
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 21,
+      "sceneFrame": 122,
+      "file": "supersampled/rain/frame-021.png",
+      "seconds": 0.4512,
+      "bytes": 85997
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 22,
+      "sceneFrame": 123,
+      "file": "supersampled/rain/frame-022.png",
+      "seconds": 0.4505,
+      "bytes": 85984
+    },
+    {
+      "profile": "supersampled",
+      "clip": "rain",
+      "frame": 23,
+      "sceneFrame": 124,
+      "file": "supersampled/rain/frame-023.png",
+      "seconds": 0.4444,
+      "bytes": 85946
+    }
+  ],
+  "masterArtifacts": [
+    {
+      "name": "BANANA_TREE_ANIMATION_MASTER.blend",
+      "bytes": 16563729,
+      "sha256": "cc8f04aa38b9cd8e4d6f446832d83291aaad98e157555ef85d10c4e019e82677",
+      "note": "template contains the reviewed banana instance; generic vegetation retargeting remains unvalidated"
+    },
+    {
+      "name": "VEGETATION_RIG_TEMPLATE.blend",
+      "bytes": 16563729,
+      "sha256": "913740069f0422ba23176f78a808571452c028beed3356190967380c770610c8",
+      "note": "template contains the reviewed banana instance; generic vegetation retargeting remains unvalidated"
+    }
+  ],
+  "sourceHashAfter": "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989",
+  "sourcePreserved": true,
+  "totalRenderSeconds": 76.6657,
+  "visualApproval": "OWNER_APPROVAL_REQUIRED"
+}

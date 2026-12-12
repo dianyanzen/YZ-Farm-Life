@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "status": "TECHNICAL_REFERENCE_TEMPLATE_NOT_ART_APPROVAL",
+  "blender": "4.5.17 LTS",
+  "cpuOnly": true,
+  "threads": 16,
+  "previewRenderSeconds": 1.0197,
+  "source": {
+    "path": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\master\\banana-tree-v3-1-master.blend",
+    "sha256Before": "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989",
+    "sha256After": "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989"
+  },
+  "sourcePreserved": true,
+  "pixelTemplate": {
+    "nativeResolution": [
+      64,
+      80
+    ],
+    "supersampleResolution": [
+      256,
+      320
+    ],
+    "groundAnchor": [
+      32.0,
+      68.1488573551178
+    ],
+    "orthographicScale": 4.25,
+    "elevationDegrees": 25,
+    "sampleCount": 32,
+    "denoise": false
+  },
+  "goldenBoard": {
+    "technique": "true V3.1 banana plus explicitly marked PNG reference planes",
+    "unitsPerLegacyLogicalPixel": 0.07965726259994929,
+    "legacyBananaLogicalHeight": 36.18,
+    "playerFrameLogicalSize": [
+      24,
+      32
+    ],
+    "layout": "comparison board inferred for review, not actual PSL02 layout",
+    "referenceAssets": [
+      {
+        "name": "Legacy_House_Facade",
+        "source": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\public\\game\\assets\\locations\\yanzen\\exterior\\home-facade.png",
+        "sha256": "aac0a4b07e1c0155c65214f8473e8da11657a5298a4f61ae34fede2a7aa7d7d9",
+        "sourceDimensions": [
+          416,
+          148
+        ],
+        "logicalDisplayDimensions": [
+          104,
+          37
+        ],
+        "technique": "reference PNG plane, original colors emitted without relighting",
+        "newAssetApproval": "NOT_CLAIMED"
+      },
+      {
+        "name": "Legacy_House_Roof",
+        "source": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\public\\game\\assets\\locations\\yanzen\\exterior\\home-roof.png",
+        "sha256": "d9b34e6297b7fb3eb013b0a1f75375ba3f224431fac2d3a41ff88175c88130f5",
+        "sourceDimensions": [
+          448,
+          112
+        ],
+        "logicalDisplayDimensions": [
+          112,
+          28
+        ],
+        "technique": "reference PNG plane, original colors emitted without relighting",
+        "newAssetApproval": "NOT_CLAIMED"
+      },
+      {
+        "name": "Legacy_Shed_Facade",
+        "source": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\public\\game\\assets\\locations\\yanzen\\exterior\\shed-facade.png",
+        "sha256": "9e26812557fc3349ddd064f8edf52e18a3bb65201c1de0fbf6d9f4bd1dc18925",
+        "sourceDimensions": [
+          272,
+          136
+        ],
+        "logicalDisplayDimensions": [
+          68,
+          34
+        ],
+        "technique": "reference PNG plane, original colors emitted without relighting",
+        "newAssetApproval": "NOT_CLAIMED"
+      },
+      {
+        "name": "Legacy_Shed_Roof",
+        "source": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\public\\game\\assets\\locations\\yanzen\\exterior\\shed-roof.png",
+        "sha256": "e8f7608bb5a1cbd5c59c3d6393bf749bd300fa3b3a56117655f1f5e89037ea52",
+        "sourceDimensions": [
+          320,
+          105
+        ],
+        "logicalDisplayDimensions": [
+          80,
+          26
+        ],
+        "technique": "reference PNG plane, original colors emitted without relighting",
+        "newAssetApproval": "NOT_CLAIMED"
+      },
+      {
+        "name": "Legacy_Player_24x32",
+        "source": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\game-camera\\player-stage1-frame-001.png",
+        "sha256": "a7b7e1056a7f01579d41a2ca261ba315fbd1fde5a185aa53532ceea98c1f2d43",
+        "sourceDimensions": [
+          24,
+          32
+        ],
+        "logicalDisplayDimensions": [
+          24,
+          32
+        ],
+        "technique": "reference PNG plane, original colors emitted without relighting",
+        "newAssetApproval": "NOT_CLAIMED"
+      },
+      {
+        "name": "Legacy_Banana_56x54_scale067",
+        "source": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\public\\game\\assets\\tiles\\farm-kit\\landmark\\pohon-pisang.png",
+        "sha256": "89debc94a92caa10a31df6b872b46f2417042dd0093684b434e6b5669cb94c5e",
+        "sourceDimensions": [
+          56,
+          54
+        ],
+        "logicalDisplayDimensions": [
+          37.52,
+          36.18
+        ],
+        "technique": "reference PNG plane, original colors emitted without relighting",
+        "newAssetApproval": "NOT_CLAIMED"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "file": "PIXEL_ART_MASTER_TEMPLATE.blend",
+      "bytes": 3400101,
+      "sha256": "ae2e4f1e03333bf0ea5330f1d79aaa0a4c4f221ca4778dfb12cc9c38dc940ea9"
+    },
+    {
+      "file": "GOLDEN_REFERENCE_SCENE.blend",
+      "bytes": 12040119,
+      "sha256": "8bcfa2e6b270c00a26e7858d751b08d27b7757e4ec14a8056cb87af5b29035db"
+    },
+    {
+      "file": "golden-reference-preview.png",
+      "bytes": 591896,
+      "sha256": "4e35bd4c87e704a42aa83acfa8c92c06640009805058d53221f7c42460766b5f"
+    }
+  ],
+  "limitations": [
+    "No owner approval or newly modeled building claimed.",
+    "A reference plane is a valid style comparison aid, never a replacement for true reconstructed primary geometry.",
+    "Does not validate actual Phaser collision, depth or world placement."
+  ]
+}
