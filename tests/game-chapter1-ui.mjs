@@ -148,8 +148,21 @@ try {
   await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 2 && Math.floor(pos.y) === 7 && s.x === 2 && s.y === 7, null, {timeout:10000});
   await hdPage.locator('.yzg-context-button').click();
   await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.harvested===1&&s.plots[0].harvests===1; });
+  await loadCheckpoint(hdPage, {location:'field',hdPosition:{x:40,y:14,dir:'up'},poultry:{feed:1,eggs:0,nest:0,fedDay:0,quest:'feed'}});
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 40 && Math.floor(pos.y) === 14 && s.x === 40 && s.y === 14, null, {timeout:10000});
+  await hdPage.locator('.yzg-context-button').click();
+  await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.poultry?.feed===0&&s.poultry.fedDay===s.day&&s.poultry.quest==='wait'; });
+  await loadCheckpoint(hdPage, {hdPosition:{x:37,y:15,dir:'up'},poultry:{feed:0,eggs:0,nest:1,fedDay:0,quest:'collect'}});
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 37 && Math.floor(pos.y) === 15 && s.x === 37 && s.y === 15, null, {timeout:10000});
+  await hdPage.locator('.yzg-context-button').click();
+  await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.poultry?.eggs===1&&s.poultry.nest===0&&s.poultry.quest==='sell'; });
   const hdSave = await hdPage.evaluate(() => JSON.parse(localStorage.getItem('yz-test-save')).data);
   assert.equal(hdSave.location, 'field', 'HD farming must preserve the canonical Legacy scene');
+  assert.equal(hdSave.poultry.eggs,1,'HD coop collection persists through the canonical game save');
   assert.ok(hdSave.hdPosition && hdSave.hdPosition.y >= 7, 'HD movement position was not saved');
   await hdPage.close();
 
