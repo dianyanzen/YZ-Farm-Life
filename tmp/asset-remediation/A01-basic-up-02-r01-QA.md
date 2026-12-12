@@ -1,5 +1,7 @@
 # A01 Basic up/02 — manual revision 01 rejection / QA
 
+> Archived in place on 12 December 2026. Historical evidence from [source 12ffc2ca9d63b1839742a3070f476d3c18f989ab](https://github.com/dianyanzen/YZ-Farm-Life/blob/12ffc2ca9d63b1839742a3070f476d3c18f989ab/tmp/asset-remediation/A01-basic-up-02-r01-QA.md); original dates, results and rollback references below are preserved. For current work and decisions, use [project progress](../../docs/3d/PROJECT_PROGRESS.md). This record does not authorize a new cleanup, production batch or deployment.
+
 Issue #10 / draft PR #12. Baseline 525494ea99e58b0514f99d1328f86c8173c0771e. User-supplied Pixel Farmer Walking Away.png. No binary upload or runtime change.
 
 - Actual PNG decode: 1024×1536 RGBA, alpha 0..254, 1,153,082 fully transparent pixels, maximum border alpha 1. Visible bounds at alpha >50: [260,74,743,1495]. SHA-256 4f42d80a4bc65340181c1e625eba99f5ef8939881f919621c2d74433270c1fc2; expected Git blob 9c93472e350fc491e50965e9270b13ca12130665.

@@ -1,5 +1,7 @@
 # Main source consolidation — 28 November 2026
 
+> Archived in place on 12 December 2026. Historical evidence from [source 12ffc2ca9d63b1839742a3070f476d3c18f989ab](https://github.com/dianyanzen/YZ-Farm-Life/blob/12ffc2ca9d63b1839742a3070f476d3c18f989ab/docs/game-dev/MAIN_SOURCE_CONSOLIDATION_20261128.md); original dates, results and rollback references below are preserved. For current work and decisions, use [project progress](../3d/PROJECT_PROGRESS.md). This record does not authorize a new cleanup, production batch or deployment.
+
 Owner instruction: "Satukan dulu semua ke main". This is an explicit source consolidation request, not release approval. Previous deployment policy required full QA before main; for this consolidation only owner requests main first. Main must be treated as UNRELEASED_CANDIDATE until clean checkout, npm ci, qa:release, login/save and visual checks pass. No standing relaxation of release gate. No Vercel deployment, relink, Docker restart or Supabase mutation is authorized.
 
 Parents and rollback:

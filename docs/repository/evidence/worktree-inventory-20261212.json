@@ -1,0 +1,590 @@
+{
+  "observedAt": "2026-12-12T09:24:49.524Z",
+  "method": "git worktree list --porcelain; GIT_OPTIONAL_LOCKS=0 git status --porcelain=v1 --untracked-files=normal per worktree; filenames only, no file contents",
+  "worktrees": [
+    {
+      "name": "YZ-Farm-Life-work",
+      "head": "ec5a7abd1c450a3f5b20fcc8ee455d9295f59f5c",
+      "branch": "refs/heads/release/full-game-20261127",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        " M src/app/game/game-client.tsx",
+        " M src/lib/game/model.ts",
+        " M tests/game-merchant-ownership.mjs",
+        "?? iyan-portrait-review.png"
+      ],
+      "dirtyEntryCount": 4,
+      "dirtyEntriesSha256": "1ecef27d436ae43a43d9125fe1c93667e66e6487cc8cd77a5b83468f1a7a2790",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Asset-Worker-V2-CPU-Main-20261211",
+      "head": "7e3f8e42eba3042062aac562c654b3090ec00c28",
+      "branch": "refs/heads/codex/server7-master-integration-v4-20261212",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        " M docs/3d/ASSET_SPATIAL_SCHEMA.json",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/runtime-registry/registry.json",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/index.html",
+        " M tools/asset-factory-v4/runtime/build-docker-tester.mjs",
+        " M tools/asset-factory-v4/runtime/vegetation-overlay.ts",
+        " M tools/asset-factory-v4/runtime/walkthrough.mjs",
+        "?? docs/3d/ASSET_SPATIAL_PROFILES.json",
+        "?? experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/runtime-registry/assets/wat14-closed-d7ada2c9.png",
+        "?? experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/runtime-registry/assets/wat14-open-e1de36e0.png",
+        "?? experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/",
+        "?? tools/asset-factory-v4/runtime/capture-faucet-comparison.mjs",
+        "?? tools/asset-factory-v4/runtime/reconcile-intake.mjs",
+        "?? tools/asset-worker-v2/__pycache__/",
+        "?? tools/asset-worker-v2/node-tools/"
+      ],
+      "dirtyEntryCount": 14,
+      "dirtyEntriesSha256": "8407cdba498803b15bfe3ece8f99d0c420fa2ed3255c9e949023b1839739cff7",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Docker-PSL02-QA-20261207",
+      "head": "b605aceb745644ef0f9ab0cda8cf544e5f606f47",
+      "branch": "refs/heads/codex/docker-flex-main-20261207",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? tmp/psl02-evaluation-evidence/"
+      ],
+      "dirtyEntryCount": 1,
+      "dirtyEntriesSha256": "b111092e0bbee4da566a02991f6f27797a23918acf7940f199b1ae5257f40389",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Docker-QA-main-426eb97",
+      "head": "3058e1a97e61754ad22b159a2c14e369b11b5d27",
+      "branch": "refs/heads/codex/docker-tester-origin-policy-20261207",
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-a01-pipeline",
+      "head": "51b1112a148b5f182f14c186c57b808e8151a653",
+      "branch": "refs/heads/codex/a01-deterministic-pipeline-20261128",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? docs/game-dev/A01_V2_ASSET_AUDIT_PROGRESS_20261128.md",
+        "?? docs/game-dev/evidence/A01-existing-basic-down-zoom.png",
+        "?? game-assets/candidates/characters/A01-v2/high-resolution/",
+        "?? scripts/game-assets/a01-pipeline/import_generated.py"
+      ],
+      "dirtyEntryCount": 4,
+      "dirtyEntriesSha256": "1dcce424009d4b51c91739061519494c7f56f33890bae0a752516443c047f9d7",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-alive-integration",
+      "head": "5ff4131ef3e61085176d69fe42c6b7250ad630f5",
+      "branch": "refs/heads/codex/psl02-living-game-20261207",
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-atlas-reference",
+      "head": "bd85e981024f942f41118142ca587e74904d8a4c",
+      "branch": "refs/heads/docs/world-atlas-hydrography",
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-character-studio",
+      "head": "3d500329e7262ba5ddd65a252648450508022733",
+      "branch": "refs/heads/experiment/yz-character-studio-20261201",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? tmp/character-studio-smoke/"
+      ],
+      "dirtyEntryCount": 1,
+      "dirtyEntriesSha256": "89e6dfd1e4ec365bd930c4f013755a942b29124b87d804ba22ae784339f693f6",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-citywide-v2",
+      "head": "04a2fa13cc25976dbf41d1d5ce7f6ffb1baa00d4",
+      "branch": "refs/heads/feat/world-atlas-v2-unified-bandung-20261129",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? docs/game-dev/world-geography/prepare_v2_orientation.py",
+        "?? docs/game-dev/world-geography/world-atlas-v2-area-reference.json"
+      ],
+      "dirtyEntryCount": 2,
+      "dirtyEntriesSha256": "d702a72ba105f32815039539422d69318df34c830fd1e6c792930a8805a2f7d4",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-issue5-engineering",
+      "head": "05c319daf74da6ce8f3adeefb93cff5dd2b09660",
+      "branch": "refs/heads/codex/issue5-engineering-20261129",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? tmp/A01-basic-down-frame-00-gen1.png",
+        "?? tmp/A01-basic-down-frame-01-gen3.png",
+        "?? tmp/A01-basic-down-frame-02-gen1.png",
+        "?? tmp/A01-basic-left-frame-00-gen1.png",
+        "?? tmp/A01-basic-left-frame-01-gen1.png",
+        "?? tmp/A01-basic-left-frame-02-gen1.png",
+        "?? tmp/A01-basic-right-frame-00-gen1.png",
+        "?? tmp/A01-basic-right-frame-01-gen1.png",
+        "?? tmp/A01-basic-right-frame-02-gen1.png",
+        "?? tmp/A01-basic-up-frame-00-gen1.png",
+        "?? tmp/A01-basic-up-frame-01-gen1.png",
+        "?? tmp/A01-basic-up-frame-02-gen1.png",
+        "?? tmp/A01-drink-1-adobe-cutout.png",
+        "?? tmp/A01-drink-2-adobe-cutout.png",
+        "?? tmp/A01-drink-3-adobe-attempt2.png",
+        "?? tmp/A01-drink-3-adobe-cutout.png",
+        "?? tmp/A01-drink-4-adobe-cutout.png",
+        "?? tmp/A01-drink-5-adobe-cutout.png",
+        "?? tmp/A01-eat-1-adobe-cutout.png",
+        "?? tmp/A01-eat-2-adobe-cutout.png"
+      ],
+      "dirtyEntryCount": 209,
+      "dirtyEntriesSha256": "a302eec7bfc7b9ecc209c6a1c6913d7d3045124d7d77d3252bfb0519e333aa35",
+      "omittedDirtyEntries": 189
+    },
+    {
+      "name": "YZ-Farm-Life-issue5-release",
+      "head": "7e29d2bff37a3578d10411071b466078d51e7c7a",
+      "branch": "refs/heads/release/issue5-end-to-end-20261129",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? tmp/a01-sit-issue10-review.png",
+        "?? tmp/a03-batch1-review.png",
+        "?? tmp/a03-runtime-review.png",
+        "?? tmp/a04-runtime-review.png",
+        "?? tmp/c01-runtime-review.png",
+        "?? tmp/c07-runtime-review.png",
+        "?? tmp/c08-runtime-review.png",
+        "?? tmp/npc-motion-handoff/",
+        "?? tmp/sit-legacy-vs-qa.png"
+      ],
+      "dirtyEntryCount": 9,
+      "dirtyEntriesSha256": "05422914d485dffd32d359c6f0da6f937b36c32e1f3be6a85cf7b83050bce56d",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-main",
+      "head": "c9badf01022e31ae96939b5dc1f69474f2d65c90",
+      "branch": null,
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        " D tmp/A01-HD-Prototype.zip",
+        " D tmp/A01-HD-Transparent.zip",
+        " D \"tmp/Passing Step Adventurer Slice.png\"",
+        "?? tmp/A01_V3_NaturalMotion_Candidate.glb",
+        "?? tmp/Meshy_AI_A01_Yanzen_HD_Chibi_V3_Remesh_30K_20261204_texture_remesh_quad.glb",
+        "?? tmp/Meshy_AI_A01_Yanzen_HD_Chibi_V3_Rigged_20261204_animate.glb",
+        "?? tmp/Meshy_AI_Yanzen_Pangsi_3D_Master_20261204_generate.glb",
+        "?? tmp/Meshy_AI_Yanzen_Pangsi_3D_Master_20261204_image-to-3d-texture.glb"
+      ],
+      "dirtyEntryCount": 8,
+      "dirtyEntriesSha256": "a2bc801bc049f97d25862ab374feddf0c2969b8db12c4f863190cbd1d55ced7d",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-main-438077-20261207",
+      "head": "12ffc2ca9d63b1839742a3070f476d3c18f989ab",
+      "branch": "refs/heads/main",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? tmp-seam-check.mjs"
+      ],
+      "dirtyEntryCount": 1,
+      "dirtyEntriesSha256": "ec7c9dfa7ca1a1b813201f15413f3de487f7d1630ca34165124fdd4ea64670cc",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-main-audit",
+      "head": "eb6047bd4413611432470b3d573bf9cbdb981f51",
+      "branch": "refs/heads/fix/phase7-main-qa-windows-20261128",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? tmp/"
+      ],
+      "dirtyEntryCount": 1,
+      "dirtyEntriesSha256": "2a8e2e119280657f0460114adf5c6a2173b9fc0088bc38ab696a86827ca652a9",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-main-synced",
+      "head": "2251239e03fd241d7b51f3392215626fe603e705",
+      "branch": "refs/heads/main-local-preserved-2251239",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        " M scripts/game-assets/asset-preservation.mjs",
+        " M scripts/game-assets/audit-asset-fidelity.mjs",
+        " M scripts/game-assets/stage-npc-motion-candidates.mjs",
+        " M tests/game-asset-preservation.mjs",
+        "?? docs/game-dev/ASSET_CONTINUATION_20261205.md",
+        "?? tools/remote-agent/"
+      ],
+      "dirtyEntryCount": 6,
+      "dirtyEntriesSha256": "a7db9bb642910a3b78d0d16aa441695daa7d85fceab9b2d57552b966417615e8",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-pr21-sync",
+      "head": "cdf4ebcc98670d151376a2b4dc25db7dd0de5695",
+      "branch": "refs/heads/refactor/professional-source-cleanup-20261204",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? tmp/locomotion-calibration/",
+        "?? tools/a01-glb-renderer/a01-v3-pilot/__pycache__/"
+      ],
+      "dirtyEntryCount": 2,
+      "dirtyEntriesSha256": "a8342261feb223a550d643c3d1c06d25f3fd2520be93c662b7a70fb7c5da8147",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-pr6-qa",
+      "head": "d5d823e94e0ef3f4394d60caf8450595bdeab3f1",
+      "branch": "refs/heads/codex/pr6-studio-qa",
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-public-map-release",
+      "head": "04a2fa13cc25976dbf41d1d5ce7f6ffb1baa00d4",
+      "branch": "refs/heads/release/public-world-map-20261129",
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-remote-agent",
+      "head": "0f7d6b64cb4385b1e8b54e5aa6a070712b1c13cd",
+      "branch": "refs/heads/tools/yfl-remote-agent-20261205",
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Farm-Life-security",
+      "head": "bf3dbbe95eef9cc4c8c3ff6571e94838186c1c8a",
+      "branch": null,
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-HD-Pixel-Art-Policy-20261208",
+      "head": "36e3a0b8104e63d46a0055e99b5ddeb184209e71",
+      "branch": "refs/heads/codex/hd-pixel-art-policy-20261208",
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-HD-Replacement-PR29",
+      "head": "a8e1b36dd45e21f61be1d50b6a615c7c126d5d98",
+      "branch": "refs/heads/codex/hd-replacement-pr29",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? dist-psl02-tester/"
+      ],
+      "dirtyEntryCount": 1,
+      "dirtyEntriesSha256": "ecd34a24366a68024e95435df80077afec02d9d39a1b4f2f44d5e2f7688bdbb7",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-MCP-Gateway-Docs",
+      "head": "a668e370bf7694a438131f5e4f3726e988c2a1d8",
+      "branch": "refs/heads/docs/server7-mcp-gateway-qa-20261207",
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-PSL02-Asset-Implementation-20261207",
+      "head": "40264f420a14015933b8e7edd876086e82beb3a5",
+      "branch": "refs/heads/codex/psl02-asset-implementation-20261207",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/compost.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/faucet.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/plot-2-8-soil-dry.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/plot-2-8-soil-tilled.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/plot-2-8-soil-wet.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tank.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree1.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree2.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree3.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tree4.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/yard-banana.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/index.html",
+        "?? docs/game-dev/PSL02_OVERHAUL_V2_DOCKER_QA_20261207.md",
+        "?? experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/asset-integration-map.json",
+        "?? experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/procedural/tank-stand.png",
+        "?? tmp/psl02-evaluation-evidence/"
+      ],
+      "dirtyEntryCount": 16,
+      "dirtyEntriesSha256": "9ba3dbfead12a6a7e7ea8b1f7dc3d5a1d9a6ba613492f93e83e94eeb7a96c831",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-PSL02-Audit-Consolidation-20261208",
+      "head": "cfe13f06692b9446aef13212b7393cb82bd7b351",
+      "branch": "refs/heads/codex/psl02-audit-consolidation-20261208",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? dist-psl02-tester/",
+        "?? tmp/psl02-asset-review/",
+        "?? tmp/psl02-audit-smoke-20261208/"
+      ],
+      "dirtyEntryCount": 3,
+      "dirtyEntriesSha256": "ede29ead3ee9d8a488ba427d5da0cebda07eb8bc08bb7092b6f44450f5b97b1d",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-PSL02-Env-Art-20261208",
+      "head": "9b868f86dfd4764d5d4e48a5b429d0329810aa57",
+      "branch": "refs/heads/codex/psl02-environment-art-20261208",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? dist-psl02-bed-rim-final/",
+        "?? dist-psl02-bed-rim-v1/",
+        "?? dist-psl02-bed-rim-v2/",
+        "?? dist-psl02-bed-rim-v3/",
+        "?? dist-psl02-bed-rim-v4/",
+        "?? dist-psl02-bed-rim-v5/",
+        "?? dist-psl02-bed-rim-v6/",
+        "?? dist-psl02-bed-rim-v7/",
+        "?? dist-psl02-bed-rim-v8/",
+        "?? dist-psl02-fence-calibrated-v1/",
+        "?? dist-psl02-fence-calibrated-v2/",
+        "?? dist-psl02-fence-calibrated-v3/",
+        "?? dist-psl02-fence-calibrated-v5/",
+        "?? dist-psl02-fence-calibrated-v6/",
+        "?? dist-psl02-fence-calibrated-v7/",
+        "?? dist-psl02-fence-v1/",
+        "?? dist-psl02-fence-v2/",
+        "?? dist-psl02-fence-v3/",
+        "?? dist-psl02-fence-v4/",
+        "?? dist-psl02-forest-border-v1/"
+      ],
+      "dirtyEntryCount": 43,
+      "dirtyEntriesSha256": "30f654aeb546585bcc93d4f1d32b377a73c9e0ebb1698ccb235a693aeea64639",
+      "omittedDirtyEntries": 23
+    },
+    {
+      "name": "YZ-PSL02-Full-Map-Audit-20261208",
+      "head": "9b868f86dfd4764d5d4e48a5b429d0329810aa57",
+      "branch": "refs/heads/codex/psl02-full-map-audit-20261208",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/README.md",
+        " D experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/codex/FRM-21-raised-earthen-bed-rim-v2.png",
+        " M experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/index.html",
+        " M game-assets/candidates/environments/psl02/production-masters/manifest.json",
+        " M scripts/deploy/build-psl02-optimized-tester.mjs",
+        " M scripts/deploy/psl02-irrigation-art.mjs",
+        " M scripts/deploy/smoke-psl02-evaluation.mjs",
+        " M tests/game-hd-farm-assets.mjs",
+        "?? dist-psl02-full-map-audit-20261208/",
+        "?? dist-psl02-full-map-audit-v10-20261208/",
+        "?? dist-psl02-full-map-audit-v11-20261208/",
+        "?? dist-psl02-full-map-audit-v12-20261208/",
+        "?? dist-psl02-full-map-audit-v13-20261208/",
+        "?? dist-psl02-full-map-audit-v14-20261208/",
+        "?? dist-psl02-full-map-audit-v15-20261208/",
+        "?? dist-psl02-full-map-audit-v16-20261208/",
+        "?? dist-psl02-full-map-audit-v17-20261208/",
+        "?? dist-psl02-full-map-audit-v2-20261208/",
+        "?? dist-psl02-full-map-audit-v3-20261208/",
+        "?? dist-psl02-full-map-audit-v4-20261208/"
+      ],
+      "dirtyEntryCount": 40,
+      "dirtyEntriesSha256": "745b7836be292601a2dbacc206ef89513d990a14a9b1245758ebadce2673561c",
+      "omittedDirtyEntries": 20
+    },
+    {
+      "name": "YZ-PSL02-GitHub-Tester",
+      "head": "5bd896744b8daa3b5d725f10c731a68c127c4b4e",
+      "branch": null,
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-PSL02-Living-Map-20261208",
+      "head": "bf1a4706126b29485e38234e63ad0c65991c14e8",
+      "branch": "refs/heads/codex/psl02-living-map-20261208",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? dist-psl02-living-map-check/",
+        "?? dist-psl02-living-map-final/",
+        "?? dist-psl02-living-map-final2/",
+        "?? dist-psl02-living-map-final3/",
+        "?? dist-psl02-tester/",
+        "?? tmp/psl02-living-map-evidence-candidates/",
+        "?? tmp/psl02-living-map-evidence-diagnostic/",
+        "?? tmp/psl02-living-map-evidence/"
+      ],
+      "dirtyEntryCount": 8,
+      "dirtyEntriesSha256": "529082fa50f8c41b00a511609a72273fadb8fb79c3f89bbc5622e1f4ddb5a3ec",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-PSL02-PR29-ExactHead-20261207",
+      "head": "35fc421b6884df26ddd27192040d79547137e087",
+      "branch": "refs/heads/codex/psl02-final-sync2-20261207",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? dist-psl02-tester-failed-57501ce/",
+        "?? dist-psl02-tester-pass-57501ce/",
+        "?? dist-psl02-tester-pass-67673522/",
+        "?? dist-psl02-tester-pass-df38086/",
+        "?? dist-psl02-tester-pass-e34c8c76/",
+        "?? dist-psl02-tester-pass-fe15652/",
+        "?? dist-psl02-tester-pre-smoke-fix-57501ce/",
+        "?? dist-psl02-tester/"
+      ],
+      "dirtyEntryCount": 8,
+      "dirtyEntriesSha256": "5b87fbdf68abd27b7b33a5d9a9e80190b78fd869ce736c6cd4f6781ae536f944",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Remediation-20261202",
+      "head": "e0ec820b3743f05bddce207837adcce71c243551",
+      "branch": "refs/heads/codex/issue10-remediation-20261202",
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Repository-Cleanup-20261212",
+      "head": "12ffc2ca9d63b1839742a3070f476d3c18f989ab",
+      "branch": "refs/heads/codex/repository-docs-cleanup-20261212",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? docs/repository/"
+      ],
+      "dirtyEntryCount": 1,
+      "dirtyEntriesSha256": "852b7dfee6008a2f158b2eb71f5261c48d3f6c8b3912866ba408dc8d465d5ffb",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-Tester-e0b13be3",
+      "head": "6f5648245aa960ab388d63bb03d5067c23e4a3d2",
+      "branch": null,
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-V4-Natural-Motion-20261212",
+      "head": "ba565cc5556684531fcfac701fb60b6ee8c423ca",
+      "branch": "refs/heads/codex/server7-natural-motion-v4-20261212",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/",
+        "?? tools/asset-factory-v4/blender/__pycache__/",
+        "?? tools/asset-factory-v4/motion/__pycache__/"
+      ],
+      "dirtyEntryCount": 3,
+      "dirtyEntriesSha256": "4d0b2a0acbdca887110083db6b4c8345d8ecef3fea2d07bc387f69495cea1770",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-V4-Sprite-20261212",
+      "head": "a9604656e0a69da2a412654778bc8432112cd1b9",
+      "branch": "refs/heads/codex/server7-sprite-v4-20261212",
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        "?? experiments/pasirluyu-hd-vertical-slice/tester-lab/build-identity.json",
+        "?? experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/banana/bootstrap/",
+        "?? experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/runtime-registry/",
+        "?? tools/asset-factory-v4/integration/",
+        "?? tools/asset-factory-v4/sprite/__pycache__/"
+      ],
+      "dirtyEntryCount": 5,
+      "dirtyEntriesSha256": "5a3eff45e155da6cda3fa87562a75cbce16afb2afeb0c2b90c36781a5ecd1f90",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-V4-World-20261212",
+      "head": "5b0f2cfeda93e7bc6ab914f7403da1cfc508aeaf",
+      "branch": "refs/heads/codex/server7-world-v4-20261212",
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "YZ-YWIS-HD-GitHub",
+      "head": "49caf42bf7161e5c8d003cf0aac144e22f7b39df",
+      "branch": null,
+      "statusExitCode": 0,
+      "dirtyEntries": [],
+      "dirtyEntryCount": 0,
+      "dirtyEntriesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "omittedDirtyEntries": 0
+    },
+    {
+      "name": "yz-release-725431bcf8364f1aa5476155ba23c79b",
+      "head": "3092ce0a684f0a16ec91748520054a5adb17066f",
+      "branch": null,
+      "statusExitCode": 0,
+      "dirtyEntries": [
+        " D .agents/skills/humanizer/LICENSE",
+        " D .agents/skills/humanizer/SKILL.md",
+        " D .agents/skills/humanizer/UPSTREAM.md",
+        " D .agents/skills/yz-farm-art-director/SKILL.md",
+        " D .agents/skills/yz-farm-atomic-assets/SKILL.md",
+        " D .agents/skills/yz-farm-cutscene/SKILL.md",
+        " D .agents/skills/yz-farm-cutscene/templates/dual-frame-and-flow.md",
+        " D .agents/skills/yz-farm-deployment/SKILL.md",
+        " D .agents/skills/yz-farm-dialogue/SKILL.md",
+        " D .agents/skills/yz-farm-encyclopedia/SKILL.md",
+        " D .dockerignore",
+        " D .env.example",
+        " D .github/workflows/yz-farm-life-stage1.yml",
+        " D .gitignore",
+        " D .vscode/settings.json",
+        " D AGENTS.md",
+        " D Alur_YZ_Farm_Life_Bandung.html",
+        " D Bandung_Selepas_Senja.html",
+        " D Dockerfile",
+        " D README.md"
+      ],
+      "dirtyEntryCount": 7535,
+      "dirtyEntriesSha256": "4983a9540c9a4fff6278060934df358a4179af2e7e3a71b40a997a6ee79880f2",
+      "omittedDirtyEntries": 7515
+    }
+  ],
+  "fullFilenameInventorySha256": "c8c06f3d5fcb7300877020fac5f6bd826d3021439328bd4cb945bc7f7ac64067",
+  "publicationScope": "All worktrees and HEADs, complete dirty counts and status digests; at most 20 filename entries per worktree. Full filename inventory retained locally."
+}
