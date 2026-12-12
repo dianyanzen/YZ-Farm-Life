@@ -13,7 +13,7 @@ services:
     ports: ["127.0.0.1:3014:3000"]
     volumes:
       - type: bind
-        source: ../YZ-ProjectLab-PSL02-HD-Docker-Package-20261212-integrated
+        source: ../YZ-ProjectLab-PSL02-HD-Docker-Package-20261212-integrated-v2
         target: /srv/tester
         read_only: true
       - type: bind

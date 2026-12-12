@@ -17,7 +17,7 @@ try{
     page.on('pageerror',e=>responseErrors.push(String(e.message)));
     page.on('requestfailed',r=>responseErrors.push(r.url()+': '+(r.failure()?.errorText||'request failed')));
     page.on('response',r=>{if(r.status()>=400)responseErrors.push(r.status()+' '+r.url());});
-    await page.goto(beforeBase+'/',{waitUntil:'networkidle',timeout:30000}).catch(async()=>page.goto(beforeBase+'/',{waitUntil:'domcontentloaded',timeout:30000}));
+    await page.goto(beforeBase+'/',{waitUntil:'domcontentloaded',timeout:30000});
     await page.waitForTimeout(1200);
     const beforeRuntime=await page.evaluate(()=>({
       title:document.title,url:location.href,
@@ -38,10 +38,10 @@ try{
     page.on('requestfailed',r=>errors.push(r.url()+': '+(r.failure()?.errorText||'request failed')));
     page.on('request',r=>{try{if(new URL(r.url()).origin!==origin)offOrigin.push(r.url());}catch{offOrigin.push(r.url());}});
     page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
-    const response=await page.goto(base+'/',{waitUntil:'networkidle',timeout:60000});
+    const response=await page.goto(base+'/',{waitUntil:'domcontentloaded',timeout:30000});
     assert.equal(response?.status(),200,'root route should resolve into the canonical HD scene');
     await page.waitForFunction(()=>window.__YZ_HD_BUILD_IDENTITY?.sceneId==='psl02-hd-living-map'&&typeof core!=='undefined'&&document.getElementById('world'),null,{timeout:30000});
-    await page.waitForFunction(()=>codexCandidateState.state==='READY'&&irrigationArt.has('closed')&&irrigationArt.has('open'),null,{timeout:60000});
+    await page.waitForFunction(()=>!document.getElementById('world').hidden&&codexCandidateState.state==='READY'&&codexCandidateImages.has('banana')&&codexCandidateImages.has('nursery')&&irrigationArt.has('closed')&&irrigationArt.has('open'),null,{timeout:90000});
     const inspection=await page.evaluate(async()=>{
       const identity=window.__YZ_HD_BUILD_IDENTITY;
       const manifest=await (await fetch('/build-identity.json')).json();
@@ -73,6 +73,7 @@ try{
     assert.equal(inspection.identity.mapSourceCommit,inspection.identity.projectLabCommit);
     assert.equal(inspection.identity.mapSourceCommit,inspection.identity.sourceCommit);
     assert.equal(inspection.identity.labSha,inspection.sceneManifest.labSha);
+    assert.equal(inspection.identity.projectLabSourceDirty,false,'built Lab scene must come from committed source');
     assert.equal(inspection.identity.renderer,'Project Lab PSL-02 Canvas 2D');
     assert.equal(inspection.dimensions.columns,48);
     assert.equal(inspection.dimensions.rows,24);
@@ -92,6 +93,7 @@ try{
     assert.equal(inspection.runtimeAssets.bananaLoaded,true,'banana tree V3.1 runtime sprite must load into the map owner slot');
     assert.equal(inspection.runtimeAssets.bananaRow,'banana-tree-v3.1');
     assert.equal(inspection.runtimeAssets.nurseryLoaded,true,'existing FRM-09 must remain active in the nursery slot');
+    assert.equal(inspection.runtimeAssets.codexState,'READY','all authored Project Lab candidates must finish loading before play is enabled');
     assert.equal(inspection.runtimeAssets.irrigationClosed,true,'WAT-14 closed visual state must load');
     assert.equal(inspection.runtimeAssets.irrigationOpen,true,'WAT-14 open visual state must load');
     assert.deepEqual(inspection.assetIntegration.assets.map(a=>a.id).sort(),['FRM-09','WAT-14-closed','WAT-14-open','banana-tree-v3.1'].sort());

@@ -39,11 +39,13 @@ for(const [rel,want] of Object.entries(files))if(!(await equal(resolve(scene,rel
 const mapFile=resolve(scene,'index.html');
 let html=await readFile(mapFile,'utf8');
 const oldBanana='{"id":"VEG-01-v2","owner":"banana","file":"VEG-01-mature-banana-plant-imagegen-v2.png","sha256":"1e846ec9f95efccb5c1bd02905c4c3812b11753fa4ddc06a83160ea67db6fd1c","canvas":[1199,1312],"bounds":[9,8,1171,1300],"maxW":44,"maxH":60,"alphaThreshold":32}';
-const newBanana='{"id":"banana-tree-v3.1","owner":"banana","file":"banana-tree-v3-1-final-angle-000.png","sha256":"6255fe6945011f2401bb5daab982380e710a544d1d4c23fc79ec2e253cabe13a","canvas":[1024,1024],"bounds":[142,138,901,897],"maxW":60,"maxH":60,"alphaThreshold":32}';
+const previousBanana='{"id":"banana-tree-v3.1","owner":"banana","file":"banana-tree-v3-1-final-angle-000.png","sha256":"6255fe6945011f2401bb5daab982380e710a544d1d4c23fc79ec2e253cabe13a","canvas":[1024,1024],"bounds":[142,138,901,897],"maxW":60,"maxH":60,"alphaThreshold":32}';
+const newBanana='{"id":"banana-tree-v3.1","owner":"banana","file":"banana-tree-v3-1-final-angle-000.png","url":"/lab/psl02/assets/banana-tree-v3-1/runtime-hd/banana-tree-v3-1-final-angle-000.png","sha256":"6255fe6945011f2401bb5daab982380e710a544d1d4c23fc79ec2e253cabe13a","canvas":[1024,1024],"bounds":[142,138,901,897],"maxW":60,"maxH":60,"alphaThreshold":32}';
 if(html.includes(oldBanana)){
   if(html.split(oldBanana).length!==2)throw Error('Expected one active VEG-01-v2 banana row.');
   html=html.replace(oldBanana,newBanana);
-}else if(!html.includes(newBanana))throw Error('Map has neither the reviewed V2 banana row nor the expected V3.1 runtime row.');
+}else if(html.includes(previousBanana))html=html.replace(previousBanana,newBanana);
+else if(!html.includes(newBanana))throw Error('Map has neither the reviewed V2 banana row nor the expected V3.1 runtime row.');
 const empty='const irrigationAssetRows=[];';
 const wired='const irrigationAssetRows=[{"id":"closed","file":"WAT-14-faucet-closed-imagegen.png","sha256":"d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d","canvas":[1312,1199]},{"id":"open","file":"WAT-14-faucet-open-imagegen.png","sha256":"e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194","canvas":[1312,1199]}];';
 if(html.includes(empty)){
@@ -54,6 +56,13 @@ const oldFetch='fetch("/lab/psl02/assets/irrigation/"+row.file';
 const newFetch='fetch("/lab/psl02/assets/codex/"+row.file';
 if(html.includes(oldFetch)){if(html.split(oldFetch).length!==2)throw Error('Unexpected irrigation fetch occurrence count.');html=html.replace(oldFetch,newFetch);}
 else if(!html.includes(newFetch))throw Error('Irrigation asset loader URL has drifted.');
+const candidateLoaderStart=html.indexOf('async function decodeCodexBatch');
+if(candidateLoaderStart<0)throw Error('Codex candidate decoder is missing.');
+const candidateLoader=html.slice(candidateLoaderStart);
+const oldCandidateFetch='fetch("/lab/psl02/assets/codex/"+row.file';
+const newCandidateFetch='fetch(row.url||"/lab/psl02/assets/codex/"+row.file';
+if(candidateLoader.includes(oldCandidateFetch)){if(candidateLoader.split(oldCandidateFetch).length!==2)throw Error('Expected one generic candidate fetch path.');html=html.slice(0,candidateLoaderStart)+candidateLoader.replace(oldCandidateFetch,newCandidateFetch);}
+else if(!candidateLoader.includes(newCandidateFetch))throw Error('Codex candidate fetch path has drifted.');
 if(html!==await readFile(mapFile,'utf8').then(x=>x.toString()))await writeFile(mapFile,html);
 const manifest={
   schemaVersion:1,
