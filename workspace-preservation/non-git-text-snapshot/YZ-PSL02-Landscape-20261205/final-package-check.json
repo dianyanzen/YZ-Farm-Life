@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "files": 459,
+  "identical_to_baseline": 453,
+  "added": [
+    "lab/psl02/assets/procedural/river-rock.png",
+    "lab/psl02/assets/procedural/yard-banana.png",
+    "lab/psl02/assets/procedural/yard-fence.png"
+  ],
+  "replaced": [
+    "lab/psl02/assets/procedural/plot-2-12-soil-tilled.png",
+    "lab/psl02/assets/procedural/plot-2-12-soil-wet.png"
+  ],
+  "soil_mask_iou": 0.937,
+  "tilled_mean_luminance": 82.44,
+  "wet_mean_luminance": 61.01,
+  "entry_sha256": "c53a5ced4de1cec7529428fe9f817b66b190fce9db34fe8181fbda58b65dfb6a",
+  "core_sha256": "d765f8fbf55f6f225680996c18642c3ffb2defdeaba869f0013a467494876c08"
+}

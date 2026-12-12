@@ -1,0 +1,1358 @@
+{
+  "status": "EXPERIMENTAL_CANDIDATE",
+  "source_sha256": "f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53",
+  "size": [
+    512,
+    512
+  ],
+  "anchor_px": [
+    256,
+    448
+  ],
+  "ground_origin_world": [
+    0.002096344381570816,
+    -0.03182687535310462,
+    -0.08016091346740722
+  ],
+  "pixels_per_world_unit": 224.35670441666636,
+  "elevations": [
+    25
+  ],
+  "supersample": 2,
+  "clip_duration_seconds": {
+    "Walking": 1.0333333015441895,
+    "Running": 0.6333333253860474,
+    "Idle_9": 2.0
+  },
+  "visual_qa": "PENDING",
+  "frames": [
+    {
+      "file": "camera-25/A01-walking-front-00.png",
+      "sha256": "937c4303d14c59683df69f11e66e6d2c5df8065c036373a1ef5605deb46b2300",
+      "alpha_bounds": [
+        183,
+        93,
+        328,
+        463
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-01.png",
+      "sha256": "c74cd4f4c4e8f7f378d9bd43f6f19afb17571c506c773fef5ad3cc2af7bbf5cd",
+      "alpha_bounds": [
+        178,
+        93,
+        326,
+        472
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-02.png",
+      "sha256": "9c7a9afe992b7ebb130f3e6531cdf1c44675bbc602ad5f819b3e9470041c6896",
+      "alpha_bounds": [
+        177,
+        98,
+        322,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-03.png",
+      "sha256": "7e33c175edf203cfa6013655abcc76f1bd3acf34591c63e71e70d15cf8011795",
+      "alpha_bounds": [
+        178,
+        101,
+        322,
+        482
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-04.png",
+      "sha256": "65d6c5e329a4999f49eb9bb0990afe77a1243a8a3ab8dc0849b378eb4fa3f6bc",
+      "alpha_bounds": [
+        179,
+        100,
+        327,
+        484
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-05.png",
+      "sha256": "507d7f2fca365e94b8157e0912453dc9b8898d09fa3c707e391f00d6504486b5",
+      "alpha_bounds": [
+        179,
+        97,
+        328,
+        474
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-06.png",
+      "sha256": "c5b5d54faca419f2bfd791f9e93fafc01ab67e52956b98472668c15b320548f0",
+      "alpha_bounds": [
+        180,
+        92,
+        327,
+        463
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-07.png",
+      "sha256": "5c4e4595507c83fa1d23f5cf1c57feb15c70f057243d938dd2415a68f59127dc",
+      "alpha_bounds": [
+        186,
+        92,
+        326,
+        464
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-08.png",
+      "sha256": "90aec1d9f7f75307d15396bc38b7c7f09a87d0b54b7844bba61a36db3a12f30d",
+      "alpha_bounds": [
+        190,
+        96,
+        324,
+        471
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-09.png",
+      "sha256": "271ed9e3010ab7ab1084bc4463aa5baa028bc9adc77c2541f4088a42344b0c8c",
+      "alpha_bounds": [
+        191,
+        101,
+        325,
+        481
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-10.png",
+      "sha256": "44dabe3cae61ac8eece9098af10fb678140df0fba9c4d81e9cab6aa6599a528d",
+      "alpha_bounds": [
+        188,
+        101,
+        327,
+        482
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-front-11.png",
+      "sha256": "7278c7a952b9e280340572954753da0cedc440623d4058cabe6178c90707d2af",
+      "alpha_bounds": [
+        184,
+        98,
+        328,
+        473
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-00.png",
+      "sha256": "45a9d8a33392a8708510c0e0095b142ea9d5eb621bb999e7c376af2c2e70455b",
+      "alpha_bounds": [
+        184,
+        82,
+        329,
+        440
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-01.png",
+      "sha256": "d0803ce42289dcf13788742ce20a8ade4c8a32ebf6700938d4b46eb06df2fe1d",
+      "alpha_bounds": [
+        186,
+        82,
+        334,
+        450
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-02.png",
+      "sha256": "435375732088b2c32b88cfae6e02615138f8c551460abc8611e07feb0fbd26fc",
+      "alpha_bounds": [
+        190,
+        89,
+        335,
+        461
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-03.png",
+      "sha256": "d1f44c88339c30b27fd31cf6117bfd726073fb79c50e45592053fbac7e9dbfb0",
+      "alpha_bounds": [
+        190,
+        95,
+        334,
+        471
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-04.png",
+      "sha256": "00d57911ed27b4eefb5df1c636218c759d83455d12c9bf38dfbcb46220e8d849",
+      "alpha_bounds": [
+        185,
+        98,
+        333,
+        480
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-05.png",
+      "sha256": "1a03f98bc51140ab05fd1c297710dfa6ba22354b7811a4c5ba028708e06e75ae",
+      "alpha_bounds": [
+        184,
+        94,
+        333,
+        461
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-06.png",
+      "sha256": "1144002d29444208587c1846aa5598a9688dd663a6e7b3767c989ecdf65d1ad0",
+      "alpha_bounds": [
+        185,
+        89,
+        332,
+        442
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-07.png",
+      "sha256": "b0cb8ae7f2023d13a7013cf4cd7479821cc12c45ad6a7e65762c4a969ee29ff5",
+      "alpha_bounds": [
+        186,
+        86,
+        326,
+        452
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-08.png",
+      "sha256": "8851a5a00adac6fa20c78b3e8873a68fec99540710ff71ec6482eb25f2353972",
+      "alpha_bounds": [
+        188,
+        89,
+        322,
+        463
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-09.png",
+      "sha256": "85f3bb6ac70cdfce7df008dbdff7542d6507073d2a6afb6eb6d7c395d043fcd3",
+      "alpha_bounds": [
+        187,
+        95,
+        321,
+        473
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-10.png",
+      "sha256": "293da6c2e51c4de5bea36c0637fcf2bdd7e8c885431c16c3d0adc99eb9c4f955",
+      "alpha_bounds": [
+        185,
+        96,
+        324,
+        480
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-back-11.png",
+      "sha256": "fc0e3976dbd2c30538e10301c34ac6a54b0dd537301227373426564c3169ee30",
+      "alpha_bounds": [
+        184,
+        90,
+        328,
+        461
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-00.png",
+      "sha256": "acb1b976d6e74c7f32cec8f350a05ff31ea66f533108db36cced4617d1ceed83",
+      "alpha_bounds": [
+        198,
+        84,
+        292,
+        455
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-01.png",
+      "sha256": "6c0c0012c79046fc8f96f0f55ef6f72bdec9ee97f18f729354eac50e61c2813d",
+      "alpha_bounds": [
+        147,
+        85,
+        294,
+        449
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-02.png",
+      "sha256": "9963f88fdc6da77ce857a19a34ddb262d6565461ca355afef8929d787804234b",
+      "alpha_bounds": [
+        104,
+        93,
+        319,
+        440
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-03.png",
+      "sha256": "ea80df0223c270f18fcb6bc61741b0ae3c43dbdd79f7aead6d733f983e56f01c",
+      "alpha_bounds": [
+        118,
+        98,
+        351,
+        448
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-04.png",
+      "sha256": "72d70e1bdceff0672abaa42e2d56a6ca3d6077a1de6c8cf7f28b6b5485f88123",
+      "alpha_bounds": [
+        150,
+        99,
+        370,
+        457
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-05.png",
+      "sha256": "bb8c09df83d86421bb8b7f0115f3158e449230fd98e109096caa09aa0c73979c",
+      "alpha_bounds": [
+        175,
+        96,
+        343,
+        456
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-06.png",
+      "sha256": "717a952184b62181a98ba8ed9f2e4b4dc96785c9c8924d48013006aeabbb1b46",
+      "alpha_bounds": [
+        200,
+        89,
+        296,
+        457
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-07.png",
+      "sha256": "af05a918ba782f57760990838f77a686eec5002bab7178f9466ddad7d2b5fbc4",
+      "alpha_bounds": [
+        158,
+        86,
+        296,
+        457
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-08.png",
+      "sha256": "298e06682d672682f6771c5774a251dce4755d206e219581bab6deb9aed7505c",
+      "alpha_bounds": [
+        112,
+        89,
+        324,
+        458
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-09.png",
+      "sha256": "c4e65d374ac4c755a341a18ef0090ded6771123291e55e2f22ecbff6d4c7aaad",
+      "alpha_bounds": [
+        122,
+        94,
+        356,
+        461
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-10.png",
+      "sha256": "96e5d3e16054cf1033a8071219e4f5bd9a371e7ebb3e61e600631ddef9135f91",
+      "alpha_bounds": [
+        152,
+        95,
+        372,
+        454
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-left-11.png",
+      "sha256": "6058bfc9b6808a31a9824f58e08773b30ec0c5fbd45a8012630e815bb3bd82e1",
+      "alpha_bounds": [
+        175,
+        91,
+        343,
+        446
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-00.png",
+      "sha256": "60ae5085c6ac61b06513fc01b00cc944dfa680b8f5415c50bd154e2a2bc357ed",
+      "alpha_bounds": [
+        220,
+        89,
+        314,
+        458
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-01.png",
+      "sha256": "445ca7afaabbf5e470ef837f823ee154c7c01ef17841780bc9c4ae0fb08dd9b8",
+      "alpha_bounds": [
+        218,
+        88,
+        365,
+        458
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-02.png",
+      "sha256": "d00c1f0c1db13e525b562379b5a21c797bfbe8a5107fc13ebeffdb77c17c1c66",
+      "alpha_bounds": [
+        193,
+        94,
+        408,
+        460
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-03.png",
+      "sha256": "1343edce3d7c41afd2037efd2a05f65f7177b86ca97a1ca442d2c9b8d3c03f66",
+      "alpha_bounds": [
+        161,
+        97,
+        394,
+        464
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-04.png",
+      "sha256": "b9b78661f29072543dc3916514dc550a58404c0a364df347628fdcb30b9abce7",
+      "alpha_bounds": [
+        142,
+        98,
+        362,
+        460
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-05.png",
+      "sha256": "9346040422c6eb36f5ea57e43891c8ce9ed32028432f5be60d34db2f0b9811fd",
+      "alpha_bounds": [
+        169,
+        95,
+        337,
+        450
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-06.png",
+      "sha256": "fdc482d8a2c0b53c8c6f9254db52cdf828da2f9a457b1d7b57d366d32ddfae69",
+      "alpha_bounds": [
+        216,
+        91,
+        312,
+        452
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-07.png",
+      "sha256": "b68af65996038cb46f1eca7a1f65795927360d8191cfaf0b783ebcab275fda73",
+      "alpha_bounds": [
+        216,
+        91,
+        354,
+        446
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-08.png",
+      "sha256": "299fbbeb637775c723cd7792df3afec68bf038441666faefe9f04384f9d3065d",
+      "alpha_bounds": [
+        188,
+        95,
+        400,
+        442
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-09.png",
+      "sha256": "8f277cfed20be29cd8e2363470f835eeb7e5f61de96e3b6f72ed7b3880c33534",
+      "alpha_bounds": [
+        156,
+        101,
+        390,
+        451
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-10.png",
+      "sha256": "75e015499c29643dcb53b8fb12b71380f18432ca87c3b5fa741056783bcebc04",
+      "alpha_bounds": [
+        140,
+        102,
+        360,
+        458
+      ]
+    },
+    {
+      "file": "camera-25/A01-walking-right-11.png",
+      "sha256": "8db37ba23e01efca1467cda5fc23b8f4b38dd06f382936b55b910a922e49305f",
+      "alpha_bounds": [
+        169,
+        97,
+        337,
+        457
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-00.png",
+      "sha256": "daa58f3ee8f20e03cdb172775d7066dbabecca3cad5ee5f6ee248f306fde7cad",
+      "alpha_bounds": [
+        181,
+        110,
+        335,
+        430
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-01.png",
+      "sha256": "534b203c78c4a2d4e5da8b61e0196df09b7df9b1af762b3e299149361f407b9d",
+      "alpha_bounds": [
+        178,
+        102,
+        330,
+        443
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-02.png",
+      "sha256": "2c858e6f56e43aeef927888f53085fe863e5ea85ed7acdab94782b0c1b2fd0b7",
+      "alpha_bounds": [
+        180,
+        97,
+        332,
+        468
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-03.png",
+      "sha256": "4137cb099a57b7fa3146f23a4d926502320d87103f5a5cfafa7f41e84f3bf8da",
+      "alpha_bounds": [
+        181,
+        100,
+        333,
+        472
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-04.png",
+      "sha256": "75546850447d43ebb585f34ea3de1cfbf4955c4b06d5db7879f53b238cb564d0",
+      "alpha_bounds": [
+        180,
+        108,
+        332,
+        475
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-05.png",
+      "sha256": "6ac262802839408b6e35f1a61b65eb2a389f86e1b2744bfcbaca79cf0fca9957",
+      "alpha_bounds": [
+        172,
+        116,
+        332,
+        453
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-06.png",
+      "sha256": "2814aa957a272315b6b2237f19de515d3e2e1e0d0fbc39c421a98ee626aa361b",
+      "alpha_bounds": [
+        172,
+        111,
+        333,
+        427
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-07.png",
+      "sha256": "1014475016eefcc4add1898444bc479d2f417bea103e4977049e0f3e1e663a06",
+      "alpha_bounds": [
+        177,
+        102,
+        332,
+        444
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-08.png",
+      "sha256": "4a1778da0c2624a0ddc5fb2b21523bbd4c514304ee9f13b0a71405ec6724eece",
+      "alpha_bounds": [
+        174,
+        96,
+        332,
+        472
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-09.png",
+      "sha256": "394876b66106492fd8b04708ed64462694609037aeed6dce038c0e31f1b299c8",
+      "alpha_bounds": [
+        168,
+        97,
+        334,
+        479
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-10.png",
+      "sha256": "e9e1754e52697d82e532b2799a6f3aca6de3e547a6843c77058b9ae03defff5a",
+      "alpha_bounds": [
+        178,
+        106,
+        334,
+        480
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-front-11.png",
+      "sha256": "10073e956199d95a7b560d0f418b12408f0631331b60fbbe054b2e009a320fd6",
+      "alpha_bounds": [
+        180,
+        112,
+        334,
+        459
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-00.png",
+      "sha256": "10651282120f4472ae4bc4b4b84a7be4b0863a5ca3717da9f422aaec79691baa",
+      "alpha_bounds": [
+        177,
+        89,
+        331,
+        467
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-01.png",
+      "sha256": "6a13bf0e937f0032a7ac4d6f6f44a863003e8f524d9a5f00f3ccd8b560e7399d",
+      "alpha_bounds": [
+        182,
+        85,
+        334,
+        486
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-02.png",
+      "sha256": "78d5251ad6b1812f3a13edd4c706e8a528e57cf672ad8fab30aebdcb13a19acb",
+      "alpha_bounds": [
+        180,
+        81,
+        332,
+        456
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-03.png",
+      "sha256": "c741d2643eca81846b9c6caf12a0a4a697946a4250e019867db78b32ecabed43",
+      "alpha_bounds": [
+        179,
+        84,
+        331,
+        406
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-04.png",
+      "sha256": "ac9e37c6a9a7f637a2101268af0b7552a3bc7415c6160b67d8c42c0026197e5a",
+      "alpha_bounds": [
+        180,
+        90,
+        332,
+        430
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-05.png",
+      "sha256": "18b41cce3fb0fd97b36d8f210e5012d8c5c70ef59424a3e0af3265321c5b4bb9",
+      "alpha_bounds": [
+        180,
+        92,
+        340,
+        452
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-06.png",
+      "sha256": "349a0e3bf1d4f14c2c3d3cc2956151aafa38483985e59eb2ddfee5fe13e8fc7e",
+      "alpha_bounds": [
+        179,
+        91,
+        340,
+        474
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-07.png",
+      "sha256": "89367d77774cbf9938f789118de17c661237d398e20dd7d800363d4689780076",
+      "alpha_bounds": [
+        180,
+        86,
+        335,
+        482
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-08.png",
+      "sha256": "1d4c700d0b4763858d172011ddbbc3a16b87c047f4f8c3652be63efdb4e37c8e",
+      "alpha_bounds": [
+        180,
+        81,
+        338,
+        435
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-09.png",
+      "sha256": "96b425ab3240a36f86e13e593320d0baebe760c8998c12db1169289247cc2f24",
+      "alpha_bounds": [
+        178,
+        82,
+        344,
+        396
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-10.png",
+      "sha256": "fe577b1441ec386c706510d651bfe8e067a7618830f574e115b0630b19c3f982",
+      "alpha_bounds": [
+        178,
+        85,
+        334,
+        423
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-back-11.png",
+      "sha256": "c21ad9a4ee6a4b862a25d0782e19a8a90e7486f2dfc9d8a7af3b1b3653623262",
+      "alpha_bounds": [
+        178,
+        88,
+        332,
+        444
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-00.png",
+      "sha256": "e44e8b37a0bdec05ae40aeb547b54b7947b085daae779e4a2c7ce50800f8e195",
+      "alpha_bounds": [
+        128,
+        98,
+        347,
+        447
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-01.png",
+      "sha256": "761cbd7a26a3d11dd084defd68db124096c11ac41e6c6e399115d4dbd20b6b66",
+      "alpha_bounds": [
+        141,
+        92,
+        390,
+        448
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-02.png",
+      "sha256": "59b6979dd07732ff0ff46f2af1a4399d474ead318324bff622182500d60b82a8",
+      "alpha_bounds": [
+        148,
+        88,
+        422,
+        442
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-03.png",
+      "sha256": "03de6aaf6280143e58df596e5a177f807cece6898f471924587727adbe0d4099",
+      "alpha_bounds": [
+        133,
+        93,
+        418,
+        440
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-04.png",
+      "sha256": "4d3c59a5d5b0a83283efec9d5e7c1f1d9a1d069049cbb51704a24bb3318ad73f",
+      "alpha_bounds": [
+        176,
+        99,
+        378,
+        456
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-05.png",
+      "sha256": "66b0e1cf3974f6dcee2eca1af10a1a42bd024d22439efc5674eebd39a41797e4",
+      "alpha_bounds": [
+        140,
+        102,
+        334,
+        455
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-06.png",
+      "sha256": "243a6307c89844406912f154c1f5b533c85919c5ce91160bd106c5bfd0181388",
+      "alpha_bounds": [
+        132,
+        100,
+        362,
+        457
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-07.png",
+      "sha256": "3ac8300ca7cb9b6b1145c3b6fb23f45968577db209ad58c40ab680785384cdd8",
+      "alpha_bounds": [
+        142,
+        93,
+        410,
+        428
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-08.png",
+      "sha256": "30580004bef2e02f2161c2eefb6d7041f6aee194c3e107f37d602c10b9bc4ecf",
+      "alpha_bounds": [
+        147,
+        87,
+        436,
+        426
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-09.png",
+      "sha256": "0c5b4508f24aea60001d6c9cab3448f2d36307464b60dc1b0ad11ae4cd935c7b",
+      "alpha_bounds": [
+        121,
+        88,
+        425,
+        429
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-10.png",
+      "sha256": "b53aca4cb2a600eee103a9dfe0b918e4f54de049e72449d0cdbcb7e34de09243",
+      "alpha_bounds": [
+        160,
+        93,
+        387,
+        443
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-left-11.png",
+      "sha256": "8635893394fa919d4e75cb10139b262fb6d3b5d3a020376c70ddd638ed119d6e",
+      "alpha_bounds": [
+        149,
+        98,
+        358,
+        446
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-00.png",
+      "sha256": "aba90db7c2729793d341a81050210722ec513cf4526b85df0c9178eb19500572",
+      "alpha_bounds": [
+        165,
+        102,
+        384,
+        455
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-01.png",
+      "sha256": "a8c7b4fd641260c9c8874c564120c418e7e05ab36cfaec170c4a6eb07c37b0f1",
+      "alpha_bounds": [
+        122,
+        95,
+        371,
+        444
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-02.png",
+      "sha256": "da778e88790048e03e75f362043d8ffe648aa00bafcec0982837d873245a3e2e",
+      "alpha_bounds": [
+        90,
+        90,
+        364,
+        424
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-03.png",
+      "sha256": "c8d9ce2cf542939f39dc9dead8788ddf92ac8a541a5dfea05f00978c9dc0f297",
+      "alpha_bounds": [
+        94,
+        93,
+        379,
+        430
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-04.png",
+      "sha256": "cfe109c1151104c18883e85def1365605fba04262f6a0d4da05ae4a9911884a1",
+      "alpha_bounds": [
+        134,
+        100,
+        336,
+        443
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-05.png",
+      "sha256": "934a7c4466a50830402284d4fee5aef7cee75a91b090f5bf3deca09aa34fc55e",
+      "alpha_bounds": [
+        178,
+        107,
+        372,
+        445
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-06.png",
+      "sha256": "674d52d30694ac3169764890ff0e144c8ae567cf4586d3cddc2da0614bd67d50",
+      "alpha_bounds": [
+        150,
+        103,
+        380,
+        447
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-07.png",
+      "sha256": "fac10d81294b8ee7c02cdf012cee6a21c8bc32e8840f14910f2e0eb1ff6df75b",
+      "alpha_bounds": [
+        102,
+        96,
+        370,
+        444
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-08.png",
+      "sha256": "731388c66ad368f0c75eab6e5b8d6ab484a68acc4c0a79d988e9cc4821447333",
+      "alpha_bounds": [
+        76,
+        91,
+        365,
+        442
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-09.png",
+      "sha256": "2ed2044b5fc7680193b36f3caf58bb94668df62c9e76a2d1f0f5cac8f6aeae4f",
+      "alpha_bounds": [
+        87,
+        93,
+        390,
+        441
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-10.png",
+      "sha256": "d9bca999e9b1b9bfbbf523e9deec5a240148f329ac4fb58b60609beeefff3d88",
+      "alpha_bounds": [
+        125,
+        99,
+        352,
+        455
+      ]
+    },
+    {
+      "file": "camera-25/A01-running-right-11.png",
+      "sha256": "26c698d72eede7c72d97c68f5b9f5f12561bdeabfd23b908e6006702b9a29c48",
+      "alpha_bounds": [
+        154,
+        103,
+        363,
+        456
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-00.png",
+      "sha256": "1b8b51ffd0dabb58fcc1b43c28799cc3d0fda99ccc68da03f32370d29ad8d9c8",
+      "alpha_bounds": [
+        177,
+        91,
+        337,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-01.png",
+      "sha256": "3b282c776a9cc1286acceb6adf17b6831c365de8f7634d444a0f053a0326635f",
+      "alpha_bounds": [
+        176,
+        89,
+        335,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-02.png",
+      "sha256": "baa1d88fd847367dc1ee2d153a1ea605757705ebad0a05a9b92aa5688b6fa121",
+      "alpha_bounds": [
+        175,
+        89,
+        333,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-03.png",
+      "sha256": "cdb60c033bbdeb4be9b667e31b7cef2ba77b6b1f04d34f89bc28c6bfd3c15af0",
+      "alpha_bounds": [
+        176,
+        90,
+        335,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-04.png",
+      "sha256": "dbf63ced272281597cd459f942e800d0337402471ad51abe8a4e64b6afe42f08",
+      "alpha_bounds": [
+        176,
+        91,
+        337,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-05.png",
+      "sha256": "2bc0c8be8e98e7080f21a319f58375504380ff7362d504085d2911bde54a70b5",
+      "alpha_bounds": [
+        178,
+        91,
+        340,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-06.png",
+      "sha256": "73719c4c76c3c0165a7ebca2515c8d45dcc53a5a3aa7983e6598a59cf74db133",
+      "alpha_bounds": [
+        179,
+        91,
+        342,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-07.png",
+      "sha256": "781d43e2f2784dfa7abeea27b0336dd4cecf13f33db52be6c26a74ee3c6f3bf4",
+      "alpha_bounds": [
+        178,
+        91,
+        340,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-00.png",
+      "sha256": "43f37b4c122abdbe88611a321d19da5d8c863c86a7fdf83673682facaf7d914f",
+      "alpha_bounds": [
+        175,
+        100,
+        335,
+        453
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-01.png",
+      "sha256": "2db0c04e4f07a2619a217af248a750fedc145b4c55d2b3135ef93e2d31df12d8",
+      "alpha_bounds": [
+        177,
+        100,
+        336,
+        453
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-02.png",
+      "sha256": "10925fbf39e544cf4e512620bb8c2a654868ace9378cc0c994ceb2795f0f0d09",
+      "alpha_bounds": [
+        179,
+        100,
+        337,
+        453
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-03.png",
+      "sha256": "a6762b7e932835e0485930d0a26418d62f11090e82e535057d22cda987839bce",
+      "alpha_bounds": [
+        177,
+        100,
+        336,
+        454
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-04.png",
+      "sha256": "e5557647a1106bd2640880d409817f0572b8649ba667b30008a7a66106c7a861",
+      "alpha_bounds": [
+        175,
+        99,
+        336,
+        453
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-05.png",
+      "sha256": "6e6b9754881400b144c2f8e40927fb7f01fabe92094321bed818b51c605fa580",
+      "alpha_bounds": [
+        172,
+        98,
+        334,
+        454
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-06.png",
+      "sha256": "e480787041cb9e82574e502fc8fded37f4d0f7f8402d221517e6fd8214822a60",
+      "alpha_bounds": [
+        170,
+        98,
+        333,
+        454
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-07.png",
+      "sha256": "cfc751b06eb14fb276a356993c6067d819689edf21ec8fbf53e94532de53a776",
+      "alpha_bounds": [
+        172,
+        99,
+        334,
+        453
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-00.png",
+      "sha256": "d01e18cf766255b0f0b632195b27a8aeee6629680a15c165cb0c7ce8e7706737",
+      "alpha_bounds": [
+        208,
+        96,
+        293,
+        467
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-01.png",
+      "sha256": "a6ba21d92f09f8ae2415bcc27fdf1f418710dff179013d37aa6744c44e132b57",
+      "alpha_bounds": [
+        209,
+        94,
+        295,
+        469
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-02.png",
+      "sha256": "7f7662d9af6508a2c4702ed6a1bbe64e82b8e441f748788b9ec10df01706e1bb",
+      "alpha_bounds": [
+        209,
+        93,
+        296,
+        471
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-03.png",
+      "sha256": "32e4de6de70724e5e22340e318f78ab5e39468c74daaf2009cd2f23e50ad660f",
+      "alpha_bounds": [
+        209,
+        92,
+        296,
+        472
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-04.png",
+      "sha256": "de1a8de972b8c1c1daaa7edb7f7535f94319d0731f0854d26c65517874410e9c",
+      "alpha_bounds": [
+        209,
+        91,
+        293,
+        472
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-05.png",
+      "sha256": "6d81072f784d7c3bcff62f68eafeb04a0eaf7f45f028387e8e08a5fbdc358ff0",
+      "alpha_bounds": [
+        209,
+        91,
+        293,
+        470
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-06.png",
+      "sha256": "b097162de292a2908f4661bdd6b4f063ec45c9d6533bb165988e9f1281e00457",
+      "alpha_bounds": [
+        209,
+        92,
+        293,
+        468
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-07.png",
+      "sha256": "9ffdf3326b69d97531cf4eb7fb2dce3958dd438768df1af37bff320b161caa1e",
+      "alpha_bounds": [
+        208,
+        94,
+        292,
+        467
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-00.png",
+      "sha256": "81e6a364e9126536a4a6cd07f2df42a2551cf4672c077f67902e701dd6e1fa80",
+      "alpha_bounds": [
+        219,
+        94,
+        304,
+        471
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-01.png",
+      "sha256": "6e5a0b9428010b9e99e22297f5c1e994bdd713f95b5c563078a679d4c002d1cb",
+      "alpha_bounds": [
+        217,
+        94,
+        303,
+        469
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-02.png",
+      "sha256": "953343442d5531216382a7590ad9b69525fb6ec1906a676e3213d91151d42929",
+      "alpha_bounds": [
+        216,
+        96,
+        303,
+        467
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-03.png",
+      "sha256": "2f376065845711d0525c4d4e7ab1ee41a8d7c2d9009de6158520324eed174d95",
+      "alpha_bounds": [
+        216,
+        98,
+        303,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-04.png",
+      "sha256": "8fb5084335c6ed3b811a71db100b275e08acbcd68051f8ff9029bf712a0b0581",
+      "alpha_bounds": [
+        219,
+        99,
+        303,
+        466
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-05.png",
+      "sha256": "d4e286ea5b27848c1d2164dfdec1757067e1fcf303eb3d779596d3d3035121fa",
+      "alpha_bounds": [
+        219,
+        98,
+        303,
+        468
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-06.png",
+      "sha256": "776f5d4473b70a59ecb008723de84803be4c170ffec0f1599b48364b32180d07",
+      "alpha_bounds": [
+        219,
+        97,
+        303,
+        470
+      ]
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-07.png",
+      "sha256": "066e5f6d5139614bae29ac2cb61c5f80367760e9be0646638cc1be0d70b908dd",
+      "alpha_bounds": [
+        220,
+        95,
+        304,
+        471
+      ]
+    }
+  ],
+  "mode": "CONTACT_CALIBRATION_PILOT",
+  "clip_calibration": {
+    "Walking": {
+      "offsetMilli": 13,
+      "denseBeforeMinMilli": 13,
+      "denseBeforeMaxMilli": 28,
+      "denseAfterMinMilli": 0,
+      "denseAfterMaxMilli": 16,
+      "sampledAfterMilli": [
+        13,
+        15,
+        11,
+        3,
+        7,
+        10,
+        10,
+        10,
+        10,
+        3,
+        12,
+        12
+      ],
+      "relativeMotionPreserved": true
+    },
+    "Running": {
+      "offsetMilli": 7,
+      "denseBeforeMinMilli": 7,
+      "denseBeforeMaxMilli": 70,
+      "denseAfterMinMilli": 0,
+      "denseAfterMaxMilli": 62,
+      "sampledAfterMilli": [
+        8,
+        28,
+        59,
+        49,
+        12,
+        11,
+        0,
+        58,
+        52,
+        46,
+        12,
+        8
+      ],
+      "relativeMotionPreserved": true
+    }
+  },
+  "dense_samples_per_gait": 121
+}

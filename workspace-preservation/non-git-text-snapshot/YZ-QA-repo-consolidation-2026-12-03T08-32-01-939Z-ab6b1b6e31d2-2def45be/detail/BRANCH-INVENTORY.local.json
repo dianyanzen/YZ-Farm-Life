@@ -1,0 +1,806 @@
+{
+  "main": "771dcd63e675d6ee22c14c251aec891d5e56d001",
+  "candidate": "ab6b1b6e31d27401f1514d26ea6e958ffae55d0f",
+  "rows": [
+    {
+      "name": "audit/karpathy-full-code-review-20261101",
+      "sha": "f231a72c6df784cb1be515b83445f5b549e57429",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "backup/main-before-consolidation-20261128",
+      "sha": "ec5a7abd1c450a3f5b20fcc8ee455d9295f59f5c",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "chore/ai-game-studio-20261127",
+      "sha": "ece221cb01d09ab8c0741718c35114f18bb44308",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "chore/docker-npc-exporter-20261121",
+      "sha": "2a66f1661aae4c758968928726ebc34c4a3b22e3",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "chore/karpathy-engineering-reference",
+      "sha": "d98d569e4000998a24b615c857b73f331cd8f10c",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "chore/repository-cleanup-20261127",
+      "sha": "81074fa871be2914590f176d488ffdfcec15de92",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "codex/a01-deterministic-pipeline-20261128",
+      "sha": "51b1112a148b5f182f14c186c57b808e8151a653",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "codex/issue10-remediation-20261202",
+      "sha": "ab6b1b6e31d27401f1514d26ea6e958ffae55d0f",
+      "classification": "DEPENDENCY_RETAINED",
+      "mainAncestor": false,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "codex/issue5-engineering-20261129",
+      "sha": "05c319daf74da6ce8f3adeefb93cff5dd2b09660",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "develop/yz-farm-life",
+      "sha": "7e386f38ed9ef35be29258bedaf573d1896e5dc2",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "docs/chatgpt-codex-sync-20261121",
+      "sha": "fdf492718a36fa1013aa6716619aac5a47356275",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "docs/open-source-license-readiness-20261201",
+      "sha": "6774cd066ef8ed739c9ba6c0cb2778cc57289b09",
+      "classification": "PENDING_MAIN_MERGE",
+      "mainAncestor": false,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "docs/open-source-readiness-20261201",
+      "sha": "7611182d0aa07dd3ed6087891365245945645e6d",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "docs/world-atlas-hydrography",
+      "sha": "46fde5b3f0c659b5472356de6d9a29ebe6b96613",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "experiment/a01-hd-rendering-lab",
+      "sha": "5d4c247e8cdf8ea4dfa1588ef6bf33ceee8256bf",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "experiment/yz-character-studio-20261201",
+      "sha": "3d500329e7262ba5ddd65a252648450508022733",
+      "classification": "PENDING_MAIN_MERGE",
+      "mainAncestor": false,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/a01-asset-review-studio-20261129",
+      "sha": "56094ff4831b4dea6822cceb0b41b15d865a7a6a",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/a01-glb-animation-renderer-20261202",
+      "sha": "e60eb8802f30c7f1b8c756bd5c19332f0eb10369",
+      "classification": "PENDING_MAIN_MERGE",
+      "mainAncestor": false,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/area-awal-irigasi-akses-20261125",
+      "sha": "72472cc5d9aabaa6719339e4d71d3bb0d67b7b1e",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/area-awal-sundanese-20261125",
+      "sha": "3d7450ca8f3cb8fe0fe6ddcea78a3bf66fe0a5de",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/bon-visual-spotlight-20261025",
+      "sha": "ce9aabae462c19472e6a94935cdd2fd83984952e",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/char-bible-248-audit-20261122",
+      "sha": "3e2a539d110ce4b5dbcb1f91673740338dfbed64",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/character-attached-fishing-and-cutscene-fallback-20261123",
+      "sha": "ab374754765fcafe8b306946129a732269cc8c5c",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/farm-operations-v2",
+      "sha": "d08ee21e06e68eab199f464f995d377ec7875935",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/fishing-wait-bite-animation-20261123",
+      "sha": "6250fd26f68ab626e270b4df8f7fc3139ecb9870",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/game-humanized-warga-editorial-rules-20261122",
+      "sha": "2332fd12143a037cb811bae2c1bf2bc8de86159c",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/game/asset-category-folders-20261121",
+      "sha": "03a21ba35d0ed944ebdf5984d634df61011d08c8",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/game/asset-library-database-experience-20261121",
+      "sha": "e479dbc77664109e7fc1163cba331fd76976d306",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/game/character-bible-12-dimensions-20261121",
+      "sha": "1a2da4c420343a971187ad9807fe803171a385a4",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/game/clock-sleep-market-chatgpt-20261121",
+      "sha": "e12b0daf55f243b11690782e41a6374b6665b81d",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/game/humanizer-agent-skill-20261121",
+      "sha": "ca8de38bfaf7ef7fdbcc873487cd4d588340683b",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/game/yz-phone-warga-kronik-humanizer-20261121",
+      "sha": "bf9148ddb10ab35db38b54658702c5d8cd63aee9",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/merchant-assets-sluice-cutscene-20261122",
+      "sha": "b24c6320f7221ce0c5b67cd0b201b2e4ae75a517",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/model-efficiency-ycaies-v1-1",
+      "sha": "840ab807c6b9bbb077234ff965f747f5b43d5d09",
+      "classification": "PENDING_MAIN_MERGE",
+      "mainAncestor": false,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/npc-248-private-bible-enrichment-20261122",
+      "sha": "22f74bb2fbc23376e0395a42e6a005029223b2b6",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/pasirluyu-garden-asset-refresh-20261124",
+      "sha": "d85a56401fe37cc4c654c87d2362ff686345c719",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/pasirluyu-indoor-ux-layout-20261123",
+      "sha": "9c886b555f222f5c6b97ba8ae893b0c48387f21c",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/pasirluyu-world-v1-scale-20261123",
+      "sha": "f1ab930ef64535bfbfb67f8900a0e5cc871a1223",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/public-world-map-20261129",
+      "sha": "4ef18ca24e0870e3848b1ae6bd5e330de3c67353",
+      "classification": "PENDING_MAIN_MERGE",
+      "mainAncestor": false,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/quest-assets-actions-pasirluyu-20261123",
+      "sha": "c1e0889c7b8687caf6706cdda4d4963490afdcb4",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/quest-props-inside-homes-20261123",
+      "sha": "2fd8760bfff8f4b9e0e1d0b36cb9e74473243213",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/selective-farm-motion",
+      "sha": "b1b7b9b94b8d34939e8d1f1a893aa9e566a1be50",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/sluice-user-video-cinematic-standard-20261122",
+      "sha": "4fe4ac9feb8b0d812b8c355bd9d4e14f8c9770b5",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/staging-home-garden-rupiah-20261124",
+      "sha": "d3bf6b389dad345d615444b4149fce9b9604e46a",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/staging-unify-portrait-fishing-quests-20261123",
+      "sha": "98037e80fe19a5dcda9fde6c99134ee99df6c2dd",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/upload-premium-raster-assets-20261025",
+      "sha": "bb26eef39d2408271b313fbdad2d7026475910a1",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/widi-fishing-specialist-20261122",
+      "sha": "22ad153304a62aa8790043e3f1357ace0e694034",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/widi-portrait-remotion-memories-20261122",
+      "sha": "6014462c6ce8bf86c8877f4d27e62e492570fe5d",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/yanzen-home-native-assets-20261124",
+      "sha": "7005a96f6656e622d2e912f673ed3e5b4d165780",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/yanzen-home-shed-kdm-redesign-20261124",
+      "sha": "b3728a4f7629101f15cea95bbfd2ab24ef2f51bb",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/yanzen-home-walkability-20261123",
+      "sha": "d38ee4c89f9dd64b1585d287a3812b4d51034909",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/yanzen-modular-housing-20261123",
+      "sha": "eb9bba2d34896588900a265f16a094fd3ffc6371",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/yanzen-shed-native-assets-20261124",
+      "sha": "bbea56fb7b35ba0e3a9df83e0052d614287c153c",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/yanzen-spatial-irrigation-20261125",
+      "sha": "982fb5d7fdab61a488128731c340504536bb7b0a",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-atlas-variasi",
+      "sha": "f17979f938a0a603446e08e6d083610aef7c9e19",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-atomic-character-frames-20261124",
+      "sha": "e826f4e3d2f4f708146ed9de9e49d391ce46d90d",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-bandung-master-world-registry-20261119",
+      "sha": "72bdd4f99692ead42044bd0d6fc6578ce3c6647c",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-context-actions-toolbelt-20261118",
+      "sha": "589fbdb4bf7e2c1829b665b3c99649252472d3a7",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-dialogue-friendship-home-20261118",
+      "sha": "d32e7febcbbb0d7d42b34a656311d5933dbf2529",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-farm-life-asset-library",
+      "sha": "ded2634a66c6c9f6526f6256625816569f1557ea",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-farm-life-stage1",
+      "sha": "9dfdc17e227fe1c86d356f086331391d8a57a159",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-life-open-source-toolkit-20261119",
+      "sha": "17231d63292f0f667579a4f4105f701ebee8789a",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-life-phaser-migration-20261119",
+      "sha": "9c7fa4edb0809e953cb85d449d7130ee96f95c4d",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-pasirluyu-art-home-20261118",
+      "sha": "c1807f90358a117b83a0fb0ec96efaff7f775c29",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-pasirluyu-chapter1",
+      "sha": "7fc88ccd740261367fc6d7f5abaa2586980f1eab",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-pasirluyu-living-world-20261119",
+      "sha": "64d52de7d84dc173bdbdca591898f9d5e209a80a",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-pasirluyu-master-atlas-20261119",
+      "sha": "fa9d9aba855cd9214faac055afed72f30c599375",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "feat/yz-warehouse-smart-actions-20261118",
+      "sha": "1ed1eebff3ab73bf19617798491eaac7d8a0f0c6",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "fix/additive-operations-preserve-existing",
+      "sha": "8b6c43d7e29f6311f41ae6b2fd01a6f65c2f7ef2",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "fix/ayu-merchant-notifications-copy-audit-20261123",
+      "sha": "8a2ded3eb5f538ad344e211a50824c54686cf1ec",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "fix/ayu-seed-trade-copy-and-postmerge-audit-20261123",
+      "sha": "c138435523ddf07f844704fe6ed22f15aca6f8bc",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "fix/dialogue-market-portrait-mobile-20261122",
+      "sha": "ee82d36581f9a330b943357f107b71a696599126",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "fix/game-npc-docker-vercel-roster-20261121",
+      "sha": "b739008bde2e3b399e4f6ebf05fc915120243983",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "fix/issue10-a01-coverage-20261130",
+      "sha": "cb29d8037b6196c292060d03fd0cf61df4faeffc",
+      "classification": "PENDING_MAIN_MERGE",
+      "mainAncestor": false,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "fix/npc-canonical-private-roster-20261122",
+      "sha": "f5e241f6ab72d8c902dcbdc5ebd2a63cd41ea484",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "fix/phase7-main-qa-windows-20261128",
+      "sha": "3058e1b2b6dd81de59a21518de8ed22ccd0e0827",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "fix/phase8b-save-integrity-20261128",
+      "sha": "6650e9bfbed9cb02ac09e9c0f043fd360a104eb9",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "fix/postmerge-metadata-cloudsave-asset-audit-20261123",
+      "sha": "294232b408260eccfb9f6b44c1f718e1eefa9238",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "fix/security-deployment-20261101",
+      "sha": "4196ed798d9346e869183a48193f935ca138d284",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "fix/vercel-hobby-game-playtest-20261122",
+      "sha": "d766fefb965dbc398a8c62ca5e4450794d3db9e7",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "fix/viewport-contained-sluice-cutscene-20261122",
+      "sha": "ddc2d831c1a0399736de1c9bc9eef5d9c6299a08",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "fix/widi-portrait-quest-memory-hd-cinematic-20261122",
+      "sha": "9a409a6db23018d1c8e908f8fa72609a482e93fc",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "fix/yanzen-room-asset-fallback-20261125",
+      "sha": "cf2b63433dcd08b66a777e128f52b663e6457ecd",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "fix/yz-brand-mobile-20261026",
+      "sha": "82ae9dde29c0d92a3d452e09964b368eae6c4b69",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "fix/yz-pasirluyu-farm-loop-no-stamina-20261118",
+      "sha": "249dd1c6d61921b53b1936fd617bcc258c0e5068",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "fix/yz-pasirluyu-road-seams-20261119",
+      "sha": "a28b517f64f560f2940dc5f60da3d37275868b35",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "integrate/yz-farm-life-vercel-20261121",
+      "sha": "b8483c6b542f762286d8381d45b53b66546f7439",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "integrate/yz-game-vercel-20261121",
+      "sha": "7ee6468404209e49c76a8da4ee0b07ffa89efc3a",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "main",
+      "sha": "771dcd63e675d6ee22c14c251aec891d5e56d001",
+      "classification": "PERMANENT",
+      "mainAncestor": true,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "migration/game-only-20261126",
+      "sha": "3092ce0a684f0a16ec91748520054a5adb17066f",
+      "classification": "DEPENDENCY_RETAINED",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": true
+    },
+    {
+      "name": "qa-evidence",
+      "sha": "6e7b052ed0d95d7f1f94132813cf9467e491169b",
+      "classification": "PERMANENT",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "qa/merchant-visual-20261126",
+      "sha": "4c2fd9f612f4bfe34d260cfee6e48575f92a4802",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "refactor/unified-farm-ui-20261025",
+      "sha": "f3909cdf5dd3ddbad8013949190dbc2247e07dc3",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    },
+    {
+      "name": "release/full-game-20261127",
+      "sha": "ec5a7abd1c450a3f5b20fcc8ee455d9295f59f5c",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "release/issue5-end-to-end-20261129",
+      "sha": "7e29d2bff37a3578d10411071b466078d51e7c7a",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "release/public-world-map-20261129",
+      "sha": "04a2fa13cc25976dbf41d1d5ce7f6ffb1baa00d4",
+      "classification": "PENDING_MAIN_MERGE",
+      "mainAncestor": false,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "release/yz-e-farmer-web",
+      "sha": "7ee6468404209e49c76a8da4ee0b07ffa89efc3a",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "release/yz-life-production-20261117",
+      "sha": "4c7b2bdd0932c6099abb1211c95413ce2f591f90",
+      "classification": "REDUNDANT_MAIN",
+      "mainAncestor": true,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "security/open-source-hardening-20261201",
+      "sha": "dd4b3b6578ec6274963a3bdf47b472731bcf6beb",
+      "classification": "PENDING_MAIN_MERGE",
+      "mainAncestor": false,
+      "candidateAncestor": true,
+      "referenced": false
+    },
+    {
+      "name": "test/finance-reconciliation-guardrails",
+      "sha": "d299282c4f83717730a65606ec719a5396c2b1c9",
+      "classification": "UNIQUE_REVIEW_REQUIRED",
+      "mainAncestor": false,
+      "candidateAncestor": false,
+      "referenced": false
+    }
+  ]
+}

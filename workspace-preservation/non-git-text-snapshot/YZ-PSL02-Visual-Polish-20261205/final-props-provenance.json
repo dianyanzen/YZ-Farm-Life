@@ -1,0 +1,120 @@
+{
+  "status": "LOCAL_REVIEW_ONLY",
+  "phase": "props",
+  "before_entry_sha256": "21fe4c978c71a47952d612c89fe0556f7ae0175dd3494f4a2d53e13b24d1ba7e",
+  "after_entry_sha256": "a36664f12952ea48be3457508867e9af2a494b20cdef8dfba8e1a87728ea4e2a",
+  "assets": [
+    {
+      "master": "ARC-009-faucet.png",
+      "source_sha256": "fef561701b930331920457611f02dce9b36758e8ca8cc67d1a4395186ec17367",
+      "source_dimensions": [
+        1312,
+        1199
+      ],
+      "runtime": "faucet.png",
+      "runtime_sha256": "e717f4544ffa6349c167f2a5248a65fbe8ccb7cf956b64638b54d8daa8fa98ab",
+      "runtime_dimensions": [
+        256,
+        256
+      ],
+      "baseline_sha256": null,
+      "owner": "faucet",
+      "provenance": "Native Codex ImageGen",
+      "source_alpha_bounds_32": [
+        128,
+        140,
+        1155,
+        1118
+      ],
+      "runtime_alpha_bounds": [
+        16,
+        27,
+        240,
+        240
+      ],
+      "anchor": [
+        0.5,
+        0.9375
+      ],
+      "draw_size_half_units": 22.28571,
+      "water_stream": [
+        [
+          0.46634615384615385,
+          0.3190064225460123
+        ],
+        [
+          0.46634615384615385,
+          0.6159173696319018
+        ]
+      ]
+    },
+    {
+      "master": "VEG-002-tree1.png",
+      "source_sha256": "efb8c17b2e5098d45f0240c938e4236a3cd740dc4a347f7581c94327fb6d58e2",
+      "source_dimensions": [
+        1220,
+        1289
+      ],
+      "runtime": "tree1.png",
+      "runtime_sha256": "cdfbc03151924f0beadb011af9fbf6d23befcba095446b3e766c09b24df16cea",
+      "runtime_dimensions": [
+        256,
+        256
+      ],
+      "baseline_sha256": null,
+      "owner": "tree1",
+      "provenance": "Native Codex ImageGen",
+      "source_alpha_bounds_32": [
+        46,
+        75,
+        1183,
+        1228
+      ],
+      "runtime_alpha_bounds": [
+        17,
+        16,
+        238,
+        240
+      ],
+      "anchor": [
+        0.448987,
+        0.9375
+      ],
+      "draw_size_half_units": 66.28571
+    },
+    {
+      "master": "PRP-006-tank.png",
+      "source_sha256": "7cc926b2624bf345bd8342df5977a95965aabfc93db9c0863352a8566410e147",
+      "source_dimensions": [
+        1312,
+        1199
+      ],
+      "runtime": "tank.png",
+      "runtime_sha256": "c55de138ce3e3fa23500ff93a09e2df313b8a282b8d5be034f123e905d8b102a",
+      "runtime_dimensions": [
+        256,
+        256
+      ],
+      "baseline_sha256": null,
+      "owner": "tank",
+      "provenance": "Native Codex ImageGen",
+      "source_alpha_bounds_32": [
+        299,
+        103,
+        1002,
+        1128
+      ],
+      "runtime_alpha_bounds": [
+        51,
+        16,
+        205,
+        240
+      ],
+      "anchor": [
+        0.5,
+        0.9375
+      ],
+      "draw_size_half_units": 18.85714
+    }
+  ]
+}

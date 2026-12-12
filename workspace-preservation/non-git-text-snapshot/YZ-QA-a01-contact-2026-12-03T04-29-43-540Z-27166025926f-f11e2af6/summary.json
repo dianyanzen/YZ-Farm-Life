@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "profile": "a01-contact",
+  "testedSha": "27166025926f80affb6a4b5db8e44727e975e914",
+  "startedAt": "2026-12-03T04:29:43.540Z",
+  "finishedAt": "2026-12-03T04:29:45.888Z",
+  "runPath": "qa-evidence/a01-contact/2026-12-03/2026-12-03T04-29-43-540Z-27166025926f-f11e2af6",
+  "status": "PASS",
+  "exitCode": 0,
+  "runnerFailure": null,
+  "cleanBefore": true,
+  "cleanAfter": true,
+  "sameRevision": true,
+  "visualApproval": "NOT_GRANTED",
+  "releaseApproval": "NOT_GRANTED",
+  "details": {
+    "status": "PASS",
+    "clean": true,
+    "sourceSha256": "f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53",
+    "sampleCount": 32,
+    "leftFootVertices": 1939,
+    "rightFootVertices": 1785,
+    "rows": [
+      {
+        "clip": "Idle_9",
+        "phase": 0,
+        "meshClearanceMilli": 0,
+        "leftClearanceMilli": 0,
+        "rightClearanceMilli": 4,
+        "hipLiftMilli": 0,
+        "classification": "NEAR_IDLE_PLANE"
+      },
+      {
+        "clip": "Idle_9",
+        "phase": 1,
+        "meshClearanceMilli": 0,
+        "leftClearanceMilli": 0,
+        "rightClearanceMilli": 4,
+        "hipLiftMilli": 2,
+        "classification": "NEAR_IDLE_PLANE"
+      },
+      {
+        "clip": "Idle_9",
+        "phase": 2,
+        "meshClearanceMilli": 0,
+        "leftClearanceMilli": 0,
+        "rightClearanceMilli": 4,
+        "hipLiftMilli": 2,
+        "classification": "NEAR_IDLE_PLANE"
+      },
+      {
+        "clip": "Idle_9",
+        "phase": 3,
+        "meshClearanceMilli": 0,
+        "leftClearanceMilli": 0,
+        "rightClearanceMilli": 4,
+        "hipLiftMilli": 2,
+        "classification": "NEAR_IDLE_PLANE"
+      },
+      {
+        "clip": "Idle_9",
+        "phase": 4,
+        "meshClearanceMilli": 0,
+        "leftClearanceMilli": 0,
+        "rightClearanceMilli": 4,
+        "hipLiftMilli": 1,
+        "classification": "NEAR_IDLE_PLANE"
+      },
+      {
+        "clip": "Idle_9",
+        "phase": 5,
+        "meshClearanceMilli": 0,
+        "leftClearanceMilli": 0,
+        "rightClearanceMilli": 4,
+        "hipLiftMilli": 2,
+        "classification": "NEAR_IDLE_PLANE"
+      },
+      {
+        "clip": "Idle_9",
+        "phase": 6,
+        "meshClearanceMilli": 0,
+        "leftClearanceMilli": 0,
+        "rightClearanceMilli": 4,
+        "hipLiftMilli": 2,
+        "classification": "NEAR_IDLE_PLANE"
+      },
+      {
+        "clip": "Idle_9",
+        "phase": 7,
+        "meshClearanceMilli": 0,
+        "leftClearanceMilli": 0,
+        "rightClearanceMilli": 3,
+        "hipLiftMilli": 0,
+        "classification": "NEAR_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 0,
+        "meshClearanceMilli": 26,
+        "leftClearanceMilli": 28,
+        "rightClearanceMilli": 26,
+        "hipLiftMilli": 34,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 1,
+        "meshClearanceMilli": 28,
+        "leftClearanceMilli": 49,
+        "rightClearanceMilli": 28,
+        "hipLiftMilli": 35,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 2,
+        "meshClearanceMilli": 24,
+        "leftClearanceMilli": 82,
+        "rightClearanceMilli": 24,
+        "hipLiftMilli": 15,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 3,
+        "meshClearanceMilli": 16,
+        "leftClearanceMilli": 49,
+        "rightClearanceMilli": 16,
+        "hipLiftMilli": 3,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 4,
+        "meshClearanceMilli": 19,
+        "leftClearanceMilli": 22,
+        "rightClearanceMilli": 19,
+        "hipLiftMilli": 0,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 5,
+        "meshClearanceMilli": 22,
+        "leftClearanceMilli": 22,
+        "rightClearanceMilli": 52,
+        "hipLiftMilli": 8,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 6,
+        "meshClearanceMilli": 23,
+        "leftClearanceMilli": 23,
+        "rightClearanceMilli": 42,
+        "hipLiftMilli": 24,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 7,
+        "meshClearanceMilli": 23,
+        "leftClearanceMilli": 23,
+        "rightClearanceMilli": 66,
+        "hipLiftMilli": 29,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 8,
+        "meshClearanceMilli": 23,
+        "leftClearanceMilli": 23,
+        "rightClearanceMilli": 67,
+        "hipLiftMilli": 18,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 9,
+        "meshClearanceMilli": 16,
+        "leftClearanceMilli": 16,
+        "rightClearanceMilli": 46,
+        "hipLiftMilli": 3,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 10,
+        "meshClearanceMilli": 24,
+        "leftClearanceMilli": 26,
+        "rightClearanceMilli": 24,
+        "hipLiftMilli": 0,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Walking",
+        "phase": 11,
+        "meshClearanceMilli": 25,
+        "leftClearanceMilli": 48,
+        "rightClearanceMilli": 25,
+        "hipLiftMilli": 14,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 0,
+        "meshClearanceMilli": 16,
+        "leftClearanceMilli": 197,
+        "rightClearanceMilli": 16,
+        "hipLiftMilli": -3,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 1,
+        "meshClearanceMilli": 36,
+        "leftClearanceMilli": 53,
+        "rightClearanceMilli": 36,
+        "hipLiftMilli": 13,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 2,
+        "meshClearanceMilli": 66,
+        "leftClearanceMilli": 66,
+        "rightClearanceMilli": 179,
+        "hipLiftMilli": 24,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 3,
+        "meshClearanceMilli": 57,
+        "leftClearanceMilli": 57,
+        "rightClearanceMilli": 328,
+        "hipLiftMilli": 15,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 4,
+        "meshClearanceMilli": 20,
+        "leftClearanceMilli": 20,
+        "rightClearanceMilli": 376,
+        "hipLiftMilli": -1,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 5,
+        "meshClearanceMilli": 18,
+        "leftClearanceMilli": 18,
+        "rightClearanceMilli": 292,
+        "hipLiftMilli": -12,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 6,
+        "meshClearanceMilli": 7,
+        "leftClearanceMilli": 7,
+        "rightClearanceMilli": 147,
+        "hipLiftMilli": -8,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 7,
+        "meshClearanceMilli": 65,
+        "leftClearanceMilli": 85,
+        "rightClearanceMilli": 65,
+        "hipLiftMilli": 10,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 8,
+        "meshClearanceMilli": 59,
+        "leftClearanceMilli": 257,
+        "rightClearanceMilli": 59,
+        "hipLiftMilli": 25,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 9,
+        "meshClearanceMilli": 53,
+        "leftClearanceMilli": 393,
+        "rightClearanceMilli": 53,
+        "hipLiftMilli": 23,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 10,
+        "meshClearanceMilli": 19,
+        "leftClearanceMilli": 427,
+        "rightClearanceMilli": 19,
+        "hipLiftMilli": 9,
+        "classification": "ABOVE_IDLE_PLANE"
+      },
+      {
+        "clip": "Running",
+        "phase": 11,
+        "meshClearanceMilli": 16,
+        "leftClearanceMilli": 360,
+        "rightClearanceMilli": 16,
+        "hipLiftMilli": -1,
+        "classification": "ABOVE_IDLE_PLANE"
+      }
+    ],
+    "interpretation": "IDLE_PLANE_DIAGNOSTIC_ONLY",
+    "visualApproval": "NOT_GRANTED"
+  },
+  "screenshots": [],
+  "rawLogs": "LOCAL_ONLY"
+}

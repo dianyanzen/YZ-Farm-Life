@@ -1,0 +1,1714 @@
+# YZ FARM LIFE
+# MASTER EXECUTION ORDER V4.0
+
+## INTEGRATED BLENDER ASSET FACTORY, PIXEL ART, NATURAL ANIMATION, PROFESSIONAL WORLD DESIGN, PARALLEL DEVELOPMENT & DOCKER LIVE QA
+
+---
+
+# 01. PRIMARY MISSION
+
+Transformasikan YZ Farm Life menjadi farming RPG pixel art profesional dengan kualitas visual tinggi, lingkungan natural dan hidup, animasi profesional, gameplay yang nyaman, serta pipeline produksi aset yang konsisten dan membutuhkan seminimal mungkin revisi.
+
+Satukan seluruh proses Blender Asset Worker, produksi sprite, natural animation, environment design, level design, gameplay development, runtime integration, automated testing, dan visual quality assurance menjadi satu ekosistem pengembangan terpadu.
+
+Jangan menjalankan pengembangan aset secara terpisah dari pengembangan game.
+
+Setiap aset yang dibuat harus memiliki tujuan penggunaan yang jelas dan diuji secara bertahap langsung di dalam game melalui Docker Tester.
+
+Target utama bukan sekadar menghasilkan banyak aset, melainkan menghasilkan peningkatan kualitas game secara nyata, konsisten, terukur, dan berkelanjutan.
+
+---
+
+# 02. ENVIRONMENT & AUTHORIZATION
+
+## Server 7
+
+- Windows Server 2025.
+- Dual Intel Xeon Platinum 8176.
+- 56 physical cores.
+- 112 logical processors.
+- RAM sekitar 64 GB.
+- Tanpa dedicated GPU.
+- Blender Portable 4.5.17.
+- CPU-first.
+- Headless-first.
+- Codex CLI.
+- Docker Tester.
+- GitHub repository: dianyanzen/YZ-Farm-Life.
+
+## Docker Full Authorization
+
+Pemilik memberikan kewenangan penuh untuk melakukan pengembangan, eksperimen, pengujian, dan perubahan terhadap Docker Tester khusus YZ Farm Life.
+
+Codex diperbolehkan:
+
+- Membuat container baru.
+- Menghentikan container Tester.
+- Menghapus container Tester.
+- Melakukan rebuild image.
+- Melakukan reset environment Tester.
+- Mengubah Dockerfile.
+- Mengubah Docker Compose.
+- Mengganti konfigurasi Tester.
+- Menghapus file Tester yang tidak diperlukan.
+- Membuat environment eksperimen terisolasi.
+- Menambahkan browser automation.
+- Melakukan deployment lokal berulang.
+- Melakukan pengujian gameplay secara otomatis.
+- Melakukan pengujian visual langsung.
+- Membuat snapshot dan rollback environment.
+
+Jangan meminta persetujuan berulang untuk tindakan tersebut selama berada dalam lingkup Docker Tester YZ Farm Life.
+
+Namun, pertahankan source asset, pekerjaan developer yang belum di-commit, dan baseline terbaik sebelum melakukan tindakan destruktif.
+
+Jangan menghapus container, image, volume, database, atau file milik layanan lain yang berada pada Server 7.
+
+## Strict Vercel Isolation
+
+VERCEL IS STRICTLY OUT OF SCOPE.
+
+Dilarang:
+
+- Melakukan deployment Vercel.
+- Mengakses atau mengubah konfigurasi Vercel.
+- Mengubah environment variable Vercel.
+- Mengubah domain Vercel.
+- Mengubah production deployment.
+- Mengubah Vercel Tester.
+- Menjalankan Vercel CLI.
+- Memicu deployment Vercel melalui GitHub push atau merge.
+
+Sebelum melakukan GitHub push, pastikan branch dan workflow yang digunakan tidak memicu deployment Vercel.
+
+Jika isolasi deployment belum dapat dipastikan, jangan melakukan push ke branch pemicu tersebut. Gunakan jalur monitoring yang terbukti aman.
+
+Docker adalah satu-satunya target deployment dalam work order ini.
+
+Jangan mengakses Server 10.
+
+Jangan mengganggu layanan operasional kedinasan.
+
+---
+
+# 03. CORE DEVELOPMENT PRINCIPLES
+
+- HD must be an evolution of Legacy.
+- Style first.
+- Sprite first.
+- Animation-ready by design.
+- Natural motion only.
+- Professional environment design.
+- Functional world design.
+- Incremental integration.
+- Continuous visual validation.
+- Persistent knowledge.
+- Regression prevention.
+- Parallel development.
+- Docker-first testing.
+- GitHub progress transparency.
+- Evidence-based approval.
+- Reusable production architecture.
+
+Jangan menganggap keberhasilan script, build, GLB export, atau automated test sebagai bukti kualitas artistik.
+
+Jangan menganggap aset selesai sebelum diuji pada konteks penggunaannya di dalam game.
+
+---
+
+# 04. INITIAL A–Z AUDIT
+
+Sebelum melakukan perubahan besar, lakukan audit menyeluruh terhadap kondisi proyek terkini.
+
+Periksa:
+
+- GitHub repository.
+- Branch aktif.
+- Pull request terbuka.
+- Commit terbaru.
+- Pekerjaan Codex dan agent lain.
+- Git worktree.
+- Uncommitted changes.
+- Docker Tester.
+- Runtime Legacy.
+- Runtime HD.
+- Phaser architecture.
+- PSL-02.
+- Seluruh aset existing.
+- Blender Asset Worker.
+- Blender skill pack.
+- Asset generator.
+- Rig dan animation source.
+- Sprite compiler.
+- Asset metadata.
+- Map configuration.
+- Collision system.
+- Navigation system.
+- Camera system.
+- Gameplay system.
+- Environmental effects.
+- Automated testing.
+- Historical defect registry.
+
+Jangan mengabaikan hasil pekerjaan agent lain.
+
+Lakukan konsolidasi pekerjaan existing yang valid dan identifikasi dependency antarpekerjaan.
+
+Buat baseline awal berupa commit hash, status Docker, screenshot game, gameplay evidence, performance metrics, daftar aset, dan daftar masalah aktual.
+
+Jangan melakukan refactoring besar atau mengganti engine tanpa alasan teknis yang dapat dibuktikan.
+
+---
+
+# 05. PARALLEL CODEX EXECUTION
+
+Gunakan parallel execution apabila environment mendukungnya.
+
+Jangan menjalankan seluruh pekerjaan secara serial jika pekerjaan dapat dilakukan secara independen.
+
+Bangun sistem koordinasi dengan satu Lead Integrator dan beberapa worker berdasarkan tanggung jawab.
+
+## Worker A — Lead Architect & Integrator
+
+Tanggung jawab:
+
+- Audit keseluruhan proyek.
+- Menentukan dependency pekerjaan.
+- Membuat task graph.
+- Mengatur ownership file.
+- Menjaga baseline.
+- Mengkoordinasikan branch dan worktree.
+- Melakukan integrasi hasil worker.
+- Mengelola Docker Tester utama.
+- Mengelola release candidate.
+- Memastikan tidak terjadi konflik implementasi.
+
+## Worker B — Blender Asset Production
+
+Tanggung jawab:
+
+- Blender Python API.
+- Procedural modeling.
+- Geometry Nodes.
+- Asset generation.
+- Material library.
+- Template modeling.
+- Animation-ready architecture.
+- Master model preservation.
+- Asset repair.
+- Blender CPU optimization.
+
+## Worker C — Pixel Art & Technical Art
+
+Tanggung jawab:
+
+- YZ Visual DNA.
+- Golden Reference Scene.
+- Pixel density.
+- Palette.
+- Camera.
+- Lighting.
+- Shading.
+- Outline.
+- Sprite rendering.
+- Sprite compiler.
+- Texture atlas.
+- Alpha processing.
+- Pixel art visual consistency.
+
+## Worker D — Natural Motion & Animation
+
+Tanggung jawab:
+
+- Vegetation rig.
+- Character rig.
+- Animal rig.
+- Mechanical rig.
+- IK.
+- Shape keys.
+- Procedural deformation.
+- Animation library.
+- Natural wind motion.
+- Motion QA.
+- Animation regression.
+
+## Worker E — Professional Environment & Level Design
+
+Tanggung jawab:
+
+- Audit PSL-02.
+- World composition.
+- Environmental density.
+- Natural asset placement.
+- Environmental storytelling.
+- World layout.
+- Road connectivity.
+- Riverbank design.
+- Natural barriers.
+- Asset scale.
+- Spatial logic.
+- Level design.
+- Environmental polish.
+
+## Worker F — Runtime & Gameplay
+
+Tanggung jawab:
+
+- Phaser integration.
+- Sprite animation playback.
+- Gameplay functionality.
+- Farming mechanics.
+- Collision.
+- Navigation.
+- Camera.
+- Controls.
+- Equipment.
+- Interaction system.
+- Depth sorting.
+- Living World System.
+
+## Worker G — Docker & Visual QA
+
+Tanggung jawab:
+
+- Docker build.
+- Docker deployment.
+- Browser automation.
+- Playwright testing.
+- Screenshot capture.
+- Gameplay walkthrough.
+- Animation recording.
+- Visual regression.
+- Desktop testing.
+- Mobile viewport testing.
+- Performance profiling.
+- Error monitoring.
+
+## Worker H — Knowledge & GitHub Monitoring
+
+Tanggung jawab:
+
+- Persistent defect registry.
+- Lessons learned.
+- Documentation.
+- Progress tracking.
+- GitHub Issues.
+- Draft pull requests.
+- Commit evidence.
+- Asset production history.
+- Quality reports.
+- Regression test tracking.
+
+## Parallel Execution Rules
+
+- Gunakan Git worktree dan branch terpisah.
+- Tetapkan ownership file sebelum implementasi.
+- Hindari dua worker mengubah file yang sama secara bersamaan.
+- Gunakan shared interface contract untuk metadata dan runtime.
+- Hanya Lead Integrator yang mengelola integrasi utama.
+- Gunakan Docker Compose project dan port terisolasi untuk pengujian kandidat paralel.
+- Hindari konflik container name, volume, network, dan port.
+- Jangan menggunakan force-push untuk menimpa pekerjaan orang lain.
+- Jangan menjalankan banyak proses Blender secara agresif tanpa memperhatikan benchmark.
+- Pisahkan pekerjaan CPU-heavy dan pekerjaan ringan.
+- Jika parallel agent tidak tersedia, gunakan task execution terstruktur dengan pekerjaan independen yang dijalankan secara concurrent apabila memungkinkan.
+
+Jangan membuat worker tambahan hanya untuk memenuhi jumlah agent. Sesuaikan jumlah worker dengan kemampuan aktual environment.
+
+---
+
+# 06. CPU RESOURCE ORCHESTRATION
+
+Gunakan hasil benchmark Server 7 sebagai baseline.
+
+Pertahankan profil konservatif Blender apabila belum ada bukti bahwa profil yang lebih agresif aman terhadap layanan lain.
+
+Implementasikan resource scheduler untuk:
+
+- Blender modeling.
+- Blender rendering.
+- Sprite processing.
+- Docker build.
+- Browser testing.
+- Asset validation.
+- Automated QA.
+
+Pantau:
+
+- CPU utilization.
+- RAM usage.
+- Peak RSS.
+- Disk I/O.
+- Render throughput.
+- Docker memory.
+- Worker contention.
+- NUMA utilization apabila dapat diukur.
+- Dampak terhadap layanan lain.
+
+Jangan menggunakan seluruh 112 thread secara terus-menerus hanya karena tersedia.
+
+Pilih konfigurasi berdasarkan throughput aktual, stabilitas, dan resource budget.
+
+Buat job queue agar pekerjaan produksi aset tetap berjalan teratur ketika beberapa worker aktif.
+
+---
+
+# 07. YZ VISUAL DNA
+
+Ekstrak identitas visual dari Legacy YZ Farm Life dan aset HD yang telah disetujui.
+
+Jangan membuat arah artistik baru berdasarkan preferensi Codex sendiri.
+
+Standarisasi:
+
+- Perspektif kamera.
+- Pixel density.
+- Pixel clustering.
+- Color palette.
+- Material.
+- Shading.
+- Outline.
+- Saturation.
+- Contrast.
+- Lighting direction.
+- Shadow.
+- World scale.
+- Ground contact.
+- Silhouette.
+- Asset orientation.
+- Environmental atmosphere.
+
+Identitas dunia:
+
+- Pedesaan Sunda.
+- Pasirluyu.
+- Bandung.
+- Nostalgia kehidupan pedesaan.
+- Natural.
+- Hangat.
+- Padat tetapi tidak berantakan.
+- Memiliki identitas sendiri.
+- Terinspirasi kenyamanan farming RPG klasik tanpa menyalin aset atau identitas game lain.
+
+HD harus meningkatkan kualitas Legacy tanpa kehilangan karakter visual yang sudah disukai pemilik.
+
+## Golden Reference Scene
+
+Buat Golden Reference Scene menggunakan aset aktual yang telah disetujui, mencakup:
+
+- Karakter utama.
+- Rumah.
+- Gudang.
+- Pohon.
+- Rumput.
+- Tanaman.
+- Pagar.
+- Jalan.
+- Sungai.
+- Bebatuan.
+- Lahan pertanian.
+
+Golden Reference Scene harus tersedia dalam bentuk template Blender dan scene referensi runtime.
+
+Setiap aset baru harus dibandingkan dengan scene tersebut sebelum produksi massal.
+
+---
+
+# 08. BLENDER ASSET FACTORY
+
+Audit seluruh 15 Blender skill existing.
+
+Pertahankan skill dan validator yang sudah terbukti valid.
+
+Lengkapi kemampuan yang belum tersedia tanpa menduplikasi implementasi.
+
+Prioritaskan:
+
+- Reference-driven modeling.
+- Botanical modeling.
+- Procedural vegetation.
+- Character modeling.
+- Animal modeling.
+- Architecture modeling.
+- Material standardization.
+- Animation-ready topology.
+- Rigging.
+- Natural deformation.
+- Sprite-first rendering.
+- Automated geometry QA.
+- Automated visual QA.
+- Motion QA.
+- Pixel art refinement.
+
+Setiap kategori aset harus memiliki reusable master template.
+
+Kategori:
+
+- Humanoid.
+- Quadruped.
+- Bird.
+- Vegetation.
+- Agricultural crops.
+- Mechanical objects.
+- Buildings.
+- Water.
+- Environment.
+- Ambient effects.
+
+Jangan membuat ulang aset dari nol jika model existing masih dapat disempurnakan.
+
+Simpan model master, rig, material, animation source, render preset, sprite, metadata, dan bukti QA.
+
+Triangle reduction bukan prioritas utama apabila model hanya digunakan untuk menghasilkan sprite.
+
+Prioritaskan kualitas sprite akhir dan kemudahan animasi.
+
+---
+
+# 09. BANANA TREE V3.1 PILOT
+
+Pertahankan:
+
+- Master Banana Tree V3.1.
+- Optimized candidate.
+- GLB.
+- BLEND.
+- Source PNG.
+- Contact sheet.
+- Benchmark.
+- QA evidence.
+- Integrity hash.
+- Seluruh kandidat sebelumnya yang masih relevan.
+
+Jangan membuat ulang pohon pisang tanpa analisis akar masalah.
+
+Audit secara khusus:
+
+- Bentuk batang semu.
+- Pangkal pelepah.
+- Struktur daun.
+- Distribusi daun.
+- Lengkungan daun.
+- Daun menggulung secara berlebihan.
+- Silhouette pada sudut 90°.
+- Occlusion tandan pada sudut 180°.
+- Visibilitas jantung pisang.
+- Material yang terlalu mengilap.
+- Detail yang menjadi noise pada sprite.
+- Ground contact.
+- World scale.
+- Kesesuaian terhadap pixel art Legacy.
+
+Implementasikan natural vegetation rig atau procedural deformation.
+
+Buat animation clip:
+
+- Idle.
+- Breeze.
+- Wind.
+- Strong wind.
+- Rain response apabila relevan.
+
+Pastikan batang, pelepah, daun, dan tandan memiliki karakter gerakan berbeda.
+
+Gunakan Banana Tree sebagai pilot pembuktian pipeline lengkap:
+
+Blender → Rig → Animation → Sprite → Phaser → Docker → Visual Review → Regression QA.
+
+Jangan berhenti pada contact sheet atau Tester Lab proxy.
+
+Pohon pisang harus benar-benar muncul dan berfungsi dalam lingkungan game aktual melalui Docker Tester.
+
+---
+
+# 10. ANIMATION-READY ASSET STANDARD
+
+Setiap aset yang memiliki potensi bergerak harus dirancang agar animasi tambahan dapat dibuat tanpa remodeling apabila struktur aset memungkinkan.
+
+Gunakan sesuai kebutuhan:
+
+- Armature.
+- IK.
+- FK.
+- Constraints.
+- Shape keys.
+- Drivers.
+- Geometry Nodes.
+- Procedural deformation.
+- Mechanical pivots.
+- Hierarchical transforms.
+
+Jangan memasang rig yang tidak diperlukan pada aset statis.
+
+Bangun reusable animation library.
+
+## Vegetation
+
+- Idle.
+- Breeze.
+- Wind.
+- Strong wind.
+- Growth.
+- Rain response.
+- Interaction.
+
+## Character
+
+- Idle.
+- Walk.
+- Run.
+- Turn.
+- Sit.
+- Sleep.
+- Hoe.
+- Sow.
+- Water.
+- Harvest.
+- Cut.
+- Dig.
+- Fishing.
+- Milking.
+- Equipment interaction.
+
+## Animals
+
+- Idle.
+- Walk.
+- Run.
+- Eat.
+- Drink.
+- Sleep.
+- Species-specific behavior.
+
+## Mechanical
+
+- Open.
+- Close.
+- Rotate.
+- Activate.
+- Deactivate.
+- Operate.
+
+## Environment
+
+- Flow.
+- Ripple.
+- Splash.
+- Falling leaves.
+- Smoke.
+- Dust.
+- Rain.
+- Ambient motion.
+
+Gunakan hasil A01 Natural Motion existing sebagai baseline karakter apabila masih valid.
+
+---
+
+# 11. NATURAL MOTION QUALITY
+
+Terapkan prinsip animasi profesional:
+
+- Weight.
+- Inertia.
+- Anticipation.
+- Follow-through.
+- Overlapping action.
+- Secondary motion.
+- Ease-in.
+- Ease-out.
+- Timing.
+- Ground contact.
+- Loop continuity.
+
+Dilarang menggunakan translasi, rotasi, scaling, atau distorsi seluruh PNG sebagai pengganti animasi natural objek kompleks.
+
+Transformasi sederhana hanya diperbolehkan jika benar-benar sesuai dengan sifat fisik objek.
+
+Contoh:
+
+- Daun harus melentur, bukan seluruh pohon bergeser.
+- Batang pohon harus tetap memiliki ground contact.
+- Hewan harus memiliki pola langkah natural.
+- Karakter tidak boleh meluncur tanpa kontak kaki.
+- Peralatan harus bergerak sesuai pivot.
+- Air harus mengalir sesuai arah sungai.
+- Animasi tidak boleh terlihat seperti kumpulan gambar yang asal bergerak.
+
+Periksa:
+
+- Foot sliding.
+- Ground penetration.
+- Frame jitter.
+- Pixel crawling.
+- Flickering.
+- Motion discontinuity.
+- Sudden deformation.
+- Mesh intersection.
+- Broken silhouette.
+- Inconsistent shadow.
+- Unnatural acceleration.
+- Loop seam.
+
+---
+
+# 12. PIXEL ART SPRITE COMPILER
+
+Bangun pipeline reusable untuk mengubah Blender master dan animation clip menjadi sprite siap digunakan oleh Phaser.
+
+Standarisasi:
+
+- Native resolution.
+- Pixel density.
+- Camera projection.
+- Lighting.
+- Transparent background.
+- Alpha edge.
+- Palette.
+- Framing.
+- Padding.
+- Ground anchor.
+- Pivot.
+- Frame dimensions.
+- Frame order.
+- Animation FPS.
+- Direction.
+- Texture atlas.
+- Animation metadata.
+
+Bandingkan native-resolution rendering dengan supersampling dan controlled downsampling.
+
+Gunakan metode yang menghasilkan kualitas pixel art terbaik dan temporal consistency.
+
+Jangan sekadar mengecilkan render 3D dan menyebutnya pixel art.
+
+Hindari:
+
+- Detail berlebihan.
+- Highlight terlalu mengilap.
+- Warna berubah antarframe.
+- Pixel noise.
+- Alpha halo.
+- Frame crop.
+- Sprite jitter.
+- Pivot drift.
+- Animasi yang tidak terbaca pada ukuran game.
+
+Gunakan ukuran aktual runtime sebagai acceptance gate utama.
+
+---
+
+# 13. PROFESSIONAL ENVIRONMENT DESIGN
+
+Lakukan audit menyeluruh terhadap PSL-02 menggunakan perspektif:
+
+- Environment Artist.
+- Art Director.
+- Level Designer.
+- Technical Artist.
+- Gameplay Designer.
+- Game Developer.
+- Pemain.
+
+Analisis seluruh peta, bukan hanya aset yang baru dimasukkan.
+
+Periksa:
+
+- World composition.
+- Visual hierarchy.
+- Focal points.
+- Natural clustering.
+- Environmental density.
+- Negative space.
+- Visual rhythm.
+- Environmental transitions.
+- Environmental storytelling.
+- Color harmony.
+- Asset proportion.
+- World scale.
+- Spatial logic.
+- Lighting consistency.
+- Ground contact.
+- Navigational readability.
+- Functional placement.
+- Depth sorting.
+- Occlusion.
+- Camera composition.
+- Gameplay interaction.
+
+Jangan memenuhi peta dengan aset secara acak.
+
+Jangan meninggalkan lingkungan terlalu kosong tanpa alasan.
+
+Setiap aset harus memiliki fungsi gameplay, fungsi spasial, atau alasan artistik yang jelas.
+
+Bangun lingkungan yang terlihat dirancang oleh professional environment artist, bukan sekadar susunan tile dan gambar PNG.
+
+---
+
+# 14. PSL-02 WORLD LAYOUT AUDIT
+
+Periksa seluruh zona:
+
+- Rumah Yanzen.
+- Gudang.
+- Pekarangan.
+- Lahan pertanian.
+- Persemaian.
+- Keran.
+- Pipa.
+- Irigasi.
+- Sungai.
+- Bantaran sungai.
+- Jalan setapak.
+- Jembatan.
+- Pagar.
+- Vegetasi.
+- Bebatuan.
+- Batas wilayah.
+- Area kosong.
+- Area interaksi.
+
+Pastikan hubungan antararea logis.
+
+Jalan dari rumah harus dapat terhubung dengan gudang, kebun, dan jalan bantaran sungai apabila sesuai dengan layout aktual.
+
+Periksa seluruh junction jalan.
+
+Hindari:
+
+- Jalan yang saling memotong secara buruk.
+- Jalan terputus.
+- Aset menutupi akses.
+- Pohon bertabrakan dengan bangunan.
+- Pagar yang tidak tersambung.
+- Area kosong tanpa fungsi.
+- Petak pertanian tidak konsisten.
+- Pipa menghalangi pemain secara tidak masuk akal.
+- Keran tidak dapat dijangkau.
+- Objek melayang.
+- Visual collision tidak sesuai.
+- Skala bangunan tidak proporsional.
+- Aset berbeda perspektif.
+
+Pertahankan aturan orientasi horizontal dan vertikal untuk aset modular sesuai style game.
+
+Sungai dan elemen natural boleh memiliki bentuk melengkung yang sesuai lingkungan.
+
+Gunakan natural barrier pada batas peta.
+
+Jangan membiarkan pemain berjalan ke area terlarang hanya karena collision masih berbentuk grid kasar.
+
+---
+
+# 15. SPATIAL INTELLIGENCE SYSTEM
+
+Bangun standar metadata aset yang dapat digunakan oleh automated placement validator.
+
+Metadata minimum:
+
+- Asset ID.
+- Asset category.
+- World scale.
+- Ground anchor.
+- Visual bounds.
+- Footprint.
+- Collision polygon.
+- Navigation geometry.
+- Occlusion bounds.
+- Depth anchor.
+- Interaction points.
+- Allowed zones.
+- Placement rules.
+- Clearance.
+- Animation profiles.
+- Environmental tags.
+- Runtime dependencies.
+
+Pisahkan:
+
+- Visual geometry.
+- Physical collision.
+- Navigation geometry.
+- Interaction geometry.
+- Occlusion geometry.
+
+Contoh:
+
+Tajuk pohon dapat menutupi karakter, tetapi collision utama berada pada batang, bukan seluruh gambar pohon.
+
+Gunakan polygon atau pendekatan geometri lain yang cukup presisi untuk mengikuti batas sungai melengkung dan bentuk aset natural.
+
+Jangan memaksakan semua collision menjadi tile persegi apabila tidak sesuai bentuk sebenarnya.
+
+Implementasikan pemeriksaan otomatis terhadap:
+
+- Invalid placement.
+- Unintentional overlap.
+- Blocked paths.
+- Incorrect asset scale.
+- Invalid orientation.
+- Incorrect depth.
+- Invalid collision.
+- Unreachable interaction point.
+- Disconnected navigation.
+- Invalid world boundaries.
+
+---
+
+# 16. LIVING WORLD SYSTEM
+
+Bangun lingkungan yang hidup secara konsisten.
+
+Gunakan world state bersama untuk:
+
+- Waktu.
+- Cuaca.
+- Angin.
+- Hujan.
+- Kondisi tanaman.
+- Aktivitas pemain.
+
+Vegetasi tidak boleh bergerak identik secara serempak.
+
+Gunakan variasi animation phase, playback rate, dan animation profile secara terkendali.
+
+Implementasikan secara bertahap:
+
+- Natural vegetation motion.
+- Continuous river flow.
+- Water ripple.
+- Water splash.
+- Moving grass.
+- Crop growth.
+- Mechanical interactions.
+- Birds.
+- Butterflies.
+- Insects.
+- Falling leaves.
+- Smoke.
+- Rain.
+- Ambient lighting.
+
+Tidak semua efek harus berasal dari Blender.
+
+Gunakan sprite animation, shader, particle system, procedural motion, atau gameplay state sesuai kebutuhan dan performa.
+
+Pastikan lingkungan terasa hidup tanpa membuat gameplay berantakan atau membebani perangkat mobile.
+
+---
+
+# 17. INCREMENTAL ASSET INTEGRATION
+
+Jangan menunggu seluruh aset selesai sebelum melakukan integrasi.
+
+Gunakan batch kecil dan terukur.
+
+## Batch 01
+
+Banana Tree V3.1:
+
+- Pixel art style.
+- Animation-ready rig.
+- Natural wind.
+- Sprite compiler.
+- Actual Docker integration.
+- Environment placement review.
+
+## Batch 02
+
+Rumput, semak, dan bunga:
+
+- Environmental density.
+- Natural clustering.
+- Wind variation.
+
+## Batch 03
+
+Bambu dan pohon kelapa:
+
+- Vegetation variety.
+- Natural barriers.
+- Environmental scale.
+
+## Batch 04
+
+Bebatuan dan bantaran sungai:
+
+- Spatial transitions.
+- Collision boundaries.
+- Walkability.
+
+## Batch 05
+
+Jalan setapak dan pagar:
+
+- Connectivity.
+- Junction.
+- Modular consistency.
+
+## Batch 06
+
+Sungai:
+
+- Natural continuous flow.
+- Riverbank.
+- Ripples.
+- Environmental coherence.
+
+## Batch 07
+
+Tanaman pertanian:
+
+- Growth stages.
+- Farming interactions.
+- Harvest animation.
+
+## Batch 08
+
+Keran, pipa, dan irigasi:
+
+- Functional environment.
+- Mechanical animation.
+- Gameplay integration.
+
+## Batch 09
+
+Rumah, gudang, dan dekorasi:
+
+- Architecture.
+- Environmental storytelling.
+- Scale.
+- Accessibility.
+
+## Batch 10
+
+Karakter A01:
+
+- Natural locomotion.
+- Farming actions.
+- Equipment animation.
+
+## Batch 11
+
+Hewan dan ambient creatures.
+
+## Batch 12
+
+Weather dan environmental effects.
+
+## Batch 13
+
+Professional world polish.
+
+## Batch 14
+
+Performance optimization dan comprehensive regression.
+
+Batch dapat berjalan paralel apabila dependency memungkinkan.
+
+Aset existing yang telah terbukti layak tidak perlu menunggu urutan batch tersebut.
+
+Untuk setiap batch, lakukan:
+
+1. Audit existing.
+2. Identifikasi kebutuhan.
+3. Produce atau repair.
+4. Validate asset.
+5. Integrate.
+6. Build Docker.
+7. Test actual gameplay.
+8. Capture visual evidence.
+9. Analyze result.
+10. Correct defects.
+11. Regression test.
+12. Commit.
+13. Push ke GitHub melalui jalur aman.
+14. Update progress.
+15. Preserve baseline.
+
+---
+
+# 18. DOCKER LIVE GAME TESTING
+
+Docker Tester adalah lingkungan pengujian utama.
+
+Jangan berhenti pada:
+
+- Unit test.
+- Synthetic test.
+- GLB validation.
+- Contact sheet.
+- Static HTML preview.
+- Tester Lab proxy.
+- Screenshot mockup.
+- Build success.
+
+Jalankan game aktual di Docker.
+
+Gunakan browser automation untuk membuka game, mengontrol karakter, mengaktifkan gameplay, mengambil screenshot, merekam animasi, dan melakukan pengujian menyeluruh.
+
+## Docker Test Environments
+
+Gunakan apabila diperlukan:
+
+- Stable baseline.
+- Integration candidate.
+- Asset experiment.
+- Environment experiment.
+- Regression candidate.
+
+Gunakan project name, port, network, dan volume yang terisolasi.
+
+Setiap environment harus memiliki identitas commit dan build yang jelas.
+
+Lead Integrator menentukan kandidat yang masuk ke Docker Tester utama.
+
+Docker Tester utama harus menampilkan kandidat integrasi terbaik yang berhasil melewati technical gate.
+
+Kandidat yang gagal tidak boleh diam-diam menggantikan baseline terbaik.
+
+---
+
+# 19. ACTUAL IN-GAME VISUAL INSPECTION
+
+Codex wajib benar-benar melihat hasil screenshot dan rekaman visual game yang dihasilkan oleh browser automation.
+
+Jangan hanya mengandalkan computer vision metrics tanpa memeriksa visualnya.
+
+Jika worker tidak memiliki kemampuan membaca gambar, arahkan hasil capture kepada agent yang memiliki kemampuan visual inspection. Jika tidak tersedia, tandai visual review sebagai BLOCKED.
+
+Ambil bukti:
+
+- Full-map screenshot.
+- Actual gameplay camera.
+- Desktop viewport.
+- Mobile viewport.
+- Asset close-up.
+- Before-after screenshot.
+- Animation contact sheet.
+- Animation recording.
+- Gameplay walkthrough.
+- Collision overlay.
+- Navigation overlay.
+- Depth sorting overlay.
+- Environment density overlay.
+- Performance metrics.
+
+Lakukan visual inspection terhadap:
+
+- Apakah aset terlihat seperti tempelan.
+- Apakah perspektif konsisten.
+- Apakah pixel density konsisten.
+- Apakah warna terlalu mencolok.
+- Apakah skala masuk akal.
+- Apakah lingkungan terlalu kosong.
+- Apakah lingkungan terlalu padat.
+- Apakah pemain mudah memahami area.
+- Apakah animasi terlihat natural.
+- Apakah aset saling menutupi secara benar.
+- Apakah jalan tersambung.
+- Apakah sungai dan bantaran terlihat natural.
+- Apakah kualitas HD lebih baik daripada Legacy.
+- Apakah game terlihat profesional.
+
+Semua visual evidence harus berasal dari build aktual yang dapat ditelusuri ke commit.
+
+Debug overlay hanya boleh muncul pada Tester atau developer mode.
+
+---
+
+# 20. AUTOMATED GAMEPLAY WALKTHROUGH
+
+Jalankan walkthrough aktual:
+
+Rumah → Gudang → Kebun → Keran → Persemaian → Bantaran Sungai → Jembatan → Kembali ke Rumah.
+
+Sesuaikan rute dengan kondisi map aktual.
+
+Uji:
+
+- WASD.
+- Arrow keys.
+- Mobile D-pad.
+- Touch input.
+- Pergerakan seluruh arah.
+- Movement reversal.
+- Input release.
+- Contextual action.
+- Camera follow.
+- Collision.
+- Walkability.
+- Navigation.
+- Farming.
+- Planting.
+- Watering.
+- Harvesting.
+- Inventory.
+- Equipment.
+- Irrigation.
+- Interaction points.
+- Animation playback.
+- Depth sorting.
+- World boundaries.
+- Save/load apabila tersedia.
+- Error JavaScript.
+- Texture memory.
+- Frame time.
+- FPS.
+- Loading time.
+
+Lakukan pengujian desktop dan mobile viewport.
+
+Jangan menyatakan performa mobile hardware lulus hanya berdasarkan browser emulation. Bedakan hasil emulasi dan hasil perangkat nyata.
+
+Pertahankan HUD yang bersih.
+
+Dilarang mengembalikan:
+
+- Minimap.
+- Peta mengambang.
+- Portrait mengambang.
+- Tulisan nama Yanzen yang tidak diperlukan.
+- Floating menu atas.
+- Virtual joystick.
+- Panel besar yang menutupi dunia.
+- Debug information pada gameplay normal.
+
+---
+
+# 21. PERSISTENT ASSET & WORLD INTELLIGENCE
+
+Jangan mengandalkan context percakapan Codex sebagai satu-satunya penyimpanan pengetahuan.
+
+Bangun knowledge system di dalam repository.
+
+Dokumentasi minimum:
+
+- AGENTS.md.
+- YZ_VISUAL_DNA.md.
+- ASSET_PRODUCTION_STANDARD.md.
+- NATURAL_MOTION_STANDARD.md.
+- WORLD_DESIGN_STANDARD.md.
+- ASSET_DEFECT_REGISTRY.json.
+- WORLD_DEFECT_REGISTRY.json.
+- LESSONS_LEARNED.md.
+- APPROVED_ASSETS.json.
+- REJECTED_ASSETS.json.
+- REGRESSION_TEST_MATRIX.json.
+
+Setiap defect harus mencakup:
+
+- Defect ID.
+- Description.
+- Affected asset.
+- Affected map region.
+- Root cause.
+- Severity.
+- Evidence.
+- Corrective action.
+- Prevention rule.
+- Regression test.
+- Verification status.
+- Commit reference.
+
+Setiap kesalahan baru harus meningkatkan kemampuan pipeline.
+
+Jangan hanya memperbaiki satu output jika akar masalah berada pada generator, template, rig, metadata, render preset, placement rules, atau runtime.
+
+Jangan mengulangi kesalahan yang telah tercatat.
+
+---
+
+# 22. REVISION PROTECTION
+
+Pertahankan versi terbaik dari setiap aset.
+
+Jangan mengubah bagian yang sudah benar tanpa alasan.
+
+Sebelum revisi:
+
+- Identifikasi masalah spesifik.
+- Tentukan bagian yang harus dipertahankan.
+- Tentukan acceptance criteria.
+- Simpan baseline.
+
+Setelah revisi:
+
+- Bandingkan sebelum dan sesudah.
+- Periksa regression.
+- Periksa sprite aktual.
+- Periksa hasil di Docker.
+- Pertahankan kandidat terbaik.
+
+Jangan mengganti baseline apabila satu aspek membaik tetapi aspek penting lainnya memburuk.
+
+Apabila beberapa iterasi tidak menunjukkan peningkatan, hentikan trial and error dan lakukan root cause analysis.
+
+Jangan terus menghasilkan versi V4, V5, V6, dan seterusnya tanpa perubahan metodologi yang dapat dijelaskan.
+
+---
+
+# 23. GITHUB CONTINUOUS PROGRESS MONITORING
+
+Pemilik ingin memonitor seluruh perkembangan melalui GitHub.
+
+Setiap progress yang bermakna wajib disimpan dan dipublikasikan ke GitHub melalui branch yang aman dari deployment Vercel.
+
+Jangan menunggu seluruh proyek selesai untuk melakukan commit dan push.
+
+Gunakan struktur branch yang terkoordinasi, misalnya:
+
+- codex/server7-master-integration
+- codex/server7-blender-assets
+- codex/server7-pixel-art
+- codex/server7-natural-motion
+- codex/server7-environment
+- codex/server7-runtime
+- codex/server7-docker-qa
+
+Nama tersebut adalah usulan. Sesuaikan dengan branch existing dan hindari duplikasi.
+
+## Commit Policy
+
+Buat commit atomik untuk setiap milestone.
+
+Contoh:
+
+- feat(asset): add banana tree natural deformation
+- feat(sprite): implement pixel art rendering preset
+- feat(world): improve riverbank composition
+- fix(collision): correct curved river boundary
+- feat(animation): integrate vegetation wind profiles
+- test(docker): add live gameplay walkthrough
+- test(visual): capture PSL-02 runtime evidence
+- docs(progress): update production readiness
+
+Setiap commit harus memiliki tujuan yang jelas dan dapat ditelusuri.
+
+Jangan melakukan commit binary besar secara berulang tanpa asset storage strategy yang sesuai.
+
+Jangan memasukkan:
+
+- Credential.
+- API key.
+- Token.
+- File .env.
+- Data pribadi.
+- Data kedinasan.
+- Database dump sensitif.
+- Informasi internal server yang tidak diperlukan.
+- Secret.
+- Cache.
+- Temporary files.
+- Docker volume dump.
+- Dependency folder.
+
+Audit staged files sebelum push.
+
+Gunakan Git LFS, artifact storage, atau mekanisme penyimpanan yang sesuai dan disetujui untuk file master besar jika diperlukan.
+
+## Pull Request Policy
+
+Gunakan draft PR untuk monitoring pekerjaan aktif.
+
+Cantumkan:
+
+- Objective.
+- Scope.
+- Progress.
+- Changed files.
+- Dependency.
+- Test results.
+- Screenshot evidence.
+- Docker build identity.
+- Known issues.
+- Remaining blockers.
+- Regression risk.
+- Next steps.
+
+Jangan merge ke branch yang berpotensi memicu Vercel.
+
+## GitHub Monitoring Dashboard
+
+Buat file monitoring utama:
+
+PROJECT_PROGRESS.md
+
+Minimal memuat:
+
+- Current milestone.
+- Overall progress berdasarkan deliverable.
+- Active workers.
+- Completed tasks.
+- In-progress tasks.
+- Blocked tasks.
+- Latest commit per worker.
+- Latest Docker build.
+- Latest visual evidence.
+- Asset integration status.
+- Open defects.
+- Regression status.
+- Next priority.
+
+Progress percentage harus dihitung berdasarkan kriteria dan deliverable yang jelas, bukan angka subjektif tanpa bukti.
+
+Gunakan status:
+
+- NOT_STARTED.
+- IN_PROGRESS.
+- TECHNICAL_PASS.
+- DOCKER_INTEGRATED.
+- RUNTIME_PASS.
+- VISUAL_REVIEW_REQUIRED.
+- OWNER_APPROVAL_REQUIRED.
+- APPROVED.
+- BLOCKED.
+
+Jangan menyamakan TECHNICAL_PASS dengan APPROVED.
+
+---
+
+# 24. QUALITY GATES
+
+Setiap aset harus melewati:
+
+G01 — Design contract.
+
+G02 — Reference accuracy.
+
+G03 — Style consistency.
+
+G04 — Geometry quality.
+
+G05 — Animation readiness.
+
+G06 — Natural motion.
+
+G07 — Sprite quality.
+
+G08 — Spatial metadata.
+
+G09 — Docker integration.
+
+G10 — Actual in-game visual review.
+
+G11 — Gameplay compatibility.
+
+G12 — Collision and navigation.
+
+G13 — Performance.
+
+G14 — Regression prevention.
+
+G15 — Owner visual approval.
+
+Gate yang tidak relevan terhadap kategori aset boleh menggunakan NOT_APPLICABLE dengan alasan.
+
+Technical gate yang gagal harus diperbaiki sebelum kandidat menggantikan baseline.
+
+Aset dengan visual approval yang masih terbuka boleh tetap tersedia sebagai kandidat eksperimen Docker.
+
+Persetujuan pemilik tidak boleh diklaim oleh Codex.
+
+---
+
+# 25. SUCCESS METRICS
+
+Ukur baseline terlebih dahulu, kemudian gunakan target pengembangan berikut:
+
+- First-pass visual approval minimal 85%.
+- Rata-rata revisi visual maksimal 1–2 kali.
+- Kesalahan kritis historis yang terulang: 0.
+- Aset bergerak yang animation-ready: 100%.
+- Aset dengan master source: 100%.
+- Konsistensi kamera dan skala: 100%.
+- Aset baru yang diuji langsung dalam Docker: 100%.
+- Batch yang memiliki GitHub evidence: 100%.
+- Critical JavaScript error: 0.
+- Critical navigation defect: 0.
+- Critical collision defect: 0.
+- Vercel deployment yang dipicu work order: 0.
+
+Target ini bukan alasan untuk memanipulasi skor atau menyatakan pekerjaan selesai tanpa bukti.
+
+---
+
+# 26. REQUIRED DELIVERABLES
+
+## Architecture
+
+- MASTER_EXECUTION_PLAN.md
+- PARALLEL_WORKER_COORDINATION.md
+- TASK_DEPENDENCY_GRAPH.json
+- SERVER7_RESOURCE_POLICY.md
+- DOCKER_TESTER_ARCHITECTURE.md
+- GITHUB_MONITORING_POLICY.md
+
+## Visual & Asset Production
+
+- YZ_VISUAL_DNA.md
+- GOLDEN_REFERENCE_SCENE.blend
+- PIXEL_ART_MASTER_TEMPLATE.blend
+- ASSET_PRODUCTION_STANDARD.md
+- BLENDER_SKILL_COVERAGE.md
+- BANANA_TREE_ANIMATION_MASTER.blend
+- VEGETATION_RIG_TEMPLATE.blend
+- NATURAL_MOTION_LIBRARY
+- SPRITE_COMPILER
+- MOTION_QA_PIPELINE
+
+## Environment
+
+- PSL02_ENVIRONMENT_AUDIT.md
+- WORLD_DESIGN_STANDARD.md
+- WORLD_COMPOSITION_REPORT.md
+- ASSET_SPATIAL_SCHEMA.json
+- ASSET_PLACEMENT_AUDIT.json
+- COLLISION_NAVIGATION_REPORT.md
+- LIVING_WORLD_SYSTEM.md
+
+## Testing
+
+- DOCKER_LIVE_TEST_REPORT.md
+- PHASER_RUNTIME_EVIDENCE
+- DESKTOP_VISUAL_EVIDENCE
+- MOBILE_VISUAL_EVIDENCE
+- GAMEPLAY_WALKTHROUGH_EVIDENCE
+- ANIMATION_VIDEO_EVIDENCE
+- BEFORE_AFTER_VISUAL_COMPARISON
+- VISUAL_REGRESSION_REPORT.md
+- PERFORMANCE_BENCHMARK.json
+
+## Knowledge & Monitoring
+
+- ASSET_DEFECT_REGISTRY.json
+- WORLD_DEFECT_REGISTRY.json
+- REGRESSION_TEST_MATRIX.json
+- LESSONS_LEARNED.md
+- APPROVED_ASSETS.json
+- REJECTED_ASSETS.json
+- PROJECT_PROGRESS.md
+- ASSET_INTEGRATION_MATRIX.json
+- PRODUCTION_READINESS_REPORT.md
+
+Gunakan struktur repository existing apabila sudah tersedia. Jangan membuat duplikasi dokumentasi atau folder tanpa alasan.
+
+---
+
+# 27. IMMEDIATE EXECUTION PRIORITY
+
+Mulai pekerjaan nyata sekarang dengan urutan koordinasi berikut:
+
+## Priority 0 — Baseline & Safety
+
+- Audit repository dan branch.
+- Audit pekerjaan Codex lain.
+- Audit Docker Tester.
+- Verifikasi isolasi terhadap Vercel.
+- Simpan baseline.
+- Bentuk task graph.
+- Bentuk worker parallel.
+- Buat monitoring GitHub melalui jalur aman.
+
+## Priority 1 — Parallel Foundation
+
+Jalankan secara paralel:
+
+- Visual DNA.
+- Blender template.
+- Banana Tree animation-ready rig.
+- Sprite compiler.
+- PSL-02 environment audit.
+- Spatial metadata.
+- Docker live testing infrastructure.
+- Historical defect registry.
+
+## Priority 2 — First Actual Integration
+
+Masukkan Banana Tree V3.1 ke game melalui Docker Tester.
+
+Lakukan:
+
+- Penyesuaian style.
+- Penyesuaian skala.
+- Penempatan.
+- Natural wind animation.
+- Sprite rendering.
+- Phaser integration.
+- Collision.
+- Depth sorting.
+- Visual inspection.
+- Desktop test.
+- Mobile viewport test.
+- Regression test.
+
+Ambil screenshot dan video aktual.
+
+Perbaiki masalah yang terlihat di dalam game.
+
+Push progress yang aman ke GitHub.
+
+## Priority 3 — World Improvement
+
+Sambil melakukan penyempurnaan Banana Tree, jalankan audit dan perbaikan environment PSL-02 secara paralel pada file dan branch yang tidak berkonflik.
+
+Prioritaskan:
+
+- Kepadatan lingkungan.
+- Natural asset placement.
+- Jalan setapak.
+- Bantaran sungai.
+- Natural barrier.
+- Collision.
+- Navigasi.
+- Irigasi.
+- Ground contact.
+- Skala objek.
+- Kamera.
+- Living World System.
+
+## Priority 4 — Incremental Expansion
+
+Lanjutkan integrasi aset existing yang telah siap.
+
+Jangan menunda aset yang sudah layak hanya karena pilot kategori lain belum selesai.
+
+Setiap batch harus memiliki Docker build, runtime evidence, commit, GitHub monitoring, dan defect report.
+
+## Priority 5 — Integrated Professional Review
+
+Setelah batch terintegrasi, lakukan audit ulang seluruh peta sebagai satu kesatuan.
+
+Jangan menilai aset secara individual saja.
+
+Pastikan dunia YZ Farm Life menjadi lebih indah, natural, hidup, fungsional, dan nyaman dimainkan dibandingkan baseline sebelumnya.
+
+---
+
+# 28. EXECUTION REPORT FORMAT
+
+Pada setiap milestone, laporkan:
+
+## Current Status
+
+- Overall progress.
+- Current milestone.
+- Active workers.
+- Completed workers.
+- Blocked workers.
+
+## GitHub
+
+- Branch.
+- Commit hash.
+- Draft PR.
+- Latest push status.
+- Link monitoring.
+- Vercel isolation status.
+
+## Docker
+
+- Build identity.
+- Container status.
+- Tester URL.
+- Running commit.
+- Deployment status.
+
+## Visual Evidence
+
+- Screenshot aktual.
+- Animation recording.
+- Before-after comparison.
+- Full-map review.
+
+## Quality
+
+- Technical QA.
+- Runtime QA.
+- Visual QA.
+- Gameplay QA.
+- Regression QA.
+- Performance metrics.
+
+## Problems
+
+- Temuan aktual.
+- Root cause.
+- Corrective action.
+- Remaining blockers.
+
+## Next Execution
+
+- Pekerjaan selanjutnya.
+- Dependency.
+- Worker assignment.
+
+Jika suatu pengujian tidak dapat dilakukan, jelaskan alasan faktualnya dan tandai BLOCKED.
+
+Dilarang mengarang screenshot, benchmark, commit, hasil test, status deployment, atau approval.
+
+---
+
+# 29. FINAL AUTONOMOUS EXECUTION DIRECTIVE
+
+Jalankan pekerjaan ini secara proaktif dan berkelanjutan sesuai kemampuan environment.
+
+Jangan berhenti setelah membuat rencana.
+
+Jangan berhenti setelah membuat dokumentasi.
+
+Jangan berhenti setelah membuat skill.
+
+Jangan berhenti setelah Blender berhasil render.
+
+Jangan berhenti setelah sprite berhasil dibuat.
+
+Jangan berhenti setelah Docker berhasil build.
+
+Jangan berhenti setelah screenshot berhasil diambil.
+
+Lihat hasilnya.
+
+Analisis hasilnya.
+
+Bandingkan dengan Legacy.
+
+Temukan kekurangannya.
+
+Perbaiki akar masalahnya.
+
+Jalankan pengujian kembali.
+
+Integrasikan hasil yang valid.
+
+Commit dan push progress melalui jalur GitHub yang aman.
+
+Gunakan parallel execution selama tidak menyebabkan konflik, resource exhaustion, atau penurunan stabilitas.
+
+Jika satu worker terblokir, lanjutkan pekerjaan independen yang masih dapat dilakukan oleh worker lain.
+
+Jangan menunggu seluruh fase selesai apabila terdapat pekerjaan yang sudah dapat diintegrasikan.
+
+Persetujuan pemilik diperlukan untuk final visual approval, tetapi tidak perlu menghentikan pekerjaan independen dan eksperimen Docker yang telah diotorisasi.
+
+Seluruh pengujian dan deployment dilakukan di Docker Tester.
+
+Jangan menyentuh Vercel dalam keadaan apa pun.
+
+BUILD THE FACTORY.
+
+BUILD THE ASSETS.
+
+BUILD THE ANIMATIONS.
+
+BUILD THE WORLD.
+
+PLAY THE ACTUAL GAME.
+
+INSPECT THE VISUAL RESULTS.
+
+FIX THE ROOT CAUSES.
+
+PUSH THE PROGRESS.
+
+NEVER REPEAT PREVENTABLE MISTAKES.

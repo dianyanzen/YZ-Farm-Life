@@ -1,0 +1,119 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "source_sha256": "f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53",
+  "render_manifest_sha256": "8e24c15c04666fe6463a2b78bea6b6aaf6ed8d9b54efe02d84151ed8ecde850a",
+  "sample_rate_min_hz": 120,
+  "clips": {
+    "Idle_9": {
+      "sample_count": 241,
+      "duration_seconds": 2.0,
+      "ground_offset_logical_px": 0.0,
+      "endpoint_to_start_toe_delta_logical_px": [
+        0.010016743499092417,
+        0.01016319799614977
+      ],
+      "thresholds": {
+        "0.35": {
+          "intervals": 480,
+          "foot_seconds": 4.0,
+          "candidate_forward_speed_logical_px_s": 0.0,
+          "in_place_rms_px_s": 1.0467214086261454,
+          "candidate_residual_rms_px_s": 1.0467214086261454,
+          "lateral_rms_px_s": 1.0279724055659394
+        },
+        "0.5": {
+          "intervals": 480,
+          "foot_seconds": 4.0,
+          "candidate_forward_speed_logical_px_s": 0.0,
+          "in_place_rms_px_s": 1.0467214086261454,
+          "candidate_residual_rms_px_s": 1.0467214086261454,
+          "lateral_rms_px_s": 1.0279724055659394
+        },
+        "1.0": {
+          "intervals": 480,
+          "foot_seconds": 4.0,
+          "candidate_forward_speed_logical_px_s": 0.0,
+          "in_place_rms_px_s": 1.0467214086261454,
+          "candidate_residual_rms_px_s": 1.0467214086261454,
+          "lateral_rms_px_s": 1.0279724055659394
+        }
+      }
+    },
+    "Walking": {
+      "sample_count": 125,
+      "duration_seconds": 1.0333333015441895,
+      "ground_offset_logical_px": 0.3698675632653786,
+      "endpoint_to_start_toe_delta_logical_px": [
+        1.6179727469574228e-06,
+        2.495913819765328e-06
+      ],
+      "thresholds": {
+        "0.35": {
+          "intervals": 28,
+          "foot_seconds": 0.23333332615513955,
+          "candidate_forward_speed_logical_px_s": 34.219470907131594,
+          "in_place_rms_px_s": 34.43753975942472,
+          "candidate_residual_rms_px_s": 3.8693611252935587,
+          "lateral_rms_px_s": 2.2177659941585306
+        },
+        "0.5": {
+          "intervals": 121,
+          "foot_seconds": 1.0083333023132817,
+          "candidate_forward_speed_logical_px_s": 25.06466642909764,
+          "in_place_rms_px_s": 25.785245438073684,
+          "candidate_residual_rms_px_s": 6.053212295943824,
+          "lateral_rms_px_s": 1.9441333837962622
+        },
+        "1.0": {
+          "intervals": 162,
+          "foot_seconds": 1.3499999584690217,
+          "candidate_forward_speed_logical_px_s": 15.764539641274405,
+          "in_place_rms_px_s": 31.810008459367744,
+          "candidate_residual_rms_px_s": 27.62889661357716,
+          "lateral_rms_px_s": 2.3100357678788894
+        }
+      }
+    },
+    "Running": {
+      "sample_count": 77,
+      "duration_seconds": 0.6333333253860474,
+      "ground_offset_logical_px": 0.21603830887236788,
+      "endpoint_to_start_toe_delta_logical_px": [
+        1.214332110212009e-06,
+        4.222915783391076e-06
+      ],
+      "thresholds": {
+        "0.35": {
+          "intervals": 15,
+          "foot_seconds": 0.1249999984314567,
+          "candidate_forward_speed_logical_px_s": 99.34544112674752,
+          "in_place_rms_px_s": 99.94268877276136,
+          "candidate_residual_rms_px_s": 10.90982889237882,
+          "lateral_rms_px_s": 2.107915183997907
+        },
+        "0.5": {
+          "intervals": 32,
+          "foot_seconds": 0.266666663320441,
+          "candidate_forward_speed_logical_px_s": 89.3171437979679,
+          "in_place_rms_px_s": 90.6795722667892,
+          "candidate_residual_rms_px_s": 15.659905819032524,
+          "lateral_rms_px_s": 2.83515197723707
+        },
+        "1.0": {
+          "intervals": 42,
+          "foot_seconds": 0.34999999560807876,
+          "candidate_forward_speed_logical_px_s": 84.87209472665901,
+          "in_place_rms_px_s": 86.62491175703668,
+          "candidate_residual_rms_px_s": 17.33790280349416,
+          "lateral_rms_px_s": 3.042729906172701
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Near-ground weighted mesh p05 and toe joint are contact proxies, not support proof.",
+    "+Z forward assumed from front-view calibration; verify orientation in game.",
+    "Fit is in model horizontal plane, not game screen projection.",
+    "No speed or pose changes, no IK, no runtime pass."
+  ]
+}

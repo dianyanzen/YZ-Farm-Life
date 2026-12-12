@@ -1,0 +1,11 @@
+file:///C:/Data%20-%20Dian%20Septian/App/YZ-Farm-Life/YZ-Integration-20261202-152429/experiments/animation-studio/logic-test.mjs:4
+const src=readFileSync(new URL("./index.html",import.meta.url),"utf8").match(/<script>\n([\s\S]*?)\n<\/script>/)[1];
+                                                                                                                ^
+
+TypeError: Cannot read properties of null (reading '1')
+    at file:///C:/Data%20-%20Dian%20Septian/App/YZ-Farm-Life/YZ-Integration-20261202-152429/experiments/animation-studio/logic-test.mjs:4:113
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.1

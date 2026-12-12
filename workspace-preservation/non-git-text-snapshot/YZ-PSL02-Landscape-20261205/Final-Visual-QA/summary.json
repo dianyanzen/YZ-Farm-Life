@@ -1,0 +1,1178 @@
+{
+  "status": "LOCAL_CANVAS_VISUAL_CAPTURE_PASS",
+  "inventorySha256": "cd9473f16f821ba1e084d0efd61ba7d146b5a45cd7f91f86e13f1323409b0685",
+  "additionalAssets": [
+    {
+      "path": "/lab/psl02/assets/procedural/compost.png",
+      "sha256": "71599610bd849acda9112cc263c534e5d39eb98b3c34fe7d31a14e462493126e"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/faucet.png",
+      "sha256": "e717f4544ffa6349c167f2a5248a65fbe8ccb7cf956b64638b54d8daa8fa98ab"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/home-pot.png",
+      "sha256": "ccac468c982154417071d9ad8c2a4c922bb1c116eb7f4f1c150b8ab823068cbc"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/material-bridge.png",
+      "sha256": "9d14a2968bd26963f0e77de9a648c7e6515f9e1ed3ea485b4f44d2cf89acd9bd"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/nursery.png",
+      "sha256": "353bad608d2af676cbbc874796365456416fe86ee55309091f7c1d777d6f8e65"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/shed-woodpile.png",
+      "sha256": "4f1b69a1e8de1a4e235627e9b4e6a965a9ddf1cac6d04f628182aad3a8a904ce"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/tank.png",
+      "sha256": "c55de138ce3e3fa23500ff93a09e2df313b8a282b8d5be034f123e905d8b102a"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/tree1.png",
+      "sha256": "cdfbc03151924f0beadb011af9fbf6d23befcba095446b3e766c09b24df16cea"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/tree2.png",
+      "sha256": "831e2c5f13e30e5b6b550b30ffc0e3556fa9fe5183ac5695ef546bf51276dce7"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/tree3.png",
+      "sha256": "af0295df796b1bafa902af2171a0834b176d3c518376423738c26403034fdeef"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/tree4.png",
+      "sha256": "49df03216d4e324b7d188f3b8a89ef6ae6ca7806341ce435a0826376d886c8a8"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/yard-banana.png",
+      "sha256": "169b172b77765d6123c1447b20162693020115bab3a7f2705a7878f7f361ed49"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/yard-fence.png",
+      "sha256": "2da432a2d69b7c1d964a0f02153b5629771788b54b497656e6ac42bb47eacb81"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/river-rock.png",
+      "sha256": "84380e89799e47b714c87a5e92b0a9ddf748e825085dc10dfbc0fea3569eecea"
+    }
+  ],
+  "entrypointSha256": "c53a5ced4de1cec7529428fe9f817b66b190fce9db34fe8181fbda58b65dfb6a",
+  "rendering": "World V2 Canvas at fixed idle and ambient phase",
+  "results": [
+    {
+      "device": "desktop",
+      "status": "PASS",
+      "layout": {
+        "logicalWorld": [
+          1920,
+          960
+        ],
+        "tile": 40,
+        "bodyHeight": 58,
+        "assetsLoaded": [
+          80,
+          22,
+          355
+        ],
+        "fitsViewport": true,
+        "construction": {
+          "footprints": 19,
+          "clear": 19,
+          "overlaps": 0,
+          "plots": 48,
+          "reachablePlots": 48,
+          "targets": 13,
+          "reachable": 814
+        }
+      },
+      "gameplay": {
+        "input": "mouse",
+        "samplePlot": "2,8",
+        "seeds": 11,
+        "harvest": 1,
+        "day": 4,
+        "irrigationToggleVerified": true,
+        "visibleCropStates": true
+      },
+      "hud": {
+        "day": "4",
+        "seeds": "11",
+        "harvest": "1",
+        "marker": [
+          162,
+          40,
+          38,
+          255
+        ],
+        "passesPointerThrough": true
+      },
+      "network": {
+        "served": 459,
+        "unexpected": 0
+      },
+      "frames": [
+        {
+          "camera": [
+            20,
+            0,
+            640,
+            360
+          ],
+          "tile": [
+            8,
+            3
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [
+            "yard-banana",
+            "yard-fence"
+          ],
+          "file": "desktop-farmhouse-boundary.png",
+          "sha256": "d8d7540882df58d8cccd76123d87c80987e29c392332e6869f7e2febae67e6f3"
+        },
+        {
+          "camera": [
+            0,
+            336,
+            640,
+            360
+          ],
+          "tile": [
+            3,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 1,
+          "renderedPlotAssets": 1,
+          "expectedPlotAssets": 1,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "desktop-south-soil-tilled.png",
+          "sha256": "fd26c9741badff35e848a5d225a145f2dd8f0faae63dd3206c6f4877e2d8d109"
+        },
+        {
+          "camera": [
+            0,
+            336,
+            640,
+            360
+          ],
+          "tile": [
+            3,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 1,
+          "renderedPlotAssets": 1,
+          "expectedPlotAssets": 1,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "desktop-south-soil-wet.png",
+          "sha256": "19004a464eeb4c6467d4be44e9e27794694a665a4d73803e7ecee8ea60ca9286"
+        },
+        {
+          "camera": [
+            0,
+            16,
+            640,
+            360
+          ],
+          "tile": [
+            4,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [
+            "yard-banana",
+            "yard-fence"
+          ],
+          "file": "desktop-house-yard.png",
+          "sha256": "1723743ee0c28856d984b8e236c1c2e51e272d9ed0fa6bf0a59039d73d53e83e"
+        },
+        {
+          "camera": [
+            140,
+            16,
+            640,
+            360
+          ],
+          "tile": [
+            11,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [
+            "yard-fence"
+          ],
+          "file": "desktop-shed-approach.png",
+          "sha256": "e097e8e6239d63998f7963ddf4415d2d441ade4a4e6c396dc710e60c12120e95"
+        },
+        {
+          "camera": [
+            0,
+            136,
+            640,
+            360
+          ],
+          "tile": [
+            5,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 24,
+          "expectedPlotAssets": 24,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [
+            "yard-banana"
+          ],
+          "file": "desktop-north-plots.png",
+          "sha256": "c63aa8b9c230e934f89f97429364a2bd9aa84844b23c681bd934a58c2085a63d"
+        },
+        {
+          "camera": [
+            0,
+            336,
+            640,
+            360
+          ],
+          "tile": [
+            5,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 48,
+          "expectedPlotAssets": 48,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "desktop-south-crop-stages.png",
+          "sha256": "df62da329aebbe63e6800b0cf7a497b18ffaa445a61c763db820df9072f82cec"
+        },
+        {
+          "camera": [
+            60,
+            336,
+            640,
+            360
+          ],
+          "tile": [
+            9,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "desktop-irrigation.png",
+          "sha256": "bade65d493745bc584a6df1e82ae927d3a8469b5d7ea472354d2e77c9a1334ff"
+        },
+        {
+          "camera": [
+            300,
+            0,
+            640,
+            360
+          ],
+          "tile": [
+            15,
+            2
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [
+            "yard-fence"
+          ],
+          "file": "desktop-nursery.png",
+          "sha256": "b1ec5c2bf580241675bcc6961949d37539584e8e4ba1fe4bb2a1e554e664b10c"
+        },
+        {
+          "camera": [
+            1280,
+            496,
+            640,
+            360
+          ],
+          "tile": [
+            43,
+            16
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "desktop-compost.png",
+          "sha256": "ba6d83ca696f3acdce173d41e2edc58fd74886858f22e3de81e15a7eb4b59434"
+        },
+        {
+          "camera": [
+            260,
+            176,
+            640,
+            360
+          ],
+          "tile": [
+            14,
+            8
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "desktop-roadside.png",
+          "sha256": "d32b1a78da3ea165dfc23abf5c11b09b17b4f0df55281d8f7823a5c48142ca99"
+        },
+        {
+          "camera": [
+            620,
+            600,
+            640,
+            360
+          ],
+          "tile": [
+            23,
+            20
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [
+            "river-rock"
+          ],
+          "file": "desktop-river-crossing.png",
+          "sha256": "b2ea02ba868667fd9fc18d769bc5b850ea3520c6133491b727713c5205964862"
+        },
+        {
+          "camera": [
+            1020,
+            136,
+            640,
+            360
+          ],
+          "tile": [
+            33,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "desktop-warung.png",
+          "sha256": "f7767ebfdf67e37821f22ee138a21f470ddf7b38bab08f760a571d9f6c33c3e0"
+        },
+        {
+          "camera": [
+            1280,
+            256,
+            640,
+            360
+          ],
+          "tile": [
+            41,
+            10
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "desktop-east-yard.png",
+          "sha256": "0442b9a4abb4e0c7a015286ebb6d79b2de84eba7c65ee26f730f814402cdb1a0"
+        }
+      ]
+    },
+    {
+      "device": "mobile",
+      "status": "PASS",
+      "layout": {
+        "logicalWorld": [
+          1920,
+          960
+        ],
+        "tile": 40,
+        "bodyHeight": 58,
+        "assetsLoaded": [
+          80,
+          22,
+          355
+        ],
+        "fitsViewport": true,
+        "construction": {
+          "footprints": 19,
+          "clear": 19,
+          "overlaps": 0,
+          "plots": 48,
+          "reachablePlots": 48,
+          "targets": 13,
+          "reachable": 814
+        }
+      },
+      "gameplay": {
+        "input": "touchscreen",
+        "samplePlot": "2,8",
+        "seeds": 11,
+        "harvest": 1,
+        "day": 4,
+        "irrigationToggleVerified": true,
+        "visibleCropStates": true
+      },
+      "hud": {
+        "day": "4",
+        "seeds": "11",
+        "harvest": "1",
+        "marker": [
+          162,
+          40,
+          38,
+          255
+        ],
+        "passesPointerThrough": true
+      },
+      "network": {
+        "served": 459,
+        "unexpected": 0
+      },
+      "frames": [
+        {
+          "camera": [
+            160,
+            0,
+            360,
+            480
+          ],
+          "tile": [
+            8,
+            3
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [
+            "yard-fence"
+          ],
+          "file": "mobile-farmhouse-boundary.png",
+          "sha256": "0916e05de394f5c4d034127e5d2b2207194d89cdca0c279c04c5f83b2422f236"
+        },
+        {
+          "camera": [
+            0,
+            276,
+            360,
+            480
+          ],
+          "tile": [
+            3,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 1,
+          "renderedPlotAssets": 1,
+          "expectedPlotAssets": 1,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "mobile-south-soil-tilled.png",
+          "sha256": "5ad5da8c160198f70b3bd4b8a9fbcb7a3d679fa9bd55425295294503a0fc71fa"
+        },
+        {
+          "camera": [
+            0,
+            276,
+            360,
+            480
+          ],
+          "tile": [
+            3,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 1,
+          "renderedPlotAssets": 1,
+          "expectedPlotAssets": 1,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "mobile-south-soil-wet.png",
+          "sha256": "a101651e725a099f8bcdc3637f9d2b4f7621c30610d56ed24dd16c5a7eb520d2"
+        },
+        {
+          "camera": [
+            0,
+            0,
+            360,
+            480
+          ],
+          "tile": [
+            4,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [
+            "yard-banana",
+            "yard-fence"
+          ],
+          "file": "mobile-house-yard.png",
+          "sha256": "d210c5fbd155b658be9ee5825ede2a20cf533d5efb9a55920d8e0d7dd8902f22"
+        },
+        {
+          "camera": [
+            280,
+            0,
+            360,
+            480
+          ],
+          "tile": [
+            11,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [
+            "yard-fence"
+          ],
+          "file": "mobile-shed-approach.png",
+          "sha256": "70f52051ea42a39e267e52212baa0af0d561ca2a973eec858d825d2830847311"
+        },
+        {
+          "camera": [
+            40,
+            76,
+            360,
+            480
+          ],
+          "tile": [
+            5,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 24,
+          "expectedPlotAssets": 24,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "mobile-north-plots.png",
+          "sha256": "c63579807cb44dda5193570d7f4d8857da9478387b52caddee509d704917e93e"
+        },
+        {
+          "camera": [
+            40,
+            276,
+            360,
+            480
+          ],
+          "tile": [
+            5,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 48,
+          "expectedPlotAssets": 48,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "mobile-south-crop-stages.png",
+          "sha256": "fc5d65e3c1ddc6bf054ff04894adf29906a11b68b7d4e68800e081d7930705c4"
+        },
+        {
+          "camera": [
+            200,
+            276,
+            360,
+            480
+          ],
+          "tile": [
+            9,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "mobile-irrigation.png",
+          "sha256": "76f528d4c5fbb43a8f95e4d8673c9a29fada16328b60360294a0d7e989dee4df"
+        },
+        {
+          "camera": [
+            440,
+            0,
+            360,
+            480
+          ],
+          "tile": [
+            15,
+            2
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "mobile-nursery.png",
+          "sha256": "5c450d836176b030f2e1ee1d72deefe4c8c84c65c987cc5b3c6f143999a18bb4"
+        },
+        {
+          "camera": [
+            1560,
+            436,
+            360,
+            480
+          ],
+          "tile": [
+            43,
+            16
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "mobile-compost.png",
+          "sha256": "37a428f05339c62b5ec81a1fd2aefc00a2e8e0cea64c778856ab23551dcf836d"
+        },
+        {
+          "camera": [
+            400,
+            116,
+            360,
+            480
+          ],
+          "tile": [
+            14,
+            8
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "mobile-roadside.png",
+          "sha256": "508350a14348fdec7662118b68daac70b7d66c24dd4aa5a3cad00bd934f3cb4b"
+        },
+        {
+          "camera": [
+            760,
+            480,
+            360,
+            480
+          ],
+          "tile": [
+            23,
+            20
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [
+            "river-rock"
+          ],
+          "file": "mobile-river-crossing.png",
+          "sha256": "86d21ab038aaa33ade0c6383364f92da59379a672c50c1e2658ca86968e6b1b4"
+        },
+        {
+          "camera": [
+            1160,
+            76,
+            360,
+            480
+          ],
+          "tile": [
+            33,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "mobile-warung.png",
+          "sha256": "6d2235ca520f6631eb4a29ded9e105206f1f300a717e4b708f1bd02efcd78b04"
+        },
+        {
+          "camera": [
+            1480,
+            196,
+            360,
+            480
+          ],
+          "tile": [
+            41,
+            10
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "compost.png",
+            "faucet.png",
+            "home-pot.png",
+            "material-bridge.png",
+            "nursery.png",
+            "shed-woodpile.png",
+            "tank.png",
+            "tree1.png",
+            "tree2.png",
+            "tree3.png",
+            "tree4.png",
+            "yard-banana.png",
+            "yard-fence.png",
+            "river-rock.png"
+          ],
+          "sceneryAnchorsInFrame": [],
+          "file": "mobile-east-yard.png",
+          "sha256": "b70648a83fa89fe48c53994d456ba1ab4a77151c88e72605af79c9bc3634ede8"
+        }
+      ]
+    }
+  ],
+  "ownerVisualApproval": "PENDING"
+}

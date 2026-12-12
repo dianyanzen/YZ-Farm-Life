@@ -1,0 +1,46 @@
+{
+  "source_sha256": "14e01246f5209eaddd6ff1987ce9d282a28809c905e47b02e7ae1511a85d4079",
+  "rows": [
+    {
+      "clip": "Walking",
+      "mode": "source_time",
+      "contact_intervals_left_right": [
+        21,
+        36
+      ],
+      "rms_anchor_velocity_logical_px_s": 113.85228614132326
+    },
+    {
+      "clip": "Walking",
+      "mode": "experimental_distance_timing",
+      "contact_intervals_left_right": [
+        7,
+        15
+      ],
+      "rms_anchor_velocity_logical_px_s": 43.08437472860196
+    },
+    {
+      "clip": "Running",
+      "mode": "source_time",
+      "contact_intervals_left_right": [
+        14,
+        11
+      ],
+      "rms_anchor_velocity_logical_px_s": 145.07843580602324
+    },
+    {
+      "clip": "Running",
+      "mode": "experimental_distance_timing",
+      "contact_intervals_left_right": [
+        7,
+        8
+      ],
+      "rms_anchor_velocity_logical_px_s": 34.83221100070992
+    }
+  ],
+  "limitations": [
+    "Historical ContactIK clip, not the post-merge corrected track.",
+    "0.02 model-unit foot-height and ankle proxies, excluding loop-wrap intervals.",
+    "Analytical phase comparison, not a balance, rendered slip or admission test."
+  ]
+}

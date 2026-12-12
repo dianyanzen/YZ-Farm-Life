@@ -1,0 +1,174 @@
+{
+  "status": "GAME_GEOMETRY_PASS",
+  "sourceCommit": "5bd896744b8daa3b5d725f10c731a68c127c4b4e",
+  "runtimeCoreSha256": "d765f8fbf55f6f225680996c18642c3ffb2defdeaba869f0013a467494876c08",
+  "dimensions": [
+    1920,
+    960
+  ],
+  "audit": {
+    "footprints": 19,
+    "clear": 19,
+    "overlaps": 0,
+    "plots": 48,
+    "reachablePlots": 48,
+    "targets": 13,
+    "reachable": 814
+  },
+  "lockedBoundaryCells": 140,
+  "approaches": {
+    "home": {
+      "point": [
+        3,
+        4
+      ],
+      "steps": 8
+    },
+    "shed": {
+      "point": [
+        11,
+        4
+      ],
+      "steps": 4
+    },
+    "nursery": {
+      "point": [
+        15,
+        2
+      ],
+      "steps": 10
+    },
+    "faucet": {
+      "point": [
+        9,
+        12
+      ],
+      "steps": 6
+    },
+    "tank": {
+      "point": [
+        9,
+        13
+      ],
+      "steps": 7
+    },
+    "warung": {
+      "point": [
+        33,
+        7
+      ],
+      "steps": 51
+    },
+    "benchN": {
+      "point": [
+        34,
+        9
+      ],
+      "steps": 50
+    },
+    "table": {
+      "point": [
+        34,
+        10
+      ],
+      "steps": 49
+    },
+    "benchS": {
+      "point": [
+        34,
+        12
+      ],
+      "steps": 47
+    },
+    "nest": {
+      "point": [
+        37,
+        15
+      ],
+      "steps": 47
+    },
+    "feeder": {
+      "point": [
+        40,
+        14
+      ],
+      "steps": 51
+    },
+    "compost": {
+      "point": [
+        43,
+        16
+      ],
+      "steps": 52
+    },
+    "east": {
+      "point": [
+        45,
+        20
+      ],
+      "steps": 50
+    }
+  },
+  "river": {
+    "ports": [
+      [
+        0.5,
+        0
+      ],
+      [
+        0.5,
+        1
+      ]
+    ],
+    "wetMask": 161,
+    "blockedWet": 148,
+    "deckTiles": 13
+  },
+  "farmToWarung": {
+    "steps": 51,
+    "crossings": [
+      [
+        19,
+        20
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        21,
+        20
+      ],
+      [
+        22,
+        20
+      ],
+      [
+        23,
+        20
+      ],
+      [
+        24,
+        20
+      ],
+      [
+        25,
+        20
+      ]
+    ]
+  },
+  "neighborhoodRoads": [
+    {
+      "side": "north",
+      "sampledCenterlineDistance": 0.09999999999999998,
+      "pilotEnvelopeClearance": 0.01249999999999997
+    },
+    {
+      "side": "south",
+      "sampledCenterlineDistance": 0.09412878857697794,
+      "pilotEnvelopeClearance": 0.006628788576977934
+    }
+  ],
+  "pilotIrrigationToggle": "PASS",
+  "physicalChecks": "REVIEW_REQUIRED: elevation, intake, gravity/pump sizing, drainage outlet, setbacks, structure and approaches"
+}

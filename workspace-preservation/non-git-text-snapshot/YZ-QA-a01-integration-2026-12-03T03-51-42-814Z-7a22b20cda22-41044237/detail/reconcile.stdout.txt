@@ -1,0 +1,48 @@
+{
+  "productionRequired": {
+    "basic": 12,
+    "walk": 24,
+    "run": 24,
+    "weight": 24,
+    "activityBody": 101,
+    "total": 185
+  },
+  "motion": {
+    "total": 84,
+    "existingCandidates": 12,
+    "missing": 72
+  },
+  "activityBody": {
+    "total": 101,
+    "legacyPresent": 91,
+    "missing": 10
+  },
+  "props": {
+    "total": 16,
+    "present": 16
+  },
+  "staged": 185,
+  "errors": [],
+  "candidateCoverage": {
+    "motion": {
+      "required": 84,
+      "staged": 84,
+      "missing": 0
+    },
+    "activityBody": {
+      "required": 101,
+      "staged": 101,
+      "missing": 0
+    },
+    "consumables": {
+      "required": 12,
+      "staged": 12,
+      "missing": 0
+    }
+  },
+  "coverageSemantics": {
+    "motion": "existingCandidates/missing count canonical source/runtime file pairs, not authored intake",
+    "activityBody": "legacyPresent/missing count existing source/runtime file pairs, not authored intake",
+    "candidateCoverage": "hash-verified pending intake only; does not establish visual approval or production admission"
+  }
+}

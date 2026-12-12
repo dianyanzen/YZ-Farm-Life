@@ -1,0 +1,47 @@
+{
+  "sourceSha": "a8e1b36dd45e21f61be1d50b6a615c7c126d5d98",
+  "status": "PASS",
+  "scope": "anonymous static candidate only; visual approval pending",
+  "game": {
+    "footpath": {
+      "tiles": 30,
+      "conflicts": [],
+      "throughFrontages": true,
+      "joinsRoad": true,
+      "startsAtHome": true
+    },
+    "coreChecks": 78,
+    "plots": 48,
+    "reachablePlots": 48,
+    "reachableTiles": 797,
+    "newNpcs": 0
+  },
+  "desktop": {
+    "status": "PASS",
+    "loop": "hoe → plant → water → rest ×3 → ripe → harvest",
+    "harvest": 1,
+    "warehouse": {
+      "status": "PASS",
+      "inventoryReload": true
+    },
+    "coop": {
+      "status": "PASS",
+      "feed": 2,
+      "eggs": 1
+    }
+  },
+  "mobile": {
+    "status": "PASS",
+    "viewport": "390x844",
+    "joystick": "movement event observed",
+    "overflow": false
+  },
+  "landscape": {
+    "status": "PASS",
+    "viewport": "844x390"
+  },
+  "externalRequests": 0,
+  "consoleErrors": 0,
+  "sourceBytes": 100818829,
+  "runtimeBytes": 2271653
+}

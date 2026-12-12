@@ -1,0 +1,122 @@
+{
+  "rows": [
+    {
+      "clip": "Walking",
+      "elapsedSeconds": 1.5,
+      "travelLogicalPx": 200,
+      "currentPhase": {
+        "mode": "current runtime distance phase",
+        "stridePx": 27,
+        "cycles": 7.407407407407407,
+        "cyclesPerSecond": 4.938271604938272,
+        "secondsPerCycle": 0.20249999999999999,
+        "poseChangesPerSecond": 29.62962962962963,
+        "originalClipRate": 5.1028805014527885
+      },
+      "nativePhase": {
+        "mode": "original source clip clock",
+        "stridePx": 137.77777353922525,
+        "cycles": 1.4516129478827737,
+        "cyclesPerSecond": 0.9677419652551826,
+        "secondsPerCycle": 1.0333333015441892,
+        "poseChangesPerSecond": 7.741935722041461,
+        "originalClipRate": 1.0000000000000002
+      },
+      "documentedFullCycle": {
+        "mode": "documented corrected distance phase",
+        "stridePx": 17.357843,
+        "cycles": 11.522168969957846,
+        "cyclesPerSecond": 7.681445979971898,
+        "secondsPerCycle": 0.1301838225,
+        "poseChangesPerSecond": 61.45156783977519,
+        "originalClipRate": 7.937493935117704,
+        "simulatedSkippedAt60Hz": 2
+      },
+      "halfCycleHypothesis": {
+        "cycleLogicalPx": 34.715686,
+        "cyclesPerSecond": 3.840722989985949,
+        "clipRate": 3.968746967558852
+      }
+    },
+    {
+      "clip": "Running",
+      "elapsedSeconds": 0.95,
+      "travelLogicalPx": 200,
+      "currentPhase": {
+        "mode": "current runtime distance phase",
+        "stridePx": 36,
+        "cycles": 5.555555555555555,
+        "cyclesPerSecond": 5.847953216374269,
+        "secondsPerCycle": 0.17099999999999999,
+        "poseChangesPerSecond": 35.08771929824562,
+        "originalClipRate": 3.7037036572283473
+      },
+      "nativePhase": {
+        "mode": "original source clip clock",
+        "stridePx": 133.3333316602205,
+        "cycles": 1.5000000188225198,
+        "cyclesPerSecond": 1.5789473882342313,
+        "secondsPerCycle": 0.6333333253860473,
+        "poseChangesPerSecond": 12.63157910587385,
+        "originalClipRate": 1
+      },
+      "documentedFullCycle": {
+        "mode": "documented corrected distance phase",
+        "stridePx": 36,
+        "cycles": 5.555555555555555,
+        "cyclesPerSecond": 5.847953216374269,
+        "secondsPerCycle": 0.17099999999999999,
+        "poseChangesPerSecond": 46.78362573099415,
+        "originalClipRate": 3.7037036572283473,
+        "simulatedSkippedAt60Hz": 0
+      },
+      "halfCycleHypothesis": {
+        "cycleLogicalPx": 72,
+        "cyclesPerSecond": 2.9239766081871346,
+        "clipRate": 1.8518518286141736
+      }
+    }
+  ],
+  "crossoverWalkStrideLogicalPx": 22.8,
+  "scale": {
+    "logicalTilePx": 20,
+    "hdMultiplier": 2,
+    "hdTilePx": 40,
+    "worldV2Grid": [
+      48,
+      24
+    ],
+    "worldV2LogicalPx": [
+      960,
+      480
+    ],
+    "worldV2HdPx": [
+      1920,
+      960
+    ],
+    "cameraElevationDeg": 25,
+    "modelUnitsAreMeters": false,
+    "standingLogicalPx": 29,
+    "logicalPxPerModelUnit": 19.274924471299094,
+    "texturePxPerModelUnit": 220,
+    "interpretation": "Logical motion travel is measured on the ground plane. HD pixels are a 2x reference and mesh units are not metres. The 25-degree projected silhouette/landmarks do not define travel units. Fit used virtual root travel after removing horizontal hip displacement."
+  },
+  "reconstruction": {
+    "verifiedHistoricalContactIK": {
+      "path": "game-assets/candidates/characters/A01-v3/20261204/rigged-3d/A01_V3_ContactIK_Candidate.glb",
+      "sha256": "14e01246f5209eaddd6ff1987ce9d282a28809c905e47b02e7ae1511a85d4079"
+    },
+    "unifiedAudit": {
+      "path": "tools/a01-glb-renderer/a01-v3-pilot/audit_unified_motion.py",
+      "sha256": "59669c38e0b803aa5ad5519bf64a0f165949e01a919fcf02daff6fd129f51385",
+      "requiredInput": "134c9a21cfa53652b009150c0dfab4d5c6d8acdf70d186a09fd94bb5b9ba6fa5"
+    },
+    "missing": [
+      "Exact FootLock GLB and solve inputs",
+      "Exact HoeImpact GLB",
+      "Scientific Studio builder/template and export handoff"
+    ],
+    "status": "FULL_RECONSTRUCTION_BLOCKED"
+  },
+  "conclusion": "The documents label both fitted values as full-cycle travel. The field engine advances one six-pose cycle per stride and uses two footstep beats per cycle. The fitted walk distance is below the equal-cadence crossover. A half-cycle reinterpretation is a sensitivity test only, pending labeled contact events on the exact tracks."
+}

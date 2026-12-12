@@ -1,0 +1,48 @@
+﻿{
+    "source_revision":  "6f5648245aa960ab388d63bb03d5067c23e4a3d2",
+    "layout_reference":  {
+                             "file":  "YZ-PSL02-Landscape-20261205/Final-Visual-QA/desktop-farmhouse-boundary.png",
+                             "sha256":  "d8d7540882df58d8cccd76123d87c80987e29c392332e6869f7e2febae67e6f3"
+                         },
+    "art_direction_input":  {
+                                "file":  "YZ-Visual-Master-Reference-V1/PSL-02-Visual-Master-Reference-V1-revisi.png",
+                                "sha256":  "09c54821f269538860ecff33e2e269a6f1f5c34eb2e566951972f84294a3c461"
+                            },
+    "prior_runtime_evidence":  {
+                                   "manifest_hashes_verified":  355,
+                                   "runtime_entry_sha256":  "c53a5ced4de1cec7529428fe9f817b66b190fce9db34fe8181fbda58b65dfb6a",
+                                   "core_sha256":  "d765f8fbf55f6f225680996c18642c3ffb2defdeaba869f0013a467494876c08",
+                                   "smoke":  "YZ-PSL02-Landscape-20261205/Final-Smoke-QA/summary.json",
+                                   "visual_evidence":  "YZ-PSL02-Landscape-20261205/Final-Visual-QA/summary.json",
+                                   "scope":  "Existing technical pilot; no art acceptance"
+                               },
+    "title":  "PSL-02 Visual Master Reference V2",
+    "status":  "VISUAL_REVIEW_PENDING",
+    "generation":  {
+                       "tool":  "Native Codex ImageGen",
+                       "calls":  1,
+                       "images":  1,
+                       "output_id":  "exec-8e56b420-3f73-47c6-a42f-ae7cf7bc009d.png",
+                       "prompt_file":  "ImageGen-brief.txt",
+                       "prompt_sha256":  "77badb6f204ccb0fd26eb5052f11f351bcc8018a8d376f1989927e6cffc885e9"
+                   },
+    "master":  {
+                   "file":  "PSL-02-Visual-Master-Reference-V2.png",
+                   "sha256":  "f45071e224cb7e4b4d5bb45e722427d8d66525a2998a1f9474ead715ee2cbab0",
+                   "bytes":  3247670,
+                   "dimensions":  [
+                                      1672,
+                                      941
+                                  ],
+                   "mode":  "RGB",
+                   "use":  "Art direction review only",
+                   "runtime_asset":  false
+               },
+    "qa":  {
+               "local_cpu_tool":  "Pillow 13.0.0",
+               "png_decode":  "PASS",
+               "original_byte_match":  "PASS",
+               "owner_visual_approval":  "PENDING",
+               "runtime_integration":  "NOT_STARTED"
+           }
+}

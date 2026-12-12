@@ -1,0 +1,64 @@
+{
+  "revision": "a5ef739bb377ed987e0064019d8548d7bb910f39",
+  "clean": true,
+  "environmentSources": 22,
+  "scope": "Real PNG experimental Lab smoke; not production admission or visual approval",
+  "frameSet": "legacy v0.1",
+  "framesPerCamera": 128,
+  "results": [
+    {
+      "device": "desktop",
+      "status": "PASS",
+      "loaded": {
+        "size": 128,
+        "label": "legacy v0.1",
+        "anchor": 480,
+        "body": 424.5
+      },
+      "audit": {
+        "footprints": 19,
+        "clear": 19,
+        "overlaps": 0,
+        "plots": 48,
+        "reachablePlots": 48,
+        "targets": 13,
+        "reachable": 304
+      },
+      "walkRunDirections": 4,
+      "environmentDrawn": 22,
+      "environmentObjects": 8,
+      "invalidEnvironmentRetainsSet": true,
+      "canonicalHeight": 29,
+      "invalidFolderRetainsFrames": true,
+      "outboundRequests": 0
+    },
+    {
+      "device": "mobile",
+      "status": "PASS",
+      "loaded": {
+        "size": 128,
+        "label": "legacy v0.1",
+        "anchor": 480,
+        "body": 424.5
+      },
+      "audit": {
+        "footprints": 19,
+        "clear": 19,
+        "overlaps": 0,
+        "plots": 48,
+        "reachablePlots": 48,
+        "targets": 13,
+        "reachable": 304
+      },
+      "walkRunDirections": 4,
+      "environmentDrawn": 22,
+      "environmentObjects": 8,
+      "invalidEnvironmentRetainsSet": true,
+      "canonicalHeight": 29,
+      "invalidFolderRetainsFrames": true,
+      "outboundRequests": 0
+    }
+  ],
+  "visualApproval": "PENDING",
+  "status": "PASS"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "candidate": "/lab/psl02/",
+  "npcActors": 0,
+  "externalRequests": 0,
+  "consoleErrors": 0,
+  "game": {
+    "coreChecks": 71,
+    "plots": 48,
+    "reachablePlots": 48,
+    "reachableTiles": 814,
+    "newNpcs": 0
+  },
+  "desktop": {
+    "status": "PASS",
+    "loop": "hoe → plant → water → rest ×3 → ripe → harvest",
+    "harvest": 1
+  },
+  "mobile": {
+    "status": "PASS",
+    "viewport": "390x844",
+    "joystick": "movement event observed",
+    "overflow": false
+  },
+  "testerLandingRoutes": [
+    "/lab/psl02/",
+    "/lab/psl02-revitalization.html",
+    "/lab/hd-rendering.html",
+    "/lab/psl02-master-v2.png"
+  ],
+  "completedAt": "2026-12-07T01:23:20.363Z"
+}

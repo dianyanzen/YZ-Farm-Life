@@ -1,0 +1,73 @@
+{
+  "revision": "2466c56d91898845b91e9d84b43b6a08619dda12",
+  "clean": true,
+  "environmentSources": 22,
+  "scope": "Real PNG experimental Lab smoke; not production admission or visual approval",
+  "frameSet": "contact-calibrated (camera 25)",
+  "framesPerCamera": 128,
+  "results": [
+    {
+      "device": "desktop",
+      "status": "PASS",
+      "loaded": {
+        "size": 128,
+        "label": "contact-calibrated / kamera 25°",
+        "anchor": 448,
+        "body": 375
+      },
+      "audit": {
+        "footprints": 19,
+        "clear": 19,
+        "overlaps": 0,
+        "plots": 48,
+        "reachablePlots": 48,
+        "targets": 13,
+        "reachable": 304
+      },
+      "walkRunDirections": 4,
+      "environmentDrawn": 22,
+      "environmentObjects": 8,
+      "gaitPilotLoaded": 48,
+      "gaitPreviewDirections": 0,
+      "gaitPreviewStatus": "NOT_APPLICABLE",
+      "invalidGaitRetainsSet": true,
+      "invalidEnvironmentRetainsSet": true,
+      "canonicalHeight": 29,
+      "invalidFolderRetainsFrames": true,
+      "outboundRequests": 0
+    },
+    {
+      "device": "mobile",
+      "status": "PASS",
+      "loaded": {
+        "size": 128,
+        "label": "contact-calibrated / kamera 25°",
+        "anchor": 448,
+        "body": 375
+      },
+      "audit": {
+        "footprints": 19,
+        "clear": 19,
+        "overlaps": 0,
+        "plots": 48,
+        "reachablePlots": 48,
+        "targets": 13,
+        "reachable": 304
+      },
+      "walkRunDirections": 4,
+      "environmentDrawn": 22,
+      "environmentObjects": 8,
+      "gaitPilotLoaded": 48,
+      "gaitPreviewDirections": 0,
+      "gaitPreviewStatus": "NOT_APPLICABLE",
+      "invalidGaitRetainsSet": true,
+      "invalidEnvironmentRetainsSet": true,
+      "canonicalHeight": 29,
+      "invalidFolderRetainsFrames": true,
+      "outboundRequests": 0
+    }
+  ],
+  "visualApproval": "PENDING",
+  "browserSource": "SYSTEM_CHROMIUM",
+  "status": "PASS"
+}

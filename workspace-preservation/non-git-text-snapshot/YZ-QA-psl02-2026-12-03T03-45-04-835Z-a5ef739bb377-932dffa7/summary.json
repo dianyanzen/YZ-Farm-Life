@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "profile": "psl02",
+  "testedSha": "a5ef739bb377ed987e0064019d8548d7bb910f39",
+  "startedAt": "2026-12-03T03:45:04.835Z",
+  "finishedAt": "2026-12-03T03:45:13.705Z",
+  "runPath": "qa-evidence/psl02/2026-12-03/2026-12-03T03-45-04-835Z-a5ef739bb377-932dffa7",
+  "status": "PASS",
+  "exitCode": 0,
+  "runnerFailure": null,
+  "cleanBefore": true,
+  "cleanAfter": true,
+  "sameRevision": true,
+  "visualApproval": "NOT_GRANTED",
+  "releaseApproval": "NOT_GRANTED",
+  "details": {
+    "status": "PASS",
+    "clean": true,
+    "environmentSources": 22,
+    "framesPerCamera": 128,
+    "frameSet": "legacy v0.1",
+    "visualApproval": "PENDING",
+    "results": [
+      {
+        "device": "desktop",
+        "status": "PASS",
+        "failureStage": null,
+        "loaded": {
+          "size": 128,
+          "label": "legacy v0.1",
+          "anchor": 480,
+          "body": 424.5
+        },
+        "audit": {
+          "footprints": 19,
+          "clear": 19,
+          "overlaps": 0,
+          "plots": 48,
+          "reachablePlots": 48,
+          "targets": 13,
+          "reachable": 304
+        },
+        "walkRunDirections": 4,
+        "environmentDrawn": 22,
+        "environmentObjects": 8,
+        "invalidEnvironmentRetainsSet": true,
+        "canonicalHeight": 29,
+        "invalidFolderRetainsFrames": true,
+        "outboundRequests": 0
+      },
+      {
+        "device": "mobile",
+        "status": "PASS",
+        "failureStage": null,
+        "loaded": {
+          "size": 128,
+          "label": "legacy v0.1",
+          "anchor": 480,
+          "body": 424.5
+        },
+        "audit": {
+          "footprints": 19,
+          "clear": 19,
+          "overlaps": 0,
+          "plots": 48,
+          "reachablePlots": 48,
+          "targets": 13,
+          "reachable": 304
+        },
+        "walkRunDirections": 4,
+        "environmentDrawn": 22,
+        "environmentObjects": 8,
+        "invalidEnvironmentRetainsSet": true,
+        "canonicalHeight": 29,
+        "invalidFolderRetainsFrames": true,
+        "outboundRequests": 0
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "desktop-canvas.png",
+      "sha256": "a610bed8f7cc2b788724bf9284405aeb7ad3833d7f12a8c354155331dd0a8a0c"
+    },
+    {
+      "file": "mobile-canvas.png",
+      "sha256": "6b1b35fa339e4e87fb05cea1af14a9dfb849dd9dd5d3d7e85e8f377e8557bebb"
+    }
+  ],
+  "rawLogs": "LOCAL_ONLY"
+}

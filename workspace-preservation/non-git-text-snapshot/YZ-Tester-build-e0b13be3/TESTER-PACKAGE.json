@@ -1,0 +1,31 @@
+{
+  "revision": "e0b13be3f36e1dd87a70a20c7779a48b38492b34",
+  "status": "PASS",
+  "clean": true,
+  "sourceRevision": "2466c56d91898845b91e9d84b43b6a08619dda12",
+  "manifestSha256": "d3d778c69576420ac35be57d1a896faacd89b725915a56815b064be1ae053953",
+  "frames": 128,
+  "environment": 22,
+  "files": 152,
+  "packageSha256": "729adb8b1ba5d84470f8cf50a4d42f4cff61592de5a953c1b8217fb20ee4d599",
+  "results": [
+    {
+      "device": "desktop",
+      "status": "PASS",
+      "autoload": true,
+      "files": 152,
+      "externalRequests": 0,
+      "gameplay": true
+    },
+    {
+      "device": "mobile",
+      "status": "PASS",
+      "autoload": true,
+      "files": 152,
+      "externalRequests": 0,
+      "gameplay": true
+    }
+  ],
+  "stage": "complete",
+  "releaseApproval": "NOT_GRANTED"
+}

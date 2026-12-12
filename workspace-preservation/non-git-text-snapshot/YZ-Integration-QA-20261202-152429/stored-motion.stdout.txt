@@ -1,0 +1,2121 @@
+{
+  "scope": "Committed A01 normalized-motion candidates; no artwork approval or runtime promotion",
+  "alphaThreshold": 50,
+  "scale": 0.02061122956645345,
+  "expected": 84,
+  "technicalPass": 59,
+  "blocked": 25,
+  "productionApproved": 0,
+  "byAction": {
+    "basic": {
+      "required": 12,
+      "technicalPass": 9,
+      "blocked": 3,
+      "heights": {
+        "27": 2,
+        "28": 4,
+        "29": 6
+      }
+    },
+    "walk": {
+      "required": 24,
+      "technicalPass": 24,
+      "blocked": 0,
+      "heights": {
+        "28": 11,
+        "29": 13
+      }
+    },
+    "run": {
+      "required": 24,
+      "technicalPass": 11,
+      "blocked": 13,
+      "heights": {
+        "25": 3,
+        "26": 7,
+        "27": 3,
+        "28": 6,
+        "29": 5
+      }
+    },
+    "weight": {
+      "required": 24,
+      "technicalPass": 15,
+      "blocked": 9,
+      "heights": {
+        "26": 4,
+        "27": 5,
+        "28": 5,
+        "29": 10
+      }
+    }
+  },
+  "results": [
+    {
+      "assetId": "motion:A01/basic/down/frame-00",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/a086e7a4d3b8db1982229944-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/down/frame-00.png",
+      "normalizedSHA256": "771365f2a7c161368fe9ec0f8b6673d3a1b57ad51e2396536979a1fd83dccd5d",
+      "visibleAlphaBounds": [
+        7,
+        1,
+        17,
+        30
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "f4f5d6837f96a73137d0e2ef9c9de205c327f6eee4601ebaa85ef6674c73097f",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/basic/down/frame-01",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/5841c6fabbb03f0c1c96e7ed-v03.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/down/frame-01.png",
+      "normalizedSHA256": "0f457cc838652757dbd2fe69084b6fec48b34cf72dad4783a4706ca952964678",
+      "visibleAlphaBounds": [
+        7,
+        1,
+        16,
+        30
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "c409c77b6c9247cb9e1e9ec869b3a0b144565d6a4309effa213efb2d882954fc",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/basic/down/frame-02",
+      "action": "basic",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/c65bc7e573620a5a83b7f230-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/down/frame-02.png",
+      "normalizedSHA256": "0d9684da5dac9ef513b4c108adc0593fbda21d62a7161135a50cf5ba51f98fb5",
+      "visibleAlphaBounds": [
+        7,
+        1,
+        17,
+        30
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "fdd9995c41824f037f98c130e5a644dba07afc0b6716ffad67aa90e12cfecfc7",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-00",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/6f74daf82e4a36fdc0721cde-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/left/frame-00.png",
+      "normalizedSHA256": "2ce39c8d5a88f8365d52158ea03eb8817955f2ec8e65e8e013724e6ae1b865ee",
+      "visibleAlphaBounds": [
+        6,
+        1,
+        18,
+        30
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "ef382643a75851e03c2427ff6bf28a49a459772fba90bae7562f68a18e898c24",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-01",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/2757dcd29c0ce62f78eab42d-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/left/frame-01.png",
+      "normalizedSHA256": "2e7cec0886c7e6e6458505a4fc595f988a9a36d62ea30d028e51989d4ec90506",
+      "visibleAlphaBounds": [
+        9,
+        1,
+        15,
+        30
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "9ad06edb1157b3649c70cbbe3fe1ad098a3aad99c2c59a3cb6fd7d3d3349c0a2",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/basic/left/frame-02",
+      "action": "basic",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/39d96ffc1ace1fde3effa165-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/left/frame-02.png",
+      "normalizedSHA256": "3b5e17b7a1216b1f8a6d95040a88e683f46cad63b4052534b2e55e381076bf87",
+      "visibleAlphaBounds": [
+        5,
+        2,
+        19,
+        30
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "f0c1e914f7fbca14e36288f48de30a6d9a7cf0bb7356411b2c147204f1f59715",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-00",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/df3a8748b755db12237d1fe2-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/right/frame-00.png",
+      "normalizedSHA256": "c6bec82ed304f8772b1bc01c96b0d59ae811a0116e57f54d38e0b2221cc0f44e",
+      "visibleAlphaBounds": [
+        6,
+        2,
+        18,
+        30
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "c9071dce8cda734c377b790d71816ba81e9d014f1e719ce5126a8d28513e6114",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-01",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/cd786144b4e5056fc40db424-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/right/frame-01.png",
+      "normalizedSHA256": "dd90b561555c7ee2c1844e4deaa9ef79c585bab940f9f80ca1b6ab0281d30967",
+      "visibleAlphaBounds": [
+        10,
+        1,
+        14,
+        30
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "72171163df8ec56dfa341e027650c154d5c12adb01142af552d71255982e4aca",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/basic/right/frame-02",
+      "action": "basic",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/0843fd9f1901f4a764439e7a-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/right/frame-02.png",
+      "normalizedSHA256": "ea6f73070a9dd1cd25383459b8f1a9f2fe67c819358a71859d17ef616f4738e9",
+      "visibleAlphaBounds": [
+        6,
+        3,
+        18,
+        30
+      ],
+      "visibleHeight": 27,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "f2ecfbc6163c50f029aaabad49c232b23618ce454324e80f201f382a32f8e147",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-00",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "left-step",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/469e70bebf74a10e9fd8ec41-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/up/frame-00.png",
+      "normalizedSHA256": "ea0333a8f9e608ee0ed9f1efb6b443878bad32e18382081487d6e1c649d55cd0",
+      "visibleAlphaBounds": [
+        7,
+        2,
+        17,
+        30
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "bb96903e5a84f49152f25a2c34c439f57c16da241dbf9ddd66b4c374ef4fb76d",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-01",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "neutral",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/5c75defd81468dbe62fd8bf9-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/up/frame-01.png",
+      "normalizedSHA256": "b2a839b57704911c4a21d4d11a0c66e3d117acd14da2834e30d8fdb6398b954d",
+      "visibleAlphaBounds": [
+        7,
+        2,
+        17,
+        30
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "95fb6a704880c723936d2836e0069233e9cf78cc05796d40bd2718e8b159a447",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/basic/up/frame-02",
+      "action": "basic",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "right-step",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/bf4effacecd86c2c95f314d5-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/basic/up/frame-02.png",
+      "normalizedSHA256": "99c4b411f764ebcf161f7f3a504fe6df35b9c56a9d241de5242ae96d08d03474",
+      "visibleAlphaBounds": [
+        7,
+        3,
+        17,
+        30
+      ],
+      "visibleHeight": 27,
+      "footAnchor": [
+        12,
+        30
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "11b8b48c4825cf4185c2d00dc17953dc43803b5e71dcab39278ec740d7f7e5ad",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-00",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/bef581d44d36d6463c323652-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-00.png",
+      "normalizedSHA256": "1f04d1ae428ebd8b93d224d2da9905a1488fdbc0c656c699ee5c3c36d06570d7",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "1423b2a025f3cdaa0b82841b55a94212ac1de9f8526248dff3adf0383cc1d74c",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-01",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/cbfbeada9b96e6377914ccb0-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-01.png",
+      "normalizedSHA256": "962fe70b0ca6b1d803fdea9f6368f99805208cfd39a05e9194bd1d6d8da4c75e",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "c955512bd7e40dbee8f447d9ca9299cccf59f811bb4586d5bb506f0f38d4e721",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-02",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/207fc260cdfe30e746ef1c3e-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-02.png",
+      "normalizedSHA256": "b38c04d6cbc683fa97e567e51ad09f1727b56b016fdf2046463047f631dce13e",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "f3395f65e60e87d033de0a9d28aa9303d312d906dbac9de7a161903588ba5f29",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-03",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/f514528bcba11a83aeb5f3a1-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-03.png",
+      "normalizedSHA256": "0b95ef048bc9d01c62fdda07017904d0fa242476518a676b895fe5df26d7ffd3",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "373026e025a5c782de0e375060bd53730cd6d127ea839ebaf18b6b807ce28289",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-04",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/4485c6b0a3eec6616626e73f-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-04.png",
+      "normalizedSHA256": "9aecc309840968f2c1462fc2178f00b9b176e4446227579fbe8bfe032297ea67",
+      "visibleAlphaBounds": [
+        11,
+        8,
+        21,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "96ff31ff49cd2025546b30a612ccfca4821f4b0c7fa5396e0d6881a5372ad777",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/down/frame-05",
+      "action": "walk",
+      "direction": "down",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/b39f65bbd6df3eb4a574cf48-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/down/frame-05.png",
+      "normalizedSHA256": "95a65d89e3e82ba4d713c7cc9ccd441105f0ef364469a6c47f7cde6eca0f7110",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "65912db9255cb441aaf2ea4e71ae665cb0aac36a9a72573951ce8369d3c8ebc0",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-00",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/e0bff42e3531e1d1b72baa11-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-00.png",
+      "normalizedSHA256": "abcdf2ee7a2e6532648e3b104a65fedb9842a9578cf65c21e81722c084621c46",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "8024913250983d33410c9dec25c9916c6877ce5d26761057b226e569c1ad9326",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-01",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/95382f8d13f39c1f1b5afa90-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-01.png",
+      "normalizedSHA256": "db97b7721a5433d5e4155a26511e0f9b3cdc3c31accb4dbc5ebf0eccd626f21b",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "2cb81a86a3421155370c323244679a98abddde142447e54996679686775c1073",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-02",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/12319a8d97bc6244481a01ca-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-02.png",
+      "normalizedSHA256": "1251ff939a5c7dba5b86c21d37c48f6ec06614648fdef7c2b7ef326388652370",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "7346f44440d0bfa10bfac0202d160a41882ce1a28b454985f362850cb43272b8",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-03",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/187f4c05d6f23f3210956c7b-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-03.png",
+      "normalizedSHA256": "7495459561be26a8ba8abc85319f6e0e7498f28c28fcacae02afc41deee16925",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "0921478cb942989954547a839fc4f605d65b7074c01c9f763950f2a5bffe2233",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-04",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/5d9af7fe748f75c615760e1b-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-04.png",
+      "normalizedSHA256": "63756e48019cd2a2c799cca5e7101c320215166c92bb387acf3d243cc9a53f56",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        24,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "f3bf98c10f903bc641704f944d688a63a2017c9d275fc15e2de7152cab880159",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/left/frame-05",
+      "action": "walk",
+      "direction": "left",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/59ca8ed5467f33f0d246d0fd-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/left/frame-05.png",
+      "normalizedSHA256": "9e5df64a2b08dab54380f3cad79e27912182e33908c38b8ffb9a6f25bb8fe452",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "556e5b1649871f09d0f8a10c4bdaa1c89161c00ce5194b5348f890c5fd430538",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-00",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/2e11aab926e2b5ddcf3e145f-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-00.png",
+      "normalizedSHA256": "e836b7bdc074af73fc316cba37618280ea497580e6ed8225535f090519474206",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "638c5e432f2ef31e0ddb6a9d44e467f4ff8a0da0eac1f79c50e2c64c7d855fb4",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-01",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/68e04dbc255e84bc179327c7-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-01.png",
+      "normalizedSHA256": "2faa1d057a5802a31e5dfd037c9a1437d82b513d1c3d47efcd8d8c754ea19086",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "a1c427d45af76bbd4d713a5bd210b712ce511210029e56c521d9d8b6ee8c24f0",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-02",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/f4255c3f0dd7ec142748274b-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-02.png",
+      "normalizedSHA256": "76f2ee2536af093c76cb7496de6f6fa7950a769b8e9f8408f1f28afcf50b330a",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "bbf1eed0dcd48f564d47380fad1fe6d4f6b40ab9c2d9854aa5d1a6b41cc7ddce",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-03",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/6aa0b8d693d510d0f129b0a3-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-03.png",
+      "normalizedSHA256": "2b08ce14ad039492ef82d77f0cf8ebe395781c110a9241b48ade0fa840c05318",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        22,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "5bf82c932ef4c99bfdd371548a89a1dc5810eb60a8fc6557462f18dafffd88b6",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-04",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/4075adc90e2e13c54c9a2c5d-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-04.png",
+      "normalizedSHA256": "243b93ca15c8c3b1911e7ba1d5b4fb061d2f044f3b9b6f45e6a77000f0676755",
+      "visibleAlphaBounds": [
+        8,
+        7,
+        24,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "d5531bd20c877ce32cd1016fc9ef8a7d16a0edcc101aeebce16482db9efdc2fd",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/right/frame-05",
+      "action": "walk",
+      "direction": "right",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/4e85928095af455f93d00d3c-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/right/frame-05.png",
+      "normalizedSHA256": "de53973c89cb1b29c1718991ce170d156536daffb355195f2e6dc94ef17ba6c7",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "d0026cde8439ddc13a44dc9304510c897954311bae347d10e562273694514fda",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-00",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/7d3a68dc2e469a3d3e144c39-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-00.png",
+      "normalizedSHA256": "8924ef2a8003b7055440a813af1ad11997e5635a765c9ecef8aad620482984df",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "58d2ebfd60a50f871415aeea9d107907389835a4eebd54bec90b61ee2cae55fc",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-01",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/a39bd2d85ba58b116f5f144a-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-01.png",
+      "normalizedSHA256": "43a048815185d0811e73564649d01d6589a68f068c0f239a6575089388c9e7a1",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "35c5ca5f3525dab7c4fa2bcd4a32275b63980ee7cd00d8d584608fa87cec871c",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-02",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/34b197613b56af2e9b8bb6ae-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-02.png",
+      "normalizedSHA256": "597c4ee5c772c3169f005afcbb905da192df0e3e2a1f012832d69767d0c310ca",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "a2e2f7ea923ba03409e27dd6d11698dd1b2c37a2fe17b6b0ba88203531bafab3",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-03",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/d7b8a04630daf2e9b709ed80-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-03.png",
+      "normalizedSHA256": "614340c5fd0071b2f5125a974e93cc55c8d195c8579f804014675e4405224fd5",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "e61056149aea5454f46cbf31f7fce45ccbb88c1f0023956092799de385ba5c2b",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-04",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/d481815ce51448253dde49e1-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-04.png",
+      "normalizedSHA256": "ab24cc789c6bfcd81962b1af93dcdd84be6d677b8ca4d962952e12e858228772",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "8cf213efa1e86fab7a8940fbd1fa9f827a04f8c8186204b1ce6559b05cadd587",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/walk/up/frame-05",
+      "action": "walk",
+      "direction": "up",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/20c26a6c7b18f7482f1c4837-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/walk/up/frame-05.png",
+      "normalizedSHA256": "c7605b650468e81952d97ab14fc97426195af452def91c34ff24ee34d3e6a62c",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "ffb71ca8a4b93bb77408260a27cdd33bbbece219cb9a6887b8a3bb38be7cd73e",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-00",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/2e96e7f723b93d1de5c7d116-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-00.png",
+      "normalizedSHA256": "af05813f91447afea5fe1b66aa268559b2c07ec47d3fd825496df2bcb3790390",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "55e6c5935053bd32a211be171fd79ed54c8c2c6c943e6e04ad18ba036089cbd5",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-01",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/63f4f7dd29ccb612bf93723c-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-01.png",
+      "normalizedSHA256": "fcab2a5e6e0181de2f67b719d48eba71b7dff61222ff4d6ef168dff523785497",
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "49c87f33a714f7e03cb886cd7db6f68b0ddb966cb619fc5bb5e0981fe6be6768",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-02",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/16b9db2f57815c025053aeda-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-02.png",
+      "normalizedSHA256": "6ae90863f51a485af5e1e12ed73488d2f9825cebabbb116fea5b969b2fcffc34",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "48e4881ec60608170c12298b4c99c14a839ee7f971e73f2c66d4f3e1fee16e96",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-03",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/b9e82493651121e7cdadac9e-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-03.png",
+      "normalizedSHA256": "22204624128b304a3bae6a7a723b7ade4c9c7d94344ac895cdfd40f0a5e7b25f",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "2b84329ae1e4d7ad45d5b5ae521c53e84d9102cbbfbc3c45943d0066eeb69a1b",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-04",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/eb4cc35eb7b895e474c40905-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-04.png",
+      "normalizedSHA256": "f24321dc09704bd432c3afd9e0e95992402c978ec8e98239cf8090bac0779f50",
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "e15e44cc7f1ce195714c83a5b00d13adae2f8cae640b533e8393e30613644d26",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/down/frame-05",
+      "action": "run",
+      "direction": "down",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/eb9c1b9f0d970f49498eadc5-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/down/frame-05.png",
+      "normalizedSHA256": "79e0ed5cd8e1c4b7b161bc5dd4bf812fac85dd20017a63a3918dab292a45047c",
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "787f7975dabdb619530fd8a6d9ea71938ed1238b580a66e055fa16b6e98f6601",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-00",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/7a211ffc70dbe264c9db1223-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-00.png",
+      "normalizedSHA256": "9abff48f8d376a3af2a05652faddcf910b5312b0dea466f2a56f9b8f1b7494c1",
+      "visibleAlphaBounds": [
+        7,
+        11,
+        26,
+        36
+      ],
+      "visibleHeight": 25,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "4d4e00ea28a355e42afee1d29518304b904b2bae51245d1aba895caccdc775ec",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-01",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/7d8bfd8fe8446849c0a70435-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-01.png",
+      "normalizedSHA256": "6170d3715aa631ee30ed46efdf4049281c1ea9f6196c35b0764b9f52f88ae414",
+      "visibleAlphaBounds": [
+        7,
+        9,
+        25,
+        36
+      ],
+      "visibleHeight": 27,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "26ef963965180eed3264d322986490edb96898f38eb0565f0173ec61537f4f80",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-02",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/ee4e196e48d582e57c5c39f5-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-02.png",
+      "normalizedSHA256": "77f5504463c8ac4929a02ec86dbb522f8646e064078417d21de62afb18710081",
+      "visibleAlphaBounds": [
+        8,
+        10,
+        24,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "166351515883ed32eda24aae3e2ecfc6eba490fc95049c646b5bde75e001a513",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-03",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/fa1fb1010e3137845f8cb897-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-03.png",
+      "normalizedSHA256": "0713820b794cd326420ecfaa3381b22a2d490537b3d018dc3880eb643605892a",
+      "visibleAlphaBounds": [
+        6,
+        10,
+        26,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "fb7110983e9c4f5acc99b37df5c554b2f91a2458c79a19e56f1f760f1030586c",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-04",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/b456985b211a14e5e1b3406a-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-04.png",
+      "normalizedSHA256": "efb17699eb374fc66d01910290814d3cad51a889d29e658c29a234e39b669a3d",
+      "visibleAlphaBounds": [
+        7,
+        11,
+        25,
+        36
+      ],
+      "visibleHeight": 25,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "6bb7113e280a25aa7691bb1f5ec88560fd6ae4607e96f0f5c6bb943148597b89",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/left/frame-05",
+      "action": "run",
+      "direction": "left",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/69324d7b62d2bfec2a380cbc-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/left/frame-05.png",
+      "normalizedSHA256": "602baa2a6e19f3b3290ae642ec7adeb114aaf679207e7a6bdfa15abef3af8bf4",
+      "visibleAlphaBounds": [
+        9,
+        9,
+        23,
+        36
+      ],
+      "visibleHeight": 27,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "8c4d84c6b50019e035887c4062e194ece176065a061fc5ac1140942aaf292374",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-00",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/886c2914e1509e9d5567c572-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-00.png",
+      "normalizedSHA256": "f7a11af75d42335a4315355db92881ad81d45c8f2ea3a7a44016796936db061c",
+      "visibleAlphaBounds": [
+        7,
+        10,
+        25,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "97a7daac630e8c0d89bf5b6988f9dd8605748e5349e36dd659230c7a3fdfd1f9",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-01",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/f9bc4e0367ed4759ca4da77c-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-01.png",
+      "normalizedSHA256": "1a176a36264903872c38e4a0898ad6952bccd735b85003488a9995aac7a6628f",
+      "visibleAlphaBounds": [
+        8,
+        10,
+        24,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "609d14f61cf6a61c560a499581189a3338448dabb8226dd9efd50b2e519ec16c",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-02",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/60138cb424ec2cef0ddde00f-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-02.png",
+      "normalizedSHA256": "7bfed22851eb69e2138a7012f4a42c27b451649047c7773e30a0181e4bbb075f",
+      "visibleAlphaBounds": [
+        8,
+        9,
+        24,
+        36
+      ],
+      "visibleHeight": 27,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "94ac66ba5238b305ba0fa35260b75647a1486a7b3555c3e3c49177f92119c80c",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-03",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/6868a81fe57ed464c15550ea-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-03.png",
+      "normalizedSHA256": "8a40eae4fa491e83dbf9c9c45233979e57cf43cf1779e200ba3731c5f2b2d3f4",
+      "visibleAlphaBounds": [
+        6,
+        10,
+        26,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "c2f32f6eb68af8cf33baa5a1838c2ccdfbd9d5955a1f96f03f2f8fab3b2fffa0",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-04",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/f94c14ddc968fd6fe0f304d6-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-04.png",
+      "normalizedSHA256": "5178f1d54f2dc102b8cf822b2ab5ac43c473376803cc0acaac0830fa3e421b41",
+      "visibleAlphaBounds": [
+        8,
+        11,
+        24,
+        36
+      ],
+      "visibleHeight": 25,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "e99fe40b4a1bfca91ab6393080214a955925dec40e8a47ba4af2240b8d6957bd",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/right/frame-05",
+      "action": "run",
+      "direction": "right",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/a49db4c5514f7b69ee383ca4-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/right/frame-05.png",
+      "normalizedSHA256": "6eb41fef48744269a614969aa5d83ec083bea2c9fe811e67a628fae9d0028d4b",
+      "visibleAlphaBounds": [
+        8,
+        10,
+        24,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "78abd8fb2a7e6056b492e43a768b8ca9cc20008abc45780f17329cff89ddcfc4",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-00",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "cycle-0",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/7881de2bfeaa01dec4b4907a-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-00.png",
+      "normalizedSHA256": "370792f3555e6c766cb8a7926c4a464dcbdc9e3e47868914aea75cf7f231cdb9",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "94c6155368636c56aafa943e0a305abf219a3f2e27bf71b8c6bc1dec9fa425e6",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-01",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "cycle-1",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/c8b3752b98bf3a9b2f25ebc9-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-01.png",
+      "normalizedSHA256": "cad64f53695c33d87d2a5814fb832389232bc0b3f1b2419e178bcfd8f754c7b7",
+      "visibleAlphaBounds": [
+        11,
+        10,
+        21,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "e65364e5282f83b4e7dae16931b3fac68f7be874f450cabd82269fd2737dfde0",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-02",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "cycle-2",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/f7d6e00c2455802d1f4b5365-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-02.png",
+      "normalizedSHA256": "4d2f68b2c61e6aeccfa6f0e1aa1ca28b3181d05669a587bbe0a88f08f31d4a37",
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "bd1e04a38daab1957b680dd7bbd8d976495d0fd2336a0971e3a14b4414fe8556",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-03",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 3,
+      "pose": "cycle-3",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/e93860b335c5f227dd13e742-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-03.png",
+      "normalizedSHA256": "3caf1d41fd3d778dbf91c7da33122012e4d4582ed63264994bb86502f35a69df",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "956dbb2717b38f0ae0ad21d00ec32cb494888a5a08b1aa89d388ac6c5c0f0d81",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-04",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 4,
+      "pose": "cycle-4",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/9b321b5fb6947b56ba6ae372-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-04.png",
+      "normalizedSHA256": "a3d39088ab2c711e81ea07ce5b44debb8b5b1d200cae5272716336a99fad6ec5",
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "656c4a32f5fd7a42012b39362a32dd97a998ec3215de55a9a43e560541cfa298",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/run/up/frame-05",
+      "action": "run",
+      "direction": "up",
+      "frameIndex": 5,
+      "pose": "cycle-5",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/73cd2fca0e244a8ad66bd50a-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/run/up/frame-05.png",
+      "normalizedSHA256": "2c3e3a92623122f56f772e4992ba4c940e778a265a5e23489f5edcc16f97315d",
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "b1e1d9e53b034fc4d8b2b43aacd03fb52514bf245f938e66bf2af18bc2398807",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-00",
+      "action": "weight",
+      "direction": "down",
+      "frameIndex": 0,
+      "pose": "launch",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/cfa84f2717d03ad5a552f378-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down/frame-00.png",
+      "normalizedSHA256": "2cec4f443952decb4404d672c926c123cbe6305c1c5fac81b071d16401a602b6",
+      "visibleAlphaBounds": [
+        9,
+        9,
+        23,
+        36
+      ],
+      "visibleHeight": 27,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "df6c72387365341eb65b9272558ebcf2af18c964cd5c9529fd4c76644e32bda5",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-01",
+      "action": "weight",
+      "direction": "down",
+      "frameIndex": 1,
+      "pose": "turn",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/f40d454705a992f699c3fd3d-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down/frame-01.png",
+      "normalizedSHA256": "91fb9018d3a6f9771488edd7a1c8ceb1ddc2a1234697f80893a4ffffcec38042",
+      "visibleAlphaBounds": [
+        11,
+        9,
+        21,
+        36
+      ],
+      "visibleHeight": 27,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "b1c8a099743713264acad2b447617b44dbec4fbbf45114b0242e84a50999e0c0",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/weight/down/frame-02",
+      "action": "weight",
+      "direction": "down",
+      "frameIndex": 2,
+      "pose": "brake",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/1db421f14d2986b23234b7b0-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down/frame-02.png",
+      "normalizedSHA256": "f4d2a73a9c79c059acf22f0111211fd03dfdd40e23d13198e1396dfa7520f610",
+      "visibleAlphaBounds": [
+        10,
+        10,
+        22,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "738da5d5cf34bc391d6a2b09e4394cf5472b94accdd1e54b647f68353cb081b6",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-00",
+      "action": "weight",
+      "direction": "down-left",
+      "frameIndex": 0,
+      "pose": "launch",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/e2ae1532955d042cd0ffd48c-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-left/frame-00.png",
+      "normalizedSHA256": "fa0d39dff0f2d3538c1a9d81f95081a268fd78b64bfe3707d4d747eb944390ae",
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "e1986a1a29cbd36a9e6be4547e504d75ab0876f67f160172e944d7dbe77efdc0",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-01",
+      "action": "weight",
+      "direction": "down-left",
+      "frameIndex": 1,
+      "pose": "turn",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/a6ce0adbfb0f711bad838402-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-left/frame-01.png",
+      "normalizedSHA256": "37bec6d9bc0232ca75ce6613d1fed1dd537ef83f840952788d3e191a174fbb62",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "96e260f3c02bc2b91409891779951304aa6f7d50360634e14b645af18c98f95f",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/down-left/frame-02",
+      "action": "weight",
+      "direction": "down-left",
+      "frameIndex": 2,
+      "pose": "brake",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/06741ea35fdcaa6b53ce572c-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-left/frame-02.png",
+      "normalizedSHA256": "3587a651fbeff08476e5d47b405cf23e6029bafab257be99f599a8cde4d513dc",
+      "visibleAlphaBounds": [
+        10,
+        9,
+        22,
+        36
+      ],
+      "visibleHeight": 27,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "54733ad7497c1c821065ee85fa145fec3465f8e5b954c676fc7c4c85ac6331b3",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-00",
+      "action": "weight",
+      "direction": "left",
+      "frameIndex": 0,
+      "pose": "launch",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/de113a3d63fe085ca0abdd41-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/left/frame-00.png",
+      "normalizedSHA256": "7806e4cc3f4ad0f485ee49514e7b1656ecde6f7d7ff41a40fd47a75257b66b86",
+      "visibleAlphaBounds": [
+        8,
+        9,
+        23,
+        36
+      ],
+      "visibleHeight": 27,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "2ae0eae5e81e9d724229f2801af9f89dbe5026f37560bfe09afb64a9c818a676",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-01",
+      "action": "weight",
+      "direction": "left",
+      "frameIndex": 1,
+      "pose": "turn",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/89bb517dc32e8edf9cd0e2e6-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/left/frame-01.png",
+      "normalizedSHA256": "19d0004824a194ef4507bb7416aebf1a20e231b86051e2fed792238296b928d4",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "53384116278cdebba7bc0b80368040518fa06a41234f7a6a4c4d64eb45742956",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/left/frame-02",
+      "action": "weight",
+      "direction": "left",
+      "frameIndex": 2,
+      "pose": "brake",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/9a1db8f9255f25b5c6aa750b-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/left/frame-02.png",
+      "normalizedSHA256": "e58f43409d109cd960f454efbcde885388f525d90bf30c63f870240b4869c832",
+      "visibleAlphaBounds": [
+        9,
+        9,
+        23,
+        36
+      ],
+      "visibleHeight": 27,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "7c320a78a6f115eb93b1c658287a77fd3d15e3ce827f6e5fd7940f1bf8f051f9",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-00",
+      "action": "weight",
+      "direction": "up-left",
+      "frameIndex": 0,
+      "pose": "launch",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/1a7e2c6d3b505b55dbe03fe1-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-left/frame-00.png",
+      "normalizedSHA256": "b289e7be5a75d480f89b6c479231f0b3d8742e9b895614b84502dbceedfdd316",
+      "visibleAlphaBounds": [
+        9,
+        10,
+        23,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "30bb99475fbdb0bb3af70650fe7ee2e99d22ca134f061dd897545a84e6a6c5f3",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-01",
+      "action": "weight",
+      "direction": "up-left",
+      "frameIndex": 1,
+      "pose": "turn",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/01a2f852d0aa0dd47ac09f20-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-left/frame-01.png",
+      "normalizedSHA256": "40bd0d75c1463164068df309ebed94fe96f9adc4b7517f460cd8a4d0826cb2a3",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "1676db0f51e4cf78ef1625a5ac656742821892c308bafa81537010be6ebcae22",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/up-left/frame-02",
+      "action": "weight",
+      "direction": "up-left",
+      "frameIndex": 2,
+      "pose": "brake",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/e5ff8b48a74d1b55b3584f0a-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-left/frame-02.png",
+      "normalizedSHA256": "e3f0d8f9b062433dbb090682fed581e75011a75797aa41d4aa82bbd7f02fe881",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "81a2992e7f11115466945eebe7e965dbad580b0bd1a2b39086a35d720c965a47",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-00",
+      "action": "weight",
+      "direction": "up",
+      "frameIndex": 0,
+      "pose": "launch",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/b76ea97b4cf7a0f9bc150129-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up/frame-00.png",
+      "normalizedSHA256": "dd24665ce1329af024dab7b54d3d7c5faca93848367db8297c27fe35ccf6d245",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "c17f4b9d710738d4480419b5e74bc85f675cab8da98932d3ca991ba792c7c27e",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-01",
+      "action": "weight",
+      "direction": "up",
+      "frameIndex": 1,
+      "pose": "turn",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/765e77dd5e57aa549f2e7334-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up/frame-01.png",
+      "normalizedSHA256": "776b47293a2794f0a24a716cbc63502b0628a06f62c529198d591b04f3ced845",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "6d59bab5ddd32b968e0ebae5975dde31a262d13380b6f7131f5fc98858dbf88e",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/up/frame-02",
+      "action": "weight",
+      "direction": "up",
+      "frameIndex": 2,
+      "pose": "brake",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/9e30bacc64d133b6876a5c2d-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up/frame-02.png",
+      "normalizedSHA256": "77eb7784584e328ca589cd60af1e4e15b91ae5424b55264c5772d197ca2927f9",
+      "visibleAlphaBounds": [
+        10,
+        10,
+        23,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "b847061d233c64c17106e62b4f645ffaee107632cc40237f9e6b0b97db5e328e",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-00",
+      "action": "weight",
+      "direction": "up-right",
+      "frameIndex": 0,
+      "pose": "launch",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/62c2d9c58401ccbb3c9804df-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-right/frame-00.png",
+      "normalizedSHA256": "1016eecede17ddeb6a4106ca091bca71a0759313f4cec43b5f20574b97b85a8f",
+      "visibleAlphaBounds": [
+        9,
+        7,
+        23,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "b68aac2f5f790c212176d4c4d69d1f1b7a5fcd1c0826325ef3e1887c4f4a853d",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-01",
+      "action": "weight",
+      "direction": "up-right",
+      "frameIndex": 1,
+      "pose": "turn",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/4f5b6f8992e8700b10aed77e-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-right/frame-01.png",
+      "normalizedSHA256": "aef8ad870b516284e3ce1fd5f94bc36cf975521b602fa003f95f35fb05198533",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "cb1c6aa026c5df2be147ee508e624a976fe4023286c3ce98d7b075a213a2cc3e",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/up-right/frame-02",
+      "action": "weight",
+      "direction": "up-right",
+      "frameIndex": 2,
+      "pose": "brake",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/8240279e5ac424bc2dea7cf0-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/up-right/frame-02.png",
+      "normalizedSHA256": "9b7ba7bd8be86a904fe8400ddabfee721e4b3aec9b2377500b84d60126e65fda",
+      "visibleAlphaBounds": [
+        10,
+        7,
+        22,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "e7fe9c34706f50f0364875a354e77780b1c198d47a8fe86a8c903478dce1b5e1",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-00",
+      "action": "weight",
+      "direction": "right",
+      "frameIndex": 0,
+      "pose": "launch",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/2b34ac06e7ab035d856808e3-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/right/frame-00.png",
+      "normalizedSHA256": "fce6c6e1ed8f9faf7821df2487477ba0098aa6e47efb41c0984538ff4d39f5a3",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        22,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "9a91d2242ef57c5b88b5fc95377d31464847eeb62c420e6a53670474a1b1f2bd",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-01",
+      "action": "weight",
+      "direction": "right",
+      "frameIndex": 1,
+      "pose": "turn",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/3d42cc3a3c5f86c73798d6c6-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/right/frame-01.png",
+      "normalizedSHA256": "e5a78c460eef9a603f048a5374c7575fe8dbfcb5fa00e4b4bf237b45f25840de",
+      "visibleAlphaBounds": [
+        12,
+        7,
+        19,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "53307cbfabe4cf83c660e7cd8dcd0d2972ac36b220aa7b511cdf88cc81b83fd5",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/right/frame-02",
+      "action": "weight",
+      "direction": "right",
+      "frameIndex": 2,
+      "pose": "brake",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/1f0b8209aaf4bee82c96a249-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/right/frame-02.png",
+      "normalizedSHA256": "e09604b1791466c88d1312f7f30978607c91af3f32037083bd38044387c70d26",
+      "visibleAlphaBounds": [
+        9,
+        10,
+        23,
+        36
+      ],
+      "visibleHeight": 26,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [
+        "visible body height outside pilot bounds"
+      ],
+      "visibleFingerprintSHA256": "893110ecb6341dd5398c8879de969c97e3f08dc1c20a6e28d83f94482068db91",
+      "status": "BLOCKED"
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-00",
+      "action": "weight",
+      "direction": "down-right",
+      "frameIndex": 0,
+      "pose": "launch",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/df146274867d052d79c0693e-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-right/frame-00.png",
+      "normalizedSHA256": "93516214c0e49ca961924e049d91c566cde43cd3aa8de2c506c4fd26d135b00f",
+      "visibleAlphaBounds": [
+        9,
+        8,
+        23,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "ba6cbb12d8e84e068ebcff2198fdde97531f5b6bdd8fbebfd3cfcdc9b4ad0a85",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-01",
+      "action": "weight",
+      "direction": "down-right",
+      "frameIndex": 1,
+      "pose": "turn",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/cee41fa6dc062ce0d6938916-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-right/frame-01.png",
+      "normalizedSHA256": "730ef10f6aa32516f2f27a0c2c05221b538fda7bfd0a38f711871d890fcaed61",
+      "visibleAlphaBounds": [
+        11,
+        7,
+        21,
+        36
+      ],
+      "visibleHeight": 29,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "38b71197a5e8d0120807536511ddeec8f7fb885cf659da6f85771cb61acc56c6",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    },
+    {
+      "assetId": "motion:A01/weight/down-right/frame-02",
+      "action": "weight",
+      "direction": "down-right",
+      "frameIndex": 2,
+      "pose": "brake",
+      "sourcePath": "game-assets/candidates/characters/A01-v2/individual/813607bfb2be0de770d2e1fe-v01.png",
+      "normalizedPath": "game-assets/candidates/characters/A01-v2/normalized-motion/weight/down-right/frame-02.png",
+      "normalizedSHA256": "3c052d5c5b6ad261809cdb81bd822203a27441e344479844d51bf71344cd84a4",
+      "visibleAlphaBounds": [
+        10,
+        8,
+        22,
+        36
+      ],
+      "visibleHeight": 28,
+      "footAnchor": [
+        16,
+        36
+      ],
+      "errors": [],
+      "visibleFingerprintSHA256": "0ffc40787a594513a25967dba6bd15613f9b8d02d321b489aa182463f1b85f6f",
+      "status": "TECHNICAL_CANDIDATE_PASS_VISUAL_PENDING"
+    }
+  ]
+}

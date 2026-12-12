@@ -1,0 +1,56 @@
+{
+  "status": "CANDIDATES_ONLY",
+  "runtimeApproved": false,
+  "assets": [
+    {
+      "file": "ENV-001-grass-candidate.png",
+      "bytes": 2500049,
+      "sha256": "3bd588756afdf38e80cd2ed4c4958cbad919c9bdb4c4022a596baed19dc27105",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "alpha_range": [
+        255,
+        255
+      ],
+      "visible_bounds_alpha_gt_50": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "provenance": "Native Codex ImageGen; independent render using approved Visual Master Reference as a style reference",
+      "mean_rgb_adjacent_delta": [
+        4.02,
+        4.01
+      ],
+      "mean_rgb_opposite_edge_delta": [
+        9.4,
+        11.12
+      ]
+    },
+    {
+      "file": "ENV-005-tilled-soil-candidate.png",
+      "bytes": 1322466,
+      "sha256": "c54c6041e5b098ea2439d62f61258b4896246c9a8dbf7984b2fc34c74063c278",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bounds_alpha_gt_50": [
+        152,
+        215,
+        1098,
+        997
+      ],
+      "provenance": "Native Codex ImageGen; independent render using approved Visual Master Reference as a style reference"
+    }
+  ]
+}

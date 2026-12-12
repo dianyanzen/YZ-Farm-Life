@@ -1,0 +1,30 @@
+{
+  "status": "BROWSER_SMOKE_PASS",
+  "world": "HD_WORLD_V2",
+  "results": [
+    {
+      "device": "desktop",
+      "status": "PASS",
+      "frames": 80,
+      "environment": 22,
+      "procedural": 355,
+      "files": 459,
+      "externalRequests": 0,
+      "gameplay": true,
+      "invalidImportRejected": true
+    },
+    {
+      "device": "mobile",
+      "status": "PASS",
+      "frames": 80,
+      "environment": 22,
+      "procedural": 355,
+      "files": 459,
+      "externalRequests": 0,
+      "gameplay": true,
+      "invalidImportRejected": true
+    }
+  ],
+  "visualApproval": "NOT_GRANTED",
+  "runtimeRelease": "NOT_GRANTED"
+}

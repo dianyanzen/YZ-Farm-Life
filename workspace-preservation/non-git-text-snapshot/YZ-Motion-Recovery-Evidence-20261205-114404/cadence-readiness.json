@@ -1,0 +1,77 @@
+{
+  "scope": "Deterministic comparison from prior WalkPath samples and current field-engine constants. No new rendering, physical contact, joint or performance claims.",
+  "rows": [
+    {
+      "clip": "Walking",
+      "distancePx": 200,
+      "elapsedSeconds": 1.5,
+      "modes": [
+        {
+          "mode": "current runtime distance phase",
+          "stridePx": 27,
+          "cycles": 7.407407407407407,
+          "cyclesPerSecond": 4.938271604938272,
+          "secondsPerCycle": 0.20249999999999999,
+          "poseChangesPerSecond": 29.62962962962963,
+          "originalClipRate": 5.1028805014527885
+        },
+        {
+          "mode": "original source clip clock",
+          "stridePx": 137.77777353922525,
+          "cycles": 1.4516129478827737,
+          "cyclesPerSecond": 0.9677419652551826,
+          "secondsPerCycle": 1.0333333015441892,
+          "poseChangesPerSecond": 7.741935722041461,
+          "originalClipRate": 1.0000000000000002
+        },
+        {
+          "mode": "documented corrected distance phase",
+          "stridePx": 17.357843,
+          "cycles": 11.522168969957846,
+          "cyclesPerSecond": 7.681445979971898,
+          "secondsPerCycle": 0.1301838225,
+          "poseChangesPerSecond": 61.45156783977519,
+          "originalClipRate": 7.937493935117704,
+          "simulatedSkippedAt60Hz": 2
+        }
+      ],
+      "exactPostMergeRendered": "BLOCKED_PACKAGE_NOT_RECOVERED"
+    },
+    {
+      "clip": "Running",
+      "distancePx": 200,
+      "elapsedSeconds": 0.95,
+      "modes": [
+        {
+          "mode": "current runtime distance phase",
+          "stridePx": 36,
+          "cycles": 5.555555555555555,
+          "cyclesPerSecond": 5.847953216374269,
+          "secondsPerCycle": 0.17099999999999999,
+          "poseChangesPerSecond": 35.08771929824562,
+          "originalClipRate": 3.7037036572283473
+        },
+        {
+          "mode": "original source clip clock",
+          "stridePx": 133.3333316602205,
+          "cycles": 1.5000000188225198,
+          "cyclesPerSecond": 1.5789473882342313,
+          "secondsPerCycle": 0.6333333253860473,
+          "poseChangesPerSecond": 12.63157910587385,
+          "originalClipRate": 1
+        },
+        {
+          "mode": "documented corrected distance phase",
+          "stridePx": 36,
+          "cycles": 5.555555555555555,
+          "cyclesPerSecond": 5.847953216374269,
+          "secondsPerCycle": 0.17099999999999999,
+          "poseChangesPerSecond": 46.78362573099415,
+          "originalClipRate": 3.7037036572283473,
+          "simulatedSkippedAt60Hz": 0
+        }
+      ],
+      "exactPostMergeRendered": "BLOCKED_PACKAGE_NOT_RECOVERED"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "LOCAL_REVIEW_ONLY",
+  "phase": "waterways",
+  "before_entry_sha256": "a36664f12952ea48be3457508867e9af2a494b20cdef8dfba8e1a87728ea4e2a",
+  "after_entry_sha256": "9d4285ef9988fa372cb1345b89e8c11af6d6243b88305c0a30163bdc9af7af43",
+  "assets": [
+    {
+      "master": "PSL-02-water.png",
+      "source_sha256": "2937d3c637a5ccedf0d7a47c79199b44a752506cd3057246fcb9cc519883039b",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "runtime": "material-water.png",
+      "runtime_sha256": "af8a9c643d68bfa0ecb229b3ff3e3b88f66e5d4d88b3a9ea7238da1c155c64f5",
+      "runtime_dimensions": [
+        128,
+        128
+      ],
+      "baseline_sha256": "a77e46bfef413d6e4c8e6ee9fe53a526e12be4f083763ddd54df083ae21f0a8b",
+      "owner": "PSL-02",
+      "provenance": "Native Codex ImageGen",
+      "repeat_edge_delta_before": [
+        4.580729166666667,
+        3.953125
+      ],
+      "repeat_edge_delta_after": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "master": "PSL-02-bridge.png",
+      "source_sha256": "2c587c86e560aa18ec4cf8ccae49196744e88527a216d80509c2fbd38cd30759",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "runtime": "material-bridge.png",
+      "runtime_sha256": "9d14a2968bd26963f0e77de9a648c7e6515f9e1ed3ea485b4f44d2cf89acd9bd",
+      "runtime_dimensions": [
+        128,
+        128
+      ],
+      "baseline_sha256": null,
+      "owner": "deck",
+      "provenance": "Native Codex ImageGen",
+      "repeat_edge_delta_before": [
+        3.2682291666666665,
+        2.625
+      ],
+      "repeat_edge_delta_after": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

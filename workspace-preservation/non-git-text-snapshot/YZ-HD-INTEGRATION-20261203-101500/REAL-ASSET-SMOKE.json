@@ -1,0 +1,35 @@
+{
+  "scope": "Real PNG experimental Lab smoke; not production admission or visual approval",
+  "frameSet": "legacy v0.1",
+  "framesPerCamera": 128,
+  "results": [
+    {
+      "device": "desktop",
+      "status": "PASS",
+      "loaded": {
+        "size": 128,
+        "label": "legacy v0.1",
+        "anchor": 480,
+        "body": 424.5
+      },
+      "walkRunDirections": 4,
+      "invalidFolderRetainsFrames": true,
+      "outboundRequests": 0
+    },
+    {
+      "device": "mobile",
+      "status": "PASS",
+      "loaded": {
+        "size": 128,
+        "label": "legacy v0.1",
+        "anchor": 480,
+        "body": 424.5
+      },
+      "walkRunDirections": 4,
+      "invalidFolderRetainsFrames": true,
+      "outboundRequests": 0
+    }
+  ],
+  "visualApproval": "PENDING",
+  "status": "PASS"
+}

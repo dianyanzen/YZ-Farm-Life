@@ -1,0 +1,66 @@
+{
+  "source_sha256": "14e01246f5209eaddd6ff1987ce9d282a28809c905e47b02e7ae1511a85d4079",
+  "inventory_mismatches": [],
+  "clips": {
+    "Running": {
+      "samples": 95,
+      "min_mesh_world": 0.00022193606276502478,
+      "foot_min_world": [
+        0.0016085515582453924,
+        0.00022193606276502478
+      ],
+      "foot_max_world": [
+        0.5380677098254971,
+        0.45210538602486805
+      ],
+      "contact_samples_at_2cm": [
+        19,
+        29
+      ],
+      "mean_spine_forward_lean_deg": 10.302140830444,
+      "minmax_spine_lean_deg": [
+        7.285494983667328,
+        14.451454849056107
+      ],
+      "toe_contact_proxy": {
+        "samples": 36,
+        "inferred_forward_speed_world_per_second": 3.3940486502339455,
+        "horizontal_residual_rms_world_per_second": 0.44437265282807686,
+        "per_side_contact_intervals": [
+          14,
+          22
+        ]
+      }
+    },
+    "Walking": {
+      "samples": 152,
+      "min_mesh_world": 0.0002094973400031397,
+      "foot_min_world": [
+        0.013641402877676963,
+        0.0002094973400031397
+      ],
+      "foot_max_world": [
+        0.10462339688100103,
+        0.061728044878465366
+      ],
+      "contact_samples_at_2cm": [
+        31,
+        64
+      ],
+      "mean_spine_forward_lean_deg": 1.2041790537424653,
+      "minmax_spine_lean_deg": [
+        -0.9324564893493064,
+        3.3990957311276557
+      ],
+      "toe_contact_proxy": {
+        "samples": 74,
+        "inferred_forward_speed_world_per_second": 0.9370787190712271,
+        "horizontal_residual_rms_world_per_second": 0.20754080307525744,
+        "per_side_contact_intervals": [
+          24,
+          50
+        ]
+      }
+    }
+  }
+}

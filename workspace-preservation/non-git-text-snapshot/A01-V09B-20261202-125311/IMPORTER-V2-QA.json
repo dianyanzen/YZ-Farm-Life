@@ -1,0 +1,19 @@
+{
+  "status": "TECHNICAL_QA_PASS",
+  "environment_lock": "PASS",
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "Pillow": "13.0.0",
+    "numba": "0.68.1",
+    "llvmlite": "0.50.0"
+  },
+  "frames": 128,
+  "existing_candidate": "PASS_READ_ONLY",
+  "fresh_import": "PASS",
+  "idempotent_import": "PASS",
+  "partial_recovery": "PASS",
+  "conflict_protection": "PASS",
+  "visual_qa": "PENDING"
+}

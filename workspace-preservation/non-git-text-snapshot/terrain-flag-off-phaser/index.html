@@ -1,0 +1,24 @@
+<!doctype html><html lang="id"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"><style>body{margin:0}button{cursor:pointer;font:inherit}*{box-sizing:border-box}</style><div id="root"></div><script>
+const nativeFetch = window.fetch.bind(window);
+const storageKey = 'yz-test-save';
+window.fetch = async (url, options = {}) => {
+  if (url === '/api/auth/session') {
+    return Response.json({user:{id:'10000000-0000-0000-0000-000000000001'}});
+  }
+  if (url !== '/api/game/save') return nativeFetch(url, options);
+
+  const current = JSON.parse(localStorage.getItem(storageKey) || '{"data":null}');
+  if (options.method !== 'PUT') return Response.json(current);
+  window.__saveAttempts = (window.__saveAttempts || 0) + 1;
+  if (window.__failSave) return Response.json({error:'offline'}, {status:503});
+
+  const {data, expectedUpdatedAt} = JSON.parse(options.body);
+  if (expectedUpdatedAt !== (current.updatedAt ?? null)) {
+    return Response.json({error:'conflict'}, {status:409});
+  }
+  const previousTime = current.updatedAt ? Date.parse(current.updatedAt) : 0;
+  const updatedAt = new Date(Math.max(Date.now(), previousTime + 1)).toISOString();
+  localStorage.setItem(storageKey, JSON.stringify({data, updatedAt}));
+  return Response.json({updatedAt});
+};
+</script><script src="/app.js"></script></html>

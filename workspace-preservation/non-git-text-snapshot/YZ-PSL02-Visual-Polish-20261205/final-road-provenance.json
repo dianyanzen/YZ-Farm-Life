@@ -1,0 +1,33 @@
+{
+  "status": "LOCAL_REVIEW_ONLY",
+  "phase": "road",
+  "before_entry_sha256": "3ce7f431f5b3235bdfceefd68b288702d87a235816e1b0633f3d60fc2cee30f9",
+  "after_entry_sha256": "21fe4c978c71a47952d612c89fe0556f7ae0175dd3494f4a2d53e13b24d1ba7e",
+  "assets": [
+    {
+      "master": "ENV-009-road.png",
+      "source_sha256": "fe6baf001335971e76795dba7b3f9318df333af85b1821948bbf1c50d10650fc",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "runtime": "material-road.png",
+      "runtime_sha256": "33566c6cb0023678c894e2d84c75f973e59899c42e97c10064d8577871abbdaa",
+      "runtime_dimensions": [
+        128,
+        128
+      ],
+      "baseline_sha256": "b0abbe45b99547514ebeb85a14a148208f29ec8c9a0d82742cbe35f4fc56ae8a",
+      "owner": "PSL-02",
+      "provenance": "Native Codex ImageGen",
+      "repeat_edge_delta_before": [
+        2.9557291666666665,
+        3.265625
+      ],
+      "repeat_edge_delta_after": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

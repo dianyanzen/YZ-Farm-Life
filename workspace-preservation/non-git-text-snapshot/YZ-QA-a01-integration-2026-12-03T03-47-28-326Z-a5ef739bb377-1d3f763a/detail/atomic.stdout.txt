@@ -1,0 +1,748 @@
+{
+  "policy": "100% individual files; no shared or packed assets",
+  "strict": true,
+  "scannedGameSourceFiles": 66,
+  "detectedLegacyUsage": 10,
+  "byRule": {
+    "source-rectangle-crop": 3,
+    "css-sheet-scaling-review": 1,
+    "css-position-review": 1,
+    "packed-texture-loader": 3,
+    "frame-selection-review": 2
+  },
+  "findings": [
+    {
+      "rule": "source-rectangle-crop",
+      "path": "public/game/atlas/index.html",
+      "line": 14,
+      "excerpt": "im.onload=()=>{if(request!==token)return;const ctx=canvas.getContext('2d');if(x===null&&y===null)ctx.drawImage(im,0,0,w,h);else ctx.drawImage(im,x,y,w,h,0,0,w,h);statusLine.textContent=kind==='Tanaman'?(individualStages?"
+    },
+    {
+      "rule": "css-sheet-scaling-review",
+      "path": "src/app/game/dialogue-panel.tsx",
+      "line": 33,
+      "excerpt": "backgroundSize: \"800% 100%\","
+    },
+    {
+      "rule": "css-position-review",
+      "path": "src/app/game/dialogue-panel.tsx",
+      "line": 34,
+      "excerpt": "backgroundPosition: `${(column / 7) * 100}% center`,"
+    },
+    {
+      "rule": "source-rectangle-crop",
+      "path": "src/lib/game/draw-world.ts",
+      "line": 89,
+      "excerpt": "ctx!.drawImage(image,column*width,row*height,width,height,x,y,width,height);"
+    },
+    {
+      "rule": "source-rectangle-crop",
+      "path": "src/lib/game/draw-world.ts",
+      "line": 228,
+      "excerpt": "ctx!.drawImage(art.people, frame*24, row*32, 24, 32, Math.round(x*T)-2, Math.round(y*T)-12, 24, 32);"
+    },
+    {
+      "rule": "packed-texture-loader",
+      "path": "src/lib/game/phaser-world.ts",
+      "line": 106,
+      "excerpt": "this.load.spritesheet(\"yz-people\", \"/game/assets/characters/stage1.png\", { frameWidth: 24, frameHeight: 32 });"
+    },
+    {
+      "rule": "packed-texture-loader",
+      "path": "src/lib/game/phaser-world.ts",
+      "line": 107,
+      "excerpt": "this.load.spritesheet(\"yz-gaits\", \"/game/assets/characters/yanzen-gaits.png\", { frameWidth: 32, frameHeight: 40 });"
+    },
+    {
+      "rule": "packed-texture-loader",
+      "path": "src/lib/game/phaser-world.ts",
+      "line": 108,
+      "excerpt": "this.load.spritesheet(\"yz-turns\", \"/game/assets/characters/yanzen-turns.png\", { frameWidth: 32, frameHeight: 40 });"
+    },
+    {
+      "rule": "frame-selection-review",
+      "path": "src/lib/game/phaser-world.ts",
+      "line": 159,
+      "excerpt": "else sprite.setTexture(\"yz-people\",legacyFrame);"
+    },
+    {
+      "rule": "frame-selection-review",
+      "path": "src/lib/game/phaser-world.ts",
+      "line": 484,
+      "excerpt": "this.actor.setTexture(texture, spriteFrame)"
+    }
+  ],
+  "parseErrors": [],
+  "knownPackedMediaPresent": [
+    "public/game/assets/characters/portraits.png",
+    "public/game/assets/characters/stage1.png",
+    "public/game/assets/characters/yanzen-gaits.png",
+    "public/game/assets/characters/yanzen-turns.png",
+    "public/game/assets/portraits/A01.png",
+    "public/game/assets/portraits/A02.png",
+    "public/game/assets/portraits/A03.png",
+    "public/game/assets/portraits/A04.png",
+    "public/game/assets/portraits/A05.png",
+    "public/game/assets/portraits/A06.png",
+    "public/game/assets/portraits/A07.png",
+    "public/game/assets/portraits/A08.png",
+    "public/game/assets/portraits/A09.png",
+    "public/game/assets/portraits/A10.png",
+    "public/game/assets/portraits/A11.png",
+    "public/game/assets/portraits/A12.png",
+    "public/game/assets/portraits/A13.png",
+    "public/game/assets/portraits/A14.png",
+    "public/game/assets/portraits/A15.png",
+    "public/game/assets/portraits/A16.png",
+    "public/game/assets/portraits/C01.png",
+    "public/game/assets/portraits/C02.png",
+    "public/game/assets/portraits/C03.png",
+    "public/game/assets/portraits/C04.png",
+    "public/game/assets/portraits/C05.png",
+    "public/game/assets/portraits/C06.png",
+    "public/game/assets/portraits/C07.png",
+    "public/game/assets/portraits/C08.png",
+    "public/game/assets/portraits/C09.png",
+    "public/game/assets/portraits/C10.png",
+    "public/game/assets/portraits/C11.png",
+    "public/game/assets/portraits/C12.png",
+    "public/game/assets/portraits/C13.png",
+    "public/game/assets/portraits/C14.png",
+    "public/game/assets/portraits/C15.png",
+    "public/game/assets/portraits/C16.png",
+    "public/game/assets/tiles/actions.png",
+    "public/game/assets/tiles/ayu-shop-atlas.png",
+    "public/game/assets/tiles/cucumber.png",
+    "public/game/assets/tiles/farm-kit/jalan-utama.png",
+    "public/game/assets/tiles/farm-kit/pagar.png",
+    "public/game/assets/tiles/farm-kit/permukaan-empat-lokasi.png",
+    "public/game/assets/tiles/farm-kit/petak.png",
+    "public/game/assets/tiles/field-effects.png",
+    "public/game/assets/tiles/fish-market.png",
+    "public/game/assets/tiles/ground/ground-base.png",
+    "public/game/assets/tiles/widi-shop-atlas.png",
+    "public/game/atlas/kelurahan-0.webp",
+    "public/game/atlas/kelurahan-108.webp",
+    "public/game/atlas/kelurahan-12.webp",
+    "public/game/atlas/kelurahan-120.webp",
+    "public/game/atlas/kelurahan-132.webp",
+    "public/game/atlas/kelurahan-144.webp",
+    "public/game/atlas/kelurahan-24.webp",
+    "public/game/atlas/kelurahan-36.webp",
+    "public/game/atlas/kelurahan-48.webp",
+    "public/game/atlas/kelurahan-60.webp",
+    "public/game/atlas/kelurahan-72.webp",
+    "public/game/atlas/kelurahan-84.webp",
+    "public/game/atlas/kelurahan-96.webp",
+    "public/game/atlas/peta-0.webp",
+    "public/game/atlas/peta-10.webp",
+    "public/game/atlas/peta-20.webp",
+    "public/game/atlas/tanaman-0.webp",
+    "public/game/atlas/tanaman-147.webp",
+    "public/game/atlas/tanaman-49.webp",
+    "public/game/atlas/tanaman-98.webp"
+  ],
+  "registeredAtomicAssets": 21,
+  "atomicManifestExists": true,
+  "manifestErrors": [],
+  "repeatedLiteralPlacementKeys": [
+    {
+      "asset": "bunga-pinggir",
+      "count": 8,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 119
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 120
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 121
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 123
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 126
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 130
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 178
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 216
+        }
+      ]
+    },
+    {
+      "asset": "tajuk-kebun",
+      "count": 7,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 104
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 104
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 105
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 105
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 106
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 122
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 131
+        }
+      ]
+    },
+    {
+      "asset": "pohon-pisang",
+      "count": 7,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 118
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 129
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 136
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 152
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 159
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 213
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 221
+        }
+      ]
+    },
+    {
+      "asset": "rumpun-bunga-liar",
+      "count": 6,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 136
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 138
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 151
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 152
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 162
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "asset": "rumpun-tepian",
+      "count": 6,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 157
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 158
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 160
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 160
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 225
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 272
+        }
+      ]
+    },
+    {
+      "asset": "semak-rimbun",
+      "count": 5,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 106
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 119
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 121
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 123
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 130
+        }
+      ]
+    },
+    {
+      "asset": "semak",
+      "count": 5,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 138
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 151
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 153
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 153
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "asset": "keranjang-buah",
+      "count": 5,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 204
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 219
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 239
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 260
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 268
+        }
+      ]
+    },
+    {
+      "asset": "pot-berbunga",
+      "count": 4,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 117
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 126
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 214
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 219
+        }
+      ]
+    },
+    {
+      "asset": "daun-tropis",
+      "count": 4,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 120
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 122
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 129
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 131
+        }
+      ]
+    },
+    {
+      "asset": "bangku-kayu",
+      "count": 4,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 135
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 215
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 233
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 264
+        }
+      ]
+    },
+    {
+      "asset": "talud-batu",
+      "count": 4,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 137
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 159
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 215
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 224
+        }
+      ]
+    },
+    {
+      "asset": "peti-kayu",
+      "count": 4,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 149
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 153
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 204
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 258
+        }
+      ]
+    },
+    {
+      "asset": "kelompok-pot",
+      "count": 4,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 213
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 234
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 265
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 271
+        }
+      ]
+    },
+    {
+      "asset": "peti-dagangan-sayur",
+      "count": 4,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 239
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 259
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 262
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 267
+        }
+      ]
+    },
+    {
+      "asset": "bunga-melati",
+      "count": 3,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 118
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 137
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 216
+        }
+      ]
+    },
+    {
+      "asset": "rumpun-bambu",
+      "count": 3,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 158
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 224
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 226
+        }
+      ]
+    },
+    {
+      "asset": "rumput-tinggi",
+      "count": 3,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 161
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 227
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 273
+        }
+      ]
+    },
+    {
+      "asset": "tong-dan-papan",
+      "count": 3,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 203
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 263
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 271
+        }
+      ]
+    },
+    {
+      "asset": "lapak-anyaman",
+      "count": 3,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 237
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 257
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 261
+        }
+      ]
+    },
+    {
+      "asset": "pagar-kandang",
+      "count": 2,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 127
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "asset": "jemuran",
+      "count": 2,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 135
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 214
+        }
+      ]
+    },
+    {
+      "asset": "papan-pasar",
+      "count": 2,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 150
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 221
+        }
+      ]
+    },
+    {
+      "asset": "ilalang-kanal",
+      "count": 2,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 225
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 272
+        }
+      ]
+    },
+    {
+      "asset": "tajuk-teduh",
+      "count": 2,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 232
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 238
+        }
+      ]
+    },
+    {
+      "asset": "tajuk-terang",
+      "count": 2,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 232
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 238
+        }
+      ]
+    },
+    {
+      "asset": "atelier-widi",
+      "count": 2,
+      "hits": [
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 253
+        },
+        {
+          "path": "src/lib/game/modular-outdoor.ts",
+          "line": 266
+        }
+      ]
+    }
+  ],
+  "existingInventory": {
+    "mediaFiles": 3616,
+    "duplicateBlobs": 1497,
+    "publicDuplicateCandidates": [
+      {
+        "path": "public/game/assets/locations/yanzen/v7/shed-front-trim.png",
+        "duplicateOf": "public/game/assets/locations/yanzen/v7/home-front-trim.png"
+      }
+    ]
+  },
+  "scope": "Static candidates only. 9-argument drawImage is source-rectangle sampling; frame/position/scale and repeated placement findings require classification. Retained packed files are not automatically active. This audit does not prove visual ownership, dynamic references or full manifest coverage.",
+  "compliance": "NOT_CONFIRMED — legacy usage, packed media, shared placement candidates, parse errors or incomplete manifest"
+}

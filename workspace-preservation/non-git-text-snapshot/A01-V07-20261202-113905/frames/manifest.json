@@ -1,0 +1,6624 @@
+{
+  "status": "EXPERIMENTAL_CANDIDATE",
+  "source_sha256": "f0146f298aabd62959b197cea02c3ecf2663b924543add66135ec51123b4ce53",
+  "size": [
+    512,
+    512
+  ],
+  "anchor_px": [
+    256,
+    448
+  ],
+  "ground_origin_world": [
+    0.002096344381570816,
+    -0.03182687535310462,
+    -0.08016091346740722
+  ],
+  "pixels_per_world_unit": 224.35670441666636,
+  "elevations": [
+    0,
+    15,
+    25
+  ],
+  "supersample": 2,
+  "clip_duration_seconds": {
+    "Walking": 1.0333333015441895,
+    "Running": 0.6333333253860474,
+    "Idle_9": 2.0
+  },
+  "visual_qa": "PENDING",
+  "frames": [
+    {
+      "file": "camera-00/A01-walking-front-00.png",
+      "sha256": "64e86ab765ea4348d6f3fc043296443469078120703b0f36f896753345a71951",
+      "alpha_bounds": [
+        183,
+        53,
+        328,
+        443
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-01.png",
+      "sha256": "625b528259a68df545b54b8cfb38e0d697b55ba57dab7a818067c937c35dd9ef",
+      "alpha_bounds": [
+        178,
+        53,
+        326,
+        442
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-02.png",
+      "sha256": "2651ca1a079743847b7f7de0f9fdaa3bc9c0c3291880f83e52ea83147199294f",
+      "alpha_bounds": [
+        177,
+        60,
+        322,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-03.png",
+      "sha256": "1933c9f37bde3939637a40e59f710dbe48a3491b5aaa43fb20c20791f8c689cd",
+      "alpha_bounds": [
+        178,
+        65,
+        322,
+        447
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-04.png",
+      "sha256": "21da296f6bf6e4ea1c75b7526488451e213fa39b9d24b7dd1439bb69caaf27ef",
+      "alpha_bounds": [
+        179,
+        66,
+        327,
+        446
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-05.png",
+      "sha256": "28b561f13b2e126dd6d0dac96d1537b9cb27480966fa3476581d890e3aeca631",
+      "alpha_bounds": [
+        179,
+        63,
+        328,
+        445
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-06.png",
+      "sha256": "5f000131e8aa0042e33de36e29c5f222ffc673d5495b1f9539c508b6367881a1",
+      "alpha_bounds": [
+        180,
+        57,
+        327,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-07.png",
+      "sha256": "ee2509ffd19e5a2867f12c57ca210c5067b8e598a8a4f2c41269fb12fbeb4025",
+      "alpha_bounds": [
+        186,
+        55,
+        326,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-08.png",
+      "sha256": "662d339f53987f6afb885afcc1a0a65411b67aac5f2791c15c740b60843e8d85",
+      "alpha_bounds": [
+        190,
+        59,
+        324,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-09.png",
+      "sha256": "4390ab2322dc788224e3a378e51c648139293a2835bbb7f9bf47ff5870fd5748",
+      "alpha_bounds": [
+        191,
+        65,
+        325,
+        447
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-10.png",
+      "sha256": "fcaf02e11ee4c93715c62afacaa073f54f30d49a1ceecf53079d94aac5afc060",
+      "alpha_bounds": [
+        188,
+        66,
+        327,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-front-11.png",
+      "sha256": "a2e6d4e85fd295099484b8ce4304bceec83cf593cf63ee4a30d737b6e91d5f72",
+      "alpha_bounds": [
+        184,
+        61,
+        328,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-00.png",
+      "sha256": "51d75da5b12b15e1d428aebd0659525447e1ccb1cb96b890cc9896fffda76916",
+      "alpha_bounds": [
+        184,
+        53,
+        329,
+        443
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-01.png",
+      "sha256": "ddf1d6dfef1abe9b3562f36642c3528af3bf853ed053ff89ec242a85684376c9",
+      "alpha_bounds": [
+        186,
+        53,
+        334,
+        442
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-02.png",
+      "sha256": "e645fb74d38434797042727c347dd158dd31f34b8d9d81a33f8e2de27493425a",
+      "alpha_bounds": [
+        190,
+        60,
+        335,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-03.png",
+      "sha256": "f3c482155c00795bae671175219472e1795633892cb0dd0d708f7c15cd605f5b",
+      "alpha_bounds": [
+        190,
+        65,
+        334,
+        447
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-04.png",
+      "sha256": "97589306bf84d62b0f32cc96e28591d4f2d2332312324824403fb9349b4a56c9",
+      "alpha_bounds": [
+        185,
+        66,
+        333,
+        446
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-05.png",
+      "sha256": "56a4ccc0fd471505d073b10da1db093f0b9b8ff6ef291e4e630dca03a99556ed",
+      "alpha_bounds": [
+        184,
+        63,
+        333,
+        445
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-06.png",
+      "sha256": "596b3c7ab57b8f39deb33608e56a677089d7bc2a0ecba3060b7aef63df05d597",
+      "alpha_bounds": [
+        185,
+        57,
+        332,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-07.png",
+      "sha256": "94a47a0210edf371fa18c2bc3f40e4f8b89f1931fa992e73cf8950c041af1fa3",
+      "alpha_bounds": [
+        186,
+        55,
+        326,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-08.png",
+      "sha256": "21de89905b99d73fc76035b53c72b7f644a9971eae2b625eb59773e867707753",
+      "alpha_bounds": [
+        188,
+        59,
+        322,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-09.png",
+      "sha256": "703b4916ddbf6a1cfbb34794d8abb8d9f921a8a4a9af380d183ec1375c37e73d",
+      "alpha_bounds": [
+        187,
+        65,
+        321,
+        447
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-10.png",
+      "sha256": "b0067d5d1bae3487f024cce0c9e460a0c6c5d5f7cb14f866c0233406966e8054",
+      "alpha_bounds": [
+        185,
+        66,
+        324,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-back-11.png",
+      "sha256": "41619ac57b922397952f575220aae806930294f771489bc5d95f3e7daa0ba8f3",
+      "alpha_bounds": [
+        184,
+        61,
+        328,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-00.png",
+      "sha256": "68f2e0e50895d0923c75f5781819230a2f4974af1c7cb3a633008229ce511ecb",
+      "alpha_bounds": [
+        198,
+        53,
+        292,
+        443
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-01.png",
+      "sha256": "88288fd0fffb3a9fd7a3ca9c9374389561024ff84602426cfcac0fd06847dd2f",
+      "alpha_bounds": [
+        147,
+        53,
+        294,
+        442
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-02.png",
+      "sha256": "e20bed9ee546ba8cd6317a12656d792ce6b412068de81cf34c93d9d699660845",
+      "alpha_bounds": [
+        104,
+        60,
+        319,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-03.png",
+      "sha256": "4f5b6732fe8d2c5663af7eacc362aea2ba4d79637583512a52ad3af55d0d23ee",
+      "alpha_bounds": [
+        118,
+        65,
+        351,
+        447
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-04.png",
+      "sha256": "343c2d4c960506c2a1a289382723d19a618dbfcea400a7a1650c566f8c0d791e",
+      "alpha_bounds": [
+        150,
+        66,
+        370,
+        446
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-05.png",
+      "sha256": "94c8cd87f7b42474336141a43770ec084340fd456a265f7911d40040cb19f590",
+      "alpha_bounds": [
+        175,
+        63,
+        343,
+        445
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-06.png",
+      "sha256": "fa166bc793c001dc8078a05b7ea6e10a3b8a311c65406f724eb55de93d7f04ee",
+      "alpha_bounds": [
+        200,
+        57,
+        296,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-07.png",
+      "sha256": "90131f49c547d99e6c92ac1eafc6dd45e6894b3a12b4fa18d4b12f54e27bc1ca",
+      "alpha_bounds": [
+        158,
+        55,
+        296,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-08.png",
+      "sha256": "79311a30316fab17b4179a1ac79b36c012598ce09ffc43c7d8fcd12e686291f9",
+      "alpha_bounds": [
+        112,
+        59,
+        324,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-09.png",
+      "sha256": "ab736bf07df9fe07ba126b45ecce378ad3e76abd0676c1df2369164bbb7a069b",
+      "alpha_bounds": [
+        122,
+        65,
+        356,
+        447
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-10.png",
+      "sha256": "a36e0c95ead556c4e10675c3bcc221d892d9aba7363b3d30d51f04953828d9a3",
+      "alpha_bounds": [
+        152,
+        66,
+        372,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-left-11.png",
+      "sha256": "5ccdcfe3c3ad77a490afed5e66eb25e4c1548610ba945a9350bc2ad262942c52",
+      "alpha_bounds": [
+        175,
+        61,
+        343,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-00.png",
+      "sha256": "6aec311955cce9f18f6d7d6570bff0bbc5284e3392e79ababc1b3ed4c23ceca3",
+      "alpha_bounds": [
+        220,
+        53,
+        314,
+        443
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-01.png",
+      "sha256": "20f8561cc57ee2ddfd2f50a751b488065902a1960b2606d1253083fc6d511869",
+      "alpha_bounds": [
+        218,
+        53,
+        365,
+        442
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-02.png",
+      "sha256": "8fa0fd36172e17df06bc65fb9de1d92a87705c56b2f9f0d5883e646595081f16",
+      "alpha_bounds": [
+        193,
+        60,
+        408,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-03.png",
+      "sha256": "8bc48bc91d4dd0528e7098fb615410c27ac58c7ca1c1bc2083b4a0490268e1cf",
+      "alpha_bounds": [
+        161,
+        65,
+        394,
+        447
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-04.png",
+      "sha256": "3f82a823338d9cb6279a1585c4ebfa9ab01eed64588d5f307a499ac06a5dcb6e",
+      "alpha_bounds": [
+        142,
+        66,
+        362,
+        446
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-05.png",
+      "sha256": "708b9ce41c15560011cfe8ef7e5a572c77e3def3d236fa4954ea03921cbb5766",
+      "alpha_bounds": [
+        169,
+        63,
+        337,
+        445
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-06.png",
+      "sha256": "4656cb90190a6db155609bfce2926f62eed84e83695bf2ebed1d7bbb24b55fef",
+      "alpha_bounds": [
+        216,
+        57,
+        312,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-07.png",
+      "sha256": "b04d71ab7d3b1ad45ff3ead1b807f81bba551304def1da7bb13d9332e0019f0e",
+      "alpha_bounds": [
+        216,
+        55,
+        354,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-08.png",
+      "sha256": "b11e4eda065fdba79fbc8f6399c393cbdb06346a7700b2fa8330cc9d265b01b9",
+      "alpha_bounds": [
+        188,
+        59,
+        400,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-09.png",
+      "sha256": "a72a3be38829567884f31065ba4d8fd83ecfddc21ee571c5a4e6c7f41521dfcb",
+      "alpha_bounds": [
+        156,
+        65,
+        390,
+        447
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-10.png",
+      "sha256": "b9014c73cb98f3f219f084eff3f52b37cfeb72a43366a5c4f6f95c5333f4e767",
+      "alpha_bounds": [
+        140,
+        66,
+        360,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-walking-right-11.png",
+      "sha256": "8d8664f4b8c70ed25757c91728e6868aea2a45f4dcbfa25f8799051c6c85d631",
+      "alpha_bounds": [
+        169,
+        61,
+        337,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.923064807601246
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-00.png",
+      "sha256": "0fbb6b806d7d0dd013d67a6556ee38288dbaf40ed04ace2f62d0155f7c885a13",
+      "alpha_bounds": [
+        181,
+        68,
+        335,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-01.png",
+      "sha256": "27027aad2e24a20f0001be8b89de7622306e66bfb6f82167a16191fe4d28eec2",
+      "alpha_bounds": [
+        178,
+        61,
+        330,
+        437
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-02.png",
+      "sha256": "2faee233babccc6e12bbcc67611704798789aa68a5546e9a61dc692847d01aef",
+      "alpha_bounds": [
+        180,
+        56,
+        332,
+        426
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-03.png",
+      "sha256": "cf51d0538fa262ae8bceeec209feacd50c9c2d2f199adb4c2d735124475c070a",
+      "alpha_bounds": [
+        181,
+        60,
+        333,
+        429
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-04.png",
+      "sha256": "68dbfdbb2277be0627740c391aee9aad7ccb7c2d28ad3e73105f9e737e82f0d0",
+      "alpha_bounds": [
+        180,
+        67,
+        332,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-05.png",
+      "sha256": "4f93282db4f1d800918c6cfcaebe6b78ec42b078339fc6a26ad40bdd2a17b7b0",
+      "alpha_bounds": [
+        172,
+        72,
+        332,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-06.png",
+      "sha256": "11681a6428564070208e9ccb7e130681f918a959f0ba17d5c8b7fab7b75478ca",
+      "alpha_bounds": [
+        172,
+        69,
+        333,
+        448
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-07.png",
+      "sha256": "c4bded9cbebaa936ffb939f97bc9c70f95f198e4a00039f5471fe1ad208baf41",
+      "alpha_bounds": [
+        177,
+        61,
+        332,
+        426
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-08.png",
+      "sha256": "fecc963a5476b577b048f2823a60a93b11f235563c9eae0abafdf6d48772b4ab",
+      "alpha_bounds": [
+        174,
+        56,
+        332,
+        428
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-09.png",
+      "sha256": "a12f3e69cc1683a652cef7e235ac2d49d48081ab2b55296eb69a9d25adec28ad",
+      "alpha_bounds": [
+        168,
+        57,
+        334,
+        430
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-10.png",
+      "sha256": "04b6cd0d8ad9f5fca28d59a2d9f7d77105e327702ce438085cbdadeb1b25442f",
+      "alpha_bounds": [
+        178,
+        63,
+        334,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-front-11.png",
+      "sha256": "7585855bba566b4b5632d219bee2cbaaef25f44c1806bee9b9185d55ddce1b45",
+      "alpha_bounds": [
+        180,
+        68,
+        334,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-00.png",
+      "sha256": "7c0ae5d11ca0daf794dc676e99f732d8b0e442511cee559d974ccc30a76efc9c",
+      "alpha_bounds": [
+        177,
+        68,
+        331,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-01.png",
+      "sha256": "cd821f6497b3b8c60b15a4d6982ef5aac5f7598dcce176b0cbcced729278966f",
+      "alpha_bounds": [
+        182,
+        61,
+        334,
+        437
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-02.png",
+      "sha256": "a6c86e997d032c216f5f3b16b2def36cc196f964541d806a72cb4cd4a88d151c",
+      "alpha_bounds": [
+        180,
+        56,
+        332,
+        426
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-03.png",
+      "sha256": "b984b5e3a1e0a4dc12690ed047e32e2dd80936500a1807337607250ab9d5382b",
+      "alpha_bounds": [
+        179,
+        60,
+        331,
+        429
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-04.png",
+      "sha256": "06b91f7e717b901fc179bae7f1b485a3b5f100a8e8709fbcd0e1acda9c3067b2",
+      "alpha_bounds": [
+        180,
+        67,
+        332,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-05.png",
+      "sha256": "e84ffe589b54fa589ee09360ab6ff87df48df9a0bb4bb7ff3c99dcd1231f55e9",
+      "alpha_bounds": [
+        180,
+        72,
+        340,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-06.png",
+      "sha256": "43aa621fc44cb21bc78b0ea2363f1bb43074a05e987df113405a47a13920e4e1",
+      "alpha_bounds": [
+        179,
+        69,
+        340,
+        448
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-07.png",
+      "sha256": "7d61221b2a7bf3eb96ba24483850fbf98c61d28815db8b686f3784ceb887eeb0",
+      "alpha_bounds": [
+        180,
+        61,
+        335,
+        426
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-08.png",
+      "sha256": "72b7df91aee30e6bfdc4eb18e1d64b531b9df5ea6b6c4b3b728a4e43381cdb94",
+      "alpha_bounds": [
+        180,
+        56,
+        338,
+        428
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-09.png",
+      "sha256": "c99d907de2650d156cf64e4e545a8bcf5f63ae22dec13af4b0c8e323914c60da",
+      "alpha_bounds": [
+        178,
+        57,
+        344,
+        430
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-10.png",
+      "sha256": "64e0bbdd99532bf2899cb15accb12b1a10b105eb8d5114501237486dee310279",
+      "alpha_bounds": [
+        178,
+        63,
+        334,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-back-11.png",
+      "sha256": "57dfe28d56e99ec4dff6cacd68260a52545f5c6c2cf78558f553dcf49ef7d283",
+      "alpha_bounds": [
+        178,
+        68,
+        332,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-00.png",
+      "sha256": "cb800d3b5f59effb752e7e16e9bafa51838218c00e1bc8acff91afa77c09fd44",
+      "alpha_bounds": [
+        128,
+        68,
+        347,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-01.png",
+      "sha256": "3740f873f6303e30fbee369c21f9e40eab1943ece59ee094d4ccafe577511621",
+      "alpha_bounds": [
+        141,
+        61,
+        390,
+        437
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-02.png",
+      "sha256": "f4fdd00bf7e43ec03aeb4cb185681f3cb8d0afdb9a103ca4a01d233d508b4670",
+      "alpha_bounds": [
+        148,
+        56,
+        422,
+        426
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-03.png",
+      "sha256": "5d3d3a999c01bb63385a3461c7fdc8939459f0c942a4f64c2e39e42f43337b0f",
+      "alpha_bounds": [
+        133,
+        60,
+        418,
+        429
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-04.png",
+      "sha256": "4216a4d62dcf5d92ae626e421a3a5f1da3b3e325266d811f98c982d6cfb36ba7",
+      "alpha_bounds": [
+        176,
+        67,
+        378,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-05.png",
+      "sha256": "a04485db23f3233dc41321c9d97c949d5b3ee7e29c1213244efea800e0eab47e",
+      "alpha_bounds": [
+        140,
+        72,
+        334,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-06.png",
+      "sha256": "d837f527d4c7fb7d15e416f3bc3e9b2f60efa4d1735bc519e475ecb8bcbbd667",
+      "alpha_bounds": [
+        132,
+        69,
+        362,
+        448
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-07.png",
+      "sha256": "d89f2876bfb362405401755b8470f4d4fa9b63266b491dd3103eb506610d103f",
+      "alpha_bounds": [
+        143,
+        61,
+        410,
+        426
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-08.png",
+      "sha256": "3ea4944c265c1be2c4cacd19ebb8a32eb92ab54e9aa22fd9834e20b17acb2463",
+      "alpha_bounds": [
+        147,
+        56,
+        436,
+        428
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-09.png",
+      "sha256": "7c1508ba0d7d57dde8152b3a795c7c8e63bd2f79a6c6c8436cfdd53f6497289c",
+      "alpha_bounds": [
+        121,
+        57,
+        424,
+        430
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-10.png",
+      "sha256": "41cea4ebd252b52ba161798b05a761d242342e56d27554f2d2863d833290f799",
+      "alpha_bounds": [
+        160,
+        63,
+        387,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-left-11.png",
+      "sha256": "3920cf95843b3b7d3058f5bf9a3e628d79012aaf9b388d2b2514c0fbb8f4d80e",
+      "alpha_bounds": [
+        149,
+        68,
+        358,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-00.png",
+      "sha256": "ed4c3e36b766ffc41bd1a515050662e341edb0fe45d891642557d5fc61b8f384",
+      "alpha_bounds": [
+        165,
+        68,
+        384,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-01.png",
+      "sha256": "7e40ea5f216656804d45b154e7211922af6e807017fef91c24894340e6dafbb2",
+      "alpha_bounds": [
+        122,
+        61,
+        371,
+        437
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-02.png",
+      "sha256": "96808515c4d0354c5aff5ba6e63d7f8965f25d3da9391f8fc8f6bbb681d9565c",
+      "alpha_bounds": [
+        90,
+        56,
+        364,
+        426
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-03.png",
+      "sha256": "c5a31608d8526e425b554b7a795fb4f0c8cc79e7b6991af98ec7d71b537cb40f",
+      "alpha_bounds": [
+        94,
+        60,
+        379,
+        429
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-04.png",
+      "sha256": "5e104e239cb6a336cf48308478195dd239e906739300b7056a0df5fcf43796f1",
+      "alpha_bounds": [
+        134,
+        67,
+        336,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-05.png",
+      "sha256": "8fc0e9e13aac0747c44eeedca54dd98b6a433e262f9ac3420278703ac521f767",
+      "alpha_bounds": [
+        178,
+        72,
+        372,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-06.png",
+      "sha256": "cc2fa40f0ec385775bbfea530598b397df2012dac1471dd61aa032b58b164de6",
+      "alpha_bounds": [
+        150,
+        69,
+        380,
+        448
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-07.png",
+      "sha256": "a0f6e53071d3b9936d046690350ee429813a6bbdf938d4afe055a8aeef793a3d",
+      "alpha_bounds": [
+        102,
+        61,
+        369,
+        426
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-08.png",
+      "sha256": "d78a1bfecdd4ba768969726a51fd41a63ab61620e4b2e0bf9ece2e852c92466e",
+      "alpha_bounds": [
+        76,
+        56,
+        365,
+        428
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-09.png",
+      "sha256": "cd2798ba471c80d6c3daf59a7ba9ed6d9a386ced82e304a0cd5b4c73c9423710",
+      "alpha_bounds": [
+        88,
+        57,
+        391,
+        430
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-10.png",
+      "sha256": "7fa6a82f7116c216cb111bef34f20879e19dafb6cb6912639ca9b315bbac487f",
+      "alpha_bounds": [
+        125,
+        63,
+        352,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-running-right-11.png",
+      "sha256": "498d8dce39604f4d442083d420246851133c7ccc36483be99d486ec301cfdf86",
+      "alpha_bounds": [
+        154,
+        68,
+        363,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.875544387059793
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-front-00.png",
+      "sha256": "c227d756570251dc41da4f0d2ecc1e50391dd5e46c1443747d7718b541a1d006",
+      "alpha_bounds": [
+        177,
+        62,
+        337,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-front-01.png",
+      "sha256": "5d70ffc3841f7dc781bf0bbefa10a56a5c6229733ad99024a91dc460c0475fbf",
+      "alpha_bounds": [
+        176,
+        62,
+        335,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-front-02.png",
+      "sha256": "159d428b3a05f5f4719cf1dc43263fcec095b8a782e0ac12755f69d1d2dd85df",
+      "alpha_bounds": [
+        175,
+        62,
+        333,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-front-03.png",
+      "sha256": "94928f1dfaa3ee978c8e90274c61d4ab67bf71e757823c78dea54b66e7813f3b",
+      "alpha_bounds": [
+        176,
+        62,
+        335,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-front-04.png",
+      "sha256": "fe18c78b46448292004037264de1f01629063a7afff518283b0522467a06a498",
+      "alpha_bounds": [
+        176,
+        62,
+        337,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-front-05.png",
+      "sha256": "384cc2166fda8dc8e582efd8bf0722de45b6fe01701794442779abd3e3b40013",
+      "alpha_bounds": [
+        178,
+        62,
+        340,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-front-06.png",
+      "sha256": "3367b0caeccd9a41a91c83f2402d07050059b2a8b22a23b1ff88017a72413fbd",
+      "alpha_bounds": [
+        179,
+        62,
+        342,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-front-07.png",
+      "sha256": "fc588637e9b31dcc6396d3af52798b2637cd67f96fb56f75420d4404515ebfd5",
+      "alpha_bounds": [
+        178,
+        62,
+        340,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-back-00.png",
+      "sha256": "d19dcd5ed2a25eddaca572a79390b94404f58c0461bcac582658229a4a63a676",
+      "alpha_bounds": [
+        175,
+        62,
+        335,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-back-01.png",
+      "sha256": "18fdd26b9933490c0ee9ec0884823bca4616375fc6a94988cd9e2cef3ebdcd09",
+      "alpha_bounds": [
+        177,
+        62,
+        336,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-back-02.png",
+      "sha256": "068841a7b792d00a7baaf6a9343eb88236b21036be37de243c81dcf0ab1fb581",
+      "alpha_bounds": [
+        179,
+        62,
+        337,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-back-03.png",
+      "sha256": "f7976cc1c270f66a5882ea0304c01ab2cdc89b8319b4fc3e33314bc62e8d00d3",
+      "alpha_bounds": [
+        177,
+        62,
+        336,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-back-04.png",
+      "sha256": "dfca5a79cfd9e9c2f65a6c49a48f76668417072793b59142cb84bd1069562dcc",
+      "alpha_bounds": [
+        175,
+        62,
+        336,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-back-05.png",
+      "sha256": "05a0feb57c9c8dfbbbd6971559a98e8abfd5233e6086594d8c2e39f36bc083c3",
+      "alpha_bounds": [
+        172,
+        62,
+        334,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-back-06.png",
+      "sha256": "1124adb1472363e5decb69397bc461dc05c9431b78bcfe5641b3e667556402b0",
+      "alpha_bounds": [
+        170,
+        62,
+        333,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-back-07.png",
+      "sha256": "1c39d528361989081776af45a7c9ab96fb609864178ec205255c31d6e527f2cf",
+      "alpha_bounds": [
+        172,
+        62,
+        334,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-left-00.png",
+      "sha256": "d5b9729ec2e8573b02a4616951aaef2dce2af8af05338c0310a8ac519c2c1059",
+      "alpha_bounds": [
+        208,
+        62,
+        293,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-left-01.png",
+      "sha256": "6e51333d5b07d13b2ef978337cb3e5448fbc1658648f991af03f0061481f6716",
+      "alpha_bounds": [
+        209,
+        62,
+        295,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-left-02.png",
+      "sha256": "b3ccd2fe0247c16b30543b345e0233cbb6c8a8d4e29cd8809066c3b2c538a07b",
+      "alpha_bounds": [
+        209,
+        62,
+        296,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-left-03.png",
+      "sha256": "a3110c39b9112edf0710b69fabc56d3695857bbc77293468b9fc84ee3a1a9e5d",
+      "alpha_bounds": [
+        209,
+        62,
+        296,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-left-04.png",
+      "sha256": "10704fc240fe33ecb0ecf1d7554d79bed6c997344978193215800dd99e5d5a43",
+      "alpha_bounds": [
+        209,
+        62,
+        293,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-left-05.png",
+      "sha256": "a6d192526f6e8a0a740264ed24a854ca6cf62d71c7f08a902989f394cf5285ce",
+      "alpha_bounds": [
+        209,
+        62,
+        293,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-left-06.png",
+      "sha256": "7b427daf0fba0229ba811c774aa7860f4a18810d58ab93b8083f8fb2ef152b97",
+      "alpha_bounds": [
+        209,
+        62,
+        293,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-left-07.png",
+      "sha256": "3801ebc92fadb47b733f352ff482a2b86f8fa8b988d749a22ed80bbf989c6866",
+      "alpha_bounds": [
+        208,
+        62,
+        292,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-right-00.png",
+      "sha256": "affa42317b39421320a669b3d3ace8ba54220ff9b6a6b4c9101db10487ec4ee6",
+      "alpha_bounds": [
+        219,
+        62,
+        304,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-right-01.png",
+      "sha256": "4b0b698b805851aa3208f793fc1f31f1b57880e255b02c76d6f35e12091ecc7c",
+      "alpha_bounds": [
+        217,
+        62,
+        303,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-right-02.png",
+      "sha256": "049e2d20b6d04635f7ed04b411ba10f7c894bca8228c832e6dbc9558d9c8dc5a",
+      "alpha_bounds": [
+        216,
+        62,
+        303,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-right-03.png",
+      "sha256": "3d603ee1762e76a90db66684d17064270c958f324630bc4bdcf3635ac131b408",
+      "alpha_bounds": [
+        216,
+        62,
+        303,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-right-04.png",
+      "sha256": "c8f659a13ab9876932e68d7f3ea347c4b79a54b1aa6d5a62cf6ede041f7692f2",
+      "alpha_bounds": [
+        219,
+        62,
+        303,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-right-05.png",
+      "sha256": "85a2db697adf5bb3b2826676b5287ec91df8a59a953117b305f5e77cfc2c2a80",
+      "alpha_bounds": [
+        219,
+        62,
+        303,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-right-06.png",
+      "sha256": "ed23f5ccaad29ff7fcb55e2d26129bb6278a3035c10eec04b848a204dd28caeb",
+      "alpha_bounds": [
+        219,
+        62,
+        303,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-00/A01-idle_9-right-07.png",
+      "sha256": "41e69e5ee8867f44b965c6675a2d3363e9ede490ddcae595a786f3362742059b",
+      "alpha_bounds": [
+        220,
+        62,
+        304,
+        448
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-walking-front-00.png",
+      "sha256": "dd0712f443db53e550101b46c61aa636ee8eaedadf8005e237b57549ac3e5209",
+      "alpha_bounds": [
+        183,
+        69,
+        328,
+        454
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-01.png",
+      "sha256": "39ed74d7bd74592c9f9b69b06b5a36bbfb0c29f2683c8b97bf580c747420fe9c",
+      "alpha_bounds": [
+        178,
+        69,
+        326,
+        456
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-02.png",
+      "sha256": "48744a040714b74ed9ed4141e6cf3f3293d2226e5b87bd01ba24145285eaff62",
+      "alpha_bounds": [
+        177,
+        75,
+        322,
+        447
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-03.png",
+      "sha256": "f687b417f30484754fbc615ca13e80c577d0dfb0ea7d32f72c68ea229a3ac0f4",
+      "alpha_bounds": [
+        178,
+        79,
+        322,
+        462
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-04.png",
+      "sha256": "6ca58203a2c696dabd60a2055d07d80b58fde2795fe72e8aa60f1ae67fb2b35f",
+      "alpha_bounds": [
+        179,
+        79,
+        327,
+        468
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-05.png",
+      "sha256": "04584c3a569023aba3b83501d897ca550957b9086a87dc74054ed752a24212c3",
+      "alpha_bounds": [
+        179,
+        76,
+        328,
+        461
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-06.png",
+      "sha256": "729f51d6b4ae7f695257a0584f62fc753a5e2a13613c468a211aa2ea9f19c810",
+      "alpha_bounds": [
+        180,
+        70,
+        327,
+        455
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-07.png",
+      "sha256": "52fcbe09a02f93ee626806e013bab8264d65845cd5d3cd97e018b814f4a54140",
+      "alpha_bounds": [
+        186,
+        69,
+        326,
+        448
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-08.png",
+      "sha256": "a01134673e71fcf8a3c55e16eec03bded235465214b66905a360bc504ee15277",
+      "alpha_bounds": [
+        190,
+        74,
+        324,
+        451
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-09.png",
+      "sha256": "a02d63f342aa74971d3616557744bf943ca88dec9a0ca75a3f1913530b510e9f",
+      "alpha_bounds": [
+        191,
+        79,
+        325,
+        462
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-10.png",
+      "sha256": "8656cadacbccb6ed56d29c0f7fc6be59d7b48bef46ad7c305e02fecf1228d8aa",
+      "alpha_bounds": [
+        188,
+        80,
+        327,
+        466
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-front-11.png",
+      "sha256": "705c7e45de30adb91e1f9d75afb61edbf5a41dfd718b8169ecc39b4750ea5b77",
+      "alpha_bounds": [
+        184,
+        76,
+        328,
+        460
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-00.png",
+      "sha256": "4acac86ca070e619d20c68c8e4609f58afe7e21c808c636745bfe3c9d4d5fe6c",
+      "alpha_bounds": [
+        184,
+        63,
+        329,
+        439
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-01.png",
+      "sha256": "0f9fe5bc8fbd48ed9b067306aa68a28c01966550dbe0e5606547690bc8909643",
+      "alpha_bounds": [
+        186,
+        62,
+        334,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-02.png",
+      "sha256": "af744cac702c36323e91108bb4ce2f41e7108d547986ec5fea78b7d7fc168e0e",
+      "alpha_bounds": [
+        190,
+        70,
+        335,
+        451
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-03.png",
+      "sha256": "d1690b4ae486ecdb4e7deddb56754bd8b9924dec8d30e76ccc279f533f64d01e",
+      "alpha_bounds": [
+        190,
+        76,
+        334,
+        461
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-04.png",
+      "sha256": "41a3cd7a8a529163cca80968842703a4e57fb8d17ff5984711ba573e15cc33ac",
+      "alpha_bounds": [
+        185,
+        78,
+        333,
+        466
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-05.png",
+      "sha256": "725b0311f64c3663e0e72f6e6992a5f0cc3a5f726c460e105930adf6168890a8",
+      "alpha_bounds": [
+        184,
+        75,
+        333,
+        450
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-06.png",
+      "sha256": "5120a4ec46073ce38553316be0d4f2916d6c6143ed3bc79781496cab587d979d",
+      "alpha_bounds": [
+        185,
+        68,
+        332,
+        439
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-07.png",
+      "sha256": "55f37aa466bbbaaf60f41576b0e1ea4d679d36802df570468bc6ebc5119af736",
+      "alpha_bounds": [
+        186,
+        66,
+        326,
+        445
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-08.png",
+      "sha256": "92e7c01c4369a9ef416ad3e8f723db318bf467499a898fb7aebb3554b0344de4",
+      "alpha_bounds": [
+        188,
+        70,
+        322,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-09.png",
+      "sha256": "71633701d40748159fbec287d89a35f8fc57b942a376675c4ac72b9d3b839dd9",
+      "alpha_bounds": [
+        187,
+        76,
+        321,
+        461
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-10.png",
+      "sha256": "f027064311a7b363c0fb21b828c74b6291b4559a5c0537824b0cacc4a9209fc4",
+      "alpha_bounds": [
+        185,
+        77,
+        324,
+        466
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-back-11.png",
+      "sha256": "5e8bee07335527bcce5698c0cc2d90921ef02500602c0a63534f8fd58127cedd",
+      "alpha_bounds": [
+        184,
+        71,
+        328,
+        450
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-00.png",
+      "sha256": "31d3c0ae1fd5ca38de0b2bd0f37e72413d8be1b733811227dd03f6fda091a5b0",
+      "alpha_bounds": [
+        198,
+        64,
+        292,
+        449
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-01.png",
+      "sha256": "01cb5eac0ae561cc97a5fed00247099028665b94b71f15e167ecacb8455fc2f9",
+      "alpha_bounds": [
+        147,
+        64,
+        294,
+        443
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-02.png",
+      "sha256": "10978c498877821d62830b37dffd9e5fdc027ab31f31792aceb1f5e5786158cd",
+      "alpha_bounds": [
+        104,
+        72,
+        319,
+        441
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-03.png",
+      "sha256": "d6ff438c180f378aab2d2c9a5d6d7a491ff1e76a8a3b6657716c6bb5f64975c9",
+      "alpha_bounds": [
+        118,
+        77,
+        351,
+        443
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-04.png",
+      "sha256": "ba4658a3515a75ff73a761e7e4099dfd77f85bd8ee629a874f98ac3bc5175c93",
+      "alpha_bounds": [
+        150,
+        78,
+        370,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-05.png",
+      "sha256": "83af60ac98a03ce166c2478da36f9e8d0bbc0ef88752b05ba987a1b5c967340e",
+      "alpha_bounds": [
+        175,
+        75,
+        343,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-06.png",
+      "sha256": "9b7328d66a8fa05b2840e8790ff737df5c63e7cdee7c70940ed33346bbb09113",
+      "alpha_bounds": [
+        200,
+        68,
+        296,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-07.png",
+      "sha256": "9c39b3566156963bfb83c023a8bbc421f8b9a71e0362aef6bbf0b97b44ede839",
+      "alpha_bounds": [
+        158,
+        66,
+        296,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-08.png",
+      "sha256": "1630cc6178c5c7dd379d9387ab6cf5cdb8168fa0ab8695859636e391ad1107e1",
+      "alpha_bounds": [
+        112,
+        70,
+        324,
+        453
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-09.png",
+      "sha256": "0dbbb07204cdf2b65a05ba9685c239207898a17f35e51b8e965873b8fd5a67dd",
+      "alpha_bounds": [
+        122,
+        75,
+        356,
+        455
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-10.png",
+      "sha256": "969008a365caec0be4cd607e24a7d681a371bef82e1bf9fe08a0859c295e64fc",
+      "alpha_bounds": [
+        152,
+        76,
+        372,
+        450
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-left-11.png",
+      "sha256": "4c9782b625fd9a68af8af23e5e658d1995669b9cbef3426127c48baa61fcb273",
+      "alpha_bounds": [
+        175,
+        71,
+        343,
+        442
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-00.png",
+      "sha256": "e6b8284c27b1ca3015c99e356a666de628430eb6a9a26bb85cd3c015031dfffb",
+      "alpha_bounds": [
+        220,
+        67,
+        314,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-01.png",
+      "sha256": "f5d6a4a7f45c6d48307260c70766fa2a01d8fa2d7c9ebbdfb70c799cbd87aa2f",
+      "alpha_bounds": [
+        218,
+        66,
+        365,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-02.png",
+      "sha256": "982d7fb7bd8f5b0c47a0c8e81e9a419e96b05b37dadfaf760de3b9d48fd9ba08",
+      "alpha_bounds": [
+        193,
+        72,
+        408,
+        454
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-03.png",
+      "sha256": "63dc2f2f33d2e8e2ec12eb2fe375f3392f620f1dbf154f0779f33d0366e5de51",
+      "alpha_bounds": [
+        161,
+        76,
+        394,
+        457
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-04.png",
+      "sha256": "4a926ea6ad7db19c0e2e0a4d1c7f8febe4316968cb257f25099db0552f432cad",
+      "alpha_bounds": [
+        142,
+        77,
+        362,
+        454
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-05.png",
+      "sha256": "27d89668ffec795d2b6b5d631fde0984f17cdfad546ed9b9bb8d6a97867bace4",
+      "alpha_bounds": [
+        169,
+        75,
+        337,
+        444
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-06.png",
+      "sha256": "ef10ca517609708042b381f0265ed960df400faec92a84ae52c4861f7bd975c8",
+      "alpha_bounds": [
+        216,
+        69,
+        312,
+        446
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-07.png",
+      "sha256": "339de7430360660054dae2a31a3db56ecb452ca4030352c112ef45eb5b96a5a8",
+      "alpha_bounds": [
+        216,
+        69,
+        354,
+        443
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-08.png",
+      "sha256": "1cd3604778af3664b8c1a45e591f8904dd68b51d81ef1e2e0355f9268ea9227a",
+      "alpha_bounds": [
+        188,
+        73,
+        400,
+        443
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-09.png",
+      "sha256": "e1a721e63b2e33f8aef94aee7c298e218729c75ece6c44060cfdd266f2fd47e1",
+      "alpha_bounds": [
+        156,
+        79,
+        390,
+        445
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-10.png",
+      "sha256": "ae2e4a5ca72b37a048443d83e6203b870023101ead35d10f7d185d33577fb3d1",
+      "alpha_bounds": [
+        140,
+        80,
+        360,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-walking-right-11.png",
+      "sha256": "3dafcdea9d70f6ef7f158a4d7d4f9c7bb227cceded5fe863783568c2e8eefd8b",
+      "alpha_bounds": [
+        169,
+        75,
+        337,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.755315442156867
+      ],
+      "view_depth_delta_world": -0.0056792728160011555
+    },
+    {
+      "file": "camera-15/A01-running-front-00.png",
+      "sha256": "1290168a7ac8470c62da9708850515382456290cfe64054e679991bf9253c25c",
+      "alpha_bounds": [
+        181,
+        85,
+        335,
+        435
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-01.png",
+      "sha256": "df0ccbfb804d7cc88d1f83277f3760f93d5457741fe57577f378cc0701de7909",
+      "alpha_bounds": [
+        178,
+        77,
+        330,
+        438
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-02.png",
+      "sha256": "9630b5644ebeb584a77a6db11512fc23d1b416d8ce87fbd828adf03eece87a99",
+      "alpha_bounds": [
+        180,
+        72,
+        332,
+        450
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-03.png",
+      "sha256": "4a12a7d0996c726bced3387723d0b46bdaf4e6133db55086d0ef8a991fab0425",
+      "alpha_bounds": [
+        181,
+        76,
+        333,
+        454
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-04.png",
+      "sha256": "e1e82f9c903f5ce8dd062670056d5822e9b1dbbae29e8f765899842d9279bfdb",
+      "alpha_bounds": [
+        180,
+        84,
+        332,
+        462
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-05.png",
+      "sha256": "5ef5181015fc457c500de74d736e647957466281fc7d339b52210655a4e1a4b4",
+      "alpha_bounds": [
+        172,
+        90,
+        332,
+        448
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-06.png",
+      "sha256": "698393a42bc10038bf656fa3596e14bce0b28c4b65a8dae4cbf0dbfb0db8fdd8",
+      "alpha_bounds": [
+        172,
+        87,
+        333,
+        435
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-07.png",
+      "sha256": "8a463c193fd8ee20cad621a4fa7cf52c0faf3ac1d59ba9377f3742f2025f1330",
+      "alpha_bounds": [
+        177,
+        78,
+        332,
+        436
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-08.png",
+      "sha256": "c40b4fa82ccd6a39d8413dce8c397fb5e4f86f5fb69c8137bb24f2c26d9a8872",
+      "alpha_bounds": [
+        174,
+        72,
+        332,
+        453
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-09.png",
+      "sha256": "1c0b21934c980a272cc6bac99c29c6f694328604dce756fe12a4092493750c2d",
+      "alpha_bounds": [
+        168,
+        73,
+        334,
+        459
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-10.png",
+      "sha256": "fcc5a735bc5813b721fd5a5f4c11d2593b66bc5b961e26a53c1b481eadc0bb67",
+      "alpha_bounds": [
+        178,
+        81,
+        334,
+        465
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-front-11.png",
+      "sha256": "0ff8d59b14d7fe0e21961319389efee614389dd0b4b85de020f37cb56b3f50d5",
+      "alpha_bounds": [
+        180,
+        86,
+        334,
+        452
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-00.png",
+      "sha256": "b13d964022b56006cce25b37c622f4b7e33c89e8db5254e328ff5dca71347324",
+      "alpha_bounds": [
+        177,
+        74,
+        331,
+        458
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-01.png",
+      "sha256": "950f316168c0d00ba78416639658e8bce46fe6e3b7de2f613f71e28203018019",
+      "alpha_bounds": [
+        182,
+        68,
+        334,
+        467
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-02.png",
+      "sha256": "4db0f3a2b3b618c0715971efc756d3c208ec2432aad395b6985f581c018b9ec0",
+      "alpha_bounds": [
+        180,
+        64,
+        332,
+        425
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-03.png",
+      "sha256": "3b5df55eb3800f07eda72e517ff55d32304c55ca29a69ca62bccd2166132b122",
+      "alpha_bounds": [
+        179,
+        67,
+        331,
+        414
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-04.png",
+      "sha256": "033f9766ecef4a0afecba0ba0c4133f9f6441e077da04d0181d93aa3f642c904",
+      "alpha_bounds": [
+        180,
+        73,
+        332,
+        431
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-05.png",
+      "sha256": "2e439a5822028739a3777d9072c17c3cbe1bde1f91247271255e76eb5cac42ce",
+      "alpha_bounds": [
+        180,
+        77,
+        340,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-06.png",
+      "sha256": "b80b56920361d0d599ed5f57ea10b4d85931c203f8bd2e4beba566908e4cc2ba",
+      "alpha_bounds": [
+        179,
+        75,
+        340,
+        463
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-07.png",
+      "sha256": "871895ca163ccb6f1ea923c62ab260142ef3e7e23659d048caf351096609f908",
+      "alpha_bounds": [
+        180,
+        69,
+        335,
+        457
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-08.png",
+      "sha256": "f59ec1f4d20ca34ad1cec7401948f26bc30e8a275ce149111e6d1c05c657cf3a",
+      "alpha_bounds": [
+        180,
+        63,
+        338,
+        409
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-09.png",
+      "sha256": "2f9f34501773ef691e88d1f8b8ead81588e9e15a52714abc77d3815758e20d3b",
+      "alpha_bounds": [
+        178,
+        64,
+        344,
+        406
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-10.png",
+      "sha256": "b24361f5d702351aa61214b0be926089f2180c4669b05107e9d1691d8e45a644",
+      "alpha_bounds": [
+        178,
+        69,
+        334,
+        427
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-back-11.png",
+      "sha256": "447515f67bd25b59439e33efdb79bb92e9d5c7024cc9ed9cba6c6c03b82c984b",
+      "alpha_bounds": [
+        178,
+        73,
+        332,
+        442
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-00.png",
+      "sha256": "7fefad8962945ff066dec5dcc5092a67d1187ec7ece31a462270f8e511effdc4",
+      "alpha_bounds": [
+        128,
+        79,
+        347,
+        446
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-01.png",
+      "sha256": "f6ff1121e1020f0f12d96d37cb20cf6d6db63101318fd1c43a67976717d8babd",
+      "alpha_bounds": [
+        141,
+        72,
+        390,
+        440
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-02.png",
+      "sha256": "51b71fbeafff8d00ead7f27e75d8f92b1e2d09991c3c89affbb96f279ee3b517",
+      "alpha_bounds": [
+        148,
+        68,
+        422,
+        435
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-03.png",
+      "sha256": "9be00439195ab9d7374e98b8db6e5ac48ee49fa2f9824b27652ef9b4c744ee9a",
+      "alpha_bounds": [
+        133,
+        72,
+        418,
+        435
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-04.png",
+      "sha256": "b7ee8f7fab953945c316f362fb89e536ecd6ba53e2e713bb261434e0543cc10d",
+      "alpha_bounds": [
+        176,
+        79,
+        378,
+        451
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-05.png",
+      "sha256": "0b57614588bde1cff02eb713d0fefee3b97d9e459efa04fa0d23cf2ed9606f9f",
+      "alpha_bounds": [
+        140,
+        83,
+        334,
+        451
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-06.png",
+      "sha256": "52f07e576fef435a4bd074ad6e5fc72998544a5bcaa6d759d9656957f16b321a",
+      "alpha_bounds": [
+        132,
+        80,
+        362,
+        453
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-07.png",
+      "sha256": "1f82dddad658a6f65c0c873bd453ec36e779844dcf191569b026e131f634d57e",
+      "alpha_bounds": [
+        142,
+        72,
+        410,
+        423
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-08.png",
+      "sha256": "c5bd38e75c9a4ddd980ee525484eef84b113eec218cc6b8a7dbcc234e0b24f46",
+      "alpha_bounds": [
+        147,
+        67,
+        436,
+        425
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-09.png",
+      "sha256": "bd2ec0ced84cbbfb6cbbef0260fb70b95ff8c04b6ba13f6ae9d71b32f2266e9e",
+      "alpha_bounds": [
+        121,
+        68,
+        425,
+        427
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-10.png",
+      "sha256": "7d6c6fd06a80873bbf9a23b61cbd27ed5cbca0e334b55a32e02937ddd0249afe",
+      "alpha_bounds": [
+        160,
+        74,
+        387,
+        443
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-left-11.png",
+      "sha256": "b52c7f39ad1f7fdc2577eac73c66a4d3c46cd7cd132cf3ee99ff4f3822c29bc7",
+      "alpha_bounds": [
+        149,
+        78,
+        358,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-00.png",
+      "sha256": "8a399b4a667565ce5e3ca7e823dbf01cd76742adfeb456bbc39facaeadcb0a5d",
+      "alpha_bounds": [
+        165,
+        81,
+        384,
+        451
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-01.png",
+      "sha256": "26b20c542da8287fb33bff9e4338bda4ed90c6c781b5923689e191a647df842c",
+      "alpha_bounds": [
+        122,
+        74,
+        371,
+        440
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-02.png",
+      "sha256": "a5518d64a30f9cca46d354e9c09fa6247d7bce55c3b65c857d6f776a5a592bd9",
+      "alpha_bounds": [
+        90,
+        69,
+        364,
+        424
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-03.png",
+      "sha256": "d24ff01b4e2b1aae2b8933c26c3cb60f8d1a8c685b30cb41e5067da01cc29d36",
+      "alpha_bounds": [
+        94,
+        72,
+        379,
+        428
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-04.png",
+      "sha256": "44356e68bac11221c906a187c03c54b0aca5a27c8a62a0150b63b5dfbeb22d61",
+      "alpha_bounds": [
+        134,
+        79,
+        336,
+        443
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-05.png",
+      "sha256": "c3cb0b7cff5928c05a0e8778f52d6af8a8e2c561ccbf29338996094b6175b012",
+      "alpha_bounds": [
+        178,
+        86,
+        372,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-06.png",
+      "sha256": "dd11654bf41a1d74ab1f10cf50d8c3798715d0a4355e9ad8951fd9eaf6a08323",
+      "alpha_bounds": [
+        150,
+        82,
+        380,
+        447
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-07.png",
+      "sha256": "db397af9efbd08fe490085c4c25ef68716b20cfc87502133614a93cf4196853e",
+      "alpha_bounds": [
+        102,
+        75,
+        370,
+        436
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-08.png",
+      "sha256": "e6fcc6d5ad0e1194e28aad2b26064342ce70c6119fe7998857e9b84d4660d833",
+      "alpha_bounds": [
+        76,
+        69,
+        365,
+        436
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-09.png",
+      "sha256": "b0bd1e34df7589104377ef21261ce88fef981649b2f1aae2ee2fa2a6eb59020d",
+      "alpha_bounds": [
+        88,
+        71,
+        390,
+        436
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-10.png",
+      "sha256": "0846d767a1784535b050918ccc7fa8441f50c398f9dbea542ef39c25ec8aa682",
+      "alpha_bounds": [
+        125,
+        77,
+        352,
+        451
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-running-right-11.png",
+      "sha256": "23e20bb748e3c6045113f72a4c0541745235dcd0e814050269f6ec1b7083cf9d",
+      "alpha_bounds": [
+        154,
+        82,
+        363,
+        451
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.777562588101623
+      ],
+      "view_depth_delta_world": -0.0033172427556546094
+    },
+    {
+      "file": "camera-15/A01-idle_9-front-00.png",
+      "sha256": "1dbfd3e8c40cea4c5b45c9a55d9de34aeb4d7c506803c4247ba6e01229368bf9",
+      "alpha_bounds": [
+        177,
+        72,
+        337,
+        458
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-front-01.png",
+      "sha256": "15eeb0cbf1463d2047a2d8d320382b9b88d56367f075d8d0922ce6d8f4252d28",
+      "alpha_bounds": [
+        176,
+        70,
+        335,
+        458
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-front-02.png",
+      "sha256": "756a3488a5e1f663dc4a9b6913e8ee31d955e636a77f4aab2180233262a49d94",
+      "alpha_bounds": [
+        175,
+        70,
+        333,
+        458
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-front-03.png",
+      "sha256": "8b6098ad93550c0927f02ba7db07ba071d2db823498818c0c587102ecd7d0bc0",
+      "alpha_bounds": [
+        176,
+        70,
+        335,
+        458
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-front-04.png",
+      "sha256": "1062fadd0efbac9ab3596d164443bdc37519f462e9a8decc51bd1aaa9b62e4c4",
+      "alpha_bounds": [
+        176,
+        71,
+        337,
+        458
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-front-05.png",
+      "sha256": "7c07835be0fa6a538cfab1f82f511f2089686d5378eb3b68b4f65911e573d82a",
+      "alpha_bounds": [
+        178,
+        71,
+        340,
+        458
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-front-06.png",
+      "sha256": "4234ea376cfb1479f032cd4bbc365b4c7191f7c5969454be61b11eaf1210714c",
+      "alpha_bounds": [
+        179,
+        71,
+        341,
+        458
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-front-07.png",
+      "sha256": "dfdd6bd754c1ac6282323bcf9ed74f57d17b85d4460b3ac1a829920627562018",
+      "alpha_bounds": [
+        178,
+        72,
+        340,
+        458
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-back-00.png",
+      "sha256": "b7fd33a792fc8ad0b8e4600efcd0ddb5194d8e4ea4e4ed5df8101beace04bf9b",
+      "alpha_bounds": [
+        175,
+        78,
+        335,
+        450
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-back-01.png",
+      "sha256": "cc7f720eb6c5545db842db2a4259ed4cd8fb6e9dabe2a51cc312c9e7a5217970",
+      "alpha_bounds": [
+        177,
+        77,
+        336,
+        451
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-back-02.png",
+      "sha256": "9ab5b606bbb5257667865398fa2fe9475f6c0a15e788406ddf17d3ab2e03badb",
+      "alpha_bounds": [
+        179,
+        78,
+        337,
+        451
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-back-03.png",
+      "sha256": "e040757d03410cf028145fe315bba1d9557d1257c6657c9efd09106981d933e5",
+      "alpha_bounds": [
+        177,
+        78,
+        336,
+        450
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-back-04.png",
+      "sha256": "2cab41747b245229de4e32ec2ee4418df8e380d9e5fcac86d017e62b83c6456c",
+      "alpha_bounds": [
+        175,
+        77,
+        336,
+        451
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-back-05.png",
+      "sha256": "27e57337d80f1b66fb0374ca519aa60e7c2400d8e15fa0d500cf5489affe6d17",
+      "alpha_bounds": [
+        172,
+        76,
+        334,
+        451
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-back-06.png",
+      "sha256": "7a2f2473a830499705844ea2bc592603ee068b2f2a0b9262dfbddb44cb66b795",
+      "alpha_bounds": [
+        170,
+        77,
+        333,
+        451
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-back-07.png",
+      "sha256": "64794af54c1b99dfb68154641ef19d10d396dbe0657a2d667d00c42b8483b4fa",
+      "alpha_bounds": [
+        172,
+        77,
+        334,
+        450
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-left-00.png",
+      "sha256": "d5622427af14e515560e87d6c0bb675d895e205e63d326f7ac8880489da63df1",
+      "alpha_bounds": [
+        208,
+        74,
+        294,
+        460
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-left-01.png",
+      "sha256": "58c181c72a4e55cde8052d0ec369326b66b47d869373660c4c87e4b815b69d67",
+      "alpha_bounds": [
+        209,
+        73,
+        295,
+        461
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-left-02.png",
+      "sha256": "6ac012325a1cf93c6af636d8c8016d9dcf0ec70c9367662375b9da3b0b990a86",
+      "alpha_bounds": [
+        209,
+        73,
+        296,
+        462
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-left-03.png",
+      "sha256": "e8509f5ac4099856360dea97aeffb434cbbffc5ade381c7752121c19f3a3b2f7",
+      "alpha_bounds": [
+        209,
+        72,
+        296,
+        463
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-left-04.png",
+      "sha256": "79f370c3f57b7acff024cee07a3c957d751ba64166680e148f2045a5b4b10f0d",
+      "alpha_bounds": [
+        209,
+        72,
+        293,
+        463
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-left-05.png",
+      "sha256": "aea723920ff0df0f71aa8b3970e54ef647cfe3a969695ae03753732aac3d6efc",
+      "alpha_bounds": [
+        209,
+        72,
+        293,
+        462
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-left-06.png",
+      "sha256": "ee94532067daa6919ead933d4267b86ebe39dfc84364865e59777b78fe65b8ff",
+      "alpha_bounds": [
+        209,
+        73,
+        293,
+        460
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-left-07.png",
+      "sha256": "469b1371b3d09c9b9c9a4f23f46f15a60eb3afbc5d87ff0d9cc898da3932d306",
+      "alpha_bounds": [
+        208,
+        74,
+        292,
+        460
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-right-00.png",
+      "sha256": "a50ad497a6aa7ad3a363cdd70a303cd935005402bc7b37a9b4b903ba69acac31",
+      "alpha_bounds": [
+        219,
+        74,
+        304,
+        461
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-right-01.png",
+      "sha256": "f244f6d18e5755691293a920a7c7bb1f8551427c759f078b89829630ca5d0c85",
+      "alpha_bounds": [
+        217,
+        74,
+        303,
+        460
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-right-02.png",
+      "sha256": "c6d1c6599c325319eb3ecd73fc61bc24c4775ac5a4778a58e2405827e77444dd",
+      "alpha_bounds": [
+        216,
+        74,
+        303,
+        459
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-right-03.png",
+      "sha256": "5295396ceab520dd92eb5568139d13d97b77bab86982cb29dde0f594d7d7ab71",
+      "alpha_bounds": [
+        216,
+        76,
+        303,
+        458
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-right-04.png",
+      "sha256": "869ce2cc9879ab9ead5ce313ed077810988cbbc97e2bd80eee6af73a014c6204",
+      "alpha_bounds": [
+        219,
+        77,
+        303,
+        459
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-right-05.png",
+      "sha256": "fd40c7603ad4e146eae6f8aa6f51c855d9205ca45cbe829bf2a785d8ed862aa6",
+      "alpha_bounds": [
+        219,
+        76,
+        303,
+        460
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-right-06.png",
+      "sha256": "9b7eda9ee87001716bd649c88feb364deb3ac32fa16fcc74c3d7b4beaccb5425",
+      "alpha_bounds": [
+        219,
+        75,
+        303,
+        461
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-15/A01-idle_9-right-07.png",
+      "sha256": "048bb3e5151917310d01680db0dc52cb8436af71b8a726973f6851acbb768e2d",
+      "alpha_bounds": [
+        220,
+        74,
+        304,
+        462
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-walking-front-00.png",
+      "sha256": "f8671d96e92f8d22ff4df9b8933aa4b9d1a62c817efea9799771dbf001b7f28d",
+      "alpha_bounds": [
+        183,
+        93,
+        328,
+        463
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-01.png",
+      "sha256": "e234096e486587a560058e1ca2b2b1126b41bc3a881c63f10b83912013318f96",
+      "alpha_bounds": [
+        178,
+        93,
+        326,
+        472
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-02.png",
+      "sha256": "ad6a4bb029ebeff3348b1d62daef392e30bb8128a497a249cdae5c7e1a65d20c",
+      "alpha_bounds": [
+        177,
+        98,
+        322,
+        466
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-03.png",
+      "sha256": "8a30063f1f8ef75d17ce0dc62fa965fa3f4ef6167b561deb75cdd6b5634738aa",
+      "alpha_bounds": [
+        178,
+        101,
+        322,
+        482
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-04.png",
+      "sha256": "912819332d6bcb6b55cd177a65c08c3457534d58b6c24a2c3bfc7022a1a16323",
+      "alpha_bounds": [
+        179,
+        100,
+        327,
+        484
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-05.png",
+      "sha256": "a1254df943f5f6d8edd7973d3aa34e8aebe5fe020228ab640d79241cec841c60",
+      "alpha_bounds": [
+        179,
+        97,
+        328,
+        474
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-06.png",
+      "sha256": "ccbef3ccca5b2f6a1d7477203059212d23010af338fafb278f74e6cc50c5509f",
+      "alpha_bounds": [
+        180,
+        92,
+        327,
+        463
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-07.png",
+      "sha256": "62fd24dbcf5205ab42196c7493367c2005eee8aa74476140e3d3e6105ca0a417",
+      "alpha_bounds": [
+        186,
+        92,
+        326,
+        464
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-08.png",
+      "sha256": "af0b132fb8cab867b48b1068a28e59484cc41009a034fe14b597a4e0cef8f64c",
+      "alpha_bounds": [
+        190,
+        96,
+        324,
+        471
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-09.png",
+      "sha256": "f52a9b8549450aab2314894723b7b9463eb529edc43e472f7193621330e4cc9d",
+      "alpha_bounds": [
+        191,
+        101,
+        325,
+        481
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-10.png",
+      "sha256": "6b77ab2ffa04295bf4582bdc34f609d3dac6a5b326ccaa344668caa433c23e01",
+      "alpha_bounds": [
+        188,
+        101,
+        327,
+        482
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-front-11.png",
+      "sha256": "43227f3a44e6b0c0a8fbabda6cff283313f96a04ab1fca3c6053d783d5450443",
+      "alpha_bounds": [
+        184,
+        98,
+        328,
+        473
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-00.png",
+      "sha256": "6eb7edc9be3a3cdfbb7eef1d0758b83d6c00e652282411bc4393a66a5f1007a4",
+      "alpha_bounds": [
+        184,
+        82,
+        329,
+        440
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-01.png",
+      "sha256": "bc90f59fe2e9a870ed1042f9fd5641b87dfe35a36e685c78328c066618b118f8",
+      "alpha_bounds": [
+        186,
+        82,
+        334,
+        450
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-02.png",
+      "sha256": "f9b84ed685f04f9d981d906d75c7b9dab4c28a85dd7533ad90062bad17f75247",
+      "alpha_bounds": [
+        190,
+        89,
+        335,
+        461
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-03.png",
+      "sha256": "ced3af15563785cb85601d0cf44a56f368783b742911fd66cca1365ff3233a69",
+      "alpha_bounds": [
+        190,
+        95,
+        334,
+        471
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-04.png",
+      "sha256": "42f8cdfc85c9f721da4c18c3f935e053267f17327feb2a95041e68bad9298aca",
+      "alpha_bounds": [
+        185,
+        98,
+        333,
+        480
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-05.png",
+      "sha256": "e4811d89b38a9a554a45c38f537b41e8a2a60f4a65a80fe2d3f456043c259f3c",
+      "alpha_bounds": [
+        184,
+        94,
+        333,
+        461
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-06.png",
+      "sha256": "a0021871e63204cb1d661a836f21069fa5df4e5aac5a22a5b22e0bba57bf9d89",
+      "alpha_bounds": [
+        185,
+        89,
+        332,
+        442
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-07.png",
+      "sha256": "977a2ee5a1ca63d66c90370490f7c8a4085abc2f490d6b9b5cc8325308df015a",
+      "alpha_bounds": [
+        186,
+        87,
+        326,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-08.png",
+      "sha256": "666170a0ee63ad8ce6ff61cca418c0adb6c4fd9349452d221ff25add9de372a1",
+      "alpha_bounds": [
+        188,
+        89,
+        322,
+        463
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-09.png",
+      "sha256": "dba49b64b2bf54804c27ce643f5a89d779850099c92afd3f80b9b79a1211b4c8",
+      "alpha_bounds": [
+        187,
+        95,
+        321,
+        473
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-10.png",
+      "sha256": "978ff025afec6f0d37ea71a56a19bea91ef5b8b3d4427443f892e77081fcc2c2",
+      "alpha_bounds": [
+        185,
+        96,
+        324,
+        480
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-back-11.png",
+      "sha256": "673631347b4a473dcd60b920c9c654a20209c40cc4a9141d051b5c1e82008478",
+      "alpha_bounds": [
+        184,
+        90,
+        328,
+        461
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-00.png",
+      "sha256": "041be999e017d8e4b11a717c9f672aabc05f093ba1e41a567195b0fa51f86c0f",
+      "alpha_bounds": [
+        198,
+        84,
+        292,
+        455
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-01.png",
+      "sha256": "8e1a0b6e9f02463932bfc74d005ecd91196882700364261a562bbc2022b1a5ba",
+      "alpha_bounds": [
+        147,
+        85,
+        294,
+        449
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-02.png",
+      "sha256": "de91f850a31d3c7d5aedf4649254c15e8d842771544de6b4d8a85acb71f5ec16",
+      "alpha_bounds": [
+        104,
+        93,
+        319,
+        440
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-03.png",
+      "sha256": "86444b5278e835de7e01057535a783f396067ca0a35d21c46e802d280cdc8b96",
+      "alpha_bounds": [
+        118,
+        98,
+        351,
+        448
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-04.png",
+      "sha256": "d638b5dafd3ee494d1cbda499d8cc0b49d5dce4b9f0ea07612f09929e381a9f2",
+      "alpha_bounds": [
+        150,
+        99,
+        370,
+        457
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-05.png",
+      "sha256": "520cbfb099b9cbdc10d31f7097dee98f3ca081f7f9e5651b498e13b63e0cbe66",
+      "alpha_bounds": [
+        175,
+        96,
+        343,
+        456
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-06.png",
+      "sha256": "e0b0bc4aa1cdf382020d1c5ee3f4b27f5760251bc6a77e036436818dde1b8cea",
+      "alpha_bounds": [
+        200,
+        89,
+        296,
+        457
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-07.png",
+      "sha256": "74ee2378a55a2d3d8e8a9ac082572c5cc24e67052c47d68c5e4c73014471aa1d",
+      "alpha_bounds": [
+        158,
+        86,
+        296,
+        457
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-08.png",
+      "sha256": "1e87a75acb2f45f7561f34fb9673a5e07b36f18fbc7003ea6e6bb05fbf245ebc",
+      "alpha_bounds": [
+        112,
+        89,
+        324,
+        458
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-09.png",
+      "sha256": "45e4d67f661c30c94eee7e9287f09518813d21737b3dc274ad89d7926f4f4a01",
+      "alpha_bounds": [
+        122,
+        94,
+        356,
+        461
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-10.png",
+      "sha256": "8d9f0c43eae499ad1636759744bdcb9276b84b4d7ccf9fbd1306b8a163eeea18",
+      "alpha_bounds": [
+        152,
+        95,
+        372,
+        454
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-left-11.png",
+      "sha256": "c842ec5fa4fd6b1a13291bc10eb5ece4a49725d5e530470dfd005a48f2b117e6",
+      "alpha_bounds": [
+        175,
+        91,
+        343,
+        446
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-00.png",
+      "sha256": "1c5ba3f2342a6d69b82533afacfb5a0990e4074baf8ec4ca77459f0b6c498216",
+      "alpha_bounds": [
+        220,
+        89,
+        314,
+        458
+      ],
+      "clip": "Walking",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-01.png",
+      "sha256": "5abe0b06393b05a0602b4e77129db9859a5af2098e975d6409d3a97b562d7154",
+      "alpha_bounds": [
+        218,
+        88,
+        365,
+        458
+      ],
+      "clip": "Walking",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-02.png",
+      "sha256": "c3f96cfac26f40fc2e8b0ab7f1af07ce6f31982a3afdc746fcf0b3a5af2e1518",
+      "alpha_bounds": [
+        193,
+        94,
+        408,
+        460
+      ],
+      "clip": "Walking",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-03.png",
+      "sha256": "eb63aba4584649166fc8ae60e7f078eb8f9e006b0f1a168b8f825f232b7a5c6c",
+      "alpha_bounds": [
+        161,
+        97,
+        394,
+        464
+      ],
+      "clip": "Walking",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-04.png",
+      "sha256": "bb1b547f656ee60dca47ee6519ab63d95eb644aa7e61ae2249bb3e00da99010e",
+      "alpha_bounds": [
+        142,
+        98,
+        362,
+        460
+      ],
+      "clip": "Walking",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-05.png",
+      "sha256": "7fac30934adbcd804731c1afd2dc73cb819477a26634e02701d7c57a6b5ac79b",
+      "alpha_bounds": [
+        169,
+        95,
+        337,
+        450
+      ],
+      "clip": "Walking",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-06.png",
+      "sha256": "dc5378bffd0a1db910921dd4eced9d6d6e9deb078f5ecf5bfe9daea7f0f217f8",
+      "alpha_bounds": [
+        216,
+        91,
+        312,
+        452
+      ],
+      "clip": "Walking",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-07.png",
+      "sha256": "b206768e8fbd836bb603f0510bf2c92087d22ee2324072ca937945be077e3adf",
+      "alpha_bounds": [
+        216,
+        91,
+        354,
+        446
+      ],
+      "clip": "Walking",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-08.png",
+      "sha256": "5125ec9edfcc8ea78639506a683df7da68905f3876f3d9472c3f779e1b703f19",
+      "alpha_bounds": [
+        188,
+        95,
+        400,
+        442
+      ],
+      "clip": "Walking",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-09.png",
+      "sha256": "338eaf315742dd3704f34774240f59c5e8bb361bb7fbe177f2fcf16f48df64ee",
+      "alpha_bounds": [
+        156,
+        101,
+        390,
+        451
+      ],
+      "clip": "Walking",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-10.png",
+      "sha256": "5421ccdbf4ee78d694689081b4d1589ffb3fd1c780c71f429d687f78b03d1d86",
+      "alpha_bounds": [
+        140,
+        102,
+        360,
+        458
+      ],
+      "clip": "Walking",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-walking-right-11.png",
+      "sha256": "e2b0e021c4f41186f9ea1ee897697c5f07c0be77ea04ead7bf212adb12f9e77b",
+      "alpha_bounds": [
+        169,
+        97,
+        337,
+        457
+      ],
+      "clip": "Walking",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        4.461811971215097
+      ],
+      "view_depth_delta_world": -0.009273523146254122
+    },
+    {
+      "file": "camera-25/A01-running-front-00.png",
+      "sha256": "50ed4af7d537a6c859ec1b75804cd539af8c891a2a00adeb388b24162671ae99",
+      "alpha_bounds": [
+        181,
+        110,
+        335,
+        430
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-01.png",
+      "sha256": "a50c44d0b8c3398e4ae05e3de577d50c88b02d28495088c723c2c6ec31e51324",
+      "alpha_bounds": [
+        178,
+        102,
+        330,
+        443
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-02.png",
+      "sha256": "d6e567af8fd5b15036650a38552b33e24177b793908917f869ecc3cfc64de1d5",
+      "alpha_bounds": [
+        180,
+        97,
+        332,
+        468
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-03.png",
+      "sha256": "703a966e2491d652fc58c1558b5364c6f4edc651efd373f5616e6c2220488fdc",
+      "alpha_bounds": [
+        181,
+        100,
+        333,
+        472
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-04.png",
+      "sha256": "a45b1b6b176c989e217e07cf7c2422a748b1c7a070ffea1ecb293ffa705b4825",
+      "alpha_bounds": [
+        180,
+        108,
+        332,
+        475
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-05.png",
+      "sha256": "dfd92aaf47f7be1993d92b2be0df30f8a86309cab43ddb97f2ed824cec838470",
+      "alpha_bounds": [
+        172,
+        116,
+        332,
+        453
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-06.png",
+      "sha256": "92b3f6836564851e6d4f0d64c26aae20a1c82c36849303f84feda4bf5b6f6720",
+      "alpha_bounds": [
+        172,
+        111,
+        333,
+        427
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-07.png",
+      "sha256": "7a701bbed7bf756167408dfc4da773ed15c4c0c1e93b6ca81283580c97a19215",
+      "alpha_bounds": [
+        177,
+        102,
+        332,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-08.png",
+      "sha256": "bac5464f81a273a1f7ec17e3b08d7ba28a5471bf4926140e1e497c00a86c8328",
+      "alpha_bounds": [
+        174,
+        96,
+        332,
+        472
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-09.png",
+      "sha256": "27bc95e1a16515b3c7ad401385b683819b4b01d0673f03b4563254b293cd580b",
+      "alpha_bounds": [
+        168,
+        97,
+        334,
+        479
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-10.png",
+      "sha256": "4f14da64f6f12e503d70e68150b58761c0f06ddaaa126bc1fefaa4778444657e",
+      "alpha_bounds": [
+        178,
+        106,
+        334,
+        480
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-front-11.png",
+      "sha256": "c4a05297ffb9a12ec07de24c865760525ed21e0e2ff8da4bc8605ec8b35b3a89",
+      "alpha_bounds": [
+        180,
+        112,
+        334,
+        459
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-00.png",
+      "sha256": "10ac3442a7cbd45a1421b3c008696a9a9bc797e3aab5c724919e6195b39ce4ef",
+      "alpha_bounds": [
+        177,
+        89,
+        331,
+        467
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-01.png",
+      "sha256": "0a68c3d59e8c7fd9153fd538debfd40fb8e59c98ab896b34fcc9b5a0187c90d7",
+      "alpha_bounds": [
+        182,
+        85,
+        334,
+        486
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-02.png",
+      "sha256": "3b2a156ee0871737d7e09454725bc593e4e0d1d26a72f1abe6dec07caea5d4c1",
+      "alpha_bounds": [
+        180,
+        81,
+        332,
+        456
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-03.png",
+      "sha256": "a1712788a2318902dba532f5ee57930eebe4689548f688678047786ba61e4d0d",
+      "alpha_bounds": [
+        179,
+        84,
+        331,
+        406
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-04.png",
+      "sha256": "dbdc60624b39f807f75cd80d8c9af9141270f48c21e6959f7b8981aab18b2740",
+      "alpha_bounds": [
+        180,
+        90,
+        332,
+        430
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-05.png",
+      "sha256": "33016e57ab3205e1ad43e762d31cb9a420a858f2934f1959e11475fcf1d7989f",
+      "alpha_bounds": [
+        180,
+        92,
+        340,
+        452
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-06.png",
+      "sha256": "851029457823359e3e5b74e6eeb8eba528f92e263575e13a74f75396ece3c2b6",
+      "alpha_bounds": [
+        179,
+        91,
+        340,
+        474
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-07.png",
+      "sha256": "e0b94dbbcb338abda3ee4a22bb81b33d0a6d85eb7041bd7726462a6b34c18907",
+      "alpha_bounds": [
+        180,
+        86,
+        335,
+        482
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-08.png",
+      "sha256": "8a05ce9a94f9143065fa67f726b93d062838c1944e01cc1668d2b63d31b96603",
+      "alpha_bounds": [
+        180,
+        81,
+        338,
+        435
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-09.png",
+      "sha256": "81b7f197ebd0b0c0b15e46b2d53692cfd0b6a34308e880309e22d84e200ef4c7",
+      "alpha_bounds": [
+        178,
+        82,
+        344,
+        396
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-10.png",
+      "sha256": "01bf94a1b9ea98a911c9fae4c742f50d35d52d816c20ca600bbbf73ed3e3dc2c",
+      "alpha_bounds": [
+        178,
+        85,
+        334,
+        423
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-back-11.png",
+      "sha256": "a2e6b22582dc285a14432f1ed1a6c01e5c904b42c8d94afc941d5e1959917b07",
+      "alpha_bounds": [
+        178,
+        88,
+        332,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-00.png",
+      "sha256": "adc3d624a835c8f60141a56924c0a36e0ed5f65628e75c1054c152bb11d92e69",
+      "alpha_bounds": [
+        128,
+        98,
+        347,
+        447
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-01.png",
+      "sha256": "45a47f3e12d0afd85cc834b0e32292a62908116b7c7816094ac9782030720fc0",
+      "alpha_bounds": [
+        141,
+        92,
+        390,
+        448
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-02.png",
+      "sha256": "9817cc426978bf8214e5f20e1a8a73b3ba59d98c837cc61078afe6426f99d678",
+      "alpha_bounds": [
+        148,
+        88,
+        422,
+        442
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-03.png",
+      "sha256": "683a8b3079f6e45b2ea3321674c7efdecc7450b0e98fa7c4784e0649cf054c14",
+      "alpha_bounds": [
+        133,
+        93,
+        418,
+        440
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-04.png",
+      "sha256": "69a43e672f77144931de7b2e0ea68176bf6ae8b577b2ef4ed2b1c19bd13e6151",
+      "alpha_bounds": [
+        176,
+        99,
+        378,
+        456
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-05.png",
+      "sha256": "44fec7b29a2391876aeb5a45eee32da2671e22cd4c150edf804cc1395fbee070",
+      "alpha_bounds": [
+        140,
+        102,
+        334,
+        455
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-06.png",
+      "sha256": "ac95802970cdf342df9328b7ad0cccf3e66ec43d7a710d40f3a50d93ebc70dcd",
+      "alpha_bounds": [
+        132,
+        100,
+        362,
+        457
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-07.png",
+      "sha256": "3ab212bc7b253968230431ff0ef93218093ff184e22de6439b728eccbd90b190",
+      "alpha_bounds": [
+        142,
+        93,
+        410,
+        428
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-08.png",
+      "sha256": "99c5359eeda1e6b5a77b0ed260698ee9f35271749447da534ad8bbae88c0ac78",
+      "alpha_bounds": [
+        147,
+        87,
+        436,
+        426
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-09.png",
+      "sha256": "92f2283b0e9dbe4ce61b01c514d360e1319fcf095686fec321b96a92c4af676f",
+      "alpha_bounds": [
+        121,
+        88,
+        425,
+        429
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-10.png",
+      "sha256": "4698df811404c3e129dc583dca7ea49531501760369b3489fbbe36eca3222fdc",
+      "alpha_bounds": [
+        160,
+        93,
+        387,
+        443
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-left-11.png",
+      "sha256": "12f8b51ac5efe4923123cefc64aa5a9665218653382a82366269822a4b6ffaf3",
+      "alpha_bounds": [
+        149,
+        98,
+        358,
+        446
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-00.png",
+      "sha256": "9d2052f201a708f49c110e07a5a83d64760da8215f7426a30227955caa7842a5",
+      "alpha_bounds": [
+        165,
+        102,
+        384,
+        455
+      ],
+      "clip": "Running",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-01.png",
+      "sha256": "0237edfe5c7936e3241b6a388ab533a84ee91f43db679ff701fa0b719c8133c1",
+      "alpha_bounds": [
+        122,
+        95,
+        371,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-02.png",
+      "sha256": "54a3fe4d92a6cefa629caa33d8e9c7b06a24abf2636d1b4666177795a0ab8ea6",
+      "alpha_bounds": [
+        90,
+        90,
+        364,
+        424
+      ],
+      "clip": "Running",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-03.png",
+      "sha256": "cc5d2d627cc0852365020efbe8969c93fd13c654b011df068421623a0b1258c7",
+      "alpha_bounds": [
+        94,
+        93,
+        379,
+        430
+      ],
+      "clip": "Running",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-04.png",
+      "sha256": "7455fb85ed784d731d8e82c9e94b52caf553bc80a0f89671fd12932e6a5b121e",
+      "alpha_bounds": [
+        134,
+        100,
+        336,
+        443
+      ],
+      "clip": "Running",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-05.png",
+      "sha256": "b73d43caf4fa04faa663924628e95e90b17e9a7a656af271323aa303dd5f8c5f",
+      "alpha_bounds": [
+        178,
+        107,
+        372,
+        445
+      ],
+      "clip": "Running",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-06.png",
+      "sha256": "edd6b46cbb1a2b437686a550d4164576f7c85450ab2a9d6ce093130000af967b",
+      "alpha_bounds": [
+        150,
+        103,
+        380,
+        447
+      ],
+      "clip": "Running",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-07.png",
+      "sha256": "900b2918b3bdff25acf1734d4631e85d33db17b68a9339d3b524ad31a0cebc6b",
+      "alpha_bounds": [
+        102,
+        96,
+        370,
+        444
+      ],
+      "clip": "Running",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-08.png",
+      "sha256": "749baddeb10e575f1a404266423286cdf32a96bcf78022c527bc149a924116e9",
+      "alpha_bounds": [
+        76,
+        91,
+        365,
+        442
+      ],
+      "clip": "Running",
+      "frame_index": 8,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-09.png",
+      "sha256": "bb65737514fdc05d5951b1e7e0d3c7dd2d2a2b508d618ee1b88485ac97f57ba7",
+      "alpha_bounds": [
+        87,
+        93,
+        390,
+        441
+      ],
+      "clip": "Running",
+      "frame_index": 9,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-10.png",
+      "sha256": "dcd7188656269d99e1776b506d3aed972047053d90abf88bbfd131523f80b507",
+      "alpha_bounds": [
+        125,
+        99,
+        352,
+        455
+      ],
+      "clip": "Running",
+      "frame_index": 10,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-running-right-11.png",
+      "sha256": "838befcf1e78e6aaaf611e4b2f286925b160bb4c63ed0935c6266194493b9455",
+      "alpha_bounds": [
+        154,
+        103,
+        363,
+        456
+      ],
+      "clip": "Running",
+      "frame_index": 11,
+      "landmark_delta_px": [
+        0.0,
+        2.6061282699618213
+      ],
+      "view_depth_delta_world": -0.0054166314021109295
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-00.png",
+      "sha256": "bbb88e0180d3f259bececa8cf8d8f8cb2694cb01196eb8029d9f94e41161583d",
+      "alpha_bounds": [
+        177,
+        91,
+        337,
+        466
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-01.png",
+      "sha256": "a1417c03fd97b736bdc0d4e9dd9c0d26a44f3c871b182ac0dce669e5dc6d9ddf",
+      "alpha_bounds": [
+        176,
+        89,
+        335,
+        466
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-02.png",
+      "sha256": "0fa34cce3b97d8f0f886e2d30d05932df96c082f9a8d5af28522cc9593b82cb8",
+      "alpha_bounds": [
+        175,
+        89,
+        333,
+        466
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-03.png",
+      "sha256": "9a4891f256aa593268b28ed4c77301121b39eeb3ef100952306ab3c2178220ef",
+      "alpha_bounds": [
+        176,
+        90,
+        335,
+        466
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-04.png",
+      "sha256": "58d1afa6117918c853cfb7b54e3d87e6aeca7d76cc2ae2fa9120c10d7ce4aa07",
+      "alpha_bounds": [
+        176,
+        91,
+        337,
+        466
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-05.png",
+      "sha256": "87c8652b8ecdff95c8553ecc3cd86852a138e86d07da337da3a86647dc579c4d",
+      "alpha_bounds": [
+        178,
+        91,
+        340,
+        466
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-06.png",
+      "sha256": "e5c2598626e7cc5e67cb7eaecf44dc06d406c37eba74d4d3bd74c910c158ccfb",
+      "alpha_bounds": [
+        179,
+        91,
+        342,
+        466
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-front-07.png",
+      "sha256": "f056d458d80eba36fcc15c4852f5e5d1d8bf74b16474216284c8daa134741874",
+      "alpha_bounds": [
+        178,
+        91,
+        340,
+        466
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-00.png",
+      "sha256": "94a5e2d8e313f71d0a1e7c9ab91dc34cc08251f158ec949bd73ae076a533e728",
+      "alpha_bounds": [
+        175,
+        100,
+        335,
+        453
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-01.png",
+      "sha256": "f4eab65b61d38b2de2a8e8bb6819be5904e6a5add1ae84d28c1c2ba4252a227b",
+      "alpha_bounds": [
+        177,
+        100,
+        336,
+        453
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-02.png",
+      "sha256": "fae64f723f714634bc965c4f3cdd07282f71e7122298f044b5996a4a7674a3f0",
+      "alpha_bounds": [
+        179,
+        100,
+        337,
+        453
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-03.png",
+      "sha256": "8406c064d27e17a3c8fa0901983288c82fc4ab205c118f166b02ea00d79c7d2a",
+      "alpha_bounds": [
+        177,
+        100,
+        336,
+        454
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-04.png",
+      "sha256": "869e8e3641f3465155eb221cf2b807c30f6a471f1a859fd893f0c2e49ad6a588",
+      "alpha_bounds": [
+        175,
+        99,
+        336,
+        453
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-05.png",
+      "sha256": "c2eb215aa12e3e9bb28c913065d96f11efdb2ef1e2fa4db138e8fc8988e41c2b",
+      "alpha_bounds": [
+        172,
+        98,
+        334,
+        454
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-06.png",
+      "sha256": "4c06b1e21037f8eac64d7fd190bd9fadb08bd90ddb98ad540056d5dc552f44a2",
+      "alpha_bounds": [
+        170,
+        98,
+        333,
+        454
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-back-07.png",
+      "sha256": "bc4f417f3c4ff6c47f85142c0de54ff290b613f0b8f8bbaacdf7e077e4f8733e",
+      "alpha_bounds": [
+        172,
+        99,
+        334,
+        453
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-00.png",
+      "sha256": "7ee211f57c8ba7375c4b5744a80283140e240584172cd3ccabd6382a4a2bafbe",
+      "alpha_bounds": [
+        208,
+        96,
+        293,
+        467
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-01.png",
+      "sha256": "1077b210a9a1211460023fa09835e3b49764692e65be770614288c5f0ba6051c",
+      "alpha_bounds": [
+        209,
+        94,
+        295,
+        469
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-02.png",
+      "sha256": "20d59ca9e701878863b8334c0cf1e66870f4f01891b745b6ceaebee1a1791723",
+      "alpha_bounds": [
+        209,
+        93,
+        296,
+        471
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-03.png",
+      "sha256": "98a5296f0d8d66064f59f496e107d21ff87cda37cd6f7b6306a07b62ddbb16ec",
+      "alpha_bounds": [
+        209,
+        92,
+        296,
+        472
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-04.png",
+      "sha256": "8726a952ccb8861c64b8a8d3f055f5b2bf7e10d5447956c5cba9d05f029c4e05",
+      "alpha_bounds": [
+        209,
+        91,
+        293,
+        472
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-05.png",
+      "sha256": "72131bda44ed481d75c7fed48b6627bcc3c751c91ec1ab26f5a4d577980e55d4",
+      "alpha_bounds": [
+        209,
+        91,
+        293,
+        470
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-06.png",
+      "sha256": "31f9879d0582a5f649282c5cf2dadaae5f74932b06eae31971b451accaa6cab7",
+      "alpha_bounds": [
+        209,
+        92,
+        293,
+        468
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-left-07.png",
+      "sha256": "def4683e703296786246e08e631cea08e0db592d8d9f4e2f5c37384fab198674",
+      "alpha_bounds": [
+        208,
+        94,
+        292,
+        467
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-00.png",
+      "sha256": "4e1763fa4053df7735e525b55743882b60e7ffe98cfb1944850b96d23887ebc4",
+      "alpha_bounds": [
+        219,
+        94,
+        304,
+        471
+      ],
+      "clip": "Idle_9",
+      "frame_index": 0,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-01.png",
+      "sha256": "378dfd2b543e0ce5ed765e53a842a1f84d6e062be79e05a1fcfa7c563634e7d6",
+      "alpha_bounds": [
+        217,
+        94,
+        303,
+        469
+      ],
+      "clip": "Idle_9",
+      "frame_index": 1,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-02.png",
+      "sha256": "6106e6e65b49e6ab21f76c8cbf9f0d2e10568be3a5a9eef2eddca9efdf1cab2b",
+      "alpha_bounds": [
+        216,
+        96,
+        303,
+        467
+      ],
+      "clip": "Idle_9",
+      "frame_index": 2,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-03.png",
+      "sha256": "f607ab12e0e161ebb0704139f78cc6a1ef7c03a5bbcb971aaf245c81188cd8c8",
+      "alpha_bounds": [
+        216,
+        98,
+        303,
+        466
+      ],
+      "clip": "Idle_9",
+      "frame_index": 3,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-04.png",
+      "sha256": "4e4d1d9b2ea66ebe1c27fe5674c1803b1365480b98c18d4793dd2e770fede885",
+      "alpha_bounds": [
+        219,
+        99,
+        303,
+        466
+      ],
+      "clip": "Idle_9",
+      "frame_index": 4,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-05.png",
+      "sha256": "c62e923cfb09f1998b4201b62d3349bbc2955d1f494b73b15ab9a125b15d909a",
+      "alpha_bounds": [
+        219,
+        98,
+        303,
+        468
+      ],
+      "clip": "Idle_9",
+      "frame_index": 5,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-06.png",
+      "sha256": "b87c93828f27521614ade690b05d8be2f0cc5cbccd02b139ac1166c2bbfe4866",
+      "alpha_bounds": [
+        219,
+        97,
+        303,
+        470
+      ],
+      "clip": "Idle_9",
+      "frame_index": 6,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    },
+    {
+      "file": "camera-25/A01-idle_9-right-07.png",
+      "sha256": "f7c32f9d45b6c2aa2e245cf68831cfc4ae99b70cb67451337d460a07fd1f6ac3",
+      "alpha_bounds": [
+        220,
+        95,
+        304,
+        471
+      ],
+      "clip": "Idle_9",
+      "frame_index": 7,
+      "landmark_delta_px": [
+        0.0,
+        0.0
+      ],
+      "view_depth_delta_world": -0.0
+    }
+  ],
+  "ground_calibration": "constant_clip_offset_v04",
+  "quality_profile": "v07_overhead_bilinear_linear_rgb",
+  "lighting": {
+    "direction_model": [
+      0,
+      1,
+      0
+    ],
+    "ambient": 0.8,
+    "diffuse": 0.2,
+    "space": "linear_rgb"
+  },
+  "texture_sampling": "bilinear_repeat_no_mipmaps",
+  "source_alpha": "opaque",
+  "texture_to_logical_scale": 0.07512953367875648,
+  "offset_world_units": {
+    "Walking": 0.02194302515006784,
+    "Running": 0.012816841799028419,
+    "Idle_9": 0.0
+  },
+  "diagnostics": {
+    "Walking": {
+      "samples": 161,
+      "downward_offset_logical_px": 0.3698675632653786,
+      "min_mesh_before": 0.3698675632653786,
+      "min_mesh_after": 0.0,
+      "sole_p05_min_before": 0.5246411639212131,
+      "sole_p05_min_after": 0.15477360065583445,
+      "sole_p05_max_before": 2.6426325450634494,
+      "sole_p05_max_after": 2.272764981798071,
+      "near_ground_before": 0,
+      "near_ground_after": 38
+    },
+    "Running": {
+      "samples": 104,
+      "downward_offset_logical_px": 0.21603830887236788,
+      "min_mesh_before": 0.21603830887236788,
+      "min_mesh_after": 0.0,
+      "sole_p05_min_before": 0.36159844861590257,
+      "sole_p05_min_after": 0.14556013974353468,
+      "sole_p05_max_before": 12.754533783825735,
+      "sole_p05_max_after": 12.538495474953367,
+      "near_ground_before": 0,
+      "near_ground_after": 22
+    },
+    "Idle_9": {
+      "samples": 280,
+      "downward_offset_logical_px": 0.0,
+      "min_mesh_before": -0.0009758905430796687,
+      "min_mesh_after": -0.0009758905430796687,
+      "sole_p05_min_before": 0.07659322284166273,
+      "sole_p05_min_after": 0.07659322284166273,
+      "sole_p05_max_before": 0.16551232264598417,
+      "sole_p05_max_after": 0.16551232264598417,
+      "near_ground_before": 560,
+      "near_ground_after": 560
+    }
+  },
+  "contact_threshold_logical_px": 0.35,
+  "limitations": [
+    "Sampled mesh floor bound, not continuous collision guarantee.",
+    "Near-ground samples are not proven support phases.",
+    "No IK, runtime sliding or grip approval."
+  ]
+}

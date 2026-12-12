@@ -1,0 +1,52 @@
+{
+  "status": "STRUCTURE_CANDIDATE",
+  "source_sha256": "687dfae6d91a9d259498e4f802f4a70ab56b6ed4396ac5ca777c32713e4793d8",
+  "mesh_node": 24,
+  "mesh": 0,
+  "skin": 0,
+  "attributes": {
+    "POSITION": 0,
+    "NORMAL": 1,
+    "TEXCOORD_0": 2,
+    "JOINTS_0": 4,
+    "WEIGHTS_0": 5
+  },
+  "indices": 6,
+  "vertices": 45511,
+  "triangles": 55344,
+  "joint_count": 24,
+  "joint_roles": {
+    "Hips": 23,
+    "LeftFoot": 16,
+    "RightFoot": 20,
+    "LeftToeBase": 15,
+    "RightToeBase": 19,
+    "LeftHand": 4,
+    "RightHand": 8
+  },
+  "base_color_texture": 1,
+  "clips": {
+    "Running": {
+      "duration_seconds": 0.6333333253860474,
+      "channels": 48
+    },
+    "Walking": {
+      "duration_seconds": 1.0333333015441895,
+      "channels": 48
+    },
+    "Idle_9": {
+      "duration_seconds": 2.0,
+      "channels": 48
+    }
+  },
+  "profile_pending": [
+    "owner identity and provenance",
+    "clip role and frame count mapping",
+    "forward axis and world scale",
+    "pixel/pose/render QA"
+  ],
+  "limitations": [
+    "Structural subset only; does not validate all accessor values or decode textures.",
+    "No rendering, retargeting, PBR, asset admission or runtime approval."
+  ]
+}

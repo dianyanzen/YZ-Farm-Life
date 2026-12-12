@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "profile": "tester-remote",
+  "testedSha": "9e12c22d4d0f411bab0cc1903ddec708edbff21f",
+  "startedAt": "2026-12-03T06:52:48.639Z",
+  "finishedAt": "2026-12-03T06:53:10.550Z",
+  "runPath": "qa-evidence/tester-remote/2026-12-03/2026-12-03T06-52-48-639Z-9e12c22d4d0f-c3f22e46",
+  "status": "PASS",
+  "exitCode": 0,
+  "diagnosticCode": null,
+  "runnerFailure": null,
+  "cleanBefore": true,
+  "cleanAfter": true,
+  "sameRevision": true,
+  "visualApproval": "NOT_GRANTED",
+  "releaseApproval": "NOT_GRANTED",
+  "details": {
+    "status": "PASS",
+    "clean": true,
+    "deploymentId": "dpl_FvBrXYNf9UmnqcMyUKD3RakG2EUY",
+    "files": 157,
+    "remoteVerified": 156,
+    "stage": "complete",
+    "results": [
+      {
+        "device": "desktop",
+        "status": "PASS",
+        "frames": 128,
+        "environment": 22,
+        "externalRequests": 0,
+        "gameplay": true
+      },
+      {
+        "device": "mobile",
+        "status": "PASS",
+        "frames": 128,
+        "environment": 22,
+        "externalRequests": 0,
+        "gameplay": true
+      }
+    ],
+    "releaseApproval": "NOT_GRANTED"
+  },
+  "screenshots": [],
+  "rawLogs": "LOCAL_ONLY"
+}

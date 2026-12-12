@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "profile": "tester-package",
+  "testedSha": "1cd62cf5270dae10ca65d5c8c1cf5b2bc46bb014",
+  "startedAt": "2026-12-03T05:04:10.033Z",
+  "finishedAt": "2026-12-03T05:04:18.560Z",
+  "runPath": "qa-evidence/tester-package/2026-12-03/2026-12-03T05-04-10-033Z-1cd62cf5270d-9bf8caf2",
+  "status": "PASS",
+  "exitCode": 0,
+  "diagnosticCode": null,
+  "runnerFailure": null,
+  "cleanBefore": true,
+  "cleanAfter": true,
+  "sameRevision": true,
+  "visualApproval": "NOT_GRANTED",
+  "releaseApproval": "NOT_GRANTED",
+  "details": {
+    "status": "PASS",
+    "clean": true,
+    "sourceRevision": "2466c56d91898845b91e9d84b43b6a08619dda12",
+    "manifestSha256": "d3d778c69576420ac35be57d1a896faacd89b725915a56815b064be1ae053953",
+    "frames": 128,
+    "environment": 22,
+    "files": 152,
+    "packageSha256": "729adb8b1ba5d84470f8cf50a4d42f4cff61592de5a953c1b8217fb20ee4d599",
+    "stage": "complete",
+    "results": [
+      {
+        "device": "desktop",
+        "status": "PASS",
+        "autoload": true,
+        "files": 152,
+        "externalRequests": 0,
+        "gameplay": true
+      },
+      {
+        "device": "mobile",
+        "status": "PASS",
+        "autoload": true,
+        "files": 152,
+        "externalRequests": 0,
+        "gameplay": true
+      }
+    ],
+    "releaseApproval": "NOT_GRANTED"
+  },
+  "screenshots": [],
+  "rawLogs": "LOCAL_ONLY"
+}

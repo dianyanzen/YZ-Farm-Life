@@ -1,0 +1,989 @@
+{
+  "status": "SOURCE_MEASUREMENTS_VERIFIED_REVIEW_REQUIRED",
+  "frames": 60,
+  "owners": [
+    {
+      "owner_id": "A03",
+      "frames": 12,
+      "historical_scale_min": 0.023462783171521034,
+      "historical_scale_max": 0.03536585365853658,
+      "historical_scale_ratio": 1.5073170731707317,
+      "nominal_scale_interval": [
+        0.03414634146341464,
+        0.024271844660194174
+      ],
+      "nominal_uniform_scale_feasible": false,
+      "status": "BLOCKED_NOMINAL_BBOX_CONFLICT",
+      "records": [
+        {
+          "asset_id": "motion:A03/basic/down/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/down/frame-00-161e37b85ab3b897.png",
+          "sha256": "161e37b85ab3b8972ecb54f76f5a06d086146221b6c51b2c4c1a4e68f13595ad",
+          "frame_index": 0,
+          "alpha_bounds": [
+            275,
+            153,
+            750,
+            1217
+          ],
+          "width": 475,
+          "height": 1064,
+          "historical_scale": 0.02725563909774436
+        },
+        {
+          "asset_id": "motion:A03/basic/down/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/down/frame-01-ba537d416bfdbb80.png",
+          "sha256": "ba537d416bfdbb80a98972d3a9cdc17b3b89f0434df7a1cd0504ea90bb4c008d",
+          "frame_index": 1,
+          "alpha_bounds": [
+            230,
+            102,
+            789,
+            1338
+          ],
+          "width": 559,
+          "height": 1236,
+          "historical_scale": 0.023462783171521034
+        },
+        {
+          "asset_id": "motion:A03/basic/down/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/down/frame-02-04554d0b5083dec2.png",
+          "sha256": "04554d0b5083dec28891bfb54f7f69211574c64dc1ea0ac094adea2fc75d19c8",
+          "frame_index": 2,
+          "alpha_bounds": [
+            363,
+            183,
+            788,
+            1025
+          ],
+          "width": 425,
+          "height": 842,
+          "historical_scale": 0.0344418052256532
+        },
+        {
+          "asset_id": "motion:A03/basic/left/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/left/frame-00-a68ce80491b114f1.png",
+          "sha256": "a68ce80491b114f1f438dd1fcde8f789627a43319477e5da7bbb54eb20e196ba",
+          "frame_index": 0,
+          "alpha_bounds": [
+            344,
+            145,
+            818,
+            1085
+          ],
+          "width": 474,
+          "height": 940,
+          "historical_scale": 0.030851063829787233
+        },
+        {
+          "asset_id": "motion:A03/basic/left/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/left/frame-01-48441af9fedcbc89.png",
+          "sha256": "48441af9fedcbc89094b9ac882d82c5b06e1ed5a9c8097e9a44691bd66be740b",
+          "frame_index": 1,
+          "alpha_bounds": [
+            288,
+            193,
+            764,
+            1189
+          ],
+          "width": 476,
+          "height": 996,
+          "historical_scale": 0.029116465863453816
+        },
+        {
+          "asset_id": "motion:A03/basic/left/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/left/frame-02-e67edf7f4f31683a.png",
+          "sha256": "e67edf7f4f31683a2023d16b1b0cd2b8df91672839a19e62db4e5107ed9331c8",
+          "frame_index": 2,
+          "alpha_bounds": [
+            283,
+            194,
+            768,
+            1151
+          ],
+          "width": 485,
+          "height": 957,
+          "historical_scale": 0.030303030303030304
+        },
+        {
+          "asset_id": "motion:A03/basic/right/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/right/frame-00-b03a3787a489cfac.png",
+          "sha256": "b03a3787a489cfac6cb983e212ffa1d8a83bec51dbd42f0d68730d6c7ad61524",
+          "frame_index": 0,
+          "alpha_bounds": [
+            314,
+            220,
+            727,
+            1040
+          ],
+          "width": 413,
+          "height": 820,
+          "historical_scale": 0.03536585365853658
+        },
+        {
+          "asset_id": "motion:A03/basic/right/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/right/frame-01-337d3bc8cc4f88ee.png",
+          "sha256": "337d3bc8cc4f88eeecc6f2f34aa1d3c31cc12dc7793bd882c598c60bc80ecde3",
+          "frame_index": 1,
+          "alpha_bounds": [
+            320,
+            208,
+            715,
+            1167
+          ],
+          "width": 395,
+          "height": 959,
+          "historical_scale": 0.03023983315954119
+        },
+        {
+          "asset_id": "motion:A03/basic/right/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/right/frame-02-19211a397c73fe26.png",
+          "sha256": "19211a397c73fe26b9ee9484ebd67d7aa2d06dd3d374fd62f2fbca48e7864085",
+          "frame_index": 2,
+          "alpha_bounds": [
+            291,
+            188,
+            786,
+            1196
+          ],
+          "width": 495,
+          "height": 1008,
+          "historical_scale": 0.028769841269841268
+        },
+        {
+          "asset_id": "motion:A03/basic/up/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/up/frame-00-595e62cb32e96967.png",
+          "sha256": "595e62cb32e96967f09cc8c2d59c80e47dcdb3e08b7b7939030a67f05e59415f",
+          "frame_index": 0,
+          "alpha_bounds": [
+            329,
+            144,
+            754,
+            1166
+          ],
+          "width": 425,
+          "height": 1022,
+          "historical_scale": 0.02837573385518591
+        },
+        {
+          "asset_id": "motion:A03/basic/up/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/up/frame-01-2807808c060d6c4e.png",
+          "sha256": "2807808c060d6c4ef4df5136c4af5ef01f368ea05f654ea33823c28bf931152a",
+          "frame_index": 1,
+          "alpha_bounds": [
+            350,
+            234,
+            721,
+            1153
+          ],
+          "width": 371,
+          "height": 919,
+          "historical_scale": 0.031556039173014146
+        },
+        {
+          "asset_id": "motion:A03/basic/up/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/A03/basic/up/frame-02-1a32c6ba80cce1e8.png",
+          "sha256": "1a32c6ba80cce1e8aa0fbc732c647b8ec06bfe5e7b21732ee09c364703146f5e",
+          "frame_index": 2,
+          "alpha_bounds": [
+            341,
+            205,
+            715,
+            1094
+          ],
+          "width": 374,
+          "height": 889,
+          "historical_scale": 0.03262092238470191
+        }
+      ]
+    },
+    {
+      "owner_id": "A04",
+      "frames": 12,
+      "historical_scale_min": 0.026032315978456014,
+      "historical_scale_max": 0.03368176538908246,
+      "historical_scale_ratio": 1.2938443670150988,
+      "nominal_scale_interval": [
+        0.033105022831050226,
+        0.026929982046678635
+      ],
+      "nominal_uniform_scale_feasible": false,
+      "status": "BLOCKED_NOMINAL_BBOX_CONFLICT",
+      "records": [
+        {
+          "asset_id": "motion:A04/basic/down/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/down/frame-00-ba27d9a23307bdca.png",
+          "sha256": "ba27d9a23307bdcaaeb15dfd92793824b902150de5364eb974bd79ba9908f96c",
+          "frame_index": 0,
+          "alpha_bounds": [
+            302,
+            315,
+            719,
+            1233
+          ],
+          "width": 417,
+          "height": 918,
+          "historical_scale": 0.03159041394335512
+        },
+        {
+          "asset_id": "motion:A04/basic/down/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/down/frame-01-f878a91ab2762c4c.png",
+          "sha256": "f878a91ab2762c4cf4667bb0d26b70b8bf822db3d1528dfd4fb13157e2fb8e4f",
+          "frame_index": 1,
+          "alpha_bounds": [
+            301,
+            306,
+            718,
+            1281
+          ],
+          "width": 417,
+          "height": 975,
+          "historical_scale": 0.029743589743589743
+        },
+        {
+          "asset_id": "motion:A04/basic/down/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/down/frame-02-c218401963dcbee2.png",
+          "sha256": "c218401963dcbee2307b2512a775ed8ced963f0b30e133ea40e82ee68ad921f7",
+          "frame_index": 2,
+          "alpha_bounds": [
+            339,
+            330,
+            730,
+            1191
+          ],
+          "width": 391,
+          "height": 861,
+          "historical_scale": 0.03368176538908246
+        },
+        {
+          "asset_id": "motion:A04/basic/left/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/left/frame-00-a7141b576d94580b.png",
+          "sha256": "a7141b576d94580bdc5b633336739e698b0363b6299576f820cfa3703d130ed3",
+          "frame_index": 0,
+          "alpha_bounds": [
+            299,
+            247,
+            735,
+            1120
+          ],
+          "width": 436,
+          "height": 873,
+          "historical_scale": 0.033218785796105384
+        },
+        {
+          "asset_id": "motion:A04/basic/left/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/left/frame-01-8284a836871f07c2.png",
+          "sha256": "8284a836871f07c267ee10d9c825bcccbb54af38a58731b9a2b734d64a959f35",
+          "frame_index": 1,
+          "alpha_bounds": [
+            325,
+            246,
+            693,
+            1360
+          ],
+          "width": 368,
+          "height": 1114,
+          "historical_scale": 0.026032315978456014
+        },
+        {
+          "asset_id": "motion:A04/basic/left/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/left/frame-02-98521020a51f9ded.png",
+          "sha256": "98521020a51f9ded4ee7120ab589db58bf372297890f27464682de12a209348a",
+          "frame_index": 2,
+          "alpha_bounds": [
+            310,
+            271,
+            764,
+            1172
+          ],
+          "width": 454,
+          "height": 901,
+          "historical_scale": 0.03218645948945616
+        },
+        {
+          "asset_id": "motion:A04/basic/right/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/right/frame-00-21d6ef0768ef2b23.png",
+          "sha256": "21d6ef0768ef2b2325c21f0dea3847e633de30322638d9d80a9de7a00c7f9d35",
+          "frame_index": 0,
+          "alpha_bounds": [
+            363,
+            197,
+            819,
+            1107
+          ],
+          "width": 456,
+          "height": 910,
+          "historical_scale": 0.031868131868131866
+        },
+        {
+          "asset_id": "motion:A04/basic/right/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/right/frame-01-a68bf69b645c43d5.png",
+          "sha256": "a68bf69b645c43d5645473ae31256ca977a2f3fe08ccd17e28e54486060a7ebe",
+          "frame_index": 1,
+          "alpha_bounds": [
+            359,
+            311,
+            701,
+            1189
+          ],
+          "width": 342,
+          "height": 878,
+          "historical_scale": 0.03302961275626424
+        },
+        {
+          "asset_id": "motion:A04/basic/right/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/right/frame-02-b6bba06ff2cdc279.png",
+          "sha256": "b6bba06ff2cdc2792e94123d303c72b9fe06f7419108c7213cf179fe69b9be16",
+          "frame_index": 2,
+          "alpha_bounds": [
+            248,
+            206,
+            775,
+            1255
+          ],
+          "width": 527,
+          "height": 1049,
+          "historical_scale": 0.027645376549094377
+        },
+        {
+          "asset_id": "motion:A04/basic/up/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/up/frame-00-6ddd03bd8f0418ca.png",
+          "sha256": "6ddd03bd8f0418ca1b55d5a3c3e55b7343b020f6d5cfc1d2c536f1b2eba07c72",
+          "frame_index": 0,
+          "alpha_bounds": [
+            341,
+            217,
+            745,
+            1175
+          ],
+          "width": 404,
+          "height": 958,
+          "historical_scale": 0.030271398747390398
+        },
+        {
+          "asset_id": "motion:A04/basic/up/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/up/frame-01-ecbdcc68f23c730f.png",
+          "sha256": "ecbdcc68f23c730f481c649911129773a434799a6e178da30d888ab437647bc9",
+          "frame_index": 1,
+          "alpha_bounds": [
+            348,
+            250,
+            738,
+            1126
+          ],
+          "width": 390,
+          "height": 876,
+          "historical_scale": 0.033105022831050226
+        },
+        {
+          "asset_id": "motion:A04/basic/up/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/A04/basic/up/frame-02-2a11617d60e10d28.png",
+          "sha256": "2a11617d60e10d28e7b66cbfd584ea5643b035e89408d1722f21bc7392edf6b4",
+          "frame_index": 2,
+          "alpha_bounds": [
+            279,
+            260,
+            744,
+            1317
+          ],
+          "width": 465,
+          "height": 1057,
+          "historical_scale": 0.027436140018921477
+        }
+      ]
+    },
+    {
+      "owner_id": "C01",
+      "frames": 12,
+      "historical_scale_min": 0.02468085106382979,
+      "historical_scale_max": 0.03440094899169632,
+      "historical_scale_ratio": 1.3938315539739026,
+      "nominal_scale_interval": [
+        0.033214709371293,
+        0.02553191489361702
+      ],
+      "nominal_uniform_scale_feasible": false,
+      "status": "BLOCKED_NOMINAL_BBOX_CONFLICT",
+      "records": [
+        {
+          "asset_id": "motion:C01/basic/down/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/down/frame-00-91b5388924b0c59d.png",
+          "sha256": "91b5388924b0c59d800148a85e26f985c3b801a08eb25af650d470e1b9efb053",
+          "frame_index": 0,
+          "alpha_bounds": [
+            248,
+            254,
+            775,
+            1292
+          ],
+          "width": 527,
+          "height": 1038,
+          "historical_scale": 0.027938342967244702
+        },
+        {
+          "asset_id": "motion:C01/basic/down/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/down/frame-01-4ee158c737809f58.png",
+          "sha256": "4ee158c737809f58ef621448b6e00006e4dba5b5ab09ba30740ae164515555bc",
+          "frame_index": 1,
+          "alpha_bounds": [
+            273,
+            287,
+            749,
+            1220
+          ],
+          "width": 476,
+          "height": 933,
+          "historical_scale": 0.031082529474812434
+        },
+        {
+          "asset_id": "motion:C01/basic/down/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/down/frame-02-4f27b67a933b68b5.png",
+          "sha256": "4f27b67a933b68b59472e13a751c714bf564f672975f28faffeb8b037c32f9a1",
+          "frame_index": 2,
+          "alpha_bounds": [
+            287,
+            362,
+            752,
+            1215
+          ],
+          "width": 465,
+          "height": 853,
+          "historical_scale": 0.03399765533411489
+        },
+        {
+          "asset_id": "motion:C01/basic/left/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/left/frame-00-7dac86fcbbf6ffbe.png",
+          "sha256": "7dac86fcbbf6ffbe1ae349d4657d29203db2146bd2a3144c1f624f117851c324",
+          "frame_index": 0,
+          "alpha_bounds": [
+            291,
+            302,
+            749,
+            1174
+          ],
+          "width": 458,
+          "height": 872,
+          "historical_scale": 0.033256880733944956
+        },
+        {
+          "asset_id": "motion:C01/basic/left/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/left/frame-01-33f0d5ec1981e843.png",
+          "sha256": "33f0d5ec1981e8430474476d20bb4f11fa2676c51434151a1800214ddb7e029a",
+          "frame_index": 1,
+          "alpha_bounds": [
+            263,
+            263,
+            712,
+            1194
+          ],
+          "width": 449,
+          "height": 931,
+          "historical_scale": 0.031149301825993556
+        },
+        {
+          "asset_id": "motion:C01/basic/left/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/left/frame-02-6f991f8ebc3fd3c1.png",
+          "sha256": "6f991f8ebc3fd3c1bb3db5974944b3f22dca2c61ab8bdc80bd7bd45512547184",
+          "frame_index": 2,
+          "alpha_bounds": [
+            372,
+            217,
+            805,
+            1060
+          ],
+          "width": 433,
+          "height": 843,
+          "historical_scale": 0.03440094899169632
+        },
+        {
+          "asset_id": "motion:C01/basic/right/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/right/frame-00-6f1e9a473064ef61.png",
+          "sha256": "6f1e9a473064ef616731d93fa81c777bf6e6cd391d600e96b96d7d42e5ec16a7",
+          "frame_index": 0,
+          "alpha_bounds": [
+            349,
+            228,
+            817,
+            1077
+          ],
+          "width": 468,
+          "height": 849,
+          "historical_scale": 0.03415783274440518
+        },
+        {
+          "asset_id": "motion:C01/basic/right/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/right/frame-01-c6e03c40eb68b9b2.png",
+          "sha256": "c6e03c40eb68b9b2dc4a79ef3632ca8ba9f0f74b8bfbe335d339fdf19b88c2dd",
+          "frame_index": 1,
+          "alpha_bounds": [
+            265,
+            308,
+            721,
+            1244
+          ],
+          "width": 456,
+          "height": 936,
+          "historical_scale": 0.030982905982905984
+        },
+        {
+          "asset_id": "motion:C01/basic/right/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/right/frame-02-7a1eed97c79e5e4a.png",
+          "sha256": "7a1eed97c79e5e4a82466e9549a502bf44eea1bf1a63c2ddf241f163e025ebca",
+          "frame_index": 2,
+          "alpha_bounds": [
+            296,
+            147,
+            825,
+            1110
+          ],
+          "width": 529,
+          "height": 963,
+          "historical_scale": 0.030114226375908618
+        },
+        {
+          "asset_id": "motion:C01/basic/up/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/up/frame-00-3d8ab1cd707030ca.png",
+          "sha256": "3d8ab1cd707030cadec54cd61e9273fcfa6a92fd09618f886e662f7e76e329c8",
+          "frame_index": 0,
+          "alpha_bounds": [
+            250,
+            259,
+            755,
+            1253
+          ],
+          "width": 505,
+          "height": 994,
+          "historical_scale": 0.029175050301810865
+        },
+        {
+          "asset_id": "motion:C01/basic/up/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/up/frame-01-55725d8efda3d569.png",
+          "sha256": "55725d8efda3d569ac697465002c4555b325ecdde65e32f2f3d990e3cccbd83a",
+          "frame_index": 1,
+          "alpha_bounds": [
+            240,
+            184,
+            784,
+            1359
+          ],
+          "width": 544,
+          "height": 1175,
+          "historical_scale": 0.02468085106382979
+        },
+        {
+          "asset_id": "motion:C01/basic/up/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C01/basic/up/frame-02-f7aad0c7d1fbf582.png",
+          "sha256": "f7aad0c7d1fbf5826207612b0027165ecdca20fba1221895daa83c5081cf4067",
+          "frame_index": 2,
+          "alpha_bounds": [
+            251,
+            291,
+            756,
+            1330
+          ],
+          "width": 505,
+          "height": 1039,
+          "historical_scale": 0.02791145332050048
+        }
+      ]
+    },
+    {
+      "owner_id": "C07",
+      "frames": 12,
+      "historical_scale_min": 0.028347996089931573,
+      "historical_scale_max": 0.032879818594104306,
+      "historical_scale_ratio": 1.1598639455782311,
+      "nominal_scale_interval": [
+        0.031746031746031744,
+        0.02932551319648094
+      ],
+      "nominal_uniform_scale_feasible": false,
+      "status": "BLOCKED_NOMINAL_BBOX_CONFLICT",
+      "records": [
+        {
+          "asset_id": "motion:C07/basic/down/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/down/frame-00-044e72f094cc9f29.png",
+          "sha256": "044e72f094cc9f29d2c1a6db63dcfb92edb9a60a5ba8fa62d665de44f0ed7599",
+          "frame_index": 0,
+          "alpha_bounds": [
+            291,
+            257,
+            728,
+            1279
+          ],
+          "width": 437,
+          "height": 1022,
+          "historical_scale": 0.02837573385518591
+        },
+        {
+          "asset_id": "motion:C07/basic/down/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/down/frame-01-f9478600f76aa501.png",
+          "sha256": "f9478600f76aa5014a2b17fd0a9c4c3ae56c2452face2ffc8d79cd514d11955d",
+          "frame_index": 1,
+          "alpha_bounds": [
+            312,
+            304,
+            695,
+            1293
+          ],
+          "width": 383,
+          "height": 989,
+          "historical_scale": 0.029322548028311426
+        },
+        {
+          "asset_id": "motion:C07/basic/down/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/down/frame-02-1647ae2fa7ed4485.png",
+          "sha256": "1647ae2fa7ed44858da965e6d7936ff0e613372e355b60bd4ea8c68e53e2740c",
+          "frame_index": 2,
+          "alpha_bounds": [
+            323,
+            300,
+            700,
+            1182
+          ],
+          "width": 377,
+          "height": 882,
+          "historical_scale": 0.032879818594104306
+        },
+        {
+          "asset_id": "motion:C07/basic/left/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/left/frame-00-1cb0ea724306c071.png",
+          "sha256": "1cb0ea724306c0717cce617051786044e679b93a9551beff7d06e066dbe225a4",
+          "frame_index": 0,
+          "alpha_bounds": [
+            337,
+            156,
+            827,
+            1148
+          ],
+          "width": 490,
+          "height": 992,
+          "historical_scale": 0.029233870967741934
+        },
+        {
+          "asset_id": "motion:C07/basic/left/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/left/frame-01-40c8e6e81467be54.png",
+          "sha256": "40c8e6e81467be5483be5094e29080b12767fbeca78bca8fb01358ea40a34b6d",
+          "frame_index": 1,
+          "alpha_bounds": [
+            313,
+            298,
+            696,
+            1284
+          ],
+          "width": 383,
+          "height": 986,
+          "historical_scale": 0.029411764705882353
+        },
+        {
+          "asset_id": "motion:C07/basic/left/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/left/frame-02-d05803518a882933.png",
+          "sha256": "d05803518a882933cf540541085c0aaf5d5077a4887915af6a3597f5317f3ac6",
+          "frame_index": 2,
+          "alpha_bounds": [
+            343,
+            205,
+            813,
+            1119
+          ],
+          "width": 470,
+          "height": 914,
+          "historical_scale": 0.03172866520787746
+        },
+        {
+          "asset_id": "motion:C07/basic/right/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/right/frame-00-c6478154ea587507.png",
+          "sha256": "c6478154ea58750742b3c37523fdcf64ea0dc9a911790b824ef1001857a84dd9",
+          "frame_index": 0,
+          "alpha_bounds": [
+            274,
+            243,
+            777,
+            1232
+          ],
+          "width": 503,
+          "height": 989,
+          "historical_scale": 0.029322548028311426
+        },
+        {
+          "asset_id": "motion:C07/basic/right/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/right/frame-01-e4b707dc6a9dbc10.png",
+          "sha256": "e4b707dc6a9dbc10f52e254248dcd6cdae0a3adfd48f85a009ecafa5359ba19d",
+          "frame_index": 1,
+          "alpha_bounds": [
+            307,
+            260,
+            736,
+            1238
+          ],
+          "width": 429,
+          "height": 978,
+          "historical_scale": 0.02965235173824131
+        },
+        {
+          "asset_id": "motion:C07/basic/right/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/right/frame-02-b593e5a96b259a46.png",
+          "sha256": "b593e5a96b259a461b9a98aeab114bd47935f0bf688540c1cd59d2cd2eab9a6b",
+          "frame_index": 2,
+          "alpha_bounds": [
+            269,
+            311,
+            763,
+            1224
+          ],
+          "width": 494,
+          "height": 913,
+          "historical_scale": 0.03176341730558598
+        },
+        {
+          "asset_id": "motion:C07/basic/up/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/up/frame-00-a207edc6e4d70650.png",
+          "sha256": "a207edc6e4d70650a3543621890d0b68a40c319fed9294f7f648422ee3c28af1",
+          "frame_index": 0,
+          "alpha_bounds": [
+            286,
+            295,
+            699,
+            1243
+          ],
+          "width": 413,
+          "height": 948,
+          "historical_scale": 0.03059071729957806
+        },
+        {
+          "asset_id": "motion:C07/basic/up/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/up/frame-01-30f6ac8158b250dd.png",
+          "sha256": "30f6ac8158b250dd1e68ba05e493a70ce8587fa6ee895ca1efb551ccc0354710",
+          "frame_index": 1,
+          "alpha_bounds": [
+            330,
+            310,
+            694,
+            1333
+          ],
+          "width": 364,
+          "height": 1023,
+          "historical_scale": 0.028347996089931573
+        },
+        {
+          "asset_id": "motion:C07/basic/up/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C07/basic/up/frame-02-18a0cf19339bd2fb.png",
+          "sha256": "18a0cf19339bd2fbc7d70d2d2e922ee2f50ac687a5ae381130de9cb45620cc51",
+          "frame_index": 2,
+          "alpha_bounds": [
+            312,
+            276,
+            703,
+            1271
+          ],
+          "width": 391,
+          "height": 995,
+          "historical_scale": 0.02914572864321608
+        }
+      ]
+    },
+    {
+      "owner_id": "C08",
+      "frames": 12,
+      "historical_scale_min": 0.026532479414455627,
+      "historical_scale_max": 0.03519417475728155,
+      "historical_scale_ratio": 1.3264563106796114,
+      "nominal_scale_interval": [
+        0.03398058252427184,
+        0.027447392497712716
+      ],
+      "nominal_uniform_scale_feasible": false,
+      "status": "BLOCKED_NOMINAL_BBOX_CONFLICT",
+      "records": [
+        {
+          "asset_id": "motion:C08/basic/down/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/down/frame-00-fe44ce05ebba6af2.png",
+          "sha256": "fe44ce05ebba6af2f22f23863117cf421c06c11a25aa26c078f4e7f0f487ea20",
+          "frame_index": 0,
+          "alpha_bounds": [
+            320,
+            276,
+            706,
+            1265
+          ],
+          "width": 386,
+          "height": 989,
+          "historical_scale": 0.029322548028311426
+        },
+        {
+          "asset_id": "motion:C08/basic/down/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/down/frame-01-db1dfa7dacfde740.png",
+          "sha256": "db1dfa7dacfde740e5c3eff22402b6e430a739b22e34b6bb2769aba4a41a03ff",
+          "frame_index": 1,
+          "alpha_bounds": [
+            329,
+            228,
+            705,
+            1272
+          ],
+          "width": 376,
+          "height": 1044,
+          "historical_scale": 0.027777777777777776
+        },
+        {
+          "asset_id": "motion:C08/basic/down/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/down/frame-02-9c6c705bbe0f3023.png",
+          "sha256": "9c6c705bbe0f30230b643fa2875adc05d1253ab9bd27b6fb49b78c6fd65e232d",
+          "frame_index": 2,
+          "alpha_bounds": [
+            330,
+            285,
+            698,
+            1251
+          ],
+          "width": 368,
+          "height": 966,
+          "historical_scale": 0.030020703933747412
+        },
+        {
+          "asset_id": "motion:C08/basic/left/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/left/frame-00-bfacf68a2ef114a7.png",
+          "sha256": "bfacf68a2ef114a77241c669816203bbd3c9282c61c739b887388576a44554d4",
+          "frame_index": 0,
+          "alpha_bounds": [
+            319,
+            128,
+            802,
+            1119
+          ],
+          "width": 483,
+          "height": 991,
+          "historical_scale": 0.029263370332996974
+        },
+        {
+          "asset_id": "motion:C08/basic/left/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/left/frame-01-7eccbaa58e90d5f6.png",
+          "sha256": "7eccbaa58e90d5f693f7d7e5e27d9eb000f8d7df1da4e3cf1a230ef0064f6ddf",
+          "frame_index": 1,
+          "alpha_bounds": [
+            312,
+            258,
+            728,
+            1246
+          ],
+          "width": 416,
+          "height": 988,
+          "historical_scale": 0.029352226720647773
+        },
+        {
+          "asset_id": "motion:C08/basic/left/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/left/frame-02-34772df399670a0a.png",
+          "sha256": "34772df399670a0a4201645eb393eed74a93b774bdfbc49e00ebf6643b0c3e21",
+          "frame_index": 2,
+          "alpha_bounds": [
+            307,
+            142,
+            815,
+            1147
+          ],
+          "width": 508,
+          "height": 1005,
+          "historical_scale": 0.028855721393034824
+        },
+        {
+          "asset_id": "motion:C08/basic/right/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/right/frame-00-402c20d370d8d28d.png",
+          "sha256": "402c20d370d8d28db64c9d34294471b429078968c5bd66e26cca1644bf3df893",
+          "frame_index": 0,
+          "alpha_bounds": [
+            399,
+            248,
+            800,
+            1072
+          ],
+          "width": 401,
+          "height": 824,
+          "historical_scale": 0.03519417475728155
+        },
+        {
+          "asset_id": "motion:C08/basic/right/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/right/frame-01-895a9907926f62dc.png",
+          "sha256": "895a9907926f62dcc952e333ab4c21ca122f4bd62cb1f70b0bf56fe41b627773",
+          "frame_index": 1,
+          "alpha_bounds": [
+            304,
+            233,
+            702,
+            1326
+          ],
+          "width": 398,
+          "height": 1093,
+          "historical_scale": 0.026532479414455627
+        },
+        {
+          "asset_id": "motion:C08/basic/right/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/right/frame-02-ba7bc7f00158b36f.png",
+          "sha256": "ba7bc7f00158b36f2a10c42a9549e6c374e04b82f340efbccc61f7d68058bd8d",
+          "frame_index": 2,
+          "alpha_bounds": [
+            349,
+            164,
+            848,
+            1135
+          ],
+          "width": 499,
+          "height": 971,
+          "historical_scale": 0.029866117404737384
+        },
+        {
+          "asset_id": "motion:C08/basic/up/frame-00",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/up/frame-00-cb509d75108f0158.png",
+          "sha256": "cb509d75108f01585baebcf3465c27b073fe6a96924e894289b88120c65bbf5e",
+          "frame_index": 0,
+          "alpha_bounds": [
+            297,
+            235,
+            709,
+            1188
+          ],
+          "width": 412,
+          "height": 953,
+          "historical_scale": 0.030430220356768102
+        },
+        {
+          "asset_id": "motion:C08/basic/up/frame-01",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/up/frame-01-f75b4f9724d6e08d.png",
+          "sha256": "f75b4f9724d6e08d6f506c9f0db47703f7afb303a393780d9437e555996ea5a9",
+          "frame_index": 1,
+          "alpha_bounds": [
+            338,
+            272,
+            686,
+            1225
+          ],
+          "width": 348,
+          "height": 953,
+          "historical_scale": 0.030430220356768102
+        },
+        {
+          "asset_id": "motion:C08/basic/up/frame-02",
+          "source": "game-assets/candidates/characters/npc-motion/C08/basic/up/frame-02-39492e30abbc0050.png",
+          "sha256": "39492e30abbc0050159bf7cda20c6c2dcf27978e320cbb91573ea1ead2c012fd",
+          "frame_index": 2,
+          "alpha_bounds": [
+            290,
+            221,
+            701,
+            1258
+          ],
+          "width": 411,
+          "height": 1037,
+          "historical_scale": 0.027965284474445518
+        }
+      ]
+    }
+  ],
+  "runtime_approved": 0,
+  "visual_qa": "NOT_RUN",
+  "limitations": [
+    "Historical QA export bytes not assessed.",
+    "Nominal bbox interval is not a rasterized or anatomical verdict.",
+    "Owner-specific standing height and landmarks need visual calibration.",
+    "No candidate, registry, runtime or release mutation."
+  ]
+}

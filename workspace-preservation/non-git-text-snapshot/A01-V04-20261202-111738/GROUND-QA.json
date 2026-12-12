@@ -1,0 +1,46 @@
+{
+  "status": "TECHNICAL_QA_PASS",
+  "frames": 384,
+  "idle_identical": 96,
+  "scale_preserved": true,
+  "anchor_preserved": true,
+  "diagnostics": {
+    "Walking": {
+      "samples": 161,
+      "downward_offset_logical_px": 0.3698675632653786,
+      "min_mesh_before": 0.3698675632653786,
+      "min_mesh_after": 0.0,
+      "sole_p05_min_before": 0.5246411639212131,
+      "sole_p05_min_after": 0.15477360065583445,
+      "sole_p05_max_before": 2.6426325450634494,
+      "sole_p05_max_after": 2.272764981798071,
+      "near_ground_before": 0,
+      "near_ground_after": 38
+    },
+    "Running": {
+      "samples": 104,
+      "downward_offset_logical_px": 0.21603830887236788,
+      "min_mesh_before": 0.21603830887236788,
+      "min_mesh_after": 0.0,
+      "sole_p05_min_before": 0.36159844861590257,
+      "sole_p05_min_after": 0.14556013974353468,
+      "sole_p05_max_before": 12.754533783825735,
+      "sole_p05_max_after": 12.538495474953367,
+      "near_ground_before": 0,
+      "near_ground_after": 22
+    },
+    "Idle_9": {
+      "samples": 280,
+      "downward_offset_logical_px": 0.0,
+      "min_mesh_before": -0.0009758905430796687,
+      "min_mesh_after": -0.0009758905430796687,
+      "sole_p05_min_before": 0.07659322284166273,
+      "sole_p05_min_after": 0.07659322284166273,
+      "sole_p05_max_before": 0.16551232264598417,
+      "sole_p05_max_after": 0.16551232264598417,
+      "near_ground_before": 560,
+      "near_ground_after": 560
+    }
+  },
+  "visual_qa": "PENDING"
+}
