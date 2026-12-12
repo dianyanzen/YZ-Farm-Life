@@ -51,9 +51,10 @@ try {
     }}
     await page.screenshot({path:resolve(output,`${name}-after-controls.png`),fullPage:true});
     const final=await page.evaluate(()=>window.__YZ_V4.snapshot());
-    report.viewports.push({name,viewport,readyMs,initial,controls,releaseStable:JSON.stringify(release)===JSON.stringify(afterRelease),touch,motion,final,errors,failedRequests:failed,outbound});
+    const clippedControls=await page.locator('.yzg-buttons button').evaluateAll(buttons=>buttons.filter(b=>{const r=b.getBoundingClientRect();return r.right>innerWidth+1||r.left<0}).map(b=>b.textContent));
+    report.viewports.push({name,viewport,readyMs,initial,controls,releaseStable:JSON.stringify(release)===JSON.stringify(afterRelease),touch,motion,clippedControls,final,errors,failedRequests:failed,outbound});
     await context.close();
   }
 } finally {await browser.close();await writeFile(resolve(output,'runtime-report.json'),JSON.stringify(report,null,2));}
 console.log(JSON.stringify(report.viewports.map(x=>({name:x.name,readyMs:x.readyMs,errors:x.errors,failedRequests:x.failedRequests.length,bananas:x.final.bananas.length,releaseStable:x.releaseStable,controls:x.controls.map(y=>({key:y.key,moved:y.moved}))})),null,2));
-if(report.viewports.some(x=>x.errors.length||x.failedRequests.length||x.outbound.length||!x.releaseStable))process.exitCode=1;
+if(report.viewports.some(x=>x.errors.length||x.failedRequests.length||x.outbound.length||!x.releaseStable||x.clippedControls.length||x.controls.some(c=>!c.moved)||(!baseline&&(!x.final.bananas.length||x.motion.some(m=>m.before[0]?.frame===m.after[0]?.frame)))))process.exitCode=1;
