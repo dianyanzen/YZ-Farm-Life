@@ -17,7 +17,7 @@ const mod={exports:{}};
 vm.runInNewContext(compiled,{exports:mod.exports,module:mod,
   require:createRequire(new URL("../src/lib/game/model.ts",import.meta.url))});
 const {newGame,marketTrade,isMarketMerchant,applyFarmTool,farmOverview,acceptOrder,
-  sellableCucumbers,chapterJournal,npcWhere,formatGameRupiah}=mod.exports;
+  sellableCucumbers,chapterJournal,npcWhere,formatGameRupiah,meetNpc}=mod.exports;
 const base=newGame();
 const atAyu={...base,location:"pasar",minutes:780,player:{x:6,y:10,dir:"up"}};
 assert.deepEqual([npcWhere(atAyu,"A04").x,npcWhere(atAyu,"A04").y],[6,9]);
@@ -68,6 +68,18 @@ assert.doesNotMatch(chapterJournal(completed).objective,/jual panen di warung/);
 
 // Widi alone sells bait and buys fish, never seed. Inggit remains the warung quest.
 const atWidi={...base,location:"pasar",minutes:780,player:{x:27,y:9,dir:"up"}};
+const widiAtCounter=meetNpc(atWidi,"C07");
+assert.match(widiAtCounter.title,/Lapak pancing/);
+assert.equal(widiAtCounter.lines.length,1);
+assert.equal(widiAtCounter.npcId,"C07");
+assert.match(meetNpc({...atWidi,fishing:{...atWidi.fishing,bait:0}},"C07").lines[0],/Peletmu habis/);
+const widiWithCatch=meetNpc({...atWidi,fishing:{...atWidi.fishing,fish:{...atWidi.fishing.fish,lele:1}}},"C07");
+assert.equal(widiWithCatch.emotion,"happy");
+assert.match(widiWithCatch.lines[0],/timbang/);
+const widiBeforeOpening=meetNpc({...base,minutes:8*60,location:"field"},"C07");
+assert.equal(widiBeforeOpening.title,"Widi");
+assert.equal(widiBeforeOpening.lines.length,1);
+assert.equal(meetNpc({...atWidi,minutes:18*60},"C07").title,"Widi");
 const bait=marketTrade(atWidi,"C07","bait");
 assert.match(bait.message,/Widi/);
 assert.equal(bait.state.fishing.bait,base.fishing.bait+5);

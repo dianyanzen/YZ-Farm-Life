@@ -1012,7 +1012,8 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
                     if(!dialogue.npcId || !isMarketMerchant(dialogue.npcId))return;
                     const result=marketTrade(game,dialogue.npcId,item);
                     if(result.state!==game){setGame(result.state);void persist(result.state);}
-                    setDialogue({...dialogue,title:"Lapak pasar",lines:[result.message],choices:undefined,emotions:undefined});
+                    setDialogue({...dialogue,title:"Lapak pasar",lines:[result.message],choices:undefined,emotions:undefined,
+                      emotion:dialogue.npcId==="C07"?(result.state===game?"worried":"happy"):dialogue.emotion});
                   }}>
                     {fish && (item==="lele"||item==="nila") ?
                       <img className="yzg-market-freshwater" src={"/game/assets/fish/"+item+".png"} alt="" aria-hidden="true"/> :

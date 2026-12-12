@@ -986,11 +986,15 @@ function storyDialogue(s: GameState, npc: NpcId): { state: GameState } & Dialogu
     "Satu bungkus berisi lima bibit timun. Kalau hasilmu berlebih, bawa lagi ke sini. Timun yang sudah dijanjikan kepada Inggit kita sisihkan dahulu.",
     "Kadang aku menyelipkan catatan dari kebun asalnya. Orang suka menanyakan siapa penanam benih yang akhirnya tumbuh di pekarangan mereka."
   ]};
-  if(npc==="C07" && s.minutes<WIDI_OPENS_AT)
-    return {state:s,title:"Widi",lines:[npcAmbient(s,npc)]};
-  if(npc==="C07")return {state:s,title:"Widi · Lapak pancing",lines:[
-    "Sebentar, kusimpan joran ini dulu. Mau cari pelet atau jual ikan? Biar kutimbang kalau sudah ada hasil."
-  ]};
+  if(npc==="C07"){
+    if(!atMarketCounter(s,npc))return {state:s,title:"Widi",lines:[npcAmbient(s,npc)]};
+    const hasCatch=FISH_IDS.some(fish=>s.fishing.fish[fish]>0);
+    return {state:s,title:"Widi · Lapak pancing",emotion:hasCatch?"happy":"neutral",lines:[
+      hasCatch ? npcAmbient(s,npc) : s.fishing.bait===0
+        ? "Peletmu habis? Aku punya beberapa bungkus di samping timbangan."
+        : "Sebentar, kusimpan joran dulu. Mau tambah pelet? Kalau nanti dapat ikan, bawa saja ke sini."
+    ]};
+  }
   if (npc === "A03") {
     if (!s.story.orderDone) return { state: s, title: "Ryan · Pinggir Kebun", lines: [
       "Inggit sedang menunggu empat timun untuk acar. Selesaikan dulu pesananmu; setelah itu kita cocokkan tanda di pintu air."] };
@@ -1548,8 +1552,8 @@ function greeting(s:GameState,npc:NpcId):string{
 export function meetNpc(s: GameState, npc: NpcId): { state: GameState } & Dialogue {
   const result = storyDialogue(s, npc);
   return { ...result,
-    lines:[greeting(s,npc),...result.lines,npcAmbient(s,npc)],
-    npcId: npc, emotion: npc === "C01" && result.photo ? "worried" : s.bonds[npc].mood,
+    lines:npc==="C07" ? result.lines : [greeting(s,npc),...result.lines,npcAmbient(s,npc)],
+    npcId: npc, emotion: result.emotion ?? (npc === "C01" && result.photo ? "worried" : s.bonds[npc].mood),
     choices: [
       { id: "listen", label: "Aku ingin mendengar ceritamu." },
       { id: "help", label: "Ada yang bisa kubantu?" },
