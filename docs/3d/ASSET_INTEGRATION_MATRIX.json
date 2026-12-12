@@ -21,8 +21,8 @@
     "intakePositionMismatches": 1,
     "intakeMissingRuntimeSize": 251,
     "intakeMissingGroundAnchor": 251,
-    "labAssetFactoryV4Candidates": 3,
-    "dockerVerifiedLabCandidates": 3,
+    "labAssetFactoryV4Candidates": 4,
+    "dockerVerifiedLabCandidates": 4,
     "ownerApprovedCandidates": 0
   },
   "candidates": [
@@ -61,6 +61,18 @@
       "legacyFallback": "same source bytes",
       "ownerApproved": false,
       "blockingReview": ["candidate is a loader/spatial probe, not a visual replacement"]
+    },
+    {
+      "assetId": "FRM-09-seedling-nursery",
+      "category": "service-prop",
+      "source": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/codex/FRM-09-seedling-nursery.png",
+      "labPath": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/runtime-registry/",
+      "status": "DOCKER_INTEGRATED_VISUAL_REVIEW_REQUIRED",
+      "runtimeInstances": 1,
+      "runtimeEvidence": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/evidence/runtime/candidate-frm09-10a184d2/runtime-report.json",
+      "legacyFallback": "public/game/assets/tiles/farm-kit/detail-kebun/pot-berbunga.png",
+      "ownerApproved": false,
+      "blockingReview": ["nursery scale and visual continuity", "owner visual approval"]
     }
   ],
   "queues": [

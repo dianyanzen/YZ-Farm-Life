@@ -10,11 +10,13 @@ The project lab is the canonical source for new candidates. The isolated Docker 
 - The Docker package was rebuilt from the lab at commit `17533a6e7cd527cb81dc08fef43ba5c793991eda` and mounted read-only at `http://127.0.0.1:3013`.
 - Desktop and mobile captures saw two animated banana instances, two registry pilot instances, no browser errors, no failed requests, no outbound requests and no clipped controls.
 - The gameplay walkthrough passed the scoped field/home/shed/farming/irrigation route, banana collision/depth checks and browser-local save/reload check. It does not test production authentication or real saves.
+- The first additional HD Lab candidate, `FRM-09-seedling-nursery`, replaced only the isolated `pot-berbunga` visual at its measured runtime anchor; desktop/mobile capture and the same walkthrough passed. Its Legacy fallback remains available.
 - `ASSET_INTEGRATION_MATRIX.json` records 251 historical master candidates, 245 owners and the three lab-to-runtime candidates currently evidenced in this cycle.
 
 ## What is not complete
 
 - No owner visual approval has been recorded.
+- FRM-09 nursery scale/continuity still needs owner visual review; its runtime admission is not a production replacement.
 - Banana 90° foliage and 180° fruit occlusion remain visual-review items.
 - The two static registry pilots are intentionally the existing Legacy bytes; they prove the generic Lab registry path, not visual improvement.
 - The remaining 248 intake candidates do not yet have measured runtime size/ground-anchor contracts and Docker visual evidence.

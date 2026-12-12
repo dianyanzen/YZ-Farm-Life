@@ -113,6 +113,61 @@
         "runtimeEvidence": "evidence/runtime/candidate-final-17533a6e/runtime-report.json",
         "visualApproval": "OWNER_APPROVAL_REQUIRED"
       }
+    },
+    {
+      "assetId": "FRM-09-seedling-nursery",
+      "category": "service-prop",
+      "sourcePath": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/codex/FRM-09-seedling-nursery.png",
+      "sourceSha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+      "status": "TECHNICAL_PASS_RUNTIME_REGISTRY_REVIEW_REQUIRED",
+      "classification": "FAST_TRACK",
+      "ownerApproved": false,
+      "baselineUsage": "ISOLATED_LAB_CANDIDATE_REPLACES_ONLY_NURSERY_PROP_IN_DOCKER",
+      "match": {
+        "legacyAsset": "pot-berbunga",
+        "x": 170,
+        "y": 103,
+        "location": "field"
+      },
+      "delivery": {
+        "path": "assets/frm-09-seedling-nursery/1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1/frame-000.png",
+        "sha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+        "frameWidth": 1254,
+        "frameHeight": 1254,
+        "origin": {
+          "x": 0.5,
+          "y": 1
+        },
+        "displaySizeLogical": {
+          "width": 33.67,
+          "height": 32
+        }
+      },
+      "spatial": {
+        "collisionPolicy": "existing",
+        "depthPolicy": "ground-y",
+        "expectedDepth": 1083,
+        "depthAnchor": [
+          170,
+          103
+        ],
+        "groundAnchor": [
+          170,
+          103
+        ],
+        "geometryPolicy": "Visual-only nursery candidate; retain canonical NURSERY_BENCH collision and action tile."
+      },
+      "animation": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Static nursery prop"
+      },
+      "evidence": {
+        "sourceCommit": "0821971d31d687a41eaa1c76be53dd3bc914a1db",
+        "technicalQa": "source hash, alpha bounds and Lab intake owner binding recorded",
+        "runtimeIntegration": "PASS_ACTUAL_DOCKER_CAPTURE_DESKTOP_MOBILE",
+        "runtimeEvidence": "evidence/runtime/candidate-frm09-10a184d2/runtime-report.json",
+        "visualApproval": "OWNER_APPROVAL_REQUIRED"
+      }
     }
   ]
 }
