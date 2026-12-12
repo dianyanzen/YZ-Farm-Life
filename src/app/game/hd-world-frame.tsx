@@ -16,6 +16,7 @@ const CHANNEL = "yz-farm-life-hd-runtime";
 export type HdRuntimeSnapshot = { position: HdPosition };
 export type HdRuntimeAction =
   | { action: "farm"; command: "hoe" | "plant" | "water" | "harvest"; tile: { x: number; y: number }; direction: HdDirection; position: HdPosition }
+  | { action: "poultry"; command: "feed" | "collect"; position: HdPosition }
   | { action: "irrigate"; position: HdPosition }
   | { action: "enter-home"; position: HdPosition }
   | { action: "enter-shed"; position: HdPosition };
@@ -169,6 +170,7 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
         if (payload && typeof payload === "object" && "position" in payload && validPosition(payload.position) &&
             ((payload.action === "farm" && ["hoe", "plant", "water", "harvest"].includes(payload.command) &&
               Number.isInteger(payload.tile?.x) && Number.isInteger(payload.tile?.y) && directionSet.has(payload.direction)) ||
+             (payload.action === "poultry" && ["feed", "collect"].includes(payload.command)) ||
              payload.action === "irrigate" || payload.action === "enter-home" || payload.action === "enter-shed")) {
           onActionRef.current(payload);
         }

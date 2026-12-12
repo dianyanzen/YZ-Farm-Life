@@ -35,6 +35,7 @@ import SluiceCutscene from "./sluice-cutscene";
 import {FishingScene} from "./fishing-scene";
 import { HdWorldFrame, type HdRuntimeAction, type HdWorldHandle } from "./hd-world-frame";
 import { psl02FarmProjection } from "@/lib/game/farm-projection.mjs";
+import { applyHdPoultryAction } from "@/lib/game/hd-poultry";
 import {planFishingSession,fishingCatchSucceeds,FISHING_CAST_MS,FISHING_BITE_WINDOW_MS,FISHING_REEL_MS,type FishingPhase,type FishingPlan} from "@/lib/game/fishing-session";
 import "./game.css";
 
@@ -652,6 +653,10 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       const result = irrigateGarden(simulated);
       message = result.message;
       if (result.state !== simulated) next = { ...result.state, location:current.location, player:current.player, hdPosition:action.position };
+    } else if (action.action === "poultry") {
+      const result = applyHdPoultryAction(current, action.command);
+      message = result.message;
+      next = { ...result.state, hdPosition:action.position };
     } else {
       const isHome = action.action === "enter-home";
       const simulated: GameState = {
