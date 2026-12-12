@@ -8,6 +8,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next({ headers: { 'Cache-Control': 'private, no-store' } });
   }
   const isNavigation = request.method === 'GET' || request.method === 'HEAD';
+  // The HD iframe requests its public art/JSON through the parent without auth cookies.
+  // Keep the iframe document protected; only its static runtime assets bypass auth.
+  if (pathname.startsWith('/game/hd-psl02/assets/') && isNavigation) {
+    return NextResponse.next({ request });
+  }
   const isEntry = pathname === '/' || pathname === '/login';
   const isInternal = pathname === '/game' || pathname.startsWith('/game/');
   let response = NextResponse.next({ request });
