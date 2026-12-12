@@ -36,6 +36,7 @@ import {FishingScene} from "./fishing-scene";
 import { HdWorldFrame, type HdRuntimeAction, type HdWorldHandle } from "./hd-world-frame";
 import { psl02FarmProjection } from "@/lib/game/farm-projection.mjs";
 import { applyHdPoultryAction } from "@/lib/game/hd-poultry";
+import { buyHdWarungItem, interactHdWarung, sellHdEggsToInggit } from "@/lib/game/hd-warung";
 import {planFishingSession,fishingCatchSucceeds,FISHING_CAST_MS,FISHING_BITE_WINDOW_MS,FISHING_REEL_MS,type FishingPhase,type FishingPlan} from "@/lib/game/fishing-session";
 import "./game.css";
 
@@ -657,6 +658,11 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       const result = applyHdPoultryAction(current, action.command);
       message = result.message;
       next = { ...result.state, hdPosition:action.position };
+    } else if (action.action === "warung") {
+      const result = interactHdWarung(withPosition);
+      message = result.message;
+      next = { ...result.state, hdPosition:action.position };
+      if (result.dialogue) setDialogue(result.dialogue);
     } else {
       const isHome = action.action === "enter-home";
       const simulated: GameState = {
@@ -932,9 +938,15 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   };
   const orderAtWarung = (item:WarungItem) => {
     if(saveStatus==="loading"||saveStatus==="error"||activityTimer.current!==null)return;
-    const result=buyWarungItem(game,item);
+    const result=showHdWorld?buyHdWarungItem(game,item):buyWarungItem(game,item);
     if(result.state===game){
       setDialogue(current=>current?{...current,lines:[result.message]}:null);
+      return;
+    }
+    if(showHdWorld){
+      setDialogue(null);
+      setGame(result.state);void persist(result.state);
+      setToast(result.message);
       return;
     }
     if(!playActivity(item))return;
@@ -988,7 +1000,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   const namePattern=new RegExp("\\b("+[...activeNames.keys()]
     .sort((a,b)=>b.length-a.length).join("|")+")\\b","g");
   const display=(message:string)=>message.replace(namePattern,name=>activeNames.get(name)??name);
-  const actionLabel = showHdWorld ? "Hadapkan ke petak, keran, rumah, atau gudang" : fishingSession?
+  const actionLabel = showHdWorld ? "Hadapkan ke petak, keran, kandang, warung, rumah, atau gudang" : fishingSession?
     fishingSession.phase==="bite"?"Tarik sekarang!":
     fishingSession.phase==="waiting"?"Tunggu sambaran":
     fishingSession.phase==="reeling"?"Sedang menarik ikan":"Melempar kail":
@@ -1098,13 +1110,13 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
               </button>
             </div>
           </details>}
-          {dialogue.npcId==="C08" && atWarungCounter(game) && poultryStock(game).eggs>0 &&
+          {dialogue.npcId==="C08" && (showHdWorld || atWarungCounter(game)) && poultryStock(game).eggs>0 &&
             <button type="button" disabled={unavailable} onClick={()=>{
-              const result=interactPoultry(game,"sell-eggs");
+              const result=showHdWorld?sellHdEggsToInggit(game):interactPoultry(game,"sell-eggs");
               if(result.state!==game){setGame(result.state);void persist(result.state);}
               setDialogue({...dialogue,lines:[result.message],choices:undefined,emotions:undefined});
             }} className="yzg-market-item yzg-market-egg-sale"><img className="yzg-market-product-icon" src="/game/assets/market/inggit/telur.png" alt="" aria-hidden="true"/><span className="yzg-market-item-text"><strong>Jual {poultryStock(game).eggs} telur</strong><small>{formatGameRupiah(POULTRY.eggPrice)}/butir</small></span></button>}
-          {dialogue.npcId==="C08" && atWarungCounter(game) && (
+          {dialogue.npcId==="C08" && (showHdWorld || atWarungCounter(game)) && (
             <details className="yzg-market">
               <summary><strong>Menu Warung Inggit</strong><small>Pesan untuk dinikmati di sini</small></summary>
               <div className="yzg-market-grid">

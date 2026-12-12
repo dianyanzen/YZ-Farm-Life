@@ -63,6 +63,7 @@ const actBridge = [
   '   else if(faucet&&x===faucet[2]&&y===faucet[3])postToParent("action",{payload:{action:"irrigate",position}});',
   '   else if(target?.[0]==="feeder")postToParent("action",{payload:{action:"poultry",command:"feed",position}});',
   '   else if(target?.[0]==="coop")postToParent("action",{payload:{action:"poultry",command:"collect",position}});',
+  '   else if(target?.[0]==="warung")postToParent("action",{payload:{action:"warung",position}});',
   '   else if(core.farm(x,y)){',
   '    const p=s.plots[x+","+y],tool=$("tool").value,command=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;',
   '    if(command)postToParent("action",{payload:{action:"farm",command,tile:{x,y},direction:directionFromCore(d),position}});',
