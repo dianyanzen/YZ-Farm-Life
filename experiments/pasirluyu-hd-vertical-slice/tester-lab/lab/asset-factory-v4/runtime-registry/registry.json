@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "scope": "LOCAL_DOCKER_ONLY",
+  "ownerApproved": false,
+  "purpose": "Two existing Legacy instances exercise generic admission; identical source bytes do not establish visual improvement.",
+  "assets": [
+    {
+      "assetId": "legacy-tall-grass-registry-pilot",
+      "category": "vegetation",
+      "sourcePath": "public/game/assets/tiles/farm-kit/objek/rumput-tinggi.png",
+      "sourceSha256": "922e6e52daeecd390bd27b5f5a545fd308e45a1ae6026121213b031f5dd52cc1",
+      "status": "TECHNICAL_PASS_RUNTIME_REGISTRY_REVIEW_REQUIRED",
+      "classification": "FAST_TRACK",
+      "ownerApproved": false,
+      "baselineUsage": "ALREADY_USED_IN_LEGACY_NOT_NEW_VISUAL_IMPROVEMENT",
+      "match": {
+        "legacyAsset": "rumput-tinggi",
+        "x": 192,
+        "y": 93,
+        "location": "field"
+      },
+      "delivery": {
+        "path": "assets/legacy-tall-grass-registry-pilot/922e6e52daeecd39/frame-000.png",
+        "sha256": "922e6e52daeecd390bd27b5f5a545fd308e45a1ae6026121213b031f5dd52cc1",
+        "frameWidth": 20,
+        "frameHeight": 17,
+        "origin": {
+          "x": 0.5,
+          "y": 1
+        },
+        "displaySizeLogical": {
+          "width": 10.8,
+          "height": 9.18
+        }
+      },
+      "spatial": {
+        "collisionPolicy": "existing",
+        "depthPolicy": "ground-y",
+        "expectedDepth": 1073,
+        "depthAnchor": [
+          192,
+          73
+        ],
+        "groundAnchor": [
+          192,
+          93
+        ],
+        "geometryPolicy": "Visual-only decoration; retain model.areaBlocked. No new physical geometry is introduced."
+      },
+      "animation": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Static existing decoration; no whole-PNG deformation"
+      },
+      "evidence": {
+        "sourceCommit": "12ffc2ca9d63b1839742a3070f476d3c18f989ab",
+        "technicalQa": "source hash, dimensions and instance contract recorded",
+        "runtimeIntegration": "PENDING_ACTUAL_DOCKER_CAPTURE",
+        "visualApproval": "OWNER_APPROVAL_REQUIRED"
+      }
+    },
+    {
+      "assetId": "legacy-twin-rock-registry-pilot",
+      "category": "rock",
+      "sourcePath": "public/game/assets/tiles/farm-kit/detail-kebun/batu-kembar.png",
+      "sourceSha256": "f2bac82f6428831b8b46da7d4ee41dead35c3305bf00c933e612ac7b74723175",
+      "status": "TECHNICAL_PASS_RUNTIME_REGISTRY_REVIEW_REQUIRED",
+      "classification": "FAST_TRACK",
+      "ownerApproved": false,
+      "baselineUsage": "ALREADY_USED_IN_LEGACY_NOT_NEW_VISUAL_IMPROVEMENT",
+      "match": {
+        "legacyAsset": "batu-kembar",
+        "x": 291,
+        "y": 110,
+        "location": "field"
+      },
+      "delivery": {
+        "path": "assets/legacy-twin-rock-registry-pilot/f2bac82f6428831b/frame-000.png",
+        "sha256": "f2bac82f6428831b8b46da7d4ee41dead35c3305bf00c933e612ac7b74723175",
+        "frameWidth": 26,
+        "frameHeight": 15,
+        "origin": {
+          "x": 0.5,
+          "y": 1
+        },
+        "displaySizeLogical": {
+          "width": 20.28,
+          "height": 11.7
+        }
+      },
+      "spatial": {
+        "collisionPolicy": "existing",
+        "depthPolicy": "ground-y",
+        "expectedDepth": 1090,
+        "depthAnchor": [
+          291,
+          90
+        ],
+        "groundAnchor": [
+          291,
+          110
+        ],
+        "geometryPolicy": "Retain existing decorative role and model.areaBlocked; do not invent a new obstacle from the image rectangle."
+      },
+      "animation": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Static existing decoration; no whole-PNG deformation"
+      },
+      "evidence": {
+        "sourceCommit": "12ffc2ca9d63b1839742a3070f476d3c18f989ab",
+        "technicalQa": "source hash, dimensions and instance contract recorded",
+        "runtimeIntegration": "PENDING_ACTUAL_DOCKER_CAPTURE",
+        "visualApproval": "OWNER_APPROVAL_REQUIRED"
+      }
+    }
+  ]
+}
