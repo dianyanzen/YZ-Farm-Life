@@ -1,0 +1,451 @@
+﻿{
+    "schemaVersion":  2,
+    "host":  "server-7",
+    "capturedDate":  "2026-12-12",
+    "asset":  "Banana Tree V3.1 actual candidate",
+    "blender":  {
+                    "version":  "4.5.17 LTS",
+                    "buildHash":  "2f5ec98689b8",
+                    "engine":  "Cycles",
+                    "device":  "CPU"
+                },
+    "topology":  {
+                     "cpu":  "2 x Intel Xeon Platinum 8176",
+                     "physicalCores":  56,
+                     "logicalProcessors":  112,
+                     "processorGroups":  2,
+                     "logicalProcessorsByGroup":  [
+                                                      56,
+                                                      56
+                                                  ],
+                     "installedRamGiB":  63.66
+                 },
+    "resourceProfile":  {
+                            "recommendedWorkerCount":  1,
+                            "defaultThreads":  16,
+                            "priority":  "BelowNormal",
+                            "scheduler":  "tools/asset-worker-v2/resource_queue.py",
+                            "decision":  "Two workers yielded only about 2.6% faster wall time at about 76% higher sampled peak RSS; preserve one worker.",
+                            "note":  "Conservative initial profile, not a validated system-wide optimum."
+                        },
+    "actualWorkloads":  [
+                            {
+                                "profile":  "preview-36-angles",
+                                "resolution":  "512x512",
+                                "samples":  32,
+                                "denoise":  false,
+                                "views":  36,
+                                "threads":  16,
+                                "renderSeconds":  33.9664,
+                                "queueWallSeconds":  37.016,
+                                "sampledPeakProcessRssBytes":  1042636800,
+                                "status":  "completed",
+                                "evidence":  "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree-v3-1/qa/contact-sheet-final-36.png"
+                            },
+                            {
+                                "profile":  "runtime-hd-8-angles",
+                                "resolution":  "1024x1024",
+                                "samples":  64,
+                                "denoise":  true,
+                                "views":  8,
+                                "threads":  16,
+                                "renderSeconds":  64.3645,
+                                "queueWallSeconds":  67.266,
+                                "sampledPeakProcessRssBytes":  1645395968,
+                                "status":  "completed",
+                                "evidence":  "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree-v3-1/qa/runtime-hd-contact-sheet-final.png"
+                            },
+                            {
+                                "profile":  "master-4k-4-angles",
+                                "resolution":  "4096x4096",
+                                "samples":  128,
+                                "denoise":  true,
+                                "views":  4,
+                                "threadsRequested":  16,
+                                "threadsAssigned":  8,
+                                "queueDecision":  "reduced by host CPU load",
+                                "renderSeconds":  1183.0306,
+                                "queueWallSeconds":  1185.985,
+                                "sampledPeakProcessRssBytes":  5762285568,
+                                "renderSecondsPerAngle":  [
+                                                              {
+                                                                  "angle":  0,
+                                                                  "seconds":  293.8691
+                                                              },
+                                                              {
+                                                                  "angle":  90,
+                                                                  "seconds":  258.472
+                                                              },
+                                                              {
+                                                                  "angle":  180,
+                                                                  "seconds":  402.48
+                                                              },
+                                                              {
+                                                                  "angle":  270,
+                                                                  "seconds":  228.2095
+                                                              }
+                                                          ],
+                                "status":  "completed; four nonempty RGBA outputs and contact sheet visually inspected",
+                                "evidence":  "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree-v3-1/qa/master-4k-final-result.json"
+                            }
+                        ],
+    "threadScaling":  {
+                          "status":  "actual_single_workload_complete",
+                          "profile":  "1024x1024, 64 samples, denoised Runtime HD, same 0-degree camera on V3.1 master",
+                          "runs":  [
+                                       {
+                                           "threads":  16,
+                                           "renderSeconds":  8.1125,
+                                           "processWallSeconds":  9.111,
+                                           "sampledPeakProcessRssMiB":  1250.94,
+                                           "blenderInternalPeakMiB":  238.45,
+                                           "processCpuSeconds":  123.391,
+                                           "hostLogicalUtilizationPercent":  12.09,
+                                           "cpuEquivalentCores":  13.54,
+                                           "minimumAvailableRamMiB":  18962.6,
+                                           "outputAndBlenderResultVerified":  true,
+                                           "osProcessExitCode":  null,
+                                           "interpretation":  "Rendered output/result verified; redirected PowerShell did not provide an OS process exit code."
+                                       },
+                                       {
+                                           "threads":  24,
+                                           "renderSeconds":  5.8681,
+                                           "processWallSeconds":  8.495,
+                                           "sampledPeakProcessRssMiB":  1250.72,
+                                           "blenderInternalPeakMiB":  238.54,
+                                           "processCpuSeconds":  129,
+                                           "hostLogicalUtilizationPercent":  13.56,
+                                           "cpuEquivalentCores":  15.19,
+                                           "minimumAvailableRamMiB":  18898.5,
+                                           "outputAndBlenderResultVerified":  true,
+                                           "osProcessExitCode":  null,
+                                           "interpretation":  "Rendered output/result verified; redirected PowerShell did not provide an OS process exit code."
+                                       },
+                                       {
+                                           "threads":  32,
+                                           "renderSeconds":  4.7009,
+                                           "processWallSeconds":  5.772,
+                                           "sampledPeakProcessRssMiB":  459.02,
+                                           "blenderInternalPeakMiB":  238.68,
+                                           "processCpuSeconds":  80.25,
+                                           "hostLogicalUtilizationPercent":  12.41,
+                                           "cpuEquivalentCores":  13.9,
+                                           "minimumAvailableRamMiB":  19553.9,
+                                           "outputAndBlenderResultVerified":  true,
+                                           "osProcessExitCode":  null,
+                                           "interpretation":  "Rendered output/result verified; redirected PowerShell did not provide an OS process exit code."
+                                       },
+                                       {
+                                           "threads":  48,
+                                           "renderSeconds":  3.6038,
+                                           "processWallSeconds":  5.283,
+                                           "sampledPeakProcessRssMiB":  916.2,
+                                           "blenderInternalPeakMiB":  238.89,
+                                           "processCpuSeconds":  110.297,
+                                           "hostLogicalUtilizationPercent":  18.64,
+                                           "cpuEquivalentCores":  20.88,
+                                           "minimumAvailableRamMiB":  19625.2,
+                                           "outputAndBlenderResultVerified":  true,
+                                           "osProcessExitCode":  null,
+                                           "interpretation":  "Rendered output/result verified; redirected PowerShell did not provide an OS process exit code."
+                                       },
+                                       {
+                                           "threads":  56,
+                                           "renderSeconds":  3.4528,
+                                           "processWallSeconds":  5.414,
+                                           "sampledPeakProcessRssMiB":  1236.62,
+                                           "blenderInternalPeakMiB":  238.89,
+                                           "processCpuSeconds":  130.875,
+                                           "hostLogicalUtilizationPercent":  21.58,
+                                           "cpuEquivalentCores":  24.17,
+                                           "minimumAvailableRamMiB":  19673.6,
+                                           "outputAndBlenderResultVerified":  true,
+                                           "osProcessExitCode":  null,
+                                           "interpretation":  "Rendered output/result verified; redirected PowerShell did not provide an OS process exit code."
+                                       },
+                                       {
+                                           "threads":  64,
+                                           "renderSeconds":  3.7223,
+                                           "processWallSeconds":  5.777,
+                                           "sampledPeakProcessRssMiB":  1247.39,
+                                           "blenderInternalPeakMiB":  239.19,
+                                           "processCpuSeconds":  160.531,
+                                           "hostLogicalUtilizationPercent":  24.81,
+                                           "cpuEquivalentCores":  27.79,
+                                           "minimumAvailableRamMiB":  19513.2,
+                                           "outputAndBlenderResultVerified":  true,
+                                           "osProcessExitCode":  null,
+                                           "interpretation":  "Rendered output/result verified; redirected PowerShell did not provide an OS process exit code."
+                                       },
+                                       {
+                                           "threads":  96,
+                                           "renderSeconds":  3.2909,
+                                           "processWallSeconds":  5.79,
+                                           "sampledPeakProcessRssMiB":  1266.95,
+                                           "blenderInternalPeakMiB":  239.65,
+                                           "processCpuSeconds":  255.047,
+                                           "hostLogicalUtilizationPercent":  39.33,
+                                           "cpuEquivalentCores":  44.05,
+                                           "minimumAvailableRamMiB":  19358.1,
+                                           "outputAndBlenderResultVerified":  true,
+                                           "osProcessExitCode":  null,
+                                           "interpretation":  "Rendered output/result verified; redirected PowerShell did not provide an OS process exit code."
+                                       },
+                                       {
+                                           "threads":  112,
+                                           "renderSeconds":  3.2064,
+                                           "processWallSeconds":  5.662,
+                                           "sampledPeakProcessRssMiB":  1268.12,
+                                           "blenderInternalPeakMiB":  239.65,
+                                           "processCpuSeconds":  276,
+                                           "hostLogicalUtilizationPercent":  43.52,
+                                           "cpuEquivalentCores":  48.75,
+                                           "minimumAvailableRamMiB":  19369.5,
+                                           "outputAndBlenderResultVerified":  true,
+                                           "osProcessExitCode":  null,
+                                           "interpretation":  "Rendered output/result verified; redirected PowerShell did not provide an OS process exit code."
+                                       },
+                                       {
+                                           "threads":  16,
+                                           "renderSeconds":  7.9012,
+                                           "processWallSeconds":  8.884,
+                                           "sampledPeakProcessRssMiB":  1249.09,
+                                           "blenderInternalPeakMiB":  238.45,
+                                           "processCpuSeconds":  122.016,
+                                           "hostLogicalUtilizationPercent":  12.26,
+                                           "cpuEquivalentCores":  13.74,
+                                           "minimumAvailableRamMiB":  18860.5,
+                                           "outputAndBlenderResultVerified":  true,
+                                           "osProcessExitCode":  null,
+                                           "interpretation":  "Rendered output/result verified; redirected PowerShell did not provide an OS process exit code."
+                                       }
+                                   ],
+                          "measurementLimit":  "One sample per thread count plus a repeated 16-thread run; RSS is sampled process RSS and may under-sample short peaks."
+                      },
+    "parallelBatchComparison":  {
+                                    "status":  "actual_same_workload_complete",
+                                    "profile":  "Same eight Runtime HD angles on V3.1 master",
+                                    "singleWorker":  {
+                                                         "workers":  1,
+                                                         "threads":  16,
+                                                         "wallSeconds":  64.965,
+                                                         "renderSeconds":  64.0013,
+                                                         "sampledPeakProcessRssMiB":  1541.72,
+                                                         "cpuEquivalentCores":  14.61,
+                                                         "hostLogicalUtilizationPercent":  13.04,
+                                                         "minimumAvailableRamMiB":  18294.9,
+                                                         "outputsVerified":  true,
+                                                         "osProcessExitCode":  null
+                                                     },
+                                    "twoWorkers":  {
+                                                       "workers":  2,
+                                                       "threadsPerWorker":  8,
+                                                       "wallSeconds":  63.295,
+                                                       "renderSeconds":  [
+                                                                             55.9395,
+                                                                             61.2332
+                                                                         ],
+                                                       "sampledCombinedPeakProcessRssMiB":  2719.01,
+                                                       "cpuEquivalentCores":  14.19,
+                                                       "hostLogicalUtilizationPercent":  12.67,
+                                                       "minimumAvailableRamMiB":  17815.3,
+                                                       "workerEvidence":  [
+                                                                              {
+                                                                                  "label":  "parallel-0",
+                                                                                  "threads":  8,
+                                                                                  "renderSeconds":  55.9395,
+                                                                                  "sampledPeakProcessRssMiB":  1413,
+                                                                                  "processCpuSeconds":  423.844,
+                                                                                  "outputAndBlenderResultVerified":  true,
+                                                                                  "osProcessExitCode":  null
+                                                                              },
+                                                                              {
+                                                                                  "label":  "parallel-1",
+                                                                                  "threads":  8,
+                                                                                  "renderSeconds":  61.2332,
+                                                                                  "sampledPeakProcessRssMiB":  1409.08,
+                                                                                  "processCpuSeconds":  474.453,
+                                                                                  "outputAndBlenderResultVerified":  true,
+                                                                                  "osProcessExitCode":  null
+                                                                              }
+                                                                          ]
+                                                   },
+                                    "wallTimeChangePercent":  2.57,
+                                    "rssChangePercent":  76.36,
+                                    "interpretation":  "Two workers improved this one run by about 2.6% wall time while increasing sampled combined peak process RSS by about 76%; one worker remains recommended pending repeated stability and service-impact testing."
+                                },
+    "numaAndProcessorGroupSamples":  {
+                                         "source":  "41 host snapshots during single and parallel batch jobs",
+                                         "numaAvailableMiB":  [
+                                                                  {
+                                                                      "node":  0,
+                                                                      "samples":  41,
+                                                                      "minimumAvailableMiB":  12095,
+                                                                      "maximumAvailableMiB":  13676
+                                                                  },
+                                                                  {
+                                                                      "node":  1,
+                                                                      "samples":  41,
+                                                                      "minimumAvailableMiB":  5701,
+                                                                      "maximumAvailableMiB":  6720
+                                                                  }
+                                                              ],
+                                         "processorGroupHostCpu":  [
+                                                                       {
+                                                                           "processorGroup":  0,
+                                                                           "logicalProcessors":  56,
+                                                                           "samples":  41,
+                                                                           "meanHostCpuPercent":  17.49,
+                                                                           "peakHostCpuPercent":  52.65
+                                                                       },
+                                                                       {
+                                                                           "processorGroup":  1,
+                                                                           "logicalProcessors":  56,
+                                                                           "samples":  41,
+                                                                           "meanHostCpuPercent":  17.19,
+                                                                           "peakHostCpuPercent":  35.61
+                                                                       }
+                                                                   ],
+                                         "limitation":  "Observations show asymmetric node headroom and host utilization by group; they do not establish per-thread memory locality or optimal affinity."
+                                     },
+    "rawReportQualification":  "The benchmark launcher reports null OS process exit codes under redirected output. Result JSONs and corresponding nonempty render outputs were checked; do not describe the null process codes as PASS.",
+    "incidentalV2Samples":  {
+                                "status":  "stopped_after_two_samples_not_used_for_v3_1_sweep",
+                                "reason":  "Legacy benchmark.py has no help parser and was inadvertently invoked during CLI inspection; terminated after two actual V2 asset trials.",
+                                "samples":  [
+                                                {
+                                                    "asset":  "Banana Tree V2",
+                                                    "threads":  1,
+                                                    "renderSeconds":  78.2215,
+                                                    "profile":  "512x512, 32 samples, preview, 180 degrees",
+                                                    "folder":  "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t1"
+                                                },
+                                                {
+                                                    "asset":  "Banana Tree V2",
+                                                    "threads":  2,
+                                                    "renderSeconds":  10.3081,
+                                                    "profile":  "512x512, 32 samples, preview, 180 degrees",
+                                                    "folder":  "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t2"
+                                                }
+                                            ],
+                                "integrity":  "Original source PNG, V2/V3.1 masters and Production were not altered."
+                            },
+    "lodCandidateRenderJobs":  {
+                                   "queue":  "resource-aware one-worker queue",
+                                   "jobs":  [
+                                                {
+                                                    "variant":  "opt",
+                                                    "profile":  "preview",
+                                                    "threads":  16,
+                                                    "angles":  36,
+                                                    "queueStatus":  "complete",
+                                                    "queueReturnCode":  0,
+                                                    "queueWallSeconds":  32.188,
+                                                    "blenderRenderSeconds":  29.0838,
+                                                    "sampledPeakProcessRssBytes":  680341504,
+                                                    "sampledPeakProcessRssMiB":  648.82,
+                                                    "allExpectedOutputsNonempty":  true,
+                                                    "resultJson":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\qa\\opt-36-render-result.json"
+                                                },
+                                                {
+                                                    "variant":  "lod0",
+                                                    "profile":  "preview",
+                                                    "threads":  16,
+                                                    "angles":  36,
+                                                    "queueStatus":  "complete",
+                                                    "queueReturnCode":  0,
+                                                    "queueWallSeconds":  28.047,
+                                                    "blenderRenderSeconds":  27.1231,
+                                                    "sampledPeakProcessRssBytes":  606003200,
+                                                    "sampledPeakProcessRssMiB":  577.93,
+                                                    "allExpectedOutputsNonempty":  true,
+                                                    "resultJson":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\qa\\lod0-36-render-result.json"
+                                                },
+                                                {
+                                                    "variant":  "lod1",
+                                                    "profile":  "preview",
+                                                    "threads":  16,
+                                                    "angles":  36,
+                                                    "queueStatus":  "complete",
+                                                    "queueReturnCode":  0,
+                                                    "queueWallSeconds":  27.25,
+                                                    "blenderRenderSeconds":  26.0685,
+                                                    "sampledPeakProcessRssBytes":  591769600,
+                                                    "sampledPeakProcessRssMiB":  564.36,
+                                                    "allExpectedOutputsNonempty":  true,
+                                                    "resultJson":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\qa\\lod1-36-render-result.json"
+                                                },
+                                                {
+                                                    "variant":  "lod2",
+                                                    "profile":  "preview",
+                                                    "threads":  16,
+                                                    "angles":  36,
+                                                    "queueStatus":  "complete",
+                                                    "queueReturnCode":  0,
+                                                    "queueWallSeconds":  27.937,
+                                                    "blenderRenderSeconds":  24.7044,
+                                                    "sampledPeakProcessRssBytes":  583630848,
+                                                    "sampledPeakProcessRssMiB":  556.59,
+                                                    "allExpectedOutputsNonempty":  true,
+                                                    "resultJson":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\qa\\lod2-36-render-result.json"
+                                                },
+                                                {
+                                                    "variant":  "opt",
+                                                    "profile":  "runtime-hd",
+                                                    "threads":  16,
+                                                    "angles":  8,
+                                                    "queueStatus":  "complete",
+                                                    "queueReturnCode":  0,
+                                                    "queueWallSeconds":  63.328,
+                                                    "blenderRenderSeconds":  62.4086,
+                                                    "sampledPeakProcessRssBytes":  1388613632,
+                                                    "sampledPeakProcessRssMiB":  1324.29,
+                                                    "allExpectedOutputsNonempty":  true,
+                                                    "resultJson":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\qa\\opt-runtime-render-result.json"
+                                                },
+                                                {
+                                                    "variant":  "lod0",
+                                                    "profile":  "runtime-hd",
+                                                    "threads":  16,
+                                                    "angles":  8,
+                                                    "queueStatus":  "complete",
+                                                    "queueReturnCode":  0,
+                                                    "queueWallSeconds":  61.938,
+                                                    "blenderRenderSeconds":  59.1579,
+                                                    "sampledPeakProcessRssBytes":  1352675328,
+                                                    "sampledPeakProcessRssMiB":  1290.01,
+                                                    "allExpectedOutputsNonempty":  true,
+                                                    "resultJson":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\qa\\lod0-runtime-render-result.json"
+                                                },
+                                                {
+                                                    "variant":  "lod1",
+                                                    "profile":  "runtime-hd",
+                                                    "threads":  16,
+                                                    "angles":  8,
+                                                    "queueStatus":  "complete",
+                                                    "queueReturnCode":  0,
+                                                    "queueWallSeconds":  61.594,
+                                                    "blenderRenderSeconds":  58.6354,
+                                                    "sampledPeakProcessRssBytes":  1343893504,
+                                                    "sampledPeakProcessRssMiB":  1281.64,
+                                                    "allExpectedOutputsNonempty":  true,
+                                                    "resultJson":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\qa\\lod1-runtime-render-result.json"
+                                                },
+                                                {
+                                                    "variant":  "lod2",
+                                                    "profile":  "runtime-hd",
+                                                    "threads":  16,
+                                                    "angles":  8,
+                                                    "queueStatus":  "complete",
+                                                    "queueReturnCode":  0,
+                                                    "queueWallSeconds":  56.828,
+                                                    "blenderRenderSeconds":  53.9598,
+                                                    "sampledPeakProcessRssBytes":  1331232768,
+                                                    "sampledPeakProcessRssMiB":  1269.56,
+                                                    "allExpectedOutputsNonempty":  true,
+                                                    "resultJson":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\qa\\lod2-runtime-render-result.json"
+                                                }
+                                            ],
+                                   "interpretation":  "Actual CPU render workloads used to create same-settings candidate comparison evidence. Four preview and four Runtime HD jobs each report returnCode 0 and all expected image outputs nonempty."
+                               }
+}

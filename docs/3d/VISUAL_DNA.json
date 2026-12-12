@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "authority": [
+    "docs/game-dev/ART_DIRECTION.md",
+    "docs/game-dev/YZ_VISUAL_IDENTITY_BIBLE.md",
+    "docs/DEPLOYMENT_POLICY.md",
+    "Legacy YZ Farm Life in the isolated Tester"
+  ],
+  "identity": "high-resolution stylized chibi, warm and readable, original Sundanese identity, Legacy-compatible evolution",
+  "runtimeAssumption": "existing 2D Phaser; no engine or camera contract change implied",
+  "reviewCamera": {
+    "type": "orthographic",
+    "elevationDegrees": 25,
+    "status": "controlled Blender review preset; not a measured runtime camera"
+  },
+  "assetPrinciples": [
+    "preserve source palette, silhouette and texture character",
+    "use real component geometry for volumetric objects",
+    "use independent curved mesh surfaces for foliage",
+    "preserve original master files and their hashes",
+    "keep game-size readability and foot/ground anchors",
+    "do not introduce unreviewed texture atlasing or production changes"
+  ],
+  "unmeasured": [
+    "numeric palette tolerance",
+    "universal 3D-to-2D pixel scale",
+    "measured runtime camera transform across all PSL02 scenes"
+  ]
+}
