@@ -1,0 +1,6 @@
+﻿import {readFileSync,writeFileSync} from "node:fs";
+const file="game-assets/candidates/environments/psl02/production-masters/manifest.json";
+const j=JSON.parse(readFileSync(file,"utf8").replace(/^\uFEFF/,""));const r=j.assets.find(a=>a.assetId==="TER-01");
+r.qa={...r.qa,consumerScale:"PASS for isolated Tester comparison; retained existing 48 world-pixel repeat and 40-pixel tile context against 58-pixel A01 reference",runtime:"PASS in isolated anonymous Tester only; canonical runtime not changed",ownerVisualApproval:"PENDING",repeatPreview:"PASS: 2x2 candidate has exact edge equality and no visible joins",visualReview:"PASS for current PSL-02 scene: grass definition is richer, sprite contrast and crop readability preserved; broad empty map composition remains a separate issue"};
+r.inGameReview={status:"PASS_FOR_ISOLATED_TESTER_REVIEW",buildEvidence:"docs/game-dev/evidence/psl02-environment-art-20261208/grass-v2-evaluation.json",screenshots:["grass-v2-desktop.png","grass-v2-mobile.png"],comparison:"V1 was flatter at gameplay scale. V2 adds fine painterly tropical grass detail without adding object sprites, altering tile size, camera, collisions, gameplay or player controls.",limits:"Visual approval pending; no canonical runtime promotion or deployment."};
+writeFileSync(file,JSON.stringify(j,null,2)+"\n");
