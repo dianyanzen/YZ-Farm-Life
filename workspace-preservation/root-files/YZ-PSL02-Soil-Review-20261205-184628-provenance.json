@@ -1,0 +1,34 @@
+{
+  "approval": "LOCAL_REVIEW_ONLY",
+  "baseRevision": "6f5648245aa960ab388d63bb03d5067c23e4a3d2",
+  "assets": [
+    {
+      "instance": "plot-2-8",
+      "state": "tilled",
+      "source": "ENV-005-tilled-soil-candidate.png",
+      "sourceSha256": "c54c6041e5b098ea2439d62f61258b4896246c9a8dbf7984b2fc34c74063c278",
+      "baselineSha256": "e33545f6031631bf6aa3b2200dd770997e7d2c0b7b0be0df9798a3a7592d6a60",
+      "candidateSha256": "9e6ba296b1e87ef24f51bb74aa185f6b193172cb19f7ea9ebf06b46486e9051c",
+      "visibleBounds128": [
+        15,
+        22,
+        112,
+        102
+      ]
+    },
+    {
+      "instance": "plot-2-8",
+      "state": "wet",
+      "source": "ENV-006-watered-soil-candidate.png",
+      "sourceSha256": "cc98bb14fbdcad3353c4ffa71d6db5f5427b5b8f9cc55f9c9175a8e1d0065167",
+      "baselineSha256": "d0ae712d6beca63de6d96d79a50f1574c700f0d33eb8454ea702ab27197d5e6b",
+      "candidateSha256": "08a245b1c3ecc1faecb062da3c2bc3f00cc39862b62b7fbe1f2069101d73e227",
+      "visibleBounds128": [
+        15,
+        21,
+        113,
+        102
+      ]
+    }
+  ]
+}
