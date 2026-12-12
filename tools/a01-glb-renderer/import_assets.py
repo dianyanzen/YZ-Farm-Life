@@ -103,7 +103,17 @@ def main():
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         if DEST.exists():
             raise FileExistsError("Destination appeared during import")
-        os.rename(stage, DEST)
+        import time
+        for attempt in range(15):
+            try:
+                if DEST.exists() or DEST.is_symlink():
+                    raise FileExistsError("Destination already exists")
+                os.rename(stage, DEST)
+                break
+            except PermissionError:
+                if attempt == 14:
+                    raise
+                time.sleep(2)
     finally:
         if stage.exists():
             shutil.rmtree(stage)
