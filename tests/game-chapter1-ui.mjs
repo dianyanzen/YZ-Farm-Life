@@ -11,9 +11,10 @@ import { browserPath } from './browser-path.mjs';
 import { apiFixture, loadCheckpoint } from './game-ui-api-fixture.mjs';
 
 const output = path.resolve(process.env.FARM_GAME_UI_OUTPUT || '../game-chapter1-ui');
+const uiEngine = process.env.FARM_GAME_UI_HD_ONLY === '1' ? 'phaser' : 'canvas';
 await mkdir(output, { recursive: true });
 await build({
-  stdin: { contents: `import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client';createRoot(document.getElementById('root')).render(<Game/>);`, resolveDir: process.cwd(), loader: 'tsx' },
+  stdin: { contents: `import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client';createRoot(document.getElementById('root')).render(<Game engine="${uiEngine}"/>);`, resolveDir: process.cwd(), loader: 'tsx' },
   external: ["/game/*"],
   bundle: true, outfile: path.join(output, 'app.js'), jsx: 'automatic',
   define: { 'process.env.NODE_ENV': '"development"' },
@@ -53,9 +54,20 @@ async function go(page, key, count = 1) {
 async function start(page) {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(url);
-  await page.getByRole('button', { name: 'Mengerti' }).click();
-  await page.getByRole('button', { name: 'Buka jurnal' }).waitFor({ state: 'visible' });
+  const help = page.getByRole('button', { name: 'Mengerti' });
+  if (await help.count()) await help.click();
   await page.waitForFunction(() => document.querySelector('.yzg-headsup').textContent.includes('Siap') || document.querySelector('.yzg-headsup').textContent.includes('Tersimpan'));
+}
+async function assertShellFillsViewport(page, label) {
+  const layout = await page.evaluate(() => {
+    const shell = document.querySelector('.yzg-shell');
+    const children = [...shell.children].map(element => {
+      const rect = element.getBoundingClientRect();
+      return {name:element.className,height:Math.round(rect.height),bottom:Math.round(rect.bottom),display:getComputedStyle(element).display,maxHeight:getComputedStyle(element).maxHeight};
+    });
+    return { shell: shell.getBoundingClientRect().bottom, content: Math.max(...children.map(child=>child.bottom)), children };
+  });
+  assert.ok(Math.abs(layout.shell - layout.content) <= 2, label + ' leaves an unused strip below the game controls: ' + JSON.stringify(layout));
 }
 async function advanceDialogue(page) {
   while (await page.getByRole("button",{name:"Lanjut ›",exact:true}).count()) await page.getByRole("button",{name:"Lanjut ›",exact:true}).click();
@@ -94,21 +106,27 @@ try {
   const hdPage = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion:"reduce" });
   await start(hdPage);
   await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout: 30000 });
+  await assertShellFillsViewport(hdPage, 'HD desktop');
   let hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
   assert.ok(hdRuntime, 'HD runtime iframe did not load');
   await hdRuntime.locator('#world').waitFor({ state:'visible', timeout:30000 });
   await hdPage.screenshot({ path:path.join(output,'hd-desktop.png') });
-  const hdMobile = await browser.newPage({ viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce" });
-  await start(hdMobile);
-  await hdMobile.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
-  await hdMobile.screenshot({ path:path.join(output,'hd-mobile.png') });
-  await hdMobile.close();
+  await hdPage.waitForFunction(() => {
+    const action = document.querySelector('.yzg-context-button');
+    return action && !action.disabled;
+  }, null, {timeout:10000});
   await hdPage.keyboard.down('ArrowDown');
   await hdPage.waitForTimeout(320);
   await hdPage.keyboard.up('ArrowDown');
   await hdPage.waitForTimeout(1500);
   const walkedSave = await hdPage.evaluate(() => JSON.parse(localStorage.getItem('yz-test-save')).data);
   assert.ok(walkedSave.hdPosition && walkedSave.hdPosition.y > 6, 'HD movement position was not saved');
+  const hdMobile = await browser.newPage({ viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce" });
+  await start(hdMobile);
+  await hdMobile.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  await assertShellFillsViewport(hdMobile, 'HD mobile');
+  await hdMobile.screenshot({ path:path.join(output,'hd-mobile.png') });
+  await hdMobile.close();
   await loadCheckpoint(hdPage, { hdPosition:{x:2,y:7,dir:'down'},plots:[],seeds:12,harvested:0,coins:280,equippedTool:'hoe',irrigationOpen:false });
   await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
   hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
