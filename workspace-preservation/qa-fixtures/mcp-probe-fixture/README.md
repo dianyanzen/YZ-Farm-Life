@@ -1,0 +1,1 @@
+﻿# YZ MCP QA fixture
