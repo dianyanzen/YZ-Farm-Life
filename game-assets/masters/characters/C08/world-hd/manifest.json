@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "characterId": "C08",
+  "displayName": "Inggit",
+  "scope": "PSL-02 HD warung character calibration candidate",
+  "status": "REVIEW_REQUIRED",
+  "productionAdmitted": false,
+  "references": [
+    "idle-south-candidate-v2.png",
+    "../../../../../experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/environment/locations/inggit/sunda/facade.png",
+    "../../../../../experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/environment/locations/inggit/sunda/roof.png"
+  ],
+  "runtimeCandidate": {
+    "file": "counter-idle-south-pixel-candidate.png",
+    "sha256": "e9fc403074c32c4429e08f300992da1b0d552ff580d03b6d9443cc3dcea4a5c5",
+    "canvas": [1199, 1312],
+    "alphaBoundsAt128": [290, 117, 874, 1214],
+    "alphaBoundsAt1": [0, 20, 1179, 1280],
+    "counterAnchor": [582, 1214],
+    "experimentalVisibleHeightWorldPx": 30,
+    "pose": "south-facing counter idle from head to waist, hands at counter height, single independent PNG",
+    "provenance": "Generated with ImageGen using the C08 pixel-art candidate, HD warung service counter and facade as references. Original generator output is retained under the local Codex generated_images directory.",
+    "reviewNotes": [
+      "The character identity, clothing details and pixel-art match require visual approval.",
+      "Low-alpha background haze remains outside the body and must be checked at runtime scale.",
+      "The 30 px visible torso height is an experimental counter calibration target only."
+    ]
+  },
+  "otherPoseCandidates": [
+    { "file": "idle-north-candidate.png", "sha256": "23928b0305022290a86b71a250568ad904585fe9a2e94e767fb5da448d3afd92", "status": "STYLE_REVIEW_REQUIRED" },
+    { "file": "idle-east-candidate.png", "sha256": "dd0c2bd26bc53c02a8df13fb0cfd40219e35d70f98877f7000c1f441aa6f1ce", "status": "STYLE_REVIEW_REQUIRED" },
+    { "file": "idle-west-candidate.png", "sha256": "29137c420784ed64c6651622e48c82eb7a9d34902ba0fefb62f60cac7a41ec4", "status": "STYLE_REVIEW_REQUIRED" },
+    { "file": "idle-south-pixel-candidate.png", "sha256": "8b7f6337c5680a392e5275d55a114cc257e6fd157ed942153522b451a4480b37", "status": "COUNTER_POSE_REPLACED" },
+    { "file": "idle-south-candidate-v2.png", "sha256": "1ed21109d3023ebd2d04c1fb8e53360a3f00fa3c0d8bc7e1b6411eb53a98577f", "status": "STYLE_REJECTED_FOR_HD_PIXEL_RUNTIME" },
+    { "file": "idle-south-candidate.png", "sha256": "e90c4a6cb6e6b1c52bd1a3c75c44699f75c738715d1944a19129098666202d99", "status": "FRAMING_REJECTED" }
+  ],
+  "animation": "NOT_RUN",
+  "rig": "NOT_RUN",
+  "deformation": "NOT_RUN"
+}

@@ -9,7 +9,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import type { GameState, HdPosition, Direction as HdDirection } from "@/lib/game/model";
+import { warungCounterStaffed, type GameState, type HdPosition, type Direction as HdDirection } from "@/lib/game/model";
 
 const CHANNEL = "yz-farm-life-hd-runtime";
 
@@ -67,6 +67,7 @@ function toLabState(game: GameState) {
     seeds: game.seeds,
     harvested: game.harvested,
     irrigation: game.irrigationOpen === true,
+    warungStaffed: warungCounterStaffed(game.minutes),
     canonicalPlots: game.plots.map(plot => ({
       x: plot.x,
       y: plot.y,
@@ -134,9 +135,10 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
         const group = message.group;
         const path = message.path;
         if (!source || typeof requestId !== "string" || !/^\d{1,12}$/.test(requestId) ||
-            typeof group !== "string" || !["codex", "environment", "frames", "irrigation", "procedural"].includes(group) ||
+            typeof group !== "string" || !["characters", "codex", "environment", "frames", "irrigation", "procedural"].includes(group) ||
             typeof path !== "string" || path.length > 180 || !/^[A-Za-z0-9_.\/-]+$/.test(path) ||
             path.split("/").some(part => !part || part === "." || part === "..")) return;
+        if (group === "characters" && path !== "C08/idle/south/warung-counter.png") return;
         try {
           const response = await fetch(`/game/hd-psl02/assets/${group}/${path}`, {
             cache: "force-cache", credentials: "omit", redirect: "error",

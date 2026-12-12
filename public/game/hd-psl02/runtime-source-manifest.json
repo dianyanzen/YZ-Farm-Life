@@ -1,9 +1,35 @@
 {
   "schemaVersion": 1,
-  "sourceSha": "0a4a939218767b77439a6632f9e2eecc3463d2b1",
+  "sourceSha": "0b897d8be007e0a254f7399f16d68e1a37206e7e",
   "status": "QA_CANDIDATE",
   "scope": "authenticated local game, PSL-02 HD field; Legacy scenes remain available",
+  "characterCandidates": [
+    {
+      "id": "C08",
+      "direction": "south",
+      "pose": "warung-counter",
+      "path": "characters/C08/idle/south/warung-counter.png",
+      "source": "game-assets/masters/characters/C08/world-hd/counter-idle-south-pixel-candidate.png",
+      "status": "REVIEW_REQUIRED",
+      "visibleHeightWorldPx": 30,
+      "alphaBoundsAt128": [
+        290,
+        117,
+        874,
+        1214
+      ],
+      "footPivot": [
+        582,
+        1214
+      ]
+    }
+  ],
   "files": [
+    {
+      "path": "characters/C08/idle/south/warung-counter.png",
+      "sha256": "e9fc403074c32c4429e08f300992da1b0d552ff580d03b6d9443cc3dcea4a5c5",
+      "bytes": 592633
+    },
     {
       "path": "codex/ANI-01-orange-tropical-butterfly-imagegen.png",
       "sha256": "27d280b776418218f536bbc771badf28413cae82f49719db2673b01af8305456",

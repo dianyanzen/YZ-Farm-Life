@@ -125,12 +125,28 @@ async function loadLegacyCheckpoint(page, fields) {
 }
 try {
   const hdPage = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion:"reduce" });
+  const c08AssetResponses = [];
+  hdPage.on('response', response => {
+    if (response.url().includes('/game/hd-psl02/assets/characters/C08/idle/south/warung-counter.png')) c08AssetResponses.push(response.status());
+  });
   await start(hdPage);
   if (process.env.FARM_GAME_UI_HD_WARUNG_ONLY === '1') {
     await loadCheckpoint(hdPage, { minutes:7*60,hdPosition:{x:33,y:7,dir:'up'},coins:280,poultry:{feed:0,eggs:0,nest:0,fedDay:0} });
     await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
     const warungFrame = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
     await warungFrame.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 33 && Math.floor(pos.y) === 7 && s.x === 33 && s.y === 7, null, {timeout:10000});
+    await warungFrame.waitForFunction(() => s.warungStaffed === true && inggitSprite?.width === 1199, null, {timeout:10000});
+    assert.ok(c08AssetResponses.includes(200), 'The protected parent asset bridge must serve the individual C08 runtime PNG');
+    await warungFrame.evaluate(() => {
+      window.__c08DrawCount = 0;
+      const drawImage = CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function(image, ...args) {
+        if (image === inggitSprite) window.__c08DrawCount++;
+        return drawImage.call(this, image, ...args);
+      };
+    });
+    await warungFrame.waitForFunction(() => window.__c08DrawCount > 0, null, {timeout:10000});
+    await hdPage.screenshot({ path:path.join(output,'hd-warung-desktop.png') });
     await hdPage.locator('.yzg-context-button').click();
     await hdPage.locator('.yzg-dialog-copy button').waitFor({state:'attached',timeout:10000});
     await finishDialogue(hdPage);
@@ -147,7 +163,38 @@ try {
     await finishDialogue(hdPage);
     await hdPage.getByRole('button',{name:/Jual 1 telur/}).click();
     await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.coins===288&&s.poultry?.eggs===0&&s.poultry.quest==='report'; });
+    await loadCheckpoint(hdPage, { minutes:22*60,hdPosition:{x:33,y:7,dir:'up'} });
+    await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+    const closedWarungFrame = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+    await closedWarungFrame.waitForFunction(() => runtimePaused === false && s.warungStaffed === false, null, {timeout:10000});
+    await closedWarungFrame.evaluate(() => {
+      window.__c08ClosedDrawCount = 0;
+      const drawImage = CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function(image, ...args) {
+        if (image === inggitSprite) window.__c08ClosedDrawCount++;
+        return drawImage.call(this, image, ...args);
+      };
+    });
+    await hdPage.waitForTimeout(300);
+    assert.equal(await closedWarungFrame.evaluate(() => window.__c08ClosedDrawCount), 0, 'Inggit must not be drawn after the canonical warung hours');
     await hdPage.close();
+    const hdMobile = await browser.newPage({ viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce" });
+    await start(hdMobile);
+    await loadCheckpoint(hdMobile, { minutes:7*60,hdPosition:{x:33,y:7,dir:'up'},coins:280,poultry:{feed:0,eggs:0,nest:0,fedDay:0} });
+    await hdMobile.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+    const mobileWarungFrame = hdMobile.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+    await mobileWarungFrame.waitForFunction(() => s.warungStaffed === true && inggitSprite?.width === 1199, null, {timeout:10000});
+    await mobileWarungFrame.evaluate(() => {
+      window.__c08MobileDrawCount = 0;
+      const drawImage = CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function(image, ...args) {
+        if (image === inggitSprite) window.__c08MobileDrawCount++;
+        return drawImage.call(this, image, ...args);
+      };
+    });
+    await mobileWarungFrame.waitForFunction(() => window.__c08MobileDrawCount > 0, null, {timeout:10000});
+    await hdMobile.screenshot({ path:path.join(output,'hd-warung-mobile.png') });
+    await hdMobile.close();
   } else {
   await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout: 30000 });
   await assertShellFillsViewport(hdPage, 'HD desktop');

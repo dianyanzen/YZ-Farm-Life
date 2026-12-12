@@ -2,7 +2,7 @@
 // The source Tester lab stays untouched; frame assets are fetched through a narrow parent proxy.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
 const optimizedRoot = resolve(process.env.YZ_PSL02_GAME_RUNTIME_INPUT || "dist-psl02-tester/lab/psl02");
@@ -13,7 +13,7 @@ const htmlPath = join(optimizedRoot, "index.html");
 const evidencePath = join(optimizedRoot, "build-evidence.json");
 const bridgePath = resolve("scripts/deploy/psl02-game-runtime-bridge.js");
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
-const groups = new Set(["codex", "environment", "frames", "irrigation", "procedural"]);
+const groups = new Set(["characters", "codex", "environment", "frames", "irrigation", "procedural"]);
 
 assert.ok(existsSync(htmlPath) && existsSync(assetSource), "Run the optimized PSL-02 package build first.");
 const evidence = JSON.parse(readFileSync(evidencePath, "utf8"));
@@ -46,6 +46,25 @@ html = replaceRepeated(
   'const response=await requestParentAsset("codex",row.file);',
   2,
   "Codex asset proxy"
+);
+const inggitSpriteAnchor = 'function paintEnvironmentObject(o){if($("blueprint-only").checked)return false;const parts=ENVIRONMENT_ASSETS.filter(r=>r.owner===o[0]);if(!parts.length||!parts.every(r=>environmentImages.has(r.path)))return false;';
+html = replaceOnce(html, inggitSpriteAnchor, [
+  'let inggitSprite=null;',
+  'async function loadInggitSprite(){const response=await requestParentAsset("characters","C08/idle/south/warung-counter.png");if(!response.ok)throw Error("Inggit HD asset unavailable");const bitmap=await createImageBitmap(new Blob([await response.arrayBuffer()],{type:"image/png"}));if(bitmap.width!==1199||bitmap.height!==1312){bitmap.close();throw Error("Inggit HD dimensions mismatch")}inggitSprite=bitmap}',
+  'function drawInggitActor(o){if(!EMBEDDED||!s.warungStaffed||!inggitSprite)return;const scale=30/1097,cx=(o[2]+o[4]/2)*TILE-16,counter=environmentPlacement(ENVIRONMENT_ASSETS.find(r=>r.owner==="warung"&&r.path==="locations/inggit/sunda/service-counter.png"),o),anchorY=counter.top+.5;ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(inggitSprite,cx-582*scale,anchorY-1214*scale,1199*scale,1312*scale);ctx.restore()}',
+  inggitSpriteAnchor,
+].join("\n"), "C08 sprite renderer");
+html = replaceOnce(
+  html,
+  'for(const bitmap of environmentImages.values())bitmap.close();environmentImages=next;\n  $("environment-status")',
+  'for(const bitmap of environmentImages.values())bitmap.close();environmentImages=next;\n  if(EMBEDDED){try{await loadInggitSprite()}catch{inggitSprite=null}}\n  $("environment-status")',
+  "C08 sprite load"
+);
+html = replaceOnce(
+  html,
+  'ctx.drawImage(environmentImages.get(r.path),p.left,p.top,p.width,p.height)}return true}',
+  'ctx.drawImage(environmentImages.get(r.path),p.left,p.top,p.width,p.height);if(EMBEDDED&&o[0]==="warung"&&r.path==="locations/inggit/sunda/tea-jar.png")drawInggitActor(o)}return true}',
+  "C08 warung depth layer"
 );
 html = replaceOnce(
   html,
@@ -131,6 +150,8 @@ html = replaceOnce(html, "</style>", embeddedCss + "</style>", "embedded present
 const scriptTags = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
 assert.equal(scriptTags.length, 1, "Runtime copy must keep a single inline game script.");
 new Function(scriptTags[0][1]);
+assert.equal(assetTarget, join(runtimeRoot, "assets"), "Runtime cleanup target must stay inside the generated package.");
+rmSync(assetTarget, { recursive: true, force: true });
 mkdirSync(assetTarget, { recursive: true });
 const files = [];
 function copyTree(source, target) {
@@ -155,12 +176,25 @@ function copyTree(source, target) {
   }
 }
 copyTree(assetSource, assetTarget);
+const c08Source = resolve("game-assets/masters/characters/C08/world-hd/counter-idle-south-pixel-candidate.png");
+const c08Relative = "characters/C08/idle/south/warung-counter.png";
+const c08Target = join(assetTarget, ...c08Relative.split("/"));
+const c08Bytes = readFileSync(c08Source);
+const c08Hash = hash(c08Bytes);
+assert.equal(c08Hash, "e9fc403074c32c4429e08f300992da1b0d552ff580d03b6d9443cc3dcea4a5c5", "C08 runtime candidate changed; review and update its manifest first.");
+assert.equal(c08Bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "C08 runtime candidate must be PNG.");
+assert.equal(c08Bytes.readUInt32BE(16), 1199, "C08 runtime candidate width changed.");
+assert.equal(c08Bytes.readUInt32BE(20), 1312, "C08 runtime candidate height changed.");
+mkdirSync(dirname(c08Target), { recursive: true });
+copyFileSync(c08Source, c08Target);
+files.push({ path: c08Relative, sha256: c08Hash, bytes: c08Bytes.length });
 assert.ok(files.length >= 100, "Optimized HD runtime package is incomplete.");
 const runtimeManifest = {
   schemaVersion: 1,
   sourceSha: evidence.sourceSha,
   status: "QA_CANDIDATE",
   scope: "authenticated local game, PSL-02 HD field; Legacy scenes remain available",
+  characterCandidates: [{ id: "C08", direction: "south", pose: "warung-counter", path: c08Relative, source: "game-assets/masters/characters/C08/world-hd/counter-idle-south-pixel-candidate.png", status: "REVIEW_REQUIRED", visibleHeightWorldPx: 30, alphaBoundsAt128: [290, 117, 874, 1214], footPivot: [582, 1214] }],
   files: files.sort((a, b) => a.path.localeCompare(b.path)),
 };
 writeFileSync(join(runtimeRoot, "index.html"), html);

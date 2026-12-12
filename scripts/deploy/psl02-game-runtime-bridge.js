@@ -51,6 +51,7 @@ function applyBridgeSync(state) {
       !Number.isInteger(state.seeds) || state.seeds < 0 ||
       !Number.isInteger(state.harvested) || state.harvested < 0 ||
       typeof state.irrigation !== "boolean" ||
+      typeof state.warungStaffed !== "boolean" ||
       !Array.isArray(state.canonicalPlots) || state.canonicalPlots.length > 48) return;
   const canonicalPlots = [];
   const seen = new Set();
@@ -79,6 +80,7 @@ function applyBridgeSync(state) {
     seeds: state.seeds,
     harvest: state.harvested,
     irrigation: state.irrigation,
+    warungStaffed: state.warungStaffed,
     message: ""
   });
   if (!sameCell || (!held && !padDir && !queue.length)) {
