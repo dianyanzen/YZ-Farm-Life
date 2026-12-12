@@ -12,7 +12,7 @@ import { apiFixture } from './game-ui-api-fixture.mjs';
 const output = path.resolve(process.env.FARM_GAME_UI_OUTPUT || '../game-portraits-ui');
 await mkdir(output, { recursive: true });
 await build({
-  stdin: { contents: `import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client';createRoot(document.getElementById('root')).render(<Game/>);`, resolveDir: process.cwd(), loader: 'tsx' },
+  stdin: { contents: `import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client';createRoot(document.getElementById('root')).render(<Game initialMap="classic"/>);`, resolveDir: process.cwd(), loader: 'tsx' },
   external: ["/game/*"],
   bundle: true, outfile: path.join(output, 'app.js'), jsx: 'automatic',
   define: { 'process.env.NODE_ENV': '"development"' },
@@ -54,6 +54,8 @@ async function start(page) {
     await page.getByRole('button', { name: 'Mengerti' }).click({ timeout: 15000 });
     await page.getByRole('button', { name: 'Buka jurnal' }).waitFor({ state: 'visible', timeout: 15000 });
     await page.waitForFunction(() => /Siap|Tersimpan/.test(document.querySelector('.yzg-headsup')?.textContent ?? ''), null, { timeout: 15000 });
+    const classic=page.getByRole('button',{name:'Peta Klasik',exact:true});
+    if(await classic.count())await classic.click();
   } catch (cause) {
     throw new Error('Game fixture failed to initialize' + (errors.length ? ': ' + errors.join('; ') : ''), { cause });
   }

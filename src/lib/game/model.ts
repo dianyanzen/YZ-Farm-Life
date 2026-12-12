@@ -64,6 +64,35 @@ export const ACTIVE_FARM_TOOL_IDS:readonly ToolId[]=["hoe","water"];
 
 
 export type Direction = "up" | "down" | "left" | "right";
+export type HdPosition = { x: number; y: number; dir: Direction };
+export const PSL02_HD_WORLD = {
+  width: 48,
+  height: 24,
+  tileSize: 40,
+  start: { x: 9, y: 6, dir: "down" as const },
+} as const;
+export function isHdPosition(value: unknown): value is HdPosition {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const position = value as Partial<HdPosition>;
+  return typeof position.x === "number" && Number.isFinite(position.x) && position.x >= 0 && position.x < PSL02_HD_WORLD.width &&
+    typeof position.y === "number" && Number.isFinite(position.y) && position.y >= 0 && position.y < PSL02_HD_WORLD.height &&
+    (position.dir === "up" || position.dir === "down" || position.dir === "left" || position.dir === "right");
+}
+/** Keep the legacy player coordinate intact while giving the HD map its own save position. */
+export function legacyPositionToHd(
+  location: string,
+  player: { x: number; y: number; dir: Direction },
+): HdPosition {
+  if (location === "home") return { x: 3, y: 5, dir: player.dir };
+  if (location === "shed") return { x: 11, y: 5, dir: player.dir };
+  if (location !== "field") return { ...PSL02_HD_WORLD.start };
+  // Map legacy tile centers from the 32×16 outdoor grid to the HD 48×24 grid.
+  return {
+    x: Math.max(1, Math.min(PSL02_HD_WORLD.width - 2, Math.round((player.x + 0.5) * 1.5 - 0.5))),
+    y: Math.max(1, Math.min(PSL02_HD_WORLD.height - 2, Math.round((player.y + 0.5) * 1.5 - 0.5))),
+    dir: player.dir,
+  };
+}
 export type FarmTool = "hoe" | "seed" | "water" | "harvest";
 export const FARM_TOOLS: readonly FarmTool[] = ["hoe","seed","water","harvest"];
 /** Legacy commands seed/harvest remain for save-independent model tests. */
@@ -149,6 +178,7 @@ export type GameState = {
   followUpQuests?: FollowUpBook;
   fishing: FishingInventory; sluiceOpen?: boolean; sluiceCutsceneSeen?: boolean; irrigationOpen?: boolean; version: 1; day: number; minutes: number; walkingSteps?: number;
   player: { x: number; y: number; dir: Direction };
+  hdPosition?: HdPosition;
   plots: Plot[]; seeds: number; harvested: number; coins: number;
   equippedTool: ToolId|null; carriedTools: ToolId[]; storedTools: ToolId[]; bagTier:BagTier;
   phoneRead: boolean; story: StoryFlags; location: GameLocation; bonds: Record<NpcId, Bond>; stats: LifeStats;
@@ -804,7 +834,7 @@ export const DEFAULT_STORY: StoryFlags = {
 };
 export function newGame(): GameState {
   return { version: 1, location: "field", bonds: newBonds(), stats: newStats(), day: 1, minutes: 6 * 60 + 20,
-    player: { x: 12, y: 10, dir: "left" }, plots: [], seeds: 12,
+    player: { x: 12, y: 10, dir: "left" }, hdPosition: { ...PSL02_HD_WORLD.start }, plots: [], seeds: 12,
     equippedTool:"hoe",carriedTools:["hoe","water"],storedTools:["axe","sickle","fishing_rod","pickaxe"],bagTier:1,
     harvested: 0, fishing:newFishingInventory(), coins: 280, phoneRead: false, story: { ...DEFAULT_STORY } };
 }
@@ -923,6 +953,12 @@ export function movePlayer(s: GameState, dir: Direction): GameState {
     return {...s,player:{...s.player,dir}};
   }
   return {...s,location,minutes,walkingSteps:steps%4,player:{x:at.x,y:at.y,dir}};
+}
+/** Apply the existing outdoor walking clock to an alternate renderer without moving the Legacy player. */
+export function advanceOutdoorSteps(s: GameState, count = 1): GameState {
+  if (!isOutdoorLocation(s.location) || !Number.isInteger(count) || count < 1 || count > 1000) return s;
+  const steps = (s.walkingSteps ?? 0) + count;
+  return { ...s, minutes: Math.min(1320, s.minutes + Math.floor(steps / 4)), walkingSteps: steps % 4 };
 }
 function addMinutes(s: GameState, amount = 3): GameState {
   return { ...s, stats: { ...s.stats, xp: Math.min(99999999,s.stats.xp + 5), actions: Math.min(99999999,s.stats.actions + 1) }, minutes: Math.min(22 * 60, s.minutes + amount) };
@@ -1057,6 +1093,7 @@ export function safeLoad(value: unknown): GameState | null {
     }
   }
   const { player, story } = value;
+  if (value.hdPosition !== undefined && !isHdPosition(value.hdPosition)) return null;
   const oldWarung = value.location === "warung";
   const location = oldWarung ? "field" : value.location ?? "field";
   if(!isResidentHome(String(location)) && !["field","home","shed","gang","pasar","sungai"].includes(String(location)))return null;
@@ -1157,7 +1194,10 @@ export function safeLoad(value: unknown): GameState | null {
   return { ...(poultry ? {poultry} : {}), ...(value.nurseryChecked===true?{nurseryChecked:true}:{}), fishing, ...(Object.keys(personalQuests).length?{personalQuests}:{}), ...(Object.keys(followUpQuests).length?{followUpQuests}:{}), version: 1, ...(value.irrigationOpen===true ? {irrigationOpen:true} : {}), ...(value.sluiceOpen===true ? {sluiceOpen:true} : {}), ...((value.sluiceCutsceneSeen===true || story.canalClue===true || photoChoice!==null || personalQuests.A03?.phase===3 || personalQuests.A03?.phase===4 || (personalQuests.A03?.phase===2 && value.sluiceOpen===true)) ? {sluiceCutsceneSeen:true} : {}), location: location as GameLocation,
     equippedTool,carriedTools,storedTools,bagTier,bonds,stats,day:value.day,minutes:value.minutes,
     ...(integer(value.walkingSteps,1,3)?{walkingSteps:value.walkingSteps}:{}),
-    player: { x: playerX as number, y: playerY as number, dir: oldWarung ? "up" : player.dir as Direction }, plots,
+    player: { x: playerX as number, y: playerY as number, dir: oldWarung ? "up" : player.dir as Direction },
+    hdPosition: isHdPosition(value.hdPosition) ? value.hdPosition : legacyPositionToHd(location as string, {
+      x: playerX as number, y: playerY as number, dir: oldWarung ? "up" : player.dir as Direction,
+    }), plots,
     seeds: value.seeds, harvested: value.harvested, coins: value.coins, phoneRead: value.phoneRead,
     story: { orderAccepted: Boolean(story.orderAccepted || story.orderDone), orderDone: story.orderDone as boolean,
       canalClue: story.canalClue as boolean, sarisStory: story.sarisStory as boolean,

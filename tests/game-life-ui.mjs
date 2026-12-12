@@ -7,12 +7,12 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { browserPath } from './browser-path.mjs';
-import { apiFixture, loadCheckpoint } from './game-ui-api-fixture.mjs';
+import { apiFixture, loadCheckpoint as rawLoadCheckpoint } from './game-ui-api-fixture.mjs';
 
 const output = path.resolve(process.env.FARM_GAME_UI_OUTPUT || '../game-life-ui');
 await mkdir(output, { recursive: true });
 await build({
-  stdin: { contents: `import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client';createRoot(document.getElementById('root')).render(<Game/>);`, resolveDir: process.cwd(), loader: 'tsx' },
+  stdin: { contents: `import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client';createRoot(document.getElementById('root')).render(<Game initialMap="classic"/>);`, resolveDir: process.cwd(), loader: 'tsx' },
   external: ["/game/*"],
   bundle: true, outfile: path.join(output, 'app.js'), jsx: 'automatic',
   define: { 'process.env.NODE_ENV': '"development"' },
@@ -53,6 +53,13 @@ async function start(page) {
   await page.getByRole('button', { name: 'Mengerti' }).click();
   await page.getByRole('button', { name: 'Buka jurnal' }).waitFor({ state: 'visible' });
   await page.waitForFunction(() => document.querySelector('.yzg-headsup').textContent.includes('Siap') || document.querySelector('.yzg-headsup').textContent.includes('Tersimpan'));
+  const classic=page.getByRole('button',{name:'Peta Klasik',exact:true});
+  if(await classic.count())await classic.click();
+}
+async function loadLegacyCheckpoint(page, fields) {
+  await rawLoadCheckpoint(page,fields);
+  const classic=page.getByRole('button',{name:'Peta Klasik',exact:true});
+  if(await classic.count())await classic.click();
 }
 
 try {
@@ -68,7 +75,7 @@ try {
   await go(page,"r");
   await page.getByText("Alat di tangan: Gembor Penyiram").waitFor();
   await page.getByRole("button",{name:"Pilih Cangkul"}).click();
-  await loadCheckpoint(page,{location:'shed',player:{x:9,y:8,dir:'up'}});
+  await loadLegacyCheckpoint(page,{location:'shed',player:{x:9,y:8,dir:'up'}});
   await go(page,'e');
   const storage=page.getByRole("dialog",{name:"Gudang peralatan"});
   await storage.waitFor();
@@ -77,7 +84,7 @@ try {
   await storage.locator(".yzg-storage-item").filter({hasText:"Gembor Penyiram"}).getByRole("button",{name:"Ambil"}).click();
   await saved(page,()=>JSON.parse(localStorage.getItem("yz-test-save")).data.carriedTools.includes("water"));
   await storage.getByRole("button",{name:"Tutup"}).click();
-  await loadCheckpoint(page,{location:'field',minutes:7*60,player:{x:15,y:7,dir:'right'}});
+  await loadLegacyCheckpoint(page,{location:'field',minutes:7*60,player:{x:15,y:7,dir:'right'}});
   await go(page,'e');
   await page.getByRole("dialog").waitFor();
   while(await page.getByRole("button",{name:"Lanjut ›",exact:true}).isVisible()) {
@@ -98,7 +105,7 @@ try {
   await page.getByRole("button",{name:"Tutup ponsel"}).click();
   await page.getByRole("button",{name:"Pilih Gembor Penyiram"}).click();
   await saved(page,()=>JSON.parse(localStorage.getItem("yz-test-save")).data.equippedTool==="water");
-  await loadCheckpoint(page,{location:'home',player:{x:9,y:8,dir:'up'}});
+  await loadLegacyCheckpoint(page,{location:'home',player:{x:9,y:8,dir:'up'}});
   await page.screenshot({path:path.join(output,"home-"+width+".png"),fullPage:true});
   await go(page,'e');
   await page.getByRole("button",{name:"Tidur sampai pagi",exact:true}).click();
@@ -106,7 +113,7 @@ try {
   await page.reload();await page.getByRole("button",{name:"Mengerti"}).click();
   await page.waitForFunction(()=>document.querySelector(".yzg-headsup").textContent.includes("Rumah"));
   await page.getByText("Alat di tangan: Gembor Penyiram").waitFor();
-  await loadCheckpoint(page,{player:{x:12,y:12,dir:"down"}});
+  await loadLegacyCheckpoint(page,{player:{x:12,y:12,dir:"down"}});
   await go(page,"e");
   await saved(page,()=>JSON.parse(localStorage.getItem("yz-test-save")).data.location==="field");
   await page.screenshot({path:path.join(output,"life-"+width+".png"),fullPage:true});

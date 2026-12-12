@@ -1,0 +1,1110 @@
+{
+  "status": "PILOT_ONLY",
+  "source_sha256": "14e01246f5209eaddd6ff1987ce9d282a28809c905e47b02e7ae1511a85d4079",
+  "camera_elevation_deg": 25,
+  "anchor_px": [
+    256,
+    448
+  ],
+  "pixels_per_world_unit": 220.0,
+  "size": [
+    512,
+    512
+  ],
+  "supersample": 2,
+  "clips": {
+    "Running": {
+      "sampled_morph_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_morph_world_displacement": 0.026353833207672206,
+      "min_mesh_y": 0.00481898692090817
+    },
+    "Walking": {
+      "sampled_morph_weights": [
+        0.4000000059604645,
+        0.4000000059604645,
+        0.4000000059604645,
+        0.4000000059604645,
+        0.4000000059604645,
+        0.4000000059604645,
+        0.4000000059604645,
+        0.4000000059604645
+      ],
+      "max_morph_world_displacement": 0.010541530572135652,
+      "min_mesh_y": 0.00826113761981362
+    },
+    "Idle_9": {
+      "sampled_morph_weights": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_morph_world_displacement": 0.0,
+      "min_mesh_y": 0.00018500524411066074
+    }
+  },
+  "durations": {
+    "Running": 0.6333333253860474,
+    "Walking": 1.0333333015441895,
+    "Idle_9": 2.0
+  },
+  "frame_count": 80,
+  "frames": [
+    {
+      "file": "A01-running-front-00.png",
+      "clip": "Running",
+      "direction": "front",
+      "index": 0,
+      "alpha_bounds": [
+        202,
+        146,
+        319,
+        439
+      ],
+      "sha256": "96643ced9eaa8a0adaa7519adc8bfff5cbe9b357e7d79c8747cae323b2cc1629"
+    },
+    {
+      "file": "A01-running-front-01.png",
+      "clip": "Running",
+      "direction": "front",
+      "index": 1,
+      "alpha_bounds": [
+        200,
+        138,
+        318,
+        450
+      ],
+      "sha256": "87a1a0d9d0ba10461a012144caf2da87b87cb802bef0afe54cee91edd1b04c84"
+    },
+    {
+      "file": "A01-running-front-02.png",
+      "clip": "Running",
+      "direction": "front",
+      "index": 2,
+      "alpha_bounds": [
+        202,
+        140,
+        315,
+        461
+      ],
+      "sha256": "af46e8a0baacb65ed61e90afcafca8260b3910455ee967a46552b023ac42efcd"
+    },
+    {
+      "file": "A01-running-front-03.png",
+      "clip": "Running",
+      "direction": "front",
+      "index": 3,
+      "alpha_bounds": [
+        200,
+        148,
+        313,
+        458
+      ],
+      "sha256": "7682ce540cae3bc78a40281242fd1b91cda523af0f329aaa4118eb09491a65b7"
+    },
+    {
+      "file": "A01-running-front-04.png",
+      "clip": "Running",
+      "direction": "front",
+      "index": 4,
+      "alpha_bounds": [
+        195,
+        147,
+        313,
+        428
+      ],
+      "sha256": "a4353f74505d30639c51fa71bdba0bc104bc3c5ce2dfb1433120d0fb86609792"
+    },
+    {
+      "file": "A01-running-front-05.png",
+      "clip": "Running",
+      "direction": "front",
+      "index": 5,
+      "alpha_bounds": [
+        197,
+        139,
+        313,
+        462
+      ],
+      "sha256": "6b0dffa554f0d5cbd2a153d1456327357ae6cdc26c58e043a818b2ff9fa158cc"
+    },
+    {
+      "file": "A01-running-front-06.png",
+      "clip": "Running",
+      "direction": "front",
+      "index": 6,
+      "alpha_bounds": [
+        194,
+        138,
+        314,
+        472
+      ],
+      "sha256": "c6174e22afcffcdda01537e43ccd47f448797d97d102242f7879356aab43ebdb"
+    },
+    {
+      "file": "A01-running-front-07.png",
+      "clip": "Running",
+      "direction": "front",
+      "index": 7,
+      "alpha_bounds": [
+        201,
+        147,
+        313,
+        466
+      ],
+      "sha256": "3277a8e25ed8f2b22b003c74d5a242f0bcc2aabf0991d5d2899b639149dcb0ea"
+    },
+    {
+      "file": "A01-running-back-00.png",
+      "clip": "Running",
+      "direction": "back",
+      "index": 0,
+      "alpha_bounds": [
+        193,
+        137,
+        310,
+        462
+      ],
+      "sha256": "b69b3b070f1db411650aa2511202b8409937ff44a3487af2a8299c22f5ded586"
+    },
+    {
+      "file": "A01-running-back-01.png",
+      "clip": "Running",
+      "direction": "back",
+      "index": 1,
+      "alpha_bounds": [
+        194,
+        132,
+        312,
+        469
+      ],
+      "sha256": "a54514c1b5a3a3bea9fe4a631171c5b68b4715cee1968dbf1c19886a272a1216"
+    },
+    {
+      "file": "A01-running-back-02.png",
+      "clip": "Running",
+      "direction": "back",
+      "index": 2,
+      "alpha_bounds": [
+        197,
+        134,
+        310,
+        429
+      ],
+      "sha256": "8237f76233f8389a9fd28128111e3fde42f0cc1d7da14a4e3d1e1af97a0f9d2c"
+    },
+    {
+      "file": "A01-running-back-03.png",
+      "clip": "Running",
+      "direction": "back",
+      "index": 3,
+      "alpha_bounds": [
+        199,
+        139,
+        312,
+        450
+      ],
+      "sha256": "c05eea4f6f5abd99636285f462f0ab8d44800a60edd0819fc06ffb0cf2a9908e"
+    },
+    {
+      "file": "A01-running-back-04.png",
+      "clip": "Running",
+      "direction": "back",
+      "index": 4,
+      "alpha_bounds": [
+        199,
+        138,
+        317,
+        465
+      ],
+      "sha256": "662184e74bfd603a9eb2a37700a2872111ca29d8ba29645753c8173f376b20b2"
+    },
+    {
+      "file": "A01-running-back-05.png",
+      "clip": "Running",
+      "direction": "back",
+      "index": 5,
+      "alpha_bounds": [
+        199,
+        132,
+        315,
+        447
+      ],
+      "sha256": "92c21ecbff8f84e5916824128c6ed6e8620172462ed8722b81145c94b5d9f9b7"
+    },
+    {
+      "file": "A01-running-back-06.png",
+      "clip": "Running",
+      "direction": "back",
+      "index": 6,
+      "alpha_bounds": [
+        198,
+        133,
+        318,
+        417
+      ],
+      "sha256": "3b3289bd0595c60279f4266debd4a579735136c52dc408d8c8bba0277b14fc37"
+    },
+    {
+      "file": "A01-running-back-07.png",
+      "clip": "Running",
+      "direction": "back",
+      "index": 7,
+      "alpha_bounds": [
+        199,
+        135,
+        311,
+        441
+      ],
+      "sha256": "817f59f9685fec9722c170df7609d5c320b20158f993d54de2e526ebb411d9ed"
+    },
+    {
+      "file": "A01-running-left-00.png",
+      "clip": "Running",
+      "direction": "left",
+      "index": 0,
+      "alpha_bounds": [
+        155,
+        142,
+        320,
+        446
+      ],
+      "sha256": "c38d2ad7e5e745ece987de9189bbe52afa06139fa60abc44e2b39461ad4807f8"
+    },
+    {
+      "file": "A01-running-left-01.png",
+      "clip": "Running",
+      "direction": "left",
+      "index": 1,
+      "alpha_bounds": [
+        161,
+        137,
+        361,
+        447
+      ],
+      "sha256": "0fc8aefe45948e80129dab9bb0699f242128c24e26fc98c6d6cbfba69c926a89"
+    },
+    {
+      "file": "A01-running-left-02.png",
+      "clip": "Running",
+      "direction": "left",
+      "index": 2,
+      "alpha_bounds": [
+        180,
+        140,
+        367,
+        450
+      ],
+      "sha256": "1271211a789b66c8774a75aab9431fdd08d51189bec6a7123d306e970ecf9b71"
+    },
+    {
+      "file": "A01-running-left-03.png",
+      "clip": "Running",
+      "direction": "left",
+      "index": 3,
+      "alpha_bounds": [
+        176,
+        144,
+        326,
+        459
+      ],
+      "sha256": "97838ddb34f56c56cccef07537446d3be78e4fb5d3b77c7ea0687637e8e062b3"
+    },
+    {
+      "file": "A01-running-left-04.png",
+      "clip": "Running",
+      "direction": "left",
+      "index": 4,
+      "alpha_bounds": [
+        156,
+        144,
+        337,
+        454
+      ],
+      "sha256": "fbe6f655798cbd949e6f836a6179425f946d27b57181a7b42a5fba4bfbba6307"
+    },
+    {
+      "file": "A01-running-left-05.png",
+      "clip": "Running",
+      "direction": "left",
+      "index": 5,
+      "alpha_bounds": [
+        160,
+        137,
+        368,
+        433
+      ],
+      "sha256": "86b61771dcb5c14911ddd0ef2ebbcef539e8a9ca7b6e5cc318e81eec7b754f39"
+    },
+    {
+      "file": "A01-running-left-06.png",
+      "clip": "Running",
+      "direction": "left",
+      "index": 6,
+      "alpha_bounds": [
+        163,
+        135,
+        361,
+        437
+      ],
+      "sha256": "73e5e04e52a29f8fa37a726e0b0190f72327b0ff0ff5664c2138bb4bef89b2aa"
+    },
+    {
+      "file": "A01-running-left-07.png",
+      "clip": "Running",
+      "direction": "left",
+      "index": 7,
+      "alpha_bounds": [
+        186,
+        141,
+        327,
+        446
+      ],
+      "sha256": "e54be40aaa6e09217921a7f1b7b40f0bbc07ab66d236a91fbb8c1f431dfa671b"
+    },
+    {
+      "file": "A01-running-right-00.png",
+      "clip": "Running",
+      "direction": "right",
+      "index": 0,
+      "alpha_bounds": [
+        192,
+        145,
+        357,
+        458
+      ],
+      "sha256": "07be528782d23122d7441e67fa1f7e6d01db69543b48559bf5540f141739875f"
+    },
+    {
+      "file": "A01-running-right-01.png",
+      "clip": "Running",
+      "direction": "right",
+      "index": 1,
+      "alpha_bounds": [
+        151,
+        138,
+        351,
+        432
+      ],
+      "sha256": "78692d6f4702a19a7899c5722aed3f27c7ad5c25727c93c8eefcb69b1970e6a4"
+    },
+    {
+      "file": "A01-running-right-02.png",
+      "clip": "Running",
+      "direction": "right",
+      "index": 2,
+      "alpha_bounds": [
+        145,
+        138,
+        332,
+        438
+      ],
+      "sha256": "87dfe7f920c7b7f3c9b420c940048b34f345b9d8a71d0d792c1959bb6e6ccdbc"
+    },
+    {
+      "file": "A01-running-right-03.png",
+      "clip": "Running",
+      "direction": "right",
+      "index": 3,
+      "alpha_bounds": [
+        185,
+        146,
+        336,
+        446
+      ],
+      "sha256": "bbd8025e6d84250396c39ddf5e438af976eef149db8d14a492b5e4da4558fa2c"
+    },
+    {
+      "file": "A01-running-right-04.png",
+      "clip": "Running",
+      "direction": "right",
+      "index": 4,
+      "alpha_bounds": [
+        175,
+        145,
+        356,
+        443
+      ],
+      "sha256": "761d31424bc76b2e2a2031233df6e5453d318574ff64061562e3954d9ac13dce"
+    },
+    {
+      "file": "A01-running-right-05.png",
+      "clip": "Running",
+      "direction": "right",
+      "index": 5,
+      "alpha_bounds": [
+        144,
+        139,
+        352,
+        454
+      ],
+      "sha256": "1d819e14644fd7d40bc2d3e76694fee1968aed3a48a7c184febe97f9e930205a"
+    },
+    {
+      "file": "A01-running-right-06.png",
+      "clip": "Running",
+      "direction": "right",
+      "index": 6,
+      "alpha_bounds": [
+        151,
+        139,
+        349,
+        452
+      ],
+      "sha256": "3372973e9a348290c15164ad72a43adf73213f4c9aa8691b6601f925f125b4b9"
+    },
+    {
+      "file": "A01-running-right-07.png",
+      "clip": "Running",
+      "direction": "right",
+      "index": 7,
+      "alpha_bounds": [
+        185,
+        145,
+        326,
+        459
+      ],
+      "sha256": "ea210f22adc79c4fe9d092ae1e86887440e5d0fc203b4b0b24cd901323132154"
+    },
+    {
+      "file": "A01-walking-front-00.png",
+      "clip": "Walking",
+      "direction": "front",
+      "index": 0,
+      "alpha_bounds": [
+        201,
+        132,
+        312,
+        459
+      ],
+      "sha256": "03c2f1044ba46022bb93a5df299df24c7488680b0f0cf38a7d819fe7909552c0"
+    },
+    {
+      "file": "A01-walking-front-01.png",
+      "clip": "Walking",
+      "direction": "front",
+      "index": 1,
+      "alpha_bounds": [
+        197,
+        134,
+        312,
+        458
+      ],
+      "sha256": "efb25957283f195593ada87ac976c800f121507c08bbf9dc327613a700f51687"
+    },
+    {
+      "file": "A01-walking-front-02.png",
+      "clip": "Walking",
+      "direction": "front",
+      "index": 2,
+      "alpha_bounds": [
+        197,
+        137,
+        312,
+        465
+      ],
+      "sha256": "e0ec0e77b0c1145bdf0141d649c437b3565469b176a873370319933e188f70a2"
+    },
+    {
+      "file": "A01-walking-front-03.png",
+      "clip": "Walking",
+      "direction": "front",
+      "index": 3,
+      "alpha_bounds": [
+        197,
+        136,
+        314,
+        464
+      ],
+      "sha256": "743703e363da0131750b709de04d4aa22ab967fb6c5ae8fd790143cb39bb12fa"
+    },
+    {
+      "file": "A01-walking-front-04.png",
+      "clip": "Walking",
+      "direction": "front",
+      "index": 4,
+      "alpha_bounds": [
+        196,
+        131,
+        312,
+        454
+      ],
+      "sha256": "77f498ecf69143b125eeab296760d5ec6e3b6a292021ddcd6540f22be3aa1dda"
+    },
+    {
+      "file": "A01-walking-front-05.png",
+      "clip": "Walking",
+      "direction": "front",
+      "index": 5,
+      "alpha_bounds": [
+        205,
+        132,
+        311,
+        463
+      ],
+      "sha256": "ef795eb11454beb29417170123b782196ca6b20dbd43f05f7aee3d2383aa1fd4"
+    },
+    {
+      "file": "A01-walking-front-06.png",
+      "clip": "Walking",
+      "direction": "front",
+      "index": 6,
+      "alpha_bounds": [
+        205,
+        137,
+        311,
+        472
+      ],
+      "sha256": "9621a72571054b213bb7c0ee00585c73d569f0de5192548dea228567f990959c"
+    },
+    {
+      "file": "A01-walking-front-07.png",
+      "clip": "Walking",
+      "direction": "front",
+      "index": 7,
+      "alpha_bounds": [
+        201,
+        136,
+        311,
+        470
+      ],
+      "sha256": "4f1f8f90a181c3340ab6a0ce782700db7b2fac2477ffeb6b70657a330b8b8f8b"
+    },
+    {
+      "file": "A01-walking-back-00.png",
+      "clip": "Walking",
+      "direction": "back",
+      "index": 0,
+      "alpha_bounds": [
+        200,
+        129,
+        311,
+        443
+      ],
+      "sha256": "271c9f62ac7965532ea34e9cf6be792470a7509b4aaf1b9cf927b6dc469d085d"
+    },
+    {
+      "file": "A01-walking-back-01.png",
+      "clip": "Walking",
+      "direction": "back",
+      "index": 1,
+      "alpha_bounds": [
+        200,
+        131,
+        315,
+        453
+      ],
+      "sha256": "11afc39d389b72ee1320b492ba79fc7c2b8cf8ed98d3d539d2ec0cc37ef9c011"
+    },
+    {
+      "file": "A01-walking-back-02.png",
+      "clip": "Walking",
+      "direction": "back",
+      "index": 2,
+      "alpha_bounds": [
+        200,
+        139,
+        315,
+        463
+      ],
+      "sha256": "01f34d10c799dca40b673b5427fb3084d66134b00edae224a8ffea586f600f4b"
+    },
+    {
+      "file": "A01-walking-back-03.png",
+      "clip": "Walking",
+      "direction": "back",
+      "index": 3,
+      "alpha_bounds": [
+        198,
+        141,
+        315,
+        465
+      ],
+      "sha256": "15656de47e4ef7dd388f493d769d1d8ddd464ec1b0a341f60dc16fdbb1dce7d7"
+    },
+    {
+      "file": "A01-walking-back-04.png",
+      "clip": "Walking",
+      "direction": "back",
+      "index": 4,
+      "alpha_bounds": [
+        200,
+        135,
+        316,
+        449
+      ],
+      "sha256": "39df5535bba8d1f66bb5097835607c7679d1390d727a061b5eb0470c94ea6527"
+    },
+    {
+      "file": "A01-walking-back-05.png",
+      "clip": "Walking",
+      "direction": "back",
+      "index": 5,
+      "alpha_bounds": [
+        201,
+        133,
+        307,
+        456
+      ],
+      "sha256": "028ccdba92763943554f9cfbc5b0268381e26231727fd0e8849aa81ac18f16cc"
+    },
+    {
+      "file": "A01-walking-back-06.png",
+      "clip": "Walking",
+      "direction": "back",
+      "index": 6,
+      "alpha_bounds": [
+        201,
+        139,
+        307,
+        462
+      ],
+      "sha256": "1541390eda789b85a82c0db6677811752d44ff6fc8712e45ff73d73737cc051d"
+    },
+    {
+      "file": "A01-walking-back-07.png",
+      "clip": "Walking",
+      "direction": "back",
+      "index": 7,
+      "alpha_bounds": [
+        201,
+        138,
+        311,
+        454
+      ],
+      "sha256": "e08b18b6b0d8428225fac0d5873c0bf347c70cb5a695da0079d4a2ee554f966b"
+    },
+    {
+      "file": "A01-walking-left-00.png",
+      "clip": "Walking",
+      "direction": "left",
+      "index": 0,
+      "alpha_bounds": [
+        207,
+        132,
+        304,
+        452
+      ],
+      "sha256": "8e4fca9267dd52a19c64b361024c8b185e09ab9fdaeab824b51236c9a16400fa"
+    },
+    {
+      "file": "A01-walking-left-01.png",
+      "clip": "Walking",
+      "direction": "left",
+      "index": 1,
+      "alpha_bounds": [
+        174,
+        136,
+        306,
+        447
+      ],
+      "sha256": "5c492b32343ec52f8ffa39be7f612d1f06766a0f01cc6f0343eaba8d10e2d12e"
+    },
+    {
+      "file": "A01-walking-left-02.png",
+      "clip": "Walking",
+      "direction": "left",
+      "index": 2,
+      "alpha_bounds": [
+        174,
+        142,
+        323,
+        453
+      ],
+      "sha256": "b250d74b2f9e41ac64554a6c4ae38da09da224544fffa1deea06382a69ee5597"
+    },
+    {
+      "file": "A01-walking-left-03.png",
+      "clip": "Walking",
+      "direction": "left",
+      "index": 3,
+      "alpha_bounds": [
+        204,
+        142,
+        332,
+        458
+      ],
+      "sha256": "5237c5db08f9fe465e2aad8abcff9d2ceab9783a1422ec3ca04dc5252b91ad9d"
+    },
+    {
+      "file": "A01-walking-left-04.png",
+      "clip": "Walking",
+      "direction": "left",
+      "index": 4,
+      "alpha_bounds": [
+        203,
+        136,
+        313,
+        458
+      ],
+      "sha256": "699fdd2eee3061bd56944af1a7945853f3dec261d026cf57c1fae27fea8cbf57"
+    },
+    {
+      "file": "A01-walking-left-05.png",
+      "clip": "Walking",
+      "direction": "left",
+      "index": 5,
+      "alpha_bounds": [
+        167,
+        134,
+        310,
+        456
+      ],
+      "sha256": "95fdc4ccd1f567d5475ab3e20864651a10a6bd966c47463ad3734be8f07ed7ba"
+    },
+    {
+      "file": "A01-walking-left-06.png",
+      "clip": "Walking",
+      "direction": "left",
+      "index": 6,
+      "alpha_bounds": [
+        162,
+        138,
+        333,
+        456
+      ],
+      "sha256": "6e687bff5cdd902e83e90273958da3fea4308d89f7cb3de7e1d23b0808a6d90d"
+    },
+    {
+      "file": "A01-walking-left-07.png",
+      "clip": "Walking",
+      "direction": "left",
+      "index": 7,
+      "alpha_bounds": [
+        184,
+        137,
+        331,
+        444
+      ],
+      "sha256": "076f3df19b6c4c98037e82438dbb2cbbdf08414971b59e18735c2f74be44d0f0"
+    },
+    {
+      "file": "A01-walking-right-00.png",
+      "clip": "Walking",
+      "direction": "right",
+      "index": 0,
+      "alpha_bounds": [
+        208,
+        135,
+        305,
+        459
+      ],
+      "sha256": "4f6c09caa17498ddbecb801763b94ed5a72c278214d28ce45a2b3e346fe6a207"
+    },
+    {
+      "file": "A01-walking-right-01.png",
+      "clip": "Walking",
+      "direction": "right",
+      "index": 1,
+      "alpha_bounds": [
+        206,
+        134,
+        338,
+        459
+      ],
+      "sha256": "ff7f2b4cd4b457a59796ab243ef5045212d6482a199a3e8e538f20ae85b5a162"
+    },
+    {
+      "file": "A01-walking-right-02.png",
+      "clip": "Walking",
+      "direction": "right",
+      "index": 2,
+      "alpha_bounds": [
+        189,
+        138,
+        338,
+        462
+      ],
+      "sha256": "72c1f6ff0f2b3a9d226b15e2a31b251bea957ef87ff5f240f2451df35c9315f5"
+    },
+    {
+      "file": "A01-walking-right-03.png",
+      "clip": "Walking",
+      "direction": "right",
+      "index": 3,
+      "alpha_bounds": [
+        180,
+        139,
+        308,
+        453
+      ],
+      "sha256": "cfaa0ac97fd09cfa99484947e6761b7555a0fd268a7a6aedbaa82aaadbbea45c"
+    },
+    {
+      "file": "A01-walking-right-04.png",
+      "clip": "Walking",
+      "direction": "right",
+      "index": 4,
+      "alpha_bounds": [
+        199,
+        135,
+        309,
+        456
+      ],
+      "sha256": "a76466afd1482daaec46d8e8f37a89abfaef3fd4978c361a85bd5f10d081da8c"
+    },
+    {
+      "file": "A01-walking-right-05.png",
+      "clip": "Walking",
+      "direction": "right",
+      "index": 5,
+      "alpha_bounds": [
+        202,
+        137,
+        345,
+        451
+      ],
+      "sha256": "8f12a4eaa93b66a952033eae8c69427e178b7fc824a4a1090cf96195d899dd98"
+    },
+    {
+      "file": "A01-walking-right-06.png",
+      "clip": "Walking",
+      "direction": "right",
+      "index": 6,
+      "alpha_bounds": [
+        179,
+        143,
+        350,
+        456
+      ],
+      "sha256": "665ebbf9e5deec58f61338eed51b38489ac502753391c9bedfa1b4606b85132f"
+    },
+    {
+      "file": "A01-walking-right-07.png",
+      "clip": "Walking",
+      "direction": "right",
+      "index": 7,
+      "alpha_bounds": [
+        181,
+        142,
+        328,
+        460
+      ],
+      "sha256": "7fa556fcecda9bec63020115e63d0da9e992aeb0832f5e1b71ad29ef0663ba21"
+    },
+    {
+      "file": "A01-idle_9-front-00.png",
+      "clip": "Idle_9",
+      "direction": "front",
+      "index": 0,
+      "alpha_bounds": [
+        183,
+        131,
+        334,
+        462
+      ],
+      "sha256": "245fe2606ec04de6689c784645871e4ae83fc277c5a3f3220c7cb80ec197430d"
+    },
+    {
+      "file": "A01-idle_9-front-01.png",
+      "clip": "Idle_9",
+      "direction": "front",
+      "index": 1,
+      "alpha_bounds": [
+        182,
+        130,
+        332,
+        461
+      ],
+      "sha256": "11217ac3b90e319cd7b30b4ca8cdd070fbdfd0109293d124c4a3b1ae33d68c5f"
+    },
+    {
+      "file": "A01-idle_9-front-02.png",
+      "clip": "Idle_9",
+      "direction": "front",
+      "index": 2,
+      "alpha_bounds": [
+        181,
+        131,
+        332,
+        461
+      ],
+      "sha256": "23784022f397aaf6f85f299f422a8b61ad8908e93eb1bc9e089f88e6336756ff"
+    },
+    {
+      "file": "A01-idle_9-front-03.png",
+      "clip": "Idle_9",
+      "direction": "front",
+      "index": 3,
+      "alpha_bounds": [
+        183,
+        131,
+        335,
+        462
+      ],
+      "sha256": "79f9bbf356f33a8205a09481586befc946e3fefceeca0f399dd1733b3ce1b153"
+    },
+    {
+      "file": "A01-idle_9-back-00.png",
+      "clip": "Idle_9",
+      "direction": "back",
+      "index": 0,
+      "alpha_bounds": [
+        178,
+        145,
+        329,
+        458
+      ],
+      "sha256": "5e61a68f1d59ee78490d1be65cd442d54552325195565fff928e19d194f294e3"
+    },
+    {
+      "file": "A01-idle_9-back-01.png",
+      "clip": "Idle_9",
+      "direction": "back",
+      "index": 1,
+      "alpha_bounds": [
+        180,
+        146,
+        330,
+        457
+      ],
+      "sha256": "a347bad3eca55330cd886ece738886e4b6dfb2476fb1c67cc5ae88160c4cfcb8"
+    },
+    {
+      "file": "A01-idle_9-back-02.png",
+      "clip": "Idle_9",
+      "direction": "back",
+      "index": 2,
+      "alpha_bounds": [
+        180,
+        145,
+        331,
+        457
+      ],
+      "sha256": "661554c08a2fdeeb061fe308b1ec660eb7437328e8593e30a41a0311f36ce1e0"
+    },
+    {
+      "file": "A01-idle_9-back-03.png",
+      "clip": "Idle_9",
+      "direction": "back",
+      "index": 3,
+      "alpha_bounds": [
+        177,
+        145,
+        329,
+        457
+      ],
+      "sha256": "3310bf61d8803e77357ba56d2d5242cbc6e4f0b736dc29fbbb7325f882df2675"
+    },
+    {
+      "file": "A01-idle_9-left-00.png",
+      "clip": "Idle_9",
+      "direction": "left",
+      "index": 0,
+      "alpha_bounds": [
+        222,
+        142,
+        327,
+        464
+      ],
+      "sha256": "6edd029db3ce15aadb34f51337b994ec37a12c6bc14ac7f569c58fb734f28a82"
+    },
+    {
+      "file": "A01-idle_9-left-01.png",
+      "clip": "Idle_9",
+      "direction": "left",
+      "index": 1,
+      "alpha_bounds": [
+        223,
+        140,
+        330,
+        465
+      ],
+      "sha256": "c2ba2c91db8eab553ce387232637854d1fb45d9fbabe77678c028fe8b738b52c"
+    },
+    {
+      "file": "A01-idle_9-left-02.png",
+      "clip": "Idle_9",
+      "direction": "left",
+      "index": 2,
+      "alpha_bounds": [
+        223,
+        137,
+        327,
+        466
+      ],
+      "sha256": "b21e413d22701f4c2d943eb14f3d9d9688786edfd39586ef82acadd0571bc866"
+    },
+    {
+      "file": "A01-idle_9-left-03.png",
+      "clip": "Idle_9",
+      "direction": "left",
+      "index": 3,
+      "alpha_bounds": [
+        223,
+        139,
+        326,
+        464
+      ],
+      "sha256": "35b32cd8c395d7c1a33e9de1896f0ad780ee61e4b73fce5b22235faeec63b588"
+    },
+    {
+      "file": "A01-idle_9-right-00.png",
+      "clip": "Idle_9",
+      "direction": "right",
+      "index": 0,
+      "alpha_bounds": [
+        185,
+        139,
+        290,
+        470
+      ],
+      "sha256": "7df3a68b8906b8be628c1f39984621215d03f007eb2f2e7b51acc237b785c471"
+    },
+    {
+      "file": "A01-idle_9-right-01.png",
+      "clip": "Idle_9",
+      "direction": "right",
+      "index": 1,
+      "alpha_bounds": [
+        182,
+        140,
+        289,
+        467
+      ],
+      "sha256": "30ef98464e630a6c45ebbf30dd8c52c93709955746d2ba6223bc60c23498a79f"
+    },
+    {
+      "file": "A01-idle_9-right-02.png",
+      "clip": "Idle_9",
+      "direction": "right",
+      "index": 2,
+      "alpha_bounds": [
+        185,
+        143,
+        289,
+        467
+      ],
+      "sha256": "7cd73f4def3d97f5d8332701698ea08cbd3463a2a39c1afc44f9a56a8a99b878"
+    },
+    {
+      "file": "A01-idle_9-right-03.png",
+      "clip": "Idle_9",
+      "direction": "right",
+      "index": 3,
+      "alpha_bounds": [
+        186,
+        141,
+        289,
+        469
+      ],
+      "sha256": "919a61ae48344ebf5b8e88aa5acc81d83b6ef636dadeb10b2f498a61ae3133c5"
+    }
+  ],
+  "limitations": [
+    "Only trusted A01 ContactIK source, one morph target.",
+    "Base-color and normals shading only; tangent and PBR maps not rendered.",
+    "Fixed 220 px/world pilot scale, not approved runtime calibration.",
+    "No mesh intersection test or runtime/visual approval.",
+    "No release asset import."
+  ]
+}

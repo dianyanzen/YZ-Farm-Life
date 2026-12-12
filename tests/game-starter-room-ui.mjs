@@ -7,7 +7,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { browserPath } from './browser-path.mjs';
-import { apiFixture, loadCheckpoint } from './game-ui-api-fixture.mjs';
+import { apiFixture, loadCheckpoint as rawLoadCheckpoint } from './game-ui-api-fixture.mjs';
 
 const engine=process.env.FARM_TEST_ENGINE==='phaser'?'phaser':'canvas';
 const individualIdle = process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE === '1';
@@ -42,7 +42,7 @@ await build({
    if (${a01RuntimeQa} && location.search === '?matrix') {
     import('./tests/a01-render-matrix-fixture.mjs').then(m=>m.exerciseA01RenderMatrix('${engine}'))
      .then(keys=>window.__a01Matrix={keys},error=>window.__a01Matrix={error:String(error)});
-   } else createRoot(document.getElementById('root')).render(<Game engine="${engine}"/>);`, resolveDir: process.cwd(), loader: 'tsx' },
+   } else createRoot(document.getElementById('root')).render(<Game engine="${engine}" initialMap="classic"/>);`, resolveDir: process.cwd(), loader: 'tsx' },
   external: ["/game/*"],
   bundle: true, outfile: path.join(output, 'app.js'), jsx: 'automatic',
   define: {
@@ -90,6 +90,13 @@ async function start(page) {
   const help=page.getByRole('button', { name: 'Mengerti' });
   if(await help.isVisible())await help.click();
  await page.waitForFunction(() => /Siap|Tersimpan/.test(document.querySelector('.yzg-headsup')?.textContent ?? ''), null, { timeout: 15000 });
+ const classic=page.getByRole('button',{name:'Peta Klasik',exact:true});
+ if(await classic.count())await classic.click();
+}
+async function loadLegacyCheckpoint(page, fields) {
+ await rawLoadCheckpoint(page,fields);
+ const classic=page.getByRole('button',{name:'Peta Klasik',exact:true});
+ if(await classic.count())await classic.click();
 }
 
 // The exterior fixture starts at tile (8,6), the center of the path between
@@ -406,17 +413,17 @@ try {
  await shop.getByText('Lapak pakan Iyan',{exact:true}).waitFor();
  await shop.getByRole('button',{name:/Beli 5 porsi pakan/}).click();
  await poultry.waitForFunction(()=>JSON.parse(localStorage.getItem('yz-test-save'))?.data?.poultry?.feed===5);
- await loadCheckpoint(poultry,{location:'field',player:{x:POULTRY.feeder.x,y:POULTRY.feeder.y-1,dir:'down'}});
+ await loadLegacyCheckpoint(poultry,{location:'field',player:{x:POULTRY.feeder.x,y:POULTRY.feeder.y-1,dir:'down'}});
  await poultry.getByRole('button',{name:'Aksi',exact:true}).click();
  await poultry.waitForFunction(()=>JSON.parse(localStorage.getItem('yz-test-save'))?.data?.poultry?.feed===4);
- await loadCheckpoint(poultry,{location:'home',player:{x:9,y:8,dir:'up'}});
+ await loadLegacyCheckpoint(poultry,{location:'home',player:{x:9,y:8,dir:'up'}});
  await poultry.getByRole('button',{name:'Aksi',exact:true}).click();
  await poultry.getByRole('button',{name:'Tidur sampai pagi',exact:true}).click();
  await poultry.waitForFunction(()=>JSON.parse(localStorage.getItem('yz-test-save'))?.data?.poultry?.nest===1);
- await loadCheckpoint(poultry,{location:'field',player:{x:POULTRY.nest.x,y:POULTRY.nest.y-1,dir:'down'}});
+ await loadLegacyCheckpoint(poultry,{location:'field',player:{x:POULTRY.nest.x,y:POULTRY.nest.y-1,dir:'down'}});
  await poultry.getByRole('button',{name:'Aksi',exact:true}).click();
  await poultry.waitForFunction(()=>JSON.parse(localStorage.getItem('yz-test-save'))?.data?.poultry?.eggs===1);
- await loadCheckpoint(poultry,{location:'field',player:{x:INGGIT_WARUNG.x,y:INGGIT_WARUNG.y+1,dir:'up'}});
+ await loadLegacyCheckpoint(poultry,{location:'field',player:{x:INGGIT_WARUNG.x,y:INGGIT_WARUNG.y+1,dir:'up'}});
  await poultry.getByRole('button',{name:'Aksi',exact:true}).click();
  const inggitEggs=poultry.getByRole('dialog',{name:/Inggit/});
  await inggitEggs.waitFor();
@@ -432,7 +439,7 @@ try {
   const {poultry,coins}=JSON.parse(localStorage.getItem('yz-test-save')).data;
   return poultry.eggs===0&&poultry.quest==='report'&&coins===268;
  });
- await loadCheckpoint(poultry,{location:'pasar',minutes:600,player:{x:IYAN_MARKET.x,y:IYAN_MARKET.y+1,dir:'up'}});
+ await loadLegacyCheckpoint(poultry,{location:'pasar',minutes:600,player:{x:IYAN_MARKET.x,y:IYAN_MARKET.y+1,dir:'up'}});
  await poultry.getByRole('button',{name:'Aksi',exact:true}).click();
  await shop.getByRole('button',{name:'Kabari Iyan soal telur'}).click();
  await poultry.waitForFunction(()=>{

@@ -11,7 +11,7 @@ const compiled = ts.transpileModule(source, {
 const mod = { exports: {} };
 vm.runInNewContext(compiled, { exports: mod.exports, module: mod, require: createRequire(new URL('../src/lib/game/model.ts', import.meta.url)) }, { timeout: 1500 });
 const { newGame, movePlayer, applyFarmTool, nextDay, acceptOrder, meetNpc, safeLoad, buySeeds,
-  choosePhoto, sellCucumbers, sellableCucumbers, chapterJournal } = mod.exports;
+  choosePhoto, sellCucumbers, sellableCucumbers, chapterJournal, legacyPositionToHd, advanceOutdoorSteps } = mod.exports;
 function sleepAtHome(s) {
   const rested = nextDay({ ...s, location: "home", player: { x: 9, y: 8, dir: "up" } });
   return { ...rested, location: s.location, player: s.player };
@@ -20,6 +20,35 @@ const initial = newGame();
 assert.equal(initial.day, 1);
 assert.equal(initial.coins, 280);
 assert.equal(initial.plots.length, 0);
+assert.deepEqual([initial.hdPosition.x, initial.hdPosition.y, initial.hdPosition.dir], [9, 6, "down"]);
+const preHdSave = { ...initial };
+delete preHdSave.hdPosition;
+const migratedHdSave = safeLoad(preHdSave);
+assert.ok(migratedHdSave, "pre-HD Legacy saves remain loadable");
+assert.deepEqual(
+  [migratedHdSave.hdPosition.x, migratedHdSave.hdPosition.y, migratedHdSave.hdPosition.dir],
+  [legacyPositionToHd(initial.location, initial.player).x, legacyPositionToHd(initial.location, initial.player).y, initial.player.dir],
+  "Legacy position migrates into a separate HD coordinate without changing the original player"
+);
+assert.equal(migratedHdSave.player.x, initial.player.x);
+const progressWithHdPosition = safeLoad({
+  ...initial,
+  coins: 451,
+  harvested: 3,
+  seeds: 7,
+  hdPosition: { x: 2.25, y: 8.5, dir: "right" },
+  plots: [{ x: 3, y: 8, stage: 2, watered: true, harvests: 1 }],
+});
+assert.ok(progressWithHdPosition, "fractional HD display coordinates are valid save data");
+assert.equal(progressWithHdPosition.coins, 451);
+assert.equal(progressWithHdPosition.harvested, 3);
+assert.equal(progressWithHdPosition.plots[0].x, 3, "canonical Legacy plot identity is preserved");
+assert.equal(progressWithHdPosition.hdPosition.x, 2.25);
+assert.equal(safeLoad({ ...initial, hdPosition: { x: 48, y: 6, dir: "down" } }), null, "out-of-bounds HD positions are rejected");
+const walked = advanceOutdoorSteps({ ...initial, minutes: 400, walkingSteps: 3 }, 2);
+assert.equal(walked.minutes, 401, "HD outdoor movement keeps the Legacy walking clock");
+assert.equal(walked.walkingSteps, 1);
+assert.equal(walked.player.x, initial.player.x, "HD movement does not rewrite the Legacy field coordinate");
 assert.equal(movePlayer(initial, 'up').player.y, 9);
 assert.equal(movePlayer({ ...initial, player: {x: 12, y: 5, dir:'up'} }, 'up').player.y, 5, 'building collision');
 assert.equal(movePlayer({ ...initial, player: {x: 17, y: 8, dir:'up'} }, 'right').player.x, 17, 'NPC collision');

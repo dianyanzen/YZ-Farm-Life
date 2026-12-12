@@ -10,7 +10,7 @@ test("48 plots round-trip with crop, watering and harvest state intact",()=>{
  assert.deepEqual(projection.restorePlots(mapped),original);
  assert.equal(JSON.stringify(original),snapshot);
  assert.deepEqual(projection.toHd({x:3,y:8}),{x:2,y:8});
- assert.deepEqual(projection.toHd({x:10,y:13}),{x:7,y:15});
+ assert.deepEqual(projection.toHd({x:10,y:13}),{x:9,y:13});
 });
 test("sparse saves and empty farms retain state",()=>{
  const p=[{x:10,y:13,stage:3,watered:true,harvests:2}];
@@ -25,5 +25,5 @@ test("rejects duplicate and unmapped coordinates",()=>{
 });
 test("rejects overlap and incorrect plot counts",()=>{
  assert.throws(()=>makeFarmProjection(legacy,[[2,8,8,3],[2,8,6,4]]));
- assert.throws(()=>makeFarmProjection(legacy,[hd[0]]));
+ assert.throws(()=>makeFarmProjection(legacy,[[2,8,8,5]]));
 });

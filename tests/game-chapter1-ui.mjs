@@ -30,11 +30,13 @@ await build({
 await writeFile(path.join(output, 'index.html'), '<!doctype html><html lang="id"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"><style>body{margin:0}button{cursor:pointer;font:inherit}*{box-sizing:border-box}</style><div id="root"></div>'+apiFixture+'<script src="/app.js"></script></html>');
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  const target = url.pathname.startsWith('/game/assets/') ? path.join(process.cwd(), 'public', url.pathname) :
+  if (url.pathname === '/favicon.ico') { res.statusCode = 204; res.end(); return; }
+  const target = url.pathname.startsWith('/game/assets/') || url.pathname.startsWith('/game/hd-psl02/') ? path.join(process.cwd(), 'public', url.pathname) :
     path.join(output, url.pathname === '/' ? 'index.html' : url.pathname);
   try {
     const data = await readFile(target);
-    res.setHeader('Content-Type', target.endsWith('.css') ? 'text/css' : target.endsWith('.js') ? 'text/javascript' : target.endsWith('.png') ? 'image/png' : target.endsWith('.svg') ? 'image/svg+xml' : 'text/html');
+    const types = { '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.png':'image/png', '.webp':'image/webp', '.svg':'image/svg+xml', '.json':'application/json', '.html':'text/html; charset=utf-8' };
+    res.setHeader('Content-Type', types[path.extname(target).toLowerCase()] || 'application/octet-stream');
     res.end(data);
   } catch { res.statusCode = 404; res.end('Not found'); }
 });
@@ -76,22 +78,95 @@ async function approachResident(page, id) {
       && model.exports.getActionContext(target).npcId===id;
   });
   assert.ok(player,'No interaction approach available for '+id);
-  await loadCheckpoint(page,{minutes:state.minutes,location:resident.location,player});
+  await loadLegacyCheckpoint(page,{minutes:state.minutes,location:resident.location,player});
 }
 async function moveToNextPlot(page) {
   await go(page,'ArrowUp');
   await go(page,'ArrowRight');
   await go(page,'ArrowDown');
 }
+async function loadLegacyCheckpoint(page, fields) {
+  await loadCheckpoint(page, fields);
+  const classic = page.getByRole('button', { name:'Peta Klasik', exact:true });
+  if (await classic.count()) await classic.click();
+}
 try {
+  const hdPage = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion:"reduce" });
+  await start(hdPage);
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout: 30000 });
+  let hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  assert.ok(hdRuntime, 'HD runtime iframe did not load');
+  await hdRuntime.locator('#world').waitFor({ state:'visible', timeout:30000 });
+  await hdPage.screenshot({ path:path.join(output,'hd-desktop.png') });
+  const hdMobile = await browser.newPage({ viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce" });
+  await start(hdMobile);
+  await hdMobile.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  await hdMobile.screenshot({ path:path.join(output,'hd-mobile.png') });
+  await hdMobile.close();
+  await hdPage.keyboard.down('ArrowDown');
+  await hdPage.waitForTimeout(320);
+  await hdPage.keyboard.up('ArrowDown');
+  await hdPage.waitForTimeout(1500);
+  const walkedSave = await hdPage.evaluate(() => JSON.parse(localStorage.getItem('yz-test-save')).data);
+  assert.ok(walkedSave.hdPosition && walkedSave.hdPosition.y > 6, 'HD movement position was not saved');
+  await loadCheckpoint(hdPage, { hdPosition:{x:2,y:7,dir:'down'},plots:[],seeds:12,harvested:0,coins:280,equippedTool:'hoe',irrigationOpen:false });
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  assert.ok(hdRuntime, 'HD runtime iframe did not reload');
+  await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 2 && Math.floor(pos.y) === 7 && s.x === 2 && s.y === 7, null, { timeout:10000 });
+  await hdRuntime.locator('#world').waitFor({ state:'visible', timeout:10000 });
+  await hdPage.locator('.yzg-context-button').click();
+  await saved(hdPage, () => JSON.parse(localStorage.getItem('yz-test-save')).data.plots.some(p=>p.x===3&&p.y===8&&p.stage===-1));
+  await hdRuntime.waitForFunction(() => s.plots['2,8']?.stage === -1, null, {timeout:10000});
+  await hdPage.locator('.yzg-context-button').click();
+  await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.plots.some(p=>p.x===3&&p.y===8&&p.stage===0)&&s.seeds===11; });
+  await hdRuntime.waitForFunction(() => s.plots['2,8']?.stage === 0, null, {timeout:10000});
+  await hdPage.getByRole('button',{name:'Pilih Gembor Penyiram',exact:true}).click();
+  await hdPage.locator('.yzg-context-button').click();
+  await saved(hdPage, () => JSON.parse(localStorage.getItem('yz-test-save')).data.plots.some(p=>p.x===3&&p.y===8&&p.stage===0&&p.watered));
+  await loadCheckpoint(hdPage, { hdPosition:{x:10,y:12,dir:'right'},plots:[{x:3,y:8,stage:0,watered:false,harvests:0}],equippedTool:'water',irrigationOpen:false });
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 10 && Math.floor(pos.y) === 12 && s.x === 10 && s.y === 12, null, {timeout:10000});
+  await hdPage.locator('.yzg-context-button').click();
+  await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.irrigationOpen&&s.plots[0].watered; });
+  await loadCheckpoint(hdPage, { hdPosition:{x:3,y:5,dir:'up'} });
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 3 && Math.floor(pos.y) === 5 && s.x === 3 && s.y === 5, null, {timeout:10000});
+  await hdPage.locator('.yzg-context-button').click();
+  await hdPage.waitForFunction(() => JSON.parse(localStorage.getItem('yz-test-save')).data.location === 'home');
+  await loadCheckpoint(hdPage, { location:'field',hdPosition:{x:11,y:5,dir:'up'} });
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 11 && Math.floor(pos.y) === 5 && s.x === 11 && s.y === 5, null, {timeout:10000});
+  await hdPage.locator('.yzg-context-button').click();
+  await hdPage.waitForFunction(() => JSON.parse(localStorage.getItem('yz-test-save')).data.location === 'shed');
+  await loadCheckpoint(hdPage, { location:'field',hdPosition:{x:2,y:7,dir:'down'},plots:[{x:3,y:8,stage:3,watered:true,harvests:0}],harvested:0,coins:280 });
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 2 && Math.floor(pos.y) === 7 && s.x === 2 && s.y === 7, null, {timeout:10000});
+  await hdPage.locator('.yzg-context-button').click();
+  await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.harvested===1&&s.plots[0].harvests===1; });
+  const hdSave = await hdPage.evaluate(() => JSON.parse(localStorage.getItem('yz-test-save')).data);
+  assert.equal(hdSave.location, 'field', 'HD farming must preserve the canonical Legacy scene');
+  assert.ok(hdSave.hdPosition && hdSave.hdPosition.y >= 7, 'HD movement position was not saved');
+  await hdPage.close();
+
+  if (process.env.FARM_GAME_UI_HD_ONLY === '1') {
+    assert.equal(errors.length,0,errors.join('\n'));
+    console.log('PSL-02 HD desktop/mobile, farm lifecycle, irrigation and door actions: PASS');
+  } else {
+
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion:"reduce" });
   await start(page);
+  await page.getByRole('button', { name:'Peta Klasik', exact:true }).click();
   await page.getByRole('button', { name: /YZ Phone · Pesan baru/ }).click();
   await page.getByRole('button', { name: 'Terima pesanan 4 timun' }).click();
   await page.getByRole('button', { name: 'Tutup ponsel' }).click();
   await saved(page, () => JSON.parse(localStorage.getItem('yz-test-save')).data.story.orderAccepted);
   const farm = {location:'field',player:{x:4,y:8,dir:'down'}};
-  await loadCheckpoint(page,{...farm,irrigationOpen:true});
+  await loadLegacyCheckpoint(page,{...farm,irrigationOpen:true});
   for (let x=4; x<=7; x++) {
     await go(page,'e'); // Cangkul.
     await saved(page, () => JSON.parse(localStorage.getItem('yz-test-save')).data.plots.some(p=>p.stage===-1));
@@ -100,18 +175,18 @@ try {
     if (x<7) await moveToNextPlot(page);
   }
   for (const morning of [2,3,4]) {
-    await loadCheckpoint(page,{location:'home',player:{x:9,y:8,dir:'up'}});
+    await loadLegacyCheckpoint(page,{location:'home',player:{x:9,y:8,dir:'up'}});
     await go(page,'e');
     await page.getByRole('button',{name:'Tidur sampai pagi',exact:true}).click();
     await page.waitForFunction(day=>JSON.parse(localStorage.getItem('yz-test-save')).data.day===day,morning);
   }
-  await loadCheckpoint(page,farm);
+  await loadLegacyCheckpoint(page,farm);
   for(let x=4; x<=7; x++) {
     await go(page,'e');
     await page.waitForFunction(total=>JSON.parse(localStorage.getItem('yz-test-save')).data.harvested===total,x-3);
     if(x<7)await moveToNextPlot(page);
   }
-  await loadCheckpoint(page,{location:'field',minutes:13*60,player:{x:19,y:6,dir:'up'}});
+  await loadLegacyCheckpoint(page,{location:'field',minutes:13*60,player:{x:19,y:6,dir:'up'}});
   await go(page,'e');
   await page.getByRole('dialog', { name: /Empat Timun untuk Satu Meja/ }).waitFor();
   await advanceDialogue(page); await page.getByRole("button",{name:"Akhiri percakapan"}).click();
@@ -152,6 +227,8 @@ try {
   await mobile.evaluate(row => { row.data.story.photoChoice = null; row.data.story.completedDay = null; localStorage.setItem('yz-test-save', JSON.stringify(row)); }, save);
   await mobile.reload(); await mobile.getByRole('button', { name: 'Mengerti' }).click();
   await mobile.waitForFunction(() => document.querySelector('.yzg-headsup').textContent.includes('Siap') || document.querySelector('.yzg-headsup').textContent.includes('Tersimpan'));
+  const mobileClassic = mobile.getByRole('button', { name:'Peta Klasik', exact:true });
+  if (await mobileClassic.count()) await mobileClassic.click();
   await mobile.getByRole('button', { name: 'Aksi' }).click();
   await advanceDialogue(mobile);
   await mobile.getByRole('button', { name: /Percayakan foto asli kepada Nani/ }).waitFor();
@@ -164,6 +241,7 @@ try {
   // focus must stop movement even if the browser never sends a keyup.
   const walk = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
   await start(walk);
+  await walk.getByRole('button', { name:'Peta Klasik', exact:true }).click();
   await walk.keyboard.down('ArrowLeft');
   await walk.waitForTimeout(510);
   await walk.evaluate(() => window.dispatchEvent(new Event('blur')));
@@ -215,6 +293,10 @@ try {
   await walk.getByRole('button',{name:'Lari',exact:true}).click();
   const steering=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
   await start(steering);
+  await steering.getByRole('button', { name:'Peta Klasik', exact:true }).click();
+  await steering.locator('canvas').waitFor({state:'visible'});
+  await steering.locator('.yzg-dpad').scrollIntoViewIfNeeded();
+  await steering.waitForTimeout(350);
   await steering.evaluate(()=>{
     window.__turns=[];
     const original=CanvasRenderingContext2D.prototype.drawImage;
@@ -228,10 +310,10 @@ try {
     return [b.x+b.width/2,b.y+b.height/2];
   };
   await steering.mouse.move(...await center('Kiri'));await steering.mouse.down();
-  await steering.waitForTimeout(240);
-  await steering.mouse.move(...await center('Atas'));await steering.waitForTimeout(240);
-  await steering.mouse.move(...await center('Bawah'));await steering.waitForTimeout(320);
-  await steering.mouse.up();await steering.waitForTimeout(250);
+  await steering.waitForTimeout(420);
+  await steering.mouse.move(...await center('Atas'));await steering.waitForTimeout(420);
+  await steering.mouse.move(...await center('Bawah'));await steering.waitForTimeout(520);
+  await steering.mouse.up();await steering.waitForTimeout(350);
   const turns=await steering.evaluate(()=>window.__turns);
   assert.ok(turns.some(([col])=>col===0),'initial push-off');
   assert.ok(turns.some(([col,row])=>col===1 && row%2===1),'diagonal pivot while dragging');
@@ -248,6 +330,7 @@ try {
     };
   });
   await start(field);
+  await field.getByRole('button', { name:'Peta Klasik', exact:true }).click();
   await go(field,'ArrowLeft'); // (11,10) faces the first plot.
   await field.waitForTimeout(300);
   await go(field,'e');
@@ -262,6 +345,7 @@ try {
   assert.equal(errors.length, 0, errors.join('\n'));
   console.log('Chapter 1 desktop/mobile story, reload, keyboard choice and save recovery: PASS');
   console.log('Screenshots:', output);
+  }
 } catch (error) {
   for (const [i, page] of browser.contexts().flatMap(c => c.pages()).entries()) {
     await page.screenshot({ path: path.join(output, `failure-${i}.png`) });

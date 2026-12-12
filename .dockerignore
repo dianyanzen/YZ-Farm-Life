@@ -1,5 +1,6 @@
 node_modules
 .next
+dist-psl02-tester/
 .git
 .env*
 .vscode
@@ -7,6 +8,7 @@ node_modules
 *.sqlite
 *.html
 !public/game/atlas/index.html
+!public/game/hd-psl02/index.html
 *.log
 deploy/private
 

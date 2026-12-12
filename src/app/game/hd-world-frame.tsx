@@ -1,0 +1,214 @@
+"use client";
+
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import type { GameState, HdPosition, Direction as HdDirection } from "@/lib/game/model";
+
+const CHANNEL = "yz-farm-life-hd-runtime";
+
+export type HdRuntimeSnapshot = { position: HdPosition };
+export type HdRuntimeAction =
+  | { action: "farm"; command: "hoe" | "plant" | "water" | "harvest"; tile: { x: number; y: number }; direction: HdDirection; position: HdPosition }
+  | { action: "irrigate"; position: HdPosition }
+  | { action: "enter-home"; position: HdPosition }
+  | { action: "enter-shed"; position: HdPosition };
+
+export type HdWorldHandle = {
+  move(direction: HdDirection, pressed: boolean): void;
+  step(direction: HdDirection): void;
+  action(): void;
+  setTool(tool: string | null): void;
+  setRun(enabled: boolean): void;
+};
+
+type Props = {
+  game: GameState;
+  paused: boolean;
+  selectedTool: string | null;
+  onReady(): void;
+  onSnapshot(snapshot: HdRuntimeSnapshot): void;
+  onAction(action: HdRuntimeAction): void;
+  onOpenPhone(): void;
+  onError(message: string): void;
+};
+
+type InboundMessage =
+  | { channel: string; type: "ready" }
+  | { channel: string; type: "snapshot"; snapshot?: unknown }
+  | { channel: string; type: "action"; payload?: unknown }
+  | { channel: string; type: "open-phone" }
+  | { channel: string; type: "blocked"; message?: unknown }
+  | { channel: string; type: "asset-request"; requestId?: unknown; group?: unknown; path?: unknown };
+
+const directionSet = new Set<HdDirection>(["up", "down", "left", "right"]);
+
+function validPosition(value: unknown): value is HdPosition {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const position = value as Partial<HdPosition>;
+  return typeof position.x === "number" && Number.isFinite(position.x) && position.x >= 0 && position.x < 48 &&
+    typeof position.y === "number" && Number.isFinite(position.y) && position.y >= 0 && position.y < 24 &&
+    directionSet.has(position.dir as HdDirection);
+}
+
+function toLabState(game: GameState) {
+  return {
+    position: game.hdPosition ?? { x: 9, y: 6, dir: "down" as const },
+    tool: game.equippedTool,
+    day: game.day,
+    seeds: game.seeds,
+    harvested: game.harvested,
+    irrigation: game.irrigationOpen === true,
+    canonicalPlots: game.plots.map(plot => ({
+      x: plot.x,
+      y: plot.y,
+      stage: plot.stage,
+      watered: plot.watered,
+      harvests: plot.harvests ?? 0,
+    })),
+  };
+}
+
+export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFrame(
+  { game, paused, selectedTool, onReady, onSnapshot, onAction, onOpenPhone, onError },
+  forwardedRef,
+) {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const readyRef = useRef(false);
+  const onReadyRef = useRef(onReady);
+  const onSnapshotRef = useRef(onSnapshot);
+  const onActionRef = useRef(onAction);
+  const onOpenPhoneRef = useRef(onOpenPhone);
+  const onErrorRef = useRef(onError);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => { onReadyRef.current = onReady; }, [onReady]);
+  useEffect(() => { onSnapshotRef.current = onSnapshot; }, [onSnapshot]);
+  useEffect(() => { onActionRef.current = onAction; }, [onAction]);
+  useEffect(() => { onOpenPhoneRef.current = onOpenPhone; }, [onOpenPhone]);
+  useEffect(() => { onErrorRef.current = onError; }, [onError]);
+
+  const post = useCallback((message: Record<string, unknown>) => {
+    const child = iframeRef.current?.contentWindow;
+    if (!child || typeof window === "undefined") return;
+    // The frame has an opaque origin (sandbox without allow-same-origin).
+    child.postMessage({ channel: CHANNEL, ...message }, "*");
+  }, []);
+
+  useImperativeHandle(forwardedRef, () => ({
+    move(direction, pressed) {
+      if (!directionSet.has(direction)) return;
+      post({ type: "input", phase: pressed ? "down" : "up", direction });
+    },
+    step(direction) {
+      if (!directionSet.has(direction)) return;
+      post({ type: "step", direction });
+    },
+    action() {
+      post({ type: "action" });
+    },
+    setTool(tool) {
+      post({ type: "tool", tool: tool === "water" ? "water" : tool === "hoe" ? "hoe" : "hand" });
+    },
+    setRun(enabled) {
+      post({ type: "run", enabled });
+    },
+  }), [post]);
+
+  useEffect(() => {
+    const receive = async (event: MessageEvent<InboundMessage>) => {
+      if (event.origin !== "null" || event.source !== iframeRef.current?.contentWindow) return;
+      const message = event.data;
+      if (!message || message.channel !== CHANNEL || typeof message.type !== "string") return;
+      if (message.type === "asset-request") {
+        const source = event.source as WindowProxy | null;
+        const requestId = message.requestId;
+        const group = message.group;
+        const path = message.path;
+        if (!source || typeof requestId !== "string" || !/^\d{1,12}$/.test(requestId) ||
+            typeof group !== "string" || !["codex", "environment", "frames", "irrigation", "procedural"].includes(group) ||
+            typeof path !== "string" || path.length > 180 || !/^[A-Za-z0-9_.\/-]+$/.test(path) ||
+            path.split("/").some(part => !part || part === "." || part === "..")) return;
+        try {
+          const response = await fetch(`/game/hd-psl02/assets/${group}/${path}`, {
+            cache: "force-cache", credentials: "omit", redirect: "error",
+          });
+          if (!response.ok) throw new Error("asset response failed");
+          const declaredLength = Number(response.headers.get("content-length") ?? 0);
+          if (declaredLength > 4 * 1024 * 1024) throw new Error("asset exceeds transfer limit");
+          const bytes = await response.arrayBuffer();
+          if (!bytes.byteLength || bytes.byteLength > 4 * 1024 * 1024) throw new Error("asset exceeds transfer limit");
+          source.postMessage({ channel: CHANNEL, type: "asset-response", requestId, bytes }, "*", [bytes]);
+        } catch {
+          source.postMessage({ channel: CHANNEL, type: "asset-response", requestId, error: "Aset HD tidak dapat dimuat." }, "*");
+        }
+        return;
+      }
+      if (message.type === "ready") {
+        readyRef.current = true;
+        setReady(true);
+        onReadyRef.current();
+        return;
+      }
+      if (message.type === "blocked") {
+        onErrorRef.current(typeof message.message === "string" ? message.message : "Aset HD belum berhasil dimuat.");
+        return;
+      }
+      if (!readyRef.current) return;
+      if (message.type === "snapshot") {
+        const snapshot = message.snapshot as { position?: unknown } | null;
+        if (snapshot && validPosition(snapshot.position)) onSnapshotRef.current({ position: snapshot.position });
+      } else if (message.type === "action") {
+        const payload = message.payload as HdRuntimeAction | null;
+        if (payload && typeof payload === "object" && "position" in payload && validPosition(payload.position) &&
+            ((payload.action === "farm" && ["hoe", "plant", "water", "harvest"].includes(payload.command) &&
+              Number.isInteger(payload.tile?.x) && Number.isInteger(payload.tile?.y) && directionSet.has(payload.direction)) ||
+             payload.action === "irrigate" || payload.action === "enter-home" || payload.action === "enter-shed")) {
+          onActionRef.current(payload);
+        }
+      } else if (message.type === "open-phone") {
+        onOpenPhoneRef.current();
+      }
+    };
+    window.addEventListener("message", receive);
+    return () => window.removeEventListener("message", receive);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    post({ type: "sync", state: toLabState(game) });
+  }, [ready, game, post]);
+
+  useEffect(() => {
+    if (!ready) return;
+    post({ type: "tool", tool: selectedTool === "water" ? "water" : selectedTool === "hoe" ? "hoe" : "hand" });
+  }, [ready, selectedTool, post]);
+
+  useEffect(() => {
+    if (!ready) return;
+    post({ type: "pause", paused });
+  }, [ready, paused, post]);
+
+  const style: CSSProperties = { border: 0, display: "block", width: "100%", height: "100%", background: "transparent" };
+  return (
+    <iframe
+      ref={iframeRef}
+      className="yzg-hd-world-frame"
+      src="/game/hd-psl02/index.html?embedded=1"
+      title="Kebun Yanzen HD"
+      aria-label="Peta HD Kebun Yanzen"
+      data-runtime-ready={ready ? "true" : "false"}
+      allow="fullscreen"
+      referrerPolicy="same-origin"
+      sandbox="allow-scripts"
+      style={style}
+      onError={() => onErrorRef.current("Peta HD tidak dapat dibuka.")}
+    />
+  );
+});

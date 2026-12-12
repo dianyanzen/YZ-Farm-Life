@@ -1,0 +1,165 @@
+// Build an authenticated-game runtime copy from the optimized, anonymous PSL-02 lab package.
+// The source Tester lab stays untouched; frame assets are fetched through a narrow parent proxy.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve, sep } from "node:path";
+
+const optimizedRoot = resolve(process.env.YZ_PSL02_GAME_RUNTIME_INPUT || "dist-psl02-tester/lab/psl02");
+const runtimeRoot = resolve("public/game/hd-psl02");
+const assetSource = join(optimizedRoot, "assets");
+const assetTarget = join(runtimeRoot, "assets");
+const htmlPath = join(optimizedRoot, "index.html");
+const evidencePath = join(optimizedRoot, "build-evidence.json");
+const bridgePath = resolve("scripts/deploy/psl02-game-runtime-bridge.js");
+const hash = bytes => createHash("sha256").update(bytes).digest("hex");
+const groups = new Set(["codex", "environment", "frames", "irrigation", "procedural"]);
+
+assert.ok(existsSync(htmlPath) && existsSync(assetSource), "Run the optimized PSL-02 package build first.");
+const evidence = JSON.parse(readFileSync(evidencePath, "utf8"));
+assert.equal(evidence.status, "PASS", "Optimized source package must pass its anonymous smoke checks.");
+assert.match(evidence.sourceSha, /^[0-9a-f]{40}$/);
+function replaceOnce(text, needle, replacement, label) {
+  const first = text.indexOf(needle);
+  assert.notEqual(first, -1, "Runtime integration anchor missing: " + label);
+  assert.equal(text.indexOf(needle, first + needle.length), -1, "Runtime integration anchor is ambiguous: " + label);
+  return text.slice(0, first) + replacement + text.slice(first + needle.length);
+}
+function replaceRepeated(text, needle, replacement, expectedCount, label) {
+  const count = text.split(needle).length - 1;
+  assert.equal(count, expectedCount, "Runtime integration anchors changed: " + label);
+  return text.split(needle).join(replacement);
+}
+
+let html = readFileSync(htmlPath, "utf8").replace(/\r\n/g, "\n");
+const originalFetch = 'const response=await fetch("/lab/psl02/assets/"+group+"/"+path,{credentials:"omit",redirect:"error"});';
+html = replaceOnce(html, originalFetch, 'const response=await requestParentAsset(group,path);', "asset proxy");
+html = replaceOnce(
+  html,
+  'const res=await fetch("/lab/psl02/assets/irrigation/"+row.file,{credentials:"omit",redirect:"error"});',
+  'const res=await requestParentAsset("irrigation",row.file);',
+  "irrigation asset proxy"
+);
+html = replaceRepeated(
+  html,
+  'const response=await fetch("/lab/psl02/assets/codex/"+row.file,{credentials:"omit",redirect:"error"});',
+  'const response=await requestParentAsset("codex",row.file);',
+  2,
+  "Codex asset proxy"
+);
+html = replaceOnce(
+  html,
+  'function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}',
+  'function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":x===11&&y===4?"shed":core.farm(x,y)?"farm":null}',
+  "shed interaction context"
+);
+const actAnchor = 'function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};';
+const actBridge = [
+  'function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};',
+  '  if(EMBEDDED){',
+  '   const position=bridgePosition(),home=core.D.targets.home,shed=core.D.targets.shed,faucet=core.D.objects.find(o=>o[0]==="faucet");',
+  '   if(x===home[0]&&y===home[1])postToParent("action",{payload:{action:"enter-home",position}});',
+  '   else if(x===shed[0]&&y===shed[1])postToParent("action",{payload:{action:"enter-shed",position}});',
+  '   else if(faucet&&x===faucet[2]&&y===faucet[3])postToParent("action",{payload:{action:"irrigate",position}});',
+  '   else if(core.farm(x,y)){',
+  '    const p=s.plots[x+","+y],tool=$("tool").value,command=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;',
+  '    if(command)postToParent("action",{payload:{action:"farm",command,tile:{x,y},direction:directionFromCore(d),position}});',
+  '   }',
+  '   return;',
+  '  }'
+].join("\n");
+html = replaceOnce(html, actAnchor, actBridge, "authenticated action forwarding");
+const facingActionAnchor = 'function facingAction(){if(world.hidden||gameMenu.open)return;cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);else status("Hadapkan Yanzen ke objek atau petak.")}';
+const facingActionBridge = [
+  'function facingAction(){if(world.hidden||gameMenu.open)return;cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);',
+  ' if(EMBEDDED&&kind==="farm"){',
+  '  const p=s.plots[x+","+y],tool=$("tool").value,command=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;',
+  '  if(command)postToParent("action",{payload:{action:"farm",command,tile:{x,y},direction:directionFromCore(s.dir),position:bridgePosition()}});',
+  '  else status("Pilih alat sesuai kondisi petak.");',
+  '  return;',
+  ' }',
+  ' if(kind)act(x,y,kind);else status("Hadapkan Yanzen ke objek atau petak.")',
+  '}'
+].join("\n");
+html = replaceOnce(html, facingActionAnchor, facingActionBridge, "direct farm action bridge");
+html = replaceOnce(
+  html,
+  'if(k==="Escape"){e.preventDefault();openGameMenu();return}',
+  'if(k==="Escape"){e.preventDefault();if(EMBEDDED)postToParent("open-phone");else openGameMenu();return}',
+  "escape key routing"
+);
+html = replaceOnce(
+  html,
+  'const manual=gameMenu.open?null:(held||padDir),run=shift||autoRun||(!held&&padDir&&touchRun);',
+  'const manual=(gameMenu.open||runtimePaused)?null:(held||padDir),run=!runtimePaused&&(shift||autoRun||(!held&&padDir&&touchRun));',
+  "paused movement"
+);
+html = replaceOnce(
+  html,
+  'if(now-lastReport>250){lastReport=now;loadVisibleCodexCandidates();',
+  'if(now-lastReport>250){lastReport=now;loadVisibleCodexCandidates();if(EMBEDDED)reportBridgePosition();',
+  "HD position snapshots"
+);
+const bridge = readFileSync(bridgePath, "utf8").trim();
+html = replaceOnce(html, " async function v3Fetch(group,paths){", bridge + "\n async function v3Fetch(group,paths){", "message bridge");
+html = replaceOnce(
+  html,
+  ' // Keep the opaque splash over the canvas until the first complete frame has been composed.\n $("world").hidden=false;',
+  ' if(EMBEDDED){postToParent("ready");await waitForInitialBridgeSync();}\n // Keep the opaque splash over the canvas until the first complete frame has been composed.\n $("world").hidden=false;',
+  "parent sync before first frame"
+);
+html = replaceOnce(
+  html,
+  '}catch(error){\n $("world").hidden=true;',
+  '}catch(error){\n if(EMBEDDED)postToParent("blocked",{message:"Peta HD belum berhasil dimuat."});\n $("world").hidden=true;',
+  "runtime failure reporting"
+);
+const embeddedCss = [
+  'html,html body{width:100%!important;height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;overscroll-behavior:none!important;background:transparent!important}',
+  'main{position:fixed!important;inset:0!important;box-sizing:border-box!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;display:block!important;background:transparent!important}',
+  'main>h1,main>.psl-note,main>#tester-ready,#psl-hud,#mobile-controls,#psl-controls,#game-menu,main>details{display:none!important}',
+  '#psl-view{position:fixed!important;inset:0!important;box-sizing:border-box!important;width:100vw!important;height:100vh!important;height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;display:block!important;background:transparent!important}',
+  '#world{position:absolute!important;inset:0!important;box-sizing:border-box!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;aspect-ratio:auto!important;object-fit:contain!important;touch-action:none!important}',
+  '#world[hidden]{display:none!important}#world:not([hidden]){display:block!important}',
+  '#boot-splash{position:fixed!important;inset:0!important;z-index:999!important;display:grid!important;place-content:center!important;gap:10px!important;margin:0!important;padding:24px!important;background:#829b62!important;color:#203829!important;text-align:center!important}',
+  '#boot-splash[hidden]{display:none!important}#boot-splash p{margin:0}'
+].join("\n");
+html = replaceOnce(html, "</style>", embeddedCss + "</style>", "embedded presentation");
+const scriptTags = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
+assert.equal(scriptTags.length, 1, "Runtime copy must keep a single inline game script.");
+new Function(scriptTags[0][1]);
+mkdirSync(assetTarget, { recursive: true });
+const files = [];
+function copyTree(source, target) {
+  for (const entry of readdirSync(source, { withFileTypes: true })) {
+    assert.ok(!entry.isSymbolicLink(), "Runtime assets cannot use symlinks.");
+    const from = join(source, entry.name);
+    const to = join(target, entry.name);
+    if (entry.isDirectory()) {
+      mkdirSync(to, { recursive: true });
+      copyTree(from, to);
+      continue;
+    }
+    assert.ok(entry.isFile(), "Runtime package contains a non-file entry.");
+    const relativePath = relative(assetSource, from).split(sep).join("/");
+    const group = relativePath.split("/")[0];
+    assert.ok(groups.has(group), "Unexpected runtime asset group: " + group);
+    assert.ok(!relativePath.split("/").some(part => part === "." || part === ".."));
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(from, to);
+    const bytes = readFileSync(to);
+    files.push({ path: relativePath, sha256: hash(bytes), bytes: bytes.length });
+  }
+}
+copyTree(assetSource, assetTarget);
+assert.ok(files.length >= 100, "Optimized HD runtime package is incomplete.");
+const runtimeManifest = {
+  schemaVersion: 1,
+  sourceSha: evidence.sourceSha,
+  status: "QA_CANDIDATE",
+  scope: "authenticated local game, PSL-02 HD field; Legacy scenes remain available",
+  files: files.sort((a, b) => a.path.localeCompare(b.path)),
+};
+writeFileSync(join(runtimeRoot, "index.html"), html);
+writeFileSync(join(runtimeRoot, "runtime-source-manifest.json"), JSON.stringify(runtimeManifest, null, 2) + "\n");
+console.log("PSL02_GAME_RUNTIME=BUILT " + JSON.stringify({ sourceSha: evidence.sourceSha, files: files.length, bytes: files.reduce((n, file) => n + file.bytes, 0) }));
