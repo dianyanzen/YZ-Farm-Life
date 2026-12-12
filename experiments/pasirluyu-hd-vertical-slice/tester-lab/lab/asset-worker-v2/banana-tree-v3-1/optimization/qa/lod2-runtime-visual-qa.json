@@ -1,0 +1,96 @@
+{
+  "method": "measured pixel comparison; not an artistic approval score",
+  "referenceDir": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\runtime-hd-final",
+  "candidateDir": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\renders\\runtime-lod2",
+  "angles": [
+    {
+      "angleDeg": 0,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.93222,
+      "alphaCoverageReferencePercent": 23.399448,
+      "alphaCoverageCandidatePercent": 22.801495,
+      "commonOpaqueRgbMaeByte": 15.5003,
+      "compositeRgbSsim": 0.870839,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\runtime-hd-final\\banana-tree-v3-1-final-angle-000.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\renders\\runtime-lod2\\lod2-angle-000.png"
+    },
+    {
+      "angleDeg": 45,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.92449,
+      "alphaCoverageReferencePercent": 18.92662,
+      "alphaCoverageCandidatePercent": 18.351269,
+      "commonOpaqueRgbMaeByte": 20.4269,
+      "compositeRgbSsim": 0.878213,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\runtime-hd-final\\banana-tree-v3-1-final-angle-045.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\renders\\runtime-lod2\\lod2-angle-045.png"
+    },
+    {
+      "angleDeg": 90,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.891774,
+      "alphaCoverageReferencePercent": 12.642956,
+      "alphaCoverageCandidatePercent": 12.435627,
+      "commonOpaqueRgbMaeByte": 22.4572,
+      "compositeRgbSsim": 0.910531,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\runtime-hd-final\\banana-tree-v3-1-final-angle-090.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\renders\\runtime-lod2\\lod2-angle-090.png"
+    },
+    {
+      "angleDeg": 135,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.919696,
+      "alphaCoverageReferencePercent": 19.019222,
+      "alphaCoverageCandidatePercent": 18.467331,
+      "commonOpaqueRgbMaeByte": 20.3649,
+      "compositeRgbSsim": 0.879895,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\runtime-hd-final\\banana-tree-v3-1-final-angle-135.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\renders\\runtime-lod2\\lod2-angle-135.png"
+    },
+    {
+      "angleDeg": 180,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.915072,
+      "alphaCoverageReferencePercent": 24.470234,
+      "alphaCoverageCandidatePercent": 23.665714,
+      "commonOpaqueRgbMaeByte": 20.0565,
+      "compositeRgbSsim": 0.848682,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\runtime-hd-final\\banana-tree-v3-1-final-angle-180.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\renders\\runtime-lod2\\lod2-angle-180.png"
+    },
+    {
+      "angleDeg": 225,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.940767,
+      "alphaCoverageReferencePercent": 21.737385,
+      "alphaCoverageCandidatePercent": 21.565151,
+      "commonOpaqueRgbMaeByte": 20.3934,
+      "compositeRgbSsim": 0.862591,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\runtime-hd-final\\banana-tree-v3-1-final-angle-225.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\renders\\runtime-lod2\\lod2-angle-225.png"
+    },
+    {
+      "angleDeg": 270,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.92506,
+      "alphaCoverageReferencePercent": 15.380383,
+      "alphaCoverageCandidatePercent": 15.205574,
+      "commonOpaqueRgbMaeByte": 17.2881,
+      "compositeRgbSsim": 0.903333,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\runtime-hd-final\\banana-tree-v3-1-final-angle-270.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\renders\\runtime-lod2\\lod2-angle-270.png"
+    },
+    {
+      "angleDeg": 315,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.921083,
+      "alphaCoverageReferencePercent": 17.856503,
+      "alphaCoverageCandidatePercent": 17.421627,
+      "commonOpaqueRgbMaeByte": 19.6952,
+      "compositeRgbSsim": 0.887604,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\runtime-hd-final\\banana-tree-v3-1-final-angle-315.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\renders\\runtime-lod2\\lod2-angle-315.png"
+    }
+  ],
+  "interpretation": "Silhouette IoU, alpha coverage, opaque-region RGB MAE and composite SSIM quantify image differences only; they do not certify naturalness or identity fidelity."
+}

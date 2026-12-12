@@ -1,0 +1,56 @@
+﻿{
+    "topology":  {
+                     "numaNodes":  [
+                                       {
+                                           "maskHex":  "FFFFFFFFFFFFFF",
+                                           "node":  0,
+                                           "processorGroup":  0,
+                                           "available":  true
+                                       },
+                                       {
+                                           "maskHex":  "FFFFFFFFFFFFFF",
+                                           "node":  1,
+                                           "processorGroup":  1,
+                                           "available":  true
+                                       }
+                                   ],
+                     "environmentProcessorCount":  56,
+                     "processorGroups":  2,
+                     "logicalProcessorsTotal":  112,
+                     "numaHighestNode":  1,
+                     "logicalProcessorsByGroup":  [
+                                                      56,
+                                                      56
+                                                  ]
+                 },
+    "blend":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\banana-tree-v3-master.blend",
+    "batch":  {
+                  "workers":  [
+                                  {
+                                      "exitCode":  null,
+                                      "peakRSSMB":  5516.94,
+                                      "stderrLog":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\benchmarks4\\master-4k\\logs\\stderr.log",
+                                      "threads":  16,
+                                      "blenderPeakMB":  1633.02,
+                                      "renderSeconds":  624.6832,
+                                      "cyclesInternalPeakMB":  1216.01,
+                                      "angles":  "0,90,180,270",
+                                      "label":  "master-4k-single-16-thread",
+                                      "processCpuSeconds":  9734.875,
+                                      "status":  "PASS",
+                                      "resultFile":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\benchmarks4\\master-4k\\result.json",
+                                      "stdoutLog":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\benchmarks4\\master-4k\\logs\\stdout.log"
+                                  }
+                              ],
+                  "sampledCombinedPeakRSSMB":  5516.94,
+                  "cpuEquivalentCores":  15.56,
+                  "minimumFreeRAMMB":  5342.6,
+                  "wallSeconds":  625.6,
+                  "hostLogicalUtilizationPercent":  13.89,
+                  "processCpuSeconds":  9734.875
+              },
+    "profile":  "master-4k",
+    "representativeAsset":  "YZ banana tree V3 skilled",
+    "blender":  "C:\\app\\Tools\\Blender\\blender-4.5.17-windows-x64\\blender.exe",
+    "mode":  "master"
+}

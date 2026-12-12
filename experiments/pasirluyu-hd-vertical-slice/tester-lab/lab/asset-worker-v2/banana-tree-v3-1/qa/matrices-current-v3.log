@@ -1,0 +1,340 @@
+{
+  "blend": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\master\\banana-tree-v3-1-master.blend",
+  "count": 24,
+  "items": [
+    {
+      "name": "V31_WindRoot_leaf_left_upper",
+      "type": "EMPTY",
+      "parent": null,
+      "location": [
+        -0.005212326068431139,
+        -0.0006110654794611037,
+        2.3248443603515625
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V31_WindRoot_leaf_low_left",
+      "type": "EMPTY",
+      "parent": null,
+      "location": [
+        -0.10756820440292358,
+        0.12124772369861603,
+        1.8222957849502563
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V31_WindRoot_leaf_right_middle",
+      "type": "EMPTY",
+      "parent": null,
+      "location": [
+        0.004831477999687195,
+        -0.005028965417295694,
+        1.4471622705459595
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V31_WindRoot_leaf_small_low_left",
+      "type": "EMPTY",
+      "parent": null,
+      "location": [
+        -0.014348230324685574,
+        -0.0810924768447876,
+        1.3218843936920166
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V31_WindRoot_leaf_upper_center",
+      "type": "EMPTY",
+      "parent": null,
+      "location": [
+        0.0018128962256014347,
+        0.0006394692463800311,
+        2.1149227619171143
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V31_WindRoot_leaf_upper_right",
+      "type": "EMPTY",
+      "parent": null,
+      "location": [
+        0.12007567286491394,
+        0.1747763752937317,
+        1.6826814413070679
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_left_upper",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_left_upper",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_low_left",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_low_left",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_right_middle",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_right_middle",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_small_low_left",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_small_low_left",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_upper_center",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_upper_center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_upper_right",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_upper_right",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_Petiole_LowLeft",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_low_left",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_Petiole_RightMiddle",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_right_middle",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_Petiole_SmallLowLeft",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_small_low_left",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_Petiole_UpperLeft",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_left_upper",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_Petiole_UpperRight",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_upper_right",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_Petiole_Upright",
+      "type": "CURVE",
+      "parent": "V31_WindRoot_leaf_upper_center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": null
+    },
+    {
+      "name": "V3_Textured_leaf_left_upper",
+      "type": "MESH",
+      "parent": "V31_WindRoot_leaf_left_upper",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": [
+        [
+          -1.4021855592727661,
+          -0.5623115301132202,
+          1.744731068611145
+        ],
+        [
+          0.04389575868844986,
+          0.39745622873306274,
+          2.2721385955810547
+        ]
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_low_left",
+      "type": "MESH",
+      "parent": "V31_WindRoot_leaf_low_left",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": [
+        [
+          -1.2540022134780884,
+          -0.5901846885681152,
+          0.4274790585041046
+        ],
+        [
+          0.0149938790127635,
+          0.7910613417625427,
+          2.030093193054199
+        ]
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_right_middle",
+      "type": "MESH",
+      "parent": "V31_WindRoot_leaf_right_middle",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": [
+        [
+          -0.07891172915697098,
+          -0.894683837890625,
+          0.9536067843437195
+        ],
+        [
+          1.4755345582962036,
+          0.5532750487327576,
+          2.500220775604248
+        ]
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_small_low_left",
+      "type": "MESH",
+      "parent": "V31_WindRoot_leaf_small_low_left",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": [
+        [
+          -0.6415305137634277,
+          -0.7824491262435913,
+          0.7137799859046936
+        ],
+        [
+          0.024565763771533966,
+          0.5076788663864136,
+          1.2516615390777588
+        ]
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_upper_center",
+      "type": "MESH",
+      "parent": "V31_WindRoot_leaf_upper_center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": [
+        [
+          -0.65113765001297,
+          -0.5870903730392456,
+          1.8244882822036743
+        ],
+        [
+          0.07954110950231552,
+          0.5603684782981873,
+          2.8259191513061523
+        ]
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_upper_right",
+      "type": "MESH",
+      "parent": "V31_WindRoot_leaf_upper_right",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsWorld": [
+        [
+          -0.10488585382699966,
+          -0.7030730247497559,
+          1.4920551776885986
+        ],
+        [
+          1.3253685235977173,
+          0.8287388682365417,
+          2.728022575378418
+        ]
+      ]
+    }
+  ]
+}
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:33:45)
+Read blend: "C:\Data - Dian Septian\App\YZ-Farm-Life\YZ-Asset-Worker-V2-CPU-Main-20261211\experiments\pasirluyu-hd-vertical-slice\tester-lab\lab\asset-worker-v2\banana-tree-v3-1\master\banana-tree-v3-1-master.blend"
+
+Blender quit

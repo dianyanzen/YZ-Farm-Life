@@ -1,0 +1,2828 @@
+{
+  "blenderVersion": "4.5.17 LTS",
+  "engine": "CYCLES",
+  "cyclesDevice": "CPU",
+  "meshObjects": 73,
+  "curveObjects": 0,
+  "objects": [
+    {
+      "name": "BANANA_TREE_V2_Blossom_Bract_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.3,
+        -0.035,
+        1.08
+      ],
+      "dimensions": [
+        0.152169,
+        0.11,
+        0.24
+      ],
+      "materials": [
+        "Banana_Blossom_Bract"
+      ],
+      "vertices": 52,
+      "edges": 110,
+      "faces": 60,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 60
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Blossom_Bract",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Blossom_Bract_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.39,
+        -0.035,
+        1.02
+      ],
+      "dimensions": [
+        0.152169,
+        0.11,
+        0.24
+      ],
+      "materials": [
+        "Banana_Blossom_Bract"
+      ],
+      "vertices": 52,
+      "edges": 110,
+      "faces": 60,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 60
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Blossom_Bract",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Blossom_Bract_3",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.48,
+        -0.035,
+        0.96
+      ],
+      "dimensions": [
+        0.152169,
+        0.11,
+        0.24
+      ],
+      "materials": [
+        "Banana_Blossom_Bract"
+      ],
+      "vertices": 52,
+      "edges": 110,
+      "faces": 60,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 60
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Blossom_Bract",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Blossom_Heart",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.39,
+        0.005,
+        0.94
+      ],
+      "dimensions": [
+        0.315138,
+        0.28,
+        0.5
+      ],
+      "materials": [
+        "Banana_Blossom_Red_Purple"
+      ],
+      "vertices": 200,
+      "edges": 414,
+      "faces": 216,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 216
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Blossom_Red_Purple",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Dried_Sheath_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.427818,
+        0.195291,
+        0.478573
+      ],
+      "materials": [
+        "Pseudostem_Dried_Sheath"
+      ],
+      "vertices": 27,
+      "edges": 45,
+      "faces": 20,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 20
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Dried_Sheath",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Dried_Sheath_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.44597,
+        0.201712,
+        0.432018
+      ],
+      "materials": [
+        "Pseudostem_Dried_Sheath"
+      ],
+      "vertices": 27,
+      "edges": 45,
+      "faces": 20,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 20
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Dried_Sheath",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Dried_Sheath_3",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.478358,
+        0.197449,
+        0.372411
+      ],
+      "materials": [
+        "Pseudostem_Dried_Sheath"
+      ],
+      "vertices": 27,
+      "edges": 45,
+      "faces": 20,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 20
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Dried_Sheath",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Dried_Sheath_4",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.49895,
+        0.2002,
+        0.327411
+      ],
+      "materials": [
+        "Pseudostem_Dried_Sheath"
+      ],
+      "vertices": 27,
+      "edges": 45,
+      "faces": 20,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 20
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Dried_Sheath",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_01",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.238912,
+        0.145531,
+        0.414688
+      ],
+      "materials": [
+        "Banana_Fruit_Shadow"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Shadow",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_01_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.019542,
+        -0.015,
+        1.739268
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_01_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.150458,
+        -0.015,
+        1.350732
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_02",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.201863,
+        0.139444,
+        0.431673
+      ],
+      "materials": [
+        "Banana_Fruit_Unripe"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Unripe",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_02_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.14188,
+        -0.048333,
+        1.753462
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_02_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.231453,
+        -0.048333,
+        1.346538
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_03",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.183874,
+        0.138513,
+        0.44395
+      ],
+      "materials": [
+        "Banana_Fruit_Unripe"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Unripe",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_03_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.265448,
+        -0.081667,
+        1.765426
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_03_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.311219,
+        -0.081667,
+        1.344574
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_04",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.159938,
+        0.138514,
+        0.452047
+      ],
+      "materials": [
+        "Banana_Fruit_Shadow"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Shadow",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_04_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.39,
+        -0.115,
+        1.775
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_04_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.39,
+        -0.115,
+        1.345
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_05",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.177999,
+        0.138513,
+        0.444396
+      ],
+      "materials": [
+        "Banana_Fruit_Unripe"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Unripe",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_05_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.514552,
+        -0.081667,
+        1.765426
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_05_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.468781,
+        -0.081667,
+        1.344574
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_06",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.211691,
+        0.141729,
+        0.431767
+      ],
+      "materials": [
+        "Banana_Fruit_Unripe"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Unripe",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_06_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.63812,
+        -0.048333,
+        1.753462
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_06_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.548547,
+        -0.048333,
+        1.346538
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_07",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.225585,
+        0.141445,
+        0.415244
+      ],
+      "materials": [
+        "Banana_Fruit_Shadow"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Shadow",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_07_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.760458,
+        -0.015,
+        1.739268
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_1_07_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.629542,
+        -0.015,
+        1.350732
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_01",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.238912,
+        0.145531,
+        0.414688
+      ],
+      "materials": [
+        "Banana_Fruit_Unripe"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Unripe",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_01_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.054542,
+        0.025,
+        1.489268
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_01_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.185458,
+        0.025,
+        1.100732
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_02",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.197346,
+        0.138513,
+        0.434598
+      ],
+      "materials": [
+        "Banana_Fruit_Unripe"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Unripe",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_02_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.187503,
+        -0.015,
+        1.506039
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_02_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.268497,
+        -0.015,
+        1.095961
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_03",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.173592,
+        0.138514,
+        0.447609
+      ],
+      "materials": [
+        "Banana_Fruit_Shadow"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Shadow",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_03_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.322165,
+        -0.055,
+        1.51955
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_03_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.349835,
+        -0.055,
+        1.09445
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_04",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.173592,
+        0.138514,
+        0.447609
+      ],
+      "materials": [
+        "Banana_Fruit_Unripe"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Unripe",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_04_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.457835,
+        -0.055,
+        1.51955
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_04_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.430165,
+        -0.055,
+        1.09445
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_05",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.197346,
+        0.138513,
+        0.434598
+      ],
+      "materials": [
+        "Banana_Fruit_Unripe"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Unripe",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_05_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.592497,
+        -0.015,
+        1.506039
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_05_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.511503,
+        -0.015,
+        1.095961
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_06",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.238912,
+        0.145531,
+        0.414688
+      ],
+      "materials": [
+        "Banana_Fruit_Shadow"
+      ],
+      "vertices": 160,
+      "edges": 310,
+      "faces": 152,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 152
+      },
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Shadow",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_06_Tip_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.725458,
+        0.025,
+        1.489268
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_2_06_Tip_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.594542,
+        0.025,
+        1.100732
+      ],
+      "dimensions": [
+        0.028,
+        0.028,
+        0.028
+      ],
+      "materials": [
+        "Banana_Fruit_Tip"
+      ],
+      "vertices": 42,
+      "edges": 88,
+      "faces": 48,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 48
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "Banana_Fruit_Tip",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Fruit_Peduncle",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.336264,
+        0.171108,
+        0.489365
+      ],
+      "materials": [
+        "Pseudostem_Green"
+      ],
+      "vertices": 40,
+      "edges": 70,
+      "faces": 32,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 32
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Petiole_01",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.127475,
+        0.187348,
+        0.167554
+      ],
+      "materials": [
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 24,
+      "edges": 40,
+      "faces": 18,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 18
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Petiole_02",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.137735,
+        0.195416,
+        0.129967
+      ],
+      "materials": [
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 24,
+      "edges": 40,
+      "faces": 18,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 18
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Petiole_03",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.122426,
+        0.147258,
+        0.136286
+      ],
+      "materials": [
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 24,
+      "edges": 40,
+      "faces": 18,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 18
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Petiole_04",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.133782,
+        0.367378,
+        0.182107
+      ],
+      "materials": [
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 24,
+      "edges": 40,
+      "faces": 18,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 18
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Petiole_05",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.129984,
+        0.378314,
+        0.130818
+      ],
+      "materials": [
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 24,
+      "edges": 40,
+      "faces": 18,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 18
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Petiole_06",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.134985,
+        0.13,
+        0.130394
+      ],
+      "materials": [
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 24,
+      "edges": 40,
+      "faces": 18,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 18
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Petiole_07",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.153454,
+        0.314408,
+        0.250547
+      ],
+      "materials": [
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 24,
+      "edges": 40,
+      "faces": 18,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 18
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Petiole_08",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.129917,
+        0.617232,
+        0.141872
+      ],
+      "materials": [
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 24,
+      "edges": 40,
+      "faces": 18,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 18
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Petiole_09",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.134261,
+        0.608725,
+        0.27444
+      ],
+      "materials": [
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 24,
+      "edges": 40,
+      "faces": 18,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 18
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Pseudostem",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.497568,
+        0.497593,
+        2.232207
+      ],
+      "materials": [
+        "Pseudostem_Green"
+      ],
+      "vertices": 180,
+      "edges": 340,
+      "faces": 162,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 162
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_ROOT",
+      "type": "EMPTY",
+      "parent": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "BANANA_TREE_V2_RootFlare_1",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.394113,
+        0.188304,
+        0.186876
+      ],
+      "materials": [
+        "Pseudostem_Dried_Sheath"
+      ],
+      "vertices": 27,
+      "edges": 45,
+      "faces": 20,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 20
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Dried_Sheath",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_RootFlare_2",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.221002,
+        0.155175,
+        0.171921
+      ],
+      "materials": [
+        "Pseudostem_Dried_Sheath"
+      ],
+      "vertices": 27,
+      "edges": 45,
+      "faces": 20,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 20
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Dried_Sheath",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_RootFlare_3",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.179868,
+        0.155175,
+        0.159574
+      ],
+      "materials": [
+        "Pseudostem_Dried_Sheath"
+      ],
+      "vertices": 27,
+      "edges": 45,
+      "faces": 20,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 20
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Dried_Sheath",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_RootFlare_4",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.323514,
+        0.206559,
+        0.183823
+      ],
+      "materials": [
+        "Pseudostem_Dried_Sheath"
+      ],
+      "vertices": 27,
+      "edges": 45,
+      "faces": 20,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 20
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Dried_Sheath",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_RootFlare_5",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.394566,
+        0.200394,
+        0.186886
+      ],
+      "materials": [
+        "Pseudostem_Dried_Sheath"
+      ],
+      "vertices": 27,
+      "edges": 45,
+      "faces": 20,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 20
+      },
+      "materialDetails": [
+        {
+          "name": "Pseudostem_Dried_Sheath",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "BANANA_TREE_V2_Source_Detail_Relief",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        3.282736,
+        0.221613,
+        3.0
+      ],
+      "materials": [
+        "BANANA_TREE_V2_Source_Texture_Unchanged"
+      ],
+      "vertices": 3835,
+      "edges": 7546,
+      "faces": 3712,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materialFaceCounts": {
+        "0": 3712
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "BANANA_TREE_V2_Source_Texture_Unchanged",
+          "backfaceCulling": true,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "banana-01.png",
+              "path": "//..\\..\\..\\..\\..\\..\\game-assets\\masters\\psl02\\candidates\\banana-01.png",
+              "size": [
+                1312,
+                1199
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BananaTree_Orthographic_25deg",
+      "type": "CAMERA",
+      "parent": null,
+      "location": [
+        0.0,
+        -9.0,
+        5.666769
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Leaf_01_Upper_Left",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.416461,
+        0.162911,
+        0.864313
+      ],
+      "materials": [
+        "Leaf_Light_Green",
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 651,
+      "edges": 1250,
+      "faces": 600,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 540,
+        "1": 60
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Light_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "Leaf_02_Left_Wide",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.499953,
+        0.162904,
+        0.683888
+      ],
+      "materials": [
+        "Leaf_Green",
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 651,
+      "edges": 1250,
+      "faces": 600,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 540,
+        "1": 60
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "Leaf_03_Left_Droop",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.217705,
+        0.162907,
+        0.732198
+      ],
+      "materials": [
+        "Leaf_Shadow_Green",
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 651,
+      "edges": 1250,
+      "faces": 600,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 540,
+        "1": 60
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Shadow_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "Leaf_04_Crown_Top",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.56482,
+        0.162922,
+        0.846111
+      ],
+      "materials": [
+        "Leaf_Light_Green",
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 651,
+      "edges": 1250,
+      "faces": 600,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 540,
+        "1": 60
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Light_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "Leaf_05_Upper_Right",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.412445,
+        0.162924,
+        0.78523
+      ],
+      "materials": [
+        "Leaf_Green",
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 651,
+      "edges": 1250,
+      "faces": 600,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 540,
+        "1": 60
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "Leaf_06_Right_Wide",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.50188,
+        0.162925,
+        0.685084
+      ],
+      "materials": [
+        "Leaf_Light_Green",
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 651,
+      "edges": 1250,
+      "faces": 600,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 540,
+        "1": 60
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Light_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "Leaf_07_Right_Droop",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.308054,
+        0.162926,
+        0.707827
+      ],
+      "materials": [
+        "Leaf_Shadow_Green",
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 651,
+      "edges": 1250,
+      "faces": 600,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 540,
+        "1": 60
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Shadow_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "Leaf_08_Rear_Crown",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.756063,
+        0.162927,
+        0.819081
+      ],
+      "materials": [
+        "Leaf_Shadow_Green",
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 651,
+      "edges": 1250,
+      "faces": 600,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 540,
+        "1": 60
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Shadow_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "Leaf_09_Rear_Left",
+      "type": "MESH",
+      "parent": "BANANA_TREE_V2_ROOT",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.069233,
+        0.162925,
+        0.650956
+      ],
+      "materials": [
+        "Leaf_Shadow_Green",
+        "Leaf_Midrib_Warm_Green"
+      ],
+      "vertices": 651,
+      "edges": 1250,
+      "faces": 600,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 540,
+        "1": 60
+      },
+      "materialDetails": [
+        {
+          "name": "Leaf_Shadow_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "Leaf_Midrib_Warm_Green",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "Rim_Back",
+      "type": "LIGHT",
+      "parent": null,
+      "location": [
+        0.5,
+        3.0,
+        5.5
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Soft_Fill_Right",
+      "type": "LIGHT",
+      "parent": null,
+      "location": [
+        4.0,
+        -3.0,
+        4.8
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Warm_Key_Upper_Left",
+      "type": "LIGHT",
+      "parent": null,
+      "location": [
+        -4.0,
+        -5.0,
+        7.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    }
+  ]
+}

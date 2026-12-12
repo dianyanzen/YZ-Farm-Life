@@ -1,0 +1,32 @@
+﻿{
+    "files":  [
+                  {
+                      "path":  "game-assets/masters/psl02/candidates/banana-01.png",
+                      "sha256":  "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+                      "bytes":  1251101,
+                      "role":  "source_master"
+                  },
+                  {
+                      "path":  "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree-v3/source/banana-01.png",
+                      "sha256":  "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+                      "bytes":  1251101,
+                      "role":  "tester_source_copy"
+                  },
+                  {
+                      "path":  ".../v3-skilled/banana-tree-v3-master.blend",
+                      "sha256":  "ea2fcb0898cc6ae117b1cd7c829070098c1237189a3b589dab22db21fb2b1ce7",
+                      "bytes":  11556094,
+                      "role":  "v3_master_blend"
+                  },
+                  {
+                      "path":  ".../v3-skilled/banana-tree-v3-master.glb",
+                      "sha256":  "396c9b80297678dfcd43a5c8e0b4b7d0a3cff8f7d2ec2d8d3a2207ef503c7722",
+                      "bytes":  7245480,
+                      "role":  "v3_master_glb"
+                  }
+              ],
+    "schemaVersion":  1,
+    "sourceMasterHash":  "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+    "generatedBy":  "PowerShell Get-FileHash SHA256",
+    "sourceMasterAndTesterCopyMatch":  true
+}

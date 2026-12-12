@@ -1,0 +1,52 @@
+{
+  "method": "measured pixel comparison; not an artistic approval score",
+  "referenceDir": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\preview-10deg-final",
+  "candidateDir": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\candidates\\lod0-10-20k\\renders\\cardinal-512",
+  "angles": [
+    {
+      "angleDeg": 0,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.986541,
+      "alphaCoverageReferencePercent": 23.865128,
+      "alphaCoverageCandidatePercent": 23.880386,
+      "commonOpaqueRgbMaeByte": 4.8832,
+      "compositeRgbSsim": 0.967392,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\preview-10deg-final\\banana-tree-v3-1-final-angle-000.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\candidates\\lod0-10-20k\\renders\\cardinal-512\\lod0-10-20k-angle-000.png"
+    },
+    {
+      "angleDeg": 90,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.984452,
+      "alphaCoverageReferencePercent": 12.956238,
+      "alphaCoverageCandidatePercent": 12.994003,
+      "commonOpaqueRgbMaeByte": 6.4706,
+      "compositeRgbSsim": 0.975749,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\preview-10deg-final\\banana-tree-v3-1-final-angle-090.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\candidates\\lod0-10-20k\\renders\\cardinal-512\\lod0-10-20k-angle-090.png"
+    },
+    {
+      "angleDeg": 180,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.983292,
+      "alphaCoverageReferencePercent": 24.967957,
+      "alphaCoverageCandidatePercent": 24.887466,
+      "commonOpaqueRgbMaeByte": 6.8335,
+      "compositeRgbSsim": 0.954502,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\preview-10deg-final\\banana-tree-v3-1-final-angle-180.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\candidates\\lod0-10-20k\\renders\\cardinal-512\\lod0-10-20k-angle-180.png"
+    },
+    {
+      "angleDeg": 270,
+      "status": "MEASURED",
+      "silhouetteIoU": 0.984792,
+      "alphaCoverageReferencePercent": 15.717316,
+      "alphaCoverageCandidatePercent": 15.746307,
+      "commonOpaqueRgbMaeByte": 5.5022,
+      "compositeRgbSsim": 0.973861,
+      "reference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\preview-10deg-final\\banana-tree-v3-1-final-angle-270.png",
+      "candidate": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\candidates\\lod0-10-20k\\renders\\cardinal-512\\lod0-10-20k-angle-270.png"
+    }
+  ],
+  "interpretation": "Silhouette IoU, alpha coverage, opaque-region RGB MAE and composite SSIM quantify image differences only; they do not certify naturalness or identity fidelity."
+}

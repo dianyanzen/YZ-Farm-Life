@@ -168,6 +168,130 @@
         "runtimeEvidence": "evidence/runtime/candidate-frm09-final-c6a6f81b/runtime-report.json",
         "visualApproval": "OWNER_APPROVAL_REQUIRED"
       }
+    },
+    {
+      "assetId": "WAT-14-CLOSED",
+      "category": "mechanical",
+      "sourcePath": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/codex/WAT-14-faucet-closed-imagegen.png",
+      "sourceSha256": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+      "status": "LAB_STATE_OVERRIDE_PENDING_RUNTIME_QA",
+      "classification": "STATEFUL_FUNCTION_MATCH",
+      "ownerApproved": false,
+      "baselineUsage": "Existing Legacy faucet-closed visual selected when irrigationOpen is false.",
+      "legacyFallback": "public/game/assets/locations/yanzen/v3/faucet-closed.svg",
+      "runtimeBinding": {
+        "consumer": "phaser-irrigation-state",
+        "state": "closed",
+        "modelState": "irrigationOpen === false",
+        "legacyTexture": "yz-map-faucet-closed"
+      },
+      "delivery": {
+        "path": "assets/wat14-closed-d7ada2c9.png",
+        "sha256": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+        "frameWidth": 1312,
+        "frameHeight": 1199,
+        "origin": {
+          "x": 0.5,
+          "y": 1
+        },
+        "displaySizeLogical": {
+          "width": 20,
+          "height": 20
+        }
+      },
+      "spatial": {
+        "collisionPolicy": "inherit existing irrigation model; no new collision",
+        "depthPolicy": "existing-irrigation-canvas-layer",
+        "expectedDepth": 8,
+        "depthAnchor": [
+          50,
+          172
+        ],
+        "groundAnchor": [
+          50,
+          172
+        ],
+        "displayRectLogical": {
+          "x": 40,
+          "y": 152,
+          "width": 20,
+          "height": 20
+        },
+        "geometryPolicy": "Use the existing 20x20 irrigation canvas region and depth. Preserve model interaction at tile [2,8], channel flow and navigation."
+      },
+      "animation": {
+        "status": "STATE_DRIVEN",
+        "modelState": "irrigationOpen",
+        "pairedAsset": "WAT-14-OPEN"
+      },
+      "evidence": {
+        "sourceSha256Verified": true,
+        "sourcePreservedByteForByte": true,
+        "runtimeIntegration": "PENDING_DOCKER_QA",
+        "visualReview": "PENDING"
+      }
+    },
+    {
+      "assetId": "WAT-14-OPEN",
+      "category": "mechanical",
+      "sourcePath": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/codex/WAT-14-faucet-open-imagegen.png",
+      "sourceSha256": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194",
+      "status": "LAB_STATE_OVERRIDE_PENDING_RUNTIME_QA",
+      "classification": "STATEFUL_FUNCTION_MATCH",
+      "ownerApproved": false,
+      "baselineUsage": "Existing Legacy faucet-open visual selected when irrigationOpen is true.",
+      "legacyFallback": "public/game/assets/locations/yanzen/v3/faucet-open.svg",
+      "runtimeBinding": {
+        "consumer": "phaser-irrigation-state",
+        "state": "open",
+        "modelState": "irrigationOpen === true",
+        "legacyTexture": "yz-map-faucet-open"
+      },
+      "delivery": {
+        "path": "assets/wat14-open-e1de36e0.png",
+        "sha256": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194",
+        "frameWidth": 1312,
+        "frameHeight": 1199,
+        "origin": {
+          "x": 0.5,
+          "y": 1
+        },
+        "displaySizeLogical": {
+          "width": 20,
+          "height": 20
+        }
+      },
+      "spatial": {
+        "collisionPolicy": "inherit existing irrigation model; no new collision",
+        "depthPolicy": "existing-irrigation-canvas-layer",
+        "expectedDepth": 8,
+        "depthAnchor": [
+          50,
+          172
+        ],
+        "groundAnchor": [
+          50,
+          172
+        ],
+        "displayRectLogical": {
+          "x": 40,
+          "y": 152,
+          "width": 20,
+          "height": 20
+        },
+        "geometryPolicy": "Use the existing 20x20 irrigation canvas region and depth. Preserve model interaction at tile [2,8], channel flow and navigation."
+      },
+      "animation": {
+        "status": "STATE_DRIVEN",
+        "modelState": "irrigationOpen",
+        "pairedAsset": "WAT-14-CLOSED"
+      },
+      "evidence": {
+        "sourceSha256Verified": true,
+        "sourcePreservedByteForByte": true,
+        "runtimeIntegration": "PENDING_DOCKER_QA",
+        "visualReview": "PENDING"
+      }
     }
   ]
 }

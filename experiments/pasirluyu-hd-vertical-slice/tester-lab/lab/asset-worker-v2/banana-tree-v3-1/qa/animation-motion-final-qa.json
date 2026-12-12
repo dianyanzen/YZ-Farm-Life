@@ -1,0 +1,64 @@
+{
+  "method": "same-camera pixel/alpha comparison; not an artistic approval",
+  "staticReference": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\preview-10deg\\banana-tree-v3-1-angle-000.png",
+  "frames": [
+    {
+      "frame": 1,
+      "path": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\animation-final-frame-1\\banana-tree-v3-1-frame-1-angle-000.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "alphaPixels": 62561,
+      "silhouetteIoUToFrame1": 1.0,
+      "silhouetteIoUToPreRigStaticFrame1": 1.0,
+      "opaqueRgbMaeToFrame1": 0.0,
+      "rgbSsimToFrame1": 1.0,
+      "changedCompositePixelPercentToFrame1": 0.0
+    },
+    {
+      "frame": 7,
+      "path": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\animation-final-frame-7\\banana-tree-v3-1-frame-7-angle-000.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "alphaPixels": 63087,
+      "silhouetteIoUToFrame1": 0.94018,
+      "silhouetteIoUToPreRigStaticFrame1": 0.94018,
+      "opaqueRgbMaeToFrame1": 11.5831,
+      "rgbSsimToFrame1": 0.877942,
+      "changedCompositePixelPercentToFrame1": 20.2824
+    },
+    {
+      "frame": 13,
+      "path": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\animation-final-frame-13\\banana-tree-v3-1-frame-13-angle-000.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "alphaPixels": 62561,
+      "silhouetteIoUToFrame1": 1.0,
+      "silhouetteIoUToPreRigStaticFrame1": 1.0,
+      "opaqueRgbMaeToFrame1": 0.0,
+      "rgbSsimToFrame1": 1.0,
+      "changedCompositePixelPercentToFrame1": 0.0
+    },
+    {
+      "frame": 19,
+      "path": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\renders\\animation-final-frame-19\\banana-tree-v3-1-frame-19-angle-000.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "alphaPixels": 62127,
+      "silhouetteIoUToFrame1": 0.938407,
+      "silhouetteIoUToPreRigStaticFrame1": 0.938407,
+      "opaqueRgbMaeToFrame1": 11.6351,
+      "rgbSsimToFrame1": 0.876356,
+      "changedCompositePixelPercentToFrame1": 20.1775
+    }
+  ],
+  "motionEvidence": "A measurable change across frames indicates evaluated object motion; naturalness still requires visual review.",
+  "rig": "six separate source-anchored frond roots; 2.0-2.5 degree cycle; frame range 1-24 at 12 fps"
+}

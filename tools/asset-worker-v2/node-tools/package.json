@@ -1,0 +1,14 @@
+{
+  "name": "yz-asset-worker-3d-validation",
+  "private": true,
+  "description": "Pinned local-only glTF validation and optimization tools for YZ Asset Worker.",
+  "devDependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "gltf-validator": "2.0.0-dev.3.10"
+  },
+  "overrides": {
+    "@donmccurdy/caporal": {
+      "glob": "14.0.6"
+    }
+  }
+}

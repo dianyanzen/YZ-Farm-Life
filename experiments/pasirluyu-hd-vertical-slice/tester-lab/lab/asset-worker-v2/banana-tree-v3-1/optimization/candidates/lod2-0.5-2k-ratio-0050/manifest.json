@@ -1,0 +1,501 @@
+{
+  "status": "GENERATED_EXPERIMENTAL_CANDIDATE",
+  "visualAcceptance": "NOT_REVIEWED",
+  "tier": "lod2-0.5-2k-ratio-0050",
+  "blenderVersion": "4.5.17 LTS",
+  "sourceBlend": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\master\\banana-tree-v3-1-master.blend",
+  "sourceBlendSha256": "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989",
+  "sourceTriangles": 222812,
+  "targetTriangleRange": [
+    500,
+    2000
+  ],
+  "configuredDecimateRatio": 0.005,
+  "convertedBeveledCurveObjects": 13,
+  "decimatedMeshObjects": 47,
+  "trianglesAfter": 2037,
+  "withinTargetTriangleRange": false,
+  "outputBlend": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\candidates\\lod2-0.5-2k-ratio-0050\\banana-tree-lod2-0.5-2k-ratio-0050.blend",
+  "outputGlb": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\candidates\\lod2-0.5-2k-ratio-0050\\banana-tree-lod2-0.5-2k-ratio-0050.glb",
+  "outputBlendSha256": "5a6e4d46e33039b129826cc52c1c61e70ddba3bf3fb5a5ac2993877f6f72d94d",
+  "outputGlbSha256": "d439e38bcbe46d7286792622440b19ddccb1a7701ade5225c96bbefcd95340e3",
+  "objectsBefore": [
+    {
+      "name": "V31_Banana_Peduncle_SourceAnchored",
+      "triangles": 2304,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_01.001",
+      "triangles": 3584,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_02.001",
+      "triangles": 3584,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_03.001",
+      "triangles": 3584,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_04.001",
+      "triangles": 3584,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_05.001",
+      "triangles": 3584,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_left_upper",
+      "triangles": 5120,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_low_left",
+      "triangles": 5120,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_right_middle",
+      "triangles": 5120,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_small_low_left",
+      "triangles": 5120,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_upper_center",
+      "triangles": 5120,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_upper_right",
+      "triangles": 5120,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_LowLeft",
+      "triangles": 1152,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_RightMiddle",
+      "triangles": 1152,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_SmallLowLeft",
+      "triangles": 1152,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_UpperLeft",
+      "triangles": 1152,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_UpperRight",
+      "triangles": 1152,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_Upright",
+      "triangles": 1152,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Textured_fruit_calyx",
+      "triangles": 1036,
+      "component": "fruit_calyx"
+    },
+    {
+      "name": "V3_Textured_fruit_crown",
+      "triangles": 880,
+      "component": "fruit_crown"
+    },
+    {
+      "name": "V3_Textured_leaf_left_upper",
+      "triangles": 8800,
+      "component": "leaf_left_upper"
+    },
+    {
+      "name": "V3_Textured_leaf_low_left",
+      "triangles": 11156,
+      "component": "leaf_low_left"
+    },
+    {
+      "name": "V3_Textured_leaf_right_middle",
+      "triangles": 11852,
+      "component": "leaf_right_middle"
+    },
+    {
+      "name": "V3_Textured_leaf_small_low_left",
+      "triangles": 3164,
+      "component": "leaf_small_low_left"
+    },
+    {
+      "name": "V3_Textured_leaf_upper_center",
+      "triangles": 7340,
+      "component": "leaf_upper_center"
+    },
+    {
+      "name": "V3_Textured_leaf_upper_right",
+      "triangles": 12316,
+      "component": "leaf_upper_right"
+    },
+    {
+      "name": "V3_Textured_sheath_center.001",
+      "triangles": 2432,
+      "component": "sheath_center"
+    },
+    {
+      "name": "V3_Textured_sheath_left.001",
+      "triangles": 3692,
+      "component": "sheath_left"
+    },
+    {
+      "name": "V3_Textured_sheath_right.001",
+      "triangles": 2784,
+      "component": "sheath_right"
+    },
+    {
+      "name": "V3_Volumetric_Banana_Blossom",
+      "triangles": 896,
+      "component": "blossom"
+    },
+    {
+      "name": "V3_Volumetric_Tapered_Pseudostem.001",
+      "triangles": 1020,
+      "component": "trunk"
+    },
+    {
+      "name": "V3_Volumetric_fruit_01.001",
+      "triangles": 8096,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_02.001",
+      "triangles": 11384,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_03.001",
+      "triangles": 12068,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_04.001",
+      "triangles": 12568,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_05.001",
+      "triangles": 8832,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_06.001",
+      "triangles": 4976,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_07.001",
+      "triangles": 340,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_08.001",
+      "triangles": 4188,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_09.001",
+      "triangles": 8684,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_10.001",
+      "triangles": 9688,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_11.001",
+      "triangles": 8896,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_12.001",
+      "triangles": 5772,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_13.001",
+      "triangles": 128,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_sheath_center.001",
+      "triangles": 656,
+      "component": "leaf_sheath"
+    },
+    {
+      "name": "V3_Volumetric_sheath_left.001",
+      "triangles": 656,
+      "component": "leaf_sheath"
+    },
+    {
+      "name": "V3_Volumetric_sheath_right.001",
+      "triangles": 656,
+      "component": "leaf_sheath"
+    }
+  ],
+  "objectsAfter": [
+    {
+      "name": "V31_Banana_Peduncle_SourceAnchored",
+      "triangles": 10,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_01.001",
+      "triangles": 16,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_02.001",
+      "triangles": 24,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_03.001",
+      "triangles": 17,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_04.001",
+      "triangles": 16,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_05.001",
+      "triangles": 16,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_left_upper",
+      "triangles": 24,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_low_left",
+      "triangles": 24,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_right_middle",
+      "triangles": 24,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_small_low_left",
+      "triangles": 24,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_upper_center",
+      "triangles": 24,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_upper_right",
+      "triangles": 24,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_LowLeft",
+      "triangles": 4,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_RightMiddle",
+      "triangles": 4,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_SmallLowLeft",
+      "triangles": 4,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_UpperLeft",
+      "triangles": 10,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_UpperRight",
+      "triangles": 4,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Petiole_Upright",
+      "triangles": 4,
+      "component": "stem_or_vein"
+    },
+    {
+      "name": "V3_Textured_fruit_calyx",
+      "triangles": 12,
+      "component": "fruit_calyx"
+    },
+    {
+      "name": "V3_Textured_fruit_crown",
+      "triangles": 8,
+      "component": "fruit_crown"
+    },
+    {
+      "name": "V3_Textured_leaf_left_upper",
+      "triangles": 64,
+      "component": "leaf_left_upper"
+    },
+    {
+      "name": "V3_Textured_leaf_low_left",
+      "triangles": 76,
+      "component": "leaf_low_left"
+    },
+    {
+      "name": "V3_Textured_leaf_right_middle",
+      "triangles": 84,
+      "component": "leaf_right_middle"
+    },
+    {
+      "name": "V3_Textured_leaf_small_low_left",
+      "triangles": 28,
+      "component": "leaf_small_low_left"
+    },
+    {
+      "name": "V3_Textured_leaf_upper_center",
+      "triangles": 56,
+      "component": "leaf_upper_center"
+    },
+    {
+      "name": "V3_Textured_leaf_upper_right",
+      "triangles": 84,
+      "component": "leaf_upper_right"
+    },
+    {
+      "name": "V3_Textured_sheath_center.001",
+      "triangles": 12,
+      "component": "sheath_center"
+    },
+    {
+      "name": "V3_Textured_sheath_left.001",
+      "triangles": 18,
+      "component": "sheath_left"
+    },
+    {
+      "name": "V3_Textured_sheath_right.001",
+      "triangles": 12,
+      "component": "sheath_right"
+    },
+    {
+      "name": "V3_Volumetric_Banana_Blossom",
+      "triangles": 4,
+      "component": "blossom"
+    },
+    {
+      "name": "V3_Volumetric_Tapered_Pseudostem.001",
+      "triangles": 4,
+      "component": "trunk"
+    },
+    {
+      "name": "V3_Volumetric_fruit_01.001",
+      "triangles": 92,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_02.001",
+      "triangles": 104,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_03.001",
+      "triangles": 232,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_04.001",
+      "triangles": 134,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_05.001",
+      "triangles": 106,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_06.001",
+      "triangles": 72,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_07.001",
+      "triangles": 2,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_08.001",
+      "triangles": 40,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_09.001",
+      "triangles": 98,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_10.001",
+      "triangles": 150,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_11.001",
+      "triangles": 192,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_12.001",
+      "triangles": 70,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_fruit_13.001",
+      "triangles": 4,
+      "component": "individual_banana_fruit"
+    },
+    {
+      "name": "V3_Volumetric_sheath_center.001",
+      "triangles": 2,
+      "component": "leaf_sheath"
+    },
+    {
+      "name": "V3_Volumetric_sheath_left.001",
+      "triangles": 2,
+      "component": "leaf_sheath"
+    },
+    {
+      "name": "V3_Volumetric_sheath_right.001",
+      "triangles": 2,
+      "component": "leaf_sheath"
+    }
+  ],
+  "limitations": [
+    "Triangle budget status is not visual acceptance.",
+    "Inspect same-camera preview renders, silhouettes, UVs, GLB and game-size readability before retaining this LOD.",
+    "The immutable V3.1 source master was opened read-only; all edits were saved to a separate output file."
+  ]
+}

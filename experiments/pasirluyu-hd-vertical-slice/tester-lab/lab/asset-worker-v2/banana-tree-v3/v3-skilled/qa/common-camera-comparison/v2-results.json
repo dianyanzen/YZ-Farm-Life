@@ -1,0 +1,67 @@
+{
+  "candidate": "v2",
+  "blenderVersion": "4.5.17 LTS",
+  "cpuOnly": true,
+  "engine": "CYCLES",
+  "resolution": [
+    512,
+    512
+  ],
+  "samples": 32,
+  "denoise": false,
+  "threads": 8,
+  "camera": {
+    "projection": "ORTHO",
+    "orthoScale": 3.84,
+    "elevationDeg": 25.0,
+    "target": [
+      0,
+      0,
+      1.48
+    ]
+  },
+  "lighting": "fixed three-area-light YZ QA rig; fixed world strength 0.22",
+  "angles": [
+    {
+      "angleDeg": 0,
+      "path": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\qa\\common-camera-comparison\\v2\\v2-angle-000.png",
+      "seconds": 2.6846
+    },
+    {
+      "angleDeg": 45,
+      "path": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\qa\\common-camera-comparison\\v2\\v2-angle-045.png",
+      "seconds": 2.4363
+    },
+    {
+      "angleDeg": 90,
+      "path": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\qa\\common-camera-comparison\\v2\\v2-angle-090.png",
+      "seconds": 1.2592
+    },
+    {
+      "angleDeg": 135,
+      "path": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\qa\\common-camera-comparison\\v2\\v2-angle-135.png",
+      "seconds": 2.2742
+    },
+    {
+      "angleDeg": 180,
+      "path": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\qa\\common-camera-comparison\\v2\\v2-angle-180.png",
+      "seconds": 2.6948
+    },
+    {
+      "angleDeg": 225,
+      "path": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\qa\\common-camera-comparison\\v2\\v2-angle-225.png",
+      "seconds": 2.3967
+    },
+    {
+      "angleDeg": 270,
+      "path": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\qa\\common-camera-comparison\\v2\\v2-angle-270.png",
+      "seconds": 1.1793
+    },
+    {
+      "angleDeg": 315,
+      "path": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3\\v3-skilled\\qa\\common-camera-comparison\\v2\\v2-angle-315.png",
+      "seconds": 2.2629
+    }
+  ],
+  "totalRenderSeconds": 17.188
+}

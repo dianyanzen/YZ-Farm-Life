@@ -1,0 +1,1535 @@
+﻿{
+    "status":  "GENERATED_EXPERIMENTAL_CANDIDATE",
+    "visualAcceptance":  "NOT_REVIEWED",
+    "tier":  "optimized-master-30-60k",
+    "blenderVersion":  "4.5.17 LTS",
+    "sourceBlend":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\master\\banana-tree-v3-1-master.blend",
+    "sourceBlendSha256":  "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989",
+    "sourceTriangles":  222812,
+    "targetTriangleRange":  [
+                                30000,
+                                60000
+                            ],
+    "configuredDecimateRatio":  0.2,
+    "convertedBeveledCurveObjects":  13,
+    "decimatedMeshObjects":  47,
+    "trianglesAfter":  45118,
+    "withinTargetTriangleRange":  true,
+    "outputBlend":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\candidates\\optimized-master-30-60k\\banana-tree-optimized-master-30-60k.blend",
+    "outputGlb":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\candidates\\optimized-master-30-60k\\banana-tree-optimized-master-30-60k.glb",
+    "outputBlendSha256":  "ebf35a7ad080c3e250d0380b7a9a5a3bb1ad3ad9008ea93eee599bfcd79f372a",
+    "outputGlbSha256":  "3d2d436b01bead833a434e16ef026f0ddf1b1b6b46574ff6f3c013362adadbe1",
+    "objectsBefore":  [
+                          {
+                              "name":  "V31_Banana_Peduncle_SourceAnchored",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  1164,
+                              "edges":  2316,
+                              "faces":  1152,
+                              "triangles":  2304,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  24,
+                              "nonManifoldEdges":  24,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Inferred_TrunkFiber_01.001",
+                              "sourceType":  "MESH",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  1800,
+                              "edges":  3592,
+                              "faces":  1792,
+                              "triangles":  3584,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  16,
+                              "nonManifoldEdges":  16,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  16,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Inferred_TrunkFiber_02.001",
+                              "sourceType":  "MESH",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  1800,
+                              "edges":  3592,
+                              "faces":  1792,
+                              "triangles":  3584,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  16,
+                              "nonManifoldEdges":  16,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  16,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Inferred_TrunkFiber_03.001",
+                              "sourceType":  "MESH",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  1800,
+                              "edges":  3592,
+                              "faces":  1792,
+                              "triangles":  3584,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  16,
+                              "nonManifoldEdges":  16,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  16,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Inferred_TrunkFiber_04.001",
+                              "sourceType":  "MESH",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  1800,
+                              "edges":  3592,
+                              "faces":  1792,
+                              "triangles":  3584,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  16,
+                              "nonManifoldEdges":  16,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  16,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Inferred_TrunkFiber_05.001",
+                              "sourceType":  "MESH",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  1800,
+                              "edges":  3592,
+                              "faces":  1792,
+                              "triangles":  3584,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  16,
+                              "nonManifoldEdges":  16,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  16,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_LeafMidrib_leaf_left_upper",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  2570,
+                              "edges":  5130,
+                              "faces":  2560,
+                              "triangles":  5120,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  20,
+                              "nonManifoldEdges":  20,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_LeafMidrib_leaf_low_left",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  2570,
+                              "edges":  5130,
+                              "faces":  2560,
+                              "triangles":  5120,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  20,
+                              "nonManifoldEdges":  20,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_LeafMidrib_leaf_right_middle",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  2570,
+                              "edges":  5130,
+                              "faces":  2560,
+                              "triangles":  5120,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  20,
+                              "nonManifoldEdges":  20,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_LeafMidrib_leaf_small_low_left",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  2570,
+                              "edges":  5130,
+                              "faces":  2560,
+                              "triangles":  5120,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  20,
+                              "nonManifoldEdges":  20,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_LeafMidrib_leaf_upper_center",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  2570,
+                              "edges":  5130,
+                              "faces":  2560,
+                              "triangles":  5120,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  20,
+                              "nonManifoldEdges":  20,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_LeafMidrib_leaf_upper_right",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  2570,
+                              "edges":  5130,
+                              "faces":  2560,
+                              "triangles":  5120,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  20,
+                              "nonManifoldEdges":  20,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Petiole_LowLeft",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  588,
+                              "edges":  1164,
+                              "faces":  576,
+                              "triangles":  1152,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  24,
+                              "nonManifoldEdges":  24,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Petiole_RightMiddle",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  588,
+                              "edges":  1164,
+                              "faces":  576,
+                              "triangles":  1152,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  24,
+                              "nonManifoldEdges":  24,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Petiole_SmallLowLeft",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  588,
+                              "edges":  1164,
+                              "faces":  576,
+                              "triangles":  1152,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  24,
+                              "nonManifoldEdges":  24,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Petiole_UpperLeft",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  588,
+                              "edges":  1164,
+                              "faces":  576,
+                              "triangles":  1152,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  24,
+                              "nonManifoldEdges":  24,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Petiole_UpperRight",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  588,
+                              "edges":  1164,
+                              "faces":  576,
+                              "triangles":  1152,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  24,
+                              "nonManifoldEdges":  24,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Petiole_Upright",
+                              "sourceType":  "CURVE",
+                              "component":  "stem_or_vein",
+                              "volumetricTag":  false,
+                              "vertices":  588,
+                              "edges":  1164,
+                              "faces":  576,
+                              "triangles":  1152,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  24,
+                              "nonManifoldEdges":  24,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.0,
+                              "uvLayers":  [
+                                               "UVMap"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_fruit_calyx",
+                              "sourceType":  "MESH",
+                              "component":  "fruit_calyx",
+                              "volumetricTag":  false,
+                              "vertices":  520,
+                              "edges":  1036,
+                              "faces":  518,
+                              "triangles":  1036,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  62,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.00052082,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_fruit_crown",
+                              "sourceType":  "MESH",
+                              "component":  "fruit_crown",
+                              "volumetricTag":  false,
+                              "vertices":  442,
+                              "edges":  880,
+                              "faces":  440,
+                              "triangles":  880,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  56,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.000438323,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_leaf_left_upper",
+                              "sourceType":  "MESH",
+                              "component":  "leaf_left_upper",
+                              "volumetricTag":  false,
+                              "vertices":  4402,
+                              "edges":  8800,
+                              "faces":  4400,
+                              "triangles":  8800,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  200,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.005831762,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_leaf_low_left",
+                              "sourceType":  "MESH",
+                              "component":  "leaf_low_left",
+                              "volumetricTag":  false,
+                              "vertices":  5580,
+                              "edges":  11156,
+                              "faces":  5578,
+                              "triangles":  11156,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  210,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.010656518,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_leaf_right_middle",
+                              "sourceType":  "MESH",
+                              "component":  "leaf_right_middle",
+                              "volumetricTag":  false,
+                              "vertices":  5928,
+                              "edges":  11852,
+                              "faces":  5926,
+                              "triangles":  11852,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  226,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.013351186,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_leaf_small_low_left",
+                              "sourceType":  "MESH",
+                              "component":  "leaf_small_low_left",
+                              "volumetricTag":  false,
+                              "vertices":  1584,
+                              "edges":  3164,
+                              "faces":  1582,
+                              "triangles":  3164,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  110,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.003550997,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_leaf_upper_center",
+                              "sourceType":  "MESH",
+                              "component":  "leaf_upper_center",
+                              "volumetricTag":  false,
+                              "vertices":  3672,
+                              "edges":  7340,
+                              "faces":  3670,
+                              "triangles":  7340,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  170,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.005641261,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_leaf_upper_right",
+                              "sourceType":  "MESH",
+                              "component":  "leaf_upper_right",
+                              "volumetricTag":  false,
+                              "vertices":  6160,
+                              "edges":  12316,
+                              "faces":  6158,
+                              "triangles":  12316,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  224,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.009554151,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_sheath_center.001",
+                              "sourceType":  "MESH",
+                              "component":  "sheath_center",
+                              "volumetricTag":  false,
+                              "vertices":  1218,
+                              "edges":  2432,
+                              "faces":  1216,
+                              "triangles":  2432,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.002389643,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_sheath_left.001",
+                              "sourceType":  "MESH",
+                              "component":  "sheath_left",
+                              "volumetricTag":  false,
+                              "vertices":  1848,
+                              "edges":  3692,
+                              "faces":  1846,
+                              "triangles":  3692,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.003495064,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Textured_sheath_right.001",
+                              "sourceType":  "MESH",
+                              "component":  "sheath_right",
+                              "volumetricTag":  false,
+                              "vertices":  1394,
+                              "edges":  2784,
+                              "faces":  1392,
+                              "triangles":  2784,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.002484759,
+                              "uvLayers":  [
+                                               "SourceIsland_UV"
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Volumetric_Banana_Blossom",
+                              "sourceType":  "MESH",
+                              "component":  "blossom",
+                              "volumetricTag":  false,
+                              "vertices":  450,
+                              "edges":  882,
+                              "faces":  434,
+                              "triangles":  896,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.003779321,
+                              "uvLayers":  [
+                                               "BlossomSourceArc_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_Tapered_Pseudostem.001",
+                              "sourceType":  "MESH",
+                              "component":  "trunk",
+                              "volumetricTag":  true,
+                              "vertices":  512,
+                              "edges":  960,
+                              "faces":  450,
+                              "triangles":  1020,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.157743021,
+                              "uvLayers":  [
+                                               "TrunkSourceArc_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_01.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  4102,
+                              "edges":  8096,
+                              "faces":  4048,
+                              "triangles":  8096,
+                              "connectedComponents":  29,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.000365502,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_02.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  5766,
+                              "edges":  11384,
+                              "faces":  5692,
+                              "triangles":  11384,
+                              "connectedComponents":  39,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.00086494,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_03.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  6100,
+                              "edges":  12068,
+                              "faces":  6034,
+                              "triangles":  12068,
+                              "connectedComponents":  42,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.000943696,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_04.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  6346,
+                              "edges":  12568,
+                              "faces":  6284,
+                              "triangles":  12568,
+                              "connectedComponents":  35,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.000922152,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_05.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  4486,
+                              "edges":  8832,
+                              "faces":  4416,
+                              "triangles":  8832,
+                              "connectedComponents":  37,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.000559043,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_06.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  2516,
+                              "edges":  4976,
+                              "faces":  2488,
+                              "triangles":  4976,
+                              "connectedComponents":  17,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.000112393,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_07.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  172,
+                              "edges":  340,
+                              "faces":  170,
+                              "triangles":  340,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  3.9626E-05,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_08.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  2134,
+                              "edges":  4188,
+                              "faces":  2094,
+                              "triangles":  4188,
+                              "connectedComponents":  20,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  6.3025E-05,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_09.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  4374,
+                              "edges":  8684,
+                              "faces":  4342,
+                              "triangles":  8684,
+                              "connectedComponents":  20,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.000585693,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_10.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  4852,
+                              "edges":  9688,
+                              "faces":  4844,
+                              "triangles":  9688,
+                              "connectedComponents":  14,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.000691028,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_11.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  4468,
+                              "edges":  8896,
+                              "faces":  4448,
+                              "triangles":  8896,
+                              "connectedComponents":  21,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.000542049,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_12.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  2904,
+                              "edges":  5772,
+                              "faces":  2886,
+                              "triangles":  5772,
+                              "connectedComponents":  12,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  7.5023E-05,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_fruit_13.001",
+                              "sourceType":  "MESH",
+                              "component":  "individual_banana_fruit",
+                              "volumetricTag":  true,
+                              "vertices":  68,
+                              "edges":  128,
+                              "faces":  64,
+                              "triangles":  128,
+                              "connectedComponents":  2,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  2.2527E-05,
+                              "uvLayers":  [
+                                               "SourcePixel_UV"
+                                           ],
+                              "materialSlots":  2
+                          },
+                          {
+                              "name":  "V3_Volumetric_sheath_center.001",
+                              "sourceType":  "MESH",
+                              "component":  "leaf_sheath",
+                              "volumetricTag":  false,
+                              "vertices":  330,
+                              "edges":  656,
+                              "faces":  328,
+                              "triangles":  656,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.00199331,
+                              "uvLayers":  [
+
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Volumetric_sheath_left.001",
+                              "sourceType":  "MESH",
+                              "component":  "leaf_sheath",
+                              "volumetricTag":  false,
+                              "vertices":  330,
+                              "edges":  656,
+                              "faces":  328,
+                              "triangles":  656,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.003498245,
+                              "uvLayers":  [
+
+                                           ],
+                              "materialSlots":  1
+                          },
+                          {
+                              "name":  "V3_Volumetric_sheath_right.001",
+                              "sourceType":  "MESH",
+                              "component":  "leaf_sheath",
+                              "volumetricTag":  false,
+                              "vertices":  330,
+                              "edges":  656,
+                              "faces":  328,
+                              "triangles":  656,
+                              "connectedComponents":  1,
+                              "boundaryEdges":  0,
+                              "nonManifoldEdges":  0,
+                              "overSharedEdgeCount":  0,
+                              "rawBoundaryEdges":  0,
+                              "rawOverSharedEdgeCount":  0,
+                              "nonManifoldSamples":  [
+
+                                                     ],
+                              "wireEdges":  0,
+                              "degenerateFaces":  0,
+                              "zeroLengthEdges":  0,
+                              "signedVolume":  0.003252269,
+                              "uvLayers":  [
+
+                                           ],
+                              "materialSlots":  1
+                          }
+                      ],
+    "objectsAfter":  [
+                         {
+                             "name":  "V31_Banana_Peduncle_SourceAnchored",
+                             "triangles":  460,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Inferred_TrunkFiber_01.001",
+                             "triangles":  716,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Inferred_TrunkFiber_02.001",
+                             "triangles":  716,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Inferred_TrunkFiber_03.001",
+                             "triangles":  716,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Inferred_TrunkFiber_04.001",
+                             "triangles":  716,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Inferred_TrunkFiber_05.001",
+                             "triangles":  716,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_LeafMidrib_leaf_left_upper",
+                             "triangles":  1024,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_LeafMidrib_leaf_low_left",
+                             "triangles":  1024,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_LeafMidrib_leaf_right_middle",
+                             "triangles":  1024,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_LeafMidrib_leaf_small_low_left",
+                             "triangles":  1024,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_LeafMidrib_leaf_upper_center",
+                             "triangles":  1024,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_LeafMidrib_leaf_upper_right",
+                             "triangles":  1024,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Petiole_LowLeft",
+                             "triangles":  230,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Petiole_RightMiddle",
+                             "triangles":  230,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Petiole_SmallLowLeft",
+                             "triangles":  230,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Petiole_UpperLeft",
+                             "triangles":  230,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Petiole_UpperRight",
+                             "triangles":  230,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Petiole_Upright",
+                             "triangles":  230,
+                             "component":  "stem_or_vein"
+                         },
+                         {
+                             "name":  "V3_Textured_fruit_calyx",
+                             "triangles":  240,
+                             "component":  "fruit_calyx"
+                         },
+                         {
+                             "name":  "V3_Textured_fruit_crown",
+                             "triangles":  200,
+                             "component":  "fruit_crown"
+                         },
+                         {
+                             "name":  "V3_Textured_leaf_left_upper",
+                             "triangles":  1844,
+                             "component":  "leaf_left_upper"
+                         },
+                         {
+                             "name":  "V3_Textured_leaf_low_left",
+                             "triangles":  2320,
+                             "component":  "leaf_low_left"
+                         },
+                         {
+                             "name":  "V3_Textured_leaf_right_middle",
+                             "triangles":  2496,
+                             "component":  "leaf_right_middle"
+                         },
+                         {
+                             "name":  "V3_Textured_leaf_small_low_left",
+                             "triangles":  676,
+                             "component":  "leaf_small_low_left"
+                         },
+                         {
+                             "name":  "V3_Textured_leaf_upper_center",
+                             "triangles":  1548,
+                             "component":  "leaf_upper_center"
+                         },
+                         {
+                             "name":  "V3_Textured_leaf_upper_right",
+                             "triangles":  2568,
+                             "component":  "leaf_upper_right"
+                         },
+                         {
+                             "name":  "V3_Textured_sheath_center.001",
+                             "triangles":  486,
+                             "component":  "sheath_center"
+                         },
+                         {
+                             "name":  "V3_Textured_sheath_left.001",
+                             "triangles":  738,
+                             "component":  "sheath_left"
+                         },
+                         {
+                             "name":  "V3_Textured_sheath_right.001",
+                             "triangles":  556,
+                             "component":  "sheath_right"
+                         },
+                         {
+                             "name":  "V3_Volumetric_Banana_Blossom",
+                             "triangles":  178,
+                             "component":  "blossom"
+                         },
+                         {
+                             "name":  "V3_Volumetric_Tapered_Pseudostem.001",
+                             "triangles":  204,
+                             "component":  "trunk"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_01.001",
+                             "triangles":  1618,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_02.001",
+                             "triangles":  2276,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_03.001",
+                             "triangles":  2412,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_04.001",
+                             "triangles":  2512,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_05.001",
+                             "triangles":  1766,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_06.001",
+                             "triangles":  994,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_07.001",
+                             "triangles":  68,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_08.001",
+                             "triangles":  836,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_09.001",
+                             "triangles":  1736,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_10.001",
+                             "triangles":  1936,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_11.001",
+                             "triangles":  1778,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_12.001",
+                             "triangles":  1154,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_fruit_13.001",
+                             "triangles":  24,
+                             "component":  "individual_banana_fruit"
+                         },
+                         {
+                             "name":  "V3_Volumetric_sheath_center.001",
+                             "triangles":  130,
+                             "component":  "leaf_sheath"
+                         },
+                         {
+                             "name":  "V3_Volumetric_sheath_left.001",
+                             "triangles":  130,
+                             "component":  "leaf_sheath"
+                         },
+                         {
+                             "name":  "V3_Volumetric_sheath_right.001",
+                             "triangles":  130,
+                             "component":  "leaf_sheath"
+                         }
+                     ],
+    "limitations":  [
+                        "Triangle budget status is not visual acceptance.",
+                        "Inspect same-camera preview renders, silhouettes, UVs, GLB and game-size readability before retaining this LOD.",
+                        "The immutable V3.1 source master was opened read-only; all edits were saved to a separate output file."
+                    ]
+}

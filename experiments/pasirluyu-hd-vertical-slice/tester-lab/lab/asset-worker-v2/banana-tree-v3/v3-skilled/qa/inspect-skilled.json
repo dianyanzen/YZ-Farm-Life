@@ -1,0 +1,2076 @@
+{
+  "blenderVersion": "4.5.17 LTS",
+  "engine": "CYCLES",
+  "cyclesDevice": "CPU",
+  "meshObjects": 29,
+  "curveObjects": 17,
+  "objects": [
+    {
+      "name": "V3_Fill_Area",
+      "type": "LIGHT",
+      "parent": null,
+      "location": [
+        3.8,
+        -3.0,
+        4.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_01",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.137707,
+        0.04479,
+        1.859666
+      ],
+      "materials": [
+        "V3_Pseudostem_InferredFibers"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Pseudostem_InferredFibers",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_02",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.087239,
+        0.104432,
+        1.88773
+      ],
+      "materials": [
+        "V3_Pseudostem_InferredFibers"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Pseudostem_InferredFibers",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_03",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.043105,
+        0.130675,
+        1.900307
+      ],
+      "materials": [
+        "V3_Pseudostem_InferredFibers"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Pseudostem_InferredFibers",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_04",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.114048,
+        0.104448,
+        1.887696
+      ],
+      "materials": [
+        "V3_Pseudostem_InferredFibers"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Pseudostem_InferredFibers",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_05",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.166154,
+        0.044817,
+        1.860053
+      ],
+      "materials": [
+        "V3_Pseudostem_InferredFibers"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Pseudostem_InferredFibers",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Key_Area",
+      "type": "LIGHT",
+      "parent": null,
+      "location": [
+        -3.6,
+        -4.5,
+        6.5
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_left_upper",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.03416,
+        0.30672,
+        0.069467
+      ],
+      "materials": [
+        "V3_LeafVein_GoldenGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_LeafVein_GoldenGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_low_left",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.926808,
+        0.498772,
+        0.19243
+      ],
+      "materials": [
+        "V3_LeafVein_GoldenGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_LeafVein_GoldenGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_right_middle",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.134143,
+        0.597641,
+        0.56995
+      ],
+      "materials": [
+        "V3_LeafVein_GoldenGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_LeafVein_GoldenGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_small_low_left",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.366996,
+        0.383179,
+        0.286481
+      ],
+      "materials": [
+        "V3_LeafVein_GoldenGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_LeafVein_GoldenGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_upper_center",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.357235,
+        0.349243,
+        0.62209
+      ],
+      "materials": [
+        "V3_LeafVein_GoldenGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_LeafVein_GoldenGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_upper_right",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.077232,
+        0.597827,
+        0.781147
+      ],
+      "materials": [
+        "V3_LeafVein_GoldenGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_LeafVein_GoldenGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Orthographic_Camera",
+      "type": "CAMERA",
+      "parent": null,
+      "location": [
+        0.0,
+        -9.0,
+        5.676769
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "V3_Petiole_LowLeft",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.425983,
+        0.136715,
+        0.369017
+      ],
+      "materials": [
+        "V3_Petiole_WarmGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Petiole_WarmGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Petiole_RightMiddle",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.4231,
+        0.132941,
+        0.2633
+      ],
+      "materials": [
+        "V3_Petiole_WarmGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Petiole_WarmGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Petiole_SmallLowLeft",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.269805,
+        0.1039,
+        0.235788
+      ],
+      "materials": [
+        "V3_Petiole_WarmGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Petiole_WarmGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Petiole_UpperLeft",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.409188,
+        0.122475,
+        0.388191
+      ],
+      "materials": [
+        "V3_Petiole_WarmGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Petiole_WarmGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Petiole_UpperRight",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.333925,
+        0.11314,
+        0.268597
+      ],
+      "materials": [
+        "V3_Petiole_WarmGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Petiole_WarmGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Petiole_Upright",
+      "type": "CURVE",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.140048,
+        0.124029,
+        0.341624
+      ],
+      "materials": [
+        "V3_Petiole_WarmGreen"
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Petiole_WarmGreen",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Rim_Area",
+      "type": "LIGHT",
+      "parent": null,
+      "location": [
+        0.0,
+        3.0,
+        5.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "V3_Rotation_Pivot_Ground_Center",
+      "type": "EMPTY",
+      "parent": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "V3_Textured_fruit_calyx",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.407913,
+        0.079118,
+        0.168141
+      ],
+      "materials": [
+        "V3_PreservedHD_fruit_calyx"
+      ],
+      "vertices": 260,
+      "edges": 487,
+      "faces": 228,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 228
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_fruit_calyx",
+          "backfaceCulling": true,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_calyx",
+              "path": "//textures\\fruit_calyx.png",
+              "size": [
+                177,
+                68
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Textured_fruit_crown",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.329559,
+        0.053117,
+        0.171891
+      ],
+      "materials": [
+        "V3_PreservedHD_fruit_crown"
+      ],
+      "vertices": 221,
+      "edges": 412,
+      "faces": 192,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 192
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_fruit_crown",
+          "backfaceCulling": true,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_crown",
+              "path": "//textures\\fruit_crown.png",
+              "size": [
+                143,
+                69
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_left_upper",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.446119,
+        0.687324,
+        0.688242
+      ],
+      "materials": [
+        "V3_PreservedHD_leaf_left_upper"
+      ],
+      "vertices": 2201,
+      "edges": 4300,
+      "faces": 2100,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 2100
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_leaf_left_upper",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_leaf_left_upper",
+              "path": "//textures\\leaf_left_upper.png",
+              "size": [
+                630,
+                274
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_low_left",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.268979,
+        0.977143,
+        1.41385
+      ],
+      "materials": [
+        "V3_PreservedHD_leaf_low_left"
+      ],
+      "vertices": 2790,
+      "edges": 5473,
+      "faces": 2684,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 2684
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_leaf_low_left",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_leaf_low_left",
+              "path": "//textures\\leaf_low_left.png",
+              "size": [
+                552,
+                397
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_right_middle",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.554572,
+        1.160388,
+        1.411663
+      ],
+      "materials": [
+        "V3_PreservedHD_leaf_right_middle"
+      ],
+      "vertices": 2964,
+      "edges": 5813,
+      "faces": 2850,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 2850
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_leaf_right_middle",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_leaf_right_middle",
+              "path": "//textures\\leaf_right_middle.png",
+              "size": [
+                677,
+                344
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_small_low_left",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.666368,
+        0.990852,
+        0.665995
+      ],
+      "materials": [
+        "V3_PreservedHD_leaf_small_low_left"
+      ],
+      "vertices": 792,
+      "edges": 1527,
+      "faces": 736,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 736
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_leaf_small_low_left",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_leaf_small_low_left",
+              "path": "//textures\\leaf_small_low_left.png",
+              "size": [
+                289,
+                208
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_upper_center",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.730028,
+        0.657783,
+        0.942388
+      ],
+      "materials": [
+        "V3_PreservedHD_leaf_upper_center"
+      ],
+      "vertices": 1836,
+      "edges": 3585,
+      "faces": 1750,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 1750
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_leaf_upper_center",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_leaf_upper_center",
+              "path": "//textures\\leaf_upper_center.png",
+              "size": [
+                317,
+                452
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_upper_right",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.429928,
+        1.077574,
+        1.30498
+      ],
+      "materials": [
+        "V3_PreservedHD_leaf_upper_right"
+      ],
+      "vertices": 3080,
+      "edges": 6046,
+      "faces": 2967,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 2967
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_leaf_upper_right",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_leaf_upper_right",
+              "path": "//textures\\leaf_upper_right.png",
+              "size": [
+                622,
+                392
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Textured_sheath_center",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.43339,
+        0.120336,
+        0.698898
+      ],
+      "materials": [
+        "V3_PreservedHD_sheath_center"
+      ],
+      "vertices": 609,
+      "edges": 1168,
+      "faces": 560,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 560
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_sheath_center",
+          "backfaceCulling": true,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_sheath_center",
+              "path": "//textures\\sheath_center.png",
+              "size": [
+                187,
+                256
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Textured_sheath_left",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.42163,
+        0.187497,
+        1.046989
+      ],
+      "materials": [
+        "V3_PreservedHD_sheath_left"
+      ],
+      "vertices": 924,
+      "edges": 1783,
+      "faces": 860,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 860
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_sheath_left",
+          "backfaceCulling": true,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_sheath_left",
+              "path": "//textures\\sheath_left.png",
+              "size": [
+                182,
+                387
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Textured_sheath_right",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.329357,
+        0.131476,
+        0.959769
+      ],
+      "materials": [
+        "V3_PreservedHD_sheath_right"
+      ],
+      "vertices": 697,
+      "edges": 1336,
+      "faces": 640,
+      "uvLayers": [
+        "SourceIsland_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 640
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedHD_sheath_right",
+          "backfaceCulling": true,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_sheath_right",
+              "path": "//textures\\sheath_right.png",
+              "size": [
+                142,
+                367
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_Banana_Blossom",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.205878,
+        0.167161,
+        0.340784
+      ],
+      "materials": [
+        "V3_Blossom_DeepMauve",
+        "V3_PreservedHD_blossom"
+      ],
+      "vertices": 450,
+      "edges": 882,
+      "faces": 434,
+      "uvLayers": [
+        "BlossomSourceArc_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 218,
+        "1": 216
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Blossom_DeepMauve",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "V3_PreservedHD_blossom",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_blossom",
+              "path": "//textures\\blossom.png",
+              "size": [
+                168,
+                186
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_Tapered_Pseudostem",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.541218,
+        0.46,
+        2.073646
+      ],
+      "materials": [
+        "V3_Pseudostem_WarmBrown",
+        "V3_PreservedHD_trunk_core"
+      ],
+      "vertices": 512,
+      "edges": 960,
+      "faces": 450,
+      "uvLayers": [
+        "TrunkSourceArc_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 254,
+        "1": 196
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Pseudostem_WarmBrown",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "V3_PreservedHD_trunk_core",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_trunk_core",
+              "path": "//textures\\trunk_core.png",
+              "size": [
+                240,
+                836
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_01",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.082563,
+        0.127379,
+        0.227061
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_01",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 2012,
+      "edges": 3834,
+      "faces": 1810,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 1810,
+        "1": 0
+      },
+      "uvBounds": [
+        0.15517,
+        0.10417,
+        0.77586,
+        0.91667
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_01",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_01_OpaqueSurface",
+              "path": "//textures\\fruit_01.png",
+              "size": [
+                58,
+                96
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_02",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.100911,
+        0.1277,
+        0.259389
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_02",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 2805,
+      "edges": 5335,
+      "faces": 2489,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 2489,
+        "1": 0
+      },
+      "uvBounds": [
+        0.11765,
+        0.10714,
+        0.76471,
+        0.92857
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_02",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_02_OpaqueSurface",
+              "path": "//textures\\fruit_02.png",
+              "size": [
+                68,
+                112
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_03",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.100911,
+        0.127733,
+        0.268976
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_03",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 2986,
+      "edges": 5670,
+      "faces": 2653,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 2653,
+        "1": 0
+      },
+      "uvBounds": [
+        0.11594,
+        0.08772,
+        0.75362,
+        0.92982
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_03",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_03_OpaqueSurface",
+              "path": "//textures\\fruit_03.png",
+              "size": [
+                69,
+                114
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_04",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.107791,
+        0.127559,
+        0.261929
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_04",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 3123,
+      "edges": 5957,
+      "faces": 2815,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 2815,
+        "1": 0
+      },
+      "uvBounds": [
+        0.1194,
+        0.07339,
+        0.8209,
+        0.92661
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_04",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_04_OpaqueSurface",
+              "path": "//textures\\fruit_04.png",
+              "size": [
+                67,
+                109
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_05",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.084857,
+        0.127313,
+        0.238749
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_05",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 2171,
+      "edges": 4101,
+      "faces": 1893,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 1893,
+        "1": 0
+      },
+      "uvBounds": [
+        0.12698,
+        0.08081,
+        0.71429,
+        0.91919
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_05",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_05_OpaqueSurface",
+              "path": "//textures\\fruit_05.png",
+              "size": [
+                63,
+                99
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_06",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.086028,
+        0.1249,
+        0.182086
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_06",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 1225,
+      "edges": 2295,
+      "faces": 1051,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 1051,
+        "1": 0
+      },
+      "uvBounds": [
+        0.17391,
+        0.14815,
+        0.78261,
+        0.87654
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_06",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_06_OpaqueSurface",
+              "path": "//textures\\fruit_06.png",
+              "size": [
+                46,
+                81
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_07",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.080109,
+        0.12344,
+        0.104773
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_07",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 83,
+      "edges": 130,
+      "faces": 45,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 45,
+        "1": 0
+      },
+      "uvBounds": [
+        0.36364,
+        0.2619,
+        0.59091,
+        0.78571
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_07",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_07_OpaqueSurface",
+              "path": "//textures\\fruit_07.png",
+              "size": [
+                22,
+                42
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_08",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.068155,
+        0.126675,
+        0.167782
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_08",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 1032,
+      "edges": 1933,
+      "faces": 886,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 886,
+        "1": 0
+      },
+      "uvBounds": [
+        0.2,
+        0.32632,
+        0.7,
+        0.91579
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_08",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_08_OpaqueSurface",
+              "path": "//textures\\fruit_08.png",
+              "size": [
+                50,
+                95
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_09",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.103204,
+        0.127583,
+        0.178531
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_09",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 2142,
+      "edges": 4105,
+      "faces": 1934,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 1934,
+        "1": 0
+      },
+      "uvBounds": [
+        0.125,
+        0.34951,
+        0.82812,
+        0.92233
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_09",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_09_OpaqueSurface",
+              "path": "//textures\\fruit_09.png",
+              "size": [
+                64,
+                103
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_10",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.110084,
+        0.127593,
+        0.182741
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_10",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 2391,
+      "edges": 4609,
+      "faces": 2187,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 2187,
+        "1": 0
+      },
+      "uvBounds": [
+        0.12121,
+        0.36111,
+        0.84848,
+        0.92593
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_10",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_10_OpaqueSurface",
+              "path": "//textures\\fruit_10.png",
+              "size": [
+                66,
+                108
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_11",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.098617,
+        0.127149,
+        0.19486
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_11",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 2198,
+      "edges": 4198,
+      "faces": 1974,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 1974,
+        "1": 0
+      },
+      "uvBounds": [
+        0.12903,
+        0.27451,
+        0.82258,
+        0.92157
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_11",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_11_OpaqueSurface",
+              "path": "//textures\\fruit_11.png",
+              "size": [
+                62,
+                102
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_12",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.084029,
+        0.126916,
+        0.200355
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_12",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 1421,
+      "edges": 2678,
+      "faces": 1235,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 1235,
+        "1": 0
+      },
+      "uvBounds": [
+        0.17021,
+        0.16667,
+        0.80851,
+        0.91111
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_12",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_12_OpaqueSurface",
+              "path": "//textures\\fruit_12.png",
+              "size": [
+                47,
+                90
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_13",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.052733,
+        0.122235,
+        0.062818
+      ],
+      "materials": [
+        "V3_PreservedPixels_fruit_13",
+        "V3_Banana_Fruit_GreenGold"
+      ],
+      "vertices": 33,
+      "edges": 48,
+      "faces": 16,
+      "uvLayers": [
+        "SourcePixel_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 16,
+        "1": 0
+      },
+      "uvBounds": [
+        0.4,
+        0.28205,
+        0.55,
+        0.58974
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_PreservedPixels_fruit_13",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_13_OpaqueSurface",
+              "path": "//textures\\fruit_13.png",
+              "size": [
+                20,
+                39
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        },
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_sheath_center",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.213762,
+        0.139533,
+        0.546578
+      ],
+      "materials": [
+        "V3_Sheath_Underside"
+      ],
+      "vertices": 165,
+      "edges": 304,
+      "faces": 140,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 140
+      },
+      "materialDetails": [
+        {
+          "name": "V3_Sheath_Underside",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_sheath_left",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.252277,
+        0.140151,
+        0.761672
+      ],
+      "materials": [
+        "V3_Sheath_Underside"
+      ],
+      "vertices": 165,
+      "edges": 304,
+      "faces": 140,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 140
+      },
+      "materialDetails": [
+        {
+          "name": "V3_Sheath_Underside",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    },
+    {
+      "name": "V3_Volumetric_sheath_right",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.23437,
+        0.140594,
+        0.775948
+      ],
+      "materials": [
+        "V3_Sheath_Underside"
+      ],
+      "vertices": 165,
+      "edges": 304,
+      "faces": 140,
+      "uvLayers": [],
+      "materialFaceCounts": {
+        "0": 140
+      },
+      "materialDetails": [
+        {
+          "name": "V3_Sheath_Underside",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        }
+      ]
+    }
+  ]
+}

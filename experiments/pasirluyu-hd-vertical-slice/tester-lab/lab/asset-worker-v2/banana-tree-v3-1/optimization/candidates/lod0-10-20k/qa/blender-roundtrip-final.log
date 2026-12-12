@@ -1,0 +1,75 @@
+﻿11:53:23 | INFO: Data are loaded, start creating Blender stuff
+11:53:23 | INFO: Blender create Mesh node V3_LeafMidrib_leaf_left_upper_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Petiole_UpperLeft_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Surface_leaf_left_upper
+11:53:23 | INFO: Blender create Mesh node V3_LeafMidrib_leaf_upper_center_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Petiole_Upright_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Surface_leaf_upper_center
+11:53:23 | INFO: Blender create Mesh node V3_LeafMidrib_leaf_upper_right_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Petiole_UpperRight_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Surface_leaf_upper_right
+11:53:23 | INFO: Blender create Mesh node V3_LeafMidrib_leaf_right_middle_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Petiole_RightMiddle_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Surface_leaf_right_middle
+11:53:23 | INFO: Blender create Mesh node V3_LeafMidrib_leaf_low_left_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Petiole_LowLeft_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Surface_leaf_low_left
+11:53:23 | INFO: Blender create Mesh node V3_LeafMidrib_leaf_small_low_left_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Petiole_SmallLowLeft_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Surface_leaf_small_low_left
+11:53:23 | INFO: Blender create Mesh node V31_Banana_Peduncle_SourceAnchored_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Inferred_TrunkFiber_01_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Inferred_TrunkFiber_02_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Inferred_TrunkFiber_03_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Inferred_TrunkFiber_04_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Inferred_TrunkFiber_05_CurveData
+11:53:23 | INFO: Blender create Mesh node V3_Surface_fruit_calyx
+11:53:23 | INFO: Blender create Mesh node V3_Surface_fruit_crown
+11:53:23 | INFO: Blender create Mesh node V3_Surface_sheath_center.001
+11:53:23 | INFO: Blender create Mesh node V3_Surface_sheath_left.001
+11:53:23 | INFO: Blender create Mesh node V3_Surface_sheath_right.001
+11:53:23 | INFO: Blender create Mesh node V3_Blossom_Volume_Mesh
+11:53:23 | INFO: Blender create Mesh node V3_fruit_01_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_02_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_03_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_04_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_05_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_06_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_07_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_08_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_09_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_10_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_11_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_12_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_fruit_13_SilhouetteVolume_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_Volumetric_sheath_center_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_Volumetric_sheath_left_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_Volumetric_sheath_right_Mesh.001
+11:53:23 | INFO: Blender create Mesh node V3_Tapered_Pseudostem_Mesh.001
+11:53:23 | INFO: glTF import finished in 0.11s
+{
+  "status": "PASS",
+  "checks": {
+    "glbVersion2": true,
+    "meshObjectsImported": true,
+    "allTexturedMeshesHaveUV": true,
+    "embeddedImageResources": true,
+    "textureDefinitionsPresent": true,
+    "groundPivotWithinOneCm": true,
+    "expectedThreeUnitHeight": true
+  },
+  "roundTrip": {
+    "meshObjects": 47,
+    "triangles": 15147,
+    "dimensions": [
+      2.888914,
+      1.737363,
+      3.005576
+    ],
+    "materialsImported": 34,
+    "imagesImported": 27
+  }
+}
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:33:45)
+
+Blender quit

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "inputImagesUnmodified": true,
+  "evidence": [
+    "banana-tree-v3/qa/v2-audit/v2-turntable-annotated.png",
+    "banana-tree-v3/qa/v2-audit/source-coordinate-grid.png",
+    "banana-tree-v3/qa/v2-audit/source-leaf-and-fruit-detail.png",
+    "banana-tree-v3/qa/v2-audit/source-and-golden-references.png"
+  ],
+  "measurementSource": "V2 runtime profile-run.json and visual-comparison-report.json",
+  "assessmentType": "Measured flags and alpha bounds are machine recorded; foliage/identity captions are subjective reviewer observations."
+}

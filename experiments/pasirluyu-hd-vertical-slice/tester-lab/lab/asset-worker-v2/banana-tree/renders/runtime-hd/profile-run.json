@@ -1,0 +1,145 @@
+{
+  "profile": "runtime-hd",
+  "resolution": [
+    1024,
+    1024
+  ],
+  "samples": 64,
+  "denoise": true,
+  "device": "CPU",
+  "cameraProjection": "ORTHO",
+  "cameraElevationDeg": 25,
+  "renderCount": 8,
+  "renders": [
+    {
+      "angleDeg": 0,
+      "path": "banana-tree-v2-angle-000.png",
+      "seconds": 28.8124,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "samples": 64,
+      "denoise": true,
+      "sourceDetailOnly": true,
+      "volumetricOnly": false,
+      "device": "CPU",
+      "threadsMode": "FIXED",
+      "threads": 4
+    },
+    {
+      "angleDeg": 45,
+      "path": "banana-tree-v2-angle-045.png",
+      "seconds": 30.4663,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "samples": 64,
+      "denoise": true,
+      "sourceDetailOnly": false,
+      "volumetricOnly": true,
+      "device": "CPU",
+      "threadsMode": "FIXED",
+      "threads": 4
+    },
+    {
+      "angleDeg": 90,
+      "path": "banana-tree-v2-angle-090.png",
+      "seconds": 18.0776,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "samples": 64,
+      "denoise": true,
+      "sourceDetailOnly": false,
+      "volumetricOnly": true,
+      "device": "CPU",
+      "threadsMode": "FIXED",
+      "threads": 4
+    },
+    {
+      "angleDeg": 135,
+      "path": "banana-tree-v2-angle-135.png",
+      "seconds": 28.2249,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "samples": 64,
+      "denoise": true,
+      "sourceDetailOnly": false,
+      "volumetricOnly": true,
+      "device": "CPU",
+      "threadsMode": "FIXED",
+      "threads": 4
+    },
+    {
+      "angleDeg": 180,
+      "path": "banana-tree-v2-angle-180.png",
+      "seconds": 35.4292,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "samples": 64,
+      "denoise": true,
+      "sourceDetailOnly": false,
+      "volumetricOnly": true,
+      "device": "CPU",
+      "threadsMode": "FIXED",
+      "threads": 4
+    },
+    {
+      "angleDeg": 225,
+      "path": "banana-tree-v2-angle-225.png",
+      "seconds": 28.5037,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "samples": 64,
+      "denoise": true,
+      "sourceDetailOnly": false,
+      "volumetricOnly": true,
+      "device": "CPU",
+      "threadsMode": "FIXED",
+      "threads": 4
+    },
+    {
+      "angleDeg": 270,
+      "path": "banana-tree-v2-angle-270.png",
+      "seconds": 17.2984,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "samples": 64,
+      "denoise": true,
+      "sourceDetailOnly": false,
+      "volumetricOnly": true,
+      "device": "CPU",
+      "threadsMode": "FIXED",
+      "threads": 4
+    },
+    {
+      "angleDeg": 315,
+      "path": "banana-tree-v2-angle-315.png",
+      "seconds": 30.4255,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "samples": 64,
+      "denoise": true,
+      "sourceDetailOnly": false,
+      "volumetricOnly": true,
+      "device": "CPU",
+      "threadsMode": "FIXED",
+      "threads": 4
+    }
+  ],
+  "totalRenderSeconds": 217.238,
+  "blenderVersion": "4.5.17 LTS"
+}

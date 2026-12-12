@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "assetId": "PSL02-BANANA-01",
+  "status": "TESTER_CANDIDATE_NOT_PRODUCTION_APPROVED",
+  "testerFirstPolicy": true,
+  "integrationMode": "isolated-static-tester-lab",
+  "testerRoute": "/lab/asset-worker-v2/banana-tree/",
+  "testerLandingFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/index.html",
+  "candidateViewer": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/index.html",
+  "qaStatus": "TECHNICAL_PASS_ART_REVIEW_PENDING",
+  "sourceFile": "game-assets/masters/psl02/candidates/banana-01.png",
+  "sourceUnchanged": true,
+  "sourceSHA256": "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+  "candidateFiles": {
+    "blend": "banana-tree-v2-master.blend",
+    "glb": "banana-tree-v2-master.glb",
+    "runtimeHDDirectory": "renders/runtime-hd/",
+    "master4K": "renders/master-4k/banana-tree-v2-angle-000.png",
+    "qaReport": "qa/visual-comparison-report.md",
+    "glbImportReport": "qa/glb-import-report.json",
+    "contactSheet": "qa/turntable-contact-sheet.png",
+    "sourceAudit": "qa/source-audit-summary.md",
+    "benchmark": "benchmarks/benchmark.json",
+    "benchmarkReport": "benchmarks/benchmark-report.md"
+  },
+  "productionAssetsChanged": false,
+  "productionRuntimeReplaced": false,
+  "deploymentRequestedOrPerformed": false,
+  "externalServices": false,
+  "cpuOnly": true,
+  "notes": [
+    "Tester Lab viewer is an isolated static review surface.",
+    "The main Tester Lab landing page links to the candidate viewer.",
+    "Oblique and rear views remain pending visual art-direction approval."
+  ]
+}

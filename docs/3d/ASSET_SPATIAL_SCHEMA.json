@@ -8,7 +8,7 @@
   "properties": {
     "schemaVersion": {"const": 1},
     "assetId": {"type": "string", "minLength": 1},
-    "assetCategory": {"type": "string", "enum": ["vegetation", "crop", "rock", "building", "fence", "water", "mechanical", "humanoid", "animal", "ambient", "prop"]},
+    "assetCategory": {"type": "string", "enum": ["vegetation", "crop", "rock", "building", "fence", "water", "mechanical", "humanoid", "animal", "ambient", "prop", "terrain", "infrastructure", "interior", "tool", "food-item", "service-prop"]},
     "profileId": {"type": "string", "minLength": 1},
     "status": {"enum": ["NOT_STARTED", "IN_PROGRESS", "TECHNICAL_PASS", "DOCKER_INTEGRATED", "RUNTIME_PASS", "VISUAL_REVIEW_REQUIRED", "OWNER_APPROVAL_REQUIRED", "APPROVED", "BLOCKED"]},
     "units": {"enum": ["logical-pixels", "world-units"]},

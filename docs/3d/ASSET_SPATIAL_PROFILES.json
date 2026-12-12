@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "title": "YZ Farm Life category spatial profiles",
+  "sourceSchema": "docs/3d/ASSET_SPATIAL_SCHEMA.json",
+  "units": "logical-pixels",
+  "legacyGrid": {
+    "tilePixels": 20,
+    "rule": "Measure in the active consumer. A tile size is a coordinate unit, not a default display size."
+  },
+  "profiles": {
+    "vegetation": {
+      "assetCategory": "vegetation",
+      "anchor": "Visible trunk/root contact; use the trunk base, never the alpha-canvas edge.",
+      "scale": "Record visible alpha bounds at the existing instance. Preserve owner-specific legacy scale until visual review approves a Lab calibration.",
+      "collision": "Inherit the existing model footprint and areaBlocked data. Canopy bounds never create collision.",
+      "navigation": "Inherit the existing navigation map; canopy is visual-only.",
+      "depth": "Sort by root groundY; foliage may occlude actors only where the existing renderer already permits it.",
+      "interaction": "Preserve the existing owner tile and approach tile.",
+      "acceptance": ["root contact within 1 logical pixel of the bound anchor", "all animation frames use the same scale and pivot", "no new blocked tiles"]
+    },
+    "crop": {
+      "assetCategory": "crop",
+      "anchor": "Crop plot center and soil plane from the active farm model.",
+      "scale": "Measure each growth stage against one plot contract; do not resize a stage independently.",
+      "collision": "Inherit plot and crop state from the model.",
+      "navigation": "Inherit the active plot policy; visual growth does not alter reachability.",
+      "depth": "Use the existing soil, crop and actor layer order.",
+      "interaction": "Keep planting, watering and harvest on existing plot coordinates.",
+      "acceptance": ["stage bounds share one plot anchor", "watering and harvest states still render from model state", "no reachability regression"]
+    },
+    "rock": {
+      "assetCategory": "rock",
+      "anchor": "Lowest visible ground-contact point, centered on the existing object position.",
+      "scale": "Measure visible bounds, not source canvas dimensions.",
+      "collision": "Decorative rocks inherit current collision; new collision requires an explicit model footprint.",
+      "navigation": "Do not derive navigation blockage from image bounds.",
+      "depth": "GroundY sort, retaining the existing foreground/background placement.",
+      "interaction": "None unless the active model already defines one.",
+      "acceptance": ["ground contact within 1 logical pixel", "existing passability unchanged", "no transparent padding shifts"]
+    },
+    "building": {
+      "assetCategory": "building",
+      "anchor": "Tile-origin and ground plane of the composed building, with explicit module offsets.",
+      "scale": "Calibrate the whole building against the player and approved Legacy footprint before fitting modules.",
+      "collision": "Use explicit model collision polygons for walls, doors and service counters.",
+      "navigation": "Keep door approach tiles and all existing paths reachable.",
+      "depth": "Separate roof, facade, openings and foreground trim into the same established layers.",
+      "interaction": "Preserve existing door/service points and schedules.",
+      "acceptance": ["door center aligns within 1 logical pixel", "footprint and walkable approach match model data", "interior transitions and saves remain unchanged"]
+    },
+    "fence": {
+      "assetCategory": "fence",
+      "anchor": "Segment endpoint or pivot named by the owner contract; orientation is cardinal where applicable.",
+      "scale": "Segment length must match its measured gap; do not tile a non-seamless image by assumption.",
+      "collision": "Represent blocking edges separately from sprite bounds; gates keep their existing state and opening.",
+      "navigation": "Preserve current path graph and gate transitions.",
+      "depth": "Sort by segment ground line; retain foreground posts and background rails ordering.",
+      "interaction": "Only existing gate/door interaction points are active.",
+      "acceptance": ["endpoints meet within 1 logical pixel", "no gaps or doubled posts at joins", "path reachability is unchanged"]
+    },
+    "water": {
+      "assetCategory": "water",
+      "anchor": "Source/sink connector or tile corner specified by the current flow model.",
+      "scale": "Measure against the existing channel width and tile grid.",
+      "collision": "Inherit the existing water/bridge model; sprite pixels never define a collision boundary.",
+      "navigation": "Preserve crossings, irrigation and sluice rules.",
+      "depth": "Retain the current ground, water, bank, bridge and foreground ordering.",
+      "interaction": "Keep the existing water source, sluice and irrigation interaction tiles.",
+      "acceptance": ["connected edges meet within 1 logical pixel", "flow state follows the model", "crossings and irrigation remain functional"]
+    },
+    "mechanical": {
+      "assetCategory": "mechanical",
+      "anchor": "Use one shared anchor and display rectangle across all states of the same mechanism.",
+      "scale": "Calibrate the visible state set as a group against the current mechanism footprint.",
+      "collision": "Inherit existing model collision; visual state changes add none.",
+      "navigation": "State swaps cannot change navigation unless the model already defines that behavior.",
+      "depth": "Inherit the mechanism's current renderer layer and depth anchor.",
+      "interaction": "Drive every visual variant from the canonical model state; preserve interaction tile and approach.",
+      "acceptance": ["all states share identical display size and anchor", "state changes update only the intended visuals", "mechanic and save-state tests pass"]
+    },
+    "humanoid": {
+      "assetCategory": "humanoid",
+      "anchor": "Feet midpoint from the approved standing reference.",
+      "scale": "Use the pinned character reference and one scale per animation set.",
+      "collision": "Keep hitboxes and collision in the game model, separate from visible alpha bounds.",
+      "navigation": "Preserve movement grid, reachability and interaction range.",
+      "depth": "Sort by feet Y and preserve established foreground occlusion.",
+      "interaction": "Use existing interaction and attachment sockets.",
+      "acceptance": ["foot pivot alignment within 1 logical pixel", "no frame-by-frame rescaling", "all active directions and save/reload behavior pass"]
+    },
+    "animal": {
+      "assetCategory": "animal",
+      "anchor": "Ground contact at the body center; use a stable pivot across frames.",
+      "scale": "Measure occupied visible bounds across all required poses.",
+      "collision": "Inherit the current animal model footprint and behavior.",
+      "navigation": "Preserve movement and approach behavior from the model.",
+      "depth": "GroundY sort with existing actor overlap rules.",
+      "interaction": "Preserve active care/inspect targets and approach tiles.",
+      "acceptance": ["frame anchors remain stable within 1 logical pixel", "interaction remains reachable", "no model-state regression"]
+    },
+    "ambient": {
+      "assetCategory": "ambient",
+      "anchor": "Explicit effect origin or emitter point, not an inferred object base.",
+      "scale": "Measure at the actual render resolution and duration.",
+      "collision": "None unless the existing model explicitly defines an effect volume.",
+      "navigation": "Visual effect only; preserve current navigation.",
+      "depth": "Use the existing effect layer and screen/scene coordinate space.",
+      "interaction": "None; visibility follows existing time/weather/activity state.",
+      "acceptance": ["effect follows canonical state", "no input or navigation changes", "reduced-motion behavior remains respected"]
+    },
+    "prop": {
+      "assetCategory": "prop",
+      "anchor": "Support-surface contact or explicit held-item socket from the owner contract.",
+      "scale": "Measure visible bounds at the actual in-game use, not catalog/export resolution.",
+      "collision": "Inherit existing model collision; visual bounds do not create obstacles.",
+      "navigation": "Keep current paths and service access clear.",
+      "depth": "Use the existing owner layer, actor-relative order and occlusion rules.",
+      "interaction": "Preserve existing action target, schedule and inventory semantics.",
+      "acceptance": ["contact or socket alignment within 1 logical pixel", "no new collision", "state, inventory and save behavior remain unchanged"]
+    },
+    "terrain": {
+      "assetCategory": "terrain",
+      "anchor": "Tile corner or seam vertex named by the terrain atlas contract.",
+      "scale": "Match the active tile grid exactly; preserve source texel intent and existing sampling mode.",
+      "collision": "Inherit the terrain model; texture pixels cannot change walkability.",
+      "navigation": "Keep terrain type and movement costs from model data.",
+      "depth": "Ground layer below props and actors.",
+      "interaction": "None unless terrain mechanics already define one.",
+      "acceptance": ["all seams align at tile edges", "no gaps at map boundaries", "walkability and movement costs are unchanged"]
+    },
+    "infrastructure": {
+      "assetCategory": "infrastructure",
+      "anchor": "Named route endpoint, road centerline, deck corner or drainage connector.",
+      "scale": "Measure segment length and width from the active map geometry.",
+      "collision": "Keep route/collision geometry in model data, separate from art.",
+      "navigation": "Preserve every connected route, crossing and access point.",
+      "depth": "Retain established road, shoulder, curb, bridge and foreground ordering.",
+      "interaction": "Keep existing transport and crossing rules.",
+      "acceptance": ["segment endpoints connect within 1 logical pixel", "route graph and crossing access remain unchanged", "no sprite-derived navigation changes"]
+    },
+    "interior": {
+      "assetCategory": "interior",
+      "anchor": "Room-local tile origin or support plane, registered to the active room dimensions.",
+      "scale": "Match the room grid and existing furniture footprint; calibrate assembled groups together.",
+      "collision": "Use existing furniture/wall collision data only.",
+      "navigation": "Preserve door entry, exit and indoor paths.",
+      "depth": "Use the room's current wall, furniture, actor and foreground layers.",
+      "interaction": "Retain current furniture targets, room transitions and schedules.",
+      "acceptance": ["room bounds and doors align", "all current interior routes remain reachable", "entry/exit and saves remain unchanged"]
+    },
+    "tool": {
+      "assetCategory": "tool",
+      "anchor": "Measured hand grip or inventory-icon center, selected by the actual consumer.",
+      "scale": "Record held-world and inventory-icon scales separately.",
+      "collision": "No new world collision from held art; tool effects remain model-driven.",
+      "navigation": "Preserve movement and action reach while equipped.",
+      "depth": "Use the existing hand socket and facing-dependent layer.",
+      "interaction": "Preserve selected tool IDs, action timing and save state.",
+      "acceptance": ["grip socket alignment within 1 logical pixel", "held and icon variants are not silently interchanged", "all existing tool actions still work"]
+    },
+    "food-item": {
+      "assetCategory": "food-item",
+      "anchor": "Catalog center or attachment socket explicitly named by its consumer.",
+      "scale": "Track world, catalog, held and consumed-state scales independently.",
+      "collision": "None unless the current model defines a placed object.",
+      "navigation": "No navigation effects unless the gameplay model already defines them.",
+      "depth": "Follow the existing hand, plate, table or inventory layer for that consumer.",
+      "interaction": "Preserve item IDs, quantities, rewards, consumption and save behavior.",
+      "acceptance": ["variants share their intended attachment anchor", "item/economy effects occur once", "inventory and reload regressions are absent"]
+    },
+    "service-prop": {
+      "assetCategory": "service-prop",
+      "anchor": "Support-surface contact bound to the active service owner and counter/bench.",
+      "scale": "Measure against the service fixture and player using the actual world renderer.",
+      "collision": "Inherit the existing service fixture collision.",
+      "navigation": "Preserve approach and customer access tiles.",
+      "depth": "Keep service surface, prop and actor ordering from the current renderer.",
+      "interaction": "Keep owner, schedule, interaction target and service behavior unchanged.",
+      "acceptance": ["prop touches the correct support surface", "owner approach remains reachable", "interaction and schedule are unchanged"]
+    }
+  },
+  "promotionRule": "A category profile defines measurement and preservation rules; it does not invent an owner binding, placement, scale, collision polygon or approval. Each candidate must attach a measured contract and runtime evidence before admission."
+}

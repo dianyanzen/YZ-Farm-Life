@@ -1,0 +1,835 @@
+{
+  "status": "PASS",
+  "blenderVersion": "4.5.17 LTS",
+  "cpuOnly": true,
+  "glb": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\optimization\\candidates\\lod2-0.5-2k-ratio-0045\\banana-tree-lod2-0.5-2k-ratio-0045.glb",
+  "glbBytes": 2383964,
+  "glbJson": {
+    "nodes": 54,
+    "meshes": 47,
+    "materials": 30,
+    "textures": 23,
+    "images": 23,
+    "buffers": [
+      {
+        "byteLength": 2321508
+      }
+    ]
+  },
+  "roundTrip": {
+    "objectCount": 54,
+    "meshObjects": 47,
+    "triangles": 1703,
+    "boundsMin": [
+      -1.401424,
+      -0.896755,
+      -0.000438
+    ],
+    "boundsMax": [
+      1.486696,
+      0.846796,
+      3.019884
+    ],
+    "dimensions": [
+      2.88812,
+      1.743551,
+      3.020322
+    ],
+    "materialsImported": 32,
+    "imagesImported": 25,
+    "missingUVObjects": [],
+    "meshInventory": [
+      {
+        "name": "V3_LeafMidrib_leaf_left_upper",
+        "vertices": 20,
+        "faces": 22,
+        "triangles": 22,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_LeafVein_GoldenGreen"
+        ]
+      },
+      {
+        "name": "V3_Petiole_UpperLeft",
+        "vertices": 11,
+        "faces": 10,
+        "triangles": 10,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Petiole_WarmGreen"
+        ]
+      },
+      {
+        "name": "V3_Textured_leaf_left_upper",
+        "vertices": 32,
+        "faces": 60,
+        "triangles": 60,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_leaf_left_upper"
+        ]
+      },
+      {
+        "name": "V3_LeafMidrib_leaf_upper_center",
+        "vertices": 20,
+        "faces": 22,
+        "triangles": 22,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_LeafVein_GoldenGreen"
+        ]
+      },
+      {
+        "name": "V3_Petiole_Upright",
+        "vertices": 7,
+        "faces": 4,
+        "triangles": 4,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Petiole_WarmGreen"
+        ]
+      },
+      {
+        "name": "V3_Textured_leaf_upper_center",
+        "vertices": 26,
+        "faces": 48,
+        "triangles": 48,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_leaf_upper_center"
+        ]
+      },
+      {
+        "name": "V3_LeafMidrib_leaf_upper_right",
+        "vertices": 20,
+        "faces": 22,
+        "triangles": 22,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_LeafVein_GoldenGreen"
+        ]
+      },
+      {
+        "name": "V3_Petiole_UpperRight",
+        "vertices": 7,
+        "faces": 4,
+        "triangles": 4,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Petiole_WarmGreen"
+        ]
+      },
+      {
+        "name": "V3_Textured_leaf_upper_right",
+        "vertices": 40,
+        "faces": 76,
+        "triangles": 76,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_leaf_upper_right"
+        ]
+      },
+      {
+        "name": "V3_LeafMidrib_leaf_right_middle",
+        "vertices": 20,
+        "faces": 22,
+        "triangles": 22,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_LeafVein_GoldenGreen"
+        ]
+      },
+      {
+        "name": "V3_Petiole_RightMiddle",
+        "vertices": 7,
+        "faces": 4,
+        "triangles": 4,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Petiole_WarmGreen"
+        ]
+      },
+      {
+        "name": "V3_Textured_leaf_right_middle",
+        "vertices": 40,
+        "faces": 76,
+        "triangles": 76,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_leaf_right_middle"
+        ]
+      },
+      {
+        "name": "V3_LeafMidrib_leaf_low_left",
+        "vertices": 20,
+        "faces": 22,
+        "triangles": 22,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_LeafVein_GoldenGreen"
+        ]
+      },
+      {
+        "name": "V3_Petiole_LowLeft",
+        "vertices": 7,
+        "faces": 4,
+        "triangles": 4,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Petiole_WarmGreen"
+        ]
+      },
+      {
+        "name": "V3_Textured_leaf_low_left",
+        "vertices": 38,
+        "faces": 72,
+        "triangles": 72,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_leaf_low_left"
+        ]
+      },
+      {
+        "name": "V3_LeafMidrib_leaf_small_low_left",
+        "vertices": 20,
+        "faces": 22,
+        "triangles": 22,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_LeafVein_GoldenGreen"
+        ]
+      },
+      {
+        "name": "V3_Petiole_SmallLowLeft",
+        "vertices": 6,
+        "faces": 4,
+        "triangles": 4,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Petiole_WarmGreen"
+        ]
+      },
+      {
+        "name": "V3_Textured_leaf_small_low_left",
+        "vertices": 14,
+        "faces": 24,
+        "triangles": 24,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_leaf_small_low_left"
+        ]
+      },
+      {
+        "name": "V31_Banana_Peduncle_SourceAnchored",
+        "vertices": 10,
+        "faces": 10,
+        "triangles": 10,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Petiole_WarmGreen"
+        ]
+      },
+      {
+        "name": "V3_Inferred_TrunkFiber_01.001",
+        "vertices": 15,
+        "faces": 16,
+        "triangles": 16,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Pseudostem_InferredFibers"
+        ]
+      },
+      {
+        "name": "V3_Inferred_TrunkFiber_02.001",
+        "vertices": 22,
+        "faces": 24,
+        "triangles": 24,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Pseudostem_InferredFibers"
+        ]
+      },
+      {
+        "name": "V3_Inferred_TrunkFiber_03.001",
+        "vertices": 17,
+        "faces": 17,
+        "triangles": 17,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Pseudostem_InferredFibers"
+        ]
+      },
+      {
+        "name": "V3_Inferred_TrunkFiber_04.001",
+        "vertices": 15,
+        "faces": 16,
+        "triangles": 16,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Pseudostem_InferredFibers"
+        ]
+      },
+      {
+        "name": "V3_Inferred_TrunkFiber_05.001",
+        "vertices": 14,
+        "faces": 16,
+        "triangles": 16,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Pseudostem_InferredFibers"
+        ]
+      },
+      {
+        "name": "V3_Textured_fruit_calyx",
+        "vertices": 8,
+        "faces": 12,
+        "triangles": 12,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_fruit_calyx"
+        ]
+      },
+      {
+        "name": "V3_Textured_fruit_crown",
+        "vertices": 6,
+        "faces": 8,
+        "triangles": 8,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_fruit_crown"
+        ]
+      },
+      {
+        "name": "V3_Textured_sheath_center.001",
+        "vertices": 7,
+        "faces": 10,
+        "triangles": 10,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_sheath_center"
+        ]
+      },
+      {
+        "name": "V3_Textured_sheath_left.001",
+        "vertices": 10,
+        "faces": 16,
+        "triangles": 16,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_sheath_left"
+        ]
+      },
+      {
+        "name": "V3_Textured_sheath_right.001",
+        "vertices": 8,
+        "faces": 12,
+        "triangles": 12,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedHD_sheath_right"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_Banana_Blossom",
+        "vertices": 10,
+        "faces": 4,
+        "triangles": 4,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Blossom_DeepMauve",
+          "V3_PreservedHD_blossom"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_01.001",
+        "vertices": 108,
+        "faces": 64,
+        "triangles": 64,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedPixels_fruit_01",
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_02.001",
+        "vertices": 134,
+        "faces": 66,
+        "triangles": 66,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedPixels_fruit_02",
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_03.001",
+        "vertices": 207,
+        "faces": 191,
+        "triangles": 191,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedPixels_fruit_03",
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_04.001",
+        "vertices": 145,
+        "faces": 100,
+        "triangles": 100,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedPixels_fruit_04",
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_05.001",
+        "vertices": 126,
+        "faces": 70,
+        "triangles": 70,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedPixels_fruit_05",
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_06.001",
+        "vertices": 72,
+        "faces": 56,
+        "triangles": 56,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedPixels_fruit_06",
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_07.001",
+        "vertices": 3,
+        "faces": 1,
+        "triangles": 1,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_08.001",
+        "vertices": 60,
+        "faces": 20,
+        "triangles": 20,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_09.001",
+        "vertices": 94,
+        "faces": 79,
+        "triangles": 79,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedPixels_fruit_09",
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_10.001",
+        "vertices": 105,
+        "faces": 137,
+        "triangles": 137,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedPixels_fruit_10",
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_11.001",
+        "vertices": 143,
+        "faces": 172,
+        "triangles": 172,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedPixels_fruit_11",
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_12.001",
+        "vertices": 65,
+        "faces": 59,
+        "triangles": 59,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_PreservedPixels_fruit_12",
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_fruit_13.001",
+        "vertices": 6,
+        "faces": 2,
+        "triangles": 2,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Banana_Fruit_GreenGold"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_sheath_center.001",
+        "vertices": 3,
+        "faces": 1,
+        "triangles": 1,
+        "uvLayers": [],
+        "materials": [
+          "V3_Sheath_Underside"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_sheath_left.001",
+        "vertices": 3,
+        "faces": 1,
+        "triangles": 1,
+        "uvLayers": [],
+        "materials": [
+          "V3_Sheath_Underside"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_sheath_right.001",
+        "vertices": 3,
+        "faces": 1,
+        "triangles": 1,
+        "uvLayers": [],
+        "materials": [
+          "V3_Sheath_Underside"
+        ]
+      },
+      {
+        "name": "V3_Volumetric_Tapered_Pseudostem.001",
+        "vertices": 12,
+        "faces": 4,
+        "triangles": 4,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "V3_Pseudostem_WarmBrown",
+          "V3_PreservedHD_trunk_core"
+        ]
+      }
+    ],
+    "materialInventory": [
+      {
+        "name": "Dots Stroke",
+        "useNodes": false,
+        "imageNodes": []
+      },
+      {
+        "name": "Material",
+        "useNodes": true,
+        "imageNodes": []
+      },
+      {
+        "name": "V3_Banana_Fruit_GreenGold",
+        "useNodes": true,
+        "imageNodes": []
+      },
+      {
+        "name": "V3_Blossom_DeepMauve",
+        "useNodes": true,
+        "imageNodes": []
+      },
+      {
+        "name": "V3_LeafVein_GoldenGreen",
+        "useNodes": true,
+        "imageNodes": []
+      },
+      {
+        "name": "V3_Petiole_WarmGreen",
+        "useNodes": true,
+        "imageNodes": []
+      },
+      {
+        "name": "V3_PreservedHD_blossom",
+        "useNodes": true,
+        "imageNodes": [
+          "blossom"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_fruit_calyx",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_calyx"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_fruit_crown",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_crown"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_leaf_left_upper",
+        "useNodes": true,
+        "imageNodes": [
+          "leaf_left_upper"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_leaf_low_left",
+        "useNodes": true,
+        "imageNodes": [
+          "leaf_low_left"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_leaf_right_middle",
+        "useNodes": true,
+        "imageNodes": [
+          "leaf_right_middle"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_leaf_small_low_left",
+        "useNodes": true,
+        "imageNodes": [
+          "leaf_small_low_left"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_leaf_upper_center",
+        "useNodes": true,
+        "imageNodes": [
+          "leaf_upper_center"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_leaf_upper_right",
+        "useNodes": true,
+        "imageNodes": [
+          "leaf_upper_right"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_sheath_center",
+        "useNodes": true,
+        "imageNodes": [
+          "sheath_center"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_sheath_left",
+        "useNodes": true,
+        "imageNodes": [
+          "sheath_left"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_sheath_right",
+        "useNodes": true,
+        "imageNodes": [
+          "sheath_right"
+        ]
+      },
+      {
+        "name": "V3_PreservedHD_trunk_core",
+        "useNodes": true,
+        "imageNodes": [
+          "trunk_core"
+        ]
+      },
+      {
+        "name": "V3_PreservedPixels_fruit_01",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_01"
+        ]
+      },
+      {
+        "name": "V3_PreservedPixels_fruit_02",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_02"
+        ]
+      },
+      {
+        "name": "V3_PreservedPixels_fruit_03",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_03"
+        ]
+      },
+      {
+        "name": "V3_PreservedPixels_fruit_04",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_04"
+        ]
+      },
+      {
+        "name": "V3_PreservedPixels_fruit_05",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_05"
+        ]
+      },
+      {
+        "name": "V3_PreservedPixels_fruit_06",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_06"
+        ]
+      },
+      {
+        "name": "V3_PreservedPixels_fruit_09",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_09"
+        ]
+      },
+      {
+        "name": "V3_PreservedPixels_fruit_10",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_10"
+        ]
+      },
+      {
+        "name": "V3_PreservedPixels_fruit_11",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_11"
+        ]
+      },
+      {
+        "name": "V3_PreservedPixels_fruit_12",
+        "useNodes": true,
+        "imageNodes": [
+          "fruit_12"
+        ]
+      },
+      {
+        "name": "V3_Pseudostem_InferredFibers",
+        "useNodes": true,
+        "imageNodes": []
+      },
+      {
+        "name": "V3_Pseudostem_WarmBrown",
+        "useNodes": true,
+        "imageNodes": []
+      },
+      {
+        "name": "V3_Sheath_Underside",
+        "useNodes": true,
+        "imageNodes": []
+      }
+    ]
+  },
+  "checks": {
+    "glbVersion2": true,
+    "meshObjectsImported": true,
+    "allTexturedMeshesHaveUV": true,
+    "embeddedImageResources": true,
+    "textureDefinitionsPresent": true,
+    "groundPivotWithinOneCm": true,
+    "expectedThreeUnitHeight": true
+  },
+  "limitations": [
+    "Successful GLB round-trip checks interchange structure, not artistic approval.",
+    "Visual skin/material comparisons remain separately recorded."
+  ]
+}

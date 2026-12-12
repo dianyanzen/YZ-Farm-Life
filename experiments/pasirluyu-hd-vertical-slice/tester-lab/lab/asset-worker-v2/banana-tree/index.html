@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Banana Tree V2 — Asset Worker</title>
+<style>
+:root{color-scheme:dark;--bg:#17261a;--panel:#223626;--line:#53634c;--cream:#faefd6;--gold:#ffe8b6;--muted:#d9c8a0;--accent:#f1d393}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,40px)}h1,h2{font-family:Georgia,serif;color:var(--gold);line-height:1.2}h1{font-size:clamp(30px,5vw,46px);margin:0 0 8px}h2{font-size:24px;margin:30px 0 10px}p{max-width:70ch}.muted{color:var(--muted)}.status{display:inline-block;border:1px solid #a58a4e;border-radius:99px;padding:3px 11px;color:#ffe4a0;font-size:14px}
+.viewer{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.checker{display:grid;place-items:center;min-height:340px;border-radius:10px;background-color:#28372b;background-image:linear-gradient(45deg,#344336 25%,transparent 25%),linear-gradient(-45deg,#344336 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#344336 75%),linear-gradient(-45deg,transparent 75%,#344336 75%);background-size:28px 28px;background-position:0 0,0 14px,14px -14px,-14px 0}.checker img{display:block;width:min(100%,680px);height:auto;max-height:72vh;object-fit:contain}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.controls button,.controls input{accent-color:var(--accent)}button{background:var(--accent);border:0;border-radius:8px;padding:9px 13px;color:#30200f;font-weight:700;cursor:pointer}input[type=range]{flex:1;min-width:180px}#angle-label{min-width:55px;font-variant-numeric:tabular-nums}.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.links a,.back{color:#fff1cf}.card{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:18px}.card p{margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.report{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffd469;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/lab/">← Tester Lab</a>
+<h1>Banana Tree — Asset Worker V2</h1>
+<p><a href="compare.html">Buka V2 / V3 Compare Lab</a></p>
+<p class="status">Kandidat Tester · art review menunggu</p>
+<p>Pilot lokal dari master banana-01. Tampilan 0° memakai detail sumber pada relief melengkung; tujuh sudut lain menampilkan geometri daun, batang, tangkai, buah, dan jantung pisang yang terpisah. PNG master tidak berubah.</p>
+
+<section class="viewer" aria-label="Pratinjau putar delapan sudut">
+<div class="checker"><img id="turntable-image" src="renders/runtime-hd/banana-tree-v2-angle-000.png" alt="Pohon pisang 3D, sudut 0 derajat"></div>
+<div class="controls">
+<button id="previous" type="button" aria-label="Sudut sebelumnya">←</button>
+<input id="angle-slider" type="range" min="0" max="7" step="1" value="0" aria-label="Sudut rotasi pohon">
+<button id="next" type="button" aria-label="Sudut berikutnya">→</button>
+<strong id="angle-label">000°</strong>
+</div>
+<div class="links">
+<a href="banana-tree-v2-master.glb" download>Unduh model GLB</a>
+<a href="banana-tree-v2-master.blend" download>Unduh master BLEND</a>
+<a href="qa/turntable-contact-sheet.png">Lihat contact sheet</a>
+<a href="qa/visual-comparison-report.md">Baca laporan visual QA</a>
+<a href="qa/source-audit-summary.md">Baca audit master dan referensi</a>
+<a href="benchmarks/benchmark-report.md">Baca benchmark CPU dan RAM</a>
+<a href="qa/glb-import-report.json">Bukti impor GLB di Blender</a>
+</div>
+</section>
+
+<section class="card">
+<h2>Hasil QA</h2>
+<div class="grid">
+<p><strong>Lulus teknis:</strong> hash sumber terjaga, delapan PNG transparan, GLB berisi mesh terpisah, dan render CPU lokal.</p>
+<p><strong>Belum disetujui untuk art:</strong> detail tekstur dan siluet pada sudut oblique/belakang masih perlu tinjauan.</p>
+</div>
+<img class="report" src="qa/source-vs-front-angle.png" alt="Perbandingan master PNG dengan render depan 0 derajat">
+<p class="muted">Kandidat ini hanya ada di Tester Lab terisolasi. Aset Production dan runtime Production tidak diganti.</p>
+</section>
+</main>
+<script src="turntable.js" defer></script>
+</body>
+</html>

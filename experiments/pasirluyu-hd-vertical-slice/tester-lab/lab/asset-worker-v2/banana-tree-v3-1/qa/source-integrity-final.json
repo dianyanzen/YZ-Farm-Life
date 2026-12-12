@@ -1,0 +1,29 @@
+﻿{
+    "schemaVersion":  1,
+    "capturedUtc":  "2026-12-12T04:49:26.1683730Z",
+    "originalSource":  {
+                           "path":  "game-assets/masters/psl02/candidates/banana-01.png",
+                           "bytes":  1251101,
+                           "expectedSha256":  "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+                           "actualSha256":  "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+                           "status":  "MATCH"
+                       },
+    "v31MasterArtifacts":  [
+                               {
+                                   "path":  "master/banana-tree-v3-1-master.blend",
+                                   "bytes":  11566691,
+                                   "sha256":  "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989"
+                               },
+                               {
+                                   "path":  "master/banana-tree-v3-1-master.glb",
+                                   "bytes":  7308364,
+                                   "sha256":  "dd0d85e7ea170586b8265449152fd685b37c7cb34c83210bbeef4b1ceccedf6d"
+                               }
+                           ],
+    "boundaries":  {
+                       "sourcePngModified":  false,
+                       "v2V3BaselineFilesModified":  false,
+                       "productionAssetDeployment":  false,
+                       "note":  "This evidence records current hashes. The original source hash matches the prior expected digest; candidate outputs remain inside the isolated Tester Lab."
+                   }
+}

@@ -1,0 +1,76 @@
+{
+  "blenderVersion": "4.5.17 LTS",
+  "cpuOnly": true,
+  "hardSurface": {
+    "faces": 98,
+    "triangles": 188,
+    "bevelWidth": 0.05
+  },
+  "geometryNodes": {
+    "sockets": [
+      "Geometry",
+      "Geometry",
+      "Spacing"
+    ],
+    "evaluations": [
+      [
+        84,
+        160,
+        [
+          1.475529,
+          0.5,
+          0.5
+        ]
+      ],
+      [
+        84,
+        160,
+        [
+          1.475529,
+          0.5,
+          0.5
+        ]
+      ]
+    ]
+  },
+  "characterMesh": {
+    "dimensions": [
+      0.76,
+      0.56,
+      1.24
+    ],
+    "uvLayers": 1,
+    "vertices": 362
+  },
+  "rigging": {
+    "bones": [
+      "root",
+      "spine",
+      "head"
+    ],
+    "weightedVertices": 362,
+    "weightSumTolerance": 0.0001
+  },
+  "animation": {
+    "action": "YZ_SkillSmoke_IdleNod",
+    "fps": 24,
+    "frames": [
+      1,
+      12,
+      24
+    ],
+    "curves": 3,
+    "assigned": true
+  },
+  "glbRoundTrip": {
+    "meshObjects": 4,
+    "armatures": 1,
+    "actions": [
+      "YZ_SkillSmoke_IdleNod",
+      "YZ_SkillSmoke_IdleNod.001"
+    ],
+    "bytes": 58056
+  },
+  "elapsedSeconds": 0.45,
+  "status": "PASS_API_AND_GLB_SMOKE_NOT_ART_APPROVAL"
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Banana Tree — V2 / V3 Compare Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#17261a;--panel:#223626;--line:#53634c;--cream:#faefd6;--gold:#ffe8b6;--muted:#d9c8a0;--accent:#f1d393;--red:#f19a78}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.55 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:clamp(16px,4vw,40px)}h1,h2,h3{font-family:Georgia,serif;color:var(--gold);line-height:1.2}h1{font-size:clamp(30px,5vw,46px);margin:12px 0}h2{margin:26px 0 10px}p{max-width:76ch}.muted{color:var(--muted)}.status{display:inline-block;border:1px solid #a58a4e;border-radius:99px;padding:3px 11px;color:#ffe4a0;font-size:14px}.panel{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:18px 0}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.controls label{display:grid;gap:4px;font-size:14px}.controls select,.controls input,.controls button{font:inherit}.controls select{min-width:170px;max-width:100%;background:#18271a;color:var(--cream);border:1px solid var(--line);border-radius:7px;padding:8px}.controls button{background:var(--accent);border:0;border-radius:8px;padding:8px 12px;color:#30200f;font-weight:700;cursor:pointer}.controls input[type=range]{accent-color:var(--accent);min-width:180px;flex:1}.controls input[type=range]#angle{flex:2}.angle{font-variant-numeric:tabular-nums;min-width:72px}.viewer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.viewer-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#1d3021;min-width:0}.viewer-card h2{font-family:system-ui,sans-serif;font-size:17px;margin:0 0 9px}.checker{display:grid;place-items:center;min-height:310px;border-radius:9px;background-color:#28372b;background-image:linear-gradient(45deg,#344336 25%,transparent 25%),linear-gradient(-45deg,#344336 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#344336 75%),linear-gradient(-45deg,transparent 75%,#344336 75%);background-size:28px 28px;background-position:0 0,0 14px,14px -14px,-14px 0;overflow:hidden}.checker img{display:block;width:min(100%,680px);height:auto;max-height:70vh;object-fit:contain}.view-runtime .checker{width:236px;height:212px;min-height:212px;margin:0 auto;border:1px dashed var(--gold)}.view-runtime .checker img{width:auto;height:auto;max-width:232px;max-height:208px}.readout{font-size:13px;color:var(--muted);min-height:2.5em;margin:8px 2px 0}.links{display:flex;gap:14px;flex-wrap:wrap}.links a,.back{color:#fff1cf}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd469;outline-offset:3px}.note{border-left:3px solid var(--accent);padding-left:12px;color:var(--muted)}.warning{border-left-color:var(--red);color:#f4c0aa}.hidden{display:none!important}footer{margin-top:32px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="/lab/">← Tester Lab</a>
+<h1>Banana Tree — Candidate Compare Lab</h1>
+<span class="status">Tester only · visual approval pending</span>
+<p>Bandingkan PNG master, Asset Worker V2, dan V3 pada sudut yang sama. V3 menyediakan delapan render Runtime HD serta 36 render preview 10° untuk inspeksi putar. Semua model dan gambar di halaman ini adalah kandidat; aset Production tidak diganti.</p>
+
+<section class="panel" aria-label="Kontrol perbandingan">
+<div class="controls">
+<label>Kandidat utama<select id="primary"><option value="v3">Asset Worker V3</option><option value="v2">Asset Worker V2</option><option value="original">PNG master asli</option></select></label>
+<label>Kualitas V3<select id="quality"><option value="runtime">Runtime HD · 8 sudut</option><option value="preview">Preview · 36 sudut / 10°</option></select></label>
+<label>Bandingkan dengan<select id="secondary"><option value="original">PNG master asli</option><option value="none">Tanpa pembanding</option><option value="v2">Asset Worker V2</option><option value="v3">Asset Worker V3</option></select></label>
+<label>Mode tampilan<select id="view-mode"><option value="review">Render ortho review 25°</option><option value="runtime">Frame runtime 2D · 236 × 212</option></select></label>
+</div>
+<div class="controls" style="margin-top:14px">
+<button id="previous" type="button" aria-label="Sudut sebelumnya">←</button>
+<label style="flex:1;min-width:240px">Putaran<input id="angle" type="range" min="0" max="7" step="1" value="0"></label>
+<button id="next" type="button" aria-label="Sudut berikutnya">→</button>
+<strong class="angle" id="angle-label">000°</strong>
+</div>
+<p class="note" id="camera-note">Render aset 3D menggunakan kamera orthographic elevasi 25° untuk review Golden Visual Reference. Kamera ini belum diukur sebagai kamera 3D runtime.</p>
+<div class="viewer-grid">
+<section class="viewer-card"><h2 id="primary-title">Asset Worker V3</h2><div class="checker"><img id="primary-image" alt="Kandidat utama pohon pisang"></div><p class="readout" id="primary-readout"></p></section>
+<section class="viewer-card" id="secondary-card"><h2 id="secondary-title">PNG master asli</h2><div class="checker"><img id="secondary-image" alt="Kandidat pembanding pohon pisang"></div><p class="readout" id="secondary-readout"></p></section>
+</div>
+</section>
+
+<section class="panel">
+<h2>Status dan bukti</h2>
+<p class="note warning">90° memperlihatkan daun yang menipis pada profil. Pada 180°, batang menutupi sebagian tandan yang hanya terlihat dari satu sumber gambar. Ini temuan visual yang perlu penilaian art; status belum disetujui.</p>
+<div class="links">
+<a href="../banana-tree-v3/v3-skilled/banana-tree-v3-master.blend" download>Unduh V3 BLEND</a>
+<a href="../banana-tree-v3/v3-skilled/banana-tree-v3-master.glb" download>Unduh V3 GLB</a>
+<a href="../banana-tree-v3/v3-skilled/qa/contact-sheet-36view-final.png">Contact sheet 36 sudut</a>
+<a href="../banana-tree-v3/v3-skilled/qa/contact-sheet-runtime-hd-final.png">Contact sheet Runtime HD</a>
+<a href="../banana-tree-v3/v3-skilled/qa/contact-sheet-master-4k-final.png">Contact sheet Master 4K</a>
+<a href="../banana-tree-v3/v3-skilled/qa/annotated-runtime-visual-qa-final.png">Bukti visual beranotasi</a>
+<a href="../banana-tree-v3/v3-skilled/qa/before-after-common-camera-final.png">Perbandingan sumber / V2 / V3</a>
+<a href="../banana-tree-v3/v3-skilled/qa/visual-comparison-report.md">Laporan visual QA</a>
+<a href="index.html">Buka viewer V2 lama</a>
+</div>
+<p class="muted">Salinan master PNG di lab memiliki SHA-256 yang sama dengan sumber. Kamera runtime game adalah Phaser 2D responsif; frame 236 × 212 di atas adalah referensi virtual kamera interior, bukan hasil tangkapan lingkungan outdoor atau kamera 3D.</p>
+</section>
+<footer>CPU-only, lokal, dan terisolasi di Tester Lab. Tidak ada layanan eksternal yang digunakan.</footer>
+</main>
+<script src="compare.js" defer></script>
+</body>
+</html>

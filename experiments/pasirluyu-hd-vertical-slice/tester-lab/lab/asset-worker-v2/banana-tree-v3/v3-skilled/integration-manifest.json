@@ -1,0 +1,60 @@
+﻿{
+    "schemaVersion":  1,
+    "asset":  "banana-01",
+    "candidate":  "YZ Asset Worker V3 — skill-guided component reconstruction",
+    "branch":  "codex/asset-worker-v2-cpu-20261211",
+    "source":  {
+                   "master":  "game-assets/masters/psl02/candidates/banana-01.png",
+                   "sha256":  "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+                   "testerCopy":  "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree-v3/source/banana-01.png",
+                   "testerCopyMustMatchMaster":  true
+               },
+    "artifacts":  {
+                      "blend":  "banana-tree-v3-master.blend",
+                      "glb":  "banana-tree-v3-master.glb",
+                      "runtimeHD":  "renders/runtime-hd-final/",
+                      "preview36":  "renders/preview-10deg-final/",
+                      "master4K":  "benchmarks4/master-4k/frames/",
+                      "integrationPage":  "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/compare.html",
+                      "performanceReport":  "benchmarks4/performance-report.md",
+                      "visualQaReport":  "qa/visual-comparison-report.md"
+                  },
+    "cameraPresets":  {
+                          "goldenReview":  {
+                                               "projection":  "orthographic",
+                                               "elevationDegrees":  25,
+                                               "orthoScale":  3.84,
+                                               "status":  "review rig; not a runtime 3D camera"
+                                           },
+                          "gameRuntime":  {
+                                              "engine":  "Phaser 2D",
+                                              "interiorVirtualViewport":  "236x212",
+                                              "outdoorCamera":  "responsive 2D zoom",
+                                              "status":  "size comparison only; calibrate pixel scale and placement in Tester"
+                                          }
+                      },
+    "qa":  {
+               "glbRoundTrip":  "PASS",
+               "uvOutOfBoundsLoops":  0,
+               "closedVolumetricObjects":  14,
+               "overSharedEdges":  0,
+               "visualApproval":  "PENDING_OWNER_REVIEW",
+               "knownVisualFindings":  [
+                                           "90-degree profile reads narrow compared with the source-facing view.",
+                                           "At rear views the trunk occludes part of the source-facing bunch.",
+                                           "Rear texture and unseen anatomy are inferred because the source is one front-facing PNG."
+                                       ],
+               "master4KStatus":  "PASS_4_VIEWS_4096X4096_128_SAMPLES_CPU_DENOISED",
+               "master4KBenchmark":  "benchmarks4/master-master-4k-report.json",
+               "master4KContactSheet":  "qa/contact-sheet-master-4k-final.png",
+               "testerCompareSmoke":  "PASS_NODE_DOM_AND_HTTP_SMOKE"
+           },
+    "policy":  {
+                   "testerFirst":  true,
+                   "productionReplacement":  false,
+                   "deployToProduction":  false,
+                   "masterPngModified":  false,
+                   "external3dServicesUsed":  false,
+                   "renderDevice":  "CPU"
+               }
+}

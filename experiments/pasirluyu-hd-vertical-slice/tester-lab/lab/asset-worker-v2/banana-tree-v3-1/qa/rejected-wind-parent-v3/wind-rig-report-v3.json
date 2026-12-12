@@ -1,0 +1,168 @@
+{
+  "status": "BUILT_REVIEW_CANDIDATE",
+  "blenderVersion": "4.5.17 LTS",
+  "cpuOnlySceneRender": true,
+  "animationReviewRequired": true,
+  "loopFrames": [
+    1,
+    24
+  ],
+  "keyFrames": [
+    1,
+    7,
+    13,
+    19,
+    25
+  ],
+  "fps": 12,
+  "frondGroups": [
+    {
+      "root": "V31_WindRoot_leaf_left_upper",
+      "blade": "V3_Textured_leaf_left_upper",
+      "vein": "V3_LeafMidrib_leaf_left_upper",
+      "petiole": "V3_Petiole_UpperLeft",
+      "anchorWorld": [
+        -0.005212,
+        -0.000611,
+        2.324844
+      ],
+      "maxAmplitudeDegrees": 2.0,
+      "motionFrames": [
+        1,
+        7,
+        13,
+        19,
+        25
+      ],
+      "members": [
+        "V3_Textured_leaf_left_upper",
+        "V3_LeafMidrib_leaf_left_upper",
+        "V3_Petiole_UpperLeft"
+      ]
+    },
+    {
+      "root": "V31_WindRoot_leaf_upper_center",
+      "blade": "V3_Textured_leaf_upper_center",
+      "vein": "V3_LeafMidrib_leaf_upper_center",
+      "petiole": "V3_Petiole_Upright",
+      "anchorWorld": [
+        0.001813,
+        0.000639,
+        2.114923
+      ],
+      "maxAmplitudeDegrees": 2.25,
+      "motionFrames": [
+        1,
+        7,
+        13,
+        19,
+        25
+      ],
+      "members": [
+        "V3_Textured_leaf_upper_center",
+        "V3_LeafMidrib_leaf_upper_center",
+        "V3_Petiole_Upright"
+      ]
+    },
+    {
+      "root": "V31_WindRoot_leaf_upper_right",
+      "blade": "V3_Textured_leaf_upper_right",
+      "vein": "V3_LeafMidrib_leaf_upper_right",
+      "petiole": "V3_Petiole_UpperRight",
+      "anchorWorld": [
+        0.120076,
+        0.174776,
+        1.682681
+      ],
+      "maxAmplitudeDegrees": 2.5,
+      "motionFrames": [
+        1,
+        7,
+        13,
+        19,
+        25
+      ],
+      "members": [
+        "V3_Textured_leaf_upper_right",
+        "V3_LeafMidrib_leaf_upper_right",
+        "V3_Petiole_UpperRight"
+      ]
+    },
+    {
+      "root": "V31_WindRoot_leaf_right_middle",
+      "blade": "V3_Textured_leaf_right_middle",
+      "vein": "V3_LeafMidrib_leaf_right_middle",
+      "petiole": "V3_Petiole_RightMiddle",
+      "anchorWorld": [
+        0.004831,
+        -0.005029,
+        1.447162
+      ],
+      "maxAmplitudeDegrees": 2.0,
+      "motionFrames": [
+        1,
+        7,
+        13,
+        19,
+        25
+      ],
+      "members": [
+        "V3_Textured_leaf_right_middle",
+        "V3_LeafMidrib_leaf_right_middle",
+        "V3_Petiole_RightMiddle"
+      ]
+    },
+    {
+      "root": "V31_WindRoot_leaf_low_left",
+      "blade": "V3_Textured_leaf_low_left",
+      "vein": "V3_LeafMidrib_leaf_low_left",
+      "petiole": "V3_Petiole_LowLeft",
+      "anchorWorld": [
+        -0.107568,
+        0.121248,
+        1.822296
+      ],
+      "maxAmplitudeDegrees": 2.25,
+      "motionFrames": [
+        1,
+        7,
+        13,
+        19,
+        25
+      ],
+      "members": [
+        "V3_Textured_leaf_low_left",
+        "V3_LeafMidrib_leaf_low_left",
+        "V3_Petiole_LowLeft"
+      ]
+    },
+    {
+      "root": "V31_WindRoot_leaf_small_low_left",
+      "blade": "V3_Textured_leaf_small_low_left",
+      "vein": "V3_LeafMidrib_leaf_small_low_left",
+      "petiole": "V3_Petiole_SmallLowLeft",
+      "anchorWorld": [
+        -0.014348,
+        -0.081092,
+        1.321884
+      ],
+      "maxAmplitudeDegrees": 2.5,
+      "motionFrames": [
+        1,
+        7,
+        13,
+        19,
+        25
+      ],
+      "members": [
+        "V3_Textured_leaf_small_low_left",
+        "V3_LeafMidrib_leaf_small_low_left",
+        "V3_Petiole_SmallLowLeft"
+      ]
+    }
+  ],
+  "blend": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\master\\banana-tree-v3-1-master.blend",
+  "glb": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\master\\banana-tree-v3-1-master.glb",
+  "glbAnimationExportRequested": true,
+  "visualApproval": "PENDING_OWNER_REVIEW"
+}

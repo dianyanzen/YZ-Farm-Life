@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "assetId": "PSL02-BANANA-01",
+  "status": "TESTER_CANDIDATE_NOT_PRODUCTION_APPROVED",
+  "sourceFile": "game-assets/masters/psl02/candidates/banana-01.png",
+  "sourceSHA256": "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+  "sourceCanvas": [
+    1312,
+    1199
+  ],
+  "sourceAlphaBBox": [
+    37,
+    12,
+    1275,
+    1183
+  ],
+  "masterBlend": "banana-tree-v2-master.blend",
+  "masterGlb": "banana-tree-v2-master.glb",
+  "heightWorldUnits": 3.0,
+  "widthWorldUnits": 3.2827,
+  "camera": {
+    "projection": "ORTHO",
+    "elevationDeg": 25.0,
+    "azimuthsDeg": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ]
+  },
+  "geometryGroups": {
+    "pseudostem": 1,
+    "petioles": 9,
+    "leaves": 9,
+    "bananaFruits": 13,
+    "blossom": 1,
+    "sourceTextureRelief": 1
+  },
+  "processing": {
+    "renderer": "Blender Cycles",
+    "device": "CPU",
+    "externalAI": false,
+    "cuda": false,
+    "sourceModified": false
+  }
+}

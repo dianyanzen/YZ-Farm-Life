@@ -1,0 +1,925 @@
+{
+  "blenderVersion": "4.5.17 LTS",
+  "objects": [
+    {
+      "name": "V3_Inferred_TrunkFiber_01",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.875653,
+        -0.965632,
+        -1.134193
+      ],
+      "boundsMax": [
+        1.25302,
+        1.070339,
+        2.724793
+      ]
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_02",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.922019,
+        -0.911042,
+        -1.187424
+      ],
+      "boundsMax": [
+        1.15632,
+        1.184491,
+        2.699337
+      ]
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_03",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.02,
+        -0.885628,
+        -1.211761
+      ],
+      "boundsMax": [
+        1.0145,
+        1.236682,
+        2.687487
+      ]
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_04",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.16067,
+        -0.90866,
+        -1.188509
+      ],
+      "boundsMax": [
+        0.944364,
+        1.186818,
+        2.698227
+      ]
+    },
+    {
+      "name": "V3_Inferred_TrunkFiber_05",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.252851,
+        -0.966194,
+        -1.133937
+      ],
+      "boundsMax": [
+        0.904545,
+        1.069789,
+        2.725055
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_left_upper",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -2.24065,
+        -1.231494,
+        0.885052
+      ],
+      "boundsMax": [
+        0.791207,
+        1.070087,
+        2.949177
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_low_left",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -2.16139,
+        -1.130056,
+        0.032092
+      ],
+      "boundsMax": [
+        0.762401,
+        1.363944,
+        2.219267
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_right_middle",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.796161,
+        -1.229094,
+        0.191643
+      ],
+      "boundsMax": [
+        2.335048,
+        1.363706,
+        2.756549
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_small_low_left",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.547945,
+        -1.223825,
+        -0.208576
+      ],
+      "boundsMax": [
+        0.816343,
+        1.156175,
+        2.074397
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_upper_center",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.471895,
+        -1.070931,
+        1.01399
+      ],
+      "boundsMax": [
+        0.880192,
+        1.274029,
+        3.632498
+      ]
+    },
+    {
+      "name": "V3_LeafMidrib_leaf_upper_right",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.81671,
+        -1.228775,
+        0.731
+      ],
+      "boundsMax": [
+        2.256979,
+        1.364025,
+        3.507457
+      ]
+    },
+    {
+      "name": "V3_Petiole_LowLeft",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.42199,
+        -1.24,
+        0.263124
+      ],
+      "boundsMax": [
+        0.949545,
+        0.819974,
+        2.573192
+      ]
+    },
+    {
+      "name": "V3_Petiole_RightMiddle",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.972479,
+        -1.24,
+        0.630048
+      ],
+      "boundsMax": [
+        1.412816,
+        0.819974,
+        2.826243
+      ]
+    },
+    {
+      "name": "V3_Petiole_SmallLowLeft",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.34172,
+        -1.24,
+        -0.088618
+      ],
+      "boundsMax": [
+        0.899089,
+        0.819974,
+        2.110108
+      ]
+    },
+    {
+      "name": "V3_Petiole_UpperLeft",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.371535,
+        -1.24,
+        0.554133
+      ],
+      "boundsMax": [
+        0.995413,
+        0.819974,
+        2.899628
+      ]
+    },
+    {
+      "name": "V3_Petiole_UpperRight",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.981653,
+        -1.24,
+        0.769226
+      ],
+      "boundsMax": [
+        1.316492,
+        0.819974,
+        2.993257
+      ]
+    },
+    {
+      "name": "V3_Petiole_Upright",
+      "type": "CURVE",
+      "component": "stem_or_vein",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.071096,
+        -1.24,
+        0.680658
+      ],
+      "boundsMax": [
+        1.004587,
+        0.819974,
+        2.995788
+      ]
+    },
+    {
+      "name": "V3_Textured_fruit_calyx",
+      "type": "MESH",
+      "component": "fruit_calyx",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.205514,
+        -0.002334,
+        0.905369
+      ],
+      "boundsMax": [
+        0.613427,
+        0.076784,
+        1.07351
+      ]
+    },
+    {
+      "name": "V3_Textured_fruit_crown",
+      "type": "MESH",
+      "component": "fruit_crown",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.230864,
+        -0.10898,
+        1.408723
+      ],
+      "boundsMax": [
+        0.560424,
+        -0.055863,
+        1.580614
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_left_upper",
+      "type": "MESH",
+      "component": "leaf_left_upper",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.40201,
+        -0.482675,
+        1.695057
+      ],
+      "boundsMax": [
+        0.044109,
+        0.204649,
+        2.383299
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_low_left",
+      "type": "MESH",
+      "component": "leaf_low_left",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -1.253981,
+        -0.384364,
+        0.519169
+      ],
+      "boundsMax": [
+        0.014998,
+        0.592779,
+        1.93302
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_right_middle",
+      "type": "MESH",
+      "component": "leaf_right_middle",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.079068,
+        -0.718878,
+        1.00612
+      ],
+      "boundsMax": [
+        1.475504,
+        0.44151,
+        2.417783
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_small_low_left",
+      "type": "MESH",
+      "component": "leaf_small_low_left",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.641803,
+        -0.632456,
+        0.655234
+      ],
+      "boundsMax": [
+        0.024566,
+        0.358396,
+        1.321229
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_upper_center",
+      "type": "MESH",
+      "component": "leaf_upper_center",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.650755,
+        -0.337404,
+        1.848749
+      ],
+      "boundsMax": [
+        0.079273,
+        0.320379,
+        2.791137
+      ]
+    },
+    {
+      "name": "V3_Textured_leaf_upper_right",
+      "type": "MESH",
+      "component": "leaf_upper_right",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.104733,
+        -0.472527,
+        1.469595
+      ],
+      "boundsMax": [
+        1.325195,
+        0.605047,
+        2.774575
+      ]
+    },
+    {
+      "name": "V3_Textured_sheath_center",
+      "type": "MESH",
+      "component": "sheath_center",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.199607,
+        -0.318947,
+        -0.035066
+      ],
+      "boundsMax": [
+        0.233783,
+        -0.198611,
+        0.663832
+      ]
+    },
+    {
+      "name": "V3_Textured_sheath_left",
+      "type": "MESH",
+      "component": "sheath_left",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.306596,
+        -0.28889,
+        -0.080078
+      ],
+      "boundsMax": [
+        0.115034,
+        -0.101392,
+        0.966911
+      ]
+    },
+    {
+      "name": "V3_Textured_sheath_right",
+      "type": "MESH",
+      "component": "sheath_right",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.082706,
+        -0.268947,
+        -0.050257
+      ],
+      "boundsMax": [
+        0.24665,
+        -0.137471,
+        0.909511
+      ]
+    },
+    {
+      "name": "V3_Volumetric_Banana_Blossom",
+      "type": "MESH",
+      "component": "blossom",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.3077,
+        -0.164808,
+        0.695065
+      ],
+      "boundsMax": [
+        0.513577,
+        0.002353,
+        1.035849
+      ]
+    },
+    {
+      "name": "V3_Volumetric_Tapered_Pseudostem",
+      "type": "MESH",
+      "component": "trunk",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.269303,
+        -0.22437,
+        -0.228983
+      ],
+      "boundsMax": [
+        0.271916,
+        0.23563,
+        1.844662
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_01",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.183474,
+        -0.191982,
+        1.268066
+      ],
+      "boundsMax": [
+        0.266037,
+        -0.064603,
+        1.495127
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_02",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.24769,
+        -0.183857,
+        1.273201
+      ],
+      "boundsMax": [
+        0.3486,
+        -0.056157,
+        1.53259
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_03",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.325666,
+        -0.173151,
+        1.260955
+      ],
+      "boundsMax": [
+        0.426577,
+        -0.045418,
+        1.529931
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_04",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.405936,
+        -0.162403,
+        1.253353
+      ],
+      "boundsMax": [
+        0.513727,
+        -0.034843,
+        1.515283
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_05",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.495379,
+        -0.152812,
+        1.247608
+      ],
+      "boundsMax": [
+        0.580236,
+        -0.0255,
+        1.486357
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_06",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.552595,
+        -0.147126,
+        1.257981
+      ],
+      "boundsMax": [
+        0.638623,
+        -0.022225,
+        1.440067
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_07",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.5908,
+        -0.144673,
+        1.276838
+      ],
+      "boundsMax": [
+        0.670909,
+        -0.021233,
+        1.38161
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_08",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.227049,
+        -0.04818,
+        1.085634
+      ],
+      "boundsMax": [
+        0.295204,
+        0.078495,
+        1.253416
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_09",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.268331,
+        -0.041703,
+        1.096404
+      ],
+      "boundsMax": [
+        0.371535,
+        0.085879,
+        1.274935
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_10",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.357774,
+        -0.029064,
+        1.090806
+      ],
+      "boundsMax": [
+        0.467858,
+        0.098529,
+        1.273548
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_11",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.463271,
+        -0.015888,
+        1.065521
+      ],
+      "boundsMax": [
+        0.561889,
+        0.111261,
+        1.260381
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_12",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.541569,
+        -0.009941,
+        1.043563
+      ],
+      "boundsMax": [
+        0.625598,
+        0.116975,
+        1.243918
+      ]
+    },
+    {
+      "name": "V3_Volumetric_fruit_13",
+      "type": "MESH",
+      "component": "individual_banana_fruit",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.595989,
+        -0.003642,
+        1.075192
+      ],
+      "boundsMax": [
+        0.648722,
+        0.118593,
+        1.13801
+      ]
+    },
+    {
+      "name": "V3_Volumetric_sheath_center",
+      "type": "MESH",
+      "component": "leaf_sheath",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.063047,
+        -0.179655,
+        -0.095827
+      ],
+      "boundsMax": [
+        0.150716,
+        -0.040122,
+        0.450751
+      ]
+    },
+    {
+      "name": "V3_Volumetric_sheath_left",
+      "type": "MESH",
+      "component": "leaf_sheath",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        -0.307422,
+        -0.179661,
+        -0.071909
+      ],
+      "boundsMax": [
+        -0.055145,
+        -0.03951,
+        0.689763
+      ]
+    },
+    {
+      "name": "V3_Volumetric_sheath_right",
+      "type": "MESH",
+      "component": "leaf_sheath",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsMin": [
+        0.02442,
+        -0.179792,
+        -0.065622
+      ],
+      "boundsMax": [
+        0.258789,
+        -0.039198,
+        0.710326
+      ]
+    }
+  ]
+}

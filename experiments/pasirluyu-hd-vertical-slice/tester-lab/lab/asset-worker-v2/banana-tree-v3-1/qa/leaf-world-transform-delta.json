@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "tolerance": 1e-05,
+  "staticFile": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\matrices-static.json",
+  "candidateFile": "experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\matrices-current-v4.json",
+  "leafCount": 6,
+  "leaves": [
+    {
+      "object": "V3_Textured_leaf_left_upper",
+      "status": "PASS",
+      "maxWorldMatrixAbsDelta": 0.0,
+      "maxBoundsAbsDelta": 0.0,
+      "parent": "V31_WindRoot_leaf_left_upper"
+    },
+    {
+      "object": "V3_Textured_leaf_low_left",
+      "status": "PASS",
+      "maxWorldMatrixAbsDelta": 0.0,
+      "maxBoundsAbsDelta": 0.0,
+      "parent": "V31_WindRoot_leaf_low_left"
+    },
+    {
+      "object": "V3_Textured_leaf_right_middle",
+      "status": "PASS",
+      "maxWorldMatrixAbsDelta": 0.0,
+      "maxBoundsAbsDelta": 0.0,
+      "parent": "V31_WindRoot_leaf_right_middle"
+    },
+    {
+      "object": "V3_Textured_leaf_small_low_left",
+      "status": "PASS",
+      "maxWorldMatrixAbsDelta": 0.0,
+      "maxBoundsAbsDelta": 0.0,
+      "parent": "V31_WindRoot_leaf_small_low_left"
+    },
+    {
+      "object": "V3_Textured_leaf_upper_center",
+      "status": "PASS",
+      "maxWorldMatrixAbsDelta": 0.0,
+      "maxBoundsAbsDelta": 0.0,
+      "parent": "V31_WindRoot_leaf_upper_center"
+    },
+    {
+      "object": "V3_Textured_leaf_upper_right",
+      "status": "PASS",
+      "maxWorldMatrixAbsDelta": 0.0,
+      "maxBoundsAbsDelta": 0.0,
+      "parent": "V31_WindRoot_leaf_upper_right"
+    }
+  ],
+  "interpretation": "A transform match validates frame-1 placement only; animated deformation still requires visual review."
+}

@@ -1,0 +1,840 @@
+﻿{
+    "mode":  "batch",
+    "blend":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\master\\banana-tree-v3-1-master.blend",
+    "topology":  {
+                     "numaNodes":  [
+                                       {
+                                           "maskHex":  "FFFFFFFFFFFFFF",
+                                           "node":  0,
+                                           "processorGroup":  0,
+                                           "available":  true
+                                       },
+                                       {
+                                           "maskHex":  "FFFFFFFFFFFFFF",
+                                           "node":  1,
+                                           "processorGroup":  1,
+                                           "available":  true
+                                       }
+                                   ],
+                     "environmentProcessorCount":  56,
+                     "processorGroups":  2,
+                     "logicalProcessorsTotal":  112,
+                     "numaHighestNode":  1,
+                     "logicalProcessorsByGroup":  [
+                                                      56,
+                                                      56
+                                                  ]
+                 },
+    "singleProcess":  {
+                          "hostLogicalUtilizationPercent":  13.04,
+                          "cpuEquivalentCores":  14.61,
+                          "workers":  [
+                                          {
+                                              "exitCode":  null,
+                                              "peakRSSMB":  1541.72,
+                                              "stderrLog":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\benchmarks-server7\\batch\\single-process\\logs\\stderr.log",
+                                              "threads":  16,
+                                              "blenderPeakMB":  238.46,
+                                              "renderSeconds":  64.0013,
+                                              "cyclesInternalPeakMB":  126.64,
+                                              "angles":  "0,45,90,135,180,225,270,315",
+                                              "label":  "single-16-thread",
+                                              "processCpuSeconds":  949.094,
+                                              "status":  "PASS",
+                                              "resultFile":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\benchmarks-server7\\batch\\single-process\\result.json",
+                                              "stdoutLog":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\benchmarks-server7\\batch\\single-process\\logs\\stdout.log"
+                                          }
+                                      ],
+                          "hostProcessorGroupAndNumaSamples":  [
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:12:32.4340088Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  67871686656,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.22
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6558,
+                                                                                               "0":  13252
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  11.09,
+                                                                                                        "0":  3.87
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:12:35.5045299Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  67874914304,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.23
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6545,
+                                                                                               "0":  13255
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  27.33,
+                                                                                                        "0":  2.87
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:12:38.5437733Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  32.92,
+                                                                                      "committedBytes":  68863205376,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.1
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  5823,
+                                                                                               "0":  13127
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  27.5,
+                                                                                                        "0":  3.55
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:12:41.7500544Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  1,
+                                                                                      "committedBytes":  67796422656,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.16
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6547,
+                                                                                               "0":  13279
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  8.34,
+                                                                                                        "0":  24.59
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:12:44.7690574Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  67761840128,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.13
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6545,
+                                                                                               "0":  13306
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  8.94,
+                                                                                                        "0":  23.84
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:12:47.8270934Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  67849056256,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.2
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6548,
+                                                                                               "0":  13225
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  7.15,
+                                                                                                        "0":  20.73
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:12:50.8838361Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  1,
+                                                                                      "committedBytes":  67934846976,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.28
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6510,
+                                                                                               "0":  13242
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  18.78,
+                                                                                                        "0":  12.33
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:12:53.9104826Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68713508864,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.97
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6091,
+                                                                                               "0":  12925
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  18.53,
+                                                                                                        "0":  11.61
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:12:57.0292549Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  67946930176,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.29
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6478,
+                                                                                               "0":  13216
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  15.62,
+                                                                                                        "0":  15.04
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:00.0577778Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68109144064,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.43
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6477,
+                                                                                               "0":  13068
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  14.67,
+                                                                                                        "0":  17.06
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:03.1731488Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68221124608,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.53
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6456,
+                                                                                               "0":  12992
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  14.82,
+                                                                                                        "0":  8.14
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:06.2329539Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  1,
+                                                                                      "committedBytes":  68326756352,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.63
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6431,
+                                                                                               "0":  12970
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  21.58,
+                                                                                                        "0":  8.7
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:09.2451108Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68258168832,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.57
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6443,
+                                                                                               "0":  12982
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  20.44,
+                                                                                                        "0":  10.17
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:12.3615256Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68322078720,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.62
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6417,
+                                                                                               "0":  12960
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  10.52,
+                                                                                                        "0":  12.17
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:15.4110124Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  6.98,
+                                                                                      "committedBytes":  68352024576,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.65
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6396,
+                                                                                               "0":  12948
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  15.75,
+                                                                                                        "0":  22.89
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:18.4539803Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  1,
+                                                                                      "committedBytes":  68428132352,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.72
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6377,
+                                                                                               "0":  12914
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  20.11,
+                                                                                                        "0":  22.28
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:21.7667972Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  1,
+                                                                                      "committedBytes":  68648742912,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.91
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6315,
+                                                                                               "0":  12823
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  32.4,
+                                                                                                        "0":  29.08
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:24.9680522Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68764758016,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.02
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6277,
+                                                                                               "0":  12763
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  35.5,
+                                                                                                        "0":  38.64
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:28.2769074Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68769079296,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.02
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6271,
+                                                                                               "0":  12782
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  35.61,
+                                                                                                        "0":  37.72
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:31.7437331Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  1,
+                                                                                      "committedBytes":  68502007808,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.78
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6321,
+                                                                                               "0":  12905
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  29.57,
+                                                                                                        "0":  52.65
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:34.9273121Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  69462925312,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.63
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6011,
+                                                                                               "0":  12371
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  18.35,
+                                                                                                        "0":  30.93
+                                                                                                    }
+                                                                   }
+                                                               ],
+                          "wallSeconds":  64.965,
+                          "processCpuSeconds":  949.094,
+                          "minimumFreeRAMMB":  18294.9,
+                          "sampledCombinedPeakRSSMB":  1541.72
+                      },
+    "profile":  "runtime-hd",
+    "representativeAsset":  "YZ banana tree V3.1 actual pilot",
+    "blender":  "C:\\app\\Tools\\Blender\\blender-4.5.17-windows-x64\\blender.exe",
+    "requestedParallelWorkers":  2,
+    "workerThreads":  8,
+    "parallelBatch":  {
+                          "hostLogicalUtilizationPercent":  12.67,
+                          "cpuEquivalentCores":  14.19,
+                          "workers":  [
+                                          {
+                                              "exitCode":  null,
+                                              "peakRSSMB":  1413,
+                                              "stderrLog":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\benchmarks-server7\\batch\\parallel-worker-0\\logs\\stderr.log",
+                                              "threads":  8,
+                                              "blenderPeakMB":  238.36,
+                                              "renderSeconds":  55.9395,
+                                              "cyclesInternalPeakMB":  125.93,
+                                              "angles":  "0,90,180,270",
+                                              "label":  "parallel-0",
+                                              "processCpuSeconds":  423.844,
+                                              "status":  "PASS",
+                                              "resultFile":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\benchmarks-server7\\batch\\parallel-worker-0\\result.json",
+                                              "stdoutLog":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\benchmarks-server7\\batch\\parallel-worker-0\\logs\\stdout.log"
+                                          },
+                                          {
+                                              "exitCode":  null,
+                                              "peakRSSMB":  1409.08,
+                                              "stderrLog":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\benchmarks-server7\\batch\\parallel-worker-1\\logs\\stderr.log",
+                                              "threads":  8,
+                                              "blenderPeakMB":  238.36,
+                                              "renderSeconds":  61.2332,
+                                              "cyclesInternalPeakMB":  125.93,
+                                              "angles":  "45,135,225,315",
+                                              "label":  "parallel-1",
+                                              "processCpuSeconds":  474.453,
+                                              "status":  "PASS",
+                                              "resultFile":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\benchmarks-server7\\batch\\parallel-worker-1\\result.json",
+                                              "stdoutLog":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\experiments\\pasirluyu-hd-vertical-slice\\tester-lab\\lab\\asset-worker-v2\\banana-tree-v3-1\\qa\\benchmarks-server7\\batch\\parallel-worker-1\\logs\\stdout.log"
+                                          }
+                                      ],
+                          "hostProcessorGroupAndNumaSamples":  [
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:40.4233315Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68710379520,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.97
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6396,
+                                                                                               "0":  12809
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  7.56,
+                                                                                                        "0":  12.55
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:43.5841410Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  15.96,
+                                                                                      "committedBytes":  68688420864,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.95
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6367,
+                                                                                               "0":  12859
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  14.99,
+                                                                                                        "0":  20.25
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:46.7141220Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  1,
+                                                                                      "committedBytes":  68647075840,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.91
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6381,
+                                                                                               "0":  12886
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  15.57,
+                                                                                                        "0":  17.1
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:49.8443555Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68525293568,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.8
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6380,
+                                                                                               "0":  13009
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  13.34,
+                                                                                                        "0":  16.65
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:53.0136330Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  70282985472,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  62.36
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  5734,
+                                                                                               "0":  12095
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  12.96,
+                                                                                                        "0":  16.61
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:56.3568978Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  1.99,
+                                                                                      "committedBytes":  68663193600,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.93
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6329,
+                                                                                               "0":  12934
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  20.25,
+                                                                                                        "0":  13.85
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:13:59.5403058Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  1,
+                                                                                      "committedBytes":  68712243200,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  60.97
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6317,
+                                                                                               "0":  12900
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  18.91,
+                                                                                                        "0":  11.36
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:02.6971485Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68767326208,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.02
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6321,
+                                                                                               "0":  12891
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  19.31,
+                                                                                                        "0":  12.32
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:05.8938639Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  69564571648,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.72
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  5701,
+                                                                                               "0":  12763
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  18.17,
+                                                                                                        "0":  11.85
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:09.2309951Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  11.96,
+                                                                                      "committedBytes":  69678018560,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.83
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6014,
+                                                                                               "0":  12342
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  15.33,
+                                                                                                        "0":  21.34
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:12.4623285Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68848742400,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.09
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6284,
+                                                                                               "0":  12802
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  20.63,
+                                                                                                        "0":  12.29
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:15.6930923Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68860719104,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.1
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6271,
+                                                                                               "0":  12792
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  20.41,
+                                                                                                        "0":  11.4
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:18.9121727Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68782247936,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.03
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6286,
+                                                                                               "0":  12858
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  21.55,
+                                                                                                        "0":  13.62
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:22.1493784Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  31.89,
+                                                                                      "committedBytes":  69487026176,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.66
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6087,
+                                                                                               "0":  12463
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  21.88,
+                                                                                                        "0":  9.27
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:25.4990876Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  69564043264,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.72
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  5746,
+                                                                                               "0":  12697
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  19.98,
+                                                                                                        "0":  12.8
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:28.7717284Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  15.95,
+                                                                                      "committedBytes":  68762226688,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.01
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6363,
+                                                                                               "0":  12770
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  9.53,
+                                                                                                        "0":  22.5
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:31.9739454Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  1.99,
+                                                                                      "committedBytes":  68772061184,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.02
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6373,
+                                                                                               "0":  12749
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  10.15,
+                                                                                                        "0":  24.03
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:35.2023051Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  69592809472,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.75
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6145,
+                                                                                               "0":  12273
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  7.01,
+                                                                                                        "0":  21.95
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:38.3370592Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  0,
+                                                                                      "committedBytes":  68782702592,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  61.03
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6605,
+                                                                                               "0":  13106
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  3.21,
+                                                                                                        "0":  17.53
+                                                                                                    }
+                                                                   },
+                                                                   {
+                                                                       "sampleUtc":  "2026-12-12T04:14:41.4956600Z",
+                                                                       "memory":  {
+                                                                                      "commitLimitBytes":  112701177856,
+                                                                                      "pagesPerSecond":  16.95,
+                                                                                      "committedBytes":  67042910208,
+                                                                                      "pagefileUsagePercent":  21.85,
+                                                                                      "committedPercent":  59.49
+                                                                                  },
+                                                                       "numaAvailableMB":  {
+                                                                                               "1":  6720,
+                                                                                               "0":  13676
+                                                                                           },
+                                                                       "processorGroupCpuPercent":  {
+                                                                                                        "1":  1.6,
+                                                                                                        "0":  8.92
+                                                                                                    }
+                                                                   }
+                                                               ],
+                          "wallSeconds":  63.295,
+                          "processCpuSeconds":  898.297,
+                          "minimumFreeRAMMB":  17815.3,
+                          "sampledCombinedPeakRSSMB":  2719.01
+                      }
+}

@@ -19,6 +19,8 @@ const overlay=resolve(root,'tools/asset-factory-v4/runtime/vegetation-overlay.ts
 const source=await readFile(resolve(root,'src/lib/game/phaser-world.ts'),'utf8');
 function once(s,a,b){if(s.split(a).length!==2)throw Error('Shared Phaser adapter contract drift: '+a);return s.replace(a,b);}
 let patched=source;
+patched=once(patched,'const faucet=this.textures.get("yz-map-faucet-"+(open?"open":"closed")).getSourceImage();','const faucetState=open?"open":"closed";const overrideKey="yz-v4-faucet-"+faucetState;const baseKey="yz-map-faucet-"+faucetState;const faucet=this.textures.get(this.textures.exists(overrideKey)?overrideKey:baseKey).getSourceImage();');
+patched=once(patched,'      this.irrigation.setVisible(true).setTexture("yz-irrigation-"+(frame.state.irrigationOpen?"open":"closed"));','      const irrigationState=frame.state.irrigationOpen?"open":"closed";this.irrigation.setVisible(true).setTexture("yz-irrigation-"+irrigationState);(window as any).__YZ_V4_ACTIVE_IRRIGATION_STATE=irrigationState;');
 patched=once(patched,'outdoorObjects(location,minutes).map(prop => {','outdoorObjects(location,minutes).map((prop,index) => {');
 patched=once(patched,'  preload() {','  preload() { preloadVegetation(this);');
 patched=once(patched,'    this.mapProps = [];','    this.mapProps = []; resetVegetation();');

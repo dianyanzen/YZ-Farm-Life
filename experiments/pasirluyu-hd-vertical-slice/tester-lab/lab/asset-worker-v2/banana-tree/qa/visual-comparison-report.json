@@ -1,0 +1,885 @@
+{
+  "schemaVersion": 1,
+  "assetId": "PSL02-BANANA-01",
+  "status": "TECHNICAL_PASS_ART_REVIEW_PENDING",
+  "sourceIntegrity": {
+    "beforeSHA256": "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+    "afterSHA256": "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+    "unchanged": true,
+    "sourceFile": "game-assets/masters/psl02/candidates/banana-01.png"
+  },
+  "gates": {
+    "sourceUnchanged": "PASS",
+    "eightTransparentAngles": "PASS",
+    "runtimeHD1024": "PASS",
+    "master4K4096": "PASS",
+    "glb2AndVolumetricMeshes": "PASS",
+    "glbBlenderRoundTrip": "PASS",
+    "visualIdentity": "REVIEW_REQUIRED",
+    "visualFinding": "The 0-degree view retains the original curved source detail; oblique and rear views use distinct volumetric parts but their procedural surface detail and silhouette still need art-direction review."
+  },
+  "model": {
+    "blendBytes": 3589242,
+    "glb": {
+      "validGlb2": true,
+      "bytes": 1930224,
+      "nodeCount": 74,
+      "meshNodeCount": 73,
+      "meshCount": 73,
+      "materialCount": 12,
+      "imageCount": 1,
+      "textureCount": 2,
+      "sceneCount": 1,
+      "meshNodeNames": [
+        "BANANA_TREE_V2_Blossom_Bract_1",
+        "BANANA_TREE_V2_Blossom_Bract_2",
+        "BANANA_TREE_V2_Blossom_Bract_3",
+        "BANANA_TREE_V2_Blossom_Heart",
+        "BANANA_TREE_V2_Dried_Sheath_1",
+        "BANANA_TREE_V2_Dried_Sheath_2",
+        "BANANA_TREE_V2_Dried_Sheath_3",
+        "BANANA_TREE_V2_Dried_Sheath_4",
+        "BANANA_TREE_V2_Fruit_1_01",
+        "BANANA_TREE_V2_Fruit_1_01_Tip_1",
+        "BANANA_TREE_V2_Fruit_1_01_Tip_2",
+        "BANANA_TREE_V2_Fruit_1_02",
+        "BANANA_TREE_V2_Fruit_1_02_Tip_1",
+        "BANANA_TREE_V2_Fruit_1_02_Tip_2",
+        "BANANA_TREE_V2_Fruit_1_03",
+        "BANANA_TREE_V2_Fruit_1_03_Tip_1"
+      ]
+    },
+    "glbImport": {
+      "status": "PASS",
+      "glb": "banana-tree-v2-master.glb",
+      "blenderVersion": "4.5.17 LTS",
+      "meshObjectCount": 74,
+      "materialCount": 14,
+      "imageCount": 1,
+      "sourceReliefImported": true,
+      "pseudostemImported": true,
+      "leafMeshImported": true,
+      "bananaFruitImported": true,
+      "blossomImported": true,
+      "imageNames": [
+        "banana-01"
+      ]
+    },
+    "geometryGroups": {
+      "pseudostem": 1,
+      "petioles": 9,
+      "leaves": 9,
+      "bananaFruits": 13,
+      "blossom": 1,
+      "sourceTextureRelief": 1
+    }
+  },
+  "camera": {
+    "projection": "ORTHO",
+    "elevationDeg": 25.0,
+    "azimuthsDeg": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ]
+  },
+  "renderProfile": {
+    "profile": "runtime-hd",
+    "resolution": [
+      1024,
+      1024
+    ],
+    "samples": 64,
+    "denoise": true,
+    "device": "CPU",
+    "cameraProjection": "ORTHO",
+    "cameraElevationDeg": 25,
+    "renderCount": 8,
+    "renders": [
+      {
+        "angleDeg": 0,
+        "path": "banana-tree-v2-angle-000.png",
+        "seconds": 28.8124,
+        "resolution": [
+          1024,
+          1024
+        ],
+        "samples": 64,
+        "denoise": true,
+        "sourceDetailOnly": true,
+        "volumetricOnly": false,
+        "device": "CPU",
+        "threadsMode": "FIXED",
+        "threads": 4
+      },
+      {
+        "angleDeg": 45,
+        "path": "banana-tree-v2-angle-045.png",
+        "seconds": 30.4663,
+        "resolution": [
+          1024,
+          1024
+        ],
+        "samples": 64,
+        "denoise": true,
+        "sourceDetailOnly": false,
+        "volumetricOnly": true,
+        "device": "CPU",
+        "threadsMode": "FIXED",
+        "threads": 4
+      },
+      {
+        "angleDeg": 90,
+        "path": "banana-tree-v2-angle-090.png",
+        "seconds": 18.0776,
+        "resolution": [
+          1024,
+          1024
+        ],
+        "samples": 64,
+        "denoise": true,
+        "sourceDetailOnly": false,
+        "volumetricOnly": true,
+        "device": "CPU",
+        "threadsMode": "FIXED",
+        "threads": 4
+      },
+      {
+        "angleDeg": 135,
+        "path": "banana-tree-v2-angle-135.png",
+        "seconds": 28.2249,
+        "resolution": [
+          1024,
+          1024
+        ],
+        "samples": 64,
+        "denoise": true,
+        "sourceDetailOnly": false,
+        "volumetricOnly": true,
+        "device": "CPU",
+        "threadsMode": "FIXED",
+        "threads": 4
+      },
+      {
+        "angleDeg": 180,
+        "path": "banana-tree-v2-angle-180.png",
+        "seconds": 35.4292,
+        "resolution": [
+          1024,
+          1024
+        ],
+        "samples": 64,
+        "denoise": true,
+        "sourceDetailOnly": false,
+        "volumetricOnly": true,
+        "device": "CPU",
+        "threadsMode": "FIXED",
+        "threads": 4
+      },
+      {
+        "angleDeg": 225,
+        "path": "banana-tree-v2-angle-225.png",
+        "seconds": 28.5037,
+        "resolution": [
+          1024,
+          1024
+        ],
+        "samples": 64,
+        "denoise": true,
+        "sourceDetailOnly": false,
+        "volumetricOnly": true,
+        "device": "CPU",
+        "threadsMode": "FIXED",
+        "threads": 4
+      },
+      {
+        "angleDeg": 270,
+        "path": "banana-tree-v2-angle-270.png",
+        "seconds": 17.2984,
+        "resolution": [
+          1024,
+          1024
+        ],
+        "samples": 64,
+        "denoise": true,
+        "sourceDetailOnly": false,
+        "volumetricOnly": true,
+        "device": "CPU",
+        "threadsMode": "FIXED",
+        "threads": 4
+      },
+      {
+        "angleDeg": 315,
+        "path": "banana-tree-v2-angle-315.png",
+        "seconds": 30.4255,
+        "resolution": [
+          1024,
+          1024
+        ],
+        "samples": 64,
+        "denoise": true,
+        "sourceDetailOnly": false,
+        "volumetricOnly": true,
+        "device": "CPU",
+        "threadsMode": "FIXED",
+        "threads": 4
+      }
+    ],
+    "totalRenderSeconds": 217.238,
+    "blenderVersion": "4.5.17 LTS"
+  },
+  "master4K": {
+    "image": {
+      "size": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBBoxThreshold8": [
+        395,
+        762,
+        3701,
+        3591
+      ],
+      "alphaCoverage": 0.23242,
+      "opaqueCoverage": 0.21265,
+      "sha256": "d049409c9a7c22fb34959e28891ec65f47fa51777304533612015a3d3e02e337"
+    },
+    "profile": {
+      "profile": "master-4k",
+      "resolution": [
+        4096,
+        4096
+      ],
+      "samples": 128,
+      "denoise": true,
+      "device": "CPU",
+      "cameraProjection": "ORTHO",
+      "cameraElevationDeg": 25,
+      "renderCount": 1,
+      "renders": [
+        {
+          "angleDeg": 0,
+          "path": "banana-tree-v2-angle-000.png",
+          "seconds": 96.4093,
+          "resolution": [
+            4096,
+            4096
+          ],
+          "samples": 128,
+          "denoise": true,
+          "sourceDetailOnly": true,
+          "volumetricOnly": false,
+          "device": "CPU",
+          "threadsMode": "FIXED",
+          "threads": 28
+        }
+      ],
+      "totalRenderSeconds": 96.4093,
+      "blenderVersion": "4.5.17 LTS"
+    }
+  },
+  "benchmark": {
+    "schemaVersion": 1,
+    "title": "YZ Asset Worker V2 real-asset CPU benchmark",
+    "assetId": "PSL02-BANANA-01",
+    "machine": {
+      "platform": "win32",
+      "processor": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+      "physicalCpuCores": 56,
+      "logicalCpuCores": 112,
+      "totalRamBytes": 68349988864,
+      "blenderExecutable": "C:\\app\\Tools\\Blender\\blender-4.5.17-windows-x64\\blender.exe",
+      "blenderVersion": "4.5.17 LTS",
+      "processing": {
+        "device": "CPU",
+        "cuda": false,
+        "externalAI": false
+      }
+    },
+    "threadScaling": [
+      {
+        "id": "preview-scale-512-t1",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 1,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 86.5141,
+        "processWallSeconds": 87.4022,
+        "processCpuSeconds": null,
+        "averageCpuCoreEquivalent": null,
+        "peakRssBytes": 276611072,
+        "peakRssMiB": 263.8,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t1/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t1/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.18,
+        "cpuMetricValid": false,
+        "cpuMetricNote": "Rejected: sampled CPU time exceeded the configured render-thread budget; render time remains valid."
+      },
+      {
+        "id": "preview-scale-512-t2",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 2,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 10.3081,
+        "processWallSeconds": 11.1578,
+        "processCpuSeconds": 21.3125,
+        "averageCpuCoreEquivalent": 1.91,
+        "peakRssBytes": 266162176,
+        "peakRssMiB": 253.83,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t2/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t2/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.19,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "preview-scale-512-t4",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 4,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 5.287,
+        "processWallSeconds": 6.1373,
+        "processCpuSeconds": 21.5156,
+        "averageCpuCoreEquivalent": 3.506,
+        "peakRssBytes": 266559488,
+        "peakRssMiB": 254.21,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t4/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t4/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.21,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "preview-scale-512-t8",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 8,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 2.8072,
+        "processWallSeconds": 3.6243,
+        "processCpuSeconds": 22.7031,
+        "averageCpuCoreEquivalent": 6.264,
+        "peakRssBytes": 272760832,
+        "peakRssMiB": 260.12,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t8/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t8/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.26,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "preview-scale-512-t16",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 16,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 1.6077,
+        "processWallSeconds": 2.4208,
+        "processCpuSeconds": 24.4844,
+        "averageCpuCoreEquivalent": 10.114,
+        "peakRssBytes": 272998400,
+        "peakRssMiB": 260.35,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t16/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t16/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.36,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "preview-scale-512-t28",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 28,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 0.988,
+        "processWallSeconds": 1.8172,
+        "processCpuSeconds": 25.1562,
+        "averageCpuCoreEquivalent": 13.844,
+        "peakRssBytes": 280006656,
+        "peakRssMiB": 267.04,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t28/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t28/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.45,
+        "cpuMetricValid": true
+      }
+    ],
+    "trials": [
+      {
+        "id": "preview-front-512-t4",
+        "profile": "preview",
+        "angleDeg": 0,
+        "threads": 4,
+        "denoise": "off",
+        "sourceFrontOnly": true,
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 2.5552,
+        "processWallSeconds": 3.4238,
+        "processCpuSeconds": 11.3281,
+        "averageCpuCoreEquivalent": 3.309,
+        "peakRssBytes": 263393280,
+        "peakRssMiB": 251.19,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/renders/preview/banana-tree-v2-angle-000.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/renders/preview/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 43.07,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "preview-scale-512-t1",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 1,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 86.5141,
+        "processWallSeconds": 87.4022,
+        "processCpuSeconds": null,
+        "averageCpuCoreEquivalent": null,
+        "peakRssBytes": 276611072,
+        "peakRssMiB": 263.8,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t1/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t1/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.18,
+        "cpuMetricValid": false,
+        "cpuMetricNote": "Rejected: sampled CPU time exceeded the configured render-thread budget; render time remains valid."
+      },
+      {
+        "id": "preview-scale-512-t2",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 2,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 10.3081,
+        "processWallSeconds": 11.1578,
+        "processCpuSeconds": 21.3125,
+        "averageCpuCoreEquivalent": 1.91,
+        "peakRssBytes": 266162176,
+        "peakRssMiB": 253.83,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t2/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t2/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.19,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "preview-scale-512-t4",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 4,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 5.287,
+        "processWallSeconds": 6.1373,
+        "processCpuSeconds": 21.5156,
+        "averageCpuCoreEquivalent": 3.506,
+        "peakRssBytes": 266559488,
+        "peakRssMiB": 254.21,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t4/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t4/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.21,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "preview-scale-512-t8",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 8,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 2.8072,
+        "processWallSeconds": 3.6243,
+        "processCpuSeconds": 22.7031,
+        "averageCpuCoreEquivalent": 6.264,
+        "peakRssBytes": 272760832,
+        "peakRssMiB": 260.12,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t8/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t8/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.26,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "preview-scale-512-t16",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 16,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 1.6077,
+        "processWallSeconds": 2.4208,
+        "processCpuSeconds": 24.4844,
+        "averageCpuCoreEquivalent": 10.114,
+        "peakRssBytes": 272998400,
+        "peakRssMiB": 260.35,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t16/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t16/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.36,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "preview-scale-512-t28",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 28,
+        "denoise": "off",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 0.988,
+        "processWallSeconds": 1.8172,
+        "processCpuSeconds": 25.1562,
+        "averageCpuCoreEquivalent": 13.844,
+        "peakRssBytes": 280006656,
+        "peakRssMiB": 267.04,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t28/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-scale-512-t28/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 45.45,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "preview-denoise-512-t4-on",
+        "profile": "preview",
+        "angleDeg": 180,
+        "threads": 4,
+        "denoise": "on",
+        "resolution": [
+          512,
+          512
+        ],
+        "samples": 32,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 6.7281,
+        "processWallSeconds": 7.5415,
+        "processCpuSeconds": 27.125,
+        "averageCpuCoreEquivalent": 3.597,
+        "peakRssBytes": 539217920,
+        "peakRssMiB": 514.24,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-denoise-512-t4-on/banana-tree-v2-angle-180.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/benchmarks/render-output/preview-denoise-512-t4-on/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 63.22,
+        "cpuMetricValid": true
+      },
+      {
+        "id": "master-4k-4096-t28-denoise-on",
+        "profile": "master-4k",
+        "angleDeg": 0,
+        "threads": 28,
+        "denoise": "on",
+        "sourceFrontOnly": true,
+        "resolution": [
+          4096,
+          4096
+        ],
+        "samples": 128,
+        "device": "CPU",
+        "blenderVersion": "4.5.17 LTS",
+        "renderSeconds": 96.4093,
+        "processWallSeconds": 97.3527,
+        "processCpuSeconds": 2563.9062,
+        "averageCpuCoreEquivalent": 26.336,
+        "peakRssBytes": 5485727744,
+        "peakRssMiB": 5231.6,
+        "outputPng": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/renders/master-4k/banana-tree-v2-angle-000.png",
+        "log": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-worker-v2/banana-tree/renders/master-4k/blender.log",
+        "exitCode": 0,
+        "blenderLogPeakMiB": 1615.33,
+        "cpuMetricValid": true
+      }
+    ],
+    "notes": [
+      "All trials rendered the actual Banana Tree V2 BLEND with Cycles CPU.",
+      "Thread scaling uses the same volumetric 180-degree view at 512x512, 32 samples, denoising off; only thread count changes.",
+      "Denoising comparison uses the same 512x512 volumetric view and 4 threads, on versus off.",
+      "Master tier uses 4096x4096, 128 samples, denoising on, with 28 physical-core threads.",
+      "Peak RAM is sampled process RSS and may miss sub-100ms peaks."
+    ],
+    "repeatCheck": {
+      "trialId": "preview-scale-512-t1-repeat",
+      "angleDeg": 180,
+      "threads": 1,
+      "renderSeconds": 77.7313,
+      "initialRenderSeconds": 86.5141,
+      "relativeDifferencePercent": 10.15,
+      "sameProfileAndView": true
+    }
+  },
+  "views": {
+    "0": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBBoxThreshold8": [
+        99,
+        190,
+        925,
+        898
+      ],
+      "alphaCoverage": 0.23573,
+      "opaqueCoverage": 0.21172,
+      "sha256": "53591dbefc4348434c26ce8f97c6b5dfd742f113e6b41d19dcf355c943018329"
+    },
+    "45": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBBoxThreshold8": [
+        240,
+        68,
+        857,
+        900
+      ],
+      "alphaCoverage": 0.23746,
+      "opaqueCoverage": 0.2306,
+      "sha256": "05998e5d5b045e23a987b27ed00b1b2c118eb9a1e010f5ea69d7faf59fcaa821"
+    },
+    "90": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBBoxThreshold8": [
+        459,
+        33,
+        692,
+        919
+      ],
+      "alphaCoverage": 0.08708,
+      "opaqueCoverage": 0.08105,
+      "sha256": "cd4bc4aa8dc2dbb2cd1c01d8fc071c91640db42582851a1ed80abd6e4fdf4a2d"
+    },
+    "135": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBBoxThreshold8": [
+        209,
+        88,
+        841,
+        911
+      ],
+      "alphaCoverage": 0.19429,
+      "opaqueCoverage": 0.18838,
+      "sha256": "534d71a68d581ab21e4a390dee0462c7d9f9d747f312bdb8a21004e107bd4e37"
+    },
+    "180": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBBoxThreshold8": [
+        81,
+        186,
+        932,
+        904
+      ],
+      "alphaCoverage": 0.2703,
+      "opaqueCoverage": 0.26232,
+      "sha256": "ab312c72f5ab00afec8b0b18655dc7047830848b7d9e3318775ee8fa6fa8b794"
+    },
+    "225": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBBoxThreshold8": [
+        167,
+        134,
+        784,
+        921
+      ],
+      "alphaCoverage": 0.19689,
+      "opaqueCoverage": 0.19057,
+      "sha256": "2d3d730bbc0e77d629bfc39b00f5b01630e0018a8310641721893c0def34631a"
+    },
+    "270": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBBoxThreshold8": [
+        332,
+        59,
+        565,
+        919
+      ],
+      "alphaCoverage": 0.08479,
+      "opaqueCoverage": 0.07915,
+      "sha256": "96468a79e5b3ca50794edf365b1e7fd7908a5e2b309837ef0445d13482e8a5be"
+    },
+    "315": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBBoxThreshold8": [
+        183,
+        69,
+        815,
+        897
+      ],
+      "alphaCoverage": 0.2285,
+      "opaqueCoverage": 0.221,
+      "sha256": "b8e56086f319479b3386f042162fe73d2e24159a39b3e08b058209d4eb0d6fed"
+    }
+  },
+  "evidence": {
+    "turntableContactSheet": "qa/turntable-contact-sheet.png",
+    "sourceComparison": "qa/source-vs-front-angle.png",
+    "runtimeImages": [
+      "renders/runtime-hd/banana-tree-v2-angle-000.png",
+      "renders/runtime-hd/banana-tree-v2-angle-045.png",
+      "renders/runtime-hd/banana-tree-v2-angle-090.png",
+      "renders/runtime-hd/banana-tree-v2-angle-135.png",
+      "renders/runtime-hd/banana-tree-v2-angle-180.png",
+      "renders/runtime-hd/banana-tree-v2-angle-225.png",
+      "renders/runtime-hd/banana-tree-v2-angle-270.png",
+      "renders/runtime-hd/banana-tree-v2-angle-315.png"
+    ]
+  }
+}

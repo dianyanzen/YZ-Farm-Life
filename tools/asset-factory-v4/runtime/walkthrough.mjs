@@ -24,6 +24,10 @@ async function action(label){await page.keyboard.press('e');await page.waitForTi
 try{
  await page.goto(url,{waitUntil:'networkidle'});await page.waitForFunction(()=>window.__YZ_V4?.snapshot().ready&&document.querySelector('.yzg-phaser-host')?.style.opacity==='1',null,{timeout:60000});
  report.build=(await snap()).build;
+ const loadedSnap=await snap();const expectedFaucets=[['WAT-14-CLOSED','d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d','closed'],['WAT-14-OPEN','e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194','open']];
+ for(const [assetId,sourceSha256,state] of expectedFaucets)assert.ok(loadedSnap.faucetOverrides.some(a=>a.assetId===assetId&&a.sourceSha256===sourceSha256&&a.state===state),`Missing verified faucet state override: ${assetId}`);
+ assert.equal(loadedSnap.activeIrrigationState,'closed');
+ report.events.push({label:'faucet pair loaded into shared irrigation canvas',status:'RUNTIME_PASS',states:loadedSnap.faucetOverrides,initialState:loadedSnap.activeIrrigationState});
  await walk('home approach',5,5);await face('up');await action('enter home');assert.equal((await state()).location,'home');
  await page.screenshot({path:resolve(out,'01-home.png'),fullPage:true});
  await walk('home exit',12,13);await action('leave home');assert.equal((await state()).location,'field');
@@ -48,6 +52,8 @@ try{
  assert.equal(model.getActionContext(faucetState).kind,'irrigate');
  report.events.push({label:'faucet action context',context:model.getActionContext(faucetState),player:faucetState.player});
  await action('open faucet');assert.equal((await state()).irrigationOpen,true);
+ const openSnap=await snap();assert.equal(openSnap.activeIrrigationState,'open');
+ report.events.push({label:'open faucet visual follows canonical model state',status:'RUNTIME_PASS',state:openSnap.activeIrrigationState,overrides:openSnap.faucetOverrides});
  await page.screenshot({path:resolve(out,'06-irrigation.png'),fullPage:true});
  await walk('return home approach',5,5);await face('up');
  await page.getByRole('button',{name:/Simpan/}).click();await page.waitForTimeout(800);

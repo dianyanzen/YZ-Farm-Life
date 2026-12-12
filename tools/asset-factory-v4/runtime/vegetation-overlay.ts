@@ -1,19 +1,30 @@
 // Docker Tester build adapter. The shipped renderer and save model stay authoritative.
 const state = {scene: null as any, profile: 'breeze', reduced: false, time: 0,
-  props: [] as any[], registryProps: [] as any[], registry: null as any, manifest: null as any, frame: null as any};
+  props: [] as any[], registryProps: [] as any[], faucetOverrides: [] as any[], registry: null as any, manifest: null as any, frame: null as any};
 const prefix = '/lab/asset-factory-v4/banana/sprites/';
 export function preloadVegetation(scene: any) {
   state.scene = scene;
   state.manifest = (window as any).__YZ_V4_MANIFEST;
   state.registry = (window as any).__YZ_V4_REGISTRY;
+  state.faucetOverrides = [];
   if (!state.manifest || new URLSearchParams(location.search).get('baseline') === '1') return;
   for (const a of state.registry?.assets || []) {
     // A technical-pass candidate may still require visual/owner review.  It
     // is intentionally admissible in the isolated Tester so the Lab can be
     // inspected before any Legacy promotion; admission is not approval.
-    if (!a.delivery?.path || !['RUNTIME_READY','DOCKER_INTEGRATED','RUNTIME_PASS','VISUAL_REVIEW_REQUIRED','TECHNICAL_PASS_RUNTIME_REGISTRY_REVIEW_REQUIRED'].includes(a.status)) continue;
+    if (!a.delivery?.path || !['RUNTIME_READY','DOCKER_INTEGRATED','RUNTIME_PASS','VISUAL_REVIEW_REQUIRED','TECHNICAL_PASS_RUNTIME_REGISTRY_REVIEW_REQUIRED','LAB_STATE_OVERRIDE_PENDING_RUNTIME_QA'].includes(a.status)) continue;
     const path = a.delivery.path;
     if (path.startsWith('/') || path.includes('..') || path.includes(':')) throw Error('Unsafe registry path');
+    if (a.runtimeBinding?.consumer === 'phaser-irrigation-state') {
+      if (new URLSearchParams(location.search).get('baselineFaucet') === '1') continue;
+      const slot = a.runtimeBinding.state;
+      if (!['open','closed'].includes(slot) || state.faucetOverrides.some((entry:any)=>entry.state===slot))
+        throw Error('Invalid or duplicate irrigation-state override');
+      const textureKey = 'yz-v4-faucet-' + slot;
+      scene.load.image(textureKey, '/lab/asset-factory-v4/runtime-registry/' + path);
+      state.faucetOverrides.push({assetId:a.assetId,state:slot,sourceSha256:a.sourceSha256,textureKey});
+      continue;
+    }
     scene.load.image('yz-v4-registry-' + a.assetId, '/lab/asset-factory-v4/runtime-registry/' + path);
   }
   for (const [name, clip] of Object.entries<any>(state.manifest.clips)) {
@@ -80,6 +91,8 @@ const api = {
       fps:s?.game.loop.actualFps, children:s?.children.length,
       registryAssets:state.registryProps.map(p=>({assetId:p.asset.assetId,sourceSha256:p.asset.sourceSha256,
         x:p.image.x,y:p.image.y,width:p.image.displayWidth,height:p.image.displayHeight,depth:p.image.depth})),
+      faucetOverrides:state.faucetOverrides,
+      activeIrrigationState:(window as any).__YZ_V4_ACTIVE_IRRIGATION_STATE || null,
       build:(window as any).__YZ_V4_BUILD};
   },
   overview(enabled = true) {

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "preset": "YZ Farm Life Phaser outdoor default framing",
+  "sourceCode": {
+    "camera": "src/lib/game/phaser-world.ts",
+    "world": "src/lib/game/model.ts",
+    "placements": "src/lib/game/modular-outdoor.ts"
+  },
+  "viewportLogicalPixels": {
+    "width": 900,
+    "height": 600
+  },
+  "baseRenderScale": 3,
+  "worldGrid": {
+    "widthTiles": 32,
+    "heightTiles": 16,
+    "tilePixels": 20,
+    "worldPixels": [
+      640,
+      320
+    ]
+  },
+  "baseOutdoorZoom": 3,
+  "worldVisibleAtBaseZoomPixels": [
+    300,
+    200
+  ],
+  "playerFrame": {
+    "source": "public/game/assets/characters/stage1.png",
+    "frameIndex": 1,
+    "dimensionsPixels": [
+      24,
+      32
+    ],
+    "copy": "qa/game-camera/player-stage1-frame-001.png",
+    "sha256": "a7b7e1056a7f01579d41a2ca261ba315fbd1fde5a185aa53532ceea98c1f2d43"
+  },
+  "legacyBanana": {
+    "source": "public/game/assets/tiles/farm-kit/landmark/pohon-pisang.png",
+    "dimensionsPixels": [
+      56,
+      54
+    ],
+    "fieldPlacementScale": 0.67,
+    "displaySizePixels": [
+      37.52,
+      36.18
+    ],
+    "copy": "qa/game-camera/legacy-pohon-pisang.png",
+    "sha256": "89debc94a92caa10a31df6b872b46f2417042dd0093684b434e6b5669cb94c5e",
+    "otherObservedPlacementScales": [
+      0.66,
+      0.67,
+      0.7,
+      0.8,
+      0.96
+    ]
+  },
+  "limitation": "The browser preview uses actual Phaser logical camera, tile, player-frame and Legacy prop dimensions. Its green grid is a scale reference, not a live Phaser capture; actual placement, collision, occlusion, depth ordering and lighting remain unvalidated."
+}

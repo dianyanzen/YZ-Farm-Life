@@ -1,0 +1,68 @@
+{
+  "blenderVersion": "4.5.17 LTS",
+  "engine": "CYCLES",
+  "cyclesDevice": "CPU",
+  "meshObjects": 1,
+  "curveObjects": 0,
+  "objects": [
+    {
+      "name": "V3_Volumetric_fruit_04",
+      "type": "MESH",
+      "parent": "V3_Rotation_Pivot_Ground_Center",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.105692,
+        0.105472,
+        0.242727
+      ],
+      "materials": [
+        "V3_Banana_Fruit_GreenGold",
+        "V3_PreservedHD_fruit_04"
+      ],
+      "vertices": 696,
+      "edges": 1368,
+      "faces": 674,
+      "uvLayers": [
+        "BananaSourceArc_UV"
+      ],
+      "materialFaceCounts": {
+        "0": 338,
+        "1": 336
+      },
+      "uvBounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "materialDetails": [
+        {
+          "name": "V3_Banana_Fruit_GreenGold",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": []
+        },
+        {
+          "name": "V3_PreservedHD_fruit_04",
+          "backfaceCulling": false,
+          "surfaceRenderMethod": "DITHERED",
+          "imageNodes": [
+            {
+              "name": "V3_SourceIsland_fruit_04",
+              "path": "//textures\\fruit_04.png",
+              "size": [
+                67,
+                109
+              ],
+              "alphaMode": "STRAIGHT"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

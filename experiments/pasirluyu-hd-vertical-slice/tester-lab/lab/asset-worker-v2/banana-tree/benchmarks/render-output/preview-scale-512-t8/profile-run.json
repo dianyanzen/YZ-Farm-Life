@@ -1,0 +1,33 @@
+{
+  "profile": "preview",
+  "resolution": [
+    512,
+    512
+  ],
+  "samples": 32,
+  "denoise": false,
+  "device": "CPU",
+  "cameraProjection": "ORTHO",
+  "cameraElevationDeg": 25,
+  "renderCount": 1,
+  "renders": [
+    {
+      "angleDeg": 180,
+      "path": "banana-tree-v2-angle-180.png",
+      "seconds": 2.8072,
+      "resolution": [
+        512,
+        512
+      ],
+      "samples": 32,
+      "denoise": false,
+      "sourceDetailOnly": false,
+      "volumetricOnly": false,
+      "device": "CPU",
+      "threadsMode": "FIXED",
+      "threads": 8
+    }
+  ],
+  "totalRenderSeconds": 2.8072,
+  "blenderVersion": "4.5.17 LTS"
+}

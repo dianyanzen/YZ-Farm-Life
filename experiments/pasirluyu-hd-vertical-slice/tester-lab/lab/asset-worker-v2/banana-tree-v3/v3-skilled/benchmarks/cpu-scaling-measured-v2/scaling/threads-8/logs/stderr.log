@@ -1,0 +1,12 @@
+C:\Data - Dian Septian\App\YZ-Farm-Life\YZ-Asset-Worker-V2-CPU-Main-20261211\experiments\pasirluyu-hd-vertical-slice\tester-lab\lab\asset-worker-v2\banana-tree-v3\v3-skilled\benchmarks\cpu-scaling-measured-v2\scaling\threads-8\frames\banana-tree-v3-angle-000.png: No such file or directory
+Traceback (most recent call last):
+  File "C:\Data - Dian Septian\App\YZ-Farm-Life\YZ-Asset-Worker-V2-CPU-Main-20261211\tools\asset-worker-v2\render_banana_tree_v3.py", line 70, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "C:\Data - Dian Septian\App\YZ-Farm-Life\YZ-Asset-Worker-V2-CPU-Main-20261211\tools\asset-worker-v2\render_banana_tree_v3.py", line 61, in main
+    bpy.ops.render.render(write_still=True)
+  File "C:\app\Tools\Blender\blender-4.5.17-windows-x64\4.5\scripts\modules\bpy\ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Render error (No such file or directory) cannot save: 'C:\Data - Dian Septian\App\YZ-Farm-Life\YZ-Asset-Worker-V2-CPU-Main-20261211\experiments\pasirluyu-hd-vertical-slice\tester-lab\lab\asset-worker-v2\banana-tree-v3\v3-skilled\benchmarks\cpu-scaling-measured-v2\scaling\threads-8\frames\banana-tree-v3-angle-000.png'
+
