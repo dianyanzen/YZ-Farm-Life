@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "candidate": "/lab/psl02/",
+  "npcActors": 0,
+  "externalRequests": 0,
+  "consoleErrors": 0,
+  "game": {
+    "footpath": {
+      "tiles": 30,
+      "conflicts": [],
+      "throughFrontages": true,
+      "joinsRoad": true,
+      "startsAtHome": true
+    },
+    "coreChecks": 78,
+    "plots": 48,
+    "reachablePlots": 48,
+    "reachableTiles": 797,
+    "newNpcs": 0
+  },
+  "collision": {
+    "riverSegments": 1077,
+    "deckSegments": 512,
+    "maxRiverChord": 0.6996164383561734,
+    "maxDeckChord": 0.48728156422737356,
+    "alphaOpaqueHit": true,
+    "alphaTransparentPassThrough": true,
+    "alphaOpaqueFootBlocked": true,
+    "alphaTransparentFootWalkable": true,
+    "walkableFootpath": true,
+    "bridgeContinuous": true,
+    "westApproach": true,
+    "shoreSlide": true,
+    "waterStopsMovement": true
+  },
+  "desktop": {
+    "status": "PASS",
+    "loop": "hoe → plant → water → rest ×3 → ripe → harvest",
+    "harvest": 1
+  },
+  "mobile": {
+    "status": "PASS",
+    "viewport": "390x844",
+    "controls": {
+      "directions": [
+        "W",
+        "A",
+        "S",
+        "D"
+      ],
+      "releaseWithoutPointerUp": true,
+      "cancel": true,
+      "slide": true
+    },
+    "cameraContinuity": {
+      "fullFieldFromCenter": true,
+      "crossings": 8,
+      "stableScale": true
+    },
+    "fullFieldInPortrait": true,
+    "overflow": false
+  },
+  "testerLandingRoutes": [
+    "/lab/psl02/",
+    "/lab/psl02-revitalization.html",
+    "/lab/hd-rendering.html",
+    "/lab/psl02-master-v2.png"
+  ],
+  "soil": {
+    "tiles": 48,
+    "draws": 96,
+    "mismatches": 0,
+    "opaque": true,
+    "textures": 3,
+    "savedPlotsUntouched": true
+  },
+  "irrigation": {
+    "squarePlots": true,
+    "cropImages": true,
+    "plotHits": true,
+    "channelOutside": true,
+    "open": true,
+    "closed": true,
+    "wet": true,
+    "keptMoist": true,
+    "openStroke": true,
+    "dryStroke": true
+  },
+  "irrigationNetwork": {
+    "assets": [
+      "closed",
+      "elbow",
+      "open",
+      "ribbon",
+      "ripple",
+      "stand",
+      "tank"
+    ],
+    "sourceInRiver": true,
+    "riserOnBank": true,
+    "fixtureStatesAligned": true,
+    "chainContinuous": true,
+    "allOutsideBed": true,
+    "realTapToggle": true
+  },
+  "dynamicRiver": {
+    "samples": 56,
+    "direction": true,
+    "withinWater": true,
+    "clipped": true,
+    "bankUntouched": true,
+    "foamNearRock": true,
+    "reducedMotion": true
+  },
+  "westBoundary": {
+    "desktop": {
+      "samples": 15,
+      "visibleFaceMatchesCollision": true,
+      "roadStaysOpen": true,
+      "decorCanOverhang": true,
+      "doesNotCross": true
+    },
+    "mobile": {
+      "samples": 15,
+      "visibleFaceMatchesCollision": true,
+      "roadStaysOpen": true,
+      "decorCanOverhang": true,
+      "doesNotCross": true
+    }
+  },
+  "placement": {
+    "westLane": true,
+    "outsidePlanting": true,
+    "unobstructedTargets": true,
+    "scarecrowSouth": true,
+    "watererByCoop": true,
+    "stoneOutOfChannel": true,
+    "wheelbarrowClearOfChannel": true,
+    "treetrunkClearOfBed": true,
+    "plantMarginClear": true,
+    "authoredObjects": 34,
+    "sceneryAnchors": 18
+  },
+  "landscape": {
+    "status": "PASS",
+    "viewport": "844x390",
+    "controls": {
+      "directions": [
+        "W",
+        "A",
+        "S",
+        "D"
+      ],
+      "releaseWithoutPointerUp": true,
+      "cancel": true,
+      "slide": true
+    }
+  },
+  "assetScaleLab": {
+    "status": "PASS",
+    "assets": 251,
+    "check": "filter, compare with A01, no overflow"
+  },
+  "completedAt": "2026-12-08T02:12:17.099Z"
+}
