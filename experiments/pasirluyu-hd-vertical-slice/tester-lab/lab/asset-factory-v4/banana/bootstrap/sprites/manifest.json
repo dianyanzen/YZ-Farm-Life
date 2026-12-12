@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "assetId": "banana-tree-v3-1",
+  "status": "TECHNICAL_PASS_VISUAL_REVIEW_REQUIRED",
+  "frameWidth": 64,
+  "frameHeight": 80,
+  "anchorPixels": {
+    "x": 32,
+    "y": 72
+  },
+  "visibleBounds": [
+    9,
+    25,
+    56,
+    72
+  ],
+  "origin": {
+    "x": 0.5,
+    "y": 0.9
+  },
+  "logicalVisibleHeightReference": 36.18,
+  "logicalScaleReference": 0.7697872340425532,
+  "logicalScaleCalibrationFrame": "supersampled/idle/frame-000.png",
+  "displaySizeLogical": {
+    "width": 49.266382978723406,
+    "height": 61.58297872340426
+  },
+  "technicalChecks": {
+    "exactFrameInventory": true,
+    "allFramesNonempty": true,
+    "fixedAspectAndFrameDimensions": true,
+    "binaryAlphaAndTransparentRgbZero": true,
+    "clippedClipMethods": []
+  },
+  "selectedMethod": "supersampled",
+  "clips": {
+    "idle": {
+      "frameRate": 12,
+      "frameCount": 1,
+      "durationSeconds": 0.08333333333333333,
+      "repeat": -1,
+      "frames": [
+        "supersampled/idle/frame-000.png"
+      ],
+      "frameIntegrity": [
+        {
+          "file": "supersampled/idle/frame-000.png",
+          "sha256": "abaea075b27a365266347d60e9378efdfe80dcfac78ecd1668d2d4b77af5fba5",
+          "sourceSha256": "c69f00572cc6266c22dc3a5c0ef17140826cff439ea7d372874ba2b16b6dd052"
+        }
+      ],
+      "sheet": "supersampled/idle/sheet.png",
+      "sheetSha256": "abaea075b27a365266347d60e9378efdfe80dcfac78ecd1668d2d4b77af5fba5",
+      "frameMetrics": [
+        {
+          "alphaBounds": [
+            9,
+            25,
+            56,
+            72
+          ],
+          "opaquePixels": 915,
+          "colors": 47,
+          "touchesFrameEdge": false,
+          "lowerTrunkBandOpaquePixels": 51,
+          "lowerTrunkBandCentroid": [
+            4.0588235294117645,
+            2.3529411764705883
+          ],
+          "singletonColorsMerged": 11
+        }
+      ],
+      "temporalQa": {
+        "frameCount": 1,
+        "distinctFrameHashes": 1,
+        "meanChangedOpaqueFraction": 0.0,
+        "maximumChangedOpaqueFraction": 0.0,
+        "meanSilhouetteChange": 0.0,
+        "maximumSilhouetteChange": 0.0,
+        "loopSeam": {
+          "silhouetteIoU": 1.0,
+          "changedOpaqueFraction": 0.0,
+          "meanRgbDifferenceOnOverlap": 0.0,
+          "changedPixels": 0
+        },
+        "loopSeamToMeanChangeRatio": 0,
+        "lowerTrunkBandCentroidDriftPx": 0.0,
+        "anyEdgeClipping": false,
+        "adjacentTransitionsIncludingSeam": [
+          {
+            "silhouetteIoU": 1.0,
+            "changedOpaqueFraction": 0.0,
+            "meanRgbDifferenceOnOverlap": 0.0,
+            "changedPixels": 0
+          }
+        ],
+        "interpretation": "Raster changes can reflect intended motion and quantization; numerical values do not establish naturalness. Lower-trunk band is an image-space observation, not a mesh contact proof."
+      }
+    }
+  },
+  "methods": {
+    "native": {
+      "idle": {
+        "frameRate": 12,
+        "frameCount": 1,
+        "durationSeconds": 0.08333333333333333,
+        "repeat": -1,
+        "frames": [
+          "native/idle/frame-000.png"
+        ],
+        "frameIntegrity": [
+          {
+            "file": "native/idle/frame-000.png",
+            "sha256": "a6579984571bba31d94569b7401babc8196b5e1b500e49f4ca4912360fd7de24",
+            "sourceSha256": "83f05fd26e8108071c69fa7aab5f0cade4e9915ba436b202978195549106a772"
+          }
+        ],
+        "sheet": "native/idle/sheet.png",
+        "sheetSha256": "a6579984571bba31d94569b7401babc8196b5e1b500e49f4ca4912360fd7de24",
+        "frameMetrics": [
+          {
+            "alphaBounds": [
+              9,
+              25,
+              56,
+              72
+            ],
+            "opaquePixels": 915,
+            "colors": 47,
+            "touchesFrameEdge": false,
+            "lowerTrunkBandOpaquePixels": 51,
+            "lowerTrunkBandCentroid": [
+              4.0588235294117645,
+              2.3529411764705883
+            ],
+            "singletonColorsMerged": 11
+          }
+        ],
+        "temporalQa": {
+          "frameCount": 1,
+          "distinctFrameHashes": 1,
+          "meanChangedOpaqueFraction": 0.0,
+          "maximumChangedOpaqueFraction": 0.0,
+          "meanSilhouetteChange": 0.0,
+          "maximumSilhouetteChange": 0.0,
+          "loopSeam": {
+            "silhouetteIoU": 1.0,
+            "changedOpaqueFraction": 0.0,
+            "meanRgbDifferenceOnOverlap": 0.0,
+            "changedPixels": 0
+          },
+          "loopSeamToMeanChangeRatio": 0,
+          "lowerTrunkBandCentroidDriftPx": 0.0,
+          "anyEdgeClipping": false,
+          "adjacentTransitionsIncludingSeam": [
+            {
+              "silhouetteIoU": 1.0,
+              "changedOpaqueFraction": 0.0,
+              "meanRgbDifferenceOnOverlap": 0.0,
+              "changedPixels": 0
+            }
+          ],
+          "interpretation": "Raster changes can reflect intended motion and quantization; numerical values do not establish naturalness. Lower-trunk band is an image-space observation, not a mesh contact proof."
+        }
+      }
+    },
+    "supersampled": {
+      "idle": {
+        "frameRate": 12,
+        "frameCount": 1,
+        "durationSeconds": 0.08333333333333333,
+        "repeat": -1,
+        "frames": [
+          "supersampled/idle/frame-000.png"
+        ],
+        "frameIntegrity": [
+          {
+            "file": "supersampled/idle/frame-000.png",
+            "sha256": "abaea075b27a365266347d60e9378efdfe80dcfac78ecd1668d2d4b77af5fba5",
+            "sourceSha256": "c69f00572cc6266c22dc3a5c0ef17140826cff439ea7d372874ba2b16b6dd052"
+          }
+        ],
+        "sheet": "supersampled/idle/sheet.png",
+        "sheetSha256": "abaea075b27a365266347d60e9378efdfe80dcfac78ecd1668d2d4b77af5fba5",
+        "frameMetrics": [
+          {
+            "alphaBounds": [
+              9,
+              25,
+              56,
+              72
+            ],
+            "opaquePixels": 915,
+            "colors": 47,
+            "touchesFrameEdge": false,
+            "lowerTrunkBandOpaquePixels": 51,
+            "lowerTrunkBandCentroid": [
+              4.0588235294117645,
+              2.3529411764705883
+            ],
+            "singletonColorsMerged": 11
+          }
+        ],
+        "temporalQa": {
+          "frameCount": 1,
+          "distinctFrameHashes": 1,
+          "meanChangedOpaqueFraction": 0.0,
+          "maximumChangedOpaqueFraction": 0.0,
+          "meanSilhouetteChange": 0.0,
+          "maximumSilhouetteChange": 0.0,
+          "loopSeam": {
+            "silhouetteIoU": 1.0,
+            "changedOpaqueFraction": 0.0,
+            "meanRgbDifferenceOnOverlap": 0.0,
+            "changedPixels": 0
+          },
+          "loopSeamToMeanChangeRatio": 0,
+          "lowerTrunkBandCentroidDriftPx": 0.0,
+          "anyEdgeClipping": false,
+          "adjacentTransitionsIncludingSeam": [
+            {
+              "silhouetteIoU": 1.0,
+              "changedOpaqueFraction": 0.0,
+              "meanRgbDifferenceOnOverlap": 0.0,
+              "changedPixels": 0
+            }
+          ],
+          "interpretation": "Raster changes can reflect intended motion and quantization; numerical values do not establish naturalness. Lower-trunk band is an image-space observation, not a mesh contact proof."
+        }
+      }
+    }
+  },
+  "palette": {
+    "sourceSha256": "e80e06c9f2179a6fc05c2f1ba40e0d92883fd25923e66c94690d8bfa6f1b17ef",
+    "colorCount": 48,
+    "colors": [
+      [
+        247,
+        241,
+        97
+      ],
+      [
+        207,
+        228,
+        48
+      ],
+      [
+        226,
+        227,
+        21
+      ],
+      [
+        196,
+        219,
+        24
+      ],
+      [
+        214,
+        207,
+        31
+      ],
+      [
+        182,
+        208,
+        20
+      ],
+      [
+        167,
+        204,
+        27
+      ],
+      [
+        218,
+        191,
+        45
+      ],
+      [
+        173,
+        192,
+        5
+      ],
+      [
+        157,
+        194,
+        17
+      ],
+      [
+        146,
+        191,
+        21
+      ],
+      [
+        141,
+        186,
+        18
+      ],
+      [
+        137,
+        183,
+        16
+      ],
+      [
+        231,
+        168,
+        67
+      ],
+      [
+        171,
+        170,
+        5
+      ],
+      [
+        137,
+        179,
+        10
+      ],
+      [
+        141,
+        166,
+        3
+      ],
+      [
+        126,
+        177,
+        19
+      ],
+      [
+        127,
+        176,
+        9
+      ],
+      [
+        124,
+        168,
+        8
+      ],
+      [
+        116,
+        170,
+        14
+      ],
+      [
+        113,
+        166,
+        13
+      ],
+      [
+        110,
+        163,
+        12
+      ],
+      [
+        108,
+        159,
+        9
+      ],
+      [
+        102,
+        158,
+        11
+      ],
+      [
+        98,
+        156,
+        13
+      ],
+      [
+        213,
+        139,
+        59
+      ],
+      [
+        166,
+        137,
+        20
+      ],
+      [
+        109,
+        150,
+        5
+      ],
+      [
+        113,
+        134,
+        3
+      ],
+      [
+        93,
+        150,
+        14
+      ],
+      [
+        94,
+        150,
+        7
+      ],
+      [
+        91,
+        142,
+        8
+      ],
+      [
+        85,
+        144,
+        11
+      ],
+      [
+        83,
+        140,
+        10
+      ],
+      [
+        80,
+        137,
+        10
+      ],
+      [
+        76,
+        129,
+        8
+      ],
+      [
+        69,
+        125,
+        9
+      ],
+      [
+        185,
+        112,
+        48
+      ],
+      [
+        122,
+        113,
+        10
+      ],
+      [
+        71,
+        114,
+        5
+      ],
+      [
+        163,
+        91,
+        44
+      ],
+      [
+        98,
+        91,
+        9
+      ],
+      [
+        115,
+        62,
+        27
+      ],
+      [
+        59,
+        109,
+        6
+      ],
+      [
+        50,
+        92,
+        2
+      ],
+      [
+        42,
+        78,
+        1
+      ],
+      [
+        32,
+        54,
+        1
+      ]
+    ],
+    "dither": false,
+    "fixedAcrossClipsAndMethods": true
+  },
+  "processing": {
+    "fixedFrameDimensions": true,
+    "perFrameCropOrOffset": false,
+    "alphaThreshold": 128,
+    "binaryAlpha": true,
+    "transparentRgbZero": true,
+    "resize": "premultiplied-alpha Lanczos to fixed frame",
+    "singletonColorCleanup": true
+  },
+  "methodComparison": {
+    "idle": {
+      "nativeVersusSupersampled": [
+        {
+          "silhouetteIoU": 0.9978165938864629,
+          "changedOpaqueFraction": 0.24017467248908297,
+          "meanRgbDifferenceOnOverlap": 2.1951130561633843,
+          "changedPixels": 220
+        }
+      ],
+      "selection": "supersampled",
+      "selectionStatus": "CANDIDATE_REQUIRES_RUNTIME_VISUAL_REVIEW"
+    }
+  },
+  "sourceIntegrity": "MATCH",
+  "limitations": [
+    "Palette reduction, alpha cleanup and clustering are deterministic candidate processing; these operations do not certify pixel-art style or owner approval.",
+    "Contact sheets and optional spritesheets are Tester diagnostics/packing under the explicit V4 compiler request; individual source/runtime frames are retained.",
+    "Game-scale matching must use one scale per clip family; do not crop, rescale or shift per frame."
+  ]
+}

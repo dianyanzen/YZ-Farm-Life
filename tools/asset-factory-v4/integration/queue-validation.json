@@ -1,0 +1,18 @@
+{
+  "status": "TECHNICAL_PASS_RUNTIME_REVIEW_REQUIRED",
+  "realSourceAssets": 2,
+  "checks": [
+    "two actual Legacy source PNGs admitted with verified hash/dimensions",
+    "second admission reuses hash-verified immutable bytes",
+    "atomic registry activation and checksum-validated lastgood rollback",
+    "source traversal rejected",
+    "source hash mismatch rejected",
+    "destination traversal rejected",
+    "false owner approval rejected",
+    "new physics policy rejected",
+    "non-Docker package rejected",
+    "unrelated sentinel and active registry preserved across rejection"
+  ],
+  "ownerApproved": false,
+  "limitations": "Temporary package validation does not establish actual Phaser playback or visual approval."
+}
