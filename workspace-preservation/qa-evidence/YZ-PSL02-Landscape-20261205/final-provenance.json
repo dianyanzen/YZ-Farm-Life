@@ -1,0 +1,178 @@
+{
+  "status": "LOCAL_REVIEW_ONLY",
+  "baseline_entry_sha256": "562ce49995eef09a4e77d4b49b7c8465caad68210f9af7449ef72d70b60e307a",
+  "runtime_entry_sha256": "c53a5ced4de1cec7529428fe9f817b66b190fce9db34fe8181fbda58b65dfb6a",
+  "unchanged_core_sha256": "d765f8fbf55f6f225680996c18642c3ffb2defdeaba869f0013a467494876c08",
+  "assets": [
+    {
+      "master": "yard-banana.png",
+      "file": "yard-banana.png",
+      "kind": "object",
+      "owner": "yard-banana",
+      "master_sha256": "1d95af36559ffc7d3f6ed0d91a6ff6fa637036d3eceb45ee88aebf7e32e75a7f",
+      "runtime_sha256": "169b172b77765d6123c1447b20162693020115bab3a7f2705a7878f7f361ed49",
+      "old_runtime_sha256": null,
+      "runtime_size": [
+        256,
+        256
+      ],
+      "provenance": "Native Codex ImageGen",
+      "source_alpha_bounds_32": [
+        28,
+        19,
+        1226,
+        1183
+      ],
+      "runtime_alpha_bounds": [
+        16,
+        22,
+        240,
+        240
+      ],
+      "ground_anchor": [
+        0.5087985117517366,
+        0.9375
+      ],
+      "draw_size_half_units": 38.857142857142854,
+      "visible_size_half_units": [
+        34.0,
+        33.08928571428571
+      ],
+      "anchor_tiles": [
+        0.86,
+        6.25
+      ]
+    },
+    {
+      "master": "yard-fence.png",
+      "file": "yard-fence.png",
+      "kind": "object",
+      "owner": "yard-fence",
+      "master_sha256": "10af282e478ff93cc45b26d66a20b3db069441a1d843caa1999a6da1518b5a78",
+      "runtime_sha256": "2da432a2d69b7c1d964a0f02153b5629771788b54b497656e6ac42bb47eacb81",
+      "old_runtime_sha256": null,
+      "runtime_size": [
+        256,
+        256
+      ],
+      "provenance": "Native Codex ImageGen",
+      "source_alpha_bounds_32": [
+        238,
+        142,
+        1530,
+        816
+      ],
+      "runtime_alpha_bounds": [
+        16,
+        123,
+        240,
+        240
+      ],
+      "ground_anchor": [
+        0.5,
+        0.9375
+      ],
+      "draw_size_half_units": 28.88205128205128,
+      "visible_size_half_units": [
+        25.271794871794867,
+        13.2
+      ],
+      "anchor_tiles": [
+        8,
+        0.88
+      ]
+    },
+    {
+      "master": "river-rock.png",
+      "file": "river-rock.png",
+      "kind": "object",
+      "owner": "river-rock",
+      "master_sha256": "8b5b592b44b111f8cdca4cbf04e2421709359bc1603ce2c40641d5f5aa36a139",
+      "runtime_sha256": "84380e89799e47b714c87a5e92b0a9ddf748e825085dc10dfbc0fea3569eecea",
+      "old_runtime_sha256": null,
+      "runtime_size": [
+        256,
+        256
+      ],
+      "provenance": "Native Codex ImageGen",
+      "source_alpha_bounds_32": [
+        156,
+        229,
+        1351,
+        896
+      ],
+      "runtime_alpha_bounds": [
+        16,
+        115,
+        240,
+        240
+      ],
+      "ground_anchor": [
+        0.5,
+        0.9375
+      ],
+      "draw_size_half_units": 17.82857142857143,
+      "visible_size_half_units": [
+        15.600000000000001,
+        8.705357142857142
+      ],
+      "anchor_tiles": [
+        19.83,
+        17.6
+      ]
+    },
+    {
+      "master": "south-tilled.png",
+      "file": "plot-2-12-soil-tilled.png",
+      "kind": "soil",
+      "owner": "plot-2-12",
+      "master_sha256": "4f5cab51068fff935ff52cd9baf97c952da8011a361390c6e9ca56ce76322c70",
+      "runtime_sha256": "c962d47dd87d182762e0718b0283e24ecba97b6d84ee943f8771ad09ff69afd2",
+      "old_runtime_sha256": "4c9069626ee9ea70a4149b540c6f7f289dfd10c32c6042aec221405e80b339ad",
+      "runtime_size": [
+        128,
+        128
+      ],
+      "provenance": "Native Codex ImageGen",
+      "source_alpha_bounds_32": [
+        94,
+        213,
+        1146,
+        1050
+      ],
+      "runtime_alpha_bounds": [
+        6,
+        18,
+        122,
+        110
+      ]
+    },
+    {
+      "master": "south-wet.png",
+      "file": "plot-2-12-soil-wet.png",
+      "kind": "soil",
+      "owner": "plot-2-12",
+      "master_sha256": "9d112fb820c7887c1b06d07b5286806ff743de2a0488322a5fcc022215b961d6",
+      "runtime_sha256": "400f738332ed7f6ace36b11da4406b513c7951d720b3ab6f3d728c7efa6d0285",
+      "old_runtime_sha256": "13a8fd875154d3d6b355c765d7f62f3107228c2b4d6bcb646bf3a7e5cc758892",
+      "runtime_size": [
+        128,
+        128
+      ],
+      "provenance": "Native Codex ImageGen",
+      "source_alpha_bounds_32": [
+        105,
+        248,
+        1143,
+        1023
+      ],
+      "runtime_alpha_bounds": [
+        5,
+        20,
+        123,
+        108
+      ]
+    }
+  ],
+  "rendered_texture_count": 355
+}

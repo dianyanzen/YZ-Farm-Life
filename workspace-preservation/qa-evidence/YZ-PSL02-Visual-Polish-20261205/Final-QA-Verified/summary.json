@@ -1,0 +1,567 @@
+{
+  "status": "LOCAL_CANVAS_VISUAL_CAPTURE_PASS",
+  "inventorySha256": "bf116782bc1bad992f5db8c9e3c57c0dfb13a6250b06f512ac88b0a345a5141d",
+  "additionalAssets": [
+    {
+      "path": "/lab/psl02/assets/procedural/faucet.png",
+      "sha256": "e717f4544ffa6349c167f2a5248a65fbe8ccb7cf956b64638b54d8daa8fa98ab"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/tree1.png",
+      "sha256": "cdfbc03151924f0beadb011af9fbf6d23befcba095446b3e766c09b24df16cea"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/tank.png",
+      "sha256": "c55de138ce3e3fa23500ff93a09e2df313b8a282b8d5be034f123e905d8b102a"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/material-bridge.png",
+      "sha256": "9d14a2968bd26963f0e77de9a648c7e6515f9e1ed3ea485b4f44d2cf89acd9bd"
+    }
+  ],
+  "entrypointSha256": "9d4285ef9988fa372cb1345b89e8c11af6d6243b88305c0a30163bdc9af7af43",
+  "rendering": "World V2 Canvas at fixed idle and ambient phase",
+  "results": [
+    {
+      "device": "desktop",
+      "status": "PASS",
+      "layout": {
+        "logicalWorld": [
+          1920,
+          960
+        ],
+        "tile": 40,
+        "bodyHeight": 58,
+        "assetsLoaded": [
+          80,
+          22,
+          345
+        ],
+        "fitsViewport": true,
+        "construction": {
+          "footprints": 19,
+          "clear": 19,
+          "overlaps": 0,
+          "plots": 48,
+          "reachablePlots": 48,
+          "targets": 13,
+          "reachable": 814
+        }
+      },
+      "gameplay": {
+        "input": "mouse",
+        "samplePlot": "2,8",
+        "seeds": 11,
+        "harvest": 1,
+        "day": 4,
+        "irrigationToggleVerified": true,
+        "visibleCropStates": true
+      },
+      "hud": {
+        "day": "4",
+        "seeds": "11",
+        "harvest": "1",
+        "marker": [
+          162,
+          40,
+          38,
+          255
+        ],
+        "passesPointerThrough": true
+      },
+      "network": {
+        "served": 449,
+        "unexpected": 0
+      },
+      "frames": [
+        {
+          "camera": [
+            0,
+            16,
+            640,
+            360
+          ],
+          "tile": [
+            4,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "desktop-house-yard.png",
+          "sha256": "d173dacd5ca860eba714bcb082b99893b5f6c0456b2060afb6bfe10d12b9a7f8"
+        },
+        {
+          "camera": [
+            140,
+            16,
+            640,
+            360
+          ],
+          "tile": [
+            11,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "desktop-shed-approach.png",
+          "sha256": "90c1fd60acddee311c76091438859b6347399124ce2666b79592be76537c0eef"
+        },
+        {
+          "camera": [
+            0,
+            136,
+            640,
+            360
+          ],
+          "tile": [
+            5,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 24,
+          "expectedPlotAssets": 24,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "desktop-north-plots.png",
+          "sha256": "1ac7c7461e020b6e483a369728520b8c7f9b01cd3f99d13a02d164945687c1ec"
+        },
+        {
+          "camera": [
+            0,
+            336,
+            640,
+            360
+          ],
+          "tile": [
+            5,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 48,
+          "expectedPlotAssets": 48,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "desktop-south-crop-stages.png",
+          "sha256": "fbbe850d0c69f43b61c1117908c3590da96e3358acc7c50bb99f3c5763d7a102"
+        },
+        {
+          "camera": [
+            60,
+            336,
+            640,
+            360
+          ],
+          "tile": [
+            9,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "desktop-irrigation.png",
+          "sha256": "bade65d493745bc584a6df1e82ae927d3a8469b5d7ea472354d2e77c9a1334ff"
+        },
+        {
+          "camera": [
+            260,
+            176,
+            640,
+            360
+          ],
+          "tile": [
+            14,
+            8
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "desktop-roadside.png",
+          "sha256": "d32b1a78da3ea165dfc23abf5c11b09b17b4f0df55281d8f7823a5c48142ca99"
+        },
+        {
+          "camera": [
+            620,
+            600,
+            640,
+            360
+          ],
+          "tile": [
+            23,
+            20
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "desktop-river-crossing.png",
+          "sha256": "b2ae3c4113c59a38c90e78043fce3e5a64f5ba73d30623a876fe30e768d166a3"
+        },
+        {
+          "camera": [
+            1020,
+            136,
+            640,
+            360
+          ],
+          "tile": [
+            33,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "desktop-warung.png",
+          "sha256": "99b3401a90ff2a147bc38f6a9be02243637bedf971bf7fb9df834bb4ed494479"
+        },
+        {
+          "camera": [
+            1280,
+            256,
+            640,
+            360
+          ],
+          "tile": [
+            41,
+            10
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "desktop-east-yard.png",
+          "sha256": "8df19671af86c5e2768fc7585667546d19ee231daee11ee3a655340c1311ce1b"
+        }
+      ]
+    },
+    {
+      "device": "mobile",
+      "status": "PASS",
+      "layout": {
+        "logicalWorld": [
+          1920,
+          960
+        ],
+        "tile": 40,
+        "bodyHeight": 58,
+        "assetsLoaded": [
+          80,
+          22,
+          345
+        ],
+        "fitsViewport": true,
+        "construction": {
+          "footprints": 19,
+          "clear": 19,
+          "overlaps": 0,
+          "plots": 48,
+          "reachablePlots": 48,
+          "targets": 13,
+          "reachable": 814
+        }
+      },
+      "gameplay": {
+        "input": "touchscreen",
+        "samplePlot": "2,8",
+        "seeds": 11,
+        "harvest": 1,
+        "day": 4,
+        "irrigationToggleVerified": true,
+        "visibleCropStates": true
+      },
+      "hud": {
+        "day": "4",
+        "seeds": "11",
+        "harvest": "1",
+        "marker": [
+          162,
+          40,
+          38,
+          255
+        ],
+        "passesPointerThrough": true
+      },
+      "network": {
+        "served": 449,
+        "unexpected": 0
+      },
+      "frames": [
+        {
+          "camera": [
+            0,
+            0,
+            360,
+            480
+          ],
+          "tile": [
+            4,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "mobile-house-yard.png",
+          "sha256": "afff33216fcd214a780bf7db2edf8a34ecf3f53131b219f1cb042db342325430"
+        },
+        {
+          "camera": [
+            280,
+            0,
+            360,
+            480
+          ],
+          "tile": [
+            11,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "mobile-shed-approach.png",
+          "sha256": "329fc0326dde06201cbcf455bd93519fd50c1993728006357ae1fb8cab543d44"
+        },
+        {
+          "camera": [
+            40,
+            76,
+            360,
+            480
+          ],
+          "tile": [
+            5,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 24,
+          "expectedPlotAssets": 24,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "mobile-north-plots.png",
+          "sha256": "e81ff887925fbde401d445bd27b448dac362bcd243efc504d5d0978a03849f2c"
+        },
+        {
+          "camera": [
+            40,
+            276,
+            360,
+            480
+          ],
+          "tile": [
+            5,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 48,
+          "expectedPlotAssets": 48,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "mobile-south-crop-stages.png",
+          "sha256": "62c7979ceb3a35876879d6636d043960d938c23509146914f693637f4c2122ee"
+        },
+        {
+          "camera": [
+            200,
+            276,
+            360,
+            480
+          ],
+          "tile": [
+            9,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "mobile-irrigation.png",
+          "sha256": "76f528d4c5fbb43a8f95e4d8673c9a29fada16328b60360294a0d7e989dee4df"
+        },
+        {
+          "camera": [
+            400,
+            116,
+            360,
+            480
+          ],
+          "tile": [
+            14,
+            8
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "mobile-roadside.png",
+          "sha256": "16739addb3f4f7e33c109902b8b641fe00118ea40350f9e55a0d2befa95004cc"
+        },
+        {
+          "camera": [
+            760,
+            480,
+            360,
+            480
+          ],
+          "tile": [
+            23,
+            20
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "mobile-river-crossing.png",
+          "sha256": "9b06b05289256402ac90d5701c538910f15ca143cf6741b180bf182c0cdc1abc"
+        },
+        {
+          "camera": [
+            1160,
+            76,
+            360,
+            480
+          ],
+          "tile": [
+            33,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "mobile-warung.png",
+          "sha256": "6d2235ca520f6631eb4a29ded9e105206f1f300a717e4b708f1bd02efcd78b04"
+        },
+        {
+          "camera": [
+            1480,
+            196,
+            360,
+            480
+          ],
+          "tile": [
+            41,
+            10
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png",
+            "material-bridge.png"
+          ],
+          "file": "mobile-east-yard.png",
+          "sha256": "134d00ef33a82d05df3710f2fa5b090af0a3827c6bec2d263188abe2da8881df"
+        }
+      ]
+    }
+  ],
+  "ownerVisualApproval": "PENDING"
+}

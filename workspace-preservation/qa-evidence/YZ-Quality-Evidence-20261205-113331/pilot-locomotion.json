@@ -1,0 +1,134 @@
+{
+  "status": "PILOT_INTEGRITY_PASS",
+  "inventory_files": 111,
+  "frames": 80,
+  "min_canvas_margin_px": 40,
+  "source_sha256": "14e01246f5209eaddd6ff1987ce9d282a28809c905e47b02e7ae1511a85d4079",
+  "clips": {
+    "Running": {
+      "duration_seconds": 0.6333333253860474,
+      "tracks": 49,
+      "loop_vertex_max_world": 5.166640394829322e-07,
+      "loop_vertex_rms_world": 1.702951609354448e-07,
+      "morph_weight_endpoints": [
+        1.0,
+        1.0
+      ],
+      "sampled_contact": {
+        "samples": 95,
+        "min_mesh_world": 0.00022193606276502478,
+        "foot_min_world": [
+          0.0016085515582453924,
+          0.00022193606276502478
+        ],
+        "foot_max_world": [
+          0.5380677098254971,
+          0.45210538602486805
+        ],
+        "contact_samples_at_2cm": [
+          19,
+          29
+        ],
+        "mean_spine_forward_lean_deg": 10.302140830444,
+        "minmax_spine_lean_deg": [
+          7.285494983667328,
+          14.451454849056107
+        ],
+        "toe_contact_proxy": {
+          "samples": 36,
+          "inferred_forward_speed_world_per_second": 3.3940486502339455,
+          "horizontal_residual_rms_world_per_second": 0.44437265282807686,
+          "per_side_contact_intervals": [
+            14,
+            22
+          ]
+        }
+      }
+    },
+    "Walking": {
+      "duration_seconds": 1.0333333015441895,
+      "tracks": 49,
+      "loop_vertex_max_world": 6.646896551270076e-07,
+      "loop_vertex_rms_world": 2.2045593333094077e-07,
+      "morph_weight_endpoints": [
+        0.4000000059604645,
+        0.4000000059604645
+      ],
+      "sampled_contact": {
+        "samples": 152,
+        "min_mesh_world": 0.0002094973400031397,
+        "foot_min_world": [
+          0.013641402877676963,
+          0.0002094973400031397
+        ],
+        "foot_max_world": [
+          0.10462339688100103,
+          0.061728044878465366
+        ],
+        "contact_samples_at_2cm": [
+          31,
+          64
+        ],
+        "mean_spine_forward_lean_deg": 1.2041790537424653,
+        "minmax_spine_lean_deg": [
+          -0.9324564893493064,
+          3.3990957311276557
+        ],
+        "toe_contact_proxy": {
+          "samples": 74,
+          "inferred_forward_speed_world_per_second": 0.9370787190712271,
+          "horizontal_residual_rms_world_per_second": 0.20754080307525744,
+          "per_side_contact_intervals": [
+            24,
+            50
+          ]
+        }
+      }
+    },
+    "Idle_9": {
+      "duration_seconds": 2.0,
+      "tracks": 49,
+      "loop_vertex_max_world": 0.002523595267390647,
+      "loop_vertex_rms_world": 0.0010293087656977951,
+      "morph_weight_endpoints": [
+        0.0,
+        0.0
+      ],
+      "sampled_contact": {
+        "samples": 277,
+        "min_mesh_world": 0.00010002997432364234,
+        "foot_min_world": [
+          0.004051127475503292,
+          0.00010002997432364234
+        ],
+        "foot_max_world": [
+          0.011748345239750829,
+          0.0006158609147151528
+        ],
+        "contact_samples_at_2cm": [
+          277,
+          277
+        ],
+        "mean_spine_forward_lean_deg": -6.044901721340737,
+        "minmax_spine_lean_deg": [
+          -6.822851285076891,
+          -5.351947398638898
+        ],
+        "toe_contact_proxy": {
+          "samples": 480,
+          "inferred_forward_speed_world_per_second": 0.0,
+          "horizontal_residual_rms_world_per_second": 0.004555636604655635,
+          "per_side_contact_intervals": [
+            240,
+            240
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Loop displacement is descriptive, not an approval threshold.",
+    "Contact proxy is not game-speed calibration.",
+    "Khronos, self-intersection, visual and runtime QA not run."
+  ]
+}

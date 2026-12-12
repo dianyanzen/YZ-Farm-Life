@@ -1,0 +1,543 @@
+{
+  "status": "LOCAL_CANVAS_VISUAL_CAPTURE_PASS",
+  "inventorySha256": "6d723700b88567fb76fc6b825e82b1cb42aab2cfc679411131c4ccdadb44843b",
+  "additionalAssets": [
+    {
+      "path": "/lab/psl02/assets/procedural/faucet.png",
+      "sha256": "e717f4544ffa6349c167f2a5248a65fbe8ccb7cf956b64638b54d8daa8fa98ab"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/tree1.png",
+      "sha256": "cdfbc03151924f0beadb011af9fbf6d23befcba095446b3e766c09b24df16cea"
+    },
+    {
+      "path": "/lab/psl02/assets/procedural/tank.png",
+      "sha256": "c55de138ce3e3fa23500ff93a09e2df313b8a282b8d5be034f123e905d8b102a"
+    }
+  ],
+  "entrypointSha256": "2a2a615b8fbeee083f82cf71b4f6d97159b74d8016a5a5439edf406ec1b58c42",
+  "rendering": "World V2 Canvas at fixed idle and ambient phase",
+  "results": [
+    {
+      "device": "desktop",
+      "status": "PASS",
+      "layout": {
+        "logicalWorld": [
+          1920,
+          960
+        ],
+        "tile": 40,
+        "bodyHeight": 58,
+        "assetsLoaded": [
+          80,
+          22,
+          344
+        ],
+        "fitsViewport": true,
+        "construction": {
+          "footprints": 19,
+          "clear": 19,
+          "overlaps": 0,
+          "plots": 48,
+          "reachablePlots": 48,
+          "targets": 13,
+          "reachable": 814
+        }
+      },
+      "gameplay": {
+        "input": "mouse",
+        "samplePlot": "2,8",
+        "seeds": 11,
+        "harvest": 1,
+        "day": 4,
+        "visibleCropStates": true
+      },
+      "hud": {
+        "day": "4",
+        "seeds": "11",
+        "harvest": "1",
+        "marker": [
+          162,
+          40,
+          38,
+          255
+        ],
+        "passesPointerThrough": true
+      },
+      "network": {
+        "served": 448,
+        "unexpected": 0
+      },
+      "frames": [
+        {
+          "camera": [
+            0,
+            16,
+            640,
+            360
+          ],
+          "tile": [
+            4,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "desktop-house-yard.png",
+          "sha256": "a32598f70d6751540e629d5944b34802d71866589538bc29f6a505513d33c25b"
+        },
+        {
+          "camera": [
+            140,
+            16,
+            640,
+            360
+          ],
+          "tile": [
+            11,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "desktop-shed-approach.png",
+          "sha256": "0b67beb84df9cbe6fba8ee38ea7acd8cda717189514ad599fee6280010325c60"
+        },
+        {
+          "camera": [
+            0,
+            136,
+            640,
+            360
+          ],
+          "tile": [
+            5,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 24,
+          "expectedPlotAssets": 24,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "desktop-north-plots.png",
+          "sha256": "fd5c34e957b670a6e457f18ba58b9a2d6e78ce705405d1e69465450059bf9ad4"
+        },
+        {
+          "camera": [
+            0,
+            336,
+            640,
+            360
+          ],
+          "tile": [
+            5,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 48,
+          "expectedPlotAssets": 48,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "desktop-south-crop-stages.png",
+          "sha256": "934c65874233ccad2599de057d7b61c87a5dc1d9fed26acbae1594e1d8088030"
+        },
+        {
+          "camera": [
+            60,
+            336,
+            640,
+            360
+          ],
+          "tile": [
+            9,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "desktop-irrigation.png",
+          "sha256": "f430994a823b4519493cbe0bde49b329ea64c9d23c940c1ec08097601f3965f1"
+        },
+        {
+          "camera": [
+            260,
+            176,
+            640,
+            360
+          ],
+          "tile": [
+            14,
+            8
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "desktop-roadside.png",
+          "sha256": "4daa82bb48e0e0717cc2345e5883ec44391ac94e7d60e14d9325b9d59cd46c56"
+        },
+        {
+          "camera": [
+            620,
+            600,
+            640,
+            360
+          ],
+          "tile": [
+            23,
+            20
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "desktop-river-crossing.png",
+          "sha256": "580e7335a6300e02d235b4bf0fbbd22f73265a21d6a29330e724d38dfdf5d197"
+        },
+        {
+          "camera": [
+            1020,
+            136,
+            640,
+            360
+          ],
+          "tile": [
+            33,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "desktop-warung.png",
+          "sha256": "85f87015e8be58f480a9812e6763bff72d9c98fd1be288e9f820764d1652aea9"
+        },
+        {
+          "camera": [
+            1280,
+            256,
+            640,
+            360
+          ],
+          "tile": [
+            41,
+            10
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "desktop-east-yard.png",
+          "sha256": "6cbfc4737ed4aa075f14fbdd167c8b56f694a2310c5ca2f5270b580113731cdf"
+        }
+      ]
+    },
+    {
+      "device": "mobile",
+      "status": "PASS",
+      "layout": {
+        "logicalWorld": [
+          1920,
+          960
+        ],
+        "tile": 40,
+        "bodyHeight": 58,
+        "assetsLoaded": [
+          80,
+          22,
+          344
+        ],
+        "fitsViewport": true,
+        "construction": {
+          "footprints": 19,
+          "clear": 19,
+          "overlaps": 0,
+          "plots": 48,
+          "reachablePlots": 48,
+          "targets": 13,
+          "reachable": 814
+        }
+      },
+      "gameplay": {
+        "input": "touchscreen",
+        "samplePlot": "2,8",
+        "seeds": 11,
+        "harvest": 1,
+        "day": 4,
+        "visibleCropStates": true
+      },
+      "hud": {
+        "day": "4",
+        "seeds": "11",
+        "harvest": "1",
+        "marker": [
+          162,
+          40,
+          38,
+          255
+        ],
+        "passesPointerThrough": true
+      },
+      "network": {
+        "served": 448,
+        "unexpected": 0
+      },
+      "frames": [
+        {
+          "camera": [
+            0,
+            0,
+            360,
+            480
+          ],
+          "tile": [
+            4,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "mobile-house-yard.png",
+          "sha256": "9b4dfaafdfe2e5e0ffbd8bd2d82482b136ca60e5e3c386fffc0990e187b76a5b"
+        },
+        {
+          "camera": [
+            280,
+            0,
+            360,
+            480
+          ],
+          "tile": [
+            11,
+            4
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "mobile-shed-approach.png",
+          "sha256": "330e06617d3ec365c06a3b5f8dd2da9adb73e31c74b17e374e551b99a5b943fc"
+        },
+        {
+          "camera": [
+            40,
+            76,
+            360,
+            480
+          ],
+          "tile": [
+            5,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 24,
+          "expectedPlotAssets": 24,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "mobile-north-plots.png",
+          "sha256": "fe5dae4da651b0ac9664bffacdb640bd4b852edfcdbda47b4360fac281501a60"
+        },
+        {
+          "camera": [
+            40,
+            276,
+            360,
+            480
+          ],
+          "tile": [
+            5,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 24,
+          "renderedPlotAssets": 48,
+          "expectedPlotAssets": 48,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "mobile-south-crop-stages.png",
+          "sha256": "bc9bd17fdb1cb2ddb65a7c8eaf4528db8c996f66ef836d1a11779f037517deca"
+        },
+        {
+          "camera": [
+            200,
+            276,
+            360,
+            480
+          ],
+          "tile": [
+            9,
+            12
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "mobile-irrigation.png",
+          "sha256": "0330ddb730ab58ffab63d03cb730890155b52ffecc678b51463acb148491bbd6"
+        },
+        {
+          "camera": [
+            400,
+            116,
+            360,
+            480
+          ],
+          "tile": [
+            14,
+            8
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "mobile-roadside.png",
+          "sha256": "1d982b1b0e74bfbd2e11eac18e1594bbf0d154d8c0ff2ccc99dce3eacf8b8b51"
+        },
+        {
+          "camera": [
+            760,
+            480,
+            360,
+            480
+          ],
+          "tile": [
+            23,
+            20
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "mobile-river-crossing.png",
+          "sha256": "d717936e597e1e692acafac820934402acf0ab24e35a4e9fff03336805eb5b82"
+        },
+        {
+          "camera": [
+            1160,
+            76,
+            360,
+            480
+          ],
+          "tile": [
+            33,
+            7
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "mobile-warung.png",
+          "sha256": "8b086657ec4b4c24b0d4f9953655ab0a56ebda6a9f351244d4ba27bc42d0621d"
+        },
+        {
+          "camera": [
+            1480,
+            196,
+            360,
+            480
+          ],
+          "tile": [
+            41,
+            10
+          ],
+          "sectionFits": true,
+          "activePlotCount": 0,
+          "renderedPlotAssets": 0,
+          "expectedPlotAssets": 0,
+          "extrasRendered": [
+            "faucet.png",
+            "tree1.png",
+            "tank.png"
+          ],
+          "file": "mobile-east-yard.png",
+          "sha256": "6cf4e6c0eacb029c84c7bfcffc7b3bf0afda7890bff642385d0f7b99324287e8"
+        }
+      ]
+    }
+  ],
+  "ownerVisualApproval": "PENDING"
+}
