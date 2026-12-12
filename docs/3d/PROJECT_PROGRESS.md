@@ -7,7 +7,7 @@ The project lab is the canonical source for new candidates. The isolated Docker 
 ## Verified in this cycle
 
 - The Banana Tree V3.1 candidate is staged in `experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/` with its source-preserving motion clips, manifests and evidence.
-- The Docker package was rebuilt from the lab at commit `17533a6e7cd527cb81dc08fef43ba5c793991eda` and mounted read-only at `http://127.0.0.1:3013`.
+- The Docker package was rebuilt from the lab at commit `c6a6f81be4843923520956b45f00f8de10b95e34` and mounted read-only at `http://127.0.0.1:3013`.
 - Desktop and mobile captures saw two animated banana instances, two registry pilot instances, no browser errors, no failed requests, no outbound requests and no clipped controls.
 - The gameplay walkthrough passed the scoped field/home/shed/farming/irrigation route, banana collision/depth checks and browser-local save/reload check. It does not test production authentication or real saves.
 - The first additional HD Lab candidate, `FRM-09-seedling-nursery`, replaced only the isolated `pot-berbunga` visual at its measured runtime anchor; desktop/mobile capture and the same walkthrough passed. Its Legacy fallback remains available.
