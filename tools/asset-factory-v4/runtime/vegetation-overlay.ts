@@ -1,19 +1,35 @@
 // Docker Tester build adapter. The shipped renderer and save model stay authoritative.
 const state = {scene: null as any, profile: 'breeze', reduced: false, time: 0,
-  props: [] as any[], manifest: null as any, frame: null as any};
+  props: [] as any[], registryProps: [] as any[], registry: null as any, manifest: null as any, frame: null as any};
 const prefix = '/lab/asset-factory-v4/banana/sprites/';
 export function preloadVegetation(scene: any) {
   state.scene = scene;
   state.manifest = (window as any).__YZ_V4_MANIFEST;
+  state.registry = (window as any).__YZ_V4_REGISTRY;
   if (!state.manifest || new URLSearchParams(location.search).get('baseline') === '1') return;
+  for (const a of state.registry?.assets || []) {
+    if (!a.delivery?.path || !['RUNTIME_READY','DOCKER_INTEGRATED','RUNTIME_PASS','VISUAL_REVIEW_REQUIRED'].includes(a.status)) continue;
+    const path = a.delivery.path;
+    if (path.startsWith('/') || path.includes('..') || path.includes(':')) throw Error('Unsafe registry path');
+    scene.load.image('yz-v4-registry-' + a.assetId, '/lab/asset-factory-v4/runtime-registry/' + path);
+  }
   for (const [name, clip] of Object.entries<any>(state.manifest.clips)) {
     scene.load.spritesheet('yz-v4-banana-' + name, prefix + clip.sheet,
       {frameWidth: state.manifest.frameWidth, frameHeight: state.manifest.frameHeight});
   }
 }
-export function resetVegetation() {state.props = [];}
+export function resetVegetation() {state.props = [];state.registryProps = [];}
 export function createVegetation(scene: any, prop: any, index: number) {
   const m = state.manifest;
+  if (new URLSearchParams(location.search).get('baseline') !== '1') {
+    const a = (state.registry?.assets || []).find((a:any)=>a.match?.legacyAsset===prop.asset&&a.match.x===prop.x&&a.match.y===prop.y&&a.match.location===scene.lastLocation);
+    if (a && scene.textures.exists('yz-v4-registry-' + a.assetId)) {
+      const d=a.delivery;
+      const image=scene.add.image(prop.x,prop.y,'yz-v4-registry-'+a.assetId)
+        .setOrigin(d.origin.x,d.origin.y).setDisplaySize(d.displaySizeLogical.width,d.displaySizeLogical.height);
+      image.setData('v4registry',a.assetId);state.registryProps.push({image,asset:a});return image;
+    }
+  }
   if (!m || prop.asset !== 'pohon-pisang' || new URLSearchParams(location.search).get('baseline') === '1') return null;
   const clip = m.clips[state.profile] || m.clips.breeze;
   if (!scene.textures.exists('yz-v4-banana-' + state.profile)) return null;
@@ -43,7 +59,7 @@ export function updateVegetation(time: number, frame?: any) {
     p.image.texture.setFilter(1);
   }
 }
-export function preserveVegetationTexture(image: any) {return image?.getData('v4banana') === true;}
+export function preserveVegetationTexture(image: any) {return image?.getData('v4banana') === true || Boolean(image?.getData('v4registry'));}
 const api = {
   modelState() {return state.frame ? structuredClone(state.frame.state) : null;},
   setProfile(profile: string) {if (!state.manifest?.clips[profile]) throw Error('Unknown vegetation profile'); state.profile = profile;},
@@ -59,6 +75,8 @@ const api = {
       bananas:state.props.map(p=>({x:p.image.x,y:p.image.y,scale:p.image.scaleX,depth:p.image.depth,
         frame:p.image.frame.name,texture:p.image.texture.key,visible:p.image.visible,alpha:p.image.alpha})),
       fps:s?.game.loop.actualFps, children:s?.children.length,
+      registryAssets:state.registryProps.map(p=>({assetId:p.asset.assetId,sourceSha256:p.asset.sourceSha256,
+        x:p.image.x,y:p.image.y,width:p.image.displayWidth,height:p.image.displayHeight,depth:p.image.depth})),
       build:(window as any).__YZ_V4_BUILD};
   },
   overview(enabled = true) {

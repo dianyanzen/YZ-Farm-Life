@@ -12,6 +12,9 @@ const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
 const hash=s=>createHash('sha256').update(s).digest('hex');
 await mkdir(output,{recursive:true});
 const manifest=JSON.parse(await readFile(resolve(sprites,'manifest.json'),'utf8'));
+const registryFolder=resolve(root,'experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/runtime-registry');
+let registry={schemaVersion:1,assets:[]};
+try {registry=JSON.parse(await readFile(resolve(registryFolder,'registry.json'),'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
 const overlay=resolve(root,'tools/asset-factory-v4/runtime/vegetation-overlay.ts');
 const source=await readFile(resolve(root,'src/lib/game/phaser-world.ts'),'utf8');
 function once(s,a,b){if(s.split(a).length!==2)throw Error('Shared Phaser adapter contract drift: '+a);return s.replace(a,b);}
@@ -31,7 +34,7 @@ const sha=git('rev-parse','HEAD');
 const identity={sourceCommit:sha,sourceDirty:git('status','--porcelain').length>0,
   sharedRendererSha256:hash(source),testerAdapterSha256:hash(patched),spriteManifestSha256:hash(JSON.stringify(manifest)),
   createdUtc:new Date().toISOString(),scope:'LOCAL_DOCKER_ONLY',transport:'browser-local synthetic save',ownerApproved:false};
-const built=await build({absWorkingDir:root,stdin:{contents:`import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client'; window.__YZ_V4_BUILD=${JSON.stringify(identity)};window.__YZ_V4_MANIFEST=await fetch('/lab/asset-factory-v4/banana/sprites/manifest.json').then(r=>r.json());createRoot(document.getElementById('root')).render(<Game engine="phaser"/>);`,resolveDir:root,loader:'tsx'},
+const built=await build({absWorkingDir:root,stdin:{contents:`import React from 'react';import {createRoot} from 'react-dom/client';import Game from './src/app/game/game-client'; window.__YZ_V4_BUILD=${JSON.stringify(identity)};window.__YZ_V4_MANIFEST=await fetch('/lab/asset-factory-v4/banana/sprites/manifest.json').then(r=>r.json());window.__YZ_V4_REGISTRY=await fetch('/lab/asset-factory-v4/runtime-registry/registry.json').then(r=>r.json());createRoot(document.getElementById('root')).render(<Game engine="phaser"/>);`,resolveDir:root,loader:'tsx'},
   outfile:resolve(output,'app.js'),bundle:true,format:'esm',jsx:'automatic',metafile:true,external:['/game/*'],
   define:{'process.env.NODE_ENV':'"development"','process.env.NEXT_PUBLIC_YZ_QA_INDIVIDUAL_IDLE':'"0"','process.env.NEXT_PUBLIC_YZ_A01_RUNTIME_QA':'"0"'},
   plugins:[{name:'local-tester-adapters',setup(b){
@@ -43,6 +46,9 @@ const forbidden=Object.keys(built.metafile.inputs).filter(x=>/supabase|server-on
 if(forbidden.length)throw Error('Forbidden server/auth bundle dependency '+forbidden.join(','));
 await cp(resolve(root,'public/game/assets'),resolve(output,'game/assets'),{recursive:true});
 await cp(sprites,resolve(output,'lab/asset-factory-v4/banana/sprites'),{recursive:true});
+await mkdir(resolve(output,'lab/asset-factory-v4/runtime-registry'),{recursive:true});
+if(registry.assets.length)await cp(registryFolder,resolve(output,'lab/asset-factory-v4/runtime-registry'),{recursive:true});
+else await writeFile(resolve(output,'lab/asset-factory-v4/runtime-registry/registry.json'),JSON.stringify(registry,null,2));
 const seed=await build({absWorkingDir:root,stdin:{contents:`import {newGame} from './src/lib/game/model'; export default {...newGame(), phoneRead:true, player:{x:12,y:6,dir:'left'}};`,resolveDir:root,loader:'ts'},bundle:true,write:false,platform:'node',format:'cjs'});
 const {createRequire}=await import('node:module');const vm=await import('node:vm');const mod={exports:{}};
 vm.runInNewContext(seed.outputFiles[0].text,{module:mod,exports:mod.exports,require:createRequire(import.meta.url)});

@@ -37,10 +37,10 @@ try{
  assert.ok(front.actor.depth>front.bananas[0].depth);assert.ok(back.actor.depth<back.bananas[0].depth);
  report.events.push({label:'foot-based depth ordering',status:'RUNTIME_PASS',front:{actor:front.actor.depth,tree:front.bananas[0].depth},behind:{actor:back.actor.depth,tree:back.bananas[0].depth}});
  await walk('nursery approach',8,6);await face('up');report.events.push({label:'nursery actual interaction',context:model.getActionContext(await state())});
- await walk('farm approach',11,10);await face('left');await page.keyboard.press('1');await action('hoe plot10,10');assert.ok((await state()).plots.some(p=>p.x===10&&p.y===10&&p.stage===-1));
+ await walk('farm approach',11,10);await face('left');const plotTarget=model.facing((await state()).player);await page.keyboard.press('1');await action('hoe actual facing plot');assert.ok((await state()).plots.some(p=>p.x===plotTarget.x&&p.y===plotTarget.y&&p.stage===-1));
  await page.screenshot({path:resolve(out,'05-farming.png'),fullPage:true});
- await action('sow plot10,10');
- const planted=(await state()).plots.find(p=>p.x===10&&p.y===10);report.events.push({label:'plant result',plot:planted});
+ await action('sow actual facing plot');
+ const planted=(await state()).plots.find(p=>p.x===plotTarget.x&&p.y===plotTarget.y);assert.equal(planted?.stage,0);report.events.push({label:'plant result',plot:planted});
  await walk('faucet approach',3,8);await face('left');await action('open faucet');assert.equal((await state()).irrigationOpen,true);
  await page.screenshot({path:resolve(out,'06-irrigation.png'),fullPage:true});
  await walk('return home approach',5,5);await face('up');
