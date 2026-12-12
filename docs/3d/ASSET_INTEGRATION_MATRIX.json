@@ -14,6 +14,123 @@
     "ownerApprovalRequiredForPromotion": true,
     "productionReplacementCount": 0
   },
+  "currentCanonicalRuntime": {
+    "status": "PRIMARY_DOCKER_HD_TECHNICAL_PASS_VISUAL_REVIEW_PENDING",
+    "testerUrl": "http://127.0.0.1:3013/lab/psl02/",
+    "supersededTarget": {
+      "status": "LEGACY_RUNTIME_WRONG_TARGET",
+      "sourceCommit": "3af43f5a0b3057d4c5ff2fe31ea47ea56635bb96",
+      "fingerprint": "32x16x20 Legacy Phaser map",
+      "visualEvidence": "docs/game-dev/evidence/psl02-docker-target-20261212/before-legacy-desktop-1280x900.png"
+    },
+    "projectLab": {
+      "canonicalBaseBranch": "codex/psl02-living-map-20261208",
+      "canonicalBaseCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+      "sourceCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+      "sceneTreeSha": "88a6771bd4bbfaf95747d7b0a9974654e1629cbf",
+      "mapPageGitBlob": "5136c99666e34e7c0f04d718f8a4d9db4a5b8198",
+      "gameSha": "227fa5466bf6bb695825d342bf0ad3dfedffcc27",
+      "sceneId": "psl02-hd-living-map",
+      "mapRevision": "psl02-living-map-f59f46d5-integrated-6d4291b1",
+      "renderer": "Project Lab PSL-02 Canvas 2D"
+    },
+    "docker": {
+      "compose": "compose.asset-factory-v4.yml",
+      "container": "yz-factory-v4-tester-1",
+      "image": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+      "generatedSourcePackage": "../YZ-ProjectLab-PSL02-HD-Docker-Package-20261212-integrated-v2",
+      "mountReadOnly": true,
+      "healthSceneIdGuard": true,
+      "buildId": "3bc64ced482350ae63f6feb12f2810c7e9def8bad3094a1b8c6b713d83be0658",
+      "productionReplacement": false
+    },
+    "mapContract": {
+      "columns": 48,
+      "rows": 24,
+      "tilePixels": 40,
+      "worldPixels": [1920, 960],
+      "farmPlots": 48,
+      "reachablePlots": 48,
+      "rendererInternalUnitsPerCell": 20
+    },
+    "technicalValidation": {
+      "result": "PASS",
+      "coreSelfTests": 78,
+      "clearFootprints": 35,
+      "overlappingFootprints": 0,
+      "targets": 13,
+      "reachableCells": 797,
+      "riverBlocked": true,
+      "bridgeApproachWalkable": true,
+      "mapEdgeBlocked": true,
+      "hoePlantInteraction": "tile 9,8; seeds 12 to 11",
+      "irrigationToggle": "WAT-14 at tile 11,12; open and closed confirmed",
+      "browserErrors": 0,
+      "failedRequests": 0,
+      "offOriginRequests": 0,
+      "existingHDcandidateImages": {
+        "rows": 51,
+        "loadedAndSha256Checked": 51,
+        "allOwnerSlotsBound": true,
+        "manualVisualApproval": "PENDING"
+      },
+      "existingHDsurfaceMaterials": {
+        "rows": 9,
+        "loadedAndSha256Checked": 9
+      },
+      "mobileHorizontalOverflow": false,
+      "legacyMapFingerprintRejected": true,
+      "fullLegacyMechanicsParity": "NOT_VALIDATED",
+      "visualReviewItems": [
+        "player-relative Banana Tree scale requires a same-frame game capture",
+        "mobile irrigation-pipe continuity requires owner review"
+      ]
+    },
+    "assets": [
+      {
+        "assetId": "banana-tree-v3.1",
+        "mapObject": "banana",
+        "tile": [43, 4],
+        "footprint": [1, 1],
+        "runtimeSpriteSha256": "6255fe6945011f2401bb5daab982380e710a544d1d4c23fc79ec2e253cabe13a",
+        "masterBlendSha256": "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989",
+        "masterGlbSha256": "dd0d85e7ea170586b8265449152fd685b37c7cb34c83210bbeef4b1ceccedf6d",
+        "directionalRenders": 8,
+        "visualApproval": "PENDING_OWNER_REVIEW"
+      },
+      {
+        "assetId": "FRM-09",
+        "mapObject": "nursery",
+        "tile": [7, 6],
+        "footprint": [1, 1],
+        "runtimeSpriteSha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+        "visualApproval": "PENDING_OWNER_REVIEW"
+      },
+      {
+        "assetId": "WAT-14-closed",
+        "mapObject": "faucet",
+        "tile": [11, 12],
+        "footprint": [1, 1],
+        "runtimeSpriteSha256": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+        "visualApproval": "PENDING_OWNER_REVIEW"
+      },
+      {
+        "assetId": "WAT-14-open",
+        "mapObject": "faucet",
+        "tile": [11, 12],
+        "footprint": [1, 1],
+        "runtimeSpriteSha256": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194",
+        "visualApproval": "PENDING_OWNER_REVIEW"
+      }
+    ],
+    "evidence": {
+      "comparisonReport": "docs/game-dev/evidence/psl02-docker-target-20261212/runtime-target-validation.json",
+      "primaryPortReport": "docs/game-dev/evidence/psl02-docker-target-20261212/runtime-primary-tester-validation.json",
+      "existingCandidateBatch": "docs/game-dev/evidence/psl02-docker-target-20261212/candidate-batch-validation.json",
+      "sha256Manifest": "docs/game-dev/evidence/psl02-docker-target-20261212/evidence-manifest.json",
+      "diagnosis": "docs/game-dev/PSL02_DOCKER_RUNTIME_TARGET_20261212.md"
+    }
+  },
   "inventory": {
     "masterCandidates": 251,
     "distinctOwners": 245,

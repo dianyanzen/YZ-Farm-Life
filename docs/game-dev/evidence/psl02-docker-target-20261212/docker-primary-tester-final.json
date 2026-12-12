@@ -1,0 +1,32 @@
+{
+    "capturedUtc":  "2026-12-12T08:13:34.2858320Z",
+    "name":  "yz-factory-v4-tester-1",
+    "image":  "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+    "imageId":  "sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+    "command":  "node /srv/server.mjs",
+    "composeProject":  "yz-factory-v4",
+    "composeFile":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\compose.asset-factory-v4.yml",
+    "ports":  [
+                  {
+                      "HostIp":  "127.0.0.1",
+                      "HostPort":  "3013"
+                  }
+              ],
+    "mounts":  [
+                   {
+                       "source":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-Asset-Worker-V2-CPU-Main-20261211\\tools\\asset-factory-v4\\runtime\\psl02-hd-static-server.mjs",
+                       "target":  "/srv/server.mjs",
+                       "readOnly":  true
+                   },
+                   {
+                       "source":  "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-ProjectLab-PSL02-HD-Docker-Package-20261212-integrated-v2",
+                       "target":  "/srv/tester",
+                       "readOnly":  true
+                   }
+               ],
+    "readOnlyRootFs":  true,
+    "memoryBytes":  536870912,
+    "cpuNano":  1000000000,
+    "health":  "healthy",
+    "restartCount":  0
+}

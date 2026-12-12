@@ -1,0 +1,954 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "baseUrl": "http://127.0.0.1:3014",
+  "beforeUrl": "http://127.0.0.1:3013",
+  "evidenceDir": "C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-V4-Runtime-Evidence-20261212\\hd-canonical-f59-integrated-after-correction",
+  "expected": {
+    "sceneId": "psl02-hd-living-map",
+    "mapRevisionPrefix": "psl02-living-map-f59f46d5-integrated-",
+    "canonicalBaseCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+    "grid": {
+      "columns": 48,
+      "rows": 24,
+      "tilePixels": 40
+    },
+    "farmPlotCount": 48
+  },
+  "before": {
+    "desktop": {
+      "url": "http://127.0.0.1:3013/",
+      "title": "YZ Farm Life — Docker V4",
+      "canvas": [
+        {
+          "width": 300,
+          "height": 200,
+          "cssWidth": 1280,
+          "cssHeight": 771
+        },
+        {
+          "width": 996,
+          "height": 600,
+          "cssWidth": 1280,
+          "cssHeight": 771
+        }
+      ],
+      "buildIdentity": {
+        "sourceCommit": "3af43f5a0b3057d4c5ff2fe31ea47ea56635bb96",
+        "sourceDirty": true,
+        "sharedRendererSha256": "7db8cf68730d84784493af52a7283f44d3d38d753a654c34a7a2ec0622bec0f0",
+        "testerAdapterSha256": "bbc8608a962c99011f76d0af9e189638d2aeb59e99738d704e93ea0d5c3c7462",
+        "spriteManifestSha256": "5ad65e029e1eebc0b268bbdba249e4faa7a9c3c700e524d6680ac666b5bbc5ad",
+        "createdUtc": "2026-12-12T06:59:46.579Z",
+        "scope": "LOCAL_DOCKER_ONLY",
+        "transport": "browser-local synthetic save",
+        "ownerApproved": false
+      },
+      "observedHDIdentity": null
+    },
+    "mobile": {
+      "url": "http://127.0.0.1:3013/",
+      "title": "YZ Farm Life — Docker V4",
+      "canvas": [
+        {
+          "width": 300,
+          "height": 200,
+          "cssWidth": 393,
+          "cssHeight": 459
+        },
+        {
+          "width": 900,
+          "height": 1051,
+          "cssWidth": 393,
+          "cssHeight": 459
+        }
+      ],
+      "buildIdentity": {
+        "sourceCommit": "3af43f5a0b3057d4c5ff2fe31ea47ea56635bb96",
+        "sourceDirty": true,
+        "sharedRendererSha256": "7db8cf68730d84784493af52a7283f44d3d38d753a654c34a7a2ec0622bec0f0",
+        "testerAdapterSha256": "bbc8608a962c99011f76d0af9e189638d2aeb59e99738d704e93ea0d5c3c7462",
+        "spriteManifestSha256": "5ad65e029e1eebc0b268bbdba249e4faa7a9c3c700e524d6680ac666b5bbc5ad",
+        "createdUtc": "2026-12-12T06:59:46.579Z",
+        "scope": "LOCAL_DOCKER_ONLY",
+        "transport": "browser-local synthetic save",
+        "ownerApproved": false
+      },
+      "observedHDIdentity": null
+    }
+  },
+  "after": {
+    "desktop": {
+      "url": "http://127.0.0.1:3014/lab/psl02/",
+      "title": "YZ Farm Life | Pasirluyu HD QA",
+      "buildId": "3bc64ced482350ae63f6feb12f2810c7e9def8bad3094a1b8c6b713d83be0658",
+      "sourceCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+      "labSha": "88a6771bd4bbfaf95747d7b0a9974654e1629cbf",
+      "gameSha": "227fa5466bf6bb695825d342bf0ad3dfedffcc27",
+      "mapRevision": "psl02-living-map-f59f46d5-integrated-6d4291b1",
+      "mapSourceCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+      "canonicalBaseCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+      "renderer": "Project Lab PSL-02 Canvas 2D",
+      "sceneId": "psl02-hd-living-map",
+      "dimensions": {
+        "columns": 48,
+        "rows": 24,
+        "tilePixels": 40,
+        "worldPixels": [
+          1920,
+          960
+        ]
+      },
+      "farmPlotCount": 48,
+      "selfTestChecks": 78,
+      "audit": {
+        "footprints": 35,
+        "clear": 35,
+        "overlaps": 0,
+        "plots": 48,
+        "reachablePlots": 48,
+        "targets": 13,
+        "reachable": 797
+      },
+      "canvas": {
+        "width": 1280,
+        "height": 796,
+        "cssWidth": 1280,
+        "cssHeight": 796,
+        "visible": true
+      },
+      "mobile": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "overflow": false
+      },
+      "waterPathPoints": 4,
+      "roadPaths": 4,
+      "deckPoints": 4,
+      "objects": [
+        {
+          "id": "home",
+          "x": 1,
+          "y": 1,
+          "kind": "building"
+        },
+        {
+          "id": "shed",
+          "x": 10,
+          "y": 1,
+          "kind": "building"
+        },
+        {
+          "id": "nursery",
+          "x": 7,
+          "y": 6,
+          "kind": "service"
+        },
+        {
+          "id": "faucet",
+          "x": 11,
+          "y": 12,
+          "kind": "water"
+        },
+        {
+          "id": "tank",
+          "x": 11,
+          "y": 13,
+          "kind": "water"
+        },
+        {
+          "id": "warung",
+          "x": 31,
+          "y": 3,
+          "kind": "building"
+        },
+        {
+          "id": "benchN",
+          "x": 33,
+          "y": 9,
+          "kind": "service"
+        },
+        {
+          "id": "table",
+          "x": 33,
+          "y": 10,
+          "kind": "service"
+        },
+        {
+          "id": "benchS",
+          "x": 33,
+          "y": 12,
+          "kind": "service"
+        },
+        {
+          "id": "coop",
+          "x": 36,
+          "y": 13,
+          "kind": "building"
+        },
+        {
+          "id": "feeder",
+          "x": 40,
+          "y": 13,
+          "kind": "service"
+        },
+        {
+          "id": "compost",
+          "x": 43,
+          "y": 15,
+          "kind": "service"
+        },
+        {
+          "id": "banana",
+          "x": 43,
+          "y": 4,
+          "kind": "tree"
+        },
+        {
+          "id": "tree1",
+          "x": 39,
+          "y": 9,
+          "kind": "tree"
+        },
+        {
+          "id": "tree2",
+          "x": 43,
+          "y": 9,
+          "kind": "tree"
+        },
+        {
+          "id": "tree3",
+          "x": 42,
+          "y": 12,
+          "kind": "tree"
+        },
+        {
+          "id": "tree4",
+          "x": 45,
+          "y": 13,
+          "kind": "tree"
+        },
+        {
+          "id": "shade-west",
+          "x": 5,
+          "y": 6,
+          "kind": "tree"
+        },
+        {
+          "id": "guava-west",
+          "x": 7,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "coconut-west",
+          "x": 2,
+          "y": 18,
+          "kind": "tree"
+        },
+        {
+          "id": "papaya-west",
+          "x": 10,
+          "y": 17,
+          "kind": "tree"
+        },
+        {
+          "id": "rambutan-north",
+          "x": 28,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "jackfruit-east",
+          "x": 45,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "mango-south",
+          "x": 31,
+          "y": 16,
+          "kind": "tree"
+        },
+        {
+          "id": "porch-bench",
+          "x": 2,
+          "y": 5,
+          "kind": "decoration"
+        },
+        {
+          "id": "laundry-rack",
+          "x": 6,
+          "y": 3,
+          "kind": "decoration"
+        },
+        {
+          "id": "fertilizer-sack",
+          "x": 13,
+          "y": 2,
+          "kind": "decoration"
+        },
+        {
+          "id": "seed-sack",
+          "x": 14,
+          "y": 2,
+          "kind": "decoration"
+        },
+        {
+          "id": "shed-crate",
+          "x": 12,
+          "y": 5,
+          "kind": "decoration"
+        },
+        {
+          "id": "scarecrow",
+          "x": 9,
+          "y": 15,
+          "kind": "decoration"
+        },
+        {
+          "id": "wheelbarrow",
+          "x": 12,
+          "y": 8,
+          "kind": "decoration"
+        },
+        {
+          "id": "warung-bin",
+          "x": 36,
+          "y": 6,
+          "kind": "decoration"
+        },
+        {
+          "id": "chicken-waterer",
+          "x": 39,
+          "y": 14,
+          "kind": "decoration"
+        },
+        {
+          "id": "straw-bundle",
+          "x": 35,
+          "y": 15,
+          "kind": "decoration"
+        }
+      ],
+      "runtimeAssets": {
+        "bananaLoaded": true,
+        "bananaRow": "banana-tree-v3.1",
+        "nurseryLoaded": true,
+        "codexState": "READY",
+        "irrigationClosed": true,
+        "irrigationOpen": true
+      },
+      "assetIntegration": {
+        "schemaVersion": 1,
+        "source": {
+          "canonicalBaseBranch": "codex/psl02-living-map-20261208",
+          "canonicalBaseCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+          "sceneId": "psl02-hd-living-map"
+        },
+        "productionReplacement": false,
+        "ownerVisualApproval": false,
+        "assets": [
+          {
+            "id": "banana-tree-v3.1",
+            "function": "mature banana tree",
+            "mapObject": "banana",
+            "grid": {
+              "tile": [
+                43,
+                4
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            "runtime": {
+              "file": "assets/banana-tree-v3-1/runtime-hd/banana-tree-v3-1-final-angle-000.png",
+              "cameraAngleDegrees": 0,
+              "canvasPixels": [
+                1024,
+                1024
+              ],
+              "alphaBoundsPixels": [
+                142,
+                138,
+                901,
+                897
+              ],
+              "maxVisibleSizeWorldPixels": [
+                60,
+                60
+              ],
+              "sha256": "6255fe6945011f2401bb5daab982380e710a544d1d4c23fc79ec2e253cabe13a"
+            },
+            "master": {
+              "blend": "assets/banana-tree-v3-1/master/banana-tree-v3-1-master.blend",
+              "blendSha256": "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989",
+              "glb": "assets/banana-tree-v3-1/master/banana-tree-v3-1-master.glb",
+              "glbSha256": "dd0d85e7ea170586b8265449152fd685b37c7cb34c83210bbeef4b1ceccedf6d"
+            },
+            "directionalRenderCount": 8,
+            "visualApproval": "pending owner review"
+          },
+          {
+            "id": "FRM-09",
+            "function": "seedling nursery",
+            "mapObject": "nursery",
+            "grid": {
+              "tile": [
+                7,
+                6
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            "runtime": {
+              "file": "assets/codex/FRM-09-seedling-nursery.png",
+              "sha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+              "canvasPixels": [
+                1254,
+                1254
+              ],
+              "maxVisibleSizeWorldPixels": [
+                18,
+                16
+              ]
+            },
+            "status": "existing canonical f59 row retained and SHA-verified"
+          },
+          {
+            "id": "WAT-14-closed",
+            "function": "irrigation faucet closed visual state",
+            "mapObject": "faucet",
+            "grid": {
+              "tile": [
+                11,
+                12
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            "runtime": {
+              "file": "assets/codex/WAT-14-faucet-closed-imagegen.png",
+              "sha256": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+              "canvasPixels": [
+                1312,
+                1199
+              ],
+              "socketPixels": [
+                854,
+                1030
+              ],
+              "scale": 0.019
+            }
+          },
+          {
+            "id": "WAT-14-open",
+            "function": "irrigation faucet open visual state with water stream",
+            "mapObject": "faucet",
+            "grid": {
+              "tile": [
+                11,
+                12
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            "runtime": {
+              "file": "assets/codex/WAT-14-faucet-open-imagegen.png",
+              "sha256": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194",
+              "canvasPixels": [
+                1312,
+                1199
+              ],
+              "socketPixels": [
+                854,
+                1041
+              ],
+              "scale": 0.019
+            },
+            "stateDrivenBy": "shared irrigation toggle"
+          }
+        ],
+        "sceneGeometryPolicy": "HD PSL-02 map grid, object placement, pivots and collision remain authoritative; Legacy coordinates are not imported.",
+        "assessment": "Runtime integration candidate; visual review required. Canvas 2D uses fixed-angle render from the existing 3D master because the game camera does not rotate. The GLB and BLEND masters are preserved alongside eight directional renders."
+      },
+      "camera": {
+        "x": 30,
+        "y": 38.5,
+        "width": 320,
+        "height": 199
+      },
+      "bananaPlacement": {
+        "tile": [
+          43,
+          4
+        ],
+        "footprint": [
+          1,
+          1
+        ],
+        "asset": "banana-tree-v3.1",
+        "expectedCamera": [
+          640,
+          0.5,
+          320,
+          199
+        ],
+        "observedCamera": [
+          640,
+          0.5,
+          320,
+          199
+        ]
+      },
+      "contacts": {
+        "blockedRiver": true,
+        "walkableDeckApproach": true,
+        "blockedMapEdge": true
+      },
+      "mechanics": {
+        "hoePlantAndOpen": {
+          "status": "PASS",
+          "tile": "9,8",
+          "seeds": 11,
+          "irrigationOpen": true
+        },
+        "closedState": {
+          "status": "PASS",
+          "irrigationOpen": false
+        }
+      },
+      "errors": [],
+      "offOriginRequests": []
+    },
+    "mobile": {
+      "url": "http://127.0.0.1:3014/lab/psl02/",
+      "title": "YZ Farm Life | Pasirluyu HD QA",
+      "buildId": "3bc64ced482350ae63f6feb12f2810c7e9def8bad3094a1b8c6b713d83be0658",
+      "sourceCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+      "labSha": "88a6771bd4bbfaf95747d7b0a9974654e1629cbf",
+      "gameSha": "227fa5466bf6bb695825d342bf0ad3dfedffcc27",
+      "mapRevision": "psl02-living-map-f59f46d5-integrated-6d4291b1",
+      "mapSourceCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+      "canonicalBaseCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+      "renderer": "Project Lab PSL-02 Canvas 2D",
+      "sceneId": "psl02-hd-living-map",
+      "dimensions": {
+        "columns": 48,
+        "rows": 24,
+        "tilePixels": 40,
+        "worldPixels": [
+          1920,
+          960
+        ]
+      },
+      "farmPlotCount": 48,
+      "selfTestChecks": 78,
+      "audit": {
+        "footprints": 35,
+        "clear": 35,
+        "overlaps": 0,
+        "plots": 48,
+        "reachablePlots": 48,
+        "targets": 13,
+        "reachable": 797
+      },
+      "canvas": {
+        "width": 912,
+        "height": 1467,
+        "cssWidth": 393,
+        "cssHeight": 632,
+        "visible": true
+      },
+      "mobile": {
+        "viewport": 393,
+        "scrollWidth": 393,
+        "overflow": false
+      },
+      "waterPathPoints": 4,
+      "roadPaths": 4,
+      "deckPoints": 4,
+      "objects": [
+        {
+          "id": "home",
+          "x": 1,
+          "y": 1,
+          "kind": "building"
+        },
+        {
+          "id": "shed",
+          "x": 10,
+          "y": 1,
+          "kind": "building"
+        },
+        {
+          "id": "nursery",
+          "x": 7,
+          "y": 6,
+          "kind": "service"
+        },
+        {
+          "id": "faucet",
+          "x": 11,
+          "y": 12,
+          "kind": "water"
+        },
+        {
+          "id": "tank",
+          "x": 11,
+          "y": 13,
+          "kind": "water"
+        },
+        {
+          "id": "warung",
+          "x": 31,
+          "y": 3,
+          "kind": "building"
+        },
+        {
+          "id": "benchN",
+          "x": 33,
+          "y": 9,
+          "kind": "service"
+        },
+        {
+          "id": "table",
+          "x": 33,
+          "y": 10,
+          "kind": "service"
+        },
+        {
+          "id": "benchS",
+          "x": 33,
+          "y": 12,
+          "kind": "service"
+        },
+        {
+          "id": "coop",
+          "x": 36,
+          "y": 13,
+          "kind": "building"
+        },
+        {
+          "id": "feeder",
+          "x": 40,
+          "y": 13,
+          "kind": "service"
+        },
+        {
+          "id": "compost",
+          "x": 43,
+          "y": 15,
+          "kind": "service"
+        },
+        {
+          "id": "banana",
+          "x": 43,
+          "y": 4,
+          "kind": "tree"
+        },
+        {
+          "id": "tree1",
+          "x": 39,
+          "y": 9,
+          "kind": "tree"
+        },
+        {
+          "id": "tree2",
+          "x": 43,
+          "y": 9,
+          "kind": "tree"
+        },
+        {
+          "id": "tree3",
+          "x": 42,
+          "y": 12,
+          "kind": "tree"
+        },
+        {
+          "id": "tree4",
+          "x": 45,
+          "y": 13,
+          "kind": "tree"
+        },
+        {
+          "id": "shade-west",
+          "x": 5,
+          "y": 6,
+          "kind": "tree"
+        },
+        {
+          "id": "guava-west",
+          "x": 7,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "coconut-west",
+          "x": 2,
+          "y": 18,
+          "kind": "tree"
+        },
+        {
+          "id": "papaya-west",
+          "x": 10,
+          "y": 17,
+          "kind": "tree"
+        },
+        {
+          "id": "rambutan-north",
+          "x": 28,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "jackfruit-east",
+          "x": 45,
+          "y": 2,
+          "kind": "tree"
+        },
+        {
+          "id": "mango-south",
+          "x": 31,
+          "y": 16,
+          "kind": "tree"
+        },
+        {
+          "id": "porch-bench",
+          "x": 2,
+          "y": 5,
+          "kind": "decoration"
+        },
+        {
+          "id": "laundry-rack",
+          "x": 6,
+          "y": 3,
+          "kind": "decoration"
+        },
+        {
+          "id": "fertilizer-sack",
+          "x": 13,
+          "y": 2,
+          "kind": "decoration"
+        },
+        {
+          "id": "seed-sack",
+          "x": 14,
+          "y": 2,
+          "kind": "decoration"
+        },
+        {
+          "id": "shed-crate",
+          "x": 12,
+          "y": 5,
+          "kind": "decoration"
+        },
+        {
+          "id": "scarecrow",
+          "x": 9,
+          "y": 15,
+          "kind": "decoration"
+        },
+        {
+          "id": "wheelbarrow",
+          "x": 12,
+          "y": 8,
+          "kind": "decoration"
+        },
+        {
+          "id": "warung-bin",
+          "x": 36,
+          "y": 6,
+          "kind": "decoration"
+        },
+        {
+          "id": "chicken-waterer",
+          "x": 39,
+          "y": 14,
+          "kind": "decoration"
+        },
+        {
+          "id": "straw-bundle",
+          "x": 35,
+          "y": 15,
+          "kind": "decoration"
+        }
+      ],
+      "runtimeAssets": {
+        "bananaLoaded": true,
+        "bananaRow": "banana-tree-v3.1",
+        "nurseryLoaded": true,
+        "codexState": "READY",
+        "irrigationClosed": true,
+        "irrigationOpen": true
+      },
+      "assetIntegration": {
+        "schemaVersion": 1,
+        "source": {
+          "canonicalBaseBranch": "codex/psl02-living-map-20261208",
+          "canonicalBaseCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+          "sceneId": "psl02-hd-living-map"
+        },
+        "productionReplacement": false,
+        "ownerVisualApproval": false,
+        "assets": [
+          {
+            "id": "banana-tree-v3.1",
+            "function": "mature banana tree",
+            "mapObject": "banana",
+            "grid": {
+              "tile": [
+                43,
+                4
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            "runtime": {
+              "file": "assets/banana-tree-v3-1/runtime-hd/banana-tree-v3-1-final-angle-000.png",
+              "cameraAngleDegrees": 0,
+              "canvasPixels": [
+                1024,
+                1024
+              ],
+              "alphaBoundsPixels": [
+                142,
+                138,
+                901,
+                897
+              ],
+              "maxVisibleSizeWorldPixels": [
+                60,
+                60
+              ],
+              "sha256": "6255fe6945011f2401bb5daab982380e710a544d1d4c23fc79ec2e253cabe13a"
+            },
+            "master": {
+              "blend": "assets/banana-tree-v3-1/master/banana-tree-v3-1-master.blend",
+              "blendSha256": "6cea86da1c70e7e36133e31d70a3c71918497c9a44964e974e88db65b0257989",
+              "glb": "assets/banana-tree-v3-1/master/banana-tree-v3-1-master.glb",
+              "glbSha256": "dd0d85e7ea170586b8265449152fd685b37c7cb34c83210bbeef4b1ceccedf6d"
+            },
+            "directionalRenderCount": 8,
+            "visualApproval": "pending owner review"
+          },
+          {
+            "id": "FRM-09",
+            "function": "seedling nursery",
+            "mapObject": "nursery",
+            "grid": {
+              "tile": [
+                7,
+                6
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            "runtime": {
+              "file": "assets/codex/FRM-09-seedling-nursery.png",
+              "sha256": "1ddf6e97a69026fbe4954dbe441ff444354608233349b8b92b51e30b2d37faf1",
+              "canvasPixels": [
+                1254,
+                1254
+              ],
+              "maxVisibleSizeWorldPixels": [
+                18,
+                16
+              ]
+            },
+            "status": "existing canonical f59 row retained and SHA-verified"
+          },
+          {
+            "id": "WAT-14-closed",
+            "function": "irrigation faucet closed visual state",
+            "mapObject": "faucet",
+            "grid": {
+              "tile": [
+                11,
+                12
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            "runtime": {
+              "file": "assets/codex/WAT-14-faucet-closed-imagegen.png",
+              "sha256": "d7ada2c910abf885cd95e9cd78555a7f0324156334d78eddae5cc585f53d613d",
+              "canvasPixels": [
+                1312,
+                1199
+              ],
+              "socketPixels": [
+                854,
+                1030
+              ],
+              "scale": 0.019
+            }
+          },
+          {
+            "id": "WAT-14-open",
+            "function": "irrigation faucet open visual state with water stream",
+            "mapObject": "faucet",
+            "grid": {
+              "tile": [
+                11,
+                12
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            "runtime": {
+              "file": "assets/codex/WAT-14-faucet-open-imagegen.png",
+              "sha256": "e1de36e029bb2898787360deb07178c3f11fa9b94f12974b3131872a7c3e7194",
+              "canvasPixels": [
+                1312,
+                1199
+              ],
+              "socketPixels": [
+                854,
+                1041
+              ],
+              "scale": 0.019
+            },
+            "stateDrivenBy": "shared irrigation toggle"
+          }
+        ],
+        "sceneGeometryPolicy": "HD PSL-02 map grid, object placement, pivots and collision remain authoritative; Legacy coordinates are not imported.",
+        "assessment": "Runtime integration candidate; visual review required. Canvas 2D uses fixed-angle render from the existing 3D master because the game camera does not rotate. The GLB and BLEND masters are preserved alongside eight directional renders."
+      },
+      "camera": {
+        "x": 76,
+        "y": 0,
+        "width": 228,
+        "height": 366.75
+      },
+      "bananaPlacement": null,
+      "contacts": {
+        "blockedRiver": true,
+        "walkableDeckApproach": true,
+        "blockedMapEdge": true
+      },
+      "mechanics": {},
+      "errors": [],
+      "offOriginRequests": []
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "completedAt": "2026-12-12T08:05:26.540Z"
+}

@@ -1,0 +1,43 @@
+{
+  "buildId": "3bc64ced482350ae63f6feb12f2810c7e9def8bad3094a1b8c6b713d83be0658",
+  "sourceCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+  "sourceDirty": true,
+  "projectLabSourceDirty": false,
+  "workspaceDirtyFileCount": 14,
+  "sourceDirtyPaths": [],
+  "labSha": "88a6771bd4bbfaf95747d7b0a9974654e1629cbf",
+  "projectLabBranch": "codex/server7-master-integration-v4-20261212",
+  "projectLabCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+  "canonicalBaseCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+  "mapRevision": "psl02-living-map-f59f46d5-integrated-6d4291b1",
+  "mapSourceCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+  "mapTreeSha": "88a6771bd4bbfaf95747d7b0a9974654e1629cbf",
+  "mapPageGitBlob": "5136c99666e34e7c0f04d718f8a4d9db4a5b8198",
+  "mapPageSha256": "d898594c2c3550386d81409b3d3e3dbd649b5cab8f065362d41cd123ecc55824",
+  "sceneId": "psl02-hd-living-map",
+  "renderer": "Project Lab PSL-02 Canvas 2D",
+  "grid": {
+    "columns": 48,
+    "rows": 24,
+    "tilePixels": 40,
+    "worldPixels": [
+      1920,
+      960
+    ]
+  },
+  "farmPlotCount": 48,
+  "gameSha": "227fa5466bf6bb695825d342bf0ad3dfedffcc27",
+  "sharedLegacyMechanicsSources": {
+    "model": "227fa5466bf6bb695825d342bf0ad3dfedffcc27",
+    "farmRules": "9cbc7e15fdb383d0c7a157d2867b4dd1eb86c984",
+    "farmProjection": "13d022bf5f02fcc932a8597c12e4e7b7ca5ed174"
+  },
+  "sharedLegacyMechanicsScope": "Crop rules and farm projection are embedded from shared sources; this scene retains its own HD map layout, world scale and collision. Full Legacy engine, NPC, save and interaction parity is not claimed.",
+  "sceneFileCount": 532,
+  "sceneFileIndexSha256": "4e09e99d95e069d70ffb9bd28d8e72d5ec470ea5235ff0675d93e8ba4d5f2d25",
+  "runtimeAssetIntegrationSha256": "45af303559cf2b2f956f031b6f0c317321a7db5212740e0a055ab90635312ab2",
+  "buildScope": "LOCAL_DOCKER_TESTER_ONLY",
+  "productionReplacement": false,
+  "ownerVisualApproval": false,
+  "dockerImage": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f"
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "purpose": "PSL-02 Docker wrong-runtime-target before/after evidence",
+  "sourceCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+  "labSha": "88a6771bd4bbfaf95747d7b0a9974654e1629cbf",
+  "gameSha": "227fa5466bf6bb695825d342bf0ad3dfedffcc27",
+  "buildId": "3bc64ced482350ae63f6feb12f2810c7e9def8bad3094a1b8c6b713d83be0658",
+  "mapRevision": "psl02-living-map-f59f46d5-integrated-6d4291b1",
+  "sceneId": "psl02-hd-living-map",
+  "canonicalBaseCommit": "f59f46d557fb27d506d301502e93532d0efcfe52",
+  "files": [
+    {
+      "path": "after-banana-v3-1-in-map-desktop-1280x900.png",
+      "bytes": 1130748,
+      "sha256": "07f086632ee3202eb893a293df9d13cf8e0610d2743b2e750ebbcaa8c98ed6b4"
+    },
+    {
+      "path": "after-hd-desktop-1280x900.png",
+      "bytes": 1310986,
+      "sha256": "513f16eae29de6c012d24689a466ea38089ac1d6ba2b112bbf8e7ff58dce9a14"
+    },
+    {
+      "path": "after-hd-mobile-393x852.png",
+      "bytes": 410319,
+      "sha256": "1345f0776b196001d4362e5949bd4fa38ff02fe1b3d8a8d2de2b51f799a7da08"
+    },
+    {
+      "path": "after-wat14-closed-desktop-1280x900.png",
+      "bytes": 1142648,
+      "sha256": "f462d5da18c1a8a80cc165a0dcc169a794794f60f5b56dccff3c60746d6888af"
+    },
+    {
+      "path": "after-wat14-open-desktop-1280x900.png",
+      "bytes": 1188110,
+      "sha256": "d6e45e415d65e5ae43392b07158f6e2898fa36419d3ab5d9bc3b1acb1833b85e"
+    },
+    {
+      "path": "before-legacy-desktop-1280x900.png",
+      "bytes": 1263710,
+      "sha256": "eada97405939071a82aa63bd097a51963b88fb0b7ffa97f05f02e876b29d3642"
+    },
+    {
+      "path": "before-legacy-mobile-393x852.png",
+      "bytes": 273825,
+      "sha256": "777fb704c8b96bb21da6d1ff46aaa60b689509d8586c96b2dee87e56a60e9a1d"
+    },
+    {
+      "path": "build-identity.json",
+      "bytes": 2041,
+      "sha256": "5ee610e4ec71d8f510a83b41800977d8c249cbd49f2d2342ccb71921c963414b"
+    },
+    {
+      "path": "candidate-batch-validation.json",
+      "bytes": 22706,
+      "sha256": "277fb0fee7d3c99925ec751e38d079ef7b1a7deaac42e8b9fedd54c3fc02fbda"
+    },
+    {
+      "path": "docker-primary-tester-final.json",
+      "bytes": 1450,
+      "sha256": "0b6c56456bc449082818956f5d112d816e7fd80befa0a710d5e0375fc531bb82"
+    },
+    {
+      "path": "primary-3013-hd-desktop-1280x900.png",
+      "bytes": 1310768,
+      "sha256": "0dfff1dcd5d8e2b85b274b995a11fb13b963040672b2e69cce6abf3324e45529"
+    },
+    {
+      "path": "primary-3013-hd-mobile-393x852.png",
+      "bytes": 410387,
+      "sha256": "53e29d52222108848a5eba54ef3a96238de217c37ec8b4bec7b1dcf61faef25b"
+    },
+    {
+      "path": "runtime-asset-integration.json",
+      "bytes": 3783,
+      "sha256": "45af303559cf2b2f956f031b6f0c317321a7db5212740e0a055ab90635312ab2"
+    },
+    {
+      "path": "runtime-primary-tester-validation.json",
+      "bytes": 44266,
+      "sha256": "801fa007888d7fa257e394da8790d4c3dcea5fbc4ce3889b7a326d166e9c1134"
+    },
+    {
+      "path": "runtime-scene-manifest.json",
+      "bytes": 104364,
+      "sha256": "7a3cccfb6676f421f0dab9f2ba5c3e764e235bba1641cec31d41874bc4fe64c6"
+    },
+    {
+      "path": "runtime-target-validation.json",
+      "bytes": 24486,
+      "sha256": "a0b4673743166aece31e8c5d760e1e7da5c81fad11d7eb8dd9428ab1507de915"
+    }
+  ]
+}

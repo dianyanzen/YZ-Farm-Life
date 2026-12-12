@@ -1,6 +1,8 @@
+name: yz-factory-v4
+
 services:
   tester:
-    image: node:24-bookworm-slim
+    image: node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
     user: "1000:1000"
     init: true
     read_only: true
@@ -10,18 +12,18 @@ services:
     pids_limit: 64
     mem_limit: 512m
     cpus: 1.0
-    ports: ["127.0.0.1:${YZ_V4_PORT:-3013}:3000"]
+    ports: ["127.0.0.1:3013:3000"]
     volumes:
       - type: bind
-        source: ${YZ_V4_PACKAGE:-../YZ-V4-Docker-Package-20261212}
+        source: ../YZ-ProjectLab-PSL02-HD-Docker-Package-20261212-integrated-v2
         target: /srv/tester
         read_only: true
       - type: bind
-        source: ./scripts/deploy/psl02-static-server.mjs
+        source: ./tools/asset-factory-v4/runtime/psl02-hd-static-server.mjs
         target: /srv/server.mjs
         read_only: true
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/__health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/__health').then(r=>r.json()).then(x=>process.exit(x.ok&&x.sceneId==='psl02-hd-living-map'?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
       timeout: 3s
       retries: 3
