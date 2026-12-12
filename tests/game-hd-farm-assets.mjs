@@ -41,7 +41,7 @@ function decodeAlpha(bytes,threshold){
  }
  return {canvas:[w,h],bounds,min,max};
 }
-assert.equal(manifest.assets.length,256);
+assert.equal(manifest.assets.length,258);
 for(const row of rows){
  assert.ok([8,32].includes(row.alphaThreshold));
  const asset=manifest.assets.find(a=>a.assetId===row.id);assert.ok(asset);
@@ -58,8 +58,8 @@ console.log("PASS: 54 individual Codex PNGs (including calibrated HOM-19/20), ex
 
 // Independently authored scene-surface derivatives, no entity/instance sharing.
 const surfaceRows=JSON.parse(html.match(/const codexSurfaceRows=(\[[^\r\n]+\]);/)[1]);
-assert.equal(surfaceRows.length,9);
-for(const key of ["id","owner","file","sha256"])assert.equal(new Set(surfaceRows.map(r=>r[key])).size,9);
+assert.equal(surfaceRows.length,10);
+for(const key of ["id","owner","file","sha256"])assert.equal(new Set(surfaceRows.map(r=>r[key])).size,10);
 for(const row of surfaceRows){
  const a=manifest.assets.find(a=>a.assetId===row.id);assert.ok(a);assert.equal(a.candidateFile.split("/").at(-1),row.file);
  const bytes=read(lab+"assets/codex/"+row.file),source=read(master+a.candidateFile);
@@ -71,4 +71,4 @@ for(const row of surfaceRows){
  for(let y=0;y<h;y++){const off=y*(pitch+1),filter=raw[off];assert.ok(filter<=4);for(let x=0;x<pitch;x++){const l=x>=3?curr[x-3]:0,u=prev[x],ul=x>=3?prev[x-3]:0;curr[x]=(raw[off+1+x]+(filter===0?0:filter===1?l:filter===2?u:filter===3?(l+u)>>1:paeth(l,u,ul)))&255;}assert.deepEqual(curr.slice(0,3),curr.slice(-3),"horizontal seam "+row.id);if(y===0)top=curr.slice();if(y===h-1)assert.deepEqual(curr,top,"vertical seam "+row.id);[prev,curr]=[curr,prev];}
  assert.ok(Number.isFinite(row.period)&&row.period>0);
 }
-console.log("PASS: nine exact scene-surface RGB derivatives and opposing edge equality");
+console.log("PASS: ten exact scene-surface RGB derivatives and opposing edge equality");

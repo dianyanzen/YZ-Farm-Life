@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "candidate": "/lab/psl02/",
+  "npcActors": 0,
+  "externalRequests": 0,
+  "consoleErrors": 0,
+  "game": null,
+  "collision": null,
+  "desktop": null,
+  "mobile": null,
+  "testerLandingRoutes": [
+    "/lab/psl02/",
+    "/lab/psl02-revitalization.html",
+    "/lab/hd-rendering.html",
+    "/lab/psl02-master-v2.png"
+  ],
+  "error": "The input did not match the regular expression /^V3_READY/. Input:\n\n\"V3_BLOCKED • TypeError: Cannot read properties of undefined (reading '0')\\n\" +\n  '    at roadCenterline (http://127.0.0.1:63074/lab/psl02/:862:17)\\n' +\n  '    at ambientActorPositions (http://127.0.0.1:63074/lab/psl02/:1284:45)\\n' +\n  '    at paintAmbientFauna (http://127.0.0.1:63074/lab/psl02/:1294:25)\\n' +\n  '    at draw (http://127.0.0.1:63074/lab/psl02/:1444:188)\\n' +\n  '    at http://127.0.0.1:63074/lab/psl02/:1479:86'\n",
+  "phase": "initialization",
+  "completedAt": "2026-12-08T11:36:32.854Z"
+}

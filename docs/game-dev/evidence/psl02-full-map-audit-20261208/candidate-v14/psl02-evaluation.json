@@ -1,0 +1,181 @@
+{
+  "status": "FAIL",
+  "candidate": "/lab/psl02/",
+  "npcActors": 0,
+  "externalRequests": 0,
+  "consoleErrors": 0,
+  "game": {
+    "footpath": {
+      "tiles": 30,
+      "conflicts": [],
+      "throughFrontages": true,
+      "joinsRoad": true,
+      "startsAtHome": true
+    },
+    "coreChecks": 78,
+    "plots": 48,
+    "reachablePlots": 48,
+    "reachableTiles": 797,
+    "newNpcs": 0
+  },
+  "collision": {
+    "riverSegments": 1077,
+    "deckSegments": 512,
+    "maxRiverChord": 0.6996164383561734,
+    "maxDeckChord": 0.48728156422737356,
+    "alphaOpaqueHit": true,
+    "alphaTransparentPassThrough": true,
+    "alphaOpaqueFootBlocked": true,
+    "alphaTransparentFootWalkable": true,
+    "walkableFootpath": true,
+    "bridgeContinuous": true,
+    "westApproach": true,
+    "shoreSlide": true,
+    "waterStopsMovement": true
+  },
+  "desktop": null,
+  "mobile": null,
+  "testerLandingRoutes": [
+    "/lab/psl02/",
+    "/lab/psl02-revitalization.html",
+    "/lab/hd-rendering.html",
+    "/lab/psl02-master-v2.png"
+  ],
+  "fenceCalibration": {
+    "status": "PASS",
+    "cameraContract": "25-degree front elevation; no left/right yaw; visual angle still requires human review",
+    "tilePx": 20,
+    "playerReferencePx": 58,
+    "renderedPlayerHeightPx": 29,
+    "north": {
+      "visibleWidthPx": 40,
+      "visibleHeightPx": 10.297029702970297,
+      "playerHeightRatio": 0.35506998975759646
+    },
+    "west": {
+      "visibleWidthPx": 12.227488151658768,
+      "visibleHeightPx": 60,
+      "playerHeightRatio": 0.421637522470992
+    }
+  },
+  "mapVisualPreflight": {
+    "status": "PASS",
+    "asphaltKeepsJunction": true,
+    "bothApproachesPainted": true,
+    "laneNarrower": true,
+    "axisAlignedVillageRuns": true,
+    "connectedFootpathRendered": true,
+    "papayaTallerThanA01": true,
+    "roadGeometry": "north/south connectors render vertical runs, one short rounded turn and horizontal junction run",
+    "playerCollisionGeometryChanged": false,
+    "footpathTiles": 30
+  },
+  "soil": {
+    "tiles": 48,
+    "bedDraws": 1,
+    "wetPatches": 48,
+    "retiredRims": 0,
+    "mismatches": 0,
+    "opaque": true,
+    "textures": 3,
+    "savedPlotsUntouched": true,
+    "focusStrokes": 1,
+    "unfocusedStrokes": 0,
+    "bedWidthPx": 163.6,
+    "bedHeightPx": 120
+  },
+  "irrigation": {
+    "squarePlots": true,
+    "cropImages": true,
+    "plotHits": true,
+    "channelOutside": true,
+    "open": true,
+    "closed": true,
+    "wet": true,
+    "keptMoist": true,
+    "openStroke": true,
+    "dryStroke": true
+  },
+  "irrigationNetwork": {
+    "assets": [
+      "closed",
+      "elbow",
+      "open",
+      "ribbon",
+      "ripple",
+      "stand",
+      "tank"
+    ],
+    "sourceInRiver": true,
+    "riserOnBank": true,
+    "fixtureStatesAligned": true,
+    "chainContinuous": true,
+    "allOutsideBed": true
+  },
+  "dynamicRiver": {
+    "samples": 56,
+    "direction": true,
+    "withinWater": true,
+    "clipped": true,
+    "bankUntouched": true,
+    "foamNearRock": true,
+    "reducedMotion": true
+  },
+  "westBoundary": {
+    "desktop": {
+      "samples": 15,
+      "visibleFaceMatchesCollision": true,
+      "roadStaysOpen": true,
+      "decorCanOverhang": true,
+      "doesNotCross": true
+    }
+  },
+  "placement": {
+    "westLane": true,
+    "outsidePlanting": true,
+    "unobstructedTargets": true,
+    "scarecrowSouth": true,
+    "watererByCoop": true,
+    "stoneOutOfChannel": true,
+    "wheelbarrowClearOfChannel": true,
+    "treetrunkClearOfBed": true,
+    "plantMarginClear": true,
+    "authoredObjects": 34,
+    "sceneryAnchors": 120,
+    "addedAnchors": 12,
+    "addedAnchorsClear": true,
+    "unsafeAnchors": [],
+    "forestBorder": {
+      "northCanopyTrees": 19,
+      "northUnderstory": 32,
+      "westBankPlants": 14,
+      "eastPlants": 31,
+      "eastOverhangs": 2,
+      "canopySpansWorld": true,
+      "partlyOffMap": true,
+      "vegetationOnly": true,
+      "gardenFence": {
+        "northSegments": 4,
+        "westRuns": 2,
+        "otherSides": 0,
+        "northRunsAcrossBeds": true,
+        "westRunsBesideBeds": true,
+        "westUsesOwnOrientation": true
+      }
+    },
+    "zoneCounts": {
+      "house-garden": 7,
+      "west-boundary": 5,
+      "working-field-margin": 5,
+      "riverbank-habitat": 9,
+      "east-orchard-edge": 4,
+      "north-forest-border": 51,
+      "east-vegetation-border": 33,
+      "house-garden-fence": 6
+    }
+  },
+  "error": "page.waitForFunction: Timeout 45000ms exceeded.",
+  "phase": "desktop harvest verification",
+  "errorStack": "page.waitForFunction: Timeout 45000ms exceeded.\n    at C:\\Data - Dian Septian\\App\\YZ-Farm-Life\\YZ-PSL02-Full-Map-Audit-20261208\\scripts\\deploy\\smoke-psl02-evaluation.mjs:657:17",
+  "completedAt": "2026-12-08T11:40:50.106Z"
+}

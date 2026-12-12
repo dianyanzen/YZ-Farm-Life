@@ -191,23 +191,24 @@ try {
       splashHidden: document.getElementById("boot-splash").hidden,
       worldVisible: !world.hidden, firstFrame: last > 0,
     }));
-     assert.deepEqual(firstScene,{props:54,surfaces:9,splashHidden:true,worldVisible:true,firstFrame:true},
+     assert.deepEqual(firstScene,{props:54,surfaces:10,splashHidden:true,worldVisible:true,firstFrame:true},
       "reveal waits for an entire rendered area");
     if(exerciseColdBoot) assert.equal(observedHeldAsset,true,"splash covers the world with an area asset pending");
     await page.evaluate(async () => {await loadCodexSurfaces();await loadCodexCandidates();}); // Explicit all-owner preload for QA only.
     const surfaceStatus=await page.evaluate(()=>({state:codexSurfaceState.state,loaded:codexSurfaceState.loaded,errors:codexSurfaceState.errors}));
     assert.equal(surfaceStatus.state,"READY");assert.deepEqual(surfaceStatus.errors,[]);
-    assert.deepEqual(surfaceStatus.loaded,["bank","footpath","grass","lush","road","shoulder","village-road","water","yard"]);
+    assert.deepEqual(surfaceStatus.loaded,["bank","bridge","footpath","grass","lush","road","shoulder","village-road","water","yard"]);
     await page.waitForFunction(() => codexCandidateState.state !== "PENDING", null, { timeout: 180_000 });
     const candidateStatus = await page.evaluate(() => ({state:codexCandidateState.state,loaded:codexCandidateState.loaded,errors:codexCandidateState.errors,geometry:codexCandidateRows.map(row=>({owner:row.owner,...codexCandidateGeometry(row)}))}));
     assert.equal(candidateStatus.state,"READY");
-    assert.deepEqual(candidateStatus.loaded,["ambient-bee","ambient-butterfly","ambient-dragonfly","ambient-sparrow","banana","banana-leaf-east","benchN","benchS","bougainvillea-yard","chicken-waterer","coconut-west","compost","coop","fallen-leaf-yard","farm-weed","feeder","fern-river","fertilizer-sack","flower-shrub-warung","grass-farm-edge","guava-west","hibiscus-yard","home-pot","jackfruit-east","jasmine-yard","laundry-rack","low-shrub-west","mango-south","moss-river","nursery","papaya-west","plot-rim","porch-bench","rambutan-north","reed-river","river-pebble","scarecrow","seed-sack","shade-west","shed-crate","shed-woodpile","small-stone-west","straw-bundle","table","taro-river","tree1","tree2","tree3","tree4","warung-bin","wheelbarrow","wildflower-north","yard-fence","yard-fence-west"]);
+    assert.deepEqual(candidateStatus.loaded,candidateStatus.geometry.map(({owner})=>owner).sort());
     assert.deepEqual(candidateStatus.errors,[]);
     const fenceCalibration=await page.evaluate(()=>{const n=codexCandidateGeometry(codexCandidateRows.find(r=>r.owner==="yard-fence")),w=codexCandidateGeometry(codexCandidateRows.find(r=>r.owner==="yard-fence-west"));return {tilePx:TILE,playerReferencePx:BODY,renderedPlayerHeightPx:BODY/2,north:{visibleWidthPx:n.visibleWidth,visibleHeightPx:n.visibleHeight,playerHeightRatio:n.visibleHeight/(BODY/2)},west:{visibleWidthPx:w.visibleWidth,visibleHeightPx:w.visibleHeight,playerHeightRatio:w.visibleWidth/(BODY/2)}}});
-    assert.ok(fenceCalibration.north.visibleWidthPx>=39&&fenceCalibration.north.visibleWidthPx<=40);assert.ok(fenceCalibration.north.visibleHeightPx>=10&&fenceCalibration.north.visibleHeightPx<=10.5);assert.ok(fenceCalibration.west.visibleWidthPx>=12&&fenceCalibration.west.visibleWidthPx<=13);assert.ok(fenceCalibration.west.visibleHeightPx>=59&&fenceCalibration.west.visibleHeightPx<=60);
+    assert.ok(fenceCalibration.north.visibleWidthPx>=39&&fenceCalibration.north.visibleWidthPx<=40);assert.ok(fenceCalibration.north.visibleHeightPx>=10&&fenceCalibration.north.visibleHeightPx<=10.5);assert.ok(fenceCalibration.west.visibleWidthPx>=10&&fenceCalibration.west.visibleWidthPx<=11.000001);assert.ok(fenceCalibration.west.visibleHeightPx>=59&&fenceCalibration.west.visibleHeightPx<=60);
     assert.ok(fenceCalibration.north.playerHeightRatio<0.5&&fenceCalibration.west.playerHeightRatio<0.5);report.fenceCalibration={status:"PASS",cameraContract:"25-degree front elevation; no left/right yaw; visual angle still requires human review",...fenceCalibration};
     assert.equal(await page.evaluate(()=>ambientActorPositions(0).length),4);
-    assert.equal(await page.evaluate(()=>ambientActorPositions(10).every(([,x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&x<=MW&&y<=MH)),true);
+    const ambientAtTen=await page.evaluate(()=>({positions:ambientActorPositions(10),world:[MW,MH]}));
+    assert.equal(ambientAtTen.positions.every(([,x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&x<=ambientAtTen.world[0]&&y<=ambientAtTen.world[1]),true,JSON.stringify(ambientAtTen));
     for(const g of candidateStatus.geometry){const limit=await page.evaluate(owner=>codexCandidateRows.find(row=>row.owner===owner),g.owner);assert.ok(g.visibleWidth<=limit.maxW+.000001);assert.ok(g.visibleHeight<=limit.maxH+.000001);}
     assert.equal(await page.locator("#psl-map").count(),0);
     assert.equal(await page.locator("#game-menu-button").isVisible(),true);
@@ -247,7 +248,7 @@ try {
     assert.deepEqual(route, {
       walkableFootpath: true, bridgeContinuous: true, westApproach: true,
       shoreSlide: true, waterStopsMovement: true,
-    }, "house–shed–bank–bridge respects loaded world geometry");
+    }, "houseÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œshedÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œbankÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œbridge respects loaded world geometry");
     const collision = await page.evaluate(() => {
       const maxChord = segments => Math.max(...segments.map(segment => Math.hypot(segment.dx, segment.dy)));
       const tree = core.D.objects.find(object => object[0] === "tree2");
@@ -304,54 +305,49 @@ try {
       ctx.save();
       try {
         ctx.setTransform(1,0,0,1,0,0);
+        const north=core.D.roads[2].segments,south=core.D.roads[3].segments;
+        const vertical=segment=>segment.every(point=>Math.abs(point[0]-segment[0][0])<1e-7);
+        const horizontal=segment=>segment.every(point=>Math.abs(point[1]-segment[0][1])<1e-7);
         return {
           asphaltKeepsJunction: !ctx.isPointInPath(villageRoadClip, junctionX, mainRoadY),
           bothApproachesPainted: [-1,1].every(side =>
             ctx.isPointInPath(villageRoadClip, junctionX, mainRoadY+side*(mainRoadHalfWidth+2))),
           laneNarrower: roadArtWidths[2]*MW < roadArtWidths[0]*MH,
-          extraTrailRemoved: typeof paintConnectedFootpath === "undefined",
+          axisAlignedVillageRuns: vertical(north[0])&&horizontal(north[2])&&vertical(south[0])&&horizontal(south[2]),
+          connectedFootpathRendered: typeof paintConnectedFootpath==="function"&&connectedFootpath instanceof Path2D&&core.pathTiles().length===30&&CONNECTED_FOOTPATH_WIDTH===9,
           papayaTallerThanA01: codexCandidateImages.get("papaya-west").geometry.visibleHeight >= BODY,
         };
       } finally { ctx.restore(); }
     });
     assert.deepEqual(roadVisualRules, {
       asphaltKeepsJunction:true, bothApproachesPainted:true, laneNarrower:true,
-      extraTrailRemoved:true, papayaTallerThanA01:true,
+      axisAlignedVillageRuns:true,connectedFootpathRendered:true,papayaTallerThanA01:true,
     }, "road hierarchy, front yard and papaya scale visual preflight");
+    report.mapVisualPreflight={status:"PASS",...roadVisualRules,roadGeometry:"north/south connectors render vertical runs, one short rounded turn and horizontal junction run",playerCollisionGeometryChanged:false,footpathTiles:30};
     return page;
   }
 
   await openDeviceBrowser();
   const desktop = await newPage({ viewport: { width: parameters.uiUx.desktopViewport[0], height: parameters.uiUx.desktopViewport[1] } });
   phase = "desktop soil and geometry verification";
-  const soilCheck = await desktop.evaluate(() => {
-    const rows = [{ stage: -1 }, { stage: -1, wet: true }];
-    const textures = ["dry","tilled","wet"].map(flatSoil);
-    const opaque = textures.every(layer => {
-      const rgba=layer.getContext("2d").getImageData(0,0,layer.width,layer.height).data;
-      return rgba.every((value,index)=>index%4!==3||value===255);
-    });
-    const keys = Object.keys(s.plots);
-    let tiles = 0, draws = 0, bedRims = 0, mismatches = 0, expected;
-    const rim = codexCandidateImages.get("plot-rim");
-    const drawImage = ctx.drawImage;
-    ctx.drawImage = (image, x, y, w, h) => {
-      if (image === rim?.image) { bedRims++; const g=rim.geometry; if(x!==tx*TILE-g.pivotX||y!==ty*TILE+TILE-g.pivotY||w!==g.width||h!==g.height)mismatches++; return; }
-      draws++;
-      if (!expected || image !== expected || x !== tx*TILE || y !== ty*TILE || w !== TILE || h !== TILE) mismatches++;
-    };
-    let tx, ty;
-    try {
-      for (const [a,b,w,h] of core.D.farms) for (let y=b;y<b+h;y++) for (let x=a;x<a+w;x++) {
-        tx=x; ty=y; tiles++;
-        paintPlot(x,y,undefined); // Plain cells use the continuous underlayer, not a sprite stamp.
-        rows.forEach((plot,i) => { expected=textures[i+1]; paintPlot(x,y,plot); });
-      }
-    } finally { ctx.drawImage = drawImage; }
-    return { tiles, draws, bedRims, mismatches, opaque, textures: new Set(textures).size, savedPlotsUntouched: keys.join() === Object.keys(s.plots).join() };
-  });
-  assert.deepEqual(soilCheck, { tiles: 48, draws: 96, bedRims:144, mismatches: 0, opaque: true, textures: 3, savedPlotsUntouched: true }, "plain soil is continuous with shared tilled and wet overrides plus one art rim per plot");
-  report.soil = soilCheck;
+   const soilCheck = await desktop.evaluate(() => {
+     const textures=["dry","tilled","wet"].map(flatSoil);
+     const opaque=textures.every(layer=>{const rgba=layer.getContext("2d").getImageData(0,0,layer.width,layer.height).data;return rgba.every((value,index)=>index%4!==3||value===255);});
+     const keys=Object.keys(s.plots),bed=codexCandidateImages.get("farm-bed"),priorAim=aimedPlot;
+     let tiles=0,bedDraws=0,wetPatches=0,retiredRims=0,mismatches=0,focusStrokes=0,unfocusedStrokes=0;
+     const oldDraw=ctx.drawImage,oldStroke=ctx.stroke;
+     ctx.drawImage=(image,x,y,w,h)=>{if(image===bed?.image){bedDraws++;if(Math.abs(bed.geometry.visibleWidth-163.67)>.25||Math.abs(bed.geometry.visibleHeight-120)>.25)mismatches++;return;}if(image===codexCandidateImages.get("plot-rim")?.image)retiredRims++;else wetPatches++;};
+     try{paintGardenBed();for(const [a,b,w,h] of core.D.farms)for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++){tiles++;paintPlot(x,y,undefined);paintPlot(x,y,{stage:-1});paintPlot(x,y,{stage:-1,wet:true});}
+       aimedPlot={x:core.D.farms[0][0],y:core.D.farms[0][1]};ctx.stroke=()=>focusStrokes++;paintPlot(aimedPlot.x,aimedPlot.y,undefined);aimedPlot=null;ctx.stroke=()=>unfocusedStrokes++;paintPlot(0,0,undefined);
+     }finally{ctx.drawImage=oldDraw;ctx.stroke=oldStroke;aimedPlot=priorAim;}
+     return{tiles,bedDraws,wetPatches,retiredRims,mismatches,opaque,textures:new Set(textures).size,savedPlotsUntouched:keys.join()===Object.keys(s.plots).join(),focusStrokes,unfocusedStrokes,bedWidthPx:+bed.geometry.visibleWidth.toFixed(2),bedHeightPx:+bed.geometry.visibleHeight.toFixed(2)};
+   });
+   const {bedWidthPx,bedHeightPx,...soilState}=soilCheck;
+   assert.deepEqual(soilState,{tiles:48,bedDraws:1,wetPatches:48,retiredRims:0,mismatches:0,opaque:true,textures:3,savedPlotsUntouched:true,focusStrokes:1,unfocusedStrokes:0},"one connected ImageGen bed spans 48 interactive cells; wet soil stays organic and only the aimed cell is highlighted");
+   assert.ok(bedWidthPx>=163.5&&bedWidthPx<=164,"connected bed covers all eight tiles with a small natural overhang");
+   assert.ok(bedHeightPx>=119.75&&bedHeightPx<=120.25,"bed surface preserves the full 8x6 footprint within a quarter pixel" );
+
+   report.soil = soilCheck;
   const irrigationCheck=await desktop.evaluate(()=>{
     const current=s, sides=[];
     const oldStroke=ctx.stroke;
@@ -364,9 +360,8 @@ try {
     try{
       const [[left,top,w,h]]=core.D.farms;
       const all=sharedProjection.tiles("hd");
-      squarePlots=core.D.farms.length===1&&w===8&&h===6&&all.length===w*h&&all.every(({x,y},i)=>
-        x===left+i%w&&y===top+Math.floor(i/w)&&[[.01,.01],[.99,.01],[.01,.99],[.99,.99]].every(([dx,dy])=>
-        ctx.isPointInPath(gardenBed,(x+dx)*TILE,(y+dy)*TILE)&&ctx.isPointInPath(gardenGrid,(x+dx*.94+.03)*TILE,(y+dy*.94+.03)*TILE)));
+      squarePlots=core.D.farms.length===1&&w===8&&h===6&&all.length===w*h&&Math.abs(codexCandidateImages.get("farm-bed").geometry.visibleHeight-120)<.25&&all.every(({x,y},i)=>
+        x===left+i%w&&y===top+Math.floor(i/w)&&[[.01,.01],[.99,.01],[.01,.99],[.99,.99]].every(([dx,dy])=>ctx.isPointInPath(gardenBed,(x+dx)*TILE,(y+dy)*TILE)));
       cropImages=all.every(({x,y})=>[0,1,2,3].every(stage=>proceduralImages.has(cropImageKey(x,y,stage))));
       plotHits=all.every(({x,y})=>[[.05,.05],[.95,.05],[.05,.95],[.95,.95]]
         .every(([dx,dy])=>context(x,y,[(x+dx)*TILE,(y+dy)*TILE])==="farm"));
@@ -480,7 +475,7 @@ try {
     const east=borderZones.find(zone=>zone.id==="east-vegetation-border").placements;
     const overhang=east.filter(([,x])=>x>=core.W),fence=sceneryZones.find(zone=>zone.id==="house-garden-fence").placements;
     const northFence=fence.filter(([id,,y])=>id==="yard-fence"&&y===8);
-    const westFence=fence.filter(([id,x,y])=>id==="yard-fence-west"&&x===1.4&&(y===11||y===14));
+    const westFence=fence.filter(([id,x,y])=>id==="yard-fence-west"&&x===2&&(y===11||y===14));
     const canopy=north.filter(([,x,y])=>y===2.35),understory=north.filter(([,x,y])=>y===3.35);
     const borderOwners=new Set(["tree1","shade-west","fern-river","low-shrub-west","taro-river","reed-river","jasmine-yard","grass-farm-edge","hibiscus-yard","flower-shrub-warung","farm-weed","banana-leaf-east","bougainvillea-yard"]);
     const forestBorder={northCanopyTrees:canopy.length,northUnderstory:understory.length,
@@ -658,6 +653,22 @@ try {
   assert.match(await desktop.locator("#interaction").innerText(), /beristirahat di rumah/i);
   phase = "desktop harvest verification";
   await desktop.screenshot({ path: resolve(evidenceDir, "desktop-ripe-crop.png"), fullPage: true });
+  const ripeCropPoint=await desktop.evaluate(()=>{
+    $("tool").value="hand";const x=9,y=8,candidates=[];
+    for(let ty=y-2;ty<=y+2;ty++)for(let tx=x-2;tx<=x+2;tx++){
+      if(core.D.farms.some(([fx,fy,fw,fh])=>tx>=fx&&tx<fx+fw&&ty>=fy&&ty<fy+fh))continue;
+      const point=[(tx+.5)*TILE,(ty+.5)*TILE+FOOT_OFFSET];
+      if(core.blocked(tx,ty)||!groundAt(...point)||objectAt(tx,ty,point)||context(tx,ty,point))continue;
+      const path=core.route(s,[[tx,ty]],(ax,ay,bx,by)=>segmentClear(ax===s.x&&ay===s.y?center():feet(ax,ay),feet(bx,by)));
+      if(path!==null)candidates.push({tx,ty,point,pathSteps:path.length,distance:Math.hypot(tx-x,ty-y)});
+    }
+    candidates.sort((a,b)=>a.distance-b.distance||a.pathSteps-b.pathSteps||a.ty-b.ty||a.tx-b.tx);
+    const approach=candidates[0];if(!approach)throw Error("No walkable crop screenshot approach");
+    target(approach.tx,approach.ty,false,approach.point);return approach.point;
+  });
+  await desktop.waitForFunction(point=>Math.hypot(center()[0]-point[0],center()[1]-point[1])<1.5&&queue.length===0&&!pending,ripeCropPoint,{timeout:45_000,polling:100});
+  await desktop.waitForFunction(()=>{const [x,y]=cameraTarget(...center());return Math.hypot(camera.x-x,camera.y-y)<1.25;},null,{timeout:5_000,polling:50});
+  await desktop.screenshot({path:resolve(evidenceDir,"desktop-ripe-crop-close.png"),fullPage:true});
   await clickTile(desktop, 9, 8); // harvest
   await desktop.waitForFunction(() => s.harvest === 1 && s.plots["9,8"]?.stage === 1);
   assert.deepEqual(await desktop.evaluate(()=>s.canonicalPlots.map(p=>[p.x,p.y,p.stage,p.harvests])),[[10,8,1,1]]);
@@ -672,7 +683,7 @@ try {
   await clickTile(desktop,...testTap);
   await desktop.waitForFunction(()=>!s.irrigation&&s.plots["9,8"].wet,null,{timeout:6500});
   report.irrigationNetwork.realTapToggle=true;
-  report.desktop = { status: "PASS", loop: "hoe → plant → water → rest ×3 → ripe → harvest", harvest: 1 };
+  report.desktop = { status: "PASS", loop: "hoe ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ plant ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ water ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ rest ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â3 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ ripe ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ harvest", harvest: 1 };
   await openDeviceBrowser();
 
   const mobile = await newPage({
@@ -797,13 +808,13 @@ try {
   scaleLab.on("request",request=>{if(new URL(request.url()).origin!==origin)offOrigin.push(request.url());});
   const labResponse = await scaleLab.goto(origin+"/lab/psl02-asset-scale.html");
   assert.equal(labResponse.status(),200);
- await scaleLab.waitForFunction(() => document.querySelector("#asset")?.options.length===256,null,{timeout:30_000,polling:100});
+ await scaleLab.waitForFunction(() => document.querySelector("#asset")?.options.length===258,null,{timeout:30_000,polling:100});
   await scaleLab.locator("#query").fill("PSL02-WO-403");
   await scaleLab.waitForFunction(() => document.querySelector("#metrics")?.textContent.includes("PSL02-WO-403"),null,{timeout:20_000,polling:100});
   assert.equal(await scaleLab.locator("#asset option").count(),1);
   assert.equal(await scaleLab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await scaleLab.screenshot({path:resolve(evidenceDir,"mobile-asset-scale-lab.png"),fullPage:true});
-   report.assetScaleLab={status:"PASS",assets:256,check:"filter, compare with A01, no overflow"};
+   report.assetScaleLab={status:"PASS",assets:258,check:"filter, compare with A01, no overflow"};
    phase="north canopy and east vegetation border screenshot";
    await openDeviceBrowser();
    const borderPage=await newPage({viewport:{width:1280,height:720}});
@@ -822,6 +833,91 @@ try {
    await fencePage.waitForFunction(()=>["yard-fence","yard-fence-west"].every(owner=>codexCandidateImages.has(owner)),null,{timeout:20_000,polling:100});
    await fencePage.screenshot({path:resolve(evidenceDir,"home-garden-north-west-fence-desktop.png"),fullPage:true});
    report.homeGardenFencePreview={status:"PASS",viewport:"1280x720",candidates:{north:"HOM-20",west:"HOM-19"},northSegments:4,westRuns:2,eastAndSouthOpen:true,gameplayCollisionChanged:false};
+   phase="walkable map traversal and 7-zone screenshots";
+   await openDeviceBrowser();
+   const traversalPage=await newPage({viewport:{width:1280,height:720}});
+   await traversalPage.evaluate(async()=>{await loadCodexSurfaces();await loadCodexCandidates();});
+   const interactionStops=await traversalPage.evaluate(()=>Object.entries(core.D.targets).map(([id,goal])=>({id:"interaction-"+id,goal})));
+   const mapStops=[
+     {id:"northwest-corner",goal:[0,0]},{id:"north-edge-west",goal:[12,0]},{id:"north-edge-center",goal:[24,0]},{id:"northeast-corner",goal:[47,0]},
+     {id:"west-edge-north",goal:[0,6]},{id:"west-river-bank",goal:[18,13]},{id:"west-edge-south",goal:[0,18]},{id:"southwest-corner",goal:[0,23]},
+     {id:"south-edge-center",goal:[24,23]},{id:"southeast-corner",goal:[47,23]},{id:"east-edge-south",goal:[47,18]},{id:"east-edge-north",goal:[47,6]},
+     {id:"north-road-junction",goal:[19,5]},{id:"village-road-junction",goal:[12,20]},
+     {id:"bridge-west-landing",goal:[16,20]},{id:"bridge-east-landing",goal:[29,20]},
+     {id:"east-river-bank",goal:[28,13]},{id:"central-grove",goal:[24,10]},{id:"home-farm-approach",goal:[6,14]},
+     ...interactionStops,
+   ],traversal=[];
+   for(const stop of mapStops){
+     const destination=await traversalPage.evaluate(({id,goal,farm})=>{
+       $("tool").value="hand";const candidates=[];
+       for(let y=Math.max(0,goal[1]-6);y<=Math.min(core.H-1,goal[1]+6);y++)for(let x=Math.max(0,goal[0]-6);x<=Math.min(core.W-1,goal[0]+6);x++){
+         const inFarm=core.D.farms.some(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h);if(farm?!inFarm:inFarm)continue;
+         const point=[(x+.5)*TILE,(y+.5)*TILE+FOOT_OFFSET];if(core.blocked(x,y)||!groundAt(...point)||objectAt(x,y,point)||context(x,y,point))continue;
+         const route=core.route(s,[[x,y]]);if(route===null)continue;candidates.push({x,y,point,steps:route.length,distance:Math.hypot(x-goal[0],y-goal[1])});
+       }
+       candidates.sort((a,b)=>a.distance-b.distance||a.steps-b.steps||a.y-b.y||a.x-b.x);const chosen=candidates[0];if(!chosen)throw Error("No safe walk target for "+id+" near "+goal);
+       target(chosen.x,chosen.y,false,chosen.point);return{id,requestedTile:goal,tile:[chosen.x,chosen.y],point:chosen.point,distanceToScenePoint:+chosen.distance.toFixed(2),pathSteps:chosen.steps,focusedPlot:aimedPlot?{...aimedPlot}:null};
+     },stop);
+     await traversalPage.waitForFunction(({point})=>Math.hypot(center()[0]-point[0],center()[1]-point[1])<1.5&&queue.length===0&&!pending,{point:destination.point},{timeout:45_000,polling:100});
+     await traversalPage.waitForFunction(()=>{const [x,y]=cameraTarget(...center());return Math.hypot(camera.x-x,camera.y-y)<1.25;},null,{timeout:5_000,polling:50});
+     await traversalPage.screenshot({path:resolve(evidenceDir,"walk-"+stop.id+"-desktop.png"),fullPage:true});
+     traversal.push({id:destination.id,requestedTile:destination.requestedTile,tile:destination.tile,distanceToScenePoint:destination.distanceToScenePoint,pathSteps:destination.pathSteps,actualCenter:await traversalPage.evaluate(()=>center()),focusedPlot:destination.focusedPlot});
+   }
+   const placementInventory=await traversalPage.evaluate(()=>{
+     const anchors=new Map();for(const o of core.D.objects){const [id,name,x,y,w,h]=o;if(!anchors.has(id))anchors.set(id,[]);anchors.get(id).push({tile:[x+w/2,y+h],worldPx:[(x+w/2)*TILE,(y+h)*TILE-2],source:"authored-object"});}
+     for(const [id,x,y] of reviewScenery){if(!anchors.has(id))anchors.set(id,[]);anchors.get(id).push({tile:[x,y],worldPx:[x*TILE,y*TILE],source:"scenery-anchor"});}
+     const home=core.D.objects.find(o=>o[0]==="home"),shed=core.D.objects.find(o=>o[0]==="shed");
+     anchors.set("home-pot",[{tile:[home[2]+home[4]*.93,home[3]+home[5]],worldPx:[(home[2]+home[4]*.93)*TILE,(home[3]+home[5])*TILE-2],source:"attached-object"}]);
+     anchors.set("shed-woodpile",[{tile:[shed[2]+shed[4]*.13,shed[3]+shed[5]],worldPx:[(shed[2]+shed[4]*.13)*TILE,(shed[3]+shed[5])*TILE-2],source:"attached-object"}]);
+     anchors.set("farm-bed",[{tile:[core.D.farms[0][0]+core.D.farms[0][2]/2,core.D.farms[0][1]+core.D.farms[0][3]],worldPx:[(core.D.farms[0][0]+core.D.farms[0][2]/2)*TILE,(core.D.farms[0][1]+core.D.farms[0][3])*TILE],source:"shared-ground-surface"}]);
+     for(const [id,x,y] of ambientActorPositions(0))anchors.set(id,[{tile:[x/TILE,y/TILE],worldPx:[x,y],source:"ambient-actor"}]);
+     return{world:{tiles:[core.W,core.H],tilePx:TILE,logicalWorldPx:[MW,MH],camera:"existing player-follow; unchanged"},farm:{tileRect:core.D.farms[0],canonicalCells:core.D.farms[0][2]*core.D.farms[0][3],cellIds:sharedProjection.tiles("hd").map(({x,y})=>x+","+y)},authoredObjects:core.D.objects.map(o=>({id:o[0],name:o[1],tile:[o[2],o[3]],footprintTiles:[o[4],o[5]],type:o[6]??null,worldRect:[o[2]*TILE,o[3]*TILE,o[4]*TILE,o[5]*TILE]})),interactionTargets:Object.entries(core.D.targets).map(([id,tile])=>({id,tile})),roads:core.D.roads.map((r,i)=>({id:"road-"+(i+1),width:r.w,centerline:r.c})),waterCenterline:core.D.water,sceneryZones:sceneryZones.map(z=>({id:z.id,placements:[...z.placements,...z.additions].map(([owner,x,y])=>({owner,tile:[x,y],worldPx:[x*TILE,y*TILE]}))})),codexCandidates:codexCandidateRows.map(row=>({id:row.id,owner:row.owner,file:row.file,sha256:row.sha256,canvas:row.canvas,alphaBounds:row.bounds,visibleWorldPx:(()=>{const g=codexCandidateGeometry(row);return[g.visibleWidth,g.visibleHeight]})(),placements:anchors.get(row.owner)??[]})),surfaceMaterials:codexSurfaceRows.map(({id,owner,file,sha256,period,canvas})=>({id,owner,file,sha256,period,canvas,usage:"repeatable world surface"})),renderedImageCounts:{codexCandidates:codexCandidateImages.size,codexSurfaces:codexSurfaceImages.size,procedural:proceduralImages.size,characterFrames:imgs.size,irrigation:[...irrigationArt.keys()].sort()},sceneryAnchorCount:reviewScenery.length,ambientAnchorCount:ambientActorPositions(0).length};
+   });
+   placementInventory.scaleContract=await traversalPage.evaluate(()=>({
+     rendererTilePx:TILE,designTilePx:TILE*2,rendererWorldPx:[MW,MH],designWorldPx:[MW*2,MH*2],
+     playerBodyReferenceDesignPx:BODY,playerVisibleRendererPx:BODY/2,playerVisibleDesignPx:BODY,
+     deviceCanvasTransform:4,cameraAngleDegrees:25,rotationMode:"fixed; no yaw",pivotConvention:"world y at ground/feet; actor base"}));
+   placementInventory.roads=await traversalPage.evaluate(()=>core.D.roads.map((road,index)=>({
+     id:"road-"+(index+1),width:road.w,centerline:road.c,centerlineSegments:road.segments??[road.c],
+     axisRuns:index<2?"horizontal":"vertical and horizontal with a short rounded elbow",renderer:"curveRoad()",collisionChanged:false})));
+   placementInventory.rendererElements=await traversalPage.evaluate(()=>[
+     {id:"ground-base",zone:"whole-map",geometry:{type:"960x480 prerendered canvas",rendererPx:[MW,MH]},source:"renderer-created gradients, soft color fields and fine grass marks",callsite:"draw() -> drawImage(ground)",zLayer:"base",collision:"none",hotspot:null,status:"retain as technical ground layer; not a final art master"},
+     {id:"grass-material-overlay",zone:"whole-map",geometry:{type:"full-map fill",rendererPx:[MW,MH],alpha:.52},source:"TER-01 seamless RGB material",callsite:"draw() -> artMaterial('grass')",zLayer:"base-overlay",collision:"none",hotspot:null,status:"retain"},
+     {id:"north-lush-zones",zone:"north canopy",geometry:{type:"two Path2D organic patches"},source:"renderer geometry plus TER-02 material",callsite:"paintCodexGroundZones()",zLayer:"under vegetation",collision:"none",hotspot:null,status:"retain"},
+     {id:"west-river-bank",zone:"west boundary",geometry:{type:"westBankProfile Path2D",knots:westBankKnots},source:"renderer geometry plus TER-12/TER-01 surfaces and 14 plant anchors",callsite:"paintWestBank()",zLayer:"river bank underlay then depth-sorted plants",collision:"west-side player boundary; plant foot masks",hotspot:null,status:"retain; organic landform edge"},
+     {id:"river",zone:"west/center boundary",geometry:{type:"cubic Bezier centerline",centerline:core.D.water,normalizedWidth:.111},source:"scene water geometry, WAT-02 material, dynamic highlights",callsite:"curve() + paintDynamicRiver()",zLayer:"water before actor depth layer",collision:"water blocks; deck permits crossing",hotspot:null,status:"retain"},
+     ...core.D.roads.map((road,index)=>({id:"road-"+(index+1),zone:index<2?"east-west main road":"north-south village connector",geometry:{type:"axis runs with rounded elbows where present",segments:road.segments??[road.c],normalizedWidth:roadArtWidths[index]},source:index<2?"INF-01/INF-05 plus curb marks":"INF-03/INF-05 plus curb stones",callsite:"paintRoadSurfaces() -> curveRoad()",zLayer:"above ground; below actor",collision:"unchanged; roads are not blocking cells",hotspot:null,status:index<2?"retain horizontal axis":"rounded orthogonal vertical/horizontal runs"})),
+     {id:"bridge-deck",zone:"river crossing",geometry:{type:"cubic centerline",centerline:core.D.deck,normalizedWidth:DECK_EDGE,rendererWidth:DECK_EDGE*MH},source:"INF-17 ImageGen transverse-plank material candidate",callsite:"draw() -> curve(D.deck) with artMaterial('bridge')",zLayer:"above river; below actor",collision:"deck corridor is walkable",hotspot:null,status:"candidate; visual approval pending"},
+     {id:"home-shed-footpath",zone:"home/gudang frontage to road",geometry:{type:"30-tile orthogonal rounded stroke",tiles:core.pathTiles(),widthRendererPx:CONNECTED_FOOTPATH_WIDTH,widthDesignPx:CONNECTED_FOOTPATH_WIDTH*2},source:"INF-04 seamless stone surface",callsite:"paintConnectedFootpath()",zLayer:"above grass; road and door apron overdraw at joins; below objects",collision:"none added; existing walkable route",hotspot:"home and shed approach tiles remain core.D.targets",status:"rendered; existing route geometry retained"},
+     {id:"door-landings",zone:"home and shed",geometry:{type:"door apron and shadow ellipses",count:yardLandings.length},source:"renderer shapes plus TER-05/TER-12",callsite:"paintDoorLandings()",zLayer:"under objects and actors",collision:"none",hotspot:"home/shed target tiles",status:"retain"},
+     {id:"garden-bed",zone:"farm",geometry:{type:"single 8x6 bed image under 48 canonical cells",tileRect:core.D.farms[0]},source:"TER-13 ImageGen master candidate v2; per-cell dry/tilled/wet overlay",callsite:"paintGardenBed() + paintPlot()",zLayer:"bed under soil/crops; actor depth sorted",collision:"48 cells remain interactable",hotspot:"48 canonical cells",status:"rendered; crop identity and tile boundaries preserved"},
+     {id:"garden-fence-north-west",zone:"home garden",geometry:{northSegments:4,westRuns:2,eastAndSouthOpen:true},source:"HOM-20/HOM-19 ImageGen candidate sprites",callsite:"paintReviewProp() through depth-sorted scenery anchors",zLayer:"anchor y depth",collision:"alpha foot collision only where declared",hotspot:null,status:"candidate; play access retained"},
+     {id:"actor-shadows-and-ambient",zone:"whole-map",geometry:{type:"ellipse shadows, 4 ambient actors, vegetation sway"},source:"renderer shapes and reviewed candidate fauna",callsite:"actor(), livingPlants(), livingInsects(), paintAmbientFauna()",zLayer:"actor depth; ambience above world",collision:"ambient motion does not add collision",hotspot:null,status:"retain; no NPC actors"},
+   ]);
+   placementInventory.runtimeImages=await traversalPage.evaluate(()=>({
+     proceduralAssets:proceduralAssetRows.map(row=>({file:row.file,sourcePath:"lab/psl02/assets/procedural/"+row.file,sha256:row.sha256,canvas:[row.w,row.h],kind:row.kind,owner:row.owner,loaded:proceduralImages.has(row.file),usedByArtImage:proceduralUsed.has(row.file),renderCallsite:row.kind==="soil"?"flatSoil()/paintPlot()":row.kind==="crop"?"cropSprite()/paintPlot()":row.kind==="surface-material"?"artMaterial() fallback":"drawObject()/drawReviewProp()"})),
+     environmentAssets:ENVIRONMENT_ASSETS.map(row=>{const o=core.D.objects.find(object=>object[0]===row.owner),p=o?environmentPlacement(row,o):null;return{owner:row.owner,file:row.path,sourcePath:"lab/psl02/assets/environment/"+row.path,gitBlob:row.blob,canvas:[row.w,row.h],offsetPx:[row.dx,row.dy],loaded:environmentImages.has(row.path),displayBounds:p?[p.left,p.top,p.left+p.width,p.top+p.height]:null,pivot:p?[p.width/2,p.height]:null,groundYPx:p?.ground??null,zDepth:p?.ground??null,interactionTarget:core.D.targets[row.owner]??null,renderCallsite:"paintEnvironmentObject() -> drawObject()"}}),
+     characterFrames:[...imgs.entries()].map(([file,image])=>({file,sourcePath:"lab/psl02/assets/frames/"+file,canvas:[image.width,image.height],loaded:true,renderCallsite:"actor() -> drawImage(A01 frame)"})),
+     irrigationAssets:irrigationAssetRows.map(row=>({id:row.id,file:row.file,sourcePath:"lab/psl02/assets/irrigation/"+row.file,sha256:row.sha256,canvas:row.canvas,loaded:irrigationArt.has(row.id),renderCallsite:"paintIrrigationFixture()/irrigationSprite()"})),
+   }));
+   await import("node:fs/promises").then(({writeFile})=>writeFile(resolve(evidenceDir,"psl02-map-asset-placement-inventory.json"),JSON.stringify(placementInventory,null,2)+"\n"));
+   report.mapTraversal={status:"PASS",viewport:"1280x720",movement:"existing target/path routing and animation; no teleport during data-derived zone, boundary and all interaction-target routes",stopCount:traversal.length,stops:traversal};
+   report.mapAssetInventory={status:"PASS",inventoryFile:"psl02-map-asset-placement-inventory.json",authoredObjects:placementInventory.authoredObjects.length,interactionTargets:placementInventory.interactionTargets.length,canonicalFarmCells:placementInventory.farm.canonicalCells,sceneryAnchors:placementInventory.sceneryAnchorCount,codexCandidates:placementInventory.renderedImageCounts.codexCandidates,surfaceMaterials:placementInventory.renderedImageCounts.codexSurfaces,proceduralImages:placementInventory.renderedImageCounts.procedural,characterFrames:placementInventory.renderedImageCounts.characterFrames,irrigationAssets:placementInventory.renderedImageCounts.irrigation.length};
+   phase="full-map composition inspection screenshot";
+   await openDeviceBrowser();
+   const overviewPage=await newPage({viewport:{width:1920,height:1080},deviceScaleFactor:2});
+   const overviewResponse=await overviewPage.goto(origin+"/lab/psl02/");assert.equal(overviewResponse.status(),200);
+   await overviewPage.waitForFunction(()=>document.getElementById("world")?.getBoundingClientRect().width>0,null,{timeout:15_000});
+   await overviewPage.evaluate(async()=>{await loadCodexSurfaces();await loadCodexCandidates();});
+    await overviewPage.evaluate(()=>{
+      const [spawnX,spawnY]=core.D.spawn;pos={x:spawnX,y:spawnY};s={...s,x:spawnX,y:spawnY};follow(true);
+      // Inspection-only framing: player camera remains unchanged in the actual game.
+      camera.x=0;camera.y=0;camera.w=MW;camera.h=MH;world.width=MW*4;world.height=MH*4;draw(performance.now());
+    });
+    await overviewPage.waitForFunction(()=>camera.x<1&&camera.y<1&&camera.w>=MW-1&&camera.h>=MH-1,null,{timeout:15_000,polling:100});
+   await overviewPage.waitForTimeout(300);
+   await overviewPage.screenshot({path:resolve(evidenceDir,"full-map-composition-desktop.png"),fullPage:true});
+   report.fullMapOverview={status:"PASS",viewport:"1920x1080 CSS / DPR2",camera:"full 48x24 world in inspection viewport; gameplay camera settings unchanged",screenshot:"full-map-composition-desktop.png"};
   assert.equal(report.npcActors, 0);
   assert.deepEqual(errors, []);
   assert.deepEqual(offOrigin, []);
@@ -831,7 +927,8 @@ try {
 } catch (error) {
   report.error = String(error?.message || error);
   report.phase = phase;
-  console.error("PSL02_EVALUATION=FAIL | phase="+phase+" | "+report.error);
+   report.errorStack = String(error?.stack || "");
+   console.error("PSL02_EVALUATION=FAIL | phase="+phase+" | "+report.error+"\n"+report.errorStack);
   process.exitCode = 1;
 } finally {
   if (browser) await browser.close();

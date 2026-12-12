@@ -1,0 +1,51 @@
+{
+  "status": "FAIL",
+  "candidate": "/lab/psl02/",
+  "npcActors": 0,
+  "externalRequests": 0,
+  "consoleErrors": 0,
+  "game": null,
+  "collision": {
+    "riverSegments": 1077,
+    "deckSegments": 512,
+    "maxRiverChord": 0.6996164383561734,
+    "maxDeckChord": 0.48728156422737356,
+    "alphaOpaqueHit": true,
+    "alphaTransparentPassThrough": true,
+    "alphaOpaqueFootBlocked": true,
+    "alphaTransparentFootWalkable": true,
+    "walkableFootpath": true,
+    "bridgeContinuous": true,
+    "westApproach": true,
+    "shoreSlide": true,
+    "waterStopsMovement": true
+  },
+  "desktop": null,
+  "mobile": null,
+  "testerLandingRoutes": [
+    "/lab/psl02/",
+    "/lab/psl02-revitalization.html",
+    "/lab/hd-rendering.html",
+    "/lab/psl02-master-v2.png"
+  ],
+  "fenceCalibration": {
+    "status": "PASS",
+    "cameraContract": "25-degree front elevation; no left/right yaw; visual angle still requires human review",
+    "tilePx": 20,
+    "playerReferencePx": 58,
+    "renderedPlayerHeightPx": 29,
+    "north": {
+      "visibleWidthPx": 40,
+      "visibleHeightPx": 10.297029702970297,
+      "playerHeightRatio": 0.35506998975759646
+    },
+    "west": {
+      "visibleWidthPx": 12.227488151658768,
+      "visibleHeightPx": 60,
+      "playerHeightRatio": 0.421637522470992
+    }
+  },
+  "error": "one connected ImageGen bed spans 48 interactive cells; wet soil stays organic and only the aimed cell is highlighted\n+ actual - expected\n\n  {\n    bedDraws: 1,\n+   bedHeightPx: 119.85,\n    focusStrokes: 1,\n    mismatches: 0,\n    opaque: true,\n    retiredRims: 0,\n    savedPlotsUntouched: true,\n",
+  "phase": "desktop soil and geometry verification",
+  "completedAt": "2026-12-08T10:30:00.547Z"
+}

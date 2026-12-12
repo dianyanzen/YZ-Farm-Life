@@ -14333,35 +14333,35 @@
                        "assetId":  "HOM-19",
                        "ownerId":  "yanzen-home-yard-fence-west",
                        "name":  "Pagar bambu barat ? modul arah utara-selatan",
-                       "sourceFile":  "masters/HOM-19-bamboo-west-yard-fence-run.png",
+                       "sourceFile":  "masters/HOM-19-bamboo-west-yard-fence-run-imagegen-v3.png",
                        "runtimeFile":  null,
                        "variant":  "north-south-orthographic-low-two-rail-bamboo-fence-run",
                        "canvasSize":  [
-                           930,
-                           1691
+                           861,
+                           1827
                        ],
                        "visibleAlphaBoundsThreshold32":  [
-                           313,
-                           90,
-                           615,
-                           1579
+                           265,
+                           19,
+                           594,
+                           1810
                        ],
                        "alphaRange":  [
                            0,
                            255
                        ],
-                       "sourceSHA256":  "1091947e3ea7877fca8de37fd83dc935ffa6a386701e5e24d2ad51d867e70081",
-                       "gitBlob":  "645caddd3ededa22509751f5796ebd72bc0cf108",
-                       "provenance":  "Native Codex ImageGen call exec-17574ab1-bb0a-4aea-9d2d-1102b4c58aec; generated 2026-12-08",
+                       "sourceSHA256":  "8f39824e7ec60181c47bb2c7c072d857258ee3d02293a6db5dc73b2d703bb6ef",
+                       "gitBlob":  "081a6d73228d9a397e4bf6360f8f01a927b17207",
+                       "provenance":  "Native Codex ImageGen transparent-background edit; source output exec-5f75d163-647e-4557-838d-eb59d53c3eda.png; generated and alpha-reviewed 2026-12-09",
                        "styleReference":  "HOM-18-bamboo-front-yard-fence-bay.png, used for matching bamboo material and light only; west orientation generated independently.",
-                       "generationPrompt":  "A compact north-south aligned fence run for the west boundary, two straight parallel bamboo rails with end posts, direct front orthographic projection at fixed 25-degree elevation and zero left-right yaw, transparent RGBA, no slant.",
+                       "generationPrompt":  "Independent west-yard fence run matching the HOM-18 bamboo material, two straight north-south rails with transparent RGBA, no background and no diagonal members; leave the top end open so the north-west corner uses one shared post. Generated through native ImageGen.",
                        "candidatePlacement":  {
                            "status":  "REVIEW_REQUIRED",
                            "proposedOwner":  "West boundary of Yanzen home garden, two consecutive 3-tile modules",
                            "footprintTiles":  null,
                            "displaySizeWorldPx":  [
-                               13,
-                               60
+                               11,
+                               59.9
                            ],
                            "groundAnchor":  [
                                0.5,
@@ -14378,15 +14378,15 @@
                                255
                            ],
                            "alphaBoundsThreshold32":  [
-                               313,
-                               90,
-                               615,
-                               1579
+                               265,
+                               19,
+                               594,
+                               1810
                            ],
                            "boundaryCheck":  "PASS: threshold 32 silhouette clears canvas edges",
-                           "visualReview":  "PENDING after in-game review at corrected module scale; alpha geometry is straight and axis-aligned, with no diagonal members. Exact camera angle cannot be certified from a 2D PNG.",
+                           "visualReview":  "PENDING in-game review of north-west joint, scale and style; alpha silhouette is straight and axis-aligned. Exact camera angle cannot be certified from a 2D PNG.",
                            "clearance":  "NOT_APPLICABLE: visual-only Tester placement",
-                           "runtimeScale":  "QA_PENDING: proposed visible bounds about 12.45?60 world px per module; cross-axis width is 0.43? the 29 px rendered player sprite.",
+                           "runtimeScale":  "QA_PENDING: proposed visible bounds 11x59.9 world px per module; verify the in-game seam and scale against the 58 px standing character.",
                            "ownerVisualApproval":  "PENDING"
                        },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
@@ -14452,6 +14452,116 @@
                            "ownerVisualApproval":  "PENDING"
                        },
                        "status":  "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
-                   }
+                   },
+        {
+          "assetId": "TER-13",
+          "ownerId": "psl02-contiguous-farm-bed",
+          "name": "Bidang kebun berfurrow terpadu",
+          "sourceFile": "masters/TER-13-contiguous-furrow-pixel-art-imagegen-v2.png",
+          "runtimeFile": "experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/psl02/assets/codex/TER-13-contiguous-furrow-pixel-art-imagegen-v2.png",
+          "variant": "connected-farm-bed-v2",
+          "canvasSize": [
+            1448,
+            1086
+          ],
+          "colorMode": "RGBA",
+          "visibleAlphaBoundsThreshold32": [
+            10,
+            24,
+            1438,
+            1071
+          ],
+          "alphaRange": [
+            0,
+            255
+          ],
+          "sourceSHA256": "0f5e242f9423d7d7440709726dc4aa34053148ca8d337c59717c5df9e4d5d17f",
+          "provenance": "Native Codex ImageGen call exec-1f95e5c4-d6b7-475f-ad51-5aee335e2304; generated 2026-12-08; supersedes v1 master (TER-13-contiguous-pixel-art-farm-bed-imagegen.png, SHA256 88fef1b0663f312186ead7ebb70563d4c328a0745c0c74281209d00c2b5d2027), which remains preserved.",
+          "styleReference": "docs/game-dev/ART_DIRECTION.md (PR #33) and approved PSL-02 reference artwork.",
+          "generationPrompt": "Edit the continuous 8-by-6 cultivated field into crisp hand-authored 16-bit HD 2D pixel art with readable horizontal cultivation furrows, natural irregular outer edge, true transparent RGBA, no crops or per-cell borders; preserve the same single connected terrain composition.",
+          "candidatePlacement": {
+            "status": "REVIEW_REQUIRED",
+            "location": "PSL-02 farm; shared background under all 48 canonical plot interaction cells",
+            "footprintTiles": [
+              8,
+              6
+            ],
+            "displayWorldPx": [
+              163.67,
+              120
+            ],
+            "anchor": "bottom-center",
+            "depth": "ground",
+            "collision": "none",
+            "camera": "existing top-down PSL-02 camera; no angle change"
+          },
+          "qa": {
+            "sourceImageDecode": "PASS",
+            "sourceBytesPreserved": "PASS",
+            "alphaBoundsThreshold32": [
+              12,
+              30,
+              1434,
+              1065
+            ],
+            "candidateRuntime": "PENDING_BUILD",
+            "visualReview": "REVIEW_PENDING",
+            "ownerVisualApproval": "PENDING"
+          },
+          "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+        },
+        {
+          "assetId": "INF-17",
+          "ownerId": "STRUCT-004-deck",
+          "name": "Dek jembatan berpapan melintang",
+          "sourceFile": "masters/INF-17-bridge-deck-transverse-planks-imagegen-v1.png",
+          "candidateFile": "derived/INF-17-bridge-deck-transverse-seamless-v1.png",
+          "candidateSHA256": "281e006c9ff4e9f3326d67fa1965f3018c9fa1836f16b13605230a7dbca23eb7",
+          "runtimeFile": null,
+          "variant": "surface-material-candidate",
+          "canvasSize": [
+            1254,
+            1254
+          ],
+          "visibleAlphaBoundsThreshold32": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "alphaRange": [
+            255,
+            255
+          ],
+          "sourceSHA256": "97fb7588e6823b7370a4925c0ea6cce850a59d94378f5dee5255cb5f6ed0a3a8",
+          "provenance": "Native Codex ImageGen call exec-36d8afe3-acb2-43b9-b41c-ed3e354ff428; generated 2026-12-08; 128px nearest-neighbor pixel-art reduction and deterministic opposing-edge blend for this isolated candidate",
+          "styleReference": "game-assets/candidates/environments/psl02/production-masters/derived/INF-08-bridge-deck-seamless-v1.png",
+          "generationPrompt": "Square fully opaque overhead pixel-art material for a narrow rural footbridge. Weathered warm teak boards run vertically from top to bottom, perpendicular to the bridge's east-west axis. Hand-painted pixel art with clear board seams, restrained wood grain and two small nail rows. Flat evenly lit surface. No perspective, cast shadows, rails, river, scenery, people, text or watermark.",
+          "candidatePlacement": {
+            "status": "REVIEW_REQUIRED",
+            "proposedOwner": "Existing PSL-02 footbridge deck",
+            "geometryAltered": false,
+            "footprintTiles": [
+              12.3,
+              1.85
+            ],
+            "displaySizeWorldPx": [
+              246,
+              37
+            ],
+            "zDepth": "Under actor layer; above river surface"
+          },
+          "consumer": "Isolated PSL-02 full-map audit Tester candidate only; no canonical runtime promotion",
+          "qa": {
+            "imageDecode": "PASS",
+            "nativeOpaque": "PASS",
+            "edgeContinuity": "PASS after deterministic CPU edge blend; exact opposing edge equality",
+            "orientation": "PASS; plank axis perpendicular to existing east-west deck",
+            "runtimeScale": "PENDING_BROWSER_QA",
+            "desktopMobile": "PENDING_BROWSER_QA",
+            "ownerVisualApproval": "PENDING"
+          },
+          "status": "HD_MASTER_CANDIDATE_NOT_RUNTIME_APPROVED"
+        }
     ]
 }

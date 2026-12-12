@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
-import {join,resolve} from "node:path";
+import {join,relative,resolve,sep} from "node:path";
 import sharp from "sharp";
 
 const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
@@ -36,7 +36,7 @@ export async function packageIrrigationArt(output,catalog,masterRoot){
     assert.ok(Math.abs(decoded.info.width/decoded.info.height-meta.width/meta.height)<.012,"aspect ratio drift");
     const file=id+".png";
     writeFileSync(join(dir,file),png);
-    files.push({id,assetId,file,sourceSHA256,sha256:hash(png),canvas:[meta.width,meta.height],bytes:png.length});
+    files.push({id,assetId,file,sourcePath:relative(resolve("."),source).split(sep).join("/"),sourceSHA256,sha256:hash(png),canvas:[meta.width,meta.height],bytes:png.length});
   }
   assert.ok(files.reduce((n,r)=>n+r.bytes,0)<=225*1024,"single-area irrigation art budget exceeded");
   return files;

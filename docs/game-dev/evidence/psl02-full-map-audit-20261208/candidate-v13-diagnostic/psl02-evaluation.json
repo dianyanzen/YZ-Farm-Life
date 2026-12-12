@@ -1,0 +1,38 @@
+{
+  "status": "FAIL",
+  "candidate": "/lab/psl02/",
+  "npcActors": 0,
+  "externalRequests": 0,
+  "consoleErrors": 0,
+  "game": null,
+  "collision": null,
+  "desktop": null,
+  "mobile": null,
+  "testerLandingRoutes": [
+    "/lab/psl02/",
+    "/lab/psl02-revitalization.html",
+    "/lab/hd-rendering.html",
+    "/lab/psl02-master-v2.png"
+  ],
+  "fenceCalibration": {
+    "status": "PASS",
+    "cameraContract": "25-degree front elevation; no left/right yaw; visual angle still requires human review",
+    "tilePx": 20,
+    "playerReferencePx": 58,
+    "renderedPlayerHeightPx": 29,
+    "north": {
+      "visibleWidthPx": 40,
+      "visibleHeightPx": 10.297029702970297,
+      "playerHeightRatio": 0.35506998975759646
+    },
+    "west": {
+      "visibleWidthPx": 12.227488151658768,
+      "visibleHeightPx": 60,
+      "playerHeightRatio": 0.421637522470992
+    }
+  },
+  "error": "MW is not defined",
+  "phase": "initialization",
+  "errorStack": "ReferenceError: MW is not defined\n    at file:///C:/Data%20-%20Dian%20Septian/App/YZ-Farm-Life/YZ-PSL02-Full-Map-Audit-20261208/scripts/deploy/smoke-psl02-evaluation.mjs:211:102\n    at Array.every (<anonymous>)\n    at newPage (file:///C:/Data%20-%20Dian%20Septian/App/YZ-Farm-Life/YZ-PSL02-Full-Map-Audit-20261208/scripts/deploy/smoke-psl02-evaluation.mjs:211:31)\n    at async file:///C:/Data%20-%20Dian%20Septian/App/YZ-Farm-Life/YZ-PSL02-Full-Map-Audit-20261208/scripts/deploy/smoke-psl02-evaluation.mjs:331:19",
+  "completedAt": "2026-12-08T11:38:37.863Z"
+}

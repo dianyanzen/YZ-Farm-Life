@@ -1,0 +1,5295 @@
+{
+  "world": {
+    "tiles": [
+      48,
+      24
+    ],
+    "tilePx": 20,
+    "logicalWorldPx": [
+      960,
+      480
+    ],
+    "camera": "existing player-follow; unchanged"
+  },
+  "farm": {
+    "tileRect": [
+      2,
+      8,
+      8,
+      6
+    ],
+    "canonicalCells": 48,
+    "cellIds": [
+      "2,8",
+      "3,8",
+      "4,8",
+      "5,8",
+      "6,8",
+      "7,8",
+      "8,8",
+      "9,8",
+      "2,9",
+      "3,9",
+      "4,9",
+      "5,9",
+      "6,9",
+      "7,9",
+      "8,9",
+      "9,9",
+      "2,10",
+      "3,10",
+      "4,10",
+      "5,10",
+      "6,10",
+      "7,10",
+      "8,10",
+      "9,10",
+      "2,11",
+      "3,11",
+      "4,11",
+      "5,11",
+      "6,11",
+      "7,11",
+      "8,11",
+      "9,11",
+      "2,12",
+      "3,12",
+      "4,12",
+      "5,12",
+      "6,12",
+      "7,12",
+      "8,12",
+      "9,12",
+      "2,13",
+      "3,13",
+      "4,13",
+      "5,13",
+      "6,13",
+      "7,13",
+      "8,13",
+      "9,13"
+    ]
+  },
+  "authoredObjects": [
+    {
+      "id": "home",
+      "name": "Rumah",
+      "tile": [
+        1,
+        1
+      ],
+      "footprintTiles": [
+        5,
+        3
+      ],
+      "type": "building",
+      "worldRect": [
+        20,
+        20,
+        100,
+        60
+      ]
+    },
+    {
+      "id": "shed",
+      "name": "Gudang",
+      "tile": [
+        10,
+        1
+      ],
+      "footprintTiles": [
+        3,
+        3
+      ],
+      "type": "building",
+      "worldRect": [
+        200,
+        20,
+        60,
+        60
+      ]
+    },
+    {
+      "id": "nursery",
+      "name": "Bibit",
+      "tile": [
+        7,
+        6
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "service",
+      "worldRect": [
+        140,
+        120,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "faucet",
+      "name": "Keran",
+      "tile": [
+        11,
+        12
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "water",
+      "worldRect": [
+        220,
+        240,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "Tangki",
+      "tile": [
+        11,
+        13
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "water",
+      "worldRect": [
+        220,
+        260,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "warung",
+      "name": "Warung",
+      "tile": [
+        31,
+        3
+      ],
+      "footprintTiles": [
+        5,
+        4
+      ],
+      "type": "building",
+      "worldRect": [
+        620,
+        60,
+        100,
+        80
+      ]
+    },
+    {
+      "id": "benchN",
+      "name": "Bangku",
+      "tile": [
+        33,
+        9
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "service",
+      "worldRect": [
+        660,
+        180,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "table",
+      "name": "Meja",
+      "tile": [
+        33,
+        10
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "service",
+      "worldRect": [
+        660,
+        200,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "benchS",
+      "name": "Bangku",
+      "tile": [
+        33,
+        12
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "service",
+      "worldRect": [
+        660,
+        240,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "coop",
+      "name": "Kandang",
+      "tile": [
+        36,
+        13
+      ],
+      "footprintTiles": [
+        3,
+        2
+      ],
+      "type": "building",
+      "worldRect": [
+        720,
+        260,
+        60,
+        40
+      ]
+    },
+    {
+      "id": "feeder",
+      "name": "Palung",
+      "tile": [
+        40,
+        13
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "service",
+      "worldRect": [
+        800,
+        260,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "compost",
+      "name": "Kompos",
+      "tile": [
+        43,
+        15
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "service",
+      "worldRect": [
+        860,
+        300,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "banana",
+      "name": "Pisang",
+      "tile": [
+        43,
+        4
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        860,
+        80,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "tree1",
+      "name": "Pohon",
+      "tile": [
+        39,
+        9
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        780,
+        180,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "tree2",
+      "name": "Pohon",
+      "tile": [
+        43,
+        9
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        860,
+        180,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "tree3",
+      "name": "Pohon",
+      "tile": [
+        42,
+        12
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        840,
+        240,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "tree4",
+      "name": "Pohon",
+      "tile": [
+        45,
+        13
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        900,
+        260,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "shade-west",
+      "name": "Pohon peneduh",
+      "tile": [
+        5,
+        6
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        100,
+        120,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "guava-west",
+      "name": "Pohon jambu",
+      "tile": [
+        7,
+        2
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        140,
+        40,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "coconut-west",
+      "name": "Pohon kelapa",
+      "tile": [
+        2,
+        18
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        40,
+        360,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "papaya-west",
+      "name": "Pohon pepaya",
+      "tile": [
+        10,
+        17
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        200,
+        340,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "rambutan-north",
+      "name": "Pohon rambutan",
+      "tile": [
+        28,
+        2
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        560,
+        40,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "jackfruit-east",
+      "name": "Pohon nangka",
+      "tile": [
+        45,
+        2
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        900,
+        40,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "mango-south",
+      "name": "Pohon mangga",
+      "tile": [
+        31,
+        16
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "tree",
+      "worldRect": [
+        620,
+        320,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "porch-bench",
+      "name": "Bangku teras",
+      "tile": [
+        2,
+        5
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "decoration",
+      "worldRect": [
+        40,
+        100,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "laundry-rack",
+      "name": "Jemuran pakaian",
+      "tile": [
+        6,
+        3
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "decoration",
+      "worldRect": [
+        120,
+        60,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "fertilizer-sack",
+      "name": "Karung pupuk",
+      "tile": [
+        13,
+        2
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "decoration",
+      "worldRect": [
+        260,
+        40,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "seed-sack",
+      "name": "Karung benih",
+      "tile": [
+        14,
+        2
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "decoration",
+      "worldRect": [
+        280,
+        40,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "shed-crate",
+      "name": "Peti kayu",
+      "tile": [
+        12,
+        5
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "decoration",
+      "worldRect": [
+        240,
+        100,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "scarecrow",
+      "name": "Orang-orangan sawah",
+      "tile": [
+        9,
+        15
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "decoration",
+      "worldRect": [
+        180,
+        300,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "wheelbarrow",
+      "name": "Gerobak dorong",
+      "tile": [
+        12,
+        8
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "decoration",
+      "worldRect": [
+        240,
+        160,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "warung-bin",
+      "name": "Tempat sampah",
+      "tile": [
+        36,
+        6
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "decoration",
+      "worldRect": [
+        720,
+        120,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "chicken-waterer",
+      "name": "Tempat minum ayam",
+      "tile": [
+        39,
+        14
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "decoration",
+      "worldRect": [
+        780,
+        280,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "straw-bundle",
+      "name": "Jerami",
+      "tile": [
+        35,
+        15
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ],
+      "type": "decoration",
+      "worldRect": [
+        700,
+        300,
+        20,
+        20
+      ]
+    }
+  ],
+  "interactionTargets": [
+    {
+      "id": "home",
+      "tile": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shed",
+      "tile": [
+        11,
+        4
+      ]
+    },
+    {
+      "id": "nursery",
+      "tile": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "faucet",
+      "tile": [
+        12,
+        12
+      ]
+    },
+    {
+      "id": "tank",
+      "tile": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "warung",
+      "tile": [
+        33,
+        7
+      ]
+    },
+    {
+      "id": "benchN",
+      "tile": [
+        34,
+        9
+      ]
+    },
+    {
+      "id": "table",
+      "tile": [
+        34,
+        10
+      ]
+    },
+    {
+      "id": "benchS",
+      "tile": [
+        34,
+        12
+      ]
+    },
+    {
+      "id": "nest",
+      "tile": [
+        37,
+        15
+      ]
+    },
+    {
+      "id": "feeder",
+      "tile": [
+        40,
+        14
+      ]
+    },
+    {
+      "id": "compost",
+      "tile": [
+        43,
+        16
+      ]
+    },
+    {
+      "id": "east",
+      "tile": [
+        45,
+        20
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "id": "road-1",
+      "width": 0.07,
+      "centerline": [
+        [
+          0,
+          0.86
+        ],
+        [
+          0.16625,
+          0.86
+        ],
+        [
+          0.3979131,
+          0.86
+        ],
+        [
+          0.6020638,
+          0.86
+        ]
+      ]
+    },
+    {
+      "id": "road-2",
+      "width": 0.07,
+      "centerline": [
+        [
+          0.6020638,
+          0.86
+        ],
+        [
+          0.7712172,
+          0.86
+        ],
+        [
+          0.9214825,
+          0.86
+        ],
+        [
+          1,
+          0.86
+        ]
+      ]
+    },
+    {
+      "id": "road-3",
+      "width": 0.035,
+      "centerline": [
+        [
+          0.4,
+          0
+        ],
+        [
+          0.4,
+          0.21
+        ],
+        [
+          0.26,
+          0.6
+        ],
+        [
+          0.26,
+          0.86
+        ]
+      ]
+    },
+    {
+      "id": "road-4",
+      "width": 0.035,
+      "centerline": [
+        [
+          0.4,
+          1
+        ],
+        [
+          0.4,
+          0.965
+        ],
+        [
+          0.26,
+          0.91
+        ],
+        [
+          0.26,
+          0.86
+        ]
+      ]
+    }
+  ],
+  "waterCenterline": [
+    [
+      0.5,
+      0
+    ],
+    [
+      0.5,
+      0.304
+    ],
+    [
+      0.4364504,
+      0.856378
+    ],
+    [
+      0.5,
+      1
+    ]
+  ],
+  "sceneryZones": [
+    {
+      "id": "house-garden",
+      "placements": [
+        {
+          "owner": "yard-banana",
+          "tile": [
+            0.86,
+            6.25
+          ],
+          "worldPx": [
+            17.2,
+            125
+          ]
+        },
+        {
+          "owner": "jasmine-yard",
+          "tile": [
+            1.5,
+            4.8
+          ],
+          "worldPx": [
+            30,
+            96
+          ]
+        },
+        {
+          "owner": "hibiscus-yard",
+          "tile": [
+            5.5,
+            4.8
+          ],
+          "worldPx": [
+            110,
+            96
+          ]
+        },
+        {
+          "owner": "bougainvillea-yard",
+          "tile": [
+            6.5,
+            1.8
+          ],
+          "worldPx": [
+            130,
+            36
+          ]
+        },
+        {
+          "owner": "fallen-leaf-yard",
+          "tile": [
+            5.5,
+            6.8
+          ],
+          "worldPx": [
+            110,
+            136
+          ]
+        },
+        {
+          "owner": "jasmine-yard",
+          "tile": [
+            8,
+            3.5
+          ],
+          "worldPx": [
+            160,
+            70
+          ]
+        },
+        {
+          "owner": "hibiscus-yard",
+          "tile": [
+            8.5,
+            4.5
+          ],
+          "worldPx": [
+            170,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "id": "west-boundary",
+      "placements": [
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            1.5,
+            7.8
+          ],
+          "worldPx": [
+            30,
+            156
+          ]
+        },
+        {
+          "owner": "grass-farm-edge",
+          "tile": [
+            1.5,
+            15.8
+          ],
+          "worldPx": [
+            30,
+            316
+          ]
+        },
+        {
+          "owner": "farm-weed",
+          "tile": [
+            1.5,
+            16.8
+          ],
+          "worldPx": [
+            30,
+            336
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            3,
+            7
+          ],
+          "worldPx": [
+            60,
+            140
+          ]
+        },
+        {
+          "owner": "grass-farm-edge",
+          "tile": [
+            3,
+            15
+          ],
+          "worldPx": [
+            60,
+            300
+          ]
+        }
+      ]
+    },
+    {
+      "id": "working-field-margin",
+      "placements": [
+        {
+          "owner": "river-rock",
+          "tile": [
+            19.83,
+            17.6
+          ],
+          "worldPx": [
+            396.59999999999997,
+            352
+          ]
+        },
+        {
+          "owner": "small-stone-west",
+          "tile": [
+            11.65,
+            10.6
+          ],
+          "worldPx": [
+            233,
+            212
+          ]
+        },
+        {
+          "owner": "wildflower-north",
+          "tile": [
+            29.5,
+            4.8
+          ],
+          "worldPx": [
+            590,
+            96
+          ]
+        },
+        {
+          "owner": "wildflower-north",
+          "tile": [
+            14.5,
+            3.5
+          ],
+          "worldPx": [
+            290,
+            70
+          ]
+        },
+        {
+          "owner": "grass-farm-edge",
+          "tile": [
+            15.5,
+            4
+          ],
+          "worldPx": [
+            310,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "id": "riverbank-habitat",
+      "placements": [
+        {
+          "owner": "fern-river",
+          "tile": [
+            27.5,
+            8.8
+          ],
+          "worldPx": [
+            550,
+            176
+          ]
+        },
+        {
+          "owner": "taro-river",
+          "tile": [
+            27.5,
+            12.8
+          ],
+          "worldPx": [
+            550,
+            256
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            27.5,
+            16.8
+          ],
+          "worldPx": [
+            550,
+            336
+          ]
+        },
+        {
+          "owner": "moss-river",
+          "tile": [
+            27.5,
+            10.8
+          ],
+          "worldPx": [
+            550,
+            216
+          ]
+        },
+        {
+          "owner": "river-pebble",
+          "tile": [
+            18.5,
+            14.8
+          ],
+          "worldPx": [
+            370,
+            296
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            28.5,
+            3.5
+          ],
+          "worldPx": [
+            570,
+            70
+          ]
+        },
+        {
+          "owner": "taro-river",
+          "tile": [
+            29.5,
+            4.5
+          ],
+          "worldPx": [
+            590,
+            90
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            30.5,
+            5.5
+          ],
+          "worldPx": [
+            610,
+            110
+          ]
+        },
+        {
+          "owner": "moss-river",
+          "tile": [
+            28.5,
+            6
+          ],
+          "worldPx": [
+            570,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-orchard-edge",
+      "placements": [
+        {
+          "owner": "flower-shrub-warung",
+          "tile": [
+            30.5,
+            6.8
+          ],
+          "worldPx": [
+            610,
+            136
+          ]
+        },
+        {
+          "owner": "banana-leaf-east",
+          "tile": [
+            43.5,
+            6.8
+          ],
+          "worldPx": [
+            870,
+            136
+          ]
+        },
+        {
+          "owner": "grass-farm-edge",
+          "tile": [
+            40,
+            4
+          ],
+          "worldPx": [
+            800,
+            80
+          ]
+        },
+        {
+          "owner": "wildflower-north",
+          "tile": [
+            41,
+            4.5
+          ],
+          "worldPx": [
+            820,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "id": "north-forest-border",
+      "placements": [
+        {
+          "owner": "shade-west",
+          "tile": [
+            3,
+            2.35
+          ],
+          "worldPx": [
+            60,
+            47
+          ]
+        },
+        {
+          "owner": "tree1",
+          "tile": [
+            5.46111111111111,
+            2.35
+          ],
+          "worldPx": [
+            109.2222222222222,
+            47
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            7.922222222222222,
+            2.35
+          ],
+          "worldPx": [
+            158.44444444444443,
+            47
+          ]
+        },
+        {
+          "owner": "tree1",
+          "tile": [
+            10.383333333333333,
+            2.35
+          ],
+          "worldPx": [
+            207.66666666666666,
+            47
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            12.844444444444443,
+            2.35
+          ],
+          "worldPx": [
+            256.88888888888886,
+            47
+          ]
+        },
+        {
+          "owner": "tree1",
+          "tile": [
+            15.305555555555554,
+            2.35
+          ],
+          "worldPx": [
+            306.1111111111111,
+            47
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            17.766666666666666,
+            2.35
+          ],
+          "worldPx": [
+            355.3333333333333,
+            47
+          ]
+        },
+        {
+          "owner": "tree1",
+          "tile": [
+            20.227777777777774,
+            2.35
+          ],
+          "worldPx": [
+            404.5555555555555,
+            47
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            22.688888888888886,
+            2.35
+          ],
+          "worldPx": [
+            453.7777777777777,
+            47
+          ]
+        },
+        {
+          "owner": "tree1",
+          "tile": [
+            25.15,
+            2.35
+          ],
+          "worldPx": [
+            503,
+            47
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            27.611111111111107,
+            2.35
+          ],
+          "worldPx": [
+            552.2222222222222,
+            47
+          ]
+        },
+        {
+          "owner": "tree1",
+          "tile": [
+            30.07222222222222,
+            2.35
+          ],
+          "worldPx": [
+            601.4444444444443,
+            47
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            32.53333333333333,
+            2.35
+          ],
+          "worldPx": [
+            650.6666666666666,
+            47
+          ]
+        },
+        {
+          "owner": "tree1",
+          "tile": [
+            34.99444444444444,
+            2.35
+          ],
+          "worldPx": [
+            699.8888888888888,
+            47
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            37.45555555555555,
+            2.35
+          ],
+          "worldPx": [
+            749.111111111111,
+            47
+          ]
+        },
+        {
+          "owner": "tree1",
+          "tile": [
+            39.916666666666664,
+            2.35
+          ],
+          "worldPx": [
+            798.3333333333333,
+            47
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            42.37777777777777,
+            2.35
+          ],
+          "worldPx": [
+            847.5555555555554,
+            47
+          ]
+        },
+        {
+          "owner": "tree1",
+          "tile": [
+            44.83888888888888,
+            2.35
+          ],
+          "worldPx": [
+            896.7777777777776,
+            47
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            47.3,
+            2.35
+          ],
+          "worldPx": [
+            946,
+            47
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            0.5,
+            3.35
+          ],
+          "worldPx": [
+            10,
+            67
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            2,
+            3.35
+          ],
+          "worldPx": [
+            40,
+            67
+          ]
+        },
+        {
+          "owner": "taro-river",
+          "tile": [
+            3.5,
+            3.35
+          ],
+          "worldPx": [
+            70,
+            67
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            5,
+            3.35
+          ],
+          "worldPx": [
+            100,
+            67
+          ]
+        },
+        {
+          "owner": "jasmine-yard",
+          "tile": [
+            6.5,
+            3.35
+          ],
+          "worldPx": [
+            130,
+            67
+          ]
+        },
+        {
+          "owner": "grass-farm-edge",
+          "tile": [
+            8,
+            3.35
+          ],
+          "worldPx": [
+            160,
+            67
+          ]
+        },
+        {
+          "owner": "hibiscus-yard",
+          "tile": [
+            9.5,
+            3.35
+          ],
+          "worldPx": [
+            190,
+            67
+          ]
+        },
+        {
+          "owner": "flower-shrub-warung",
+          "tile": [
+            11,
+            3.35
+          ],
+          "worldPx": [
+            220,
+            67
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            12.5,
+            3.35
+          ],
+          "worldPx": [
+            250,
+            67
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            14,
+            3.35
+          ],
+          "worldPx": [
+            280,
+            67
+          ]
+        },
+        {
+          "owner": "taro-river",
+          "tile": [
+            15.5,
+            3.35
+          ],
+          "worldPx": [
+            310,
+            67
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            17,
+            3.35
+          ],
+          "worldPx": [
+            340,
+            67
+          ]
+        },
+        {
+          "owner": "jasmine-yard",
+          "tile": [
+            18.5,
+            3.35
+          ],
+          "worldPx": [
+            370,
+            67
+          ]
+        },
+        {
+          "owner": "grass-farm-edge",
+          "tile": [
+            20,
+            3.35
+          ],
+          "worldPx": [
+            400,
+            67
+          ]
+        },
+        {
+          "owner": "hibiscus-yard",
+          "tile": [
+            21.5,
+            3.35
+          ],
+          "worldPx": [
+            430,
+            67
+          ]
+        },
+        {
+          "owner": "flower-shrub-warung",
+          "tile": [
+            23,
+            3.35
+          ],
+          "worldPx": [
+            460,
+            67
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            24.5,
+            3.35
+          ],
+          "worldPx": [
+            490,
+            67
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            26,
+            3.35
+          ],
+          "worldPx": [
+            520,
+            67
+          ]
+        },
+        {
+          "owner": "taro-river",
+          "tile": [
+            27.5,
+            3.35
+          ],
+          "worldPx": [
+            550,
+            67
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            29,
+            3.35
+          ],
+          "worldPx": [
+            580,
+            67
+          ]
+        },
+        {
+          "owner": "jasmine-yard",
+          "tile": [
+            30.5,
+            3.35
+          ],
+          "worldPx": [
+            610,
+            67
+          ]
+        },
+        {
+          "owner": "grass-farm-edge",
+          "tile": [
+            32,
+            3.35
+          ],
+          "worldPx": [
+            640,
+            67
+          ]
+        },
+        {
+          "owner": "hibiscus-yard",
+          "tile": [
+            33.5,
+            3.35
+          ],
+          "worldPx": [
+            670,
+            67
+          ]
+        },
+        {
+          "owner": "flower-shrub-warung",
+          "tile": [
+            35,
+            3.35
+          ],
+          "worldPx": [
+            700,
+            67
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            36.5,
+            3.35
+          ],
+          "worldPx": [
+            730,
+            67
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            38,
+            3.35
+          ],
+          "worldPx": [
+            760,
+            67
+          ]
+        },
+        {
+          "owner": "taro-river",
+          "tile": [
+            39.5,
+            3.35
+          ],
+          "worldPx": [
+            790,
+            67
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            41,
+            3.35
+          ],
+          "worldPx": [
+            820,
+            67
+          ]
+        },
+        {
+          "owner": "jasmine-yard",
+          "tile": [
+            42.5,
+            3.35
+          ],
+          "worldPx": [
+            850,
+            67
+          ]
+        },
+        {
+          "owner": "grass-farm-edge",
+          "tile": [
+            44,
+            3.35
+          ],
+          "worldPx": [
+            880,
+            67
+          ]
+        },
+        {
+          "owner": "hibiscus-yard",
+          "tile": [
+            45.5,
+            3.35
+          ],
+          "worldPx": [
+            910,
+            67
+          ]
+        },
+        {
+          "owner": "flower-shrub-warung",
+          "tile": [
+            47,
+            3.35
+          ],
+          "worldPx": [
+            940,
+            67
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-vegetation-border",
+      "placements": [
+        {
+          "owner": "fern-river",
+          "tile": [
+            47.15,
+            5.2
+          ],
+          "worldPx": [
+            943,
+            104
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            47.15,
+            6.2
+          ],
+          "worldPx": [
+            943,
+            124
+          ]
+        },
+        {
+          "owner": "banana-leaf-east",
+          "tile": [
+            47.15,
+            7.2
+          ],
+          "worldPx": [
+            943,
+            144
+          ]
+        },
+        {
+          "owner": "flower-shrub-warung",
+          "tile": [
+            47.15,
+            8.2
+          ],
+          "worldPx": [
+            943,
+            164
+          ]
+        },
+        {
+          "owner": "taro-river",
+          "tile": [
+            47.15,
+            9.2
+          ],
+          "worldPx": [
+            943,
+            184
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            47.15,
+            10.2
+          ],
+          "worldPx": [
+            943,
+            204
+          ]
+        },
+        {
+          "owner": "bougainvillea-yard",
+          "tile": [
+            47.15,
+            11.2
+          ],
+          "worldPx": [
+            943,
+            224
+          ]
+        },
+        {
+          "owner": "grass-farm-edge",
+          "tile": [
+            47.15,
+            12.2
+          ],
+          "worldPx": [
+            943,
+            244
+          ]
+        },
+        {
+          "owner": "hibiscus-yard",
+          "tile": [
+            47.15,
+            13.2
+          ],
+          "worldPx": [
+            943,
+            264
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            47.15,
+            14.2
+          ],
+          "worldPx": [
+            943,
+            284
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            47.15,
+            15.2
+          ],
+          "worldPx": [
+            943,
+            304
+          ]
+        },
+        {
+          "owner": "banana-leaf-east",
+          "tile": [
+            47.15,
+            16.2
+          ],
+          "worldPx": [
+            943,
+            324
+          ]
+        },
+        {
+          "owner": "flower-shrub-warung",
+          "tile": [
+            47.15,
+            17.2
+          ],
+          "worldPx": [
+            943,
+            344
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            45.9,
+            6.1
+          ],
+          "worldPx": [
+            918,
+            122
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            46.7,
+            6.45
+          ],
+          "worldPx": [
+            934,
+            129
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            47.35,
+            5.85
+          ],
+          "worldPx": [
+            947,
+            117
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            45.9,
+            8.2
+          ],
+          "worldPx": [
+            918,
+            164
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            46.7,
+            8.55
+          ],
+          "worldPx": [
+            934,
+            171
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            47.35,
+            7.949999999999999
+          ],
+          "worldPx": [
+            947,
+            159
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            45.9,
+            10.3
+          ],
+          "worldPx": [
+            918,
+            206
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            46.7,
+            10.65
+          ],
+          "worldPx": [
+            934,
+            213
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            47.35,
+            10.05
+          ],
+          "worldPx": [
+            947,
+            201
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            45.9,
+            12.4
+          ],
+          "worldPx": [
+            918,
+            248
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            46.7,
+            12.75
+          ],
+          "worldPx": [
+            934,
+            255
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            47.35,
+            12.15
+          ],
+          "worldPx": [
+            947,
+            243
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            45.9,
+            14.5
+          ],
+          "worldPx": [
+            918,
+            290
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            46.7,
+            14.850000000000001
+          ],
+          "worldPx": [
+            934,
+            297
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            47.35,
+            14.25
+          ],
+          "worldPx": [
+            947,
+            285
+          ]
+        },
+        {
+          "owner": "fern-river",
+          "tile": [
+            45.9,
+            16.6
+          ],
+          "worldPx": [
+            918,
+            332
+          ]
+        },
+        {
+          "owner": "low-shrub-west",
+          "tile": [
+            46.7,
+            16.95
+          ],
+          "worldPx": [
+            934,
+            339
+          ]
+        },
+        {
+          "owner": "reed-river",
+          "tile": [
+            47.35,
+            16.35
+          ],
+          "worldPx": [
+            947,
+            327
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            48.4,
+            7
+          ],
+          "worldPx": [
+            968,
+            140
+          ]
+        },
+        {
+          "owner": "shade-west",
+          "tile": [
+            48.4,
+            15
+          ],
+          "worldPx": [
+            968,
+            300
+          ]
+        }
+      ]
+    },
+    {
+      "id": "house-garden-fence",
+      "placements": [
+        {
+          "owner": "yard-fence",
+          "tile": [
+            3,
+            8
+          ],
+          "worldPx": [
+            60,
+            160
+          ]
+        },
+        {
+          "owner": "yard-fence",
+          "tile": [
+            5,
+            8
+          ],
+          "worldPx": [
+            100,
+            160
+          ]
+        },
+        {
+          "owner": "yard-fence",
+          "tile": [
+            7,
+            8
+          ],
+          "worldPx": [
+            140,
+            160
+          ]
+        },
+        {
+          "owner": "yard-fence",
+          "tile": [
+            9,
+            8
+          ],
+          "worldPx": [
+            180,
+            160
+          ]
+        },
+        {
+          "owner": "yard-fence-west",
+          "tile": [
+            1.4,
+            11
+          ],
+          "worldPx": [
+            28,
+            220
+          ]
+        },
+        {
+          "owner": "yard-fence-west",
+          "tile": [
+            1.4,
+            14
+          ],
+          "worldPx": [
+            28,
+            280
+          ]
+        }
+      ]
+    }
+  ],
+  "codexCandidates": [
+    {
+      "id": "FRM-09",
+      "owner": "nursery",
+      "file": "FRM-09-seedling-nursery.png",
+      "sha256": "cf9c0457b8adf23134576a70cb00150dfdbf8d48d021af1f494cbd5d53f3a5c5",
+      "canvas": [
+        64,
+        64
+      ],
+      "alphaBounds": [
+        9,
+        11,
+        56,
+        55
+      ],
+      "visibleWorldPx": [
+        17.09090909090909,
+        16
+      ],
+      "placements": [
+        {
+          "tile": [
+            7.5,
+            7
+          ],
+          "worldPx": [
+            150,
+            138
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "LST-13",
+      "owner": "compost",
+      "file": "LST-13-contained-compost-bin.png",
+      "sha256": "ed85fb2bed18e811769c410f465f18ea2d969c5f64c004a96c33ea660ebae87f",
+      "canvas": [
+        93,
+        62
+      ],
+      "alphaBounds": [
+        26,
+        3,
+        68,
+        59
+      ],
+      "visibleWorldPx": [
+        16.5,
+        22
+      ],
+      "placements": [
+        {
+          "tile": [
+            43.5,
+            16
+          ],
+          "worldPx": [
+            870,
+            318
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "VEG-01-v2",
+      "owner": "banana",
+      "file": "VEG-01-mature-banana-plant-imagegen-v2.png",
+      "sha256": "2ebd3b99cde16726f9800b7579323717a62ec93d0ab4a8e4f33bd77d7662d420",
+      "canvas": [
+        114,
+        125
+      ],
+      "alphaBounds": [
+        1,
+        1,
+        112,
+        124
+      ],
+      "visibleWorldPx": [
+        44,
+        48.75675675675676
+      ],
+      "placements": [
+        {
+          "tile": [
+            43.5,
+            5
+          ],
+          "worldPx": [
+            870,
+            98
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "LST-06",
+      "owner": "feeder",
+      "file": "LST-06-empty-bamboo-chicken-feeder-imagegen.png",
+      "sha256": "ef3bcd81f51bfc593f8ca9dd3ae9f8a7472f2dbd761268a1c8be881a49150e19",
+      "canvas": [
+        64,
+        32
+      ],
+      "alphaBounds": [
+        6,
+        3,
+        61,
+        30
+      ],
+      "visibleWorldPx": [
+        18,
+        8.836363636363636
+      ],
+      "placements": [
+        {
+          "tile": [
+            40.5,
+            14
+          ],
+          "worldPx": [
+            810,
+            278
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "PSL02-WO-398",
+      "owner": "benchN",
+      "file": "PSL02-WO-398-north-bench-imagegen.png",
+      "sha256": "eac3aaafe14ff0c4d6528d47d59b1bc43b92a6f315a427ef2e5d3afa9f9d9015",
+      "canvas": [
+        64,
+        28
+      ],
+      "alphaBounds": [
+        3,
+        3,
+        62,
+        27
+      ],
+      "visibleWorldPx": [
+        18,
+        7.322033898305085
+      ],
+      "placements": [
+        {
+          "tile": [
+            33.5,
+            10
+          ],
+          "worldPx": [
+            670,
+            198
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "PSL02-WO-399",
+      "owner": "benchS",
+      "file": "PSL02-WO-399-south-bench-imagegen.png",
+      "sha256": "8efa7ea42dd9d097b2a82b35db803288fa52003a5a7c777aecff26adfaf22dd5",
+      "canvas": [
+        64,
+        28
+      ],
+      "alphaBounds": [
+        8,
+        3,
+        56,
+        26
+      ],
+      "visibleWorldPx": [
+        18,
+        8.625
+      ],
+      "placements": [
+        {
+          "tile": [
+            33.5,
+            13
+          ],
+          "worldPx": [
+            670,
+            258
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "PSL02-WO-400",
+      "owner": "table",
+      "file": "PSL02-WO-400-outdoor-table-imagegen.png",
+      "sha256": "febe548200152c4f96a6c0ac560c057bc8e5cd217a95cab753b03e3545ac36d1",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        8,
+        10,
+        55,
+        35
+      ],
+      "visibleWorldPx": [
+        18,
+        9.574468085106384
+      ],
+      "placements": [
+        {
+          "tile": [
+            33.5,
+            11
+          ],
+          "worldPx": [
+            670,
+            218
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "PSL02-WO-401",
+      "owner": "tree1",
+      "file": "PSL02-WO-401-tree-owner-01-imagegen.png",
+      "sha256": "e302f56831c861333d526fcad1cbd842d83374958e1030a769a77366500204a4",
+      "canvas": [
+        154,
+        140
+      ],
+      "alphaBounds": [
+        2,
+        1,
+        152,
+        139
+      ],
+      "visibleWorldPx": [
+        60,
+        55.2
+      ],
+      "placements": [
+        {
+          "tile": [
+            39.5,
+            10
+          ],
+          "worldPx": [
+            790,
+            198
+          ],
+          "source": "authored-object"
+        },
+        {
+          "tile": [
+            5.46111111111111,
+            2.35
+          ],
+          "worldPx": [
+            109.2222222222222,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            10.383333333333333,
+            2.35
+          ],
+          "worldPx": [
+            207.66666666666666,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            15.305555555555554,
+            2.35
+          ],
+          "worldPx": [
+            306.1111111111111,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            20.227777777777774,
+            2.35
+          ],
+          "worldPx": [
+            404.5555555555555,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            25.15,
+            2.35
+          ],
+          "worldPx": [
+            503,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            30.07222222222222,
+            2.35
+          ],
+          "worldPx": [
+            601.4444444444443,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            34.99444444444444,
+            2.35
+          ],
+          "worldPx": [
+            699.8888888888888,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            39.916666666666664,
+            2.35
+          ],
+          "worldPx": [
+            798.3333333333333,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            44.83888888888888,
+            2.35
+          ],
+          "worldPx": [
+            896.7777777777776,
+            47
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "PSL02-WO-402",
+      "owner": "tree2",
+      "file": "PSL02-WO-402-tree-owner-02-imagegen.png",
+      "sha256": "66d28631a7c97f5d69ef778aba78b2a500c8decf8c340def49a5e6b303fa7b89",
+      "canvas": [
+        114,
+        121
+      ],
+      "alphaBounds": [
+        26,
+        5,
+        85,
+        116
+      ],
+      "visibleWorldPx": [
+        23.91891891891892,
+        45
+      ],
+      "placements": [
+        {
+          "tile": [
+            43.5,
+            10
+          ],
+          "worldPx": [
+            870,
+            198
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "PSL02-WO-403",
+      "owner": "tree3",
+      "file": "PSL02-WO-403-tree-owner-03-imagegen.png",
+      "sha256": "29224c3cf1cda7c44f7f89a913f924f7c5228f60cb3a479ff02f811883ef76b6",
+      "canvas": [
+        124,
+        82
+      ],
+      "alphaBounds": [
+        2,
+        5,
+        122,
+        77
+      ],
+      "visibleWorldPx": [
+        48,
+        28.8
+      ],
+      "placements": [
+        {
+          "tile": [
+            42.5,
+            13
+          ],
+          "worldPx": [
+            850,
+            258
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "PSL02-WO-404",
+      "owner": "tree4",
+      "file": "PSL02-WO-404-tree-owner-04-imagegen.png",
+      "sha256": "6c2f0f04ed8cd26daa2c442d88556c1fb2e92d1a02b8f08f69c701090245645f",
+      "canvas": [
+        103,
+        113
+      ],
+      "alphaBounds": [
+        17,
+        4,
+        87,
+        109
+      ],
+      "visibleWorldPx": [
+        28,
+        42
+      ],
+      "placements": [
+        {
+          "tile": [
+            45.5,
+            14
+          ],
+          "worldPx": [
+            910,
+            278
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "LST-01",
+      "owner": "coop",
+      "file": "LST-01-bamboo-chicken-coop-imagegen.png",
+      "sha256": "20aec31da8053a1d7ec3cd1609909167a1c104272d1cdc2e231eff8a3b0ff193",
+      "canvas": [
+        185,
+        123
+      ],
+      "alphaBounds": [
+        17,
+        1,
+        168,
+        122
+      ],
+      "visibleWorldPx": [
+        59.99999999999999,
+        48.079470198675494
+      ],
+      "placements": [
+        {
+          "tile": [
+            37.5,
+            15
+          ],
+          "worldPx": [
+            750,
+            298
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "HOM-13",
+      "owner": "home-pot",
+      "file": "HOM-13-terracotta-flower-pot.png",
+      "sha256": "7de92287a91eafca9a6a6e5d6cc35a025e2843c34d4490151bf2c8d9f6c10417",
+      "canvas": [
+        64,
+        58
+      ],
+      "alphaBounds": [
+        12,
+        5,
+        50,
+        55
+      ],
+      "visibleWorldPx": [
+        10.64,
+        14.000000000000002
+      ],
+      "placements": [
+        {
+          "tile": [
+            5.65,
+            4
+          ],
+          "worldPx": [
+            113,
+            78
+          ],
+          "source": "attached-object"
+        }
+      ]
+    },
+    {
+      "id": "SHD-07",
+      "owner": "shed-woodpile",
+      "file": "SHD-07-stacked-firewood.png",
+      "sha256": "1e27c6ad2dc55b9c1194342ff238570e4c750aee30df48923b23171c6f887837",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        2,
+        9,
+        61,
+        37
+      ],
+      "visibleWorldPx": [
+        16,
+        7.593220338983051
+      ],
+      "placements": [
+        {
+          "tile": [
+            10.39,
+            4
+          ],
+          "worldPx": [
+            207.8,
+            78
+          ],
+          "source": "attached-object"
+        }
+      ]
+    },
+    {
+      "id": "VEG-10",
+      "owner": "shade-west",
+      "file": "VEG-10-village-shade-tree.png",
+      "sha256": "42aa0ca41944b5f33ccac8c04165ba6f00e2a82f2a80f32227daa933f63ebe01",
+      "canvas": [
+        164,
+        177
+      ],
+      "alphaBounds": [
+        11,
+        13,
+        156,
+        165
+      ],
+      "visibleWorldPx": [
+        58,
+        60.800000000000004
+      ],
+      "placements": [
+        {
+          "tile": [
+            5.5,
+            7
+          ],
+          "worldPx": [
+            110,
+            138
+          ],
+          "source": "authored-object"
+        },
+        {
+          "tile": [
+            3,
+            2.35
+          ],
+          "worldPx": [
+            60,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            7.922222222222222,
+            2.35
+          ],
+          "worldPx": [
+            158.44444444444443,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            12.844444444444443,
+            2.35
+          ],
+          "worldPx": [
+            256.88888888888886,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            17.766666666666666,
+            2.35
+          ],
+          "worldPx": [
+            355.3333333333333,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            22.688888888888886,
+            2.35
+          ],
+          "worldPx": [
+            453.7777777777777,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            27.611111111111107,
+            2.35
+          ],
+          "worldPx": [
+            552.2222222222222,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            32.53333333333333,
+            2.35
+          ],
+          "worldPx": [
+            650.6666666666666,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            37.45555555555555,
+            2.35
+          ],
+          "worldPx": [
+            749.111111111111,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            42.37777777777777,
+            2.35
+          ],
+          "worldPx": [
+            847.5555555555554,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.3,
+            2.35
+          ],
+          "worldPx": [
+            946,
+            47
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            48.4,
+            7
+          ],
+          "worldPx": [
+            968,
+            140
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            48.4,
+            15
+          ],
+          "worldPx": [
+            968,
+            300
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-04",
+      "owner": "guava-west",
+      "file": "VEG-04-guava-tree.png",
+      "sha256": "eb48a6e39e89fc77625228e0426f342390bd92e2709fd21972fe81a4524c085f",
+      "canvas": [
+        118,
+        107
+      ],
+      "alphaBounds": [
+        3,
+        1,
+        116,
+        106
+      ],
+      "visibleWorldPx": [
+        45,
+        41.8141592920354
+      ],
+      "placements": [
+        {
+          "tile": [
+            7.5,
+            3
+          ],
+          "worldPx": [
+            150,
+            58
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "VEG-05",
+      "owner": "coconut-west",
+      "file": "VEG-05-coconut-palm.png",
+      "sha256": "f3f42130bc2c7b08e7c80a53e563814dbf1873ca526f3be81f36d48301e674f4",
+      "canvas": [
+        134,
+        179
+      ],
+      "alphaBounds": [
+        15,
+        17,
+        120,
+        161
+      ],
+      "visibleWorldPx": [
+        42,
+        57.6
+      ],
+      "placements": [
+        {
+          "tile": [
+            2.5,
+            19
+          ],
+          "worldPx": [
+            50,
+            378
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "VEG-06",
+      "owner": "papaya-west",
+      "file": "VEG-06-papaya-tree.png",
+      "sha256": "da1d4e9a1014aa5c4797f620650ed324d496705d671fa544f141f60f4786f5bf",
+      "canvas": [
+        145,
+        193
+      ],
+      "alphaBounds": [
+        19,
+        20,
+        128,
+        175
+      ],
+      "visibleWorldPx": [
+        43.6,
+        62
+      ],
+      "placements": [
+        {
+          "tile": [
+            10.5,
+            18
+          ],
+          "worldPx": [
+            210,
+            358
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "VEG-07",
+      "owner": "rambutan-north",
+      "file": "VEG-07-rambutan-tree.png",
+      "sha256": "6e9abe5d0493640e56206a9b4d113186655fbe9b7ad3a902bd67177c0be8cf26",
+      "canvas": [
+        146,
+        160
+      ],
+      "alphaBounds": [
+        14,
+        14,
+        133,
+        145
+      ],
+      "visibleWorldPx": [
+        47.23664122137404,
+        52
+      ],
+      "placements": [
+        {
+          "tile": [
+            28.5,
+            3
+          ],
+          "worldPx": [
+            570,
+            58
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "VEG-08",
+      "owner": "jackfruit-east",
+      "file": "VEG-08-jackfruit-tree.png",
+      "sha256": "236cec18cd4c20edc3188447b63823a9d550d36918758e452c32d5f45b730821",
+      "canvas": [
+        159,
+        176
+      ],
+      "alphaBounds": [
+        20,
+        24,
+        140,
+        156
+      ],
+      "visibleWorldPx": [
+        48,
+        52.800000000000004
+      ],
+      "placements": [
+        {
+          "tile": [
+            45.5,
+            3
+          ],
+          "worldPx": [
+            910,
+            58
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "VEG-03-v2",
+      "owner": "mango-south",
+      "file": "VEG-03-mature-mango-tree-imagegen-v2.png",
+      "sha256": "36fa59d6b710a0b0d4db2e27bd4b6c85a83977b75ea35639f414d020576079c2",
+      "canvas": [
+        139,
+        127
+      ],
+      "alphaBounds": [
+        2,
+        2,
+        138,
+        125
+      ],
+      "visibleWorldPx": [
+        54,
+        48.838235294117645
+      ],
+      "placements": [
+        {
+          "tile": [
+            31.5,
+            17
+          ],
+          "worldPx": [
+            630,
+            338
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "HOM-10",
+      "owner": "porch-bench",
+      "file": "HOM-10-bamboo-porch-bench.png",
+      "sha256": "4b01ca6a9a28782bdeae90c0c6ba0d41435b130b34899ae42bfa0f18236eea49",
+      "canvas": [
+        73,
+        48
+      ],
+      "alphaBounds": [
+        14,
+        8,
+        56,
+        43
+      ],
+      "visibleWorldPx": [
+        16.8,
+        14
+      ],
+      "placements": [
+        {
+          "tile": [
+            2.5,
+            6
+          ],
+          "worldPx": [
+            50,
+            118
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "HOM-14",
+      "owner": "laundry-rack",
+      "file": "HOM-14-bamboo-clothes-drying-rack.png",
+      "sha256": "dee809f74c6e3f20baa4c766667350016784ab99362481fdc810d74a4a7c9230",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        5,
+        3,
+        59,
+        41
+      ],
+      "visibleWorldPx": [
+        19,
+        13.37037037037037
+      ],
+      "placements": [
+        {
+          "tile": [
+            6.5,
+            4
+          ],
+          "worldPx": [
+            130,
+            78
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "SHD-08",
+      "owner": "fertilizer-sack",
+      "file": "SHD-08-tied-fertilizer-sack.png",
+      "sha256": "9ed798495ed733d1cca12992871ab66d28ef1f1b993488ad841005a55c4281d7",
+      "canvas": [
+        58,
+        64
+      ],
+      "alphaBounds": [
+        8,
+        6,
+        50,
+        60
+      ],
+      "visibleWorldPx": [
+        10.888888888888888,
+        14
+      ],
+      "placements": [
+        {
+          "tile": [
+            13.5,
+            3
+          ],
+          "worldPx": [
+            270,
+            58
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "SHD-09",
+      "owner": "seed-sack",
+      "file": "SHD-09-tied-seed-sack.png",
+      "sha256": "ea71fcdb93e43f00b22fd20351a099ca34deabf733a133f44672340d45383c43",
+      "canvas": [
+        64,
+        58
+      ],
+      "alphaBounds": [
+        14,
+        10,
+        49,
+        52
+      ],
+      "visibleWorldPx": [
+        10.833333333333334,
+        13
+      ],
+      "placements": [
+        {
+          "tile": [
+            14.5,
+            3
+          ],
+          "worldPx": [
+            290,
+            58
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "SHD-10",
+      "owner": "shed-crate",
+      "file": "SHD-10-empty-wooden-storage-crate.png",
+      "sha256": "21b36589930c904f149a311f9e4831c238583a9dd1695978ce23e592fdf83cb1",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        8,
+        2,
+        55,
+        41
+      ],
+      "visibleWorldPx": [
+        15.666666666666666,
+        13
+      ],
+      "placements": [
+        {
+          "tile": [
+            12.5,
+            6
+          ],
+          "worldPx": [
+            250,
+            118
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "FRM-17",
+      "owner": "scarecrow",
+      "file": "FRM-17-friendly-batik-scarecrow.png",
+      "sha256": "a2afe7ac58443a3547cf6eabfa0d4d2ea28c74b7210a17fdf22322f8e8e11e95",
+      "canvas": [
+        46,
+        70
+      ],
+      "alphaBounds": [
+        3,
+        1,
+        44,
+        70
+      ],
+      "visibleWorldPx": [
+        16,
+        26.926829268292686
+      ],
+      "placements": [
+        {
+          "tile": [
+            9.5,
+            16
+          ],
+          "worldPx": [
+            190,
+            318
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "FRM-18",
+      "owner": "wheelbarrow",
+      "file": "FRM-18-empty-wooden-wheelbarrow.png",
+      "sha256": "445e265719cde908750966afe4d667aba139eabae061348c0858c6e4bd7a0637",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        5,
+        4,
+        63,
+        41
+      ],
+      "visibleWorldPx": [
+        19,
+        12.120689655172413
+      ],
+      "placements": [
+        {
+          "tile": [
+            12.5,
+            9
+          ],
+          "worldPx": [
+            250,
+            178
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "WRG-20",
+      "owner": "warung-bin",
+      "file": "WRG-20-lidded-woven-bamboo-waste-bin.png",
+      "sha256": "1baedb4822eb1f383b40d3b58225c65fc7310995272fc2c7889a4b6a4db67731",
+      "canvas": [
+        64,
+        58
+      ],
+      "alphaBounds": [
+        13,
+        5,
+        52,
+        55
+      ],
+      "visibleWorldPx": [
+        12.48,
+        16
+      ],
+      "placements": [
+        {
+          "tile": [
+            36.5,
+            7
+          ],
+          "worldPx": [
+            730,
+            138
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "LST-07",
+      "owner": "chicken-waterer",
+      "file": "LST-07-translucent-chicken-waterer.png",
+      "sha256": "ce26eb1d19cc12095a0fba25f228d7dda5b13d167fe2a41346b49e0dc39f3f24",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        15,
+        1,
+        48,
+        41
+      ],
+      "visibleWorldPx": [
+        12.375,
+        15
+      ],
+      "placements": [
+        {
+          "tile": [
+            39.5,
+            15
+          ],
+          "worldPx": [
+            790,
+            298
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "LST-11",
+      "owner": "straw-bundle",
+      "file": "LST-11-tied-rice-straw-bundle.png",
+      "sha256": "845ab3b197c0b2085467f46d8799e185fb10a3c241a3f93a420d6e2c9d7cacbe",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        6,
+        7,
+        58,
+        37
+      ],
+      "visibleWorldPx": [
+        18,
+        10.384615384615385
+      ],
+      "placements": [
+        {
+          "tile": [
+            35.5,
+            16
+          ],
+          "worldPx": [
+            710,
+            318
+          ],
+          "source": "authored-object"
+        }
+      ]
+    },
+    {
+      "id": "VEG-18",
+      "owner": "jasmine-yard",
+      "file": "VEG-18-jasmine-shrub.png",
+      "sha256": "91625080d335fd23998f27d0a45c2e779d8598c5cd7ea69f6c750da3f46c3a48",
+      "canvas": [
+        64,
+        58
+      ],
+      "alphaBounds": [
+        1,
+        1,
+        63,
+        58
+      ],
+      "visibleWorldPx": [
+        14,
+        12.870967741935484
+      ],
+      "placements": [
+        {
+          "tile": [
+            1.5,
+            4.8
+          ],
+          "worldPx": [
+            30,
+            96
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            8,
+            3.5
+          ],
+          "worldPx": [
+            160,
+            70
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            6.5,
+            3.35
+          ],
+          "worldPx": [
+            130,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            18.5,
+            3.35
+          ],
+          "worldPx": [
+            370,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            30.5,
+            3.35
+          ],
+          "worldPx": [
+            610,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            42.5,
+            3.35
+          ],
+          "worldPx": [
+            850,
+            67
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-19",
+      "owner": "hibiscus-yard",
+      "file": "VEG-19-hibiscus-shrub.png",
+      "sha256": "087d08cd3039381ff008d883e0cc9a1188c2a852a7650dd637b7e15ae9f01d48",
+      "canvas": [
+        58,
+        64
+      ],
+      "alphaBounds": [
+        2,
+        3,
+        58,
+        61
+      ],
+      "visibleWorldPx": [
+        14,
+        14.5
+      ],
+      "placements": [
+        {
+          "tile": [
+            5.5,
+            4.8
+          ],
+          "worldPx": [
+            110,
+            96
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            8.5,
+            4.5
+          ],
+          "worldPx": [
+            170,
+            90
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            9.5,
+            3.35
+          ],
+          "worldPx": [
+            190,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            21.5,
+            3.35
+          ],
+          "worldPx": [
+            430,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            33.5,
+            3.35
+          ],
+          "worldPx": [
+            670,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            45.5,
+            3.35
+          ],
+          "worldPx": [
+            910,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            13.2
+          ],
+          "worldPx": [
+            943,
+            264
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-20",
+      "owner": "bougainvillea-yard",
+      "file": "VEG-20-bougainvillea-shrub.png",
+      "sha256": "fd0abf442d552226a88a5192ceb94c1a3a2ff1d5f159f0324fcde3e7b7ff8377",
+      "canvas": [
+        64,
+        58
+      ],
+      "alphaBounds": [
+        2,
+        2,
+        62,
+        56
+      ],
+      "visibleWorldPx": [
+        17.77777777777778,
+        16
+      ],
+      "placements": [
+        {
+          "tile": [
+            6.5,
+            1.8
+          ],
+          "worldPx": [
+            130,
+            36
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            11.2
+          ],
+          "worldPx": [
+            943,
+            224
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-11",
+      "owner": "low-shrub-west",
+      "file": "VEG-11-low-tropical-shrub.png",
+      "sha256": "4611c92d7b09cfd30eb49120382e213436aa8752321a3f3124b7a6b815299d2b",
+      "canvas": [
+        64,
+        48
+      ],
+      "alphaBounds": [
+        6,
+        6,
+        59,
+        40
+      ],
+      "visibleWorldPx": [
+        14.029411764705882,
+        9
+      ],
+      "placements": [
+        {
+          "tile": [
+            1.5,
+            7.8
+          ],
+          "worldPx": [
+            30,
+            156
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            3,
+            7
+          ],
+          "worldPx": [
+            60,
+            140
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            2,
+            3.35
+          ],
+          "worldPx": [
+            40,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            14,
+            3.35
+          ],
+          "worldPx": [
+            280,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            26,
+            3.35
+          ],
+          "worldPx": [
+            520,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            38,
+            3.35
+          ],
+          "worldPx": [
+            760,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            6.2
+          ],
+          "worldPx": [
+            943,
+            124
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            15.2
+          ],
+          "worldPx": [
+            943,
+            304
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            46.7,
+            6.45
+          ],
+          "worldPx": [
+            934,
+            129
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            46.7,
+            8.55
+          ],
+          "worldPx": [
+            934,
+            171
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            46.7,
+            10.65
+          ],
+          "worldPx": [
+            934,
+            213
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            46.7,
+            12.75
+          ],
+          "worldPx": [
+            934,
+            255
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            46.7,
+            14.850000000000001
+          ],
+          "worldPx": [
+            934,
+            297
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            46.7,
+            16.95
+          ],
+          "worldPx": [
+            934,
+            339
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-13",
+      "owner": "flower-shrub-warung",
+      "file": "VEG-13-flowering-shrub.png",
+      "sha256": "85345cb3d7bff96da5a3c3d5352fc5813691f7bb1ff76c13917a2fe89e4818c5",
+      "canvas": [
+        58,
+        64
+      ],
+      "alphaBounds": [
+        2,
+        5,
+        57,
+        57
+      ],
+      "visibleWorldPx": [
+        14.807692307692307,
+        14
+      ],
+      "placements": [
+        {
+          "tile": [
+            30.5,
+            6.8
+          ],
+          "worldPx": [
+            610,
+            136
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            11,
+            3.35
+          ],
+          "worldPx": [
+            220,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            23,
+            3.35
+          ],
+          "worldPx": [
+            460,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            35,
+            3.35
+          ],
+          "worldPx": [
+            700,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47,
+            3.35
+          ],
+          "worldPx": [
+            940,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            8.2
+          ],
+          "worldPx": [
+            943,
+            164
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            17.2
+          ],
+          "worldPx": [
+            943,
+            344
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-14",
+      "owner": "fern-river",
+      "file": "VEG-14-tropical-fern-clump-imagegen.png",
+      "sha256": "7b4de419a03fa0a48b92a1914372e9c2eab96d5a8da9d4f48b53ba9fcd03e06b",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        2,
+        2,
+        61,
+        41
+      ],
+      "visibleWorldPx": [
+        15,
+        9.915254237288135
+      ],
+      "placements": [
+        {
+          "tile": [
+            27.5,
+            8.8
+          ],
+          "worldPx": [
+            550,
+            176
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            28.5,
+            3.5
+          ],
+          "worldPx": [
+            570,
+            70
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            0.5,
+            3.35
+          ],
+          "worldPx": [
+            10,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            12.5,
+            3.35
+          ],
+          "worldPx": [
+            250,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            24.5,
+            3.35
+          ],
+          "worldPx": [
+            490,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            36.5,
+            3.35
+          ],
+          "worldPx": [
+            730,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            5.2
+          ],
+          "worldPx": [
+            943,
+            104
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            14.2
+          ],
+          "worldPx": [
+            943,
+            284
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            45.9,
+            6.1
+          ],
+          "worldPx": [
+            918,
+            122
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            45.9,
+            8.2
+          ],
+          "worldPx": [
+            918,
+            164
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            45.9,
+            10.3
+          ],
+          "worldPx": [
+            918,
+            206
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            45.9,
+            12.4
+          ],
+          "worldPx": [
+            918,
+            248
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            45.9,
+            14.5
+          ],
+          "worldPx": [
+            918,
+            290
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            45.9,
+            16.6
+          ],
+          "worldPx": [
+            918,
+            332
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-15",
+      "owner": "taro-river",
+      "file": "VEG-15-taro-plant.png",
+      "sha256": "c793a753d18249a7720c4e8339ed646f74095fad6bfa920018e59930d9d6d644",
+      "canvas": [
+        53,
+        64
+      ],
+      "alphaBounds": [
+        9,
+        9,
+        44,
+        52
+      ],
+      "visibleWorldPx": [
+        10.581395348837209,
+        13
+      ],
+      "placements": [
+        {
+          "tile": [
+            27.5,
+            12.8
+          ],
+          "worldPx": [
+            550,
+            256
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            29.5,
+            4.5
+          ],
+          "worldPx": [
+            590,
+            90
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            3.5,
+            3.35
+          ],
+          "worldPx": [
+            70,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            15.5,
+            3.35
+          ],
+          "worldPx": [
+            310,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            27.5,
+            3.35
+          ],
+          "worldPx": [
+            550,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            39.5,
+            3.35
+          ],
+          "worldPx": [
+            790,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            9.2
+          ],
+          "worldPx": [
+            943,
+            184
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-17",
+      "owner": "reed-river",
+      "file": "VEG-17-imperata-reed-clump-imagegen.png",
+      "sha256": "f0d81b0f4df63a9255f3d2acfc1d82a549da677e6cce1ccc410fcaaeff60ef7c",
+      "canvas": [
+        64,
+        58
+      ],
+      "alphaBounds": [
+        4,
+        2,
+        62,
+        57
+      ],
+      "visibleWorldPx": [
+        16.87272727272727,
+        16
+      ],
+      "placements": [
+        {
+          "tile": [
+            27.5,
+            16.8
+          ],
+          "worldPx": [
+            550,
+            336
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            30.5,
+            5.5
+          ],
+          "worldPx": [
+            610,
+            110
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            5,
+            3.35
+          ],
+          "worldPx": [
+            100,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            17,
+            3.35
+          ],
+          "worldPx": [
+            340,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            29,
+            3.35
+          ],
+          "worldPx": [
+            580,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            41,
+            3.35
+          ],
+          "worldPx": [
+            820,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            10.2
+          ],
+          "worldPx": [
+            943,
+            204
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.35,
+            5.85
+          ],
+          "worldPx": [
+            947,
+            117
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.35,
+            7.949999999999999
+          ],
+          "worldPx": [
+            947,
+            159
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.35,
+            10.05
+          ],
+          "worldPx": [
+            947,
+            201
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.35,
+            12.15
+          ],
+          "worldPx": [
+            947,
+            243
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.35,
+            14.25
+          ],
+          "worldPx": [
+            947,
+            285
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.35,
+            16.35
+          ],
+          "worldPx": [
+            947,
+            327
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-16",
+      "owner": "grass-farm-edge",
+      "file": "VEG-16-wild-grass-tuft-imagegen.png",
+      "sha256": "9bf699979ef4779d7e3df50943028ff90a21e34b4dd13f1ce7f9e2c86ba9d096",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        15,
+        6,
+        49,
+        36
+      ],
+      "visibleWorldPx": [
+        9.066666666666666,
+        8
+      ],
+      "placements": [
+        {
+          "tile": [
+            1.5,
+            15.8
+          ],
+          "worldPx": [
+            30,
+            316
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            3,
+            15
+          ],
+          "worldPx": [
+            60,
+            300
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            15.5,
+            4
+          ],
+          "worldPx": [
+            310,
+            80
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            40,
+            4
+          ],
+          "worldPx": [
+            800,
+            80
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            8,
+            3.35
+          ],
+          "worldPx": [
+            160,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            20,
+            3.35
+          ],
+          "worldPx": [
+            400,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            32,
+            3.35
+          ],
+          "worldPx": [
+            640,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            44,
+            3.35
+          ],
+          "worldPx": [
+            880,
+            67
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            12.2
+          ],
+          "worldPx": [
+            943,
+            244
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-21",
+      "owner": "wildflower-north",
+      "file": "VEG-21-wildflower-clump-imagegen.png",
+      "sha256": "b60a187a5e5a4892345bfc4102a76382bcfc222423ca287db3f850be2d8ce586",
+      "canvas": [
+        64,
+        58
+      ],
+      "alphaBounds": [
+        2,
+        2,
+        62,
+        57
+      ],
+      "visibleWorldPx": [
+        10.90909090909091,
+        10
+      ],
+      "placements": [
+        {
+          "tile": [
+            29.5,
+            4.8
+          ],
+          "worldPx": [
+            590,
+            96
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            14.5,
+            3.5
+          ],
+          "worldPx": [
+            290,
+            70
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            41,
+            4.5
+          ],
+          "worldPx": [
+            820,
+            90
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-22",
+      "owner": "moss-river",
+      "file": "VEG-22-tropical-moss-patch-imagegen.png",
+      "sha256": "e82a71a322b0ec62abc5b2787bcd6a4d5ca6113b398e332545562ff5c78bd376",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        7,
+        8,
+        56,
+        35
+      ],
+      "visibleWorldPx": [
+        9.074074074074074,
+        5
+      ],
+      "placements": [
+        {
+          "tile": [
+            27.5,
+            10.8
+          ],
+          "worldPx": [
+            550,
+            216
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            28.5,
+            6
+          ],
+          "worldPx": [
+            570,
+            120
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "VEG-23",
+      "owner": "fallen-leaf-yard",
+      "file": "VEG-23-single-fallen-leaf-imagegen.png",
+      "sha256": "6adc949f848cabb8cd60df38e9a03b94b93a089c4823c794e9e5e3fc0aa3783a",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        8,
+        6,
+        56,
+        37
+      ],
+      "visibleWorldPx": [
+        6.193548387096774,
+        4
+      ],
+      "placements": [
+        {
+          "tile": [
+            5.5,
+            6.8
+          ],
+          "worldPx": [
+            110,
+            136
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "DEC-15",
+      "owner": "banana-leaf-east",
+      "file": "DEC-15-single-fallen-banana-leaf-imagegen.png",
+      "sha256": "312d517e6d82035e070bb1aa730d5d2d00d96666d9309fefc136d290e7649a75",
+      "canvas": [
+        64,
+        32
+      ],
+      "alphaBounds": [
+        2,
+        2,
+        63,
+        31
+      ],
+      "visibleWorldPx": [
+        12,
+        5.704918032786885
+      ],
+      "placements": [
+        {
+          "tile": [
+            43.5,
+            6.8
+          ],
+          "worldPx": [
+            870,
+            136
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            7.2
+          ],
+          "worldPx": [
+            943,
+            144
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            47.15,
+            16.2
+          ],
+          "worldPx": [
+            943,
+            324
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "WAT-06",
+      "owner": "river-pebble",
+      "file": "WAT-06-small-river-stone.png",
+      "sha256": "30fa182f81d68afc116585a264b008af31b172f0b2b0f847a1e83a32a8f288cd",
+      "canvas": [
+        64,
+        64
+      ],
+      "alphaBounds": [
+        15,
+        21,
+        49,
+        46
+      ],
+      "visibleWorldPx": [
+        8.16,
+        6
+      ],
+      "placements": [
+        {
+          "tile": [
+            18.5,
+            14.8
+          ],
+          "worldPx": [
+            370,
+            296
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "DEC-01",
+      "owner": "small-stone-west",
+      "file": "DEC-01-small-river-stone.png",
+      "sha256": "9f5d46d46dbb5e0b62ee5971a9bc8f9067745b84eaf509d2b7182684459339da",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        14,
+        10,
+        49,
+        34
+      ],
+      "visibleWorldPx": [
+        7.291666666666667,
+        5
+      ],
+      "placements": [
+        {
+          "tile": [
+            11.65,
+            10.6
+          ],
+          "worldPx": [
+            233,
+            212
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "FRM-20",
+      "owner": "farm-weed",
+      "file": "FRM-20-weed-clump-imagegen.png",
+      "sha256": "9af228e37a9cd9b92b2219429fca343d12960a798acdd43ec82662db9e33453d",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        13,
+        2,
+        49,
+        36
+      ],
+      "visibleWorldPx": [
+        9.529411764705882,
+        9
+      ],
+      "placements": [
+        {
+          "tile": [
+            1.5,
+            16.8
+          ],
+          "worldPx": [
+            30,
+            336
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "ANI-01",
+      "owner": "ambient-butterfly",
+      "file": "ANI-01-orange-tropical-butterfly-imagegen.png",
+      "sha256": "486c14b46f3e00621bb1ca84036dc8e0317d604f3ce650c081bf1a648e1bc486",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        10,
+        5,
+        50,
+        37
+      ],
+      "visibleWorldPx": [
+        8.75,
+        7
+      ],
+      "placements": [
+        {
+          "tile": [
+            40.74476096395042,
+            17.786624721376974
+          ],
+          "worldPx": [
+            814.8952192790084,
+            355.73249442753945
+          ],
+          "source": "ambient-actor"
+        }
+      ]
+    },
+    {
+      "id": "ANI-02",
+      "owner": "ambient-dragonfly",
+      "file": "ANI-02-dragonfly.png",
+      "sha256": "46c3c8ad975e7852262beb240e07be4e7870d1977aebdc3ca0ade0ba8dcd8c73",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        4,
+        6,
+        60,
+        40
+      ],
+      "visibleWorldPx": [
+        12,
+        7.285714285714286
+      ],
+      "placements": [
+        {
+          "tile": [
+            23.150947856985603,
+            10.270824391696
+          ],
+          "worldPx": [
+            463.01895713971203,
+            205.41648783392
+          ],
+          "source": "ambient-actor"
+        }
+      ]
+    },
+    {
+      "id": "ANI-03",
+      "owner": "ambient-bee",
+      "file": "ANI-03-honeybee.png",
+      "sha256": "542eadf8c7d87537e20af5eeaa53addb54d6edaf974279b01be13e56aca327cc",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        8,
+        2,
+        56,
+        38
+      ],
+      "visibleWorldPx": [
+        6.666666666666667,
+        5
+      ],
+      "placements": [
+        {
+          "tile": [
+            30.8,
+            4.8
+          ],
+          "worldPx": [
+            616,
+            96
+          ],
+          "source": "ambient-actor"
+        }
+      ]
+    },
+    {
+      "id": "ANI-04",
+      "owner": "ambient-sparrow",
+      "file": "ANI-04-house-sparrow.png",
+      "sha256": "ea97e5ec90e738b6bcf106369c5e389597bbf2f3680d2f7171e4c4580b8697e0",
+      "canvas": [
+        64,
+        43
+      ],
+      "alphaBounds": [
+        9,
+        3,
+        55,
+        41
+      ],
+      "visibleWorldPx": [
+        12.105263157894736,
+        10
+      ],
+      "placements": [
+        {
+          "tile": [
+            28.1,
+            1.85
+          ],
+          "worldPx": [
+            562,
+            37
+          ],
+          "source": "ambient-actor"
+        }
+      ]
+    },
+    {
+      "id": "TER-13",
+      "owner": "farm-bed",
+      "file": "TER-13-contiguous-furrow-pixel-art-imagegen-v2.png",
+      "sha256": "e8a3816083f803f96abe285369cb63daadbf0a9070cf6873c6efd3c47b392879",
+      "canvas": [
+        415,
+        311
+      ],
+      "alphaBounds": [
+        3,
+        7,
+        412,
+        307
+      ],
+      "visibleWorldPx": [
+        163.60000000000002,
+        120
+      ],
+      "placements": [
+        {
+          "tile": [
+            6,
+            14
+          ],
+          "worldPx": [
+            120,
+            280
+          ],
+          "source": "shared-ground-surface"
+        }
+      ]
+    },
+    {
+      "id": "HOM-20",
+      "owner": "yard-fence",
+      "file": "HOM-20-bamboo-low-north-fence-bay.png",
+      "sha256": "d47a5afffa3642f958c610741638c82a2abbebcad2e11a3321f8cd326180b417",
+      "canvas": [
+        112,
+        37
+      ],
+      "alphaBounds": [
+        6,
+        7,
+        107,
+        33
+      ],
+      "visibleWorldPx": [
+        40,
+        10.297029702970297
+      ],
+      "placements": [
+        {
+          "tile": [
+            3,
+            8
+          ],
+          "worldPx": [
+            60,
+            160
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            5,
+            8
+          ],
+          "worldPx": [
+            100,
+            160
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            7,
+            8
+          ],
+          "worldPx": [
+            140,
+            160
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            9,
+            8
+          ],
+          "worldPx": [
+            180,
+            160
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    },
+    {
+      "id": "HOM-19",
+      "owner": "yard-fence-west",
+      "file": "HOM-19-bamboo-west-yard-fence-run.png",
+      "sha256": "0e70a1efa7d9e9d9cf4ef37a24a3eff9a2a3ff742c7857f214b706fdedce5627",
+      "canvas": [
+        131,
+        239
+      ],
+      "alphaBounds": [
+        44,
+        13,
+        87,
+        224
+      ],
+      "visibleWorldPx": [
+        12.227488151658768,
+        60
+      ],
+      "placements": [
+        {
+          "tile": [
+            1.4,
+            11
+          ],
+          "worldPx": [
+            28,
+            220
+          ],
+          "source": "scenery-anchor"
+        },
+        {
+          "tile": [
+            1.4,
+            14
+          ],
+          "worldPx": [
+            28,
+            280
+          ],
+          "source": "scenery-anchor"
+        }
+      ]
+    }
+  ],
+  "surfaceMaterials": [
+    {
+      "id": "TER-01",
+      "owner": "grass",
+      "file": "TER-01-short-tropical-grass-imagegen-v2.png",
+      "sha256": "dd626e5483119204962bf23557ab34a6028bb1262a0f85464449fe8efa6c31ab",
+      "period": 48,
+      "canvas": [
+        256,
+        256
+      ],
+      "usage": "repeatable world surface"
+    },
+    {
+      "id": "TER-02",
+      "owner": "lush",
+      "file": "TER-02-lush-green-grass-seamless-v1.png",
+      "sha256": "50f27af325b00112a7cf06e47642cc53fca45463b552a3e5cd0199fe7e88d2f9",
+      "period": 54,
+      "canvas": [
+        256,
+        256
+      ],
+      "usage": "repeatable world surface"
+    },
+    {
+      "id": "TER-05",
+      "owner": "yard",
+      "file": "TER-05-packed-yard-earth-seamless-v1.png",
+      "sha256": "7a43801c60c1c0c9b5ea90b8ac8554427a2759bc3250443ad572a53809e80623",
+      "period": 42,
+      "canvas": [
+        256,
+        256
+      ],
+      "usage": "repeatable world surface"
+    },
+    {
+      "id": "TER-12",
+      "owner": "bank",
+      "file": "TER-12-riverbank-ground-soil-seamless-v1.png",
+      "sha256": "dd0d3ddf77ff647fc4f9c62df04fd1c1fd5bb3f2000307c380686fc074b122aa",
+      "period": 40,
+      "canvas": [
+        256,
+        256
+      ],
+      "usage": "repeatable world surface"
+    },
+    {
+      "id": "INF-01",
+      "owner": "road",
+      "file": "INF-01-main-road-asphalt-seamless-v1.png",
+      "sha256": "015b04c71635e2639a2ffa2b78358958b76cd7c8e428f8e337993f14f2181a86",
+      "period": 42,
+      "canvas": [
+        256,
+        256
+      ],
+      "usage": "repeatable world surface"
+    },
+    {
+      "id": "INF-03",
+      "owner": "village-road",
+      "file": "INF-03-village-paving-seamless-v1.png",
+      "sha256": "342d0b476486c7b34c7d511efa62eb94f0c15f2694fcb17fd2d630dfa410c58a",
+      "period": 36,
+      "canvas": [
+        256,
+        256
+      ],
+      "usage": "repeatable world surface"
+    },
+    {
+      "id": "INF-04",
+      "owner": "footpath",
+      "file": "INF-04-irregular-stone-footpath-seamless-v1.png",
+      "sha256": "f73969f6ba3afb070b46fe2da29aa0d21b4ac95e3bc8bd8b30e72e7e815788ca",
+      "period": 28,
+      "canvas": [
+        256,
+        256
+      ],
+      "usage": "repeatable world surface"
+    },
+    {
+      "id": "INF-05",
+      "owner": "shoulder",
+      "file": "INF-05-road-shoulder-earth-seamless-v1.png",
+      "sha256": "c88e6dc2a99f4e4e8b8695c88b9514b040db94ca449ba90c7a24932e4f5fe3b5",
+      "period": 36,
+      "canvas": [
+        256,
+        256
+      ],
+      "usage": "repeatable world surface"
+    },
+    {
+      "id": "WAT-02",
+      "owner": "water",
+      "file": "WAT-02-deep-river-water-seamless-v1.png",
+      "sha256": "c3df16d10b4fedadf86db6598a67801ab38ca5a2995ea985bcddb0106c76f789",
+      "period": 72,
+      "canvas": [
+        256,
+        256
+      ],
+      "usage": "repeatable world surface"
+    }
+  ],
+  "renderedImageCounts": {
+    "codexCandidates": 54,
+    "codexSurfaces": 9,
+    "procedural": 214,
+    "characterFrames": 80,
+    "irrigation": [
+      "closed",
+      "elbow",
+      "open",
+      "ribbon",
+      "ripple",
+      "stand",
+      "tank"
+    ]
+  },
+  "sceneryAnchorCount": 120,
+  "ambientAnchorCount": 4
+}
