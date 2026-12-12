@@ -2,6 +2,10 @@
 
 Last reviewed: 12 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
 
+## Current cycle restriction (12 December 2026)
+
+The repository cleanup work order permits documentation, read-only audits and one draft PR only. No merge, Docker rebuild/restart, deployment or Vercel access/settings change is authorized during this task. The existing V4 Lab-to-Runtime candidate uses the canonical Project Lab and local port 3013; the older direct-mounted static-lab instructions below are not its build identity. See [project progress](3d/PROJECT_PROGRESS.md) and the [P0 baseline audit](repository/P0_BASELINE_AUDIT_20261212.md). The earlier public Tester priority is suspended for this cycle. Standing release gates remain binding for any later separately authorized release.
+
 ## Active cycle: Docker only
 
 The owner has suspended all Vercel activity for the current PSL-02 integration cycle ([Issue #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10)). Do not deploy, create previews, promote aliases, change projects, settings or environment variables, or trigger automatic Vercel builds for either endpoint. The permanent target policies below remain in force but cannot authorize Vercel execution until the owner explicitly lifts this freeze.

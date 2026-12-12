@@ -1,0 +1,136 @@
+{
+  "checkedAt": "2026-12-12T09:24:08.074Z",
+  "evidenceCommit": "7e3f8e42eba3042062aac562c654b3090ec00c28",
+  "method": "SHA-256 of committed Git blob bytes; checkout line endings excluded",
+  "files": [
+    {
+      "path": "after-banana-v3-1-in-map-desktop-1280x900.png",
+      "expectedSha256": "07f086632ee3202eb893a293df9d13cf8e0610d2743b2e750ebbcaa8c98ed6b4",
+      "actualSha256": "07f086632ee3202eb893a293df9d13cf8e0610d2743b2e750ebbcaa8c98ed6b4",
+      "expectedBytes": 1130748,
+      "actualBytes": 1130748,
+      "match": true
+    },
+    {
+      "path": "after-hd-desktop-1280x900.png",
+      "expectedSha256": "513f16eae29de6c012d24689a466ea38089ac1d6ba2b112bbf8e7ff58dce9a14",
+      "actualSha256": "513f16eae29de6c012d24689a466ea38089ac1d6ba2b112bbf8e7ff58dce9a14",
+      "expectedBytes": 1310986,
+      "actualBytes": 1310986,
+      "match": true
+    },
+    {
+      "path": "after-hd-mobile-393x852.png",
+      "expectedSha256": "1345f0776b196001d4362e5949bd4fa38ff02fe1b3d8a8d2de2b51f799a7da08",
+      "actualSha256": "1345f0776b196001d4362e5949bd4fa38ff02fe1b3d8a8d2de2b51f799a7da08",
+      "expectedBytes": 410319,
+      "actualBytes": 410319,
+      "match": true
+    },
+    {
+      "path": "after-wat14-closed-desktop-1280x900.png",
+      "expectedSha256": "f462d5da18c1a8a80cc165a0dcc169a794794f60f5b56dccff3c60746d6888af",
+      "actualSha256": "f462d5da18c1a8a80cc165a0dcc169a794794f60f5b56dccff3c60746d6888af",
+      "expectedBytes": 1142648,
+      "actualBytes": 1142648,
+      "match": true
+    },
+    {
+      "path": "after-wat14-open-desktop-1280x900.png",
+      "expectedSha256": "d6e45e415d65e5ae43392b07158f6e2898fa36419d3ab5d9bc3b1acb1833b85e",
+      "actualSha256": "d6e45e415d65e5ae43392b07158f6e2898fa36419d3ab5d9bc3b1acb1833b85e",
+      "expectedBytes": 1188110,
+      "actualBytes": 1188110,
+      "match": true
+    },
+    {
+      "path": "before-legacy-desktop-1280x900.png",
+      "expectedSha256": "eada97405939071a82aa63bd097a51963b88fb0b7ffa97f05f02e876b29d3642",
+      "actualSha256": "eada97405939071a82aa63bd097a51963b88fb0b7ffa97f05f02e876b29d3642",
+      "expectedBytes": 1263710,
+      "actualBytes": 1263710,
+      "match": true
+    },
+    {
+      "path": "before-legacy-mobile-393x852.png",
+      "expectedSha256": "777fb704c8b96bb21da6d1ff46aaa60b689509d8586c96b2dee87e56a60e9a1d",
+      "actualSha256": "777fb704c8b96bb21da6d1ff46aaa60b689509d8586c96b2dee87e56a60e9a1d",
+      "expectedBytes": 273825,
+      "actualBytes": 273825,
+      "match": true
+    },
+    {
+      "path": "build-identity.json",
+      "expectedSha256": "5ee610e4ec71d8f510a83b41800977d8c249cbd49f2d2342ccb71921c963414b",
+      "actualSha256": "5ee610e4ec71d8f510a83b41800977d8c249cbd49f2d2342ccb71921c963414b",
+      "expectedBytes": 2041,
+      "actualBytes": 2041,
+      "match": true
+    },
+    {
+      "path": "candidate-batch-validation.json",
+      "expectedSha256": "2fcbae7b3c367e2c5644f87c98d4e91be7149b548cdfba4e1b3ab040fe5cdab0",
+      "actualSha256": "2fcbae7b3c367e2c5644f87c98d4e91be7149b548cdfba4e1b3ab040fe5cdab0",
+      "expectedBytes": 22381,
+      "actualBytes": 22381,
+      "match": true
+    },
+    {
+      "path": "docker-primary-tester-final.json",
+      "expectedSha256": "d512db3db07311343ac950c38ea38fd21ce179fadd3bac13499c8b33aebf8fa2",
+      "actualSha256": "d512db3db07311343ac950c38ea38fd21ce179fadd3bac13499c8b33aebf8fa2",
+      "expectedBytes": 1418,
+      "actualBytes": 1418,
+      "match": true
+    },
+    {
+      "path": "primary-3013-hd-desktop-1280x900.png",
+      "expectedSha256": "0dfff1dcd5d8e2b85b274b995a11fb13b963040672b2e69cce6abf3324e45529",
+      "actualSha256": "0dfff1dcd5d8e2b85b274b995a11fb13b963040672b2e69cce6abf3324e45529",
+      "expectedBytes": 1310768,
+      "actualBytes": 1310768,
+      "match": true
+    },
+    {
+      "path": "primary-3013-hd-mobile-393x852.png",
+      "expectedSha256": "53e29d52222108848a5eba54ef3a96238de217c37ec8b4bec7b1dcf61faef25b",
+      "actualSha256": "53e29d52222108848a5eba54ef3a96238de217c37ec8b4bec7b1dcf61faef25b",
+      "expectedBytes": 410387,
+      "actualBytes": 410387,
+      "match": true
+    },
+    {
+      "path": "runtime-asset-integration.json",
+      "expectedSha256": "45af303559cf2b2f956f031b6f0c317321a7db5212740e0a055ab90635312ab2",
+      "actualSha256": "45af303559cf2b2f956f031b6f0c317321a7db5212740e0a055ab90635312ab2",
+      "expectedBytes": 3783,
+      "actualBytes": 3783,
+      "match": true
+    },
+    {
+      "path": "runtime-primary-tester-validation.json",
+      "expectedSha256": "801fa007888d7fa257e394da8790d4c3dcea5fbc4ce3889b7a326d166e9c1134",
+      "actualSha256": "801fa007888d7fa257e394da8790d4c3dcea5fbc4ce3889b7a326d166e9c1134",
+      "expectedBytes": 44266,
+      "actualBytes": 44266,
+      "match": true
+    },
+    {
+      "path": "runtime-scene-manifest.json",
+      "expectedSha256": "7a3cccfb6676f421f0dab9f2ba5c3e764e235bba1641cec31d41874bc4fe64c6",
+      "actualSha256": "7a3cccfb6676f421f0dab9f2ba5c3e764e235bba1641cec31d41874bc4fe64c6",
+      "expectedBytes": 104364,
+      "actualBytes": 104364,
+      "match": true
+    },
+    {
+      "path": "runtime-target-validation.json",
+      "expectedSha256": "a0b4673743166aece31e8c5d760e1e7da5c81fad11d7eb8dd9428ab1507de915",
+      "actualSha256": "a0b4673743166aece31e8c5d760e1e7da5c81fad11d7eb8dd9428ab1507de915",
+      "expectedBytes": 24486,
+      "actualBytes": 24486,
+      "match": true
+    }
+  ],
+  "allMatched": true
+}
