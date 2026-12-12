@@ -702,10 +702,12 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":x===11&&y===4?"shed":core.farm(x,y)?"farm":null}
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
   if(EMBEDDED){
-   const position=bridgePosition(),home=core.D.targets.home,shed=core.D.targets.shed,faucet=core.D.objects.find(o=>o[0]==="faucet");
+   const position=bridgePosition(),home=core.D.targets.home,shed=core.D.targets.shed,faucet=core.D.objects.find(o=>o[0]==="faucet"),target=objectAt(x,y);
    if(x===home[0]&&y===home[1])postToParent("action",{payload:{action:"enter-home",position}});
    else if(x===shed[0]&&y===shed[1])postToParent("action",{payload:{action:"enter-shed",position}});
    else if(faucet&&x===faucet[2]&&y===faucet[3])postToParent("action",{payload:{action:"irrigate",position}});
+   else if(target?.[0]==="feeder")postToParent("action",{payload:{action:"poultry",command:"feed",position}});
+   else if(target?.[0]==="coop")postToParent("action",{payload:{action:"poultry",command:"collect",position}});
    else if(core.farm(x,y)){
     const p=s.plots[x+","+y],tool=$("tool").value,command=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
     if(command)postToParent("action",{payload:{action:"farm",command,tile:{x,y},direction:directionFromCore(d),position}});
