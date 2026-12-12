@@ -1,6 +1,16 @@
 # YZ Farm Life deployment policy
 
-Last reviewed: 6 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
+Last reviewed: 12 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
+
+## Current cycle restriction (12 December 2026)
+
+The repository cleanup work order permits documentation, read-only audits and one draft PR only. No merge, Docker rebuild/restart, deployment or Vercel access/settings change is authorized during this task. The existing V4 Lab-to-Runtime candidate uses the canonical Project Lab and local port 3013; the older direct-mounted static-lab instructions below are not its build identity. See [project progress](3d/PROJECT_PROGRESS.md) and the [P0 baseline audit](repository/P0_BASELINE_AUDIT_20261212.md). The earlier public Tester priority is suspended for this cycle. Standing release gates remain binding for any later separately authorized release.
+
+## Active cycle: Docker only
+
+The owner has suspended all Vercel activity for the current PSL-02 integration cycle ([Issue #10](https://github.com/dianyanzen/YZ-Farm-Life/issues/10)). Do not deploy, create previews, promote aliases, change projects, settings or environment variables, or trigger automatic Vercel builds for either endpoint. The permanent target policies below remain in force but cannot authorize Vercel execution until the owner explicitly lifts this freeze.
+
+Project Lab owns HD asset masters, accepted derivatives, scene composition, placement contracts and replacement mappings. The game repository integrates versioned Lab sources with the canonical gameplay model, identities, inventory, economy and saves. Docker validates pinned source revisions; return fixes to their owning source and rebuild. Record both source revisions, the actual game route and renderer, the scene, asset bindings and QA outcomes. Anonymous static Lab checks are supplementary and do not establish actual HD `/game` parity, authenticated login/save or owner visual approval. Testing replacement artwork on the Legacy map does not establish HD scene acceptance.
 
 ## Permanent targets
 
@@ -19,7 +29,7 @@ The historical `yanzen-e-farmer-staging.vercel.app` redirect is not an approved 
 
 Tester may host experimental prototypes, dummy data and candidates that have not passed the Official release suite. Require a successful scoped build, security review, anonymous smoke testing and clear experimental labeling. It must be public, static or client-only, without application login, Vercel authentication or passwords, any database (including QA Supabase), production APIs, credentials, real player data or production saves. NPCs, inventory, economy, quests and saves use synthetic fixtures; state remains in memory or a Tester-specific browser namespace. Do not import production authentication or database modules. Verify publication rights for assets and confirm zero database requests. Do not expose planning-only playable areas or spoilers. Report Tester availability only after actual deployment and domain verification.
 
-Tester-first candidate QA (6 December, owner decision): use the existing Vercel Tester as the primary public visual and functional review environment for buildable HD replacement candidates, including actual shared game runtime components when isolated with synthetic fixtures. A full Official release PASS is not a precondition for scoped Tester builds. Execute build-time portable Chromium/Playwright or another authorized browser runner; require scoped build, security, publication rights and anonymous smoke checks before assigning the stable Tester domain. Preserve rollback, exact source SHA(s), test scope and owner visual approval separately. Tester stays anonymous, client-only, without production auth/database modules, APIs, secrets or real saves. No additional permanent project/domain, automatic Git deployment, or release-gate waiver. Do not claim a lab or module test proves full runtime parity. Official remains gated; Docker remains isolated QA. This clarifies historical Issue #10 Vercel restrictions as Official-only.
+Historical Tester-first candidate QA (6 December, owner decision; suspended during the current Docker-only cycle): use the existing Vercel Tester as the primary public visual and functional review environment for buildable HD replacement candidates, including actual shared game runtime components when isolated with synthetic fixtures. A full Official release PASS is not a precondition for scoped Tester builds. Execute build-time portable Chromium/Playwright or another authorized browser runner; require scoped build, security, publication rights and anonymous smoke checks before assigning the stable Tester domain. Preserve rollback, exact source SHA(s), test scope and owner visual approval separately. Tester stays anonymous, client-only, without production auth/database modules, APIs, secrets or real saves. No additional permanent project/domain, automatic Git deployment, or release-gate waiver. Do not claim a lab or module test proves full runtime parity. Official remains gated; Docker remains isolated QA. This was the policy before the 12 December freeze; both Vercel endpoints are now out of scope.
 
 ## Docker and Official
 
@@ -114,6 +124,8 @@ Browser fixtures do not prove live login/save. When Actions reports startup_fail
 Use the existing Auto QA Evidence workflow where applicable. Publish only allowlisted, sanitized summaries to `qa-evidence`, never raw logs, private files or credentials. The tested SHA and evidence commit are different.
 
 ## Controlled Official promotion
+
+Deferred during the current Docker-only cycle. These instructions are retained for a future, separately authorized release.
 
 Use the same tested full SHA for both targets. Prepare the Docker package and stage the existing Official project with:
 

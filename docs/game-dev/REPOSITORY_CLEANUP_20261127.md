@@ -1,4 +1,6 @@
 # Repository cleanup — 27 November 2026
+
+> Archived in place on 12 December 2026. Historical evidence from [source 12ffc2ca9d63b1839742a3070f476d3c18f989ab](https://github.com/dianyanzen/YZ-Farm-Life/blob/12ffc2ca9d63b1839742a3070f476d3c18f989ab/docs/game-dev/REPOSITORY_CLEANUP_20261127.md); original dates, results and rollback references below are preserved. For current work and decisions, use [project progress](../3d/PROJECT_PROGRESS.md). This record does not authorize a new cleanup, production batch or deployment.
 Scope: kandidat migrasi game, bukan main atau live. Pemilik meminta efisiensi sebelum penambahan fitur/skill, termasuk mengeluarkan duplikat dan artefak tidak relevan; roster NPC tetap dilindungi.
 
 ## Tahap 1: arsip root
