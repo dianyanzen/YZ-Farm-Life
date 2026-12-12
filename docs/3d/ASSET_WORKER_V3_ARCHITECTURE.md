@@ -14,6 +14,8 @@ Human visual review and defect correction
 Isolated Tester Lab → owner approval → separately authorized release
 ```
 
+The project lab under `experiments/pasirluyu-hd-vertical-slice/tester-lab/lab/asset-factory-v4/` is the canonical V4 candidate source. A `YZ-V4-Docker-Package-*` directory is generated disposable runtime output built from that lab; it must not become a second source of truth.
+
 ## Current implementation
 
 - `tools/asset-worker-v2/resource_queue.py` persists JSON jobs and supports a one-worker default, configurable threads, preflight resource checks, BelowNormal process priority, dynamic thread selection at job start, monitored process RSS/CPU, bounded retry, cache identity with SHA-256, and recovery from queued/in-progress state. It holds work under resource pressure; it does not kill Oracle or civic/operational services. Only the tracked Blender job can be cancelled by an explicit queue cancel or the configured hard resource floor.
