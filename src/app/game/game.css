@@ -361,6 +361,7 @@ button.yzg-world-village:hover{background:#eef2df;border-color:#9eae8e}
 .yzg-page--phaser .yzg-action-context{height:42px;box-sizing:border-box;display:flex;align-items:center;min-width:0;flex:0 0 100%}
 .yzg-page--phaser .yzg-context-button{height:38px;max-width:100%;overflow:hidden}
 .yzg-page--phaser .yzg-toolbelt .yzg-tools,.yzg-page--phaser .yzg-buttons{max-width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+  .yzg-page--phaser .yzg-buttons{width:100%;min-width:0;flex-wrap:wrap;overflow:visible;white-space:normal;justify-content:space-between}
 .yzg-page--phaser .yzg-tools button,.yzg-page--phaser .yzg-buttons button{flex-shrink:0}
 }
 .yzg-page button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
