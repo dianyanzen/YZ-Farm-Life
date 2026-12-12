@@ -59,6 +59,34 @@
       "regressionTest": "Browser walkthrough with continuous bank/deck traversal and collision overlay",
       "verificationStatus": "RUNTIME_EVIDENCE_REQUIRED",
       "commitReference": "12ffc2ca9d63b1839742a3070f476d3c18f989ab"
+    },
+    {
+      "defectId": "WORLD-V4-005",
+      "description": "Full-map debug camera leaves a large flat green area below the world on portrait view.",
+      "affectedAsset": "Docker diagnostic camera/canvas",
+      "affectedMapRegion": "Outside the 640x320 logical world",
+      "rootCause": "The 2:1 map fits canvas width while a taller canvas retains its height; normal follow-camera screenshots do not show the same empty space.",
+      "severity": "low",
+      "evidence": ["docs/3d/evidence/v4/baseline/mobile-full-map.png", "docs/3d/evidence/v4/candidate/mobile-full-map.png", "tools/asset-factory-v4/world/evidence/reviewed-captures.json"],
+      "correctiveAction": "Fit diagnostic canvas to map aspect or letterbox clearly; preserve normal gameplay camera and world density.",
+      "preventionRule": "Do not add map objects to fill debug viewport area outside world bounds.",
+      "regressionTest": "Portrait full-map capture and normal gameplay camera comparison",
+      "verificationStatus": "VISUALLY_CONFIRMED_DEBUG_ONLY",
+      "commitReference": "0d77dae637cd92dd6f815fae2ea32efde3933c94 plus sourceDirty module hashes in capture index"
+    },
+    {
+      "defectId": "WORLD-V4-006",
+      "description": "The mobile Save button is clipped at the right edge in the intermediate native candidate capture.",
+      "affectedAsset": "Docker Tester lower controls",
+      "affectedMapRegion": "Portrait UI outside world",
+      "rootCause": "The lower control row exceeds the viewport width at the captured portrait layout.",
+      "severity": "medium",
+      "evidence": ["docs/3d/evidence/v4/candidate/mobile-gameplay.png", "tools/asset-factory-v4/world/evidence/reviewed-captures.json"],
+      "correctiveAction": "Lead Integrator is correcting scoped Tester responsive layout; capture the corrected build before closing.",
+      "preventionRule": "Validate every lower action control bounding box against portrait viewport edges.",
+      "regressionTest": "Actual mobile viewport screenshot and Save button click/reload check",
+      "verificationStatus": "VISUALLY_CONFIRMED_CORRECTION_IN_PROGRESS",
+      "commitReference": "0d77dae637cd92dd6f815fae2ea32efde3933c94 plus sourceDirty module hashes in capture index"
     }
   ]
 }
