@@ -1,0 +1,1 @@
+﻿These are four local Blender `.blend1` recovery files from the Asset Worker V2 banana-tree experiments. They were preserved separately because they may contain earlier model states. Queue files, render cache metadata, and Python bytecode remain generated and are not archived.
