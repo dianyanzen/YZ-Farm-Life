@@ -17,10 +17,10 @@ assert.equal(target.Config.Labels.QA_CANDIDATE,'true');
 assert.deepEqual(target.NetworkSettings.Ports['3000/tcp'],[{HostIp:'127.0.0.1',HostPort:port}]);
 assert.ok(target.Config.Env.some(v=>/^SUPABASE_URL_INTERNAL=http:\/\/host\.docker\.internal:\d+$/.test(v)));
 const base='http://127.0.0.1:'+port;
-const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
+const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='gait'?'-gait':mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:await browserPath(),headless:true});
-const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:['motion','walk'].includes(mode)?'no-preference':'reduce'});
+const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:['motion','walk','gait'].includes(mode)?'no-preference':'reduce'});
 const page=await context.newPage();
 const errors=[];
 const report={sha,image:target.Image,errors,checks:[],screenshots:{}};
@@ -88,7 +88,44 @@ try{
   await page.waitForURL('**/game',{timeout:30000,waitUntil:'domcontentloaded'});
   await ready();
   check('anonymous denied, signup and HD ready');
-  if(mode==='walk'){
+  if(mode==='gait'){
+    await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
+    const f=await fixture({hdPosition:{x:3,y:8,dir:'right'},minutes:420,plots:[]});
+    await f.waitForFunction(()=>imgs.size===80&&!lowMotion.matches);
+    // Observe the actual individual images passed to the game canvas, including their full source.
+    await f.evaluate(()=>{
+      const names=new Map([...imgs].map(([name,image])=>[image,name]));
+      const original=ctx.drawImage;
+      window.gaitDraws=new Set();
+      ctx.drawImage=function(image,...args){
+        const result=original.call(this,image,...args);
+        if(names.has(image))gaitDraws.add(args.length===4?names.get(image):'unexpected source rectangle');
+        return result;
+      };
+    });
+    report.gait={};
+    for(const gait of ['walking','running']){
+      if(gait==='running'){
+        await page.setViewportSize({width:390,height:844});
+        await page.locator('.yzg-run').tap();
+        await f.waitForFunction(()=>shift);
+      }
+      for(const [key,dir,axis,sign,end] of [['d','right','x',1,8],['s','front','y',1,13],['a','left','x',-1,3],['w','back','y',-1,8]]){
+        await f.evaluate(()=>gaitDraws.clear());
+        await page.keyboard.down(key);
+        try{
+          await f.waitForFunction(({axis,sign,end})=>sign*(pos[axis]-end)>=0,{axis,sign,end},{timeout:5000});
+        }finally{await page.keyboard.up(key)}
+        await f.waitForFunction(()=>clip==='idle_9');
+        const frames=await f.evaluate(()=>[...gaitDraws].filter(name=>!name.startsWith('A01-idle_9-')));
+        report.gait[gait+'-'+dir]=frames;
+        assert.equal(frames.length,8,'Expected all eight individual frames for '+gait+' '+dir);
+        for(const name of frames)assert.match(name,new RegExp('^A01-'+gait+'-'+dir+'-0[0-7][.]png$'));
+        check(gait+' '+dir+' rendered '+frames.length+' distinct frames before idle');
+      }
+      await shot(gait+'-rest');
+    }
+  }else if(mode==='walk'){
     await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
     const f=await fixture({hdPosition:{x:33,y:7,dir:'right'},minutes:887,walkingSteps:3});
     await f.waitForFunction(()=>residentAt(34,7)?.id==='C08');
