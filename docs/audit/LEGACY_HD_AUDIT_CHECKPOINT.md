@@ -12,3 +12,9 @@ Clean start on codex/local-supabase-qa-20261212 at 5ab3b4c22a1cbdde451d017b4537f
 Branch fix/hd-parity-20261213 starts at be3b819. The original static report stays on audit/legacy-hd-20261213 at e121a59. Its pilot findings do not describe the integrated game. In src/app/game/game-client.tsx, handleHdAction uses applyFarmTool and irrigateGarden, handleHdSnapshot uses advanceOutdoorSteps, and the shed uses interactDoor. walkToNeighbour now hands off to the visible classic map after finding a route. Kebunku links to Jelajah at two or fewer seeds.
 
 npm run test:game:hd-ui passed with synthetic saves. tests/game-chapter1-ui.mjs checks the desktop hoe delta (+3 minutes, +5 XP, +1 action) and zero-seed travel from the HD field through Gang to Pasar in two selections. Mobile baseline ran, mobile route and actual seed purchase remain unverified. No deployment. Next review mobile route and return, warehouse transfers and sluice parity. Preserve market rules and the independent HD position.
+
+## Return to HD | 13 December 2026
+
+On fix/hd-parity-20261213 after a2063e2, game-client.tsx records automatic map handoff in resumeHd. The portal crossing restores HD preference outside the field. Manual map toggles clear the pending preference. No save schema or NPC changes.
+
+tests/game-chapter1-ui.mjs verifyMarketTrip covers desktop and touch at 390 by 844. A continuous field to gang to pasar round trip checks HD readiness, saved position, seeds and coins. A separate open-counter fixture checks five seeds for 40 coins. Focused FARM_GAME_UI_HD_TRAVEL_ONLY=1 npm run test:game:hd-ui and TypeScript noEmit passed. The first combined run timed out on mobile Gang to Pasar with another game open. Sequential journeys passed npm run test:game:hd-ui with the same 15-second limit. Concurrent rendering performance remains unverified. No deployment. Next review interrupted travel, manual Classic preference, warehouse transfers and the separate sluice.

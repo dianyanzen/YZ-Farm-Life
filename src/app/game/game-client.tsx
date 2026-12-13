@@ -503,6 +503,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   const scene = useRef({ game, art, swing, runMode, fishingSession, fishingNotice, activity });
   const lastArea = useRef(game.location);
   const portalArrival = useRef(false);
+  const resumeHd = useRef(false);
   useLayoutEffect(() => {
     gameRef.current=game;
     scene.current = { game, art, swing, runMode, fishingSession, fishingNotice, activity };
@@ -546,6 +547,10 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
           const {next,message} = crossing.current;
           crossing.current = null;
           portalArrival.current = true;
+          if (resumeHd.current && next.location !== "field") {
+            resumeHd.current = false;
+            setHdMapEnabled(true);
+          }
           setSwing(null);
           setGame(next);
           setToast(message);
@@ -817,7 +822,9 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     }
   }, [movementLocked, game]);
   const [routeMessage, setRouteMessage] = useState("");
-  const toggleWorldMap = () => {
+  // An automatic handoff lasts until the player crosses the field boundary.
+  const toggleWorldMap = (temporary = false) => {
+    resumeHd.current = temporary && showHdWorld;
     for (const direction of hdHeldRef.current.values()) hdFrameRef.current?.move(direction, false);
     hdHeldRef.current.clear();
     field.clear();
@@ -841,7 +848,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     queuedKeys.current.length = 0;
     field.held.clear();
     // Portal routes use Legacy tile coordinates, independent of the HD position.
-    if (showHdWorld) toggleWorldMap();
+    if (showHdWorld) toggleWorldMap(true);
     tapRoute.current = best;
     setPhoneOpen(false);
     setToast("Menuju " + areaTitle(portal.to) + " · Esc untuk berhenti");
@@ -1372,7 +1379,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                   </div>
                   {isOutdoorLocation(game.location) ? <div className="yzg-neighbour-routes">
                     <b>Jalan dari sini</b>
-                    {showHdWorld && <p>Perjalanan dilanjutkan dari posisi terakhir di Peta Klasik.</p>}
+                    {showHdWorld && <p>Kamu akan berjalan dari posisi terakhir di Peta Klasik. Saat pulang, kebun kembali tampil dalam HD.</p>}
                     {game.seeds <= 2 && game.location === "field" &&
                       <p>Untuk membeli bibit, jalan ke Gang Pasirluyu. Di sana, buka Jelajah lagi dan pilih Pasar Warga.</p>}
                     {ROUTE_PORTALS.filter(p => p.from===game.location).map(p =>

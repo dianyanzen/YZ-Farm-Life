@@ -123,6 +123,54 @@ async function loadLegacyCheckpoint(page, fields) {
   const classic = page.getByRole('button', { name:'Peta Klasik', exact:true });
   if (await classic.count()) await classic.click();
 }
+// Run long walks with a single active game so another HD canvas cannot starve frames.
+async function verifyMobileTrip() {
+  const mobile = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  await start(mobile);
+  await verifyMarketTrip(mobile,true);
+  await mobile.close();
+}
+async function verifyMarketTrip(page, touch = false) {
+  const select = locator => touch ? locator.tap() : locator.click();
+  const openApp = async name => {
+    await select(page.locator('.yzg-phone-trigger'));
+    await select(page.getByRole('button',{name}));
+  };
+  const travel = async (name, destination) => {
+    await select(page.locator('.yzg-neighbour-routes button').filter({hasText:name}));
+    await page.waitForFunction(expected => JSON.parse(localStorage.getItem('yz-test-save')).data.location === expected, destination, {timeout:15000});
+  };
+  const ready = () => page.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true');
+  const hdPosition = {x:2,y:7,dir:'down'};
+  await loadCheckpoint(page, {location:'field',player:{x:29,y:10,dir:'right'},hdPosition,seeds:0,minutes:480,coins:280});
+  await ready();
+  await openApp(/Kebunku/);
+  await select(page.getByRole('button',{name:/Lihat rute ke Pasar/}));
+  await travel(/Gang/, 'gang');
+  await openApp(/Jelajah/);
+  await travel(/Pasar/, 'pasar');
+  await openApp(/Jelajah/);
+  await travel(/Gang/, 'gang');
+  await openApp(/Jelajah/);
+  await travel(/Kebun/, 'field');
+  await ready();
+  const returned = await page.evaluate(() => JSON.parse(localStorage.getItem('yz-test-save')).data);
+  assert.deepEqual(returned.hdPosition,hdPosition);
+  assert.equal(returned.seeds,0);
+  assert.equal(returned.coins,280);
+  // Separate counter fixture keeps the round trip free of reloads.
+  await loadCheckpoint(page,{location:'pasar',player:{x:6,y:10,dir:'up'},minutes:540});
+  await select(page.locator('.yzg-context-button'));
+  await page.locator('.yzg-dialog-copy button').first().waitFor({state:'attached',timeout:5000});
+  await finishDialogue(page);
+  const market = page.locator('.yzg-market');
+  if (!await market.evaluate(node => node.open)) await select(market.locator('summary'));
+  await select(page.getByRole('button',{name:/Beli 5 bibit/}));
+  await saved(page, () => {
+    const s = JSON.parse(localStorage.getItem('yz-test-save')).data;
+    return s.seeds === 5 && s.coins === 240;
+  });
+}
 try {
   const hdPage = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion:"reduce" });
   const c08AssetResponses = [];
@@ -130,7 +178,11 @@ try {
     if (response.url().includes('/game/hd-psl02/assets/characters/C08/idle/south/warung-counter.png')) c08AssetResponses.push(response.status());
   });
   await start(hdPage);
-  if (process.env.FARM_GAME_UI_HD_WARUNG_ONLY === '1') {
+  if (process.env.FARM_GAME_UI_HD_TRAVEL_ONLY === '1') {
+    await verifyMarketTrip(hdPage);
+    await hdPage.close();
+    await verifyMobileTrip();
+  } else if (process.env.FARM_GAME_UI_HD_WARUNG_ONLY === '1') {
     await loadCheckpoint(hdPage, { minutes:7*60,hdPosition:{x:33,y:7,dir:'up'},coins:280,poultry:{feed:0,eggs:0,nest:0,fedDay:0} });
     await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
     const warungFrame = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
@@ -321,23 +373,15 @@ try {
   await finishDialogue(hdPage);
   await hdPage.getByRole('button',{name:/Jual 1 telur/}).click();
   await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.coins===288&&s.poultry?.eggs===0&&s.poultry.quest==='report'; });
-  await loadCheckpoint(hdPage, {location:'field', player:{x:29,y:10,dir:'right'},seeds:0,minutes:420});
-  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true');
-  await hdPage.locator('.yzg-phone-trigger').click();
-  await hdPage.getByRole('button',{name:/Kebunku/}).click();
-  await hdPage.getByRole('button',{name:/Lihat rute ke Pasar/}).click();
-  await hdPage.locator('.yzg-neighbour-routes button').click();
-  await saved(hdPage, () => JSON.parse(localStorage.getItem('yz-test-save')).data.location === 'gang');
-  await hdPage.locator('.yzg-phone-trigger').click();
-  await hdPage.getByRole('button',{name:/Jelajah/}).click();
-  await hdPage.locator('.yzg-neighbour-routes button').filter({hasText:/Pasar/}).click();
-  await saved(hdPage, () => JSON.parse(localStorage.getItem('yz-test-save')).data.location === 'pasar');
+  await verifyMarketTrip(hdPage);
   await hdPage.close();
+  await verifyMobileTrip();
   }
 
   if (process.env.FARM_GAME_UI_HD_ONLY === '1') {
     assert.equal(errors.length,0,errors.join('\n'));
-    console.log('PSL-02 HD desktop/mobile, farm, poultry, warung trade and door actions: PASS');
+    if (process.env.FARM_GAME_UI_HD_TRAVEL_ONLY === '1') console.log('HD desktop/mobile market round trip and seed purchase: PASS');
+    else console.log('PSL-02 HD desktop/mobile, farm, poultry, warung trade and door actions: PASS');
   } else {
 
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion:"reduce" });
