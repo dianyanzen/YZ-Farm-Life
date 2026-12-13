@@ -1,5 +1,12 @@
 # AGENTS.md — YZ Farm Life
 
+## Operation Finish PSL-02 | 13 December 2026
+
+Issue #10 freezes all Vercel activity for this cycle, including Tester, previews and settings. Use isolated Docker QA and local synthetic Supabase accounts. Verify the authenticated HD game separately from Lab and Classic. Keep Git deployments disabled and include [skip vercel] on commits. All release and owner review gates remain in force.
+
+Project Lab owns HD visuals and placement. The shared game model owns mechanics and saves. Use individual HD pixel art files, cardinal buildings, a mobile D-pad without a virtual joystick, keyboard and pointer input, compact controls below the world and contextual help in YZ Phone. These decisions override earlier conflicting guidance for this cycle.
+
+
 Current policy: 6 December 2026. Read the relevant sections and linked domain contracts before editing. This file is the operational contract for the standalone game. Historical checkpoints, detailed failed runs and superseded instructions remain available in [the previous revision](https://github.com/dianyanzen/YZ-Farm-Life/blob/299bcb216864c6a557dfe631077c67bb9e917cb6/AGENTS.md) and the linked evidence. Do not treat old status notes as current instructions.
 
 ## 1. Project scope and current decisions

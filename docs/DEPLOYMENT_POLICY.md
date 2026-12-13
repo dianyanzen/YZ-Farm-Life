@@ -1,5 +1,12 @@
 # YZ Farm Life deployment policy
 
+## Operation Finish PSL-02 | 13 December 2026
+
+Issue #10 freezes all Vercel activity for this cycle, including Tester, previews and settings. Use isolated Docker QA and local synthetic Supabase accounts. Verify the authenticated HD game separately from Lab and Classic. Keep Git deployments disabled and include [skip vercel] on commits. All release and owner review gates remain in force.
+
+Project Lab owns HD visuals and placement. The shared game model owns mechanics and saves. Use individual HD pixel art files, cardinal buildings, a mobile D-pad without a virtual joystick, keyboard and pointer input, compact controls below the world and contextual help in YZ Phone. These decisions override earlier conflicting guidance for this cycle.
+
+
 Last reviewed: 6 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
 
 ## Permanent targets

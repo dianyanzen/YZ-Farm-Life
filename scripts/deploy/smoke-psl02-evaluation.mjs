@@ -313,6 +313,12 @@ try {
     }
     report.collision = { ...collision, ...route };
     const roadVisualRules = await page.evaluate(() => {
+      const trail = document.createElement("canvas");
+      trail.width = MW;
+      trail.height = MH;
+      const surface = trail.getContext("2d");
+      paintFarmTrail(surface);
+      const painted = (x,y) => surface.getImageData(x,y,1,1).data[3] > 0;
       const junctionX = core.D.roads[2].c[3][0] * MW;
       ctx.save();
       try {
@@ -322,6 +328,7 @@ try {
           bothApproachesPainted: [-1,1].every(side =>
             ctx.isPointInPath(villageRoadClip, junctionX, mainRoadY+side*(mainRoadHalfWidth+2))),
           laneNarrower: roadArtWidths[2]*MW < roadArtWidths[0]*MH,
+          connectedTrail: painted(150,110) && painted(230,90) && painted(270,170) && !painted(150,132),
           extraTrailRemoved: typeof paintConnectedFootpath === "undefined",
           papayaTallerThanA01: codexCandidateImages.get("papaya-west").geometry.visibleHeight >= BODY,
         };
@@ -329,7 +336,7 @@ try {
     });
     assert.deepEqual(roadVisualRules, {
       asphaltKeepsJunction:true, bothApproachesPainted:true, laneNarrower:true,
-      extraTrailRemoved:true, papayaTallerThanA01:true,
+      connectedTrail:true, extraTrailRemoved:true, papayaTallerThanA01:true,
     }, "road hierarchy, front yard and papaya scale visual preflight");
     return page;
   }

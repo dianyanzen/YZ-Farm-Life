@@ -1,5 +1,12 @@
 # End-to-end release work order
 
+## Operation Finish PSL-02 | 13 December 2026
+
+Issue #10 freezes all Vercel activity for this cycle, including Tester, previews and settings. Use isolated Docker QA and local synthetic Supabase accounts. Verify the authenticated HD game separately from Lab and Classic. Keep Git deployments disabled and include [skip vercel] on commits. All release and owner review gates remain in force.
+
+Project Lab owns HD visuals and placement. The shared game model owns mechanics and saves. Use individual HD pixel art files, cardinal buildings, a mobile D-pad without a virtual joystick, keyboard and pointer input, compact controls below the world and contextual help in YZ Phone. These decisions override earlier conflicting guidance for this cycle.
+
+
 Tester-first candidate QA (6 December, owner decision): use the existing Vercel Tester as the primary public visual and functional review environment for buildable HD replacement candidates, including actual shared game runtime components when isolated with synthetic fixtures. A full Official release PASS is not a precondition for scoped Tester builds. Execute build-time portable Chromium/Playwright or another authorized browser runner; require scoped build, security, publication rights and anonymous smoke checks before assigning the stable Tester domain. Preserve rollback, exact source SHA(s), test scope and owner visual approval separately. Tester stays anonymous, client-only, without production auth/database modules, APIs, secrets or real saves. No additional permanent project/domain, automatic Git deployment, or release-gate waiver. Do not claim a lab or module test proves full runtime parity. Official remains gated; Docker remains isolated QA. This clarifies historical Issue #10 Vercel restrictions as Official-only.
 
 Current source status: PR #19 is merged into main as an unreleased source candidate. Issue #10 remains open. The strict asset and final release gates remain outstanding. Read AGENTS.md and the current [deployment policy](../DEPLOYMENT_POLICY.md).
