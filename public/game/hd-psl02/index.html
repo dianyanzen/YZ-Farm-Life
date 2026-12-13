@@ -785,7 +785,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
    else if(target?.[0]==="coop")postToParent("action",{payload:{action:"poultry",command:"collect",position}});
    else if(target?.[0]==="warung")postToParent("action",{payload:{action:"warung",position}});
    else if(core.farm(x,y)){
-    const p=s.plots[x+","+y],tool=$("tool").value,command=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
+    const command=farmCommand(x,y);
     if(command)postToParent("action",{payload:{action:"farm",command,tile:{x,y},direction:directionFromCore(d),position}});
    }
    return;
@@ -886,7 +886,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function facingAction(){if(world.hidden||gameMenu.open)return;cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);
  if(EMBEDDED&&rodSelected&&canCastHere()){postToParent("action",{payload:{action:"fish",position:bridgePosition()}});return}
  if(EMBEDDED&&kind==="farm"){
-  const p=s.plots[x+","+y],tool=$("tool").value,command=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
+  const command=farmCommand(x,y);
   if(command)postToParent("action",{payload:{action:"farm",command,tile:{x,y},direction:directionFromCore(s.dir),position:bridgePosition()}});
   else status("Pilih alat sesuai kondisi petak.");
   return;
@@ -1936,13 +1936,32 @@ function bridgePosition() {
   return { x: pos.x, y: pos.y, dir: directionFromCore(s.dir) };
 }
 
+function farmCommand(x,y) {
+  const plot=s.plots[x+","+y], tool=$("tool").value;
+  if(plot?.stage===3)return "harvest";
+  if(plot?.stage===-1)return "plant";
+  if(!plot && tool==="hoe")return "hoe";
+  return plot?.stage>=0 && tool==="water" ? "water" : null;
+}
+
+function facingHint() {
+  if(rodSelected && canCastHere())return "fish";
+  const [dx,dy]=DIR[s.dir], x=s.x+dx, y=s.y+dy;
+  const person=residentAt(x,y);
+  if(person)return person.id;
+  const kind=context(x,y);
+  if(kind==="farm")return farmCommand(x,y) || "farm";
+  return objectAt(x,y)?.[0] || (kind==="fish" ? null : kind);
+}
+
 function reportBridgePosition(force = false) {
   if (!EMBEDDED) return;
   const position = bridgePosition();
-  const key = [Math.floor(position.x), Math.floor(position.y), position.dir].join(",");
+  const hint = facingHint();
+  const key = [Math.floor(position.x), Math.floor(position.y), position.dir, hint].join(",");
   if (!force && key === lastBridgeSnapshotKey) return;
   lastBridgeSnapshotKey = key;
-  postToParent("snapshot", { snapshot: { position } });
+  postToParent("snapshot", { snapshot: { position, hint } });
 }
 
 function validBridgePosition(value) {
