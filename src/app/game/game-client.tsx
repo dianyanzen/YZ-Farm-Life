@@ -756,8 +756,21 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     setToast("Peta HD belum dapat dibuka. Peta klasik tetap tersedia.");
   }, []);
   useEffect(() => {
-    if (showHdWorld) hdFrameRef.current?.setRun(runMode);
-  }, [showHdWorld, runMode]);
+    if (!showHdWorld || !hdMapReady || movementLocked) return;
+    const restore = () => hdFrameRef.current?.setRun(runMode);
+    const shift = (e:KeyboardEvent) => {
+      if (e.key==="Shift" && !e.repeat) hdFrameRef.current?.setRun(runMode || e.shiftKey);
+    };
+    restore();
+    window.addEventListener("keydown",shift);
+    window.addEventListener("keyup",shift);
+    window.addEventListener("blur",restore);
+    return () => {
+      window.removeEventListener("keydown",shift);
+      window.removeEventListener("keyup",shift);
+      window.removeEventListener("blur",restore);
+    };
+  }, [showHdWorld, hdMapReady, movementLocked, runMode]);
 
   const action=useCallback(()=>{
     if(controlsLocked || crossing.current || field.moving) return;
