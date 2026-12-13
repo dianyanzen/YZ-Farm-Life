@@ -1114,8 +1114,11 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   length:2.7+(i%7)*.78,speed:6+(i%6)*1.15,glint:i%3===0,
  }));
  function riverFlowSample(p,time){
-  const y=(p.phase+time*p.speed)%MH,index=Math.min(119,Math.floor(y/MH*120));
-  const a=riverFlowProfile[index],b=riverFlowProfile[index+1],t=(y-a.y)/(b.y-a.y);
+  const phase=Number.isFinite(p?.phase)?p.phase:0,speed=Number.isFinite(p?.speed)?p.speed:0;
+  const raw=(phase+(Number.isFinite(time)?time:0)*speed)%MH,y=Number.isFinite(raw)?(raw+MH)%MH:0;
+  const index=Math.max(0,Math.min(riverFlowProfile.length-2,Math.floor(y/MH*(riverFlowProfile.length-1))));
+  const a=riverFlowProfile[index],b=riverFlowProfile[index+1];if(!a||!b)return{x:0,y};
+  const t=(y-a.y)/(b.y-a.y);
   const x=a.x+(b.x-a.x)*t;
   return {x:x+(a.r+(b.r-a.r)*t)*p.side,y};
  }
