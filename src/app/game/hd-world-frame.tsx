@@ -17,7 +17,7 @@ import type { FishingOutcome, RiverFishId } from "@/lib/game/model";
 
 const CHANNEL = "yz-farm-life-hd-runtime";
 
-export type HdRuntimeSnapshot = { position: HdPosition };
+export type HdRuntimeSnapshot = { position: HdPosition; hint: string };
 export type HdRuntimeAction =
   | { action:"resident"; id:FieldActor; position:HdPosition }
   | { action: "farm"; command: "hoe" | "plant" | "water" | "harvest"; tile: { x: number; y: number }; direction: HdDirection; position: HdPosition }
@@ -184,8 +184,8 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
       }
       if (!readyRef.current) return;
       if (message.type === "snapshot") {
-        const snapshot = message.snapshot as { position?: unknown } | null;
-        if (snapshot && validPosition(snapshot.position)) onSnapshotRef.current({ position: snapshot.position });
+        const snapshot = message.snapshot as { position?: unknown; hint?: unknown } | null;
+        if (snapshot && validPosition(snapshot.position)) onSnapshotRef.current({ position: snapshot.position, hint: typeof snapshot.hint==="string" ? snapshot.hint : "" });
       } else if (message.type === "action") {
         const payload = message.payload as HdRuntimeAction | null;
         if (payload && typeof payload === "object" && "position" in payload && validPosition(payload.position) &&

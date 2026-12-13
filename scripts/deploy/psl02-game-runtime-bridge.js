@@ -59,13 +59,32 @@ function bridgePosition() {
   return { x: pos.x, y: pos.y, dir: directionFromCore(s.dir) };
 }
 
+function farmCommand(x,y) {
+  const plot=s.plots[x+","+y], tool=$("tool").value;
+  if(plot?.stage===3)return "harvest";
+  if(plot?.stage===-1)return "plant";
+  if(!plot && tool==="hoe")return "hoe";
+  return plot?.stage>=0 && tool==="water" ? "water" : null;
+}
+
+function facingHint() {
+  if(rodSelected && canCastHere())return "fish";
+  const [dx,dy]=DIR[s.dir], x=s.x+dx, y=s.y+dy;
+  const person=residentAt(x,y);
+  if(person)return person.id;
+  const kind=context(x,y);
+  if(kind==="farm")return farmCommand(x,y) || "farm";
+  return objectAt(x,y)?.[0] || (kind==="fish" ? null : kind);
+}
+
 function reportBridgePosition(force = false) {
   if (!EMBEDDED) return;
   const position = bridgePosition();
-  const key = [Math.floor(position.x), Math.floor(position.y), position.dir].join(",");
+  const hint = facingHint();
+  const key = [Math.floor(position.x), Math.floor(position.y), position.dir, hint].join(",");
   if (!force && key === lastBridgeSnapshotKey) return;
   lastBridgeSnapshotKey = key;
-  postToParent("snapshot", { snapshot: { position } });
+  postToParent("snapshot", { snapshot: { position, hint } });
 }
 
 function validBridgePosition(value) {

@@ -34,7 +34,7 @@ import ToolWarehouse from "./tool-warehouse";
 import SluiceCutscene from "./sluice-cutscene";
 import {FishingScene} from "./fishing-scene";
 import { facingResident } from "@/lib/game/hd-residents";
-import { HdWorldFrame, type HdRuntimeAction, type HdWorldHandle } from "./hd-world-frame";
+import { HdWorldFrame, type HdRuntimeSnapshot, type HdRuntimeAction, type HdWorldHandle } from "./hd-world-frame";
 import { psl02FarmProjection } from "@/lib/game/farm-projection.mjs";
 import { applyHdPoultryAction } from "@/lib/game/hd-poultry";
 import { buyHdWarungItem, interactHdWarung, sellHdEggsToInggit } from "@/lib/game/hd-warung";
@@ -90,6 +90,15 @@ function DirectionButton({ direction, label, symbol, press, release, step }: {
     onLostPointerCapture={() => release(id)}
     onClick={event => { if (event.detail === 0) step(direction); }}><span aria-hidden="true" className="yzg-arrow">{symbol}</span></button>;
 }
+
+const hdPrompts: Record<string, [string,string]> = {
+  home:["Masuk rumah","MASUK"], shed:["Masuk gudang","MASUK"],
+  faucet:["Periksa keran irigasi","KERAN"], nursery:["Periksa persemaian","CEK"],
+  feeder:["Beri makan ayam","PAKAN"], coop:["Periksa telur","AMBIL"],
+  fish:["Lempar kail","PANCING"], hoe:["Cangkul tanah","CANGKUL"],
+  water:["Siram tanaman","SIRAM"], plant:["Tanam benih","TANAM"],
+  harvest:["Panen tanaman","PANEN"], farm:["Pilih alat untuk petak ini","ALAT"],
+};
 
 export default function GameClient({ engine = "canvas", residents = [], initialMap = "hd", hdMotionQa = false }: {
   engine?: "canvas" | "phaser";
@@ -697,6 +706,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       if (result.state !== simulated) next = { ...result.state, location:current.location, player:current.player, hdPosition:action.position };
     } else if (action.action === "poultry") {
       const result = applyHdPoultryAction(current, action.command);
+      if (hdMotionQa && action.command==="collect" && result.state!==current) playActivity("take");
       message = result.message;
       next = { ...result.state, hdPosition:action.position };
     } else if (action.action === "warung") {
@@ -725,7 +735,9 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     if (message) setToast(message);
   }, [controlsLocked, persist, inspectNursery, beginFishing, showHdWorld, hdMotionQa, playActivity]);
 
-  const handleHdSnapshot = useCallback(({position}: {position: NonNullable<GameState["hdPosition"]>}) => {
+  const [hdHint,setHdHint] = useState("");
+  const handleHdSnapshot = useCallback(({position,hint}: HdRuntimeSnapshot) => {
+    setHdHint(hint);
     setGame(current => {
       const previous = current.hdPosition;
       if (previous && previous.x === position.x && previous.y === position.y && previous.dir === position.dir) return current;
@@ -1033,13 +1045,17 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   const namePattern=new RegExp("\\b("+[...activeNames.keys()]
     .sort((a,b)=>b.length-a.length).join("|")+")\\b","g");
   const display=(message:string)=>message.replace(namePattern,name=>activeNames.get(name)??name);
+  const nearby = showHdWorld && hdMotionQa ? npcHere(game).find(n=>n.id===hdHint) : undefined;
+  const hdPrompt = nearby ? ["Bicara dengan "+display(nearby.name),"BICARA"] :
+    hdHint==="warung" ? (warungCounterStaffed(game.minutes) ? ["Bicara dengan Inggit","BICARA"] : ["Warung Inggit tutup","CEK"]) :
+    Object.hasOwn(hdPrompts,hdHint) ? hdPrompts[hdHint] : undefined;
   const actionLabel = fishingSession?
     fishingSession.phase==="bite"?"Tarik sekarang!":
     fishingSession.phase==="waiting"?"Tunggu sambaran":
     fishingSession.phase==="reeling"?"Sedang menarik ikan":"Melempar kail":
-    showHdWorld ? game.equippedTool==="fishing_rod" ? "Hadap ke sungai untuk memancing" : "Hadapkan ke petak atau objek lalu gunakan aksi" :
+    showHdWorld ? hdPrompt?.[0] ?? (game.equippedTool==="fishing_rod" ? "Hadap ke sungai untuk memancing" : "Hadapkan ke petak atau objek lalu gunakan aksi") :
     display(context.label);
-  const actionVerb = fishingSession ? (fishingSession.phase==="bite"?"TARIK":fishingSession.phase==="waiting"?"TUNGGU":fishingSession.phase==="reeling"?"MENARIK":"LEMPAR") : showHdWorld ? "AKSI" : context.kind==="plant"?"TANAM":
+  const actionVerb = fishingSession ? (fishingSession.phase==="bite"?"TARIK":fishingSession.phase==="waiting"?"TUNGGU":fishingSession.phase==="reeling"?"MENARIK":"LEMPAR") : showHdWorld ? hdPrompt?.[1] ?? "AKSI" : context.kind==="plant"?"TANAM":
     context.kind==="harvest"?"PANEN":context.kind==="farm"?
     (game.equippedTool==="water"?"SIRAM":"CANGKUL"):
     context.kind==="wait"?"INFO":context.kind==="quest-prop"?"PERIKSA":context.kind==="sleep"?"TIDUR":context.kind==="sit"?"DUDUK":
@@ -1241,7 +1257,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                   setSelectedCitizen(null);
                   if (app.id === "chat") setGame(g => ({ ...g, phoneRead: true }));
                 }}><span>{app.icon}{app.id === "chat" && unread && <i/>}</span><b>{app.name}</b></button>)}</div>
-                <div className="yzg-phone-card"><b>Warga di sekitarmu</b><p>{showHdWorld ? "Warga belum hadir di peta HD. Gunakan Peta Klasik untuk bertemu dan menjalankan misi bersama mereka." : npcHere(game).map(n => display(n.name)).join(", ") || "Kamu bisa mencari mereka lewat menu Warga."}</p><button onClick={() => showHdWorld ? setHdMapEnabled(false) : setPhoneTab("characters")}>{showHdWorld ? "Buka Peta Klasik" : "Lihat warga"}</button></div>
+                <div className="yzg-phone-card"><b>Warga di sekitarmu</b><p>{showHdWorld && !hdMotionQa ? "Temui warga di Peta Klasik. Inggit juga melayani di warung saat buka." : npcHere(game).map(n => display(n.name)).join(", ") || "Kamu bisa mencari mereka lewat menu Warga."}</p><button onClick={() => showHdWorld && !hdMotionQa ? setHdMapEnabled(false) : setPhoneTab("characters")}>{showHdWorld && !hdMotionQa ? "Buka Peta Klasik" : "Lihat warga"}</button></div>
                 <div className="yzg-phone-card"><b>Tujuan berikutnya</b><p>{display(journal.objective)}</p><button type="button" onClick={()=>setPhoneTab("chronicle")}>Lihat perjalananmu</button></div>
               </>}
               {phoneTab === "chat" && <>
