@@ -96,7 +96,7 @@ main.hud-ready:fullscreen{width:100%;height:100%}
 #game-menu .menu-actions{display:grid;gap:8px}
 #game-menu a{display:block;background:#513822;color:#fff0cb;text-align:center;text-decoration:none;border:1px solid #bc965f}
 #game-menu :focus-visible,#game-menu-button:focus-visible{outline:3px solid #ffe5a5;outline-offset:2px}
-#fullscreen-state{font-size:12px;color:#e2ddbd}
+#fullscreen-state{font-size:12px;color:#e2ddbd} #phone-guide{margin:12px 0} #phone-guide h3{font-size:17px;margin:8px 0;color:#ffe5a5} #phone-guide details{margin:6px 0;border-bottom:1px solid #6e8a78} #phone-guide summary{padding:10px 0;cursor:pointer;min-height:24px} #phone-guide .phone-guide-card{padding:10px 12px;background:#34291c;border:1px solid #b99057;border-radius:8px} #phone-context{margin:5px 0 0;overflow-wrap:anywhere}
 @media (any-pointer:coarse),(max-width:600px){
  .hud-ready #mobile-controls{padding:6px 10px;gap:6px}
 }
@@ -128,6 +128,68 @@ main.hud-ready:fullscreen{width:100%;height:100%}
  .hud-ready #action-row{flex:0 0 auto;gap:4px}
  .hud-ready #action-button,.hud-ready #run-button{width:44px;height:44px}
 }
+/* Legacy HUD palette and placement for the anonymous HD Tester lab. */
+main.hud-ready{display:flex;flex-direction:column;gap:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden;background:#eae7d6;color:#193b2d}
+main.hud-ready:fullscreen{width:100%;height:100%}
+.hud-ready>h1,.hud-ready>.psl-note,.hud-ready>#tester-ready{display:none}
+#psl-hud,#psl-controls,#hotbar,#mobile-controls{display:none}
+main.hud-ready #psl-hud{position:static;inset:auto;display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;width:100%;padding:8px 14px;background:#223c30;color:#f3e9c8;border:0;border-radius:0;box-shadow:none;pointer-events:auto}
+main.hud-ready #psl-hud .psl-stats{display:flex;align-items:center;justify-content:flex-start;gap:.6em;margin:0;white-space:nowrap;flex-wrap:wrap;color:#f3e9c8;font:800 clamp(11px,1.25vw,14px) monospace}
+main.hud-ready #psl-hud .psl-stats span+span{border-left:1px solid #a8b99d;padding-left:.6em}
+main.hud-ready #psl-view{position:relative;isolation:isolate;display:flex;flex:1 1 auto;flex-direction:column;min-height:0;width:100%;border:0;border-radius:0;overflow:hidden;background:#86b07a}
+main.hud-ready #world{width:100%;height:100%;max-height:none;min-height:0;flex:1 1 auto;aspect-ratio:auto;object-fit:fill;display:block;border:0}
+main.hud-ready #psl-controls{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:8px 12px;background:#f4f1df;color:#193b2d;border:0;border-top:1px solid #d0d8c8;border-radius:0;pointer-events:auto}
+main.hud-ready #psl-place{font-size:14px;font-weight:900;white-space:nowrap}
+main.hud-ready #interaction{flex:1 1 180px;min-width:0;min-height:1.25em;margin:0;color:#55705e;font-size:12px;line-height:1.4}
+main.hud-ready #psl-tool{display:inline-flex;align-items:center;gap:8px;margin:0;padding:0;background:none;border:0;color:#193b2d;font-weight:800;white-space:nowrap}
+main.hud-ready #tool{min-height:42px;margin:0;padding:6px 10px;background:#fffefa;color:#3e593f;border:2px solid #c2ccae;border-radius:9px;font-weight:800}
+main.hud-ready #farm-note{display:none}
+main.hud-ready #hotbar{position:static;inset:auto;transform:none;display:flex;flex:0 0 auto;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:7px;box-sizing:border-box;width:100%;padding:8px 12px;background:#f4f1df;border:0;border-top:1px solid #e0e4d7;pointer-events:auto}
+main.hud-ready #hotbar [data-tool]{display:inline-flex;align-items:center;gap:7px;min-width:75px;min-height:44px;margin:0;padding:8px 11px;background:#fffefa;border:2px solid #c2ccae;border-radius:10px;color:#3e593f;font-size:12px;font-weight:800;white-space:nowrap}
+main.hud-ready #hotbar [data-tool] span{display:grid;place-items:center;min-width:20px;height:20px;padding:0 3px;background:#e2e9d4;border-radius:5px;color:#3e593f;font:900 10px monospace}
+main.hud-ready #hotbar [data-tool][aria-pressed="true"]{border-color:#3b7752;background:#dbeacb;box-shadow:inset 0 0 0 1px #3b7752}
+main.hud-ready #game-menu-button{position:static;inset:auto;z-index:auto;min-width:72px;min-height:44px;margin:0;padding:8px 13px;background:#274b37;color:#fff8d8;border:1px solid #274b37;border-radius:9px;font-weight:800}
+main.hud-ready #fullscreen-toolbar-button{min-height:44px;margin:0;padding:8px 12px;background:#e4e9d8;border:1px solid #c1cdb3;border-radius:9px;color:#3a5540;font-size:12px;font-weight:800}
+main.hud-ready #mobile-controls{display:block;position:static;inset:auto;transform:none;flex:0 0 auto;padding:0;background:#e4e9d7;border-top:1px solid #c8d2b6;pointer-events:auto}
+main.hud-ready #action-row{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:100%;margin:0;padding:8px 18px 12px;pointer-events:auto}
+main.hud-ready #wasd-pad{display:grid;grid-template-columns:repeat(3,49px);grid-template-rows:repeat(3,44px);gap:2px;flex:none}
+main.hud-ready #wasd-pad button{box-sizing:border-box;min-width:44px;min-height:44px;width:49px;height:44px;margin:0;padding:0;background:#2f4c40;border:2px solid #b5c6a7;border-radius:7px;color:#fff3d4;font-weight:900;touch-action:manipulation}
+main.hud-ready #wasd-pad [data-move="back"]{grid-column:2;grid-row:1}
+main.hud-ready #wasd-pad [data-move="left"]{grid-column:1;grid-row:2}
+main.hud-ready #wasd-pad [data-move="front"]{grid-column:2;grid-row:3}
+main.hud-ready #wasd-pad [data-move="right"]{grid-column:3;grid-row:2}
+main.hud-ready #actions{display:flex;align-items:center;gap:12px}
+main.hud-ready #mobile-controls #run-button{min-width:64px;min-height:44px;width:auto;height:auto;margin:0;padding:10px 14px;background:#e4e9d8;border:2px solid #b5c6a7;border-radius:9px;color:#3a5540;font-weight:800}
+main.hud-ready #mobile-controls #action-button{box-sizing:border-box;width:72px;height:72px;min-width:64px;min-height:64px;margin:0;padding:0;border-radius:50%;background:#b76b52;border:5px solid #efcc9e;color:#fff5e9;font-weight:1000;font-size:22px;box-shadow:0 4px 0 #814e39}
+main.hud-ready #game-menu{box-sizing:border-box;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);padding:18px;border:2px solid #b5c6a7;border-radius:14px;background:#f4f1df;color:#193b2d;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 55px #143c2e55}
+main.hud-ready #game-menu::backdrop{background:#10271fb5}
+main.hud-ready #game-menu h2{margin:0 0 10px;color:#234a31;font:700 24px Georgia,serif}
+main.hud-ready #game-menu button{background:#376e4d;color:#fff8dc;border:1px solid #2f6144;font-weight:800}
+main.hud-ready #game-menu a{background:#e4e9d8;color:#315542;text-decoration:none;border:1px solid #c1cdb3}
+main.hud-ready #hotbar button:focus-visible,main.hud-ready #psl-controls button:focus-visible,main.hud-ready #action-row button:focus-visible{outline:3px solid #b47421;outline-offset:2px}
+@media (min-width:850px) and (pointer:fine){main.hud-ready #mobile-controls{display:none}}
+@media (max-width:700px){
+ main.hud-ready #psl-hud{gap:4px;padding:7px 9px;flex-wrap:wrap}
+ main.hud-ready #psl-hud .psl-stats{justify-content:flex-start;gap:4px;font-size:11px}
+ main.hud-ready #psl-hud .psl-stats span+span{padding-left:4px}
+ main.hud-ready #psl-controls{gap:6px;padding:7px 8px}
+ main.hud-ready #interaction{flex-basis:100%;font-size:11px}
+ main.hud-ready #hotbar{justify-content:space-between;gap:4px;padding:7px 8px}
+ main.hud-ready #hotbar [data-tool]{flex:1 1 auto;justify-content:center;min-width:0;padding:7px 6px;font-size:11px}
+ main.hud-ready #action-row{padding:6px 10px 10px}
+ main.hud-ready #wasd-pad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,44px)}
+ main.hud-ready #wasd-pad button{width:46px;height:44px}
+ main.hud-ready #actions{gap:8px}
+ main.hud-ready #mobile-controls #action-button{width:64px;height:64px}
+}
+@media (orientation:landscape) and (max-height:600px){
+ main.hud-ready #psl-hud{padding:4px 10px}
+ main.hud-ready #psl-controls{padding:4px 8px}
+ main.hud-ready #interaction{display:none}
+ main.hud-ready #hotbar{padding:4px 8px;gap:4px}
+ main.hud-ready #hotbar [data-tool]{min-height:40px;padding:5px 8px}
+ main.hud-ready #action-row{padding:4px 10px}
+}
 #boot-splash{position:fixed;inset:0;z-index:200;display:grid;place-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#294635,#14271e 70%);color:#f2d79a}
  #boot-splash[hidden]{display:none}#boot-splash strong{font:700 clamp(30px,6vw,52px) Georgia,serif}
  #boot-splash p{color:#e8dfc9;margin:14px auto 4px}#boot-splash button{margin:16px auto 0}
@@ -138,27 +200,11 @@ main>h1,main>.psl-note,main>#tester-ready,#psl-hud,#mobile-controls,#psl-control
 #world{position:absolute!important;inset:0!important;box-sizing:border-box!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;aspect-ratio:auto!important;object-fit:contain!important;touch-action:none!important}
 #world[hidden]{display:none!important}#world:not([hidden]){display:block!important}
 #boot-splash{position:fixed!important;inset:0!important;z-index:999!important;display:grid!important;place-content:center!important;gap:10px!important;margin:0!important;padding:24px!important;background:#829b62!important;color:#203829!important;text-align:center!important}
-#boot-splash[hidden]{display:none!important}#boot-splash p{margin:0}</style><main><section id="boot-splash" aria-label="Memuat kebun" aria-busy="true"><strong>YZ Farm Life</strong><p id="tester-ready" role="status">Menyiapkan karakter dan kebun…</p><button id="boot-retry" hidden>Coba lagi</button></section><h1>Kebun Yanzen</h1><p class="psl-note">Pasirluyu · PSL-02 · Pratinjau eksperimental</p><details hidden><summary>Impor aset kandidat & debug renderer</summary><div class="asset-controls"><label>Folder frame (V3 / baseline lama) <input id="files" type="file" multiple webkitdirectory></label><label>Kamera v0.9 <select id="hd-camera"><option value="0">0°</option><option value="15">15°</option><option value="25" selected>25°</option></select></label><small id="camera-note">25° target; belum ada frame yang dimuat.</small></div><section class="asset-controls"><label>Artwork lingkungan (folder QA 22 PNG) <input id="environment-files" type="file" multiple webkitdirectory></label><label><span><input id="blueprint-only" type="checkbox"> Tampilkan blockout saja</span></label><small id="environment-status" role="status">22 komponen kandidat dari GitHub; belum dimuat. Blockout tidak dianggap artwork final.</small></section><section class="asset-controls"><label>Gait pilot 48 PNG (opsional)<input id="gait-files" type="file" multiple webkitdirectory></label><label><span><input id="gait-preview" type="checkbox" disabled> Bandingkan gait 6 fase</span></label><small id="gait-status" role="status">Pilot belum dimuat. 40 teknis lulus; 8 running anchor BLOCKED; bukan approval.</small></section><p id="status" role="status">Belum ada aset. Gerakan dan collision fixture tetap bisa diuji.</p></details><section id="psl-view" aria-label="Kebun Pasirluyu">
-<div id="psl-hud" role="group" aria-label="Status kebun"><p class="psl-stats"><span>Hari <b id="psl-day">1</b></span><span id="psl-weather">Cerah</span><span>Bibit <b id="psl-seeds">12</b></span><span>Panen <b id="psl-harvest">0</b></span></p></div>
-<canvas hidden id="world" width="1280" height="640" aria-label="Kebun Pasirluyu, ketuk tujuan" tabindex="0"></canvas>
-<div id="mobile-controls" aria-label="Kontrol permainan">
-  <div id="hotbar" role="group" aria-label="Pilih alat">
-    <button type="button" data-tool="hand" aria-pressed="false">Tangan</button>
-    <button type="button" data-tool="hoe" aria-pressed="true">Cangkul</button>
-    <button type="button" data-tool="water" aria-pressed="false">Gembor</button>
-    <button type="button" id="game-menu-button" aria-label="Menu permainan" aria-haspopup="dialog">Menu</button>
-  </div>
-  <div id="action-row">
-    <div id="wasd-pad" role="group" aria-label="Tombol gerak WASD">
-      <button type="button" data-move="back" aria-label="W: atas" aria-pressed="false">W</button>
-      <button type="button" data-move="left" aria-label="A: kiri" aria-pressed="false">A</button>
-      <button type="button" data-move="front" aria-label="S: bawah" aria-pressed="false">S</button>
-      <button type="button" data-move="right" aria-label="D: kanan" aria-pressed="false">D</button>
-    </div>
-    <div id="actions"><button type="button" id="run-button" aria-pressed="false" aria-label="Mode lari">Lari</button><button type="button" id="action-button" aria-label="Gunakan alat atau interaksi">Aksi</button></div>
-  </div>
-</div>
-</section><div id="psl-controls"><p id="interaction" role="status">Gunakan WASD atau ketuk tujuan. Aksi: gunakan alat. Lari: ganti kecepatan.</p><p id="farm-note" class="farm-note">Cangkul, tanam, siram, lalu istirahat. Hujan dan keran menjaga kelembapan; timun dapat dipanen kembali hingga empat kali.</p><label id="psl-tool">Alat <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">Menu permainan</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
+#boot-splash[hidden]{display:none!important}#boot-splash p{margin:0}</style><main><section id="boot-splash" aria-label="Memuat kebun" aria-busy="true"><strong>YZ Farm Life</strong><p id="tester-ready" role="status">Menyiapkan karakter dan kebun…</p><button id="boot-retry" hidden>Coba lagi</button></section><h1>Kebun Yanzen</h1><p class="psl-note">Pasirluyu · PSL-02 · Pratinjau eksperimental</p><details hidden><summary>Impor aset kandidat & debug renderer</summary><div class="asset-controls"><label>Folder frame (V3 / baseline lama) <input id="files" type="file" multiple webkitdirectory></label><label>Kamera v0.9 <select id="hd-camera"><option value="0">0°</option><option value="15">15°</option><option value="25" selected>25°</option></select></label><small id="camera-note">25° target; belum ada frame yang dimuat.</small></div><section class="asset-controls"><label>Artwork lingkungan (folder QA 22 PNG) <input id="environment-files" type="file" multiple webkitdirectory></label><label><span><input id="blueprint-only" type="checkbox"> Tampilkan blockout saja</span></label><small id="environment-status" role="status">22 komponen kandidat dari GitHub; belum dimuat. Blockout tidak dianggap artwork final.</small></section><section class="asset-controls"><label>Gait pilot 48 PNG (opsional)<input id="gait-files" type="file" multiple webkitdirectory></label><label><span><input id="gait-preview" type="checkbox" disabled> Bandingkan gait 6 fase</span></label><small id="gait-status" role="status">Pilot belum dimuat. 40 teknis lulus; 8 running anchor BLOCKED; bukan approval.</small></section><p id="status" role="status">Belum ada aset. Gerakan dan collision fixture tetap bisa diuji.</p></details><div id="psl-hud" role="group" aria-label="Status kebun"><p class="psl-stats"><span>Hari <b id="psl-day">1</b></span><span id="psl-weather">Cerah</span><span>Bibit <b id="psl-seeds">12</b></span><span>Panen <b id="psl-harvest">0</b></span></p></div>
+<section id="psl-view" aria-label="Kebun Pasirluyu"><canvas hidden id="world" width="1280" height="640" aria-label="Kebun Pasirluyu, ketuk tujuan" tabindex="0"></canvas></section>
+<div id="psl-controls" aria-label="Alat dan status kebun"><strong id="psl-place">Kebun Yanzen</strong><label id="psl-tool">Alat di tangan <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label><p id="interaction" role="status"></p></div>
+<div id="hotbar" role="group" aria-label="Pilih alat"><button type="button" data-tool="hoe" aria-pressed="true"><span>1</span>Cangkul</button><button type="button" data-tool="water" aria-pressed="false"><span>2</span>Gembor</button><button type="button" data-tool="hand" aria-pressed="false"><span>3</span>Tangan</button><button type="button" id="game-menu-button" aria-label="Buka YZ Phone" aria-haspopup="dialog">YZ Phone</button><button type="button" id="fullscreen-toolbar-button" aria-pressed="false">Layar penuh</button></div>
+<div id="mobile-controls" aria-label="Kontrol permainan"><div id="action-row"><div id="wasd-pad" role="group" aria-label="Tombol gerak WASD"><button type="button" data-move="back" aria-label="W: atas" aria-pressed="false">▲</button><button type="button" data-move="left" aria-label="A: kiri" aria-pressed="false">◀</button><button type="button" data-move="front" aria-label="S: bawah" aria-pressed="false">▼</button><button type="button" data-move="right" aria-label="D: kanan" aria-pressed="false">▶</button></div><div id="actions"><button type="button" id="run-button" aria-pressed="false" aria-label="Mode lari">Lari</button><button type="button" id="action-button" aria-label="Gunakan alat atau interaksi">Aksi</button></div></div></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">YZ Phone</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><section id="phone-guide" aria-labelledby="phone-guide-title"><h3 id="phone-guide-title">Panduan kebun</h3><div class="phone-guide-card"><small>Catatan kebun saat ini</small><p id="phone-context" aria-live="polite"></p></div><details><summary>Berjalan dan berinteraksi</summary><p>Gunakan WASD atau ketuk tujuan. Di HP, gunakan tombol arah. Hadap objek lalu tekan E atau Aksi. Ketuk petak untuk mendekat dan berinteraksi.</p><p>Tekan P untuk membuka YZ Phone. Tahan Shift atau aktifkan Lari agar bergerak lebih cepat.</p></details><details><summary>Menyiapkan tanah dan benih</summary><p>Pilih cangkul, lalu olah petak kosong. Setelah tanah gembur, tekan Aksi lagi untuk menanam benih timun.</p></details><details><summary>Air untuk tanaman</summary><p>Pilih gembor untuk menyiram tanaman yang kering. Tanah yang sudah basah tidak perlu disiram lagi hari ini. Keran di sisi kebun juga dapat mengalirkan air ke petak.</p></details><details><summary>Istirahat dan panen</summary><p>Gunakan Aksi di depan pintu rumah untuk berganti hari. Tanaman yang mendapat air akan tumbuh. Panen timun matang dengan Aksi; tanaman yang masih produktif dapat dirawat kembali.</p></details></section><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
 /* BEGIN SHARED FARM RULES */
 const sharedFarm=(()=>{const module={exports:{}};
 /** Shared crop rules: canonical coordinates, no navigation, authentication or persistence. */
@@ -724,13 +770,16 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function status(t){$("interaction").textContent=t}
  function cancel(){queue=[];pending=null;autoRun=false}
  function release(){keysDown.clear();held=null;shift=false;stopPad();clearHudTouches();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
- function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":x===11&&y===4?"shed":core.farm(x,y)?"farm":null}
+ function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":x===11&&y===4?"shed":core.farm(x,y)?"farm":EMBEDDED&&rodSelected&&isCastWater(x,y)?"fish":null}
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
   if(EMBEDDED){
+   if(runtimePaused)return;
    const position=bridgePosition(),home=core.D.targets.home,shed=core.D.targets.shed,faucet=core.D.objects.find(o=>o[0]==="faucet"),target=objectAt(x,y);
    if(x===home[0]&&y===home[1])postToParent("action",{payload:{action:"enter-home",position}});
    else if(x===shed[0]&&y===shed[1])postToParent("action",{payload:{action:"enter-shed",position}});
    else if(faucet&&x===faucet[2]&&y===faucet[3])postToParent("action",{payload:{action:"irrigate",position}});
+   else if(target?.[0]==="nursery")postToParent("action",{payload:{action:"nursery",position}});
+   else if(kind==="fish"&&canCastHere())postToParent("action",{payload:{action:"fish",position}});
    else if(target?.[0]==="feeder")postToParent("action",{payload:{action:"poultry",command:"feed",position}});
    else if(target?.[0]==="coop")postToParent("action",{payload:{action:"poultry",command:"collect",position}});
    else if(target?.[0]==="warung")postToParent("action",{payload:{action:"warung",position}});
@@ -834,6 +883,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  addEventListener("pagehide",release);
  for(const event of ["resize","scroll"])window.visualViewport?.addEventListener(event,stopPad);
  function facingAction(){if(world.hidden||gameMenu.open)return;cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);
+ if(EMBEDDED&&rodSelected&&canCastHere()){postToParent("action",{payload:{action:"fish",position:bridgePosition()}});return}
  if(EMBEDDED&&kind==="farm"){
   const p=s.plots[x+","+y],tool=$("tool").value,command=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
   if(command)postToParent("action",{payload:{action:"farm",command,tile:{x,y},direction:directionFromCore(s.dir),position:bridgePosition()}});
@@ -858,17 +908,30 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function syncTools(){for(const b of toolButtons)b.setAttribute("aria-pressed",String(b.dataset.tool===$("tool").value))}
  for(const b of toolButtons)bindHudButton(b,()=>{if(gameMenu.open||world.hidden)return;$("tool").value=b.dataset.tool;syncTools();world.focus({preventScroll:true})});$("tool").addEventListener("change",syncTools);syncTools();
  const gameMenu=$("game-menu"),gameRoot=document.querySelector("main");
- function fullscreenLabel(){const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;const supported=Boolean(gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen);$("fullscreen-button").textContent=active?"Keluar layar penuh":"Layar penuh";$("fullscreen-button").disabled=!supported&&!active;$("fullscreen-state").textContent=active?"Layar penuh aktif.":supported?"Tampilan memenuhi viewport. Aktifkan layar penuh untuk menyembunyikan antarmuka browser jika didukung.":"Browser ini memakai tampilan imersif sesuai area layar yang tersedia."}
+ function fullscreenLabel(){const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;const supported=Boolean(gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen),label=active?"Keluar layar penuh":"Layar penuh";$("fullscreen-button").textContent=label;$("fullscreen-button").disabled=!supported&&!active;$("fullscreen-toolbar-button").textContent=label;$("fullscreen-toolbar-button").disabled=!supported&&!active;$("fullscreen-toolbar-button").setAttribute("aria-pressed",String(active));$("fullscreen-state").textContent=active?"Layar penuh aktif.":supported?"Tampilan memenuhi viewport. Aktifkan layar penuh untuk menyembunyikan antarmuka browser jika didukung.":"Browser ini memakai tampilan imersif sesuai area layar yang tersedia."}
  async function toggleFullscreen(){release();if(gameMenu.open)gameMenu.close();try{const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;if(active){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document)}else{const enter=gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen;if(enter)await enter.call(gameRoot)}fullscreenLabel()}catch{$("fullscreen-state").textContent="Layar penuh tidak tersedia saat ini. Tampilan permainan tetap memenuhi viewport."}resize()}
- function openGameMenu(){if(world.hidden||gameMenu.open)return;release();fullscreenLabel();gameMenu.showModal()}
+ /* BEGIN CONTEXTUAL PHONE GUIDE */
+// Read only the current HD state; never unlock a mechanic or invent a completed task.
+function contextualPhoneNote(state){
+ const plots=Object.values(state.plots);
+ if(plots.some(p=>p.stage===3))return "Ada timun yang sudah matang. Dekati petaknya dan panen dengan Aksi.";
+ if(plots.some(p=>p.stage>=0&&p.stage<3&&!p.wet))return "Sebagian tanah masih kering. Pilih gembor dan siram, atau buka keran di sisi kebun.";
+ if(state.seeds>0&&plots.some(p=>p.stage===-1))return "Ada tanah yang sudah gembur. Dekati petaknya lalu tekan Aksi untuk menanam.";
+ if(plots.some(p=>p.stage>=0&&p.stage<3))return "Tanaman sudah mendapat air. Kamu bisa berkeliling atau beristirahat di pintu rumah untuk berganti hari.";
+ if(state.seeds===0)return "Persediaan benih habis.";
+ if(plots.length<48)return "Masih ada petak kosong. Kalau ingin mulai menanam, pilih cangkul dan olah tanahnya.";
+ return "Kebunmu sudah terisi. Rawat tanaman sesuai kondisinya.";
+}
+/* END CONTEXTUAL PHONE GUIDE */
+ function openGameMenu(){if(world.hidden||gameMenu.open)return;release();$("phone-context").textContent=contextualPhoneNote(s);fullscreenLabel();gameMenu.showModal()}
  function closeGameMenu(){if(gameMenu.open)gameMenu.close()}
  $("game-menu-button").addEventListener("click",openGameMenu);
  $("resume-game").addEventListener("click",closeGameMenu);
- $("fullscreen-button").addEventListener("click",toggleFullscreen);
+ $("fullscreen-button").addEventListener("click",toggleFullscreen);$("fullscreen-toolbar-button").addEventListener("click",toggleFullscreen);
  gameMenu.addEventListener("close",()=>{release();world.focus({preventScroll:true})});
  for(const event of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(event,()=>{release();fullscreenLabel();resize()});
- const keys={w:"back",s:"front",a:"left",d:"right"};
- addEventListener("keydown",e=>{if(gameMenu.open||world.hidden||e.target.matches("input,select,textarea,button")||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift"){shift=true;return}if(k==="Escape"){e.preventDefault();if(EMBEDDED)postToParent("open-phone");else openGameMenu();return}if(k==="e"&&!e.repeat){e.preventDefault();cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);return}const d=keys[k];if(d){e.preventDefault();if(!keysDown.has(k)){cancel();keysDown.set(k,d);held=d}}});
+ const keys={w:"back",s:"front",a:"left",d:"right",ArrowUp:"back",ArrowDown:"front",ArrowLeft:"left",ArrowRight:"right"};
+ addEventListener("keydown",e=>{if(gameMenu.open||world.hidden||e.target.matches("input,select,textarea,button")||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift"){shift=true;return}if(k==="Escape"||k==="p"){e.preventDefault();if(EMBEDDED)postToParent("open-phone");else openGameMenu();return}if(k==="e"&&!e.repeat){e.preventDefault();cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);return}const d=keys[k];if(d){e.preventDefault();if(!keysDown.has(k)){cancel();keysDown.set(k,d);held=d}}});
  addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift")shift=false;keysDown.delete(k);held=[...keysDown.values()].at(-1)||null});addEventListener("blur",release);document.addEventListener("visibilitychange",()=>{if(document.hidden)release()});
  function curve(c,w,color,dash=[],continueAtWorldEdge=false){
   ctx.save();ctx.scale(MW,MH);ctx.beginPath();
@@ -979,6 +1042,25 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   ctx.save();ctx.clip(villageRoadClip);paint([2,3]);ctx.restore();
   // Keep asphalt continuous: there is no village pavement on top of this carriageway.
   paint([0,1],true);
+ }
+
+ // Follow the same tile centres used by the walkability checks. The road and
+ // its shoulder cover the final segment, so stones never overpaint the kerb.
+ const farmTrail=new Path2D();
+ for(const [i,[x,y]] of core.footpath.entries()){
+  const px=(x+.5)*TILE,py=(y+.5)*TILE;
+  if(i===0)farmTrail.moveTo(px,y*TILE);
+  farmTrail.lineTo(px,py);
+ }
+ function paintFarmTrail(context){
+  if($("blueprint-only").checked)return;
+  context.save();
+  context.lineCap="round";context.lineJoin="round";
+  context.lineWidth=TILE*.86;context.strokeStyle="#89754944";context.stroke(farmTrail);
+  context.lineWidth=TILE*.72;context.strokeStyle="#b19a6baa";context.stroke(farmTrail);
+  context.lineWidth=TILE*.60;context.globalAlpha=.74;
+  context.strokeStyle=artMaterial("footpath","#c3ae85");context.stroke(farmTrail);
+  context.restore();
  }
 
  // Door landings are flat surface treatments under existing objects and interactions.
@@ -1262,10 +1344,10 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  // Local visual-only living-world pilot. No gameplay entities or collision mutation.
  // All locations are deterministic, outside authored footprints and transport corridors.
  const sceneryZones=[
-  {id:"house-garden",placements:[["yard-banana",.86,6.25],["jasmine-yard",1.5,4.8],["hibiscus-yard",5.5,4.8],["bougainvillea-yard",6.5,1.8],["fallen-leaf-yard",5.5,6.8]],additions:[["jasmine-yard",8,3.5],["hibiscus-yard",8.5,4.5]]},
+  {id:"house-garden",placements:[["yard-banana",.86,6.25],["jasmine-yard",1.5,4.8],["hibiscus-yard",5.5,4.8],["bougainvillea-yard",6.5,1.8],["fallen-leaf-yard",4.65,6.8]],additions:[["jasmine-yard",8,3.5],["hibiscus-yard",8.5,4.5]]},
   {id:"west-boundary",placements:[["low-shrub-west",1.5,7.8],["grass-farm-edge",1.5,15.8],["farm-weed",1.5,16.8]],additions:[["low-shrub-west",3,7],["grass-farm-edge",3,15]]},
   {id:"working-field-margin",placements:[["river-rock",19.83,17.6],["small-stone-west",11.65,10.6],["wildflower-north",29.5,4.8]],additions:[["wildflower-north",14.5,3.5],["grass-farm-edge",15.5,4]]},
-  {id:"riverbank-habitat",placements:[["fern-river",27.5,8.8],["taro-river",27.5,12.8],["reed-river",27.5,16.8],["moss-river",27.5,10.8],["river-pebble",18.5,14.8]],additions:[["fern-river",28.5,3.5],["taro-river",29.5,4.5],["reed-river",30.5,5.5],["moss-river",28.5,6]]},
+  {id:"riverbank-habitat",placements:[["fern-river",27.5,8.8],["taro-river",27.5,12.8],["reed-river",27.5,16.8],["moss-river",27.5,10.8],["river-pebble",18.5,14.8]],additions:[["fern-river",28.5,3.5],["taro-river",28.5,4.8],["reed-river",30.5,5.5],["moss-river",28.5,6]]},
   {id:"east-orchard-edge",placements:[["flower-shrub-warung",30.5,6.8],["banana-leaf-east",43.5,6.8]],additions:[["grass-farm-edge",40,4],["wildflower-north",41,4.5]]}
  ];
  const reviewScenery=sceneryZones.flatMap(zone=>[...zone.placements,...zone.additions]);
@@ -1456,7 +1538,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   const action=pending;pending=null;act(action.x,action.y,action.kind);
  }
  if(!queue.length&&!active)autoRun=false;
- follow();ctx.setTransform(4,0,0,4,-camera.x*4,-camera.y*4);ctx.imageSmoothingEnabled=true;ctx.drawImage(ground,0,0,MW,MH);if(proceduralImages.size){ctx.save();ctx.globalAlpha=.52;ctx.fillStyle=artMaterial("grass","#91aa69");ctx.fillRect(0,0,MW,MH);ctx.restore()}paintCodexGroundZones();const D=core.D;
+ follow();ctx.setTransform(4,0,0,4,-camera.x*4,-camera.y*4);ctx.imageSmoothingEnabled=true;ctx.drawImage(ground,0,0,MW,MH);if(proceduralImages.size){ctx.save();ctx.globalAlpha=.52;ctx.fillStyle=artMaterial("grass","#91aa69");ctx.fillRect(0,0,MW,MH);ctx.restore()}paintCodexGroundZones();paintFarmTrail(ctx);const D=core.D;
  curve(D.water,.14,"#719052",[],true);
  curve(D.water,.13,artMaterial("bank","#a0ac77",true),[],true);
  curve(D.water,WATER_EDGE,"#336b68",[],true);
@@ -1477,7 +1559,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   depth:py*TILE,
   order:D.objects.length+i,
   draw:()=>paintReviewProp(id,px*TILE,py*TILE)
- })),{depth:y,order:D.objects.length+reviewScenery.length,draw:()=>actor(x,y,active)}].sort((a,b)=>a.depth-b.depth||a.order-b.order);for(const item of ordered)item.draw();livingInsects();paintAmbientFauna();
+ })),{depth:y,order:D.objects.length+reviewScenery.length,draw:()=>{actor(x,y,active);drawBridgeFishing(now)}}].sort((a,b)=>a.depth-b.depth||a.order-b.order);for(const item of ordered)item.draw();livingInsects();paintAmbientFauna();
  if($("grid").checked){for(let j=0;j<core.H;j++)for(let i=0;i<core.W;i++){if(core.blocked(i,j))rect(i*TILE,j*TILE,TILE,TILE,"#a1292944");ctx.strokeStyle="#283c3433";ctx.lineWidth=.5;ctx.strokeRect(i*TILE,j*TILE,TILE,TILE)}}
  if(now-lastReport>250){lastReport=now;loadVisibleCodexCandidates();if(EMBEDDED)reportBridgePosition();$("readout").textContent="HD V2 | "+s.x+","+s.y+" "+s.dir+" | "+clip+" | Hari "+s.day+" | Bibit "+s.seeds+" | Panen "+s.harvest+" | Core "+coreChecks+" PASS";$("perf").textContent="World 1920×960 · viewport "+camera.w*2+"×"+camera.h*2+" · A01 58 world px · "+imgs.size+"/"+(activeCounts.idle_9+activeCounts.walking+activeCounts.running)*4+" kandidat"}refreshPslHud();requestAnimationFrame(draw)}
  $("day").onclick=()=>{release();s=core.nextDay(s);status("Hari berikutnya")};$("reset").onclick=()=>{release();s=core.initial();pos={x:s.x,y:s.y};follow(true);status("Dummy reset")};
@@ -1489,9 +1571,225 @@ const refreshPslHud = (() => {
  $("psl-day").textContent=s.day;$("psl-weather").textContent=sharedFarm.farmWeather(s.day);
  $("psl-seeds").textContent=s.seeds;$("psl-harvest").textContent=s.harvest;};
 })();
+"use strict";
+var sharedFishing = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // src/lib/game/fishing-visuals.ts
+  var fishing_visuals_exports = {};
+  __export(fishing_visuals_exports, {
+    FISHING_CAST_DURATION_MS: () => FISHING_CAST_DURATION_MS,
+    FISHING_REEL_DURATION_MS: () => FISHING_REEL_DURATION_MS,
+    FISHING_TILE_PX: () => FISHING_TILE_PX,
+    drawFishingGear: () => drawFishingGear,
+    fishingGeometry: () => fishingGeometry,
+    fishingPopupLabel: () => fishingPopupLabel,
+    fishingPopupPosition: () => fishingPopupPosition
+  });
+  var FISHING_TILE_PX = 20;
+  var FISHING_CAST_DURATION_MS = 560;
+  var FISHING_REEL_DURATION_MS = 1750;
+  var clamp = (v, low = 0, high = 1) => Math.max(low, Math.min(high, v));
+  var lerp = (a, b, t) => a + (b - a) * t;
+  function fishingPopupLabel(outcome, species) {
+    if (outcome === "caught") return species === "lele" ? "LELE +1" : species === "nila" ? "NILA +1" : "DAPAT IKAN!";
+    return {
+      escaped: "IKAN LEPAS",
+      early: "TERLALU CEPAT",
+      late: "TERLAMBAT",
+      no_bite: "BELUM ADA IKAN",
+      cancelled: "KAIL DIANGKAT"
+    }[outcome];
+  }
+  function fishingGeometry(player, phase, elapsed, reach = 1) {
+    const { dir } = player, age = Math.max(0, elapsed), T = FISHING_TILE_PX;
+    const cx = (player.x + 0.5) * T, cy = (player.y + 0.5) * T;
+    const axes = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } }[dir];
+    const water = { x: cx + axes.x * T * reach, y: cy + axes.y * T * reach };
+    const cast = phase === "casting" ? clamp(age / FISHING_CAST_DURATION_MS) : 1;
+    const pull = phase === "reeling" ? clamp(age / FISHING_REEL_DURATION_MS) : 0;
+    const tug = phase === "bite" ? Math.sin(age / 55) * 1.25 : 0;
+    const spriteFrame = phase === "casting" ? cast < 0.32 ? 0 : cast < 0.73 ? 2 : 1 : phase === "reeling" ? Math.floor(age / 130) % 3 : phase === "bite" ? Math.floor(age / 100) % 3 : 1;
+    const [wristX, wristY] = [[16, 15], [15, 18], [16, 21]][spriteFrame];
+    const shoulder = { x: cx + (dir === "left" ? -5 : dir === "right" ? 5 : 2), y: cy - 4 };
+    const hand = {
+      x: cx + (dir === "left" ? 12 - wristX : wristX - 12),
+      y: cy + wristY - 22 - (dir === "up" ? 2 : 0)
+    };
+    const tipOffset = {
+      up: { x: 4, y: -21 },
+      down: { x: 12, y: 7 },
+      left: { x: -18, y: -17 },
+      right: { x: 18, y: -17 }
+    }[dir];
+    const tip = {
+      x: hand.x + tipOffset.x * (0.35 + 0.65 * cast),
+      y: hand.y + tipOffset.y - (1 - cast) * 10 - (phase === "reeling" ? 6 * pull : 0)
+    };
+    const lead = phase === "casting" ? clamp((cast - 0.1) / 0.9) : phase === "reeling" ? 1 - pull * 0.83 : 1;
+    const float = {
+      x: lerp(tip.x, water.x, lead),
+      y: lerp(tip.y, water.y, lead) + (phase === "waiting" ? Math.sin(age / 360) * 0.65 : phase === "bite" ? 2.2 + Math.sin(age / 70) * 1.4 : 0)
+    };
+    const bodyShift = phase === "casting" ? Math.round(-Math.sin(cast * Math.PI) * 2) : phase === "reeling" ? Math.round(Math.sin(pull * Math.PI * 3) * 1) : phase === "bite" ? Math.round(tug / 1.25) : 0;
+    return {
+      center: { x: cx, y: cy },
+      shoulder,
+      hand,
+      tip,
+      float,
+      water,
+      bodyShift,
+      spriteFrame,
+      showFloat: phase !== "casting" || cast > 0.18,
+      splash: phase === "bite" || phase === "casting" && cast > 0.82,
+      ripple: phase === "waiting" || phase === "bite",
+      rippleRadius: 3 + Math.sin(age / 350) * 0.8,
+      rodLength: Math.hypot(tip.x - hand.x, tip.y - hand.y)
+    };
+  }
+  function fishingPopupPosition(player, elapsed) {
+    const t = clamp(elapsed / 250);
+    return {
+      x: (player.x + 0.5) * FISHING_TILE_PX,
+      y: player.y * FISHING_TILE_PX - 22 - Math.sin(t * Math.PI / 2) * 4,
+      alpha: clamp(elapsed / 150) * clamp((2900 - elapsed) / 420)
+    };
+  }
+  function drawFishingGear(ctx, position, fishPose, fishing) {
+    if (fishPose) {
+      ctx.save();
+      const round = (n) => Math.round(n);
+      ctx.strokeStyle = "#dfb58d";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(round(fishPose.shoulder.x), round(fishPose.shoulder.y));
+      ctx.lineTo(round(fishPose.hand.x), round(fishPose.hand.y));
+      ctx.stroke();
+      ctx.strokeStyle = "#392a18";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(round(fishPose.hand.x), round(fishPose.hand.y));
+      ctx.lineTo(round(fishPose.tip.x), round(fishPose.tip.y));
+      ctx.stroke();
+      ctx.strokeStyle = "#c89855";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(round(fishPose.hand.x), round(fishPose.hand.y));
+      ctx.lineTo(round(fishPose.tip.x), round(fishPose.tip.y));
+      ctx.stroke();
+      if (fishPose.showFloat) {
+        ctx.strokeStyle = "#dbece8";
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(round(fishPose.tip.x), round(fishPose.tip.y));
+        ctx.lineTo(round(fishPose.float.x), round(fishPose.float.y));
+        ctx.stroke();
+        if (fishPose.ripple) {
+          ctx.strokeStyle = "#a5e3dc";
+          ctx.lineWidth = 0.6;
+          ctx.beginPath();
+          ctx.ellipse(
+            fishPose.water.x,
+            fishPose.water.y,
+            fishPose.rippleRadius,
+            fishPose.rippleRadius * 0.48,
+            0,
+            0,
+            Math.PI * 2
+          );
+          ctx.stroke();
+        }
+        if (fishPose.splash) {
+          ctx.fillStyle = "#bdf4e9";
+          ctx.fillRect(round(fishPose.float.x) - 4, round(fishPose.float.y), 2, 1);
+          ctx.fillRect(round(fishPose.float.x) + 3, round(fishPose.float.y) - 2, 2, 1);
+        }
+        ctx.fillStyle = "#332923";
+        ctx.fillRect(round(fishPose.float.x) - 2, round(fishPose.float.y) - 3, 4, 6);
+        ctx.fillStyle = "#e4cd95";
+        ctx.fillRect(round(fishPose.float.x) - 1, round(fishPose.float.y) - 2, 2, 2);
+        ctx.fillStyle = "#e25b44";
+        ctx.fillRect(round(fishPose.float.x) - 1, round(fishPose.float.y), 2, 2);
+      }
+      ctx.restore();
+    }
+    if (fishing?.popup) {
+      const popup = fishing.popup, p = fishingPopupPosition(position, popup.elapsed);
+      if (p.alpha > 0) {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        const x = Math.round(p.x), y = Math.round(p.y), message = fishingPopupLabel(popup.outcome, popup.species);
+        ctx.fillStyle = "#1b3e33";
+        ctx.fillRect(x - 38, y - 11, 76, 15);
+        ctx.strokeStyle = popup.outcome === "caught" ? "#ffdda0" : "#e6b6a0";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x - 38.5, y - 11.5, 77, 16);
+        ctx.fillStyle = "#fff1d0";
+        ctx.font = "bold 7px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(message, x, y - 1);
+        if (popup.outcome === "caught") {
+          ctx.fillStyle = "#e9c46a";
+          ctx.fillRect(x - 32, y - 6, 5, 3);
+          ctx.fillRect(x - 34, y - 7, 2, 5);
+        }
+        ctx.restore();
+      }
+    }
+  }
+  return __toCommonJS(fishing_visuals_exports);
+})();
+
 const HD_CHANNEL = "yz-farm-life-hd-runtime";
 const EMBEDDED = new URLSearchParams(location.search).get("embedded") === "1";
 let runtimePaused = false;
+let rodSelected = false;
+let fishingView = null;
+
+// Resolve both banks and the bridge against the same curved surfaces as collision.
+function isCastWater(x, y) {
+  const [px, py] = feet(x, y);
+  const river = closestBoundary(px, py, riverBoundary);
+  const deck = closestBoundary(px, py, deckBoundary);
+  return river.distance < river.segment.radius && deck.distance > deck.segment.radius;
+}
+
+function canCastHere() {
+  const [dx, dy] = DIR[s.dir];
+  const deck = closestBoundary(...center(), deckBoundary);
+  return rodSelected && groundAt(...center()) && deck.distance > deck.segment.radius &&
+    isCastWater(pos.x + dx * 2, pos.y + dy * 2);
+}
+
+function drawBridgeFishing(now) {
+  if (!fishingView) return;
+  const player = bridgePosition();
+  const elapsed = Math.max(0, now - fishingView.start);
+  const pose = fishingView.phase ? sharedFishing.fishingGeometry(player, fishingView.phase, elapsed, 2) : undefined;
+  const popup = fishingView.outcome ? {outcome:fishingView.outcome, species:fishingView.species, elapsed} : undefined;
+  ctx.save();
+  ctx.scale(TILE / sharedFishing.FISHING_TILE_PX, TILE / sharedFishing.FISHING_TILE_PX);
+  sharedFishing.drawFishingGear(ctx, player, pose, {popup});
+  ctx.restore();
+}
+
 let bridgeStepTimer = 0;
 let bridgeAssetSequence = 0;
 let lastBridgeSnapshotKey = "";
@@ -1581,6 +1879,7 @@ function applyBridgeSync(state) {
     pos = { x: restoredPosition.x, y: restoredPosition.y };
     follow(true);
   }
+  rodSelected = state.tool === "fishing_rod";
   if (typeof state.tool === "string") $("tool").value = state.tool === "hoe" || state.tool === "water" ? state.tool : "hand";
   refreshPslHud();
   if (!initialSyncResolved) {
@@ -1661,6 +1960,8 @@ function handleBridgeMessage(event) {
     $("tool").value = message.tool === "hoe" || message.tool === "water" ? message.tool : "hand";
   } else if (message.type === "run") {
     shift = message.enabled === true && !runtimePaused;
+  } else if (message.type === "fishing") {
+    fishingView = message.phase || message.outcome ? {...message, start:performance.now()} : null;
   } else if (message.type === "pause") {
     runtimePaused = message.paused === true;
     if (runtimePaused) {
@@ -1672,13 +1973,25 @@ function handleBridgeMessage(event) {
 }
 
 window.addEventListener("message", handleBridgeMessage);
+// The focused sandbox receives keyboard events instead of the parent window.
 addEventListener("keydown", event => {
-  if (!EMBEDDED || event.repeat || event.target.matches("input,select,textarea,button")) return;
-  if (event.key.toLowerCase() === "p") {
+  if (!EMBEDDED || event.ctrlKey || event.metaKey || event.altKey) return;
+  const key = event.key.toLowerCase();
+  if (runtimePaused) {
+    event.stopImmediatePropagation();
+    if (fishingView?.phase && !event.repeat && ["e", "escape", " ", "enter"].includes(key)) {
+      event.preventDefault();
+      postToParent("fishing-input", {cancel:key === "escape"});
+    }
+  } else if (key === "e" && !event.repeat && !world.hidden) {
     event.preventDefault();
-    postToParent("open-phone");
+    event.stopImmediatePropagation();
+    facingAction();
   }
-});
+}, true);
+addEventListener("pointerdown", event => {
+  if (runtimePaused) event.stopImmediatePropagation();
+}, true);
  async function v3Fetch(group,paths){
  const result=[];for(let i=0;i<paths.length;i+=8){result.push(...await Promise.all(paths.slice(i,i+8).map(async path=>{
  const response=await requestParentAsset(group,path);
