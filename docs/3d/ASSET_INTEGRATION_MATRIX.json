@@ -3386,8 +3386,8 @@
               512.0
             ],
             [
-              1180.0,
-              180.0
+              1140.0,
+              192.0
             ]
           ],
           "collision": "solid lower alpha",
@@ -4959,7 +4959,7 @@
           1254,
           1254
         ],
-        "class": "NEEDS_REPAIR",
+        "class": "QA_CANDIDATE",
         "runtime": {
           "slot": "footpath",
           "file": "assets/codex/INF-04-irregular-stone-footpath-seamless-v1.png",
@@ -4973,8 +4973,7 @@
           "kind": "surface",
           "consumer": "artMaterial",
           "mask": "core.footpath",
-          "periodWorldPx": 56,
-          "withheld": "No trail draw call"
+          "periodWorldPx": 56
         },
         "intakePathMatch": true,
         "priorLoadMatchesMasterOrDerivative": true
@@ -7368,7 +7367,7 @@
           "consumer": "paintReviewProp",
           "anchorsWorldPx": [
             [
-              220.0,
+              186.0,
               272.0
             ]
           ],
@@ -9557,16 +9556,16 @@
   "hdPackageAudit": {
     "scope": "Package inspection only. QA_CANDIDATE indicates technical use, not visual acceptance.",
     "sourceManifest": "game-assets/candidates/environments/psl02/production-masters/manifest.json",
-    "labSha256": "924609452ddc632b98b19088612cf8c38e8dc45b6c4b62d606d42be05b279967",
+    "labSha256": "a92c52122d03af0e3bda7ffa099a5eaaae2ad637cd5ee2a5673b55499f327fc4",
     "runtime": "public/game/hd-psl02/index.html",
-    "runtimeSha256": "b557e173b7028634ad9aba3076949aee63faee3e9506e2263b2fe2d5165ad011",
-    "packageSourceSha": "90d8d5bd589a45433d714791ad7a4df53e2daf97",
-    "sameSceneryAnchorsAsLab": false,
+    "runtimeSha256": "f3f924428d73e776eaa8976d26dd0fe8e148871b9e012f9d0cef7e3e388406e4",
+    "packageSourceSha": "3cedbacc28f8b8286f8e81b7958d8d24336bcaae",
+    "sameSceneryAnchorsAsLab": true,
     "inventory": {
-      "QA_CANDIDATE": 54,
+      "QA_CANDIDATE": 55,
       "NEEDS_METADATA": 129,
       "ALTERNATIVE": 4,
-      "NEEDS_REPAIR": 11,
+      "NEEDS_REPAIR": 10,
       "FUTURE_FEATURE": 24,
       "INTERIOR": 29
     },
@@ -9579,7 +9578,7 @@
     ],
     "controller": "scripts/game-assets/audit-psl02-integration.py",
     "packageBindings": 65,
-    "drawEligible": 63,
+    "drawEligible": 64,
     "defaults": {
       "units": "40 world px per tile, 2 world px per internal unit. Source paths relative to manifest. Runtime files relative to package.",
       "object": "Authored orientation. Base aligned, depth sorted, lower-alpha collision unless overridden. Static.",
