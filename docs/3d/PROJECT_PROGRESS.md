@@ -1,5 +1,15 @@
 # PSL-02 Project Lab → Runtime Progress
 
+## Release acceleration | 14 December 2026
+
+Branch integration/finish-psl02-20261213. Docker QA 14ebcab1890fbe3fe651ad8c1d953acc083e7921 on loopback 3029. Source 4624cb16 and 59f78ce6. Reuse local ../qa/finish-14ebcab1-{context,activities,days}/result.json.
+
+- PASS node tests/game-hd-docker.mjs 3029 <Docker SHA> with modes context, activities and days. Synthetic authenticated saves. The HUD and mobile button follow the facing target. Shift down/up, hoe to plant prompt, two eggs, take animation, Nani +12 after reload and mobile Inggit dialogue passed. Canvas drew multiple hoe, seed, water, faucet, harvest and fishing frames. Day 4 to 6 covered two home visits, rain to clear, growth, one egg and reload. The first test confused save watered with HD wet. The corrected test verifies both.
+- PASS gait mode on previous Docker 29337810. Observed 64 distinct walk/run images across four directions. Portrait run used Lari and keyboard directions. No visual approval implied.
+- PASS a6c1e1f5 metadata generator and --check, 251 masters, 43 derivatives. Placement still pending for 129 entries, 10 need repair. npm audit --omit=dev returned zero vulnerabilities.
+- FAIL strict asset checks on 4624cb16. Atomic reported 10 findings in atlas, dialogue-panel, draw-world and phaser-world. Motion lacks 132 of 144 required source/runtime pairs, including 72 A01 and 60 NPC slots. Fidelity has 21 pending reviews. Existing HD QA frames do not qualify automatically.
+- Next verify owner-specific motion sources against motion-frame-contract.mjs, resolve packed fallbacks without losing expressions, and test remaining NPC quests, traffic and travel. Visual acceptance is outstanding. Keep 3028 for rollback. No final main, release run, production artifact or Vercel action. Official remains frozen.
+
 ## PSL-02 actor integration | 14 December 2026
 
 Docker QA only. Source 6583954f, package 29337810f679bbd7cba19c4c704e130a46cbd0e0 on integration/finish-psl02-20261213. The owner expanded the scope to existing field residents. No roster changes or new artwork.

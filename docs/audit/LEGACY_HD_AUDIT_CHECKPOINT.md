@@ -28,3 +28,7 @@ Field follow-up on the same Docker revision passed natural fishing, 48/48 clicka
 ## 14 December 2026 | Existing NPC scope reopened by owner
 
 integration/finish-psl02-20261213 at Docker package 29337810. See docs/3d/PROJECT_PROGRESS.md, PSL-02 actor integration for inventory and verified test modes. Keep the original audit intact. Continue with resident prompts and remaining A01 coverage. No new NPCs or regions.
+
+## Release acceleration | 14 December 2026
+
+integration/finish-psl02-20261213, Docker 14ebcab1, metadata a6c1e1f5. Context, activities and two nights passed. See PROJECT_PROGRESS.md for exact evidence and strict failures. Continue with motion sources, packed fallbacks and NPC quests. No release approval.

@@ -17,10 +17,10 @@ assert.equal(target.Config.Labels.QA_CANDIDATE,'true');
 assert.deepEqual(target.NetworkSettings.Ports['3000/tcp'],[{HostIp:'127.0.0.1',HostPort:port}]);
 assert.ok(target.Config.Env.some(v=>/^SUPABASE_URL_INTERNAL=http:\/\/host\.docker\.internal:\d+$/.test(v)));
 const base='http://127.0.0.1:'+port;
-const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='gait'?'-gait':mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
+const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='days'?'-days':mode==='activities'?'-activities':mode==='context'?'-context':mode==='gait'?'-gait':mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:await browserPath(),headless:true});
-const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:['motion','walk','gait'].includes(mode)?'no-preference':'reduce'});
+const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:['motion','walk','gait','context','activities'].includes(mode)?'no-preference':'reduce'});
 const page=await context.newPage();
 const errors=[];
 const report={sha,image:target.Image,errors,checks:[],screenshots:{}};
@@ -88,7 +88,94 @@ try{
   await page.waitForURL('**/game',{timeout:30000,waitUntil:'domcontentloaded'});
   await ready();
   check('anonymous denied, signup and HD ready');
-  if(mode==='gait'){
+  if(mode==='activities'){
+    const initial=await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
+    const scene=async(x,y,dir,extra={})=>{
+      const f=await fixture({hdPosition:{x,y,dir},minutes:420,equippedTool:'hoe',...extra});
+      await f.waitForFunction(()=>motionFrames.size===158);
+      await f.evaluate(()=>{
+        const ids=new Map([...motionFrames].map(([id,row])=>[row.image,id]));
+        window.rendered=new Set();
+        const draw=ctx.drawImage;
+        ctx.drawImage=function(image,...args){
+          const id=ids.get(image);
+          if(id)rendered.add(id);
+          return draw.call(this,image,...args);
+        };
+      });
+      return async (prefix,min=2)=>{
+        await f.waitForFunction(({prefix,min})=>[...rendered].filter(k=>k.startsWith(prefix)).length>=min,
+          {prefix,min},{timeout:4000});
+        check('drawn '+prefix);
+      };
+    };
+    const crop=await scene(2,7,'down',{seeds:12,plots:[]});
+    await saved(()=>action.click(),d=>d.plots[0]?.stage===-1);
+    await crop('hoe-down-');
+    await saved(()=>action.click(),d=>d.seeds===11);
+    await crop('seed-down-');
+    await saved(()=>page.getByRole('button',{name:'Pilih Gembor Penyiram',exact:true}).click(),d=>d.equippedTool==='water');
+    await saved(()=>action.click(),d=>d.plots[0].watered);
+    await crop('water-down-');
+    const tap=await scene(10,12,'right',{irrigationOpen:false,plots:[{x:3,y:8,stage:0,watered:false}]});
+    await saved(()=>action.click(),d=>d.irrigationOpen&&d.plots[0].watered);
+    await tap('faucet-right-');
+    const reap=await scene(2,7,'down',{plots:[{x:3,y:8,stage:3,watered:true}]});
+    await saved(()=>action.click(),d=>d.harvested===initial.harvested+1);
+    await reap('harvest-down-');
+    const rod=await scene(19,10,'right',{equippedTool:'fishing_rod',carriedTools:['hoe','water','fishing_rod'],
+      storedTools:['axe','sickle','pickaxe'],fishing:{...initial.fishing,bait:2}});
+    await saved(()=>action.click(),d=>d.fishing.bait===1);
+    await rod('fish-right-');
+    await saved(()=>page.getByRole('button',{name:'Angkat joran'}).click(),d=>d.fishing.stats.cancelled===1);
+  }else if(mode==='context'){
+    const initial=await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
+    const scene=async(x,y,dir,extra={})=>{
+      const f=await fixture({hdPosition:{x,y,dir},minutes:420,equippedTool:'hoe',...extra});
+      await f.waitForFunction(()=>motionFrames.size===158);
+      return f;
+    };
+    const prompt=async(label,verb)=>{
+      await action.filter({hasText:label}).waitFor({timeout:4500});
+      assert.equal(await page.locator('.yzg-action small').textContent(),verb);
+    };
+    const field=await scene(2,7,'down',{plots:[]});
+    await prompt('Cangkul tanah','CANGKUL');
+    await saved(()=>action.click(),d=>d.plots.length===1);
+    await prompt('Tanam benih','TANAM');
+    await page.keyboard.down('Shift');
+    try{await field.waitForFunction(()=>shift,null,{timeout:3000})}finally{await page.keyboard.up('Shift')}
+    await field.waitForFunction(()=>!shift);
+    check('hoe to plant hint and desktop Shift down/up');
+    const nest=await scene(37,15,'up',{poultry:{feed:1,eggs:0,nest:2,fedDay:0}});
+    await prompt('Periksa telur','AMBIL');
+    await nest.evaluate(()=>{
+      window.taken=new Set();
+      const watch=()=>{if(currentPose.startsWith('take-'))taken.add(currentPose);requestAnimationFrame(watch)};
+      watch();
+    });
+    await saved(()=>action.click(),d=>d.poultry.eggs===2&&d.poultry.nest===0);
+    await nest.waitForFunction(()=>taken.size>=2,null,{timeout:4000});
+    check('collect two eggs and play take animation');
+    await scene(31,7,'right');
+    await prompt(/Bicara dengan .*Nani/i,'BICARA');
+    await action.click();
+    await page.locator('.yzg-dialog-copy').waitFor();
+    await finishDialogue(page);
+    const before=initial.bonds.C01.points;
+    await saved(()=>page.getByRole('button',{name:/mendengar ceritamu/i}).click(),d=>d.bonds.C01.points===before+12);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await ready();
+    assert.equal((await read()).data.bonds.C01.points,before+12);
+    check('Nani conversation and bond persisted through reload');
+    await page.setViewportSize({width:390,height:844});
+    await scene(33,7,'right',{minutes:887});
+    await prompt(/Bicara dengan .*Inggit/i,'BICARA');
+    await shot('mobile-hint');
+    await page.locator('.yzg-action').tap();
+    await page.locator('.yzg-dialog-copy').waitFor();
+    check('mobile contextual action opens Inggit dialogue');
+  }else if(mode==='gait'){
     await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
     const f=await fixture({hdPosition:{x:3,y:8,dir:'right'},minutes:420,plots:[]});
     await f.waitForFunction(()=>imgs.size===80&&!lowMotion.matches);
@@ -236,6 +323,41 @@ try{
     await restored.waitForFunction(()=>Object.keys(s.plots).length===48);
     assert.equal((await read()).data.fishing.caught,1);
     await shot('plots');check('48 plots and catch reloaded');
+  }else if(mode==='days'){
+    await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
+    const hdPosition={x:3,y:5,dir:'up'};
+    await fixture({hdPosition,day:4,minutes:480,plots:[{x:3,y:8,stage:0,watered:true}],
+      poultry:{feed:0,eggs:0,nest:0,fedDay:4},irrigationOpen:false});
+    const walk=async(key,count)=>{
+      for(let i=0;i<count;i++){await page.keyboard.press(key);await page.waitForTimeout(250)}
+    };
+    for(const day of [5,6]){
+      await saved(()=>action.filter({hasText:'Masuk rumah'}).click(),d=>d.location==='home');
+      await page.locator('.yzg-hd-world-frame').waitFor({state:'detached'});
+      await walk('ArrowUp',4);await walk('ArrowLeft',3);await walk('ArrowUp',1);
+      await action.click();
+      const morning=await saved(()=>page.getByRole('button',{name:'Tidur sampai pagi',exact:true}).click(),d=>d.day===day);
+      assert.equal(morning.minutes,380);
+      assert.equal(morning.stats.nights,day-4);
+      assert.equal(morning.poultry.nest,1);
+      assert.equal(morning.plots[0].stage,day-4);
+      assert.equal(morning.plots[0].watered,day===5);
+      await page.locator('.yzg-sleep-scene').waitFor({state:'hidden'});
+      await walk('ArrowRight',3);await walk('ArrowDown',4);
+      await saved(()=>action.filter({hasText:/Keluar/}).click(),d=>d.location==='field');
+      const frame=await ready();
+      await frame.waitForFunction(day=>s.day===day&&s.plots['2,8']?.wet===(day===5)&&s.plots['2,8'].stage===day-4,day);
+      await page.getByText(day===5?/Hari 5.*hujan/:/Hari 6.*cerah/).first().waitFor({timeout:5000});
+      check('morning '+day+', growth, weather, one egg and HD return');
+    }
+    await page.reload({waitUntil:'domcontentloaded'});
+    await ready();
+    const state=(await read()).data;
+    assert.deepEqual(state.hdPosition,hdPosition);
+    assert.equal(state.day,6);
+    assert.equal(state.poultry.nest,1);
+    assert.equal(state.plots[0].stage,2);
+    check('continuous two-night save survives reload');
   }else if(mode==='interiors'){
     await ready();
     const original=await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
