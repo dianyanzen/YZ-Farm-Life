@@ -17,7 +17,7 @@ assert.equal(target.Config.Labels.QA_CANDIDATE,'true');
 assert.deepEqual(target.NetworkSettings.Ports['3000/tcp'],[{HostIp:'127.0.0.1',HostPort:port}]);
 assert.ok(target.Config.Env.some(v=>/^SUPABASE_URL_INTERNAL=http:\/\/host\.docker\.internal:\d+$/.test(v)));
 const base='http://127.0.0.1:'+port;
-const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='interiors'?'-interiors':''));
+const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='interiors'?'-interiors':mode==='field'?'-field':''));
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:await browserPath(),headless:true});
 const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:'reduce'});
@@ -67,7 +67,49 @@ try{
   await page.waitForURL('**/game',{timeout:30000,waitUntil:'domcontentloaded'});
   await ready();
   check('anonymous denied, signup and HD ready');
-  if(mode==='interiors'){
+  if(mode==='field'){
+    const initial=await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
+    const river=await fixture({hdPosition:{x:19,y:10,dir:'right'},minutes:420,equippedTool:'fishing_rod',
+      carriedTools:['hoe','water','fishing_rod'],storedTools:['axe','sickle','pickaxe'],fishing:{...initial.fishing,bait:8}});
+    let fish;
+    for(let n=1;n<=8;n++){
+      await river.waitForFunction(()=>!runtimePaused&&canCastHere());
+      await saved(()=>action.click(),d=>d.fishing.stats.casts===n);
+      await river.waitForFunction(()=>fishingView?.phase==='bite'||!runtimePaused,null,{timeout:14000});
+      if(await river.evaluate(()=>fishingView?.phase==='bite'))await action.click();
+      await river.waitForFunction(()=>!runtimePaused);
+      await page.waitForFunction(async count=>{
+        const {data:{fishing:f}}=await (await fetch('/api/game/save',{cache:'no-store'})).json();
+        return f.caught+f.stats.noBite+f.stats.missed+f.stats.escaped===count;
+      },n,{polling:600,timeout:8000});
+      fish=(await read()).data.fishing;
+      assert.equal(fish.bait,8-n);
+      if(fish.caught===1)break;
+    }
+    assert.equal(fish.caught,1,'No landed fish in eight unmodified casts');
+    assert.equal(fish.fish.lele+fish.fish.nila,1);
+    check('natural catch saved after '+fish.stats.casts+' attempt(s)');
+    const farm=await fixture({hdPosition:{x:2,y:7,dir:'down'},equippedTool:'hoe',plots:[]});
+    const canvas=farm.locator('#world');
+    for(let y=8;y<=13;y++){
+      for(let i=0;i<8;i++){
+        const x=y%2?9-i:2+i;
+        const position=await farm.evaluate(({x,y})=>{
+          const r=world.getBoundingClientRect();
+          return {x:((x+.5)*TILE-camera.x)*r.width/camera.w,y:((y+.5)*TILE-camera.y)*r.height/camera.h};
+        },{x,y});
+        const data=await saved(()=>canvas.click({position}),d=>d.plots.some(p=>p.x===x+1&&p.y===y&&p.stage===-1));
+        assert.equal(data.plots.length,(y-8)*8+i+1);
+        await farm.waitForFunction(k=>s.plots[k]?.stage===-1,x+','+y);
+      }
+      check('eight projected HD hoe targets in row '+y);
+    }
+    await page.reload({waitUntil:'domcontentloaded'});
+    const restored=await ready();
+    await restored.waitForFunction(()=>Object.keys(s.plots).length===48);
+    assert.equal((await read()).data.fishing.caught,1);
+    await shot('plots');check('48 plots and catch reloaded');
+  }else if(mode==='interiors'){
     await ready();
     const original=await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
     const walk=async (key,count)=>{

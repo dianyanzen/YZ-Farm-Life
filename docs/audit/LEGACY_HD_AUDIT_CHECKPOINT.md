@@ -22,3 +22,5 @@ tests/game-chapter1-ui.mjs verifyMarketTrip covers desktop and touch at 390 by 8
 ## 14 December 2026 | Integrated Docker batch
 
 Continue on integration/finish-psl02-20261213. See [current progress](../3d/PROJECT_PROGRESS.md) for the evidence and remaining checks. Lab b6fa6b61, Docker 1ac89fd7, tests 50e707ba. Local QA directories finish-1ac89fd7 and finish-1ac89fd7-interiors contain the passing results. Preserve the earlier failed sleep observation. Do not rerun completed checks without a relevant change.
+
+Field follow-up on the same Docker revision passed natural fishing, 48/48 clickable hoe targets and reload. Evidence stays in finish-1ac89fd7-field. Review A01 contact and repeated placements next. Owner visual review remains pending.
