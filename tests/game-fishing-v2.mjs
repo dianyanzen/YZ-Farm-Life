@@ -104,7 +104,13 @@ const phaser=readFileSync("src/lib/game/phaser-world.ts","utf8");
 const canvas=readFileSync("src/lib/game/draw-world.ts","utf8");
 assert.ok(phaser.includes("fishingGeometry(")&&phaser.includes("fishingPopupLabel("),
   "Phaser must animate pole and catch popup at actor coordinates");
-assert.ok(canvas.includes("fishingGeometry(")&&canvas.includes("fishingPopupLabel("),
-  "Fallback Canvas must use the same tile-anchored fishing coordinates");
+const gear=readFileSync("src/lib/game/fishing-visuals.ts","utf8");
+const hd=readFileSync("scripts/deploy/psl02-game-runtime-bridge.js","utf8");
+assert.ok(canvas.includes("fishingGeometry(")&&canvas.includes("drawFishingGear(ctx,position,fishPose,fishing)"),
+  "Fallback Canvas must pass its actor-relative pose to the shared renderer");
+assert.ok(gear.includes("message=fishingPopupLabel(")&&gear.includes("p=fishingPopupPosition(position,"),
+  "Shared renderer must position and label results above the actor");
+assert.ok(hd.includes("sharedFishing.fishingGeometry(")&&hd.includes("sharedFishing.drawFishingGear("),
+  "HD must draw the same world-space fishing geometry and popup");
 assert.ok(css.includes("prefers-reduced-motion:reduce"));
 console.log("PASS: delayed variable bites, misses, no-bite, escapes, catches, animations and legacy save migration");

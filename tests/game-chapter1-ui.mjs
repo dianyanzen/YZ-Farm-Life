@@ -130,6 +130,52 @@ async function verifyMobileTrip() {
   await verifyMarketTrip(mobile,true);
   await mobile.close();
 }
+async function verifyHdRiverAndNursery(page, touch = false) {
+  const select = locator => touch ? locator.tap() : locator.click();
+  const action = page.locator('.yzg-context-button');
+  async function load(fields) {
+    await loadCheckpoint(page,{location:'field', ...fields});
+    await page.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true');
+    const frame = page.frames().find(f => f.url().includes('/game/hd-psl02/index.html'));
+    await frame.waitForFunction(() => !runtimePaused && !world.hidden && initialSyncResolved);
+    return frame;
+  }
+  await load({hdPosition:{x:7,y:7,dir:'up'},personalQuests:{C01:{phase:2,day:1,baseline:0}},
+    plots:[{x:3,y:8,stage:0,watered:true}],nurseryChecked:false});
+  await select(action);
+  await page.getByText('Meja semai',{exact:true}).first().waitFor({timeout:5000});
+  await saved(page, () => JSON.parse(localStorage.getItem('yz-test-save')).data.nurseryChecked === true);
+  const frame = await load({hdPosition:{x:19,y:10,dir:'right'},minutes:420,
+    equippedTool:'fishing_rod',carriedTools:['hoe','water','fishing_rod'],
+    storedTools:['axe','sickle','pickaxe'],fishing:{...model.exports.newFishingInventory(),bait:2}});
+  assert.equal(await frame.evaluate(() => canCastHere()), true);
+  await select(action);
+  await frame.waitForFunction(() => runtimePaused && fishingView?.phase === 'waiting',null,{timeout:5000});
+  await page.screenshot({path:path.join(output,touch?'hd-fish-touch.png':'hd-fish-desktop.png')});
+  await select(page.getByRole('button',{name:'Angkat joran'}));
+  await saved(page, () => {
+    const s=JSON.parse(localStorage.getItem('yz-test-save')).data;
+    return s.location==='field' && s.minutes===422 && s.fishing.bait===1 && s.fishing.stats.casts===1 &&
+      s.fishing.stats.cancelled===1 && s.fishing.caught===0;
+  });
+  await frame.waitForFunction(() => !runtimePaused);
+  // Use a deterministic bite and catch only in the synthetic browser fixture.
+  await page.evaluate(() => { window.originalFishRandom = Math.random; Math.random = () => 0.1; });
+  try {
+    await select(action);
+    await page.locator('.yzg-fishing-bite').waitFor({timeout:12000});
+    await select(action);
+    await saved(page, () => {
+      const s=JSON.parse(localStorage.getItem('yz-test-save')).data;
+      return s.minutes===424 && s.fishing.bait===0 && s.fishing.stats.casts===2 &&
+        s.fishing.stats.bites===1 && s.fishing.fish.lele===1 && s.fishing.caught===1;
+    });
+  } finally {
+    await page.evaluate(() => {Math.random = window.originalFishRandom; delete window.originalFishRandom;});
+  }
+  await select(action);
+  await page.getByText(/Umpan habis atau joran belum siap/).first().waitFor({timeout:4000});
+}
 async function verifyMarketTrip(page, touch = false) {
   const select = locator => touch ? locator.tap() : locator.click();
   const openApp = async name => {
@@ -178,7 +224,14 @@ try {
     if (response.url().includes('/game/hd-psl02/assets/characters/C08/idle/south/warung-counter.png')) c08AssetResponses.push(response.status());
   });
   await start(hdPage);
-  if (process.env.FARM_GAME_UI_HD_TRAVEL_ONLY === '1') {
+  if (process.env.FARM_GAME_UI_HD_RIVER_ONLY === '1') {
+    await verifyHdRiverAndNursery(hdPage);
+    await hdPage.close();
+    const mobile = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+    await start(mobile);
+    await verifyHdRiverAndNursery(mobile,true);
+    await mobile.close();
+  } else if (process.env.FARM_GAME_UI_HD_TRAVEL_ONLY === '1') {
     await verifyMarketTrip(hdPage);
     await hdPage.close();
     await verifyMobileTrip();
@@ -380,7 +433,8 @@ try {
 
   if (process.env.FARM_GAME_UI_HD_ONLY === '1') {
     assert.equal(errors.length,0,errors.join('\n'));
-    if (process.env.FARM_GAME_UI_HD_TRAVEL_ONLY === '1') console.log('HD desktop/mobile market round trip and seed purchase: PASS');
+    if (process.env.FARM_GAME_UI_HD_RIVER_ONLY === '1') console.log('HD desktop/mobile nursery and river fishing: PASS');
+    else if (process.env.FARM_GAME_UI_HD_TRAVEL_ONLY === '1') console.log('HD desktop/mobile market round trip and seed purchase: PASS');
     else console.log('PSL-02 HD desktop/mobile, farm, poultry, warung trade and door actions: PASS');
   } else {
 
