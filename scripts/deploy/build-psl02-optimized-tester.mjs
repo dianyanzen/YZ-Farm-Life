@@ -41,7 +41,7 @@ function inventory(dir){
   if(e.isDirectory())return inventory(p);
   assert.ok(e.isFile(),"Not a regular file");
   const rel=relative(root,p).split(sep).join("/");
-  assert.match(rel,/^(?:index\.html|README\.md|\.gitattributes|lab\/[a-zA-Z0-9_./-]+\.(?:html|png|json))$/);
+  assert.match(rel,/^(?:index\.html|README\.md|\.gitattributes|lab\/[a-zA-Z0-9_./-]+\.(?:html|png|webp|json))$/);
   assert.ok(!rel.split("/").includes(".."));
   return [p];
  });
@@ -106,7 +106,7 @@ const sourceBytes=records.reduce((n,r)=>n+r.sourceBytes,0);
 const runtimeBytes=records.reduce((n,r)=>n+r.runtimeBytes,0);
 assert.ok(runtimeBytes<=15*1024*1024,"60-asset transfer budget exceeded");
 const fixtureRows=await packageIrrigationArt(output,catalog,resolve(manifestPath,".."));
-const irrigationPattern=/const irrigationAssetRows=\[\];/;
+const irrigationPattern=/const irrigationAssetRows=(\[[^\r\n]+\]);/;
 assert.match(originalHtml,irrigationPattern);
 const html=originalHtml.replace(irrigationPattern,"const irrigationAssetRows="+JSON.stringify(fixtureRows)+";").replace(propPattern,"const codexCandidateRows="+JSON.stringify(optimized)+";").replace(materialPattern,"const codexSurfaceRows="+JSON.stringify(optimizedSurfaces)+";");
 for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new Function(m[1]);

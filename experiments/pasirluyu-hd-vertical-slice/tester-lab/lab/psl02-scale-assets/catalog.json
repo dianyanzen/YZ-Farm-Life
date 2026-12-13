@@ -1,0 +1,4775 @@
+{
+  "sourceSha": "821e10af58f29deccbbcf6617479ff5a42a94d47",
+  "assets": [
+    {
+      "id": "FRM-09",
+      "name": "Persemaian bibit",
+      "group": "FRM",
+      "kind": "default",
+      "file": "/lab/psl02-scale-assets/FRM-09.webp",
+      "bounds": [
+        27,
+        32,
+        166,
+        165
+      ],
+      "recommended": [
+        36,
+        32
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 12518
+    },
+    {
+      "id": "LST-13",
+      "name": "Wadah kompos tertutup",
+      "group": "LST",
+      "kind": "default",
+      "file": "/lab/psl02-scale-assets/LST-13.webp",
+      "bounds": [
+        52,
+        6,
+        140,
+        121
+      ],
+      "recommended": [
+        36,
+        44
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 5942
+    },
+    {
+      "id": "INF-08",
+      "name": "Permukaan jembatan",
+      "group": "INF",
+      "kind": "surface-master",
+      "file": "/lab/psl02-scale-assets/INF-08.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7102
+    },
+    {
+      "id": "INF-09",
+      "name": "Pagar jembatan",
+      "group": "INF",
+      "kind": "single-straight-segment",
+      "file": "/lab/psl02-scale-assets/INF-09.webp",
+      "bounds": [
+        42,
+        19,
+        151,
+        111
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7232
+    },
+    {
+      "id": "INF-10",
+      "name": "Fondasi jembatan",
+      "group": "INF",
+      "kind": "single-square-footing",
+      "file": "/lab/psl02-scale-assets/INF-10.webp",
+      "bounds": [
+        48,
+        16,
+        143,
+        109
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5252
+    },
+    {
+      "id": "INF-11",
+      "name": "Ramp pendekat jembatan",
+      "group": "INF",
+      "kind": "single-short-ramp",
+      "file": "/lab/psl02-scale-assets/INF-11.webp",
+      "bounds": [
+        28,
+        31,
+        164,
+        105
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4890
+    },
+    {
+      "id": "INF-12",
+      "name": "Saluran drainase jalan",
+      "group": "INF",
+      "kind": "single-straight-dry-segment",
+      "file": "/lab/psl02-scale-assets/INF-12.webp",
+      "bounds": [
+        41,
+        27,
+        151,
+        108
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4904
+    },
+    {
+      "id": "INF-13",
+      "name": "Gorong-gorong",
+      "group": "INF",
+      "kind": "single-stone-headwall-and-barrel",
+      "file": "/lab/psl02-scale-assets/INF-13.webp",
+      "bounds": [
+        47,
+        27,
+        149,
+        108
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5622
+    },
+    {
+      "id": "INF-14",
+      "name": "Papan penunjuk arah",
+      "group": "INF",
+      "kind": "blank-two-board-signpost",
+      "file": "/lab/psl02-scale-assets/INF-14.webp",
+      "bounds": [
+        27,
+        14,
+        102,
+        179
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6786
+    },
+    {
+      "id": "INF-15",
+      "name": "Tiang penerangan jalan",
+      "group": "INF",
+      "kind": "single-unlit-lantern-post",
+      "file": "/lab/psl02-scale-assets/INF-15.webp",
+      "bounds": [
+        30,
+        16,
+        96,
+        178
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5556
+    },
+    {
+      "id": "INF-16",
+      "name": "Pagar pembatas jalan",
+      "group": "INF",
+      "kind": "single-low-road-edge-segment",
+      "file": "/lab/psl02-scale-assets/INF-16.webp",
+      "bounds": [
+        37,
+        31,
+        155,
+        101
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6024
+    },
+    {
+      "id": "WAT-04",
+      "name": "Tepian sungai berbatu",
+      "group": "WAT",
+      "kind": "single-natural-bank-section",
+      "file": "/lab/psl02-scale-assets/WAT-04.webp",
+      "bounds": [
+        25,
+        25,
+        166,
+        100
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6004
+    },
+    {
+      "id": "WAT-05",
+      "name": "Dinding penahan tanah",
+      "group": "WAT",
+      "kind": "single-straight-masonry-segment",
+      "file": "/lab/psl02-scale-assets/WAT-05.webp",
+      "bounds": [
+        36,
+        34,
+        156,
+        101
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5538
+    },
+    {
+      "id": "WAT-06",
+      "name": "Batu sungai kecil",
+      "group": "WAT",
+      "kind": "single-small-rounded-river-stone",
+      "file": "/lab/psl02-scale-assets/WAT-06.webp",
+      "bounds": [
+        44,
+        61,
+        147,
+        136
+      ],
+      "recommended": [
+        20,
+        12
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 4972
+    },
+    {
+      "id": "WAT-07",
+      "name": "Batu sungai besar",
+      "group": "WAT",
+      "kind": "single-large-layered-boulder",
+      "file": "/lab/psl02-scale-assets/WAT-07.webp",
+      "bounds": [
+        8,
+        33,
+        186,
+        163
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11282
+    },
+    {
+      "id": "WAT-13",
+      "name": "Pintu air",
+      "group": "WAT",
+      "kind": "single-closed-manual-gate",
+      "file": "/lab/psl02-scale-assets/WAT-13.webp",
+      "bounds": [
+        52,
+        16,
+        138,
+        115
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5940
+    },
+    {
+      "id": "WAT-18",
+      "name": "Sambungan pipa siku",
+      "group": "WAT",
+      "kind": "single-90-degree-connector",
+      "file": "/lab/psl02-scale-assets/WAT-18.webp",
+      "bounds": [
+        41,
+        13,
+        142,
+        114
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5568
+    },
+    {
+      "id": "WAT-20",
+      "name": "Bak penampungan air",
+      "group": "WAT",
+      "kind": "single-low-covered-cistern",
+      "file": "/lab/psl02-scale-assets/WAT-20.webp",
+      "bounds": [
+        39,
+        17,
+        150,
+        111
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4626
+    },
+    {
+      "id": "HOM-03",
+      "name": "Dinding samping rumah",
+      "group": "HOM",
+      "kind": "single-woven-bamboo-wall-panel",
+      "file": "/lab/psl02-scale-assets/HOM-03.webp",
+      "bounds": [
+        35,
+        7,
+        157,
+        122
+      ],
+      "recommended": [
+        96,
+        80
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8582
+    },
+    {
+      "id": "HOM-07",
+      "name": "Fondasi batu rumah",
+      "group": "HOM",
+      "kind": "single-low-foundation-course",
+      "file": "/lab/psl02-scale-assets/HOM-07.webp",
+      "bounds": [
+        18,
+        36,
+        174,
+        61
+      ],
+      "recommended": [
+        96,
+        80
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 3078
+    },
+    {
+      "id": "HOM-08",
+      "name": "Teras rumah",
+      "group": "HOM",
+      "kind": "single-small-raised-entrance-platform",
+      "file": "/lab/psl02-scale-assets/HOM-08.webp",
+      "bounds": [
+        26,
+        30,
+        166,
+        73
+      ],
+      "recommended": [
+        96,
+        80
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 3330
+    },
+    {
+      "id": "HOM-09",
+      "name": "Tangga teras",
+      "group": "HOM",
+      "kind": "single-two-step-unit",
+      "file": "/lab/psl02-scale-assets/HOM-09.webp",
+      "bounds": [
+        28,
+        23,
+        159,
+        106
+      ],
+      "recommended": [
+        96,
+        80
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4330
+    },
+    {
+      "id": "HOM-10",
+      "name": "Bangku teras",
+      "group": "HOM",
+      "kind": "single-two-person-bench",
+      "file": "/lab/psl02-scale-assets/HOM-10.webp",
+      "bounds": [
+        37,
+        21,
+        148,
+        114
+      ],
+      "recommended": [
+        36,
+        28
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 6828
+    },
+    {
+      "id": "HOM-11",
+      "name": "Lampu teras",
+      "group": "HOM",
+      "kind": "unlit-wall-mounted-wood-brass-glass",
+      "file": "/lab/psl02-scale-assets/HOM-11.webp",
+      "bounds": [
+        61,
+        13,
+        133,
+        112
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 4248
+    },
+    {
+      "id": "HOM-12",
+      "name": "Keset pintu",
+      "group": "HOM",
+      "kind": "single-flat-pandan-woven-mat",
+      "file": "/lab/psl02-scale-assets/HOM-12.webp",
+      "bounds": [
+        29,
+        30,
+        163,
+        108
+      ],
+      "recommended": [
+        96,
+        80
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5638
+    },
+    {
+      "id": "HOM-13",
+      "name": "Pot bunga",
+      "group": "HOM",
+      "kind": "single-terracotta-pot-pink-white-flowers",
+      "file": "/lab/psl02-scale-assets/HOM-13.webp",
+      "bounds": [
+        35,
+        13,
+        151,
+        163
+      ],
+      "recommended": [
+        24,
+        28
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 11008
+    },
+    {
+      "id": "HOM-14",
+      "name": "Jemuran pakaian",
+      "group": "HOM",
+      "kind": "single-bamboo-rack-three-garments",
+      "file": "/lab/psl02-scale-assets/HOM-14.webp",
+      "bounds": [
+        15,
+        8,
+        177,
+        123
+      ],
+      "recommended": [
+        38,
+        50
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 9638
+    },
+    {
+      "id": "HOM-15",
+      "name": "Pagar pekarangan",
+      "group": "HOM",
+      "kind": "straight-low-bamboo-fence-two-post-four-rail",
+      "file": "/lab/psl02-scale-assets/HOM-15.webp",
+      "bounds": [
+        22,
+        9,
+        171,
+        123
+      ],
+      "recommended": [
+        96,
+        80
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11806
+    },
+    {
+      "id": "HOM-16",
+      "name": "Gerbang pekarangan",
+      "group": "HOM",
+      "kind": "single-bamboo-gate-leaf-with-frame-latch",
+      "file": "/lab/psl02-scale-assets/HOM-16.webp",
+      "bounds": [
+        47,
+        2,
+        153,
+        171
+      ],
+      "recommended": [
+        96,
+        80
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 12428
+    },
+    {
+      "id": "SHD-03",
+      "name": "Dinding samping gudang",
+      "group": "SHD",
+      "kind": "single-framed-bamboo-side-wall-stone-base",
+      "file": "/lab/psl02-scale-assets/SHD-03.webp",
+      "bounds": [
+        40,
+        1,
+        147,
+        127
+      ],
+      "recommended": [
+        76,
+        65
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7312
+    },
+    {
+      "id": "SHD-05",
+      "name": "Pintu gudang tertutup",
+      "group": "SHD",
+      "kind": "single-closed-bamboo-door-leaf-frame-latch",
+      "file": "/lab/psl02-scale-assets/SHD-05.webp",
+      "bounds": [
+        33,
+        3,
+        126,
+        189
+      ],
+      "recommended": [
+        52,
+        88
+      ],
+      "basis": "Usulan ambang dan tinggi pintu; cek akses",
+      "bytes": 9336
+    },
+    {
+      "id": "SHD-06",
+      "name": "Rak peralatan",
+      "group": "SHD",
+      "kind": "freestanding-bamboo-rack-with-four-farm-tools",
+      "file": "/lab/psl02-scale-assets/SHD-06.webp",
+      "bounds": [
+        20,
+        2,
+        171,
+        174
+      ],
+      "recommended": [
+        76,
+        65
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 16774
+    },
+    {
+      "id": "SHD-07",
+      "name": "Tumpukan kayu bakar",
+      "group": "SHD",
+      "kind": "single-neat-two-row-split-log-stack",
+      "file": "/lab/psl02-scale-assets/SHD-07.webp",
+      "bounds": [
+        7,
+        26,
+        184,
+        109
+      ],
+      "recommended": [
+        32,
+        30
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 10066
+    },
+    {
+      "id": "SHD-08",
+      "name": "Karung pupuk",
+      "group": "SHD",
+      "kind": "single-closed-tied-woven-sack-green-stripe",
+      "file": "/lab/psl02-scale-assets/SHD-08.webp",
+      "bounds": [
+        24,
+        18,
+        150,
+        180
+      ],
+      "recommended": [
+        24,
+        28
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 8730
+    },
+    {
+      "id": "SHD-09",
+      "name": "Karung benih",
+      "group": "SHD",
+      "kind": "single-closed-cream-canvas-sack-blue-band",
+      "file": "/lab/psl02-scale-assets/SHD-09.webp",
+      "bounds": [
+        40,
+        29,
+        148,
+        157
+      ],
+      "recommended": [
+        22,
+        26
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 6288
+    },
+    {
+      "id": "SHD-10",
+      "name": "Peti kayu",
+      "group": "SHD",
+      "kind": "single-empty-dark-teak-open-top-rope-handles",
+      "file": "/lab/psl02-scale-assets/SHD-10.webp",
+      "bounds": [
+        24,
+        6,
+        166,
+        123
+      ],
+      "recommended": [
+        32,
+        26
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 9634
+    },
+    {
+      "id": "SHD-11",
+      "name": "Ember",
+      "group": "SHD",
+      "kind": "single-empty-zinc-bucket-lowered-handle",
+      "file": "/lab/psl02-scale-assets/SHD-11.webp",
+      "bounds": [
+        27,
+        12,
+        165,
+        166
+      ],
+      "recommended": [
+        76,
+        65
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11156
+    },
+    {
+      "id": "SHD-12",
+      "name": "Tempat penyimpanan alat",
+      "group": "SHD",
+      "kind": "single-closed-upright-bamboo-woven-storage-cabinet",
+      "file": "/lab/psl02-scale-assets/SHD-12.webp",
+      "bounds": [
+        33,
+        4,
+        139,
+        190
+      ],
+      "recommended": [
+        76,
+        65
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11216
+    },
+    {
+      "id": "FRM-08",
+      "name": "Rambatan tanaman",
+      "group": "FRM",
+      "kind": "single-freestanding-bamboo-trellis-sparse-vine",
+      "file": "/lab/psl02-scale-assets/FRM-08.webp",
+      "bounds": [
+        39,
+        1,
+        146,
+        127
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11724
+    },
+    {
+      "id": "FRM-10",
+      "name": "Rak persemaian",
+      "group": "FRM",
+      "kind": "two-tier-rack-six-seedling-trays",
+      "file": "/lab/psl02-scale-assets/FRM-10.webp",
+      "bounds": [
+        15,
+        1,
+        176,
+        128
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 14714
+    },
+    {
+      "id": "FRM-13",
+      "name": "Pagar bambu lurus",
+      "group": "FRM",
+      "kind": "straight-modular-five-rail-garden-edge-panel",
+      "file": "/lab/psl02-scale-assets/FRM-13.webp",
+      "bounds": [
+        37,
+        12,
+        156,
+        118
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10196
+    },
+    {
+      "id": "FRM-14",
+      "name": "Pagar bambu sudut",
+      "group": "FRM",
+      "kind": "single-90-degree-l-shaped-fence-corner-module",
+      "file": "/lab/psl02-scale-assets/FRM-14.webp",
+      "bounds": [
+        9,
+        16,
+        182,
+        122
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 13064
+    },
+    {
+      "id": "FRM-15",
+      "name": "Tiang pagar bambu",
+      "group": "FRM",
+      "kind": "single-upright-bamboo-stake-two-tie-cords",
+      "file": "/lab/psl02-scale-assets/FRM-15.webp",
+      "bounds": [
+        50,
+        6,
+        78,
+        188
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4424
+    },
+    {
+      "id": "FRM-16",
+      "name": "Pintu pagar kebun",
+      "group": "FRM",
+      "kind": "single-closed-bamboo-crop-gate-with-hinges-latch",
+      "file": "/lab/psl02-scale-assets/FRM-16.webp",
+      "bounds": [
+        34,
+        9,
+        157,
+        185
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 16646
+    },
+    {
+      "id": "FRM-17",
+      "name": "Orang-orangan sawah",
+      "group": "FRM",
+      "kind": "single-friendly-scarecrow-bamboo-pole-indigo-hat-batik-patch",
+      "file": "/lab/psl02-scale-assets/FRM-17.webp",
+      "bounds": [
+        8,
+        1,
+        120,
+        191
+      ],
+      "recommended": [
+        32,
+        56
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 8824
+    },
+    {
+      "id": "FRM-18",
+      "name": "Gerobak dorong",
+      "group": "FRM",
+      "kind": "single-empty-teak-bamboo-wheelbarrow-iron-rim-wheel",
+      "file": "/lab/psl02-scale-assets/FRM-18.webp",
+      "bounds": [
+        16,
+        9,
+        188,
+        124
+      ],
+      "recommended": [
+        38,
+        30
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 10018
+    },
+    {
+      "id": "FRM-19",
+      "name": "Tumpukan hasil panen",
+      "group": "FRM",
+      "kind": "single-bamboo-tray-tomatoes-greens-corn-cucumber",
+      "file": "/lab/psl02-scale-assets/FRM-19.webp",
+      "bounds": [
+        13,
+        6,
+        179,
+        122
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11502
+    },
+    {
+      "id": "WRG-12",
+      "name": "Gelas kopi",
+      "group": "WRG",
+      "kind": "single-clear-thick-bottom-tumbler-black-kopi-tubruk",
+      "file": "/lab/psl02-scale-assets/WRG-12.webp",
+      "bounds": [
+        50,
+        10,
+        138,
+        120
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 6392
+    },
+    {
+      "id": "WRG-13",
+      "name": "Gelas teh",
+      "group": "WRG",
+      "kind": "single-clear-thick-bottom-tumbler-amber-sweet-tea",
+      "file": "/lab/psl02-scale-assets/WRG-13.webp",
+      "bounds": [
+        42,
+        20,
+        148,
+        154
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 7846
+    },
+    {
+      "id": "WRG-14",
+      "name": "Piring makanan",
+      "group": "WRG",
+      "kind": "single-ceramic-plate-rice-tempeh-lalapan-sambal",
+      "file": "/lab/psl02-scale-assets/WRG-14.webp",
+      "bounds": [
+        22,
+        5,
+        170,
+        120
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10372
+    },
+    {
+      "id": "WRG-15",
+      "name": "Toples kerupuk",
+      "group": "WRG",
+      "kind": "single-clear-glass-jar-wooden-lid-kerupuk",
+      "file": "/lab/psl02-scale-assets/WRG-15.webp",
+      "bounds": [
+        35,
+        4,
+        155,
+        171
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 12428
+    },
+    {
+      "id": "WRG-16",
+      "name": "Etalase makanan",
+      "group": "WRG",
+      "kind": "single-teak-glass-case-two-shelves-assorted-sundanese-snacks",
+      "file": "/lab/psl02-scale-assets/WRG-16.webp",
+      "bounds": [
+        31,
+        4,
+        156,
+        152
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 12764
+    },
+    {
+      "id": "WRG-17",
+      "name": "Papan menu",
+      "group": "WRG",
+      "kind": "single-blank-chalkboard-aframe-bamboo-brace",
+      "file": "/lab/psl02-scale-assets/WRG-17.webp",
+      "bounds": [
+        23,
+        3,
+        167,
+        170
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9658
+    },
+    {
+      "id": "WRG-18",
+      "name": "Lampu gantung",
+      "group": "WRG",
+      "kind": "single-teak-brass-glass-lantern-short-chain-contained-flame",
+      "file": "/lab/psl02-scale-assets/WRG-18.webp",
+      "bounds": [
+        38,
+        25,
+        131,
+        184
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 8622
+    },
+    {
+      "id": "WRG-19",
+      "name": "Kanopi tambahan",
+      "group": "WRG",
+      "kind": "single-sloped-woven-bamboo-thatch-awning-with-brackets",
+      "file": "/lab/psl02-scale-assets/WRG-19.webp",
+      "bounds": [
+        7,
+        12,
+        186,
+        113
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9306
+    },
+    {
+      "id": "WRG-20",
+      "name": "Tempat sampah",
+      "group": "WRG",
+      "kind": "single-lidded-cylindrical-woven-bamboo-bin-side-handles",
+      "file": "/lab/psl02-scale-assets/WRG-20.webp",
+      "bounds": [
+        37,
+        15,
+        155,
+        164
+      ],
+      "recommended": [
+        26,
+        32
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 8996
+    },
+    {
+      "id": "LST-02",
+      "name": "Pintu kandang ayam",
+      "group": "LST",
+      "kind": "single-closed-low-bamboo-coop-door-teak-frame-latch",
+      "file": "/lab/psl02-scale-assets/LST-02.webp",
+      "bounds": [
+        20,
+        6,
+        171,
+        169
+      ],
+      "recommended": [
+        28,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 12850
+    },
+    {
+      "id": "LST-03",
+      "name": "Pagar kandang ayam",
+      "group": "LST",
+      "kind": "single-low-bamboo-frame-fine-dark-wire-panel",
+      "file": "/lab/psl02-scale-assets/LST-03.webp",
+      "bounds": [
+        23,
+        14,
+        169,
+        117
+      ],
+      "recommended": [
+        28,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11912
+    },
+    {
+      "id": "LST-04",
+      "name": "Sarang ayam",
+      "group": "LST",
+      "kind": "single-woven-bamboo-straw-nest-one-egg-detail",
+      "file": "/lab/psl02-scale-assets/LST-04.webp",
+      "bounds": [
+        28,
+        15,
+        162,
+        114
+      ],
+      "recommended": [
+        28,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8710
+    },
+    {
+      "id": "LST-05",
+      "name": "Telur ayam",
+      "group": "LST",
+      "kind": "single-speckled-pale-cream-egg",
+      "file": "/lab/psl02-scale-assets/LST-05.webp",
+      "bounds": [
+        54,
+        14,
+        134,
+        120
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 3730
+    },
+    {
+      "id": "LST-07",
+      "name": "Tempat minum ayam",
+      "group": "LST",
+      "kind": "single-inverted-blue-reservoir-red-trough-waterer",
+      "file": "/lab/psl02-scale-assets/LST-07.webp",
+      "bounds": [
+        46,
+        2,
+        145,
+        124
+      ],
+      "recommended": [
+        26,
+        30
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 5986
+    },
+    {
+      "id": "LST-08",
+      "name": "Ayam jantan",
+      "group": "LST",
+      "kind": "single-standing-chestnut-gold-rooster-green-black-tail",
+      "file": "/lab/psl02-scale-assets/LST-08.webp",
+      "bounds": [
+        19,
+        3,
+        154,
+        165
+      ],
+      "recommended": [
+        28,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 12522
+    },
+    {
+      "id": "LST-09",
+      "name": "Ayam betina",
+      "group": "LST",
+      "kind": "single-standing-cream-gold-speckled-hen-short-tail",
+      "file": "/lab/psl02-scale-assets/LST-09.webp",
+      "bounds": [
+        34,
+        6,
+        161,
+        169
+      ],
+      "recommended": [
+        28,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10450
+    },
+    {
+      "id": "LST-10",
+      "name": "Anak ayam",
+      "group": "LST",
+      "kind": "single-standing-fluffy-golden-chick",
+      "file": "/lab/psl02-scale-assets/LST-10.webp",
+      "bounds": [
+        47,
+        16,
+        138,
+        154
+      ],
+      "recommended": [
+        28,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7166
+    },
+    {
+      "id": "LST-11",
+      "name": "Jerami",
+      "group": "LST",
+      "kind": "single-tidy-golden-rice-stalk-bundle-natural-fiber-tie",
+      "file": "/lab/psl02-scale-assets/LST-11.webp",
+      "bounds": [
+        17,
+        19,
+        175,
+        111
+      ],
+      "recommended": [
+        36,
+        26
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 9102
+    },
+    {
+      "id": "LST-12",
+      "name": "Karung pakan",
+      "group": "LST",
+      "kind": "single-closed-tan-jute-rust-red-band-sack",
+      "file": "/lab/psl02-scale-assets/LST-12.webp",
+      "bounds": [
+        36,
+        14,
+        155,
+        166
+      ],
+      "recommended": [
+        28,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8792
+    },
+    {
+      "id": "LST-14",
+      "name": "Tumpukan kompos",
+      "group": "LST",
+      "kind": "single-contained-dark-brown-mature-compost-mound",
+      "file": "/lab/psl02-scale-assets/LST-14.webp",
+      "bounds": [
+        8,
+        13,
+        184,
+        115
+      ],
+      "recommended": [
+        28,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10814
+    },
+    {
+      "id": "LST-15",
+      "name": "Sekop kompos",
+      "group": "LST",
+      "kind": "single-short-teak-grip-weathered-steel-compost-spade",
+      "file": "/lab/psl02-scale-assets/LST-15.webp",
+      "bounds": [
+        42,
+        4,
+        162,
+        124
+      ],
+      "recommended": [
+        28,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5472
+    },
+    {
+      "id": "VEG-02",
+      "name": "Pohon pisang muda",
+      "group": "VEG",
+      "kind": "single-juvenile-banana-five-upright-leaves",
+      "file": "/lab/psl02-scale-assets/VEG-02.webp",
+      "bounds": [
+        13,
+        20,
+        155,
+        171
+      ],
+      "recommended": [
+        56,
+        85
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10446
+    },
+    {
+      "id": "VEG-04",
+      "name": "Pohon jambu",
+      "group": "VEG",
+      "kind": "mature-guava-tree-with-fruit-and-blossoms",
+      "file": "/lab/psl02-scale-assets/VEG-04.webp",
+      "bounds": [
+        5,
+        2,
+        255,
+        235
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 32520
+    },
+    {
+      "id": "VEG-05",
+      "name": "Pohon kelapa",
+      "group": "VEG",
+      "kind": "mature-curved-coconut-palm-with-fruit-cluster",
+      "file": "/lab/psl02-scale-assets/VEG-05.webp",
+      "bounds": [
+        21,
+        23,
+        175,
+        234
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 18938
+    },
+    {
+      "id": "VEG-06",
+      "name": "Pohon pepaya",
+      "group": "VEG",
+      "kind": "mature-papaya-tree-with-ripe-fruit",
+      "file": "/lab/psl02-scale-assets/VEG-06.webp",
+      "bounds": [
+        24,
+        26,
+        173,
+        236
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 15898
+    },
+    {
+      "id": "VEG-07",
+      "name": "Pohon rambutan",
+      "group": "VEG",
+      "kind": "mature-rambutan-tree-with-ripe-red-fruit-clusters",
+      "file": "/lab/psl02-scale-assets/VEG-07.webp",
+      "bounds": [
+        22,
+        22,
+        216,
+        235
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 22738
+    },
+    {
+      "id": "VEG-08",
+      "name": "Pohon nangka",
+      "group": "VEG",
+      "kind": "mature-jackfruit-tree-with-four-attached-fruits",
+      "file": "/lab/psl02-scale-assets/VEG-08.webp",
+      "bounds": [
+        29,
+        35,
+        207,
+        230
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 19110
+    },
+    {
+      "id": "VEG-09",
+      "name": "Rumpun bambu",
+      "group": "VEG",
+      "kind": "cluster-of-segmented-bamboo-culms-with-shoots",
+      "file": "/lab/psl02-scale-assets/VEG-09.webp",
+      "bounds": [
+        27,
+        32,
+        167,
+        221
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 19122
+    },
+    {
+      "id": "VEG-10",
+      "name": "Pohon peneduh",
+      "group": "VEG",
+      "kind": "mature-broad-canopy-village-shade-tree",
+      "file": "/lab/psl02-scale-assets/VEG-10.webp",
+      "bounds": [
+        16,
+        18,
+        230,
+        242
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 24400
+    },
+    {
+      "id": "VEG-11",
+      "name": "Semak hijau rendah",
+      "group": "VEG",
+      "kind": "compact-dense-low-green-shrub",
+      "file": "/lab/psl02-scale-assets/VEG-11.webp",
+      "bounds": [
+        16,
+        17,
+        176,
+        121
+      ],
+      "recommended": [
+        32,
+        18
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 11828
+    },
+    {
+      "id": "VEG-12",
+      "name": "Semak hijau tinggi",
+      "group": "VEG",
+      "kind": "upright-woody-shrub-with-layered-leaf-clusters",
+      "file": "/lab/psl02-scale-assets/VEG-12.webp",
+      "bounds": [
+        12,
+        2,
+        132,
+        190
+      ],
+      "recommended": [
+        56,
+        85
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 19488
+    },
+    {
+      "id": "VEG-13",
+      "name": "Semak berbunga",
+      "group": "VEG",
+      "kind": "rounded-green-shrub-with-coral-ixora-like-flower-clusters",
+      "file": "/lab/psl02-scale-assets/VEG-13.webp",
+      "bounds": [
+        5,
+        13,
+        170,
+        170
+      ],
+      "recommended": [
+        32,
+        28
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 17564
+    },
+    {
+      "id": "VEG-15",
+      "name": "Tanaman talas",
+      "group": "VEG",
+      "kind": "single-taro-clump-with-large-shield-shaped-leaves",
+      "file": "/lab/psl02-scale-assets/VEG-15.webp",
+      "bounds": [
+        26,
+        27,
+        133,
+        156
+      ],
+      "recommended": [
+        28,
+        26
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 10264
+    },
+    {
+      "id": "VEG-18",
+      "name": "Bunga melati",
+      "group": "VEG",
+      "kind": "indonesian-jasmine-shrub-with-white-flowers-and-buds",
+      "file": "/lab/psl02-scale-assets/VEG-18.webp",
+      "bounds": [
+        3,
+        2,
+        190,
+        173
+      ],
+      "recommended": [
+        28,
+        26
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 22484
+    },
+    {
+      "id": "VEG-19",
+      "name": "Bunga sepatu",
+      "group": "VEG",
+      "kind": "hibiscus-shrub-with-large-red-flowers-and-buds",
+      "file": "/lab/psl02-scale-assets/VEG-19.webp",
+      "bounds": [
+        4,
+        8,
+        172,
+        183
+      ],
+      "recommended": [
+        28,
+        30
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 20712
+    },
+    {
+      "id": "VEG-20",
+      "name": "Bunga kertas",
+      "group": "VEG",
+      "kind": "woody-bougainvillea-with-magenta-pink-bract-clusters",
+      "file": "/lab/psl02-scale-assets/VEG-20.webp",
+      "bounds": [
+        3,
+        5,
+        185,
+        166
+      ],
+      "recommended": [
+        36,
+        32
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 23692
+    },
+    {
+      "id": "VEG-24",
+      "name": "Tunggul pohon",
+      "group": "VEG",
+      "kind": "weathered-cut-stump-with-visible-growth-rings",
+      "file": "/lab/psl02-scale-assets/VEG-24.webp",
+      "bounds": [
+        27,
+        29,
+        231,
+        203
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 17218
+    },
+    {
+      "id": "VEG-25",
+      "name": "Batang kayu tumbang",
+      "group": "VEG",
+      "kind": "single-diagonal-fallen-trunk-with-cut-end-and-subtle-moss",
+      "file": "/lab/psl02-scale-assets/VEG-25.webp",
+      "bounds": [
+        7,
+        9,
+        185,
+        89
+      ],
+      "recommended": [
+        56,
+        85
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9550
+    },
+    {
+      "id": "DEC-01",
+      "name": "Batu kecil",
+      "group": "DEC",
+      "kind": "single-small-rounded-river-stone-with-mineral-flecks",
+      "file": "/lab/psl02-scale-assets/DEC-01.webp",
+      "bounds": [
+        43,
+        28,
+        148,
+        100
+      ],
+      "recommended": [
+        18,
+        10
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 4690
+    },
+    {
+      "id": "DEC-02",
+      "name": "Batu sedang",
+      "group": "DEC",
+      "kind": "single-medium-angular-oval-river-stone",
+      "file": "/lab/psl02-scale-assets/DEC-02.webp",
+      "bounds": [
+        3,
+        1,
+        189,
+        95
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8556
+    },
+    {
+      "id": "DEC-03",
+      "name": "Batu besar",
+      "group": "DEC",
+      "kind": "single-large-angular-weathered-boulder",
+      "file": "/lab/psl02-scale-assets/DEC-03.webp",
+      "bounds": [
+        1,
+        1,
+        191,
+        96
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8312
+    },
+    {
+      "id": "DEC-04",
+      "name": "Tumpukan batu",
+      "group": "DEC",
+      "kind": "single-cohesive-stack-of-five-mixed-river-stones",
+      "file": "/lab/psl02-scale-assets/DEC-04.webp",
+      "bounds": [
+        27,
+        15,
+        159,
+        117
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7200
+    },
+    {
+      "id": "DEC-05",
+      "name": "Pot tanah liat",
+      "group": "DEC",
+      "kind": "empty-hand-thrown-terracotta-pot-with-visible-interior",
+      "file": "/lab/psl02-scale-assets/DEC-05.webp",
+      "bounds": [
+        42,
+        31,
+        147,
+        151
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6480
+    },
+    {
+      "id": "DEC-06",
+      "name": "Pot semen",
+      "group": "DEC",
+      "kind": "empty-rounded-handmade-gray-cement-planter",
+      "file": "/lab/psl02-scale-assets/DEC-06.webp",
+      "bounds": [
+        38,
+        33,
+        150,
+        152
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6164
+    },
+    {
+      "id": "DEC-07",
+      "name": "Gentong tradisional",
+      "group": "DEC",
+      "kind": "lidded-traditional-terracotta-gentong-with-carved-band",
+      "file": "/lab/psl02-scale-assets/DEC-07.webp",
+      "bounds": [
+        27,
+        9,
+        163,
+        175
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10096
+    },
+    {
+      "id": "DEC-09",
+      "name": "Tampah",
+      "group": "DEC",
+      "kind": "empty-round-flat-woven-bamboo-winnowing-tray",
+      "file": "/lab/psl02-scale-assets/DEC-09.webp",
+      "bounds": [
+        17,
+        10,
+        174,
+        120
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10190
+    },
+    {
+      "id": "DEC-10",
+      "name": "Bangku bambu",
+      "group": "DEC",
+      "kind": "low-backless-four-leg-bamboo-bench-with-cross-braces",
+      "file": "/lab/psl02-scale-assets/DEC-10.webp",
+      "bounds": [
+        21,
+        32,
+        171,
+        103
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6194
+    },
+    {
+      "id": "DEC-11",
+      "name": "Lampu taman",
+      "group": "DEC",
+      "kind": "unlit-joglo-inspired-post-lamp-with-glass-enclosure",
+      "file": "/lab/psl02-scale-assets/DEC-11.webp",
+      "bounds": [
+        40,
+        2,
+        121,
+        190
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 6228
+    },
+    {
+      "id": "DEC-12",
+      "name": "Papan informasi warga",
+      "group": "DEC",
+      "kind": "blank-wood-and-woven-bamboo-village-notice-board",
+      "file": "/lab/psl02-scale-assets/DEC-12.webp",
+      "bounds": [
+        25,
+        0,
+        166,
+        127
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7202
+    },
+    {
+      "id": "DEC-13",
+      "name": "Bebatuan pijakan",
+      "group": "DEC",
+      "kind": "diagonal-row-of-four-flat-irregular-stepping-stones",
+      "file": "/lab/psl02-scale-assets/DEC-13.webp",
+      "bounds": [
+        6,
+        7,
+        186,
+        89
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5760
+    },
+    {
+      "id": "DEC-14",
+      "name": "Tumpukan bambu",
+      "group": "DEC",
+      "kind": "six-parallel-bamboo-poles-bound-with-natural-fiber-rope",
+      "file": "/lab/psl02-scale-assets/DEC-14.webp",
+      "bounds": [
+        6,
+        11,
+        184,
+        85
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8042
+    },
+    {
+      "id": "ANI-02",
+      "name": "Capung",
+      "group": "ANI",
+      "kind": "single-green-blue-dragonfly-with-four-veined-translucent-wings",
+      "file": "/lab/psl02-scale-assets/ANI-02.webp",
+      "bounds": [
+        13,
+        16,
+        179,
+        120
+      ],
+      "recommended": [
+        24,
+        16
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 10474
+    },
+    {
+      "id": "ANI-03",
+      "name": "Lebah",
+      "group": "ANI",
+      "kind": "single-fuzzy-amber-and-brown-honeybee-with-veined-wings",
+      "file": "/lab/psl02-scale-assets/ANI-03.webp",
+      "bounds": [
+        23,
+        6,
+        168,
+        115
+      ],
+      "recommended": [
+        14,
+        10
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 9896
+    },
+    {
+      "id": "ANI-04",
+      "name": "Burung gereja",
+      "group": "ANI",
+      "kind": "single-house-sparrow-side-profile-with-folded-wings",
+      "file": "/lab/psl02-scale-assets/ANI-04.webp",
+      "bounds": [
+        27,
+        9,
+        165,
+        122
+      ],
+      "recommended": [
+        26,
+        20
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 7758
+    },
+    {
+      "id": "ANI-05",
+      "name": "Burung kutilang",
+      "group": "ANI",
+      "kind": "single-sooty-headed-bulbul-with-yellow-vent-in-side-profile",
+      "file": "/lab/psl02-scale-assets/ANI-05.webp",
+      "bounds": [
+        29,
+        4,
+        162,
+        122
+      ],
+      "recommended": [
+        18,
+        16
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6466
+    },
+    {
+      "id": "ANI-06",
+      "name": "Kucing kampung",
+      "group": "ANI",
+      "kind": "sitting-ginger-and-white-domestic-shorthair-with-curled-tail",
+      "file": "/lab/psl02-scale-assets/ANI-06.webp",
+      "bounds": [
+        38,
+        1,
+        143,
+        185
+      ],
+      "recommended": [
+        18,
+        16
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9748
+    },
+    {
+      "id": "ANI-08",
+      "name": "Ikan sungai",
+      "group": "ANI",
+      "kind": "default",
+      "file": "/lab/psl02-scale-assets/ANI-08.webp",
+      "bounds": [
+        22,
+        14,
+        180,
+        81
+      ],
+      "recommended": [
+        18,
+        16
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6354
+    },
+    {
+      "id": "ANI-07",
+      "name": "Katak",
+      "group": "ANI",
+      "kind": "default",
+      "file": "/lab/psl02-scale-assets/ANI-07.webp",
+      "bounds": [
+        32,
+        23,
+        158,
+        110
+      ],
+      "recommended": [
+        18,
+        16
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7740
+    },
+    {
+      "id": "ANI-10",
+      "name": "Siput",
+      "group": "ANI",
+      "kind": "default",
+      "file": "/lab/psl02-scale-assets/ANI-10.webp",
+      "bounds": [
+        36,
+        23,
+        161,
+        102
+      ],
+      "recommended": [
+        18,
+        16
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6598
+    },
+    {
+      "id": "DEC-08",
+      "name": "Bakul anyaman bambu",
+      "group": "DEC",
+      "kind": "default",
+      "file": "/lab/psl02-scale-assets/DEC-08.webp",
+      "bounds": [
+        13,
+        17,
+        179,
+        161
+      ],
+      "recommended": [
+        27,
+        27
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 13944
+    },
+    {
+      "id": "TER-01",
+      "name": "Rumput pendek tropis",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-01.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 7258
+    },
+    {
+      "id": "TER-02",
+      "name": "Rumput hijau subur",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-02.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 11092
+    },
+    {
+      "id": "TER-03",
+      "name": "Rumput kering",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-03.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 9860
+    },
+    {
+      "id": "TER-04",
+      "name": "Rumput dengan tanah terbuka",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-04.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 7748
+    },
+    {
+      "id": "TER-05",
+      "name": "Tanah pekarangan",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-05.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 2820
+    },
+    {
+      "id": "TER-06",
+      "name": "Tanah pertanian alami",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-06.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 5656
+    },
+    {
+      "id": "TER-07",
+      "name": "Tanah dicangkul",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-07.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 9638
+    },
+    {
+      "id": "TER-08",
+      "name": "Tanah pertanian basah",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-08.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 6574
+    },
+    {
+      "id": "TER-09",
+      "name": "Tanah berlumpur",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-09.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 3612
+    },
+    {
+      "id": "TER-10",
+      "name": "Transisi rumput ke tanah",
+      "group": "TER",
+      "kind": "oriented-grass-top-earth-bottom-horizontal-seam-v1",
+      "file": "/lab/psl02-scale-assets/TER-10.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 8284
+    },
+    {
+      "id": "TER-11",
+      "name": "Tanah berkerikil",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-11.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 10492
+    },
+    {
+      "id": "TER-12",
+      "name": "Tanah bantaran sungai",
+      "group": "TER",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/TER-12.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 4828
+    },
+    {
+      "id": "INF-01",
+      "name": "Material aspal jalan utama",
+      "group": "INF",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/INF-01.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 4352
+    },
+    {
+      "id": "INF-03",
+      "name": "Jalan paving",
+      "group": "INF",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/INF-03.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 7784
+    },
+    {
+      "id": "INF-04",
+      "name": "Jalan setapak batu",
+      "group": "INF",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/INF-04.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 10676
+    },
+    {
+      "id": "INF-05",
+      "name": "Bahu jalan",
+      "group": "INF",
+      "kind": "seamless-surface-v1",
+      "file": "/lab/psl02-scale-assets/INF-05.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 3128
+    },
+    {
+      "id": "INF-06",
+      "name": "Marka jalan",
+      "group": "INF",
+      "kind": "single-horizontal-white-dash",
+      "file": "/lab/psl02-scale-assets/INF-06.webp",
+      "bounds": [
+        45,
+        58,
+        147,
+        72
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 1978
+    },
+    {
+      "id": "INF-07",
+      "name": "Kerb jalan",
+      "group": "INF",
+      "kind": "straight-single-segment",
+      "file": "/lab/psl02-scale-assets/INF-07.webp",
+      "bounds": [
+        12,
+        55,
+        180,
+        144
+      ],
+      "recommended": [
+        55,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5590
+    },
+    {
+      "id": "WAT-02",
+      "name": "Permukaan sungai dalam",
+      "group": "WAT",
+      "kind": "deep-water-seamless-v1",
+      "file": "/lab/psl02-scale-assets/WAT-02.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 2998
+    },
+    {
+      "id": "WAT-03",
+      "name": "Tepian sungai alami",
+      "group": "WAT",
+      "kind": "single-natural-bank-section",
+      "file": "/lab/psl02-scale-assets/WAT-03.webp",
+      "bounds": [
+        2,
+        86,
+        189,
+        123
+      ],
+      "recommended": [
+        40,
+        40
+      ],
+      "basis": "Satu swatch tile; bukan skala fisik",
+      "bytes": 5212
+    },
+    {
+      "id": "WAT-08",
+      "name": "Riak air",
+      "group": "WAT",
+      "kind": "single-static-ripple-effect",
+      "file": "/lab/psl02-scale-assets/WAT-08.webp",
+      "bounds": [
+        60,
+        44,
+        132,
+        91
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4062
+    },
+    {
+      "id": "WAT-09",
+      "name": "Buih air",
+      "group": "WAT",
+      "kind": "single-river-foam-streak",
+      "file": "/lab/psl02-scale-assets/WAT-09.webp",
+      "bounds": [
+        47,
+        40,
+        138,
+        59
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 1956
+    },
+    {
+      "id": "WAT-10",
+      "name": "Refleksi cahaya air",
+      "group": "WAT",
+      "kind": "single-static-glint-cluster",
+      "file": "/lab/psl02-scale-assets/WAT-10.webp",
+      "bounds": [
+        67,
+        38,
+        125,
+        58
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 1560
+    },
+    {
+      "id": "WAT-11",
+      "name": "Aliran air irigasi",
+      "group": "WAT",
+      "kind": "single-short-flow-ribbon",
+      "file": "/lab/psl02-scale-assets/WAT-11.webp",
+      "bounds": [
+        13,
+        16,
+        179,
+        81
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4652
+    },
+    {
+      "id": "WAT-14-CLOSED",
+      "name": "Keran air (closed)",
+      "group": "WAT",
+      "kind": "closed",
+      "file": "/lab/psl02-scale-assets/WAT-14-CLOSED.webp",
+      "bounds": [
+        48,
+        19,
+        141,
+        153
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7062
+    },
+    {
+      "id": "WAT-14-OPEN",
+      "name": "Keran air (open)",
+      "group": "WAT",
+      "kind": "open",
+      "file": "/lab/psl02-scale-assets/WAT-14-OPEN.webp",
+      "bounds": [
+        48,
+        12,
+        141,
+        154
+      ],
+      "recommended": [
+        48,
+        45
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6680
+    },
+    {
+      "id": "HOM-01",
+      "name": "Atap genteng Sunda",
+      "group": "HOM",
+      "kind": "single-hip-roof",
+      "file": "/lab/psl02-scale-assets/HOM-01.webp",
+      "bounds": [
+        23,
+        34,
+        346,
+        161
+      ],
+      "recommended": [
+        185,
+        120
+      ],
+      "basis": "Usulan modul bangunan; sinkronkan footprint dan sambungan",
+      "bytes": 17882
+    },
+    {
+      "id": "HOM-02",
+      "name": "Fasad rumah anyaman bambu",
+      "group": "HOM",
+      "kind": "front-facade-with-openings",
+      "file": "/lab/psl02-scale-assets/HOM-02.webp",
+      "bounds": [
+        25,
+        10,
+        342,
+        238
+      ],
+      "recommended": [
+        185,
+        120
+      ],
+      "basis": "Usulan modul bangunan; sinkronkan footprint dan sambungan",
+      "bytes": 28032
+    },
+    {
+      "id": "HOM-04",
+      "name": "Pintu kayu",
+      "group": "HOM",
+      "kind": "closed-single-leaf",
+      "file": "/lab/psl02-scale-assets/HOM-04.webp",
+      "bounds": [
+        23,
+        10,
+        104,
+        182
+      ],
+      "recommended": [
+        52,
+        88
+      ],
+      "basis": "Usulan ambang dan tinggi pintu; cek akses",
+      "bytes": 6282
+    },
+    {
+      "id": "HOM-05",
+      "name": "Jendela left rumah",
+      "group": "HOM",
+      "kind": "left-four-pane",
+      "file": "/lab/psl02-scale-assets/HOM-05.webp",
+      "bounds": [
+        53,
+        11,
+        138,
+        115
+      ],
+      "recommended": [
+        96,
+        80
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5052
+    },
+    {
+      "id": "HOM-06",
+      "name": "Jendela right rumah",
+      "group": "HOM",
+      "kind": "right-four-pane",
+      "file": "/lab/psl02-scale-assets/HOM-06.webp",
+      "bounds": [
+        54,
+        13,
+        138,
+        114
+      ],
+      "recommended": [
+        96,
+        80
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4894
+    },
+    {
+      "id": "SHD-01",
+      "name": "Atap gudang",
+      "group": "SHD",
+      "kind": "single-pitched-shed-roof",
+      "file": "/lab/psl02-scale-assets/SHD-01.webp",
+      "bounds": [
+        31,
+        29,
+        339,
+        158
+      ],
+      "recommended": [
+        185,
+        120
+      ],
+      "basis": "Usulan modul bangunan; sinkronkan footprint dan sambungan",
+      "bytes": 15486
+    },
+    {
+      "id": "SHD-02",
+      "name": "Fasad gudang",
+      "group": "SHD",
+      "kind": "front-facade-with-door-opening",
+      "file": "/lab/psl02-scale-assets/SHD-02.webp",
+      "bounds": [
+        41,
+        12,
+        328,
+        236
+      ],
+      "recommended": [
+        185,
+        120
+      ],
+      "basis": "Usulan modul bangunan; sinkronkan footprint dan sambungan",
+      "bytes": 19034
+    },
+    {
+      "id": "SHD-04-OPEN",
+      "name": "Pintu gudang terbuka",
+      "group": "SHD",
+      "kind": "open",
+      "file": "/lab/psl02-scale-assets/SHD-04-OPEN.webp",
+      "bounds": [
+        33,
+        2,
+        103,
+        190
+      ],
+      "recommended": [
+        52,
+        88
+      ],
+      "basis": "Usulan ambang dan tinggi pintu; cek akses",
+      "bytes": 6150
+    },
+    {
+      "id": "FRM-01",
+      "name": "Bibit timun",
+      "group": "FRM",
+      "kind": "single-unplanted-cucumber-seed",
+      "file": "/lab/psl02-scale-assets/FRM-01.webp",
+      "bounds": [
+        48,
+        24,
+        144,
+        99
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 3972
+    },
+    {
+      "id": "FRM-02",
+      "name": "Timun tahap tunas",
+      "group": "FRM",
+      "kind": "single-first-emerged-cucumber-sprout",
+      "file": "/lab/psl02-scale-assets/FRM-02.webp",
+      "bounds": [
+        52,
+        38,
+        139,
+        102
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4848
+    },
+    {
+      "id": "FRM-03",
+      "name": "Timun tahap pertumbuhan daun",
+      "group": "FRM",
+      "kind": "single-young-cucumber-plant-multiple-true-leaves",
+      "file": "/lab/psl02-scale-assets/FRM-03.webp",
+      "bounds": [
+        36,
+        5,
+        149,
+        121
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9456
+    },
+    {
+      "id": "FRM-04",
+      "name": "Timun tahap berbunga",
+      "group": "FRM",
+      "kind": "single-flowering-cucumber-plant-two-yellow-blossoms",
+      "file": "/lab/psl02-scale-assets/FRM-04.webp",
+      "bounds": [
+        34,
+        1,
+        151,
+        124
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10448
+    },
+    {
+      "id": "FRM-05",
+      "name": "Timun siap panen",
+      "group": "FRM",
+      "kind": "single-ripe-fruit-attached-to-vine",
+      "file": "/lab/psl02-scale-assets/FRM-05.webp",
+      "bounds": [
+        35,
+        1,
+        154,
+        126
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10964
+    },
+    {
+      "id": "FRM-06",
+      "name": "Timun hasil panen",
+      "group": "FRM",
+      "kind": "single-detached-ripe-cucumber",
+      "file": "/lab/psl02-scale-assets/FRM-06.webp",
+      "bounds": [
+        33,
+        9,
+        159,
+        121
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6698
+    },
+    {
+      "id": "FRM-07",
+      "name": "Ajir bambu",
+      "group": "FRM",
+      "kind": "single-straight-tapered-bamboo-stake-with-fiber-tie",
+      "file": "/lab/psl02-scale-assets/FRM-07.webp",
+      "bounds": [
+        57,
+        2,
+        72,
+        190
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 3136
+    },
+    {
+      "id": "FRM-11",
+      "name": "Keranjang hasil panen",
+      "group": "FRM",
+      "kind": "single-empty-wide-mouth-woven-carrying-basket-with-arched-handle",
+      "file": "/lab/psl02-scale-assets/FRM-11.webp",
+      "bounds": [
+        22,
+        2,
+        167,
+        172
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 13976
+    },
+    {
+      "id": "FRM-12",
+      "name": "Caping",
+      "group": "FRM",
+      "kind": "single-empty-broad-brimmed-conical-woven-sun-hat",
+      "file": "/lab/psl02-scale-assets/FRM-12.webp",
+      "bounds": [
+        4,
+        7,
+        188,
+        123
+      ],
+      "recommended": [
+        24,
+        26
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8592
+    },
+    {
+      "id": "FRM-20",
+      "name": "Gulma",
+      "group": "FRM",
+      "kind": "single-irregular-field-weed-tuft",
+      "file": "/lab/psl02-scale-assets/FRM-20.webp",
+      "bounds": [
+        39,
+        5,
+        150,
+        108
+      ],
+      "recommended": [
+        24,
+        18
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 9524
+    },
+    {
+      "id": "TLS-01",
+      "name": "Cangkul",
+      "group": "TLS",
+      "kind": "single-long-handle-broad-forged-steel-hoe",
+      "file": "/lab/psl02-scale-assets/TLS-01.webp",
+      "bounds": [
+        14,
+        4,
+        186,
+        125
+      ],
+      "recommended": [
+        28,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5378
+    },
+    {
+      "id": "TLS-02",
+      "name": "Gembor penyiram tanaman",
+      "group": "TLS",
+      "kind": "single-empty-galvanized-watering-can-with-bamboo-handle-and-sprinkler-rose",
+      "file": "/lab/psl02-scale-assets/TLS-02.webp",
+      "bounds": [
+        3,
+        1,
+        180,
+        127
+      ],
+      "recommended": [
+        28,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10872
+    },
+    {
+      "id": "TLS-03",
+      "name": "Sabit",
+      "group": "TLS",
+      "kind": "single-crescent-forged-steel-blade-with-short-wood-grip",
+      "file": "/lab/psl02-scale-assets/TLS-03.webp",
+      "bounds": [
+        12,
+        5,
+        181,
+        121
+      ],
+      "recommended": [
+        28,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5234
+    },
+    {
+      "id": "TLS-04",
+      "name": "Kapak",
+      "group": "TLS",
+      "kind": "single-compact-forged-steel-head-short-hardwood-handle",
+      "file": "/lab/psl02-scale-assets/TLS-04.webp",
+      "bounds": [
+        28,
+        5,
+        180,
+        122
+      ],
+      "recommended": [
+        28,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5942
+    },
+    {
+      "id": "TLS-05",
+      "name": "Alat pancing",
+      "group": "TLS",
+      "kind": "single-bamboo-fishing-rod-with-three-guides-no-line-or-terminal-tackle",
+      "file": "/lab/psl02-scale-assets/TLS-05.webp",
+      "bounds": [
+        9,
+        5,
+        188,
+        126
+      ],
+      "recommended": [
+        28,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4050
+    },
+    {
+      "id": "TLS-06",
+      "name": "Ember perah susu",
+      "group": "TLS",
+      "kind": "single-empty-tapered-galvanized-dairy-pail-with-arched-handle",
+      "file": "/lab/psl02-scale-assets/TLS-06.webp",
+      "bounds": [
+        35,
+        2,
+        154,
+        172
+      ],
+      "recommended": [
+        28,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10684
+    },
+    {
+      "id": "TLS-07",
+      "name": "Pemotong rumput (sabit panjang)",
+      "group": "TLS",
+      "kind": "single-long-handled-scythe-with-offset-curved-steel-blade-and-cross-grip",
+      "file": "/lab/psl02-scale-assets/TLS-07.webp",
+      "bounds": [
+        5,
+        1,
+        188,
+        127
+      ],
+      "recommended": [
+        28,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6620
+    },
+    {
+      "id": "TLS-08-01",
+      "name": "Ikon inventaris cangkul",
+      "group": "TLS",
+      "kind": "single-compact-diagonal-hand-hoe-inventory-icon",
+      "file": "/lab/psl02-scale-assets/TLS-08-01.webp",
+      "bounds": [
+        27,
+        34,
+        174,
+        165
+      ],
+      "recommended": [
+        22,
+        22
+      ],
+      "basis": "Tampilan ikon; tidak punya skala fisik",
+      "bytes": 5830
+    },
+    {
+      "id": "TLS-08-02",
+      "name": "Ikon inventaris gembor",
+      "group": "TLS",
+      "kind": "single-compact-watering-can-inventory-icon",
+      "file": "/lab/psl02-scale-assets/TLS-08-02.webp",
+      "bounds": [
+        10,
+        28,
+        176,
+        161
+      ],
+      "recommended": [
+        22,
+        22
+      ],
+      "basis": "Tampilan ikon; tidak punya skala fisik",
+      "bytes": 12058
+    },
+    {
+      "id": "TLS-08-03",
+      "name": "Ikon inventaris sabit",
+      "group": "TLS",
+      "kind": "single-compact-curved-hand-sickle-inventory-icon",
+      "file": "/lab/psl02-scale-assets/TLS-08-03.webp",
+      "bounds": [
+        23,
+        32,
+        172,
+        159
+      ],
+      "recommended": [
+        22,
+        22
+      ],
+      "basis": "Tampilan ikon; tidak punya skala fisik",
+      "bytes": 5746
+    },
+    {
+      "id": "TLS-08-04",
+      "name": "Ikon inventaris kapak",
+      "group": "TLS",
+      "kind": "single-compact-hand-axe-inventory-icon",
+      "file": "/lab/psl02-scale-assets/TLS-08-04.webp",
+      "bounds": [
+        23,
+        30,
+        178,
+        165
+      ],
+      "recommended": [
+        22,
+        22
+      ],
+      "basis": "Tampilan ikon; tidak punya skala fisik",
+      "bytes": 7164
+    },
+    {
+      "id": "TLS-08-05",
+      "name": "Ikon inventaris alat pancing",
+      "group": "TLS",
+      "kind": "single-compact-bamboo-fishing-rod-inventory-icon-no-tackle",
+      "file": "/lab/psl02-scale-assets/TLS-08-05.webp",
+      "bounds": [
+        12,
+        16,
+        185,
+        179
+      ],
+      "recommended": [
+        22,
+        22
+      ],
+      "basis": "Tampilan ikon; tidak punya skala fisik",
+      "bytes": 4818
+    },
+    {
+      "id": "TLS-08-06",
+      "name": "Ikon inventaris ember perah susu",
+      "group": "TLS",
+      "kind": "single-compact-empty-milking-pail-inventory-icon",
+      "file": "/lab/psl02-scale-assets/TLS-08-06.webp",
+      "bounds": [
+        43,
+        14,
+        148,
+        166
+      ],
+      "recommended": [
+        22,
+        22
+      ],
+      "basis": "Tampilan ikon; tidak punya skala fisik",
+      "bytes": 9366
+    },
+    {
+      "id": "TLS-08-07",
+      "name": "Ikon inventaris pemotong rumput",
+      "group": "TLS",
+      "kind": "single-compact-long-handled-scythe-inventory-icon",
+      "file": "/lab/psl02-scale-assets/TLS-08-07.webp",
+      "bounds": [
+        10,
+        20,
+        186,
+        173
+      ],
+      "recommended": [
+        22,
+        22
+      ],
+      "basis": "Tampilan ikon; tidak punya skala fisik",
+      "bytes": 7112
+    },
+    {
+      "id": "WRG-01",
+      "name": "Atap utama warung Inggit",
+      "group": "WRG",
+      "kind": "single-low-hipped-terracotta-warung-roof-with-bamboo-ridge",
+      "file": "/lab/psl02-scale-assets/WRG-01.webp",
+      "bounds": [
+        14,
+        28,
+        356,
+        135
+      ],
+      "recommended": [
+        185,
+        120
+      ],
+      "basis": "Usulan modul bangunan; sinkronkan footprint dan sambungan",
+      "bytes": 17064
+    },
+    {
+      "id": "WRG-02",
+      "name": "Fasad warung Inggit",
+      "group": "WRG",
+      "kind": "single-woven-bamboo-warung-facade-with-broad-service-opening",
+      "file": "/lab/psl02-scale-assets/WRG-02.webp",
+      "bounds": [
+        21,
+        11,
+        350,
+        237
+      ],
+      "recommended": [
+        185,
+        120
+      ],
+      "basis": "Usulan modul bangunan; sinkronkan footprint dan sambungan",
+      "bytes": 23782
+    },
+    {
+      "id": "WRG-03",
+      "name": "Papan nama Warung Inggit",
+      "group": "WRG",
+      "kind": "single-hanging-dark-teak-sign-with-woven-bamboo-rail-and-warung-inggit-lettering",
+      "file": "/lab/psl02-scale-assets/WRG-03.webp",
+      "bounds": [
+        18,
+        8,
+        172,
+        88
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9048
+    },
+    {
+      "id": "WRG-04",
+      "name": "Meja pelayanan warung Inggit",
+      "group": "WRG",
+      "kind": "single-waist-high-wood-and-woven-bamboo-serving-counter",
+      "file": "/lab/psl02-scale-assets/WRG-04.webp",
+      "bounds": [
+        7,
+        6,
+        185,
+        91
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9674
+    },
+    {
+      "id": "WRG-05",
+      "name": "Rak dinding warung Inggit",
+      "group": "WRG",
+      "kind": "single-empty-two-tier-bamboo-wall-mounted-display-shelf",
+      "file": "/lab/psl02-scale-assets/WRG-05.webp",
+      "bounds": [
+        15,
+        3,
+        181,
+        125
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11566
+    },
+    {
+      "id": "WRG-06",
+      "name": "Toples kopi warung Inggit",
+      "group": "WRG",
+      "kind": "single-clear-glass-jar-of-ground-coffee-with-dark-metal-lid",
+      "file": "/lab/psl02-scale-assets/WRG-06.webp",
+      "bounds": [
+        39,
+        19,
+        134,
+        172
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8452
+    },
+    {
+      "id": "WRG-07",
+      "name": "Toples teh warung Inggit",
+      "group": "WRG",
+      "kind": "single-clear-glass-jar-of-dried-tea-leaves-with-dark-metal-lid",
+      "file": "/lab/psl02-scale-assets/WRG-07.webp",
+      "bounds": [
+        38,
+        19,
+        134,
+        174
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10328
+    },
+    {
+      "id": "WRG-08",
+      "name": "Cerek enamel warung Inggit",
+      "group": "WRG",
+      "kind": "single-empty-cream-enamel-kettle-with-dark-handle-and-green-rim",
+      "file": "/lab/psl02-scale-assets/WRG-08.webp",
+      "bounds": [
+        27,
+        12,
+        172,
+        164
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9706
+    },
+    {
+      "id": "WRG-09",
+      "name": "Kain gantung batik warung Inggit",
+      "group": "WRG",
+      "kind": "single-indigo-batik-decorative-cloth-panel-on-bamboo-rod",
+      "file": "/lab/psl02-scale-assets/WRG-09.webp",
+      "bounds": [
+        19,
+        12,
+        109,
+        176
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8274
+    },
+    {
+      "id": "WRG-10",
+      "name": "Bangku pengunjung warung Inggit",
+      "group": "WRG",
+      "kind": "single-bamboo-two-person-warung-bench-with-backrest",
+      "file": "/lab/psl02-scale-assets/WRG-10.webp",
+      "bounds": [
+        26,
+        11,
+        166,
+        121
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11990
+    },
+    {
+      "id": "WRG-11",
+      "name": "Meja pengunjung warung Inggit",
+      "group": "WRG",
+      "kind": "single-low-rectangular-teak-top-table-with-bamboo-legs-and-bracing",
+      "file": "/lab/psl02-scale-assets/WRG-11.webp",
+      "bounds": [
+        16,
+        18,
+        176,
+        115
+      ],
+      "recommended": [
+        44,
+        40
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9830
+    },
+    {
+      "id": "LST-01",
+      "name": "Kandang ayam bambu",
+      "group": "LST",
+      "kind": "single-raised-woven-bamboo-chicken-coop-shell-with-terracotta-roof-and-empty-doorway",
+      "file": "/lab/psl02-scale-assets/LST-01.webp",
+      "bounds": [
+        21,
+        1,
+        217,
+        159
+      ],
+      "recommended": [
+        120,
+        98
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 15710
+    },
+    {
+      "id": "LST-04-v2",
+      "name": "Sarang ayam anyaman kosong",
+      "group": "LST",
+      "kind": "single-empty-shallow-woven-bamboo-chicken-nesting-basket-with-straw",
+      "file": "/lab/psl02-scale-assets/LST-04-v2.webp",
+      "bounds": [
+        28,
+        15,
+        162,
+        114
+      ],
+      "recommended": [
+        28,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8428
+    },
+    {
+      "id": "LST-06",
+      "name": "Palung pakan ayam bambu",
+      "group": "LST",
+      "kind": "single-empty-long-bamboo-feed-trough-on-wooden-stand",
+      "file": "/lab/psl02-scale-assets/LST-06.webp",
+      "bounds": [
+        15,
+        8,
+        182,
+        90
+      ],
+      "recommended": [
+        36,
+        20
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 8098
+    },
+    {
+      "id": "VEG-01-v2",
+      "name": "Pohon pisang dewasa",
+      "group": "VEG",
+      "kind": "single-mature-fruiting-banana-plant-without-ground-clutter",
+      "file": "/lab/psl02-scale-assets/VEG-01-v2.webp",
+      "bounds": [
+        2,
+        1,
+        233,
+        258
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 24660
+    },
+    {
+      "id": "VEG-03-v2",
+      "name": "Pohon mangga",
+      "group": "VEG",
+      "kind": "single-mature-fruiting-mango-tree-without-ground-clutter",
+      "file": "/lab/psl02-scale-assets/VEG-03-v2.webp",
+      "bounds": [
+        3,
+        3,
+        257,
+        234
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 29162
+    },
+    {
+      "id": "VEG-14",
+      "name": "Pakis",
+      "group": "VEG",
+      "kind": "single-tropical-fern-clump-layered-arching-fronds",
+      "file": "/lab/psl02-scale-assets/VEG-14.webp",
+      "bounds": [
+        6,
+        5,
+        184,
+        126
+      ],
+      "recommended": [
+        30,
+        22
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 14642
+    },
+    {
+      "id": "VEG-16",
+      "name": "Rumput liar",
+      "group": "VEG",
+      "kind": "single-short-tropical-wild-grass-tuft",
+      "file": "/lab/psl02-scale-assets/VEG-16.webp",
+      "bounds": [
+        45,
+        16,
+        148,
+        108
+      ],
+      "recommended": [
+        24,
+        16
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 7058
+    },
+    {
+      "id": "VEG-17",
+      "name": "Alang-alang",
+      "group": "VEG",
+      "kind": "single-imperata-reed-clump-with-two-feathery-seed-plumes",
+      "file": "/lab/psl02-scale-assets/VEG-17.webp",
+      "bounds": [
+        7,
+        4,
+        186,
+        169
+      ],
+      "recommended": [
+        36,
+        32
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 19214
+    },
+    {
+      "id": "VEG-21",
+      "name": "Bunga liar",
+      "group": "VEG",
+      "kind": "single-natural-clump-of-white-and-pale-yellow-wildflowers",
+      "file": "/lab/psl02-scale-assets/VEG-21.webp",
+      "bounds": [
+        5,
+        4,
+        186,
+        172
+      ],
+      "recommended": [
+        26,
+        20
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 20320
+    },
+    {
+      "id": "VEG-22",
+      "name": "Lumut",
+      "group": "VEG",
+      "kind": "single-irregular-cushion-like-tropical-moss-patch",
+      "file": "/lab/psl02-scale-assets/VEG-22.webp",
+      "bounds": [
+        20,
+        21,
+        171,
+        106
+      ],
+      "recommended": [
+        24,
+        10
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 9220
+    },
+    {
+      "id": "VEG-23",
+      "name": "Daun jatuh",
+      "group": "VEG",
+      "kind": "single-dry-tropical-leaf-ochre-rust",
+      "file": "/lab/psl02-scale-assets/VEG-23.webp",
+      "bounds": [
+        24,
+        16,
+        168,
+        110
+      ],
+      "recommended": [
+        14,
+        8
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 6436
+    },
+    {
+      "id": "DEC-15",
+      "name": "Daun pisang jatuh",
+      "group": "DEC",
+      "kind": "single-broad-fallen-banana-leaf-green-to-ochre",
+      "file": "/lab/psl02-scale-assets/DEC-15.webp",
+      "bounds": [
+        3,
+        6,
+        190,
+        92
+      ],
+      "recommended": [
+        24,
+        12
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 7892
+    },
+    {
+      "id": "ANI-01",
+      "name": "Kupu-kupu",
+      "group": "ANI",
+      "kind": "single-orange-and-cream-butterfly-wings-open",
+      "file": "/lab/psl02-scale-assets/ANI-01.webp",
+      "bounds": [
+        28,
+        14,
+        151,
+        110
+      ],
+      "recommended": [
+        18,
+        14
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 7542
+    },
+    {
+      "id": "ANI-09",
+      "name": "Kunang-kunang",
+      "group": "ANI",
+      "kind": "single-amber-glowing-tropical-firefly-with-four-wings",
+      "file": "/lab/psl02-scale-assets/ANI-09.webp",
+      "bounds": [
+        24,
+        15,
+        169,
+        107
+      ],
+      "recommended": [
+        18,
+        16
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7718
+    },
+    {
+      "id": "FX-02",
+      "name": "Bayangan pohon peneduh",
+      "group": "FX",
+      "kind": "soft-rightward-ground-projection-from-VEG-10-tree-silhouette",
+      "file": "/lab/psl02-scale-assets/FX-02.webp",
+      "bounds": [
+        20,
+        129,
+        161,
+        177
+      ],
+      "recommended": [
+        30,
+        24
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 2296
+    },
+    {
+      "id": "FX-13",
+      "name": "Genangan air",
+      "group": "FX",
+      "kind": "single-shallow-irregular-muddy-teal-rain-puddle",
+      "file": "/lab/psl02-scale-assets/FX-13.webp",
+      "bounds": [
+        37,
+        40,
+        155,
+        87
+      ],
+      "recommended": [
+        30,
+        24
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 3370
+    },
+    {
+      "id": "FX-14",
+      "name": "Kabut pagi",
+      "group": "FX",
+      "kind": "single-low-drifting-cool-dawn-mist-bank",
+      "file": "/lab/psl02-scale-assets/FX-14.webp",
+      "bounds": [
+        8,
+        17,
+        184,
+        49
+      ],
+      "recommended": [
+        30,
+        24
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4960
+    },
+    {
+      "id": "FX-19",
+      "name": "Uap kopi warung",
+      "group": "FX",
+      "kind": "single-soft-warm-coffee-steam-plume",
+      "file": "/lab/psl02-scale-assets/FX-19.webp",
+      "bounds": [
+        67,
+        33,
+        110,
+        159
+      ],
+      "recommended": [
+        30,
+        24
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4076
+    },
+    {
+      "id": "INT-210",
+      "name": "Lantai rumah Yanzen",
+      "group": "INT",
+      "kind": "warm-honey-brown-staggered-plank-floor-surface",
+      "file": "/lab/psl02-scale-assets/INT-210.webp",
+      "bounds": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6340
+    },
+    {
+      "id": "INT-211",
+      "name": "Dinding belakang rumah Yanzen",
+      "group": "INT",
+      "kind": "three-panel-woven-bamboo-back-wall-segment-with-teak-frame",
+      "file": "/lab/psl02-scale-assets/INT-211.webp",
+      "bounds": [
+        0,
+        1,
+        192,
+        63
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6950
+    },
+    {
+      "id": "INT-216",
+      "name": "Bantal rumah Yanzen",
+      "group": "INT",
+      "kind": "single-warm-cream-pillow-with-subtle-gold-stitch",
+      "file": "/lab/psl02-scale-assets/INT-216.webp",
+      "bounds": [
+        18,
+        23,
+        172,
+        107
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 5978
+    },
+    {
+      "id": "INT-217",
+      "name": "Selimut rumah Yanzen",
+      "group": "INT",
+      "kind": "single-folded-indigo-gold-batik-quilt",
+      "file": "/lab/psl02-scale-assets/INT-217.webp",
+      "bounds": [
+        38,
+        16,
+        154,
+        112
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7708
+    },
+    {
+      "id": "INT-221",
+      "name": "Tirai jendela interior rumah Yanzen",
+      "group": "INT",
+      "kind": "open-pair-cream-curtain-panels-with-indigo-gold-batik-trim-and-teak-rod",
+      "file": "/lab/psl02-scale-assets/INT-221.webp",
+      "bounds": [
+        38,
+        21,
+        154,
+        111
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7116
+    },
+    {
+      "id": "INT-222",
+      "name": "Karpet anyaman interior rumah Yanzen",
+      "group": "INT",
+      "kind": "single-low-rectangular-bamboo-woven-rug-indigo-gold-batik-bands",
+      "file": "/lab/psl02-scale-assets/INT-222.webp",
+      "bounds": [
+        18,
+        25,
+        173,
+        73
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6694
+    },
+    {
+      "id": "INT-223",
+      "name": "Rak rendah rumah Yanzen",
+      "group": "INT",
+      "kind": "single-low-teak-and-woven-cabinet-with-open-shelf",
+      "file": "/lab/psl02-scale-assets/INT-223.webp",
+      "bounds": [
+        26,
+        24,
+        166,
+        108
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5524
+    },
+    {
+      "id": "INT-224",
+      "name": "Bangku kayu jati rumah Yanzen",
+      "group": "INT",
+      "kind": "single-low-backless-honey-teak-bench-with-four-legs-and-cross-braces",
+      "file": "/lab/psl02-scale-assets/INT-224.webp",
+      "bounds": [
+        29,
+        29,
+        165,
+        108
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5896
+    },
+    {
+      "id": "INT-227",
+      "name": "Keset interior rumah Yanzen",
+      "group": "INT",
+      "kind": "single-flat-indoor-pandan-mat-tan-olive-indigo-gold-center-motif",
+      "file": "/lab/psl02-scale-assets/INT-227.webp",
+      "bounds": [
+        54,
+        43,
+        138,
+        85
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 3166
+    },
+    {
+      "id": "INT-228",
+      "name": "Bingkai pemandangan perbukitan rumah Yanzen",
+      "group": "INT",
+      "kind": "single-framed-generic-green-sundanese-foothill-landscape",
+      "file": "/lab/psl02-scale-assets/INT-228.webp",
+      "bounds": [
+        12,
+        21,
+        180,
+        105
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7300
+    },
+    {
+      "id": "INT-229",
+      "name": "Buku jurnal pertanian Yanzen",
+      "group": "INT",
+      "kind": "single-closed-indigo-clothbound-field-journal-gold-motif-leather-tie",
+      "file": "/lab/psl02-scale-assets/INT-229.webp",
+      "bounds": [
+        50,
+        25,
+        141,
+        106
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4386
+    },
+    {
+      "id": "INT-232",
+      "name": "Pintu interior rumah Yanzen",
+      "group": "INT",
+      "kind": "single-closed-teak-interior-door-with-woven-inset-dark-latch-and-jamb",
+      "file": "/lab/psl02-scale-assets/INT-232.webp",
+      "bounds": [
+        21,
+        13,
+        107,
+        179
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5502
+    },
+    {
+      "id": "INT-233",
+      "name": "Lantai interior gudang Yanzen",
+      "group": "INT",
+      "kind": "single-complete-honey-brown-teak-plank-floor-panel",
+      "file": "/lab/psl02-scale-assets/INT-233.webp",
+      "bounds": [
+        51,
+        26,
+        141,
+        105
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 2996
+    },
+    {
+      "id": "INT-234",
+      "name": "Dinding belakang gudang Yanzen",
+      "group": "INT",
+      "kind": "single-horizontal-woven-bamboo-back-wall-strip-teak-rails",
+      "file": "/lab/psl02-scale-assets/INT-234.webp",
+      "bounds": [
+        0,
+        23,
+        192,
+        41
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 2764
+    },
+    {
+      "id": "INT-242",
+      "name": "Karung pupuk bagian bawah Yanzen",
+      "group": "INT",
+      "kind": "one-wide-squat-stable-tied-fertilizer-sack-green-stripe-lower-stack",
+      "file": "/lab/psl02-scale-assets/INT-242.webp",
+      "bounds": [
+        15,
+        7,
+        177,
+        121
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9244
+    },
+    {
+      "id": "INT-243",
+      "name": "Karung pupuk bagian atas Yanzen",
+      "group": "INT",
+      "kind": "one-compact-narrow-tied-fertilizer-sack-green-stripe-upper-stack",
+      "file": "/lab/psl02-scale-assets/INT-243.webp",
+      "bounds": [
+        49,
+        18,
+        142,
+        151
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7062
+    },
+    {
+      "id": "INT-244",
+      "name": "Peti hasil panen gudang Yanzen",
+      "group": "INT",
+      "kind": "single-open-honey-wood-crate-tomatoes-and-leafy-greens",
+      "file": "/lab/psl02-scale-assets/INT-244.webp",
+      "bounds": [
+        24,
+        5,
+        166,
+        123
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10512
+    },
+    {
+      "id": "INT-245",
+      "name": "Tong air interior gudang Yanzen",
+      "group": "INT",
+      "kind": "single-open-stave-barrel-blue-water-dark-teak-hoops",
+      "file": "/lab/psl02-scale-assets/INT-245.webp",
+      "bounds": [
+        35,
+        16,
+        155,
+        160
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10298
+    },
+    {
+      "id": "INT-246",
+      "name": "Keranjang anyaman interior gudang Yanzen",
+      "group": "INT",
+      "kind": "deep-open-storage-basket-with-integrated-side-grips",
+      "file": "/lab/psl02-scale-assets/INT-246.webp",
+      "bounds": [
+        29,
+        8,
+        162,
+        123
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10104
+    },
+    {
+      "id": "INT-247",
+      "name": "Gentong tanah liat interior gudang Yanzen",
+      "group": "INT",
+      "kind": "plain-lidded-terracotta-storage-jar",
+      "file": "/lab/psl02-scale-assets/INT-247.webp",
+      "bounds": [
+        29,
+        6,
+        159,
+        172
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8504
+    },
+    {
+      "id": "INT-248",
+      "name": "Gulungan tali gudang Yanzen",
+      "group": "INT",
+      "kind": "natural-hemp-oval-coil-with-tied-loose-end",
+      "file": "/lab/psl02-scale-assets/INT-248.webp",
+      "bounds": [
+        25,
+        12,
+        167,
+        116
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9864
+    },
+    {
+      "id": "INT-249",
+      "name": "Lampu dinding gudang Yanzen",
+      "group": "INT",
+      "kind": "unlit-wall-mounted-teak-and-bronze-oil-lantern",
+      "file": "/lab/psl02-scale-assets/INT-249.webp",
+      "bounds": [
+        45,
+        2,
+        134,
+        171
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 10324
+    },
+    {
+      "id": "INT-250",
+      "name": "Kotak peralatan gudang Yanzen",
+      "group": "INT",
+      "kind": "closed-teak-tool-chest-with-folding-handle-and-brass-latch",
+      "file": "/lab/psl02-scale-assets/INT-250.webp",
+      "bounds": [
+        27,
+        14,
+        164,
+        117
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8158
+    },
+    {
+      "id": "INT-251",
+      "name": "Sekop penyimpanan gudang Yanzen",
+      "group": "INT",
+      "kind": "full-length-teak-shaft-steel-spade-with-d-grip",
+      "file": "/lab/psl02-scale-assets/INT-251.webp",
+      "bounds": [
+        45,
+        1,
+        84,
+        191
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4420
+    },
+    {
+      "id": "INT-252",
+      "name": "Garu gudang Yanzen",
+      "group": "INT",
+      "kind": "full-length-bamboo-shaft-seven-tine-rake",
+      "file": "/lab/psl02-scale-assets/INT-252.webp",
+      "bounds": [
+        45,
+        2,
+        123,
+        191
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 5904
+    },
+    {
+      "id": "INT-253",
+      "name": "Ikatan tali tanaman gudang Yanzen",
+      "group": "INT",
+      "kind": "six-short-natural-fiber-ties-bound-as-compact-bundle",
+      "file": "/lab/psl02-scale-assets/INT-253.webp",
+      "bounds": [
+        33,
+        29,
+        160,
+        100
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6396
+    },
+    {
+      "id": "INT-254",
+      "name": "Rak penyimpanan kotak kecil gudang Yanzen",
+      "group": "INT",
+      "kind": "three-tier-open-bamboo-cubby-rack-empty",
+      "file": "/lab/psl02-scale-assets/INT-254.webp",
+      "bounds": [
+        33,
+        2,
+        123,
+        186
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7790
+    },
+    {
+      "id": "INT-255",
+      "name": "Ventilasi gudang Yanzen",
+      "group": "INT",
+      "kind": "teak-frame-with-four-open-horizontal-bamboo-louvers",
+      "file": "/lab/psl02-scale-assets/INT-255.webp",
+      "bounds": [
+        34,
+        6,
+        158,
+        123
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10574
+    },
+    {
+      "id": "INT-258",
+      "name": "Keset interior gudang Yanzen",
+      "group": "INT",
+      "kind": "dark-woven-palm-bamboo-rectangular-mat",
+      "file": "/lab/psl02-scale-assets/INT-258.webp",
+      "bounds": [
+        18,
+        28,
+        174,
+        109
+      ],
+      "recommended": [
+        46,
+        50
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6320
+    },
+    {
+      "id": "PSL02-WO-343",
+      "name": "Kemasan benih timun",
+      "group": "PSL02",
+      "kind": "single kraft paper seed sachet with blank sage emblem and visible dark seeds",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-343.webp",
+      "bounds": [
+        45,
+        19,
+        141,
+        150
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7484
+    },
+    {
+      "id": "PSL02-WO-345",
+      "name": "Bala-bala",
+      "group": "PSL02",
+      "kind": "single irregular golden vegetable fritter with visible cabbage, carrot and scallion",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-345.webp",
+      "bounds": [
+        25,
+        10,
+        164,
+        118
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9758
+    },
+    {
+      "id": "PSL02-WO-346",
+      "name": "Nasi tutug oncom",
+      "group": "PSL02",
+      "kind": "single mound of steamed rice mixed with brick-orange seasoned oncom and scallion flecks; no plate or side dish",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-346.webp",
+      "bounds": [
+        33,
+        12,
+        156,
+        117
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9516
+    },
+    {
+      "id": "PSL02-WO-352",
+      "name": "Kemasan umpan pancing",
+      "group": "PSL02",
+      "kind": "single sealed kraft packet with blank fish emblem and window showing five brown pellets",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-352.webp",
+      "bounds": [
+        43,
+        17,
+        144,
+        164
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8446
+    },
+    {
+      "id": "PSL02-WO-353",
+      "name": "Ikan bandeng",
+      "group": "PSL02",
+      "kind": "one complete slender silvery milkfish with small mouth and forked tail",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-353.webp",
+      "bounds": [
+        3,
+        2,
+        186,
+        60
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6392
+    },
+    {
+      "id": "PSL02-WO-354",
+      "name": "Ikan belanak",
+      "group": "PSL02",
+      "kind": "one complete streamlined silver-gray mullet with blunt head, lateral stripes, two dorsal fins and forked tail",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-354.webp",
+      "bounds": [
+        5,
+        1,
+        188,
+        63
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6322
+    },
+    {
+      "id": "PSL02-WO-355",
+      "name": "Ikan kakap putih",
+      "group": "PSL02",
+      "kind": "one complete deeper silver barramundi with broad head, large mouth and forked tail",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-355.webp",
+      "bounds": [
+        8,
+        1,
+        182,
+        64
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 7320
+    },
+    {
+      "id": "PSL02-WO-356",
+      "name": "Ikan lele",
+      "group": "PSL02",
+      "kind": "one complete dark olive-brown smooth scaleless catfish with flattened head and visible barbels",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-356.webp",
+      "bounds": [
+        1,
+        2,
+        191,
+        63
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6312
+    },
+    {
+      "id": "PSL02-WO-357",
+      "name": "Ikan nila",
+      "group": "PSL02",
+      "kind": "one complete deep oval olive-silver tilapia with dark vertical flank bars and spiny dorsal fin",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-357.webp",
+      "bounds": [
+        14,
+        5,
+        184,
+        92
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8748
+    },
+    {
+      "id": "PSL02-WO-359",
+      "name": "Piring makanan sebagian",
+      "group": "PSL02",
+      "kind": "same patterned ceramic plate and Sundanese meal as WRG-14 with approximately half serving remaining and clean empty area",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-359.webp",
+      "bounds": [
+        22,
+        9,
+        170,
+        120
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 8902
+    },
+    {
+      "id": "PSL02-WO-360",
+      "name": "Piring makanan kosong",
+      "group": "PSL02",
+      "kind": "same cream ceramic plate, shape, camera, perspective and Sundanese floral rim pattern as WRG-14/WO-359, entirely empty and clean",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-360.webp",
+      "bounds": [
+        22,
+        13,
+        170,
+        120
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 6946
+    },
+    {
+      "id": "PSL02-WO-362",
+      "name": "Gelas kopi sebagian",
+      "group": "PSL02",
+      "kind": "same WRG-12 tumbler with approximately half the kopi tubruk remaining; same scale and glass shape",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-362.webp",
+      "bounds": [
+        50,
+        10,
+        138,
+        120
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 5802
+    },
+    {
+      "id": "PSL02-WO-363",
+      "name": "Gelas kopi kosong",
+      "group": "PSL02",
+      "kind": "same WRG-12 clear tumbler, completely empty of coffee and grounds",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-363.webp",
+      "bounds": [
+        50,
+        10,
+        139,
+        120
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 8116
+    },
+    {
+      "id": "PSL02-WO-365",
+      "name": "Gelas teh sebagian",
+      "group": "PSL02",
+      "kind": "same WRG-13 tumbler and sweet tea, approximately half the amber tea remaining",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-365.webp",
+      "bounds": [
+        42,
+        20,
+        149,
+        154
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 9218
+    },
+    {
+      "id": "PSL02-WO-366",
+      "name": "Gelas teh kosong",
+      "group": "PSL02",
+      "kind": "same WRG-13 clear tumbler, completely empty of tea",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-366.webp",
+      "bounds": [
+        42,
+        20,
+        149,
+        155
+      ],
+      "recommended": [
+        18,
+        24
+      ],
+      "basis": "Usulan benda kecil; cek saat dipakai dan konteks ruang",
+      "bytes": 9066
+    },
+    {
+      "id": "PSL02-WO-398",
+      "name": "Bangku utara PSL-02",
+      "group": "PSL02",
+      "kind": "independent north-side PSL-02 bench master, rustic warm brown timber slat seat with stout legs and cross-bracing",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-398.webp",
+      "bounds": [
+        6,
+        7,
+        185,
+        81
+      ],
+      "recommended": [
+        36,
+        24
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 7968
+    },
+    {
+      "id": "PSL02-WO-399",
+      "name": "Bangku selatan PSL-02",
+      "group": "PSL02",
+      "kind": "distinct south-side PSL-02 honey-bamboo bench with three rounded split-bamboo seat rails, fiber lashings and crossbars",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-399.webp",
+      "bounds": [
+        23,
+        8,
+        167,
+        79
+      ],
+      "recommended": [
+        36,
+        24
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 7656
+    },
+    {
+      "id": "PSL02-WO-400",
+      "name": "Meja luar PSL-02",
+      "group": "PSL02",
+      "kind": "low rectangular warm-brown slatted bamboo/wood tabletop, four short sturdy legs and handcrafted lashings",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-400.webp",
+      "bounds": [
+        25,
+        28,
+        167,
+        106
+      ],
+      "recommended": [
+        36,
+        28
+      ],
+      "basis": "Batas saat ini di kandidat, belum persetujuan visual",
+      "bytes": 6126
+    },
+    {
+      "id": "PSL02-WO-401",
+      "name": "Pohon owner Tree-01",
+      "group": "PSL02",
+      "kind": "independent tropical village shade tree, broad asymmetrical deep-green canopy, branching brown trunk and visible roots",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-401.webp",
+      "bounds": [
+        3,
+        2,
+        257,
+        235
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 26226
+    },
+    {
+      "id": "PSL02-WO-402",
+      "name": "Pohon owner Tree-02",
+      "group": "PSL02",
+      "kind": "independent upright tropical tree with curved narrow trunk, layered compact oval green crown and exposed roots; distinct from Tree-01",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-402.webp",
+      "bounds": [
+        54,
+        9,
+        184,
+        253
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 18794
+    },
+    {
+      "id": "PSL02-WO-403",
+      "name": "Pohon owner Tree-03",
+      "group": "PSL02",
+      "kind": "independent short spreading tropical tree with broad layered umbrella canopy, stout low-curved limbs and exposed roots",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-403.webp",
+      "bounds": [
+        4,
+        9,
+        256,
+        163
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 20112
+    },
+    {
+      "id": "PSL02-WO-404",
+      "name": "Pohon owner Tree-04",
+      "group": "PSL02",
+      "kind": "independent compact tropical ornamental tree with mostly straight trunk and three tiered horizontal leafy crowns",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-404.webp",
+      "bounds": [
+        38,
+        9,
+        201,
+        252
+      ],
+      "recommended": [
+        112,
+        130
+      ],
+      "basis": "Usulan pohon dewasa; ikuti spesies dan cek pangkal",
+      "bytes": 22328
+    },
+    {
+      "id": "PSL02-WO-407",
+      "name": "Tajuk pohon area terang",
+      "group": "PSL02",
+      "kind": "standalone broad canopy only, overlapping tropical foliage clusters with bright yellow-green sunlit leaf tips and rich green layers; no trunk or roots",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-407.webp",
+      "bounds": [
+        2,
+        4,
+        190,
+        122
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 13416
+    },
+    {
+      "id": "PSL02-WO-408",
+      "name": "Tajuk pohon area teduh",
+      "group": "PSL02",
+      "kind": "standalone canopy-only tropical leaf mass in deep forest, cool emerald and muted blue-green shade tones; no trunk/roots",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-408.webp",
+      "bounds": [
+        5,
+        3,
+        186,
+        127
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11910
+    },
+    {
+      "id": "PSL02-WO-411",
+      "name": "Tiang kandang ayam",
+      "group": "PSL02",
+      "kind": "single vertical golden-brown split-bamboo coop support post with rounded cap, two natural-fiber lashings, no attached panels",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-411.webp",
+      "bounds": [
+        50,
+        8,
+        78,
+        185
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 4434
+    },
+    {
+      "id": "PSL02-WO-413",
+      "name": "Talud sudut kanal",
+      "group": "PSL02",
+      "kind": "single L-shaped corner retaining wall of warm-gray irregular river stones with fitted joints and modest moss in seams",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-413.webp",
+      "bounds": [
+        9,
+        11,
+        183,
+        122
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 11576
+    },
+    {
+      "id": "PSL02-WO-414",
+      "name": "Titian kayu utara-selatan",
+      "group": "PSL02",
+      "kind": "complete narrow timber-plank footbridge with low side rails and sturdy end beams, aligned north-south in asset view",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-414.webp",
+      "bounds": [
+        31,
+        10,
+        134,
+        181
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 9242
+    },
+    {
+      "id": "PSL02-WO-415",
+      "name": "Tanaman hias halaman",
+      "group": "PSL02",
+      "kind": "single compact tropical ornamental foliage clump with layered broad green leaves and muted rose-red variegation; no pot or ground",
+      "file": "/lab/psl02-scale-assets/PSL02-WO-415.webp",
+      "bounds": [
+        25,
+        4,
+        160,
+        116
+      ],
+      "recommended": [
+        25,
+        25
+      ],
+      "basis": "Usulan awal menurut fungsi; bisa disetel di lab",
+      "bytes": 10548
+    }
+  ],
+  "aggregateBytes": 2336096
+}
