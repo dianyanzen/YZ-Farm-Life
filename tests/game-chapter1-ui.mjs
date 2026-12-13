@@ -152,6 +152,26 @@ async function verifyHdRiverAndNursery(page, touch = false) {
   await select(action);
   await frame.waitForFunction(() => runtimePaused && fishingView?.phase === 'waiting',null,{timeout:5000});
   await page.screenshot({path:path.join(output,touch?'hd-fish-touch.png':'hd-fish-desktop.png')});
+  if (touch) {
+    const expectControls = async () => {
+      const result = await page.evaluate(() => {
+        const boxes = [...document.querySelectorAll('.yzg-tools button,.yzg-dpad button,.yzg-action,.yzg-run,.yzg-buttons button,.yzg-context-button')].map(b => {
+          const r=b.getBoundingClientRect();
+          return {name:b.getAttribute('aria-label') || b.textContent,inside:r.width>0 && r.height>0 && r.x>=0 && r.y>=0 && r.right<=innerWidth+1 && r.bottom<=innerHeight+1 && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};
+        });
+        return {missing:boxes.filter(b=>!b.inside), ratio:document.querySelector('.yzg-viewport').clientHeight/innerHeight};
+      });
+      assert.deepEqual(result.missing,[]);
+      assert.ok(result.ratio >= .48,'HD viewport should keep at least 48% of the mobile height');
+    };
+    await expectControls();
+    for (const [width,height] of [[844,390],[915,412]]) {
+      await page.setViewportSize({width,height});
+      await page.screenshot({path:path.join(output,'hd-fish-landscape-'+width+'.png')});
+      await expectControls();
+    }
+    await page.setViewportSize({width:390,height:844});
+  }
   await select(page.getByRole('button',{name:'Angkat joran'}));
   await saved(page, () => {
     const s=JSON.parse(localStorage.getItem('yz-test-save')).data;

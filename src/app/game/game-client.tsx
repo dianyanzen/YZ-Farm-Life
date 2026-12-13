@@ -1482,7 +1482,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
           </div>
         </div>
         <div className="yzg-buttons">
-          <button onClick={() => void toggleFullscreen()} aria-pressed={fullscreen}>{fullscreen ? "Keluar layar penuh" : "Layar penuh"} · Alt+Enter</button>
+          <button onClick={() => void toggleFullscreen()} aria-pressed={fullscreen}>{fullscreen ? "Keluar layar penuh" : "Layar penuh"}<span className="yzg-key-tip"> · Alt+Enter</span></button>
           {screenError && <span role="alert">{screenError}</span>}
           {hdMapError && <span role="status">{hdMapError}</span>}
           <button aria-pressed={sound} onClick={() => { field.audio.toggle(!sound); setSound(!sound); }}>Suara {sound ? "aktif" : "mati"}</button>

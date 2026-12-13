@@ -691,3 +691,50 @@ button.yzg-world-village:hover{background:#eef2df;border-color:#9eae8e}
 .yzg-chapter-dialog .yzg-market-egg-sale{margin:8px 0}
 .yzg-market-item-text strong{overflow-wrap:anywhere}
 @media(max-width:480px){.yzg-market-product-icon{width:48px;height:48px;flex-basis:48px}.yzg-market summary{flex-wrap:wrap;gap:4px}.yzg-market summary small{max-width:none;text-align:left;flex:1 0 70%}}
+
+/* Keep three starter tools readable without hiding the active one past the edge. */
+@media (max-width:700px), (pointer:coarse) and (max-height:520px) {
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-toolbelt .yzg-tools button span{display:none}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-toolbelt .yzg-tools button{
+    flex:1 0 88px;justify-content:center;white-space:normal;line-height:1.15;min-width:0;padding:4px;
+  }
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-tools button:only-child{flex-grow:0}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons .yzg-key-tip{display:none}
+}
+
+@media (max-width:700px) and (orientation:portrait) {
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons button,.yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons .yzg-phone-trigger{
+    min-width:0;padding:3px;white-space:normal;position:static;font-size:11px;
+  }
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons [role]{grid-column:1/-1}
+}
+
+/* Landscape phones share one bottom strip for movement, tools and actions. */
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse) {
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-shell{
+    display:grid;grid-template-columns:152px minmax(0,1fr) 96px;
+    grid-template-rows:auto minmax(0,1fr) 146px auto;
+    background:#e4e9d7;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);
+  }
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-headsup{grid-column:1/-1;grid-row:1}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-viewport--hd{grid-column:1/-1;grid-row:2;min-height:0}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-shell>.yzg-touch{display:contents}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-dpad{grid-column:1;grid-row:3;place-self:center;grid-template:repeat(3,44px)/repeat(3,44px)}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-run,.yzg-page--phaser:has(.yzg-viewport--hd) .yzg-action{grid-column:3;grid-row:3;margin:0;justify-self:center}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-run{align-self:start;margin-top:6px}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-action{align-self:end;margin-bottom:12px}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-shell>.yzg-controls{
+    grid-column:2;grid-row:3;display:grid;grid-template-rows:40px 48px 48px;
+    grid-template-columns:minmax(0,1fr);gap:2px;padding:3px 5px;
+  }
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-error{grid-column:1/-1}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-tool-status{display:none}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-toolbelt{flex-wrap:nowrap;gap:4px}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-toolbelt .yzg-tools,.yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons{
+    width:100%;min-width:0;flex-wrap:nowrap;gap:4px;overflow-x:auto;align-items:center;padding:2px;
+  }
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons button{flex:1 0 62px;min-height:44px;padding:3px;font-size:11px}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons .yzg-phone-trigger{min-width:76px}
+  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-tool-switch button{width:44px}
+}
