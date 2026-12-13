@@ -7,7 +7,8 @@ import sharp from "sharp";
 const actors = new Set(["A03", "A04", "C01", "C07", "C08"]);
 const directions = ["down", "left", "right", "up"];
 const actor = process.argv[2]?.toUpperCase();
-if (!actors.has(actor)) throw new Error("Usage: node scripts/game-assets/stage-npc-motion-candidates.mjs <A03|A04|C01|C07|C08>");
+const rebuild = actor === "--FROM-CATALOG";
+if (!rebuild && !actors.has(actor)) throw new Error("Usage: node scripts/game-assets/stage-npc-motion-candidates.mjs <A03|A04|C01|C07|C08|--from-catalog>");
 
 const handoffRoot = `tmp/npc-motion-handoff/${actor}/basic`;
 const candidateRoot = `game-assets/candidates/characters/npc-motion/${actor}/basic`;
@@ -27,7 +28,7 @@ async function alphaBounds(bytes, sourcePath) {
   return { data, width, height, bounds: [x0, y0, x1, y1], opaque };
 }
 
-async function exportQa(source, key) {
+async function exportQa(source, key, expected) {
   const { data, width, height, bounds } = source;
   const [x0, y0, x1, y1] = bounds;
   const visibleWidth = x1 - x0, visibleHeight = y1 - y0;
@@ -51,6 +52,10 @@ async function exportQa(source, key) {
   if (ty1 !== 30 || ty1 - ty0 < 28 || ty1 - ty0 > 30 || targetX < tx0 || targetX >= tx1) {
     throw new Error(`${key}: QA body misses the fixed [12,30] motion contract (${inspected.bounds.join(",")})`);
   }
+  if (expected && (hash(png) !== expected.qaExportSHA256 ||
+      JSON.stringify(inspected.bounds) !== JSON.stringify(expected.qaBounds) || scale !== expected.scale)) {
+    throw new Error(`${key}: export differs from catalog`);
+  }
   await writeFile(`${qaRoot}/${key}.png`, png);
   return { qaExportSHA256: hash(png), qaBounds: inspected.bounds, scale };
 }
@@ -60,6 +65,29 @@ try { catalog = JSON.parse(await readFile(catalogPath, "utf8")); } catch (error)
   if (error?.code !== "ENOENT") throw error;
 }
 await mkdir(qaRoot, { recursive: true });
+if (rebuild) {
+  // Reproduce the pinned exports without a private handoff directory or catalog writes.
+  const rows = catalog.candidates;
+  if (rows.length !== actors.size * 12) throw new Error("Incomplete NPC inventory");
+  for (const owner of actors) for (const direction of directions) for (let i=0; i<3; i++) {
+    const id = owner + "/basic/" + direction + "/frame-0" + i;
+    const row = rows.find(r => r.assetId === "motion:" + id);
+    if (!row || row.ownerId !== "legacy:" + owner || row.runtimeApproved !== false ||
+        row.status !== "TECHNICAL_CANDIDATE_VISUAL_QA_PENDING" ||
+        !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.sourcePath !== "game-assets/candidates/characters/npc-motion/" + id + "-" + row.sha256.slice(0,16) + ".png") {
+      throw new Error(id + ": invalid catalog entry");
+    }
+    const bytes = await readFile(row.sourcePath);
+    if (hash(bytes) !== row.sha256) throw new Error(id + ": source hash mismatch");
+    const source = await alphaBounds(bytes, id);
+    if (JSON.stringify(source.bounds) !== JSON.stringify(row.sourceAlphaBounds)) throw new Error(id + ": bounds drift");
+    await exportQa(source, "npc-" + owner.toLowerCase() + "-basic-" + direction + "-" + i, row);
+  }
+  await writeFile(qaRoot + "/npc-manifest.json", JSON.stringify(rows, null, 2) + "\n");
+  console.log("Reproduced 60 catalog exports for QA only");
+  process.exit(0);
+}
 const newRows = [], visibleHashes = new Map();
 for (const direction of directions) for (let frame = 0; frame < 3; frame++) {
   const frameName = `frame-${String(frame).padStart(2, "0")}`;
