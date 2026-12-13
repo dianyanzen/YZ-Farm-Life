@@ -40,6 +40,38 @@ def verify(path, expected):
         return list(image.size)
 
 
+def inspect_art(path, digest):
+    """Measure full, hash-verified PNGs without assigning a gameplay pivot or collision."""
+    pixels = verify(path, digest)
+    with Image.open(path) as image:
+        require(image.mode in ("RGB", "RGBA"), f"Unexpected color mode {path}")
+        image.load()
+        if image.mode == "RGBA" or "transparency" in image.info:
+            alpha = (image if image.mode == "RGBA" else image.convert("RGBA")).getchannel("A")
+            bounds = alpha.point([0] * 32 + [255] * 224).getbbox()
+            require(bounds, f"No visible artwork {path}")
+            box = list(bounds)
+        else:
+            box = [0, 0, *pixels]
+        return {"mode": image.mode, "boundsAlpha32": box}, pixels
+
+
+def source_metadata(directory, master):
+    asset = master["assetId"]
+    geometry, size = inspect_art(directory / master["sourceFile"], master["sourceSHA256"])
+    require(size == master["canvasSize"], asset)
+    for declared in (master.get("visibleAlphaBoundsThreshold32"), master["qa"].get("alphaBoundsThreshold32")):
+        if declared is not None:
+            require(geometry["boundsAlpha32"] == declared, f"Source alpha bounds drift {asset}")
+    require(master["ownerId"] and master["variant"] and master["provenance"], f"Incomplete identity {asset}")
+    result = {"variant": master["variant"], **geometry}
+    if "candidateFile" in master:
+        candidate, pixels = inspect_art(directory / master["candidateFile"], master["candidateSHA256"])
+        result["candidate"] = {"file": master["candidateFile"], "sha256": master["candidateSHA256"],
+                               "pixels": pixels, **candidate}
+    return result, size
+
+
 def character():
     directory = PACKAGE / "assets/frames"
     manifest = read(directory / "manifest.json")
@@ -182,6 +214,9 @@ def audit():
     masters = {a["assetId"]: a for a in catalog}
     require(len(catalog) == len(masters) == len(prior["assets"]) == 251, "Check intake denominator")
     require({r["assetId"] for r in prior["assets"]} == set(masters), "Intake identity mismatch")
+    digests = [m[k] for m in catalog for k in ("sourceSHA256", "candidateSHA256") if k in m]
+    require(len(digests) == len(set(digests)), "Duplicate master or candidate bytes")
+    require(all(("candidateSHA256" in m) == ("candidateFile" in m) for m in catalog), "Incomplete derivative")
     html = (PACKAGE / "index.html").read_text(encoding="utf-8")
     lab = LAB.read_text(encoding="utf-8")
     actual = measure(html, masters, lab)
@@ -190,16 +225,22 @@ def audit():
         asset = row["assetId"]
         m = masters[asset]
         require(row["sourceSHA256"] == m["sourceSHA256"] and row["sourceFile"] == m["sourceFile"], asset)
-        size = verify(source.parent / m["sourceFile"], m["sourceSHA256"])
-        require(size == m["canvasSize"], asset)
+        require(row["ownerId"] == m["ownerId"], f"Owner drift {asset}")
+        metadata, size = source_metadata(source.parent, m)
         slot_info = actual.get(asset)
         if slot_info and "derivative" in slot_info:
-            verify(source.parent / slot_info["derivative"], slot_info["derivativeSHA256"])
+            candidate = metadata["candidate"]
+            require((slot_info["derivative"], slot_info["derivativeSHA256"]) ==
+                    (candidate["file"], candidate["sha256"]), f"Unverified derivative {asset}")
         rows.append({"assetId": asset, "owner": m["ownerId"], "function": m["name"],
-                     "source": m["sourceFile"], "sha256": m["sourceSHA256"], "pixels": size,
+                     "source": m["sourceFile"], "sha256": m["sourceSHA256"], "pixels": size, "art": metadata,
                      "class": classify(asset, slot_info), "runtime": slot_info})
     return {
         "scope": "Package inspection only. QA_CANDIDATE indicates technical use, not visual acceptance.",
+        "sourceManifestLfSha256": hashlib.sha256(source.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
+        "artMeasurements": {"masters": len(masters), "candidates": len(digests) - len(masters),
+                            "boundsAlpha32": "Source pixels with alpha >= 32, left/top inclusive and right/bottom exclusive. Bounds do not define pivots or footprints.",
+                            "limits": "Candidate files are independent of runtime admission. NEEDS_METADATA still requires a verified placement contract."},
         "sourceManifest": prior["sourceManifest"], "labSha256": sha(LAB),
         "runtime": "public/game/hd-psl02/index.html", "runtimeSha256": sha(PACKAGE / "index.html"),
         "packageSourceSha": read(PACKAGE / "runtime-source-manifest.json")["sourceSha"],
