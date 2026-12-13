@@ -147,7 +147,9 @@ html=replaceOnce(html,"const active=updateWalk(dt,manual,run);","const origin=ce
 html=replaceOnce(html,"const key=clip+s.dir;if(key!==previous){phase=0;previous=key}else phase+=dt/1000;",
   "const key=clip;if(key!==previous){phase=0;previous=key}const foot=center();phase+=active?Math.hypot(foot[0]-origin[0],foot[1]-origin[1])/TILE*(run?.14:.23):dt/1000;",
   "gait follows displacement");
-html=replaceOnce(html,"const [a,b]=queue[0],distance=", "const [a,b]=queue[0];if(occupiedByResident(a,b)){cancel();return false}const distance=", "stop before a crossing resident");
+html=replaceOnce(html,"x+=(a-x)*fraction;y+=(b-y)*fraction;",
+  "const next=[x+(a-x)*fraction,y+(b-y)*fraction];if(walkers.length&&!segmentClear([x,y],next)){cancel();return false}[x,y]=next;",
+  "recheck current tap movement against crossing residents");
 const bridge = actors + "\nsharedActors.stepDuration=" + duration[1] + ";\n" + gear + "\n" + readFileSync(bridgePath, "utf8").trim();
 html = replaceOnce(html, "draw:()=>actor(x,y,active)", "draw:()=>{if(!drawPlayerMotion(x,y,now,active))actor(x,y,active);drawBridgeFishing(now)}", "world-space HD fishing");
 html = replaceOnce(html, 'const keys={w:"back",s:"front",a:"left",d:"right"};',
