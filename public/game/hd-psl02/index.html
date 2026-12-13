@@ -723,9 +723,9 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
    const dx=vx*dt*speed,dy=vy*dt*speed,steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)));
    for(let i=0;i<steps;i++)[x,y]=slideStep(x,y,dx/steps,dy/steps);
   }else if(!gameMenu.open&&queue.length){
-   const [a,b]=queue[0];if(occupiedByResident(a,b)){cancel();return false}const distance=Math.hypot(a-x,b-y);
+   const [a,b]=queue[0],distance=Math.hypot(a-x,b-y);
    const fraction=distance?Math.min(1,dt*speed/distance):1;
-   x+=(a-x)*fraction;y+=(b-y)*fraction;
+   const next=[x+(a-x)*fraction,y+(b-y)*fraction];if(walkers.length&&!segmentClear([x,y],next)){cancel();return false}[x,y]=next;
    if(fraction===1)queue.shift();
   }
   const dx=x-startX,dy=y-startY;
@@ -2157,48 +2157,89 @@ async function loadMotion() {
   syncWalkers();
 }
 
+// A cardinal step reserves the remaining segment, including both endpoints.
+// The player can be anywhere between tiles, even on a long tap-to-walk route.
+function nearStep(px,py,x,y,a,b) {
+  const dx=Math.max(0,Math.min(x,a)-px,px-Math.max(x,a));
+  const dy=Math.max(0,Math.min(y,b)-py,py-Math.max(y,b));
+  return dx*dx+dy*dy < .25;
+}
+function residentBlocks(w,x,y) {
+  const px=w.px??w.x,py=w.py??w.y;
+  return nearStep(x,y,px,py,w.step?.x??px,w.step?.y??py);
+}
+function residentEdgeClear(actor,x,y,a,b) {
+  if(nearStep(pos.x,pos.y,x,y,a,b))return false;
+  if(walkers.some(w=>w!==actor && (residentBlocks(w,a,b) ||
+    nearStep(w.px??w.x,w.py??w.y,x,y,a,b) ||
+    (w.step && nearStep(w.step.x,w.step.y,x,y,a,b)))))return false;
+  return !scheduledResidents.some(r=>r.id!==actor.id&&r.x===a&&r.y===b) &&
+    staticSegment(feet(x,y),feet(a,b));
+}
 function syncWalkers() {
   if(!motionFrames.size)return;
-  const next=[];
+  walkers=walkers.filter(w=>scheduledResidents.some(g=>g.id===w.id));
   for(const goal of scheduledResidents){
-    const old=walkers.find(w=>w.id===goal.id);
-    if(old && old.goal.x===goal.x && old.goal.y===goal.y){next.push(old);continue}
-    const actor=old || {...goal,frame:1,route:[]};
-    if(!old && Math.hypot(pos.x-goal.x,pos.y-goal.y)<.8){
-      const near=Object.values(DIR).map(([dx,dy])=>[goal.x+dx,goal.y+dy]).find(([x,y])=>
-        !core.blocked(x,y)&&staticGroundAt(...feet(x,y))&&!scheduledResidents.some(r=>r.x===x&&r.y===y));
-      if(!near)continue;
-      [actor.x,actor.y]=near;
+    let actor=walkers.find(w=>w.id===goal.id);
+    if(!actor){
+      const available=(x,y)=>!core.blocked(x,y)&&staticGroundAt(...feet(x,y))&&
+        !nearStep(pos.x,pos.y,x,y,x,y)&&!walkers.some(w=>residentBlocks(w,x,y))&&
+        !scheduledResidents.some(r=>r.id!==goal.id&&r.x===x&&r.y===y);
+      const start=[[goal.x,goal.y],...Object.values(DIR).map(([dx,dy])=>[goal.x+dx,goal.y+dy])]
+        .find(([x,y])=>available(x,y));
+      if(!start)continue;
+      actor={...goal,x:start[0],y:start[1],frame:1,route:[]};
+      walkers.push(actor);
     }
-    if(actor.step){actor.x=actor.step.x;actor.y=actor.step.y;actor.px=actor.x;actor.py=actor.y;actor.step=null}
+    if(actor.goal?.x!==goal.x || actor.goal?.y!==goal.y){
+      // Finish an in-flight step before routing to the new schedule location.
+      actor.route=[];
+      actor.retry=0;
+    }
     actor.goal=goal;
-    actor.route=core.route(actor,[[goal.x,goal.y]],(x,y,a,b)=>!scheduledResidents.some(r=>r.id!==goal.id&&r.x===a&&r.y===b)&&staticSegment(feet(x,y),feet(a,b)))??[];
-    next.push(actor);
   }
-  walkers=next;
 }
 function staticSegment(a,b){
   const count=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));
   for(let i=1;i<=count;i++)if(!staticGroundAt(a[0]+(b[0]-a[0])*i/count,a[1]+(b[1]-a[1])*i/count))return false;
   return true;
 }
-function residentAt(x,y){return walkers.find(w=>w.x===x&&w.y===y&&!w.step&&!w.route.length)}
+function atResidentGoal(w){return !w.step && w.x===w.goal.x && w.y===w.goal.y}
+function residentAt(x,y){return walkers.find(w=>w.x===x&&w.y===y&&atResidentGoal(w))}
 function occupiedByResident(x,y){
-  return walkers.some(w=>{
-    const [px,py]=feet(w.px??w.x,w.py??w.y);
-    return Math.hypot(px-x,py-y)<10 || !!w.step && Math.hypot(...feet(w.step.x,w.step.y).map((v,i)=>v-(i?y:x)))<10;
-  });
+  return walkers.some(w=>residentBlocks(w,x/TILE-.5,(y-FOOT_OFFSET)/TILE-.5));
+}
+function beginResidentStep(w,dt){
+  if(atResidentGoal(w)){w.dir=w.goal.dir;return}
+  if((w.retry-=dt)>0)return;
+  const edge=(x,y,a,b)=>residentEdgeClear(w,x,y,a,b);
+  if(w.route.length){
+    const [dx,dy]=DIR[w.route[0]];
+    if(!edge(w.x,w.y,w.x+dx,w.y+dy))w.route=[];
+  }
+  if(!w.route.length){
+    const {x,y}=w.goal;
+    const occupant=walkers.find(o=>o!==w&&residentBlocks(o,x,y));
+    if(!occupant && !nearStep(pos.x,pos.y,x,y,x,y)){
+      w.route=core.route(w,[[x,y]],edge)??[];
+    }else if(occupant && !occupant.step && occupant.goal.x===w.x && occupant.goal.y===w.y){
+      // A direct exchange needs one free side tile before either actor can arrive.
+      const side=Object.keys(DIR).find(dir=>{
+        const [dx,dy]=DIR[dir], a=w.x+dx,b=w.y+dy;
+        return !core.blocked(a,b)&&edge(w.x,w.y,a,b);
+      });
+      if(side)w.route=[side];
+    }
+    // A player or another resident may be standing in the only corridor.
+    if(!w.route.length){w.retry=350;return}
+  }
+  const dir=w.route.shift(),[dx,dy]=DIR[dir];
+  w.dir=directionFromCore(dir);
+  w.step={x:w.x+dx,y:w.y+dy,elapsed:0};
 }
 function drawResidents(dt){
   return walkers.map((w,index)=>{
-    if(!runtimePaused && !w.step && w.route.length){
-      const dir=w.route[0], [dx,dy]=DIR[dir], x=w.x+dx, y=w.y+dy;
-      if(Math.hypot(x-pos.x,y-pos.y)>.8 && !walkers.some(o=>o!==w&&((o.x===x&&o.y===y)||(o.step?.x===x&&o.step?.y===y)))){
-        w.dir=directionFromCore(dir);
-        w.step={x,y,elapsed:0};
-        w.route.shift();
-      }
-    }
+    if(!runtimePaused && !w.step)beginResidentStep(w,dt);
     if(w.step && !runtimePaused){
       const dest=w.step;
       dest.elapsed+=dt;
