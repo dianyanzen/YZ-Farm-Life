@@ -50,6 +50,11 @@ const server = createServer((request, response) => {
     response.writeHead(400).end();
     return;
   }
+  if (path === "/game" || path === "/game/") {
+    response.writeHead(302, { "Cache-Control": "no-store", "Location": entry });
+    response.end();
+    return;
+  }
   if (path === "/" || path.endsWith("/")) path += "index.html";
   const file = resolve(root, `.${path}`);
   if (
@@ -106,6 +111,17 @@ try {
     assert.equal(response.status, 200, "Tester route unavailable: " + route);
   }
   report.testerLandingRoutes = landingRoutes;
+  const gameAlias = await fetch(origin + "/game", { redirect: "manual" });
+  assert.equal(gameAlias.status, 302, "The /game entry point must redirect to the new HD Tester lab");
+  assert.equal(gameAlias.headers.get("location"), entry);
+  const gamePage = await fetch(origin + "/game");
+  assert.equal(gamePage.status, 200, "The /game entry point must load the new HD Tester lab");
+  assert.equal(new URL(gamePage.url).pathname, entry);
+  for (const path of ["/login", "/api/game/save"]) {
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 404, "Legacy auth/save route must stay unavailable: " + path);
+  }
+  report.staticRoutes = { gameRedirectsToNewLab: true, loginUnavailable: true, accountSaveUnavailable: true };
   let executablePath = selectBrowser();
   let portableArgs = [];
   if (!executablePath && process.env.YZ_PSL02_PORTABLE_CHROMIUM === "1") {

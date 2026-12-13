@@ -56,6 +56,17 @@ createServer(async (req, res) => {
     return;
   }
 
+  if (pathname === '/game' || pathname === '/game/') {
+    res.writeHead(302, {
+      'Cache-Control': 'no-store',
+      'Location': '/lab/psl02/',
+      'Referrer-Policy': 'no-referrer',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    res.end();
+    return;
+  }
+
   let file = resolve(root, `.${pathname}`);
   if (file !== root && !file.startsWith(root + sep)) {
     send(res, 403, 'Forbidden');

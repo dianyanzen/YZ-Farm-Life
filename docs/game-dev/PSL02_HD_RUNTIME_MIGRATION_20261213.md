@@ -1,6 +1,6 @@
 # PSL-02 HD Runtime Migration
 
-Status: source-only candidate. The authenticated integration code in this branch is not deployed. The active Docker QA target is the anonymous static Tester lab; do not deploy the Legacy game or its /game shell for this request.
+Status: source-only candidate. The authenticated integration code in this branch is not deployed. The active Docker QA target is the anonymous static Tester lab; do not deploy the authenticated Legacy app.
 
 ## Runtime behavior
 
@@ -25,10 +25,10 @@ The packaged scene is a candidate, not visual approval of the HD environment or 
 
 - Per the owner's explicit instruction, the authenticated Legacy game was stopped and is not deployed. The full-game QA containers `yz-farm-life-game-qa-local-hd-bcbc5c7-3002` and `yz-farm-life-game-qa-local-hd-9ea7405-3009` remain stopped. Do not restart or promote them.
 - Active container `yz-farm-life-psl02-tester-lab-qa-b14c310-3002` serves only the checked-in static Tester lab from source SHA `b14c31011a7f59129f3da02a1fd8fff7afd5be6a`. It uses `compose.psl02-qa.yml`, a read-only source mount, a read-only root, UID 1000, dropped capabilities and loopback-only host binding at `127.0.0.1:3002`.
-- The lab is anonymous and client-only. It has no `/login`, `/game` or `/api/game/save` route, application auth, database or production saves. Local dummy gameplay state is for review only.
+- The lab is anonymous and client-only. `/game` redirects to `/lab/psl02/`; `/login` and `/api/game/save` remain unavailable. The lab has no application auth, database or production saves. Local dummy gameplay state is for review only.
 - The static package now includes seven separately sourced irrigation PNGs and 251 individual WebP derivatives plus a catalog for the PSL-02 asset scale review. Original Codex PNG masters remain byte-identical. The optimized build script accepts the additional `.webp` review assets and replaces any checked-in irrigation fixture rows with freshly hash-verified package rows.
 - `node scripts/deploy/build-psl02-optimized-tester.mjs` at the source SHA — PASS: 51 Codex object PNGs, nine surface PNGs, 251 scale-review assets, the irrigation network and the isolated browser evaluation. Core checks: 79; 48/48 plots reachable; desktop, portrait mobile and landscape mobile PASS; water collision PASS; external requests and console errors: 0.
-- `node scripts/deploy/smoke-psl02-evaluation.mjs` against the checked-in source package and the Docker service on ports 3006 and 3002 — PASS with the same 79 core checks and device results. HTTP smoke: `/__health`, `/lab/psl02/`, the scale-review page/catalog and an irrigation PNG return 200; `/login`, `/game` and `/api/game/save` return 404.
+- `node scripts/deploy/smoke-psl02-evaluation.mjs` against the checked-in source package and the Docker service on ports 3006 and 3002 — PASS with the same 79 core checks and device results. HTTP smoke: `/__health`, `/lab/psl02/`, the scale-review page/catalog and an irrigation PNG return 200; `/game` redirects to the new lab; `/login` and `/api/game/save` return 404.
 - `YZ_SERVER7_ORIGIN` was not set, so external-origin access is NOT RUN. A separate Windows listener on another interface was left unchanged. No firewall or host forwarding rules were changed. The container's verified reach is loopback only.
 - This remains an experimental PSL-02 Tester lab; visual approval and broader game parity are still pending.
 
