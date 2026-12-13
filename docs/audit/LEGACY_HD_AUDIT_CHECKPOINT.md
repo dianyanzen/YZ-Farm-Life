@@ -1,0 +1,14 @@
+﻿# Legacy and HD audit checkpoint | 13 December 2026
+
+Clean start on codex/local-supabase-qa-20261212 at 5ab3b4c22a1cbdde451d017b4537f13d0a12498d. Working branch audit/legacy-hd-20261213. Static review only. NPCs excluded. Usage unavailable.
+
+1. Inventory complete. Read AGENTS.md, docs/game-dev/DOCUMENTATION_STANDARD.md and Humanizer guidance. src/app/game/page.tsx:5,20 selects the Phaser game-client.tsx. Under experiments/pasirluyu-hd-vertical-slice/tester-lab/ the README.md describes the pilot and lab/index.html:25-26 selects lab/psl02/index.html for play. Next compare handlers and state.
+2. Comparison complete. Inspected src/lib/game/{model.ts,farm-rules.cjs,tap-navigation.ts,phaser-world.ts}, src/app/game/game-client.tsx and lab/psl02/index.html under the package above. Crop rules align. Projection, movement and rest differ. No equivalent XP, clock or warehouse path found in the pilot. Next rank gameplay impact.
+3. Impact ranking complete using the same files. P1 covers repeat play, progression and access. Top concerns are seed renewal, time, XP, travel and tool management. P2 covers interaction and usability risks. Next record row-level evidence and handoff.
+4. Report complete in docs/audit/LEGACY_HD_AUDIT.md. The evidence key maps all source files to line ranges. Remote migration tip be3b819 differs from the audited source. No tests, builds, deployment or implementation. Stop here. On resume read this checkpoint and Git status only. If a new revision is requested, review its relevant delta without repeating completed stages.
+
+## Implementation follow-up | 13 December 2026
+
+Branch fix/hd-parity-20261213 starts at be3b819. The original static report stays on audit/legacy-hd-20261213 at e121a59. Its pilot findings do not describe the integrated game. In src/app/game/game-client.tsx, handleHdAction uses applyFarmTool and irrigateGarden, handleHdSnapshot uses advanceOutdoorSteps, and the shed uses interactDoor. walkToNeighbour now hands off to the visible classic map after finding a route. Kebunku links to Jelajah at two or fewer seeds.
+
+npm run test:game:hd-ui passed with synthetic saves. tests/game-chapter1-ui.mjs checks the desktop hoe delta (+3 minutes, +5 XP, +1 action) and zero-seed travel from the HD field through Gang to Pasar in two selections. Mobile baseline ran, mobile route and actual seed purchase remain unverified. No deployment. Next review mobile route and return, warehouse transfers and sluice parity. Preserve market rules and the independent HD position.

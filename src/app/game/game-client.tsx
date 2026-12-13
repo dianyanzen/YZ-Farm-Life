@@ -817,6 +817,15 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     }
   }, [movementLocked, game]);
   const [routeMessage, setRouteMessage] = useState("");
+  const toggleWorldMap = () => {
+    for (const direction of hdHeldRef.current.values()) hdFrameRef.current?.move(direction, false);
+    hdHeldRef.current.clear();
+    field.clear();
+    field.reset(game.player);
+    setHdMapReady(false);
+    setHdMapError("");
+    setHdMapEnabled(value => !value);
+  };
   const walkToNeighbour = (portal: typeof ROUTE_PORTALS[number]) => {
     if (crossing.current || portal.from !== game.location) return;
     let best: TapRoute | null = null;
@@ -831,6 +840,8 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     }
     queuedKeys.current.length = 0;
     field.held.clear();
+    // Portal routes use Legacy tile coordinates, independent of the HD position.
+    if (showHdWorld) toggleWorldMap();
     tapRoute.current = best;
     setPhoneOpen(false);
     setToast("Menuju " + areaTitle(portal.to) + " · Esc untuk berhenti");
@@ -1209,6 +1220,10 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                 <div className="yzg-phone-card"><b>Ringkasan kebun</b>
                   <div className="yzg-phone-stats"><span>Pakan ayam<strong>{poultryStock(game).feed}</strong></span><span>Telur di tas<strong>{poultryStock(game).eggs}</strong></span><span>Telur di sarang<strong>{poultryStock(game).nest}</strong></span><span>Tanaman aktif<strong>{planted}</strong></span><span>Siap panen<strong>{readyCrops}</strong></span><span>Perlu disiram<strong>{farming.needsWater}</strong></span><span>Sudah disiram<strong>{farming.watered}</strong></span><span>Hasil panen<strong>{game.harvested}</strong></span><span>Saldo<strong>{formatGameRupiah(game.coins)}</strong></span></div>
                   <p>{farming.next}</p>
+                  {game.seeds <= 2 && (game.location === "field" || game.location === "gang") &&
+                    <button type="button" onClick={() => { setRouteMessage(""); setPhoneTab("map"); }}>
+                      Lihat rute ke Pasar Warga untuk beli bibit
+                    </button>}
                 </div>
                 <div className="yzg-phone-card"><b>Misi warga</b>
                   {NPCS.map(n=><details key={n.id}><summary>{display(n.name)} · {tales[n.id].title}</summary>
@@ -1272,6 +1287,10 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                 <div className="yzg-phone-card">
                   <b>Catatan kebun saat ini</b>
                   <p>{farming.next}</p>
+                  {game.seeds <= 2 && (game.location === "field" || game.location === "gang") &&
+                    <button type="button" onClick={() => { setRouteMessage(""); setPhoneTab("map"); }}>
+                      Lihat rute ke Pasar Warga untuk beli bibit
+                    </button>}
                   <small>Kalau ingin melihat perjalananmu, buka Kronik.</small>
                 </div>
                 <div className="yzg-phone-card"><b>Gerak & interaksi</b>
@@ -1353,6 +1372,9 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                   </div>
                   {isOutdoorLocation(game.location) ? <div className="yzg-neighbour-routes">
                     <b>Jalan dari sini</b>
+                    {showHdWorld && <p>Perjalanan dilanjutkan dari posisi terakhir di Peta Klasik.</p>}
+                    {game.seeds <= 2 && game.location === "field" &&
+                      <p>Untuk membeli bibit, jalan ke Gang Pasirluyu. Di sana, buka Jelajah lagi dan pilih Pasar Warga.</p>}
                     {ROUTE_PORTALS.filter(p => p.from===game.location).map(p =>
                       <button type="button" key={p.to} onClick={() => walkToNeighbour(p)}>
                         <span>Berjalan ke {areaTitle(p.to)}</span><small>{compass[p.direction]}</small>
@@ -1434,13 +1456,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
           <button aria-pressed={sound} onClick={() => { field.audio.toggle(!sound); setSound(!sound); }}>Suara {sound ? "aktif" : "mati"}</button>
           {game.location === "field" && <button type="button" aria-pressed={showHdWorld}
             onClick={() => {
-              for (const direction of hdHeldRef.current.values()) hdFrameRef.current?.move(direction, false);
-              hdHeldRef.current.clear();
-              field.clear();
-              field.reset(game.player);
-              setHdMapReady(false);
-              setHdMapError("");
-              setHdMapEnabled(value => !value);
+              toggleWorldMap();
             }}>{showHdWorld ? "Peta Klasik" : "Peta HD"}</button>}
           <button className="yzg-phone-trigger" onClick={togglePhone}>▣ YZ Phone {unread ? "•" : ""}</button>
           <button onClick={() => void persist(game)} disabled={saveStatus === "loading" || saveStatus === "error"}>☁ Simpan</button>

@@ -246,8 +246,13 @@ try {
   assert.ok(hdRuntime, 'HD runtime iframe did not reload');
   await hdRuntime.waitForFunction(() => runtimePaused === false && Math.floor(pos.x) === 2 && Math.floor(pos.y) === 7 && s.x === 2 && s.y === 7, null, { timeout:10000 });
   await hdRuntime.locator('#world').waitFor({ state:'visible', timeout:10000 });
+  const beforeHoe = await hdPage.evaluate(() => JSON.parse(localStorage.getItem('yz-test-save')).data);
   await hdPage.locator('.yzg-context-button').click();
   await saved(hdPage, () => JSON.parse(localStorage.getItem('yz-test-save')).data.plots.some(p=>p.x===3&&p.y===8&&p.stage===-1));
+  const afterHoe = await hdPage.evaluate(() => JSON.parse(localStorage.getItem('yz-test-save')).data);
+  assert.equal(afterHoe.minutes, Math.min(1320, beforeHoe.minutes + 3));
+  assert.equal(afterHoe.stats.xp, beforeHoe.stats.xp + 5);
+  assert.equal(afterHoe.stats.actions, beforeHoe.stats.actions + 1);
   await hdRuntime.waitForFunction(() => s.plots['2,8']?.stage === -1, null, {timeout:10000});
   await hdPage.locator('.yzg-context-button').click();
   await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.plots.some(p=>p.x===3&&p.y===8&&p.stage===0)&&s.seeds===11; });
@@ -316,6 +321,17 @@ try {
   await finishDialogue(hdPage);
   await hdPage.getByRole('button',{name:/Jual 1 telur/}).click();
   await saved(hdPage, () => { const s=JSON.parse(localStorage.getItem('yz-test-save')).data; return s.coins===288&&s.poultry?.eggs===0&&s.poultry.quest==='report'; });
+  await loadCheckpoint(hdPage, {location:'field', player:{x:29,y:10,dir:'right'},seeds:0,minutes:420});
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true');
+  await hdPage.locator('.yzg-phone-trigger').click();
+  await hdPage.getByRole('button',{name:/Kebunku/}).click();
+  await hdPage.getByRole('button',{name:/Lihat rute ke Pasar/}).click();
+  await hdPage.locator('.yzg-neighbour-routes button').click();
+  await saved(hdPage, () => JSON.parse(localStorage.getItem('yz-test-save')).data.location === 'gang');
+  await hdPage.locator('.yzg-phone-trigger').click();
+  await hdPage.getByRole('button',{name:/Jelajah/}).click();
+  await hdPage.locator('.yzg-neighbour-routes button').filter({hasText:/Pasar/}).click();
+  await saved(hdPage, () => JSON.parse(localStorage.getItem('yz-test-save')).data.location === 'pasar');
   await hdPage.close();
   }
 
