@@ -2,6 +2,8 @@
 
 ## Operation Finish PSL-02 | 13 December 2026
 
+[14 December Docker results](../3d/PROJECT_PROGRESS.md) cover internal QA only. The full release and visual gates remain open.
+
 Issue #10 freezes all Vercel activity for this cycle, including Tester, previews and settings. Use isolated Docker QA and local synthetic Supabase accounts. Verify the authenticated HD game separately from Lab and Classic. Keep Git deployments disabled and include [skip vercel] on commits. All release and owner review gates remain in force.
 
 Project Lab owns HD visuals and placement. The shared game model owns mechanics and saves. Use individual HD pixel art files, cardinal buildings, a mobile D-pad without a virtual joystick, keyboard and pointer input, compact controls below the world and contextual help in YZ Phone. These decisions override earlier conflicting guidance for this cycle.

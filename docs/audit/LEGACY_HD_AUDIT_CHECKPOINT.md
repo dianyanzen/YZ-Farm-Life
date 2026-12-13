@@ -18,3 +18,7 @@ npm run test:game:hd-ui passed with synthetic saves. tests/game-chapter1-ui.mjs 
 On fix/hd-parity-20261213 after a2063e2, game-client.tsx records automatic map handoff in resumeHd. The portal crossing restores HD preference outside the field. Manual map toggles clear the pending preference. No save schema or NPC changes.
 
 tests/game-chapter1-ui.mjs verifyMarketTrip covers desktop and touch at 390 by 844. A continuous field to gang to pasar round trip checks HD readiness, saved position, seeds and coins. A separate open-counter fixture checks five seeds for 40 coins. Focused FARM_GAME_UI_HD_TRAVEL_ONLY=1 npm run test:game:hd-ui and TypeScript noEmit passed. The first combined run timed out on mobile Gang to Pasar with another game open. Sequential journeys passed npm run test:game:hd-ui with the same 15-second limit. Concurrent rendering performance remains unverified. No deployment. Next review interrupted travel, manual Classic preference, warehouse transfers and the separate sluice.
+
+## 14 December 2026 | Integrated Docker batch
+
+Continue on integration/finish-psl02-20261213. See [current progress](../3d/PROJECT_PROGRESS.md) for the evidence and remaining checks. Lab b6fa6b61, Docker 1ac89fd7, tests 50e707ba. Local QA directories finish-1ac89fd7 and finish-1ac89fd7-interiors contain the passing results. Preserve the earlier failed sleep observation. Do not rerun completed checks without a relevant change.
