@@ -1,5 +1,6 @@
 // Build an authenticated-game runtime copy from the optimized, anonymous PSL-02 lab package.
 // The source Tester lab stays untouched; frame assets are fetched through a narrow parent proxy.
+import { buildSync } from "esbuild";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -69,17 +70,20 @@ html = replaceOnce(
 html = replaceOnce(
   html,
   'function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}',
-  'function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":x===11&&y===4?"shed":core.farm(x,y)?"farm":null}',
+  'function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":x===11&&y===4?"shed":core.farm(x,y)?"farm":EMBEDDED&&rodSelected&&isCastWater(x,y)?"fish":null}',
   "shed interaction context"
 );
 const actAnchor = 'function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};';
 const actBridge = [
   'function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};',
   '  if(EMBEDDED){',
+  '   if(runtimePaused)return;',
   '   const position=bridgePosition(),home=core.D.targets.home,shed=core.D.targets.shed,faucet=core.D.objects.find(o=>o[0]==="faucet"),target=objectAt(x,y);',
   '   if(x===home[0]&&y===home[1])postToParent("action",{payload:{action:"enter-home",position}});',
   '   else if(x===shed[0]&&y===shed[1])postToParent("action",{payload:{action:"enter-shed",position}});',
   '   else if(faucet&&x===faucet[2]&&y===faucet[3])postToParent("action",{payload:{action:"irrigate",position}});',
+  '   else if(target?.[0]==="nursery")postToParent("action",{payload:{action:"nursery",position}});',
+  '   else if(kind==="fish"&&canCastHere())postToParent("action",{payload:{action:"fish",position}});',
   '   else if(target?.[0]==="feeder")postToParent("action",{payload:{action:"poultry",command:"feed",position}});',
   '   else if(target?.[0]==="coop")postToParent("action",{payload:{action:"poultry",command:"collect",position}});',
   '   else if(target?.[0]==="warung")postToParent("action",{payload:{action:"warung",position}});',
@@ -94,6 +98,7 @@ html = replaceOnce(html, actAnchor, actBridge, "authenticated action forwarding"
 const facingActionAnchor = 'function facingAction(){if(world.hidden||gameMenu.open)return;cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);else status("Hadapkan Yanzen ke objek atau petak.")}';
 const facingActionBridge = [
   'function facingAction(){if(world.hidden||gameMenu.open)return;cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);',
+  ' if(EMBEDDED&&rodSelected&&canCastHere()){postToParent("action",{payload:{action:"fish",position:bridgePosition()}});return}',
   ' if(EMBEDDED&&kind==="farm"){',
   '  const p=s.plots[x+","+y],tool=$("tool").value,command=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;',
   '  if(command)postToParent("action",{payload:{action:"farm",command,tile:{x,y},direction:directionFromCore(s.dir),position:bridgePosition()}});',
@@ -122,7 +127,14 @@ html = replaceOnce(
   'if(now-lastReport>250){lastReport=now;loadVisibleCodexCandidates();if(EMBEDDED)reportBridgePosition();',
   "HD position snapshots"
 );
-const bridge = readFileSync(bridgePath, "utf8").trim();
+const gear = buildSync({
+  entryPoints: ["src/lib/game/fishing-visuals.ts"], bundle:true, write:false,
+  format:"iife", globalName:"sharedFishing", platform:"browser", target:"es2020"
+}).outputFiles[0].text;
+const bridge = gear + "\n" + readFileSync(bridgePath, "utf8").trim();
+html = replaceOnce(html, "draw:()=>actor(x,y,active)", "draw:()=>{actor(x,y,active);drawBridgeFishing(now)}", "world-space HD fishing");
+html = replaceOnce(html, 'const keys={w:"back",s:"front",a:"left",d:"right"};',
+  'const keys={w:"back",s:"front",a:"left",d:"right",ArrowUp:"back",ArrowDown:"front",ArrowLeft:"left",ArrowRight:"right"};', "arrow movement after canvas focus");
 html = replaceOnce(html, " async function v3Fetch(group,paths){", bridge + "\n async function v3Fetch(group,paths){", "message bridge");
 html = replaceOnce(
   html,

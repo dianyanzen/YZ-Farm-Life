@@ -299,7 +299,11 @@ export function fishingWaterAt(s:GameState,x:number,y:number):boolean{
 }
 export function castRod(s:GameState):GameState{
   const at=facing(s.player);
-  if(s.equippedTool!=="fishing_rod" || !s.carriedTools.includes("fishing_rod") || !fishingWaterAt(s,at.x,at.y) ||
+  return fishingWaterAt(s,at.x,at.y) ? castAtRiver(s) : s;
+}
+// Both maps resolve water against their own collision geometry before paying for a cast.
+export function castAtRiver(s:GameState):GameState{
+  if(s.equippedTool!=="fishing_rod" || !s.carriedTools.includes("fishing_rod") ||
      s.fishing.bait<=0 || s.fishing.stats.casts>=99999999)return s;
   return {...addMinutes(s,2),fishing:{...s.fishing,bait:s.fishing.bait-1,line:null,
     stats:{...s.fishing.stats,casts:s.fishing.stats.casts+1}}};

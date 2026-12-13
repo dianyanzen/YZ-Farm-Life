@@ -1,6 +1,36 @@
 const HD_CHANNEL = "yz-farm-life-hd-runtime";
 const EMBEDDED = new URLSearchParams(location.search).get("embedded") === "1";
 let runtimePaused = false;
+let rodSelected = false;
+let fishingView = null;
+
+// Resolve both banks and the bridge against the same curved surfaces as collision.
+function isCastWater(x, y) {
+  const [px, py] = feet(x, y);
+  const river = closestBoundary(px, py, riverBoundary);
+  const deck = closestBoundary(px, py, deckBoundary);
+  return river.distance < river.segment.radius && deck.distance > deck.segment.radius;
+}
+
+function canCastHere() {
+  const [dx, dy] = DIR[s.dir];
+  const deck = closestBoundary(...center(), deckBoundary);
+  return rodSelected && groundAt(...center()) && deck.distance > deck.segment.radius &&
+    isCastWater(pos.x + dx * 2, pos.y + dy * 2);
+}
+
+function drawBridgeFishing(now) {
+  if (!fishingView) return;
+  const player = bridgePosition();
+  const elapsed = Math.max(0, now - fishingView.start);
+  const pose = fishingView.phase ? sharedFishing.fishingGeometry(player, fishingView.phase, elapsed, 2) : undefined;
+  const popup = fishingView.outcome ? {outcome:fishingView.outcome, species:fishingView.species, elapsed} : undefined;
+  ctx.save();
+  ctx.scale(TILE / sharedFishing.FISHING_TILE_PX, TILE / sharedFishing.FISHING_TILE_PX);
+  sharedFishing.drawFishingGear(ctx, player, pose, {popup});
+  ctx.restore();
+}
+
 let bridgeStepTimer = 0;
 let bridgeAssetSequence = 0;
 let lastBridgeSnapshotKey = "";
@@ -90,6 +120,7 @@ function applyBridgeSync(state) {
     pos = { x: restoredPosition.x, y: restoredPosition.y };
     follow(true);
   }
+  rodSelected = state.tool === "fishing_rod";
   if (typeof state.tool === "string") $("tool").value = state.tool === "hoe" || state.tool === "water" ? state.tool : "hand";
   refreshPslHud();
   if (!initialSyncResolved) {
@@ -170,6 +201,8 @@ function handleBridgeMessage(event) {
     $("tool").value = message.tool === "hoe" || message.tool === "water" ? message.tool : "hand";
   } else if (message.type === "run") {
     shift = message.enabled === true && !runtimePaused;
+  } else if (message.type === "fishing") {
+    fishingView = message.phase || message.outcome ? {...message, start:performance.now()} : null;
   } else if (message.type === "pause") {
     runtimePaused = message.paused === true;
     if (runtimePaused) {
@@ -188,3 +221,23 @@ addEventListener("keydown", event => {
     postToParent("open-phone");
   }
 });
+
+// The focused sandbox receives keyboard events instead of the parent window.
+addEventListener("keydown", event => {
+  if (!EMBEDDED || event.ctrlKey || event.metaKey || event.altKey) return;
+  const key = event.key.toLowerCase();
+  if (runtimePaused) {
+    event.stopImmediatePropagation();
+    if (fishingView?.phase && !event.repeat && ["e", "escape", " ", "enter"].includes(key)) {
+      event.preventDefault();
+      postToParent("fishing-input", {cancel:key === "escape"});
+    }
+  } else if (key === "e" && !event.repeat && !world.hidden) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    facingAction();
+  }
+}, true);
+addEventListener("pointerdown", event => {
+  if (runtimePaused) event.stopImmediatePropagation();
+}, true);

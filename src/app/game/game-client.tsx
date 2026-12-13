@@ -5,7 +5,7 @@ import { WARUNG_PRODUCT_ICONS } from "@/lib/game/merchant-product-assets";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import NextImage from "next/image";
 import { useRouter } from "next/navigation";
-import { castRod,finishFishingAttempt,marketTrade,isMarketMerchant,FISH_IDS,FISH_MARKET,hasSluiceMemory,type RiverFishId,type FishingOutcome } from "@/lib/game/model";
+import { castAtRiver,castRod,finishFishingAttempt,marketTrade,isMarketMerchant,FISH_IDS,FISH_MARKET,hasSluiceMemory,type RiverFishId,type FishingOutcome } from "@/lib/game/model";
 import { acceptOrder, facing, GameState, FarmTool, meetNpc, movePlayer,
   atMarketCounter, marketCounterOpen, atWarungCounter, buyWarungItem, WARUNG_MENU, type WarungItem, HOME, warungCounterStaffed, RESIDENT_HOMES, newGame, nextDay, NPCS, NPC_SOULS, npcHere, npcWhere, areaTitle, AREAS, ROUTE_BARRIERS, ROUTE_PORTALS, edgeTile, isOutdoorLocation, weatherForDay, timeGreeting, safeLoad, interactDoor, canSleep, chooseSocial, bondLevel, bondLabel, playerLevel, applyFarmTool, Direction, chapterJournal,
   choosePhoto, getActionContext, interactionHitboxAt, irrigateGarden, farmOverview, sellableCucumbers, equipFarmTool, cycleFarmTool, transferTool, upgradeToolBag, bagCapacity, TOOL_CATALOG, toolName, formatGameRupiah, advanceOutdoorSteps, type ToolId, type PhotoChoice, type SocialChoice, type Dialogue } from "@/lib/game/model";
@@ -630,12 +630,45 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     setToast(result.message);
   };
 
+  const inspectNursery = useCallback((state:GameState) => {
+      const wet=state.plots.filter(p=>p.watered && p.stage>=0).length;
+      setDialogue({title:"Meja semai",lines:[wet?"Tanah sampel terasa lembap. Ada "+wet+" petak tanaman tersiram.":"Tanah sampel masih kering. Tanam lalu siram satu petak hidup sebelum melapor kepada Nani.", "Catatan Nani: sentuh permukaannya sebelum menyiram lagi. Akar juga memerlukan udara."]});
+      if(wet && state.personalQuests?.C01?.phase===2){const next={...state,nurseryChecked:true};gameRef.current=next;setGame(next);void persist(next);}
+  },[persist]);
+  const beginFishing = useCallback((state:GameState,hd:boolean) => {
+      if(fishingRef.current)return;
+      const next=hd ? castAtRiver(state) : castRod(state);
+      if(next===state)setToast("Umpan habis atau joran belum siap. Beli pelet dari Widi.");
+      else{
+        const plan=planFishingSession(Math.random(),Math.random(),Math.random());
+        const session:ActiveFishing={...plan,id:++fishingId.current,phase:"casting",phaseAt:performance.now()};
+        fishingRef.current=session;
+        setFishingSession(session);
+        setFishingNotice(null);
+        queuedKeys.current.length=0;
+        field.held.clear();
+        tapRoute.current=null;
+        field.audio.hit("water",.16);
+        gameRef.current=next;
+        setGame(next);
+        void persist(next);
+        setToast("");
+      }
+  },[field,persist]);
   const handleHdAction = useCallback((action: HdRuntimeAction) => {
-    if (controlsLocked) return;
+    if (controlsLocked || fishingRef.current || !showHdWorld) return;
     const current = gameRef.current;
     const withPosition: GameState = { ...current, hdPosition: action.position };
     let next = withPosition;
     let message = "";
+    if (action.action === "nursery") {
+      inspectNursery(withPosition);
+      return;
+    }
+    if (action.action === "fish") {
+      beginFishing(withPosition,true);
+      return;
+    }
     if (action.action === "farm") {
       let tile: {x:number;y:number};
       try { tile = psl02FarmProjection.toLegacy(action.tile); }
@@ -682,7 +715,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       void persist(next);
     }
     if (message) setToast(message);
-  }, [controlsLocked, persist]);
+  }, [controlsLocked, persist, inspectNursery, beginFishing, showHdWorld]);
 
   const handleHdSnapshot = useCallback(({position}: {position: NonNullable<GameState["hdPosition"]>}) => {
     setGame(current => {
@@ -708,7 +741,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
 
   const action=useCallback(()=>{
     if(controlsLocked || crossing.current || field.moving) return;
-    if(showHdWorld) {
+    if(showHdWorld && !fishingRef.current) {
       hdFrameRef.current?.action();
       return;
     }
@@ -747,31 +780,13 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     }else if(context.kind==="storage"){
       setStorageOpen(true);
     }else if(context.kind==="nursery"){
-      const wet=game.plots.filter(p=>p.watered && p.stage>=0).length;
-      setDialogue({title:"Meja semai",lines:[wet?"Tanah sampel terasa lembap. Ada "+wet+" petak tanaman tersiram.":"Tanah sampel masih kering. Tanam lalu siram satu petak hidup sebelum melapor kepada Nani.", "Catatan Nani: sentuh permukaannya sebelum menyiram lagi. Akar juga memerlukan udara."]});
-      if(wet && game.personalQuests?.C01?.phase===2){const next={...game,nurseryChecked:true};setGame(next);void persist(next);}
+      inspectNursery(game);
     }else if(context.kind==="quest-prop"){
       const result=inspectFollowUpProp(game,context.propId);
       if(result.state!==game){playActivity("take");setGame(result.state);void persist(result.state);}
       setToast(result.message);
     }else if(context.kind==="fish"){
-      const next=castRod(game);
-      if(next===game)setToast("Umpan habis atau joran belum siap. Beli pelet dari Widi.");
-      else{
-        const plan=planFishingSession(Math.random(),Math.random(),Math.random());
-        const session:ActiveFishing={...plan,id:++fishingId.current,phase:"casting",phaseAt:performance.now()};
-        fishingRef.current=session;
-        setFishingSession(session);
-        setFishingNotice(null);
-        queuedKeys.current.length=0;
-        field.held.clear();
-        tapRoute.current=null;
-        field.audio.hit("water",.16);
-        gameRef.current=next;
-        setGame(next);
-        void persist(next);
-        setToast("");
-      }
+      beginFishing(game,false);
     }else if(context.kind==="irrigate"){
       const result=irrigateGarden(game);
       if(result.state!==game){playActivity("faucet");setGame(result.state);void persist(result.state);}
@@ -803,7 +818,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         ? "Hadapkan karakter ke petak kebun, pintu, atau warga untuk berinteraksi."
         : "Hadapkan karakter ke objek yang bisa digunakan.");
     }
-  },[game,controlsLocked,persist,field,queueCrossing,finishFishing,setFishingPhase,playActivity,showHdWorld,hdMapEnabled]);
+  },[game,controlsLocked,persist,field,queueCrossing,finishFishing,setFishingPhase,playActivity,showHdWorld,hdMapEnabled,inspectNursery,beginFishing]);
 
   const selectWorldTile = useCallback((tile: WorldPick | null) => {
     if (movementLocked || crossing.current || !tile) return;
@@ -1009,12 +1024,13 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   const namePattern=new RegExp("\\b("+[...activeNames.keys()]
     .sort((a,b)=>b.length-a.length).join("|")+")\\b","g");
   const display=(message:string)=>message.replace(namePattern,name=>activeNames.get(name)??name);
-  const actionLabel = showHdWorld ? "Hadapkan ke petak, keran, kandang, warung, rumah, atau gudang" : fishingSession?
+  const actionLabel = fishingSession?
     fishingSession.phase==="bite"?"Tarik sekarang!":
     fishingSession.phase==="waiting"?"Tunggu sambaran":
     fishingSession.phase==="reeling"?"Sedang menarik ikan":"Melempar kail":
+    showHdWorld ? game.equippedTool==="fishing_rod" ? "Hadap ke sungai untuk memancing" : "Hadapkan ke petak atau objek lalu gunakan aksi" :
     display(context.label);
-  const actionVerb = showHdWorld ? "AKSI" : fishingSession ? (fishingSession.phase==="bite"?"TARIK":fishingSession.phase==="waiting"?"TUNGGU":fishingSession.phase==="reeling"?"MENARIK":"LEMPAR") : context.kind==="plant"?"TANAM":
+  const actionVerb = fishingSession ? (fishingSession.phase==="bite"?"TARIK":fishingSession.phase==="waiting"?"TUNGGU":fishingSession.phase==="reeling"?"MENARIK":"LEMPAR") : showHdWorld ? "AKSI" : context.kind==="plant"?"TANAM":
     context.kind==="harvest"?"PANEN":context.kind==="farm"?
     (game.equippedTool==="water"?"SIRAM":"CANGKUL"):
     context.kind==="wait"?"INFO":context.kind==="quest-prop"?"PERIKSA":context.kind==="sleep"?"TIDUR":context.kind==="sit"?"DUDUK":
@@ -1054,7 +1070,14 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         {showHdWorld && <HdWorldFrame
           ref={hdFrameRef}
           game={game}
-          paused={controlsLocked}
+          paused={movementLocked}
+          fishingPhase={fishingSession?.phase}
+          fishingNotice={fishingNotice}
+          onFishingInput={cancel => {
+            if (!fishingRef.current) return;
+            if (cancel) finishFishing(fishingRef.current.id,"cancelled");
+            else action();
+          }}
           selectedTool={game.equippedTool}
           onReady={() => { setHdMapError(""); setHdMapReady(true); }}
           onSnapshot={handleHdSnapshot}
@@ -1227,6 +1250,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                 <div className="yzg-phone-card"><b>Ringkasan kebun</b>
                   <div className="yzg-phone-stats"><span>Pakan ayam<strong>{poultryStock(game).feed}</strong></span><span>Telur di tas<strong>{poultryStock(game).eggs}</strong></span><span>Telur di sarang<strong>{poultryStock(game).nest}</strong></span><span>Tanaman aktif<strong>{planted}</strong></span><span>Siap panen<strong>{readyCrops}</strong></span><span>Perlu disiram<strong>{farming.needsWater}</strong></span><span>Sudah disiram<strong>{farming.watered}</strong></span><span>Hasil panen<strong>{game.harvested}</strong></span><span>Saldo<strong>{formatGameRupiah(game.coins)}</strong></span></div>
                   <p>{farming.next}</p>
+                  {showHdWorld && <p>Periksa kelembapan tanah di meja semai, tepat di atas petak kebun.</p>}
                   {game.seeds <= 2 && (game.location === "field" || game.location === "gang") &&
                     <button type="button" onClick={() => { setRouteMessage(""); setPhoneTab("map"); }}>
                       Lihat rute ke Pasar Warga untuk beli bibit
@@ -1310,6 +1334,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                   <p>Buka gudang dari pintu bangunan untuk mengambil dan menyimpan alat.</p>
                 </div>
                 <div className="yzg-phone-card"><b>Memancing di sungai</b>
+                  {showHdWorld && <p>Di kebun, pilih joran lalu hadap ke air dari tepi sungai. Jangan berdiri di atas jembatan.</p>}
                   <p>Ambil joran dari gudang dan beli pelet di lapak Widi. Berdirilah di tepi sungai menghadap air, lalu tekan A atau E untuk melempar kail.</p>
                   <p>Tunggu pelampung tenggelam sebelum menarik. Kalau terlalu cepat atau terlambat, ikan bisa lolos. Bahkan ketika tarikannya tepat, belum tentu berhasil setiap kali.</p>
                   <p>Tekan Esc di PC atau Angkat joran pada layar HP untuk berhenti. Catatan hasil pancingmu ada di Statistik.</p>
@@ -1426,7 +1451,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       <div className="yzg-controls">
         <div className="yzg-action-context">
           {showHdWorld ? <button type="button" className="yzg-context-button" onClick={action} disabled={controlsLocked} aria-keyshortcuts="E">
-            <kbd>E</kbd><span>Hadapkan ke petak atau objek lalu gunakan aksi</span>
+            <kbd>E</kbd><span>{actionLabel}</span>
           </button> : context.kind !== "none" ? <button type="button" className="yzg-context-button"
             onClick={action} disabled={controlsLocked} aria-keyshortcuts="E">
             <kbd>E</kbd><span>{actionLabel}</span>
@@ -1461,7 +1486,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
           {screenError && <span role="alert">{screenError}</span>}
           {hdMapError && <span role="status">{hdMapError}</span>}
           <button aria-pressed={sound} onClick={() => { field.audio.toggle(!sound); setSound(!sound); }}>Suara {sound ? "aktif" : "mati"}</button>
-          {game.location === "field" && <button type="button" aria-pressed={showHdWorld}
+          {game.location === "field" && <button type="button" aria-pressed={showHdWorld} disabled={!!fishingSession}
             onClick={() => {
               toggleWorldMap();
             }}>{showHdWorld ? "Peta Klasik" : "Peta HD"}</button>}

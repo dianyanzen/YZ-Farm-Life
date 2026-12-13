@@ -11,12 +11,16 @@ import {
 } from "react";
 import { warungCounterStaffed, type GameState, type HdPosition, type Direction as HdDirection } from "@/lib/game/model";
 
+import type { FishingPhase } from "@/lib/game/fishing-session";
+import type { FishingOutcome, RiverFishId } from "@/lib/game/model";
+
 const CHANNEL = "yz-farm-life-hd-runtime";
 
 export type HdRuntimeSnapshot = { position: HdPosition };
 export type HdRuntimeAction =
   | { action: "farm"; command: "hoe" | "plant" | "water" | "harvest"; tile: { x: number; y: number }; direction: HdDirection; position: HdPosition }
   | { action: "poultry"; command: "feed" | "collect"; position: HdPosition }
+  | { action: "fish" | "nursery"; position: HdPosition }
   | { action: "warung"; position: HdPosition }
   | { action: "irrigate"; position: HdPosition }
   | { action: "enter-home"; position: HdPosition }
@@ -33,6 +37,9 @@ export type HdWorldHandle = {
 type Props = {
   game: GameState;
   paused: boolean;
+  fishingPhase?: FishingPhase;
+  fishingNotice: {outcome:FishingOutcome;species?:RiverFishId} | null;
+  onFishingInput(cancel:boolean):void;
   selectedTool: string | null;
   onReady(): void;
   onSnapshot(snapshot: HdRuntimeSnapshot): void;
@@ -45,6 +52,7 @@ type InboundMessage =
   | { channel: string; type: "ready" }
   | { channel: string; type: "snapshot"; snapshot?: unknown }
   | { channel: string; type: "action"; payload?: unknown }
+  | { channel: string; type: "fishing-input"; cancel?: boolean }
   | { channel: string; type: "open-phone" }
   | { channel: string; type: "blocked"; message?: unknown }
   | { channel: string; type: "asset-request"; requestId?: unknown; group?: unknown; path?: unknown };
@@ -79,13 +87,15 @@ function toLabState(game: GameState) {
 }
 
 export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFrame(
-  { game, paused, selectedTool, onReady, onSnapshot, onAction, onOpenPhone, onError },
+  { game, paused, fishingPhase, fishingNotice, onFishingInput, selectedTool, onReady, onSnapshot, onAction, onOpenPhone, onError },
   forwardedRef,
 ) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const readyRef = useRef(false);
   const onReadyRef = useRef(onReady);
   const onSnapshotRef = useRef(onSnapshot);
+  const onFishingInputRef = useRef(onFishingInput);
+  useEffect(() => { onFishingInputRef.current = onFishingInput; }, [onFishingInput]);
   const onActionRef = useRef(onAction);
   const onOpenPhoneRef = useRef(onOpenPhone);
   const onErrorRef = useRef(onError);
@@ -174,10 +184,12 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
             ((payload.action === "farm" && ["hoe", "plant", "water", "harvest"].includes(payload.command) &&
               Number.isInteger(payload.tile?.x) && Number.isInteger(payload.tile?.y) && directionSet.has(payload.direction)) ||
              (payload.action === "poultry" && ["feed", "collect"].includes(payload.command)) ||
-             payload.action === "warung" ||
+             payload.action === "warung" || payload.action === "nursery" || payload.action === "fish" ||
              payload.action === "irrigate" || payload.action === "enter-home" || payload.action === "enter-shed")) {
           onActionRef.current(payload);
         }
+      } else if (message.type === "fishing-input" && typeof message.cancel === "boolean") {
+        onFishingInputRef.current(message.cancel);
       } else if (message.type === "open-phone") {
         onOpenPhoneRef.current();
       }
@@ -200,6 +212,11 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
     if (!ready) return;
     post({ type: "pause", paused });
   }, [ready, paused, post]);
+
+  useEffect(() => {
+    if (!ready) return;
+    post({type:"fishing", phase:fishingPhase, outcome:fishingNotice?.outcome, species:fishingNotice?.species});
+  }, [ready, fishingPhase, fishingNotice, post]);
 
   const style: CSSProperties = { border: 0, display: "block", width: "100%", height: "100%", background: "transparent" };
   return (
