@@ -216,7 +216,8 @@ try {
   await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
   hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
   const recovered = await hdRuntime.waitForFunction(() => runtimePaused === false &&
-    !(s.x === 23 && s.y === 10) && !core.blocked(s.x,s.y) && core.reach().has(s.x+","+s.y), null, {timeout:10000});
+    !(s.x === 23 && s.y === 10) && !core.blocked(s.x,s.y) &&
+    core.route({x:s.x,y:s.y},[[core.D.spawn[0],core.D.spawn[1]]]) !== null, null, {timeout:10000});
   const recoveredPosition = await hdRuntime.evaluate(() => ({x:s.x,y:s.y}));
   assert.ok(recovered, 'A saved water position must be moved to reachable dry ground');
   await saved(hdPage, () => { const p=JSON.parse(localStorage.getItem('yz-test-save')).data.hdPosition; return p&&(p.x!==23||p.y!==10); });
