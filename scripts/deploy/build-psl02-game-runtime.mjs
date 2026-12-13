@@ -211,6 +211,6 @@ const runtimeManifest = {
   characterCandidates: [{ id: "C08", direction: "south", pose: "warung-counter", path: c08Relative, source: "game-assets/masters/characters/C08/world-hd/counter-idle-south-pixel-candidate.png", status: "REVIEW_REQUIRED", visibleHeightWorldPx: 30, alphaBoundsAt128: [290, 117, 874, 1214], footPivot: [582, 1214] }],
   files: files.sort((a, b) => a.path.localeCompare(b.path)),
 };
-writeFileSync(join(runtimeRoot, "index.html"), html);
+writeFileSync(join(runtimeRoot, "index.html"), html.replace(/\r\n/g, "\n"));
 writeFileSync(join(runtimeRoot, "runtime-source-manifest.json"), JSON.stringify(runtimeManifest, null, 2) + "\n");
 console.log("PSL02_GAME_RUNTIME=BUILT " + JSON.stringify({ sourceSha: evidence.sourceSha, files: files.length, bytes: files.reduce((n, file) => n + file.bytes, 0) }));

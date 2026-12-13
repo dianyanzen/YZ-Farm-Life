@@ -118,4 +118,3 @@ try{
   writeFileSync(out+'/result.json',JSON.stringify(report,null,2));
   await browser.close();
 }
-
