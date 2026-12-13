@@ -208,9 +208,9 @@ function handleBridgeMessage(event) {
     shift = message.enabled === true && !runtimePaused;
   } else if (message.type === "animate") {
     if(["hoe","water","harvest","seed","faucet","take","bala-bala","nasi-tutug","teh-hangat","kopi-hitam"].includes(message.key))
-      gesture={key:message.key,started:performance.now()};
+      actorGesture={key:message.key,started:performance.now()};
   } else if (message.type === "fishing") {
-    gesture=null;
+    actorGesture=null;
     fishingView = message.phase || message.outcome ? {...message, start:performance.now()} : null;
   } else if (message.type === "pause") {
     runtimePaused = message.paused === true;
@@ -244,7 +244,7 @@ addEventListener("pointerdown", event => {
 }, true);
 // The parent supplies only scheduled field residents. Never infer identity from a portrait.
 const motionFrames = new Map();
-let motionLoad, scheduledResidents = [], walkers = [], gesture = null, currentPose = "";
+let motionLoad, scheduledResidents = [], walkers = [], actorGesture = null, currentPose = "";
 async function loadMotion() {
   const response = await requestParentAsset("motion","index.json");
   const manifest = JSON.parse(new TextDecoder().decode(await response.arrayBuffer()));
@@ -329,13 +329,13 @@ function drawPlayerMotion(x,y,now,active){
   if(fishingView?.phase){
     const pose=sharedFishing.fishingGeometry(bridgePosition(),fishingView.phase,now-fishingView.start,2);
     key="fish-"+dir+"-"+(pose.spriteFrame+1);
-  }else if(gesture){
-    const elapsed=now-gesture.started;
-    const tool=gesture.key;
+  }else if(actorGesture){
+    const elapsed=now-actorGesture.started;
+    const tool=actorGesture.key;
     const timings=sharedActors.farmTimings[tool];
     if(timings){
       const index=timings.findIndex(end=>elapsed<end);
-      if(index<0||active||lowMotion.matches){gesture=null;return false}
+      if(index<0||active||lowMotion.matches){actorGesture=null;return false}
       key=tool+"-"+dir+"-"+(index+1);
       if(tool!=="harvest"||index!==0){
         const [hx,hy]=sharedActors.farmHands[tool][index];
@@ -344,8 +344,8 @@ function drawPlayerMotion(x,y,now,active){
         angle=(dir==="left"?-1:1)*(index-1)*(tool==="hoe"?.65:.25);
       }
     }else{
-      const f=sharedActors.activityFrame({id:tool,started:gesture.started},now,lowMotion.matches,dir);
-      if(!f){gesture=null;return false}
+      const f=sharedActors.activityFrame({id:tool,started:actorGesture.started},now,lowMotion.matches,dir);
+      if(!f){actorGesture=null;return false}
       const selection=sharedActors.a01QaActivity(f.key);
       key=selection.body;prop=selection.item;offset=selection.socket;
     }
