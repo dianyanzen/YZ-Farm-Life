@@ -9,7 +9,7 @@ Use for visual concepts, artwork production, environmental layout, scale, readab
 
 ## Current visual direction
 
-The owner selected high-resolution stylized chibi characters and compact Sundanese architecture on 3 December 2026. Aim for the warmth and readability of classic farming RPGs, with original artwork and local identity. Preserve established dialogue portraits. HD describes asset quality, not realistic anatomy or building proportions. Validate a representative character and environment set in the existing Tester lab before mass production. This is an art-direction decision, not runtime approval.
+The current direction is original 2D HD pixel art with adult chibi characters and compact Sundanese architecture. Calibrate scale on the square grid and align built assets to cardinal axes. Read ART_DIRECTION.md for the active authoring and review rules. Aim for the warmth and readability of classic farming RPGs, with original artwork and local identity. Preserve established dialogue portraits. HD describes asset quality, not realistic anatomy or building proportions. Validate a representative character and environment set in the existing Tester lab before mass production. This is an art-direction decision, not runtime approval.
 
 ## Clean gameplay presentation (owner decision, 6 December 2026)
 
