@@ -9,7 +9,7 @@ assert.ok(html.includes("const module={exports:{}};\n"+shared+"return module.exp
 assert.ok(html.includes(projection.replace(/^export /gm,"")+"\nreturn psl02FarmProjection;"),"embedded projection must equal canonical source");
 const begin=html.indexOf("/* BEGIN SHARED FARM RULES */"),end=html.indexOf("})();const manifest=",begin);
 const core=new Function(html.slice(begin,end+5)+";return core;")();
-assert.equal(core.selfTest(),78);
+assert.equal(core.selfTest(),79);
 const {farmMutation,advanceCropDay}=rules;
 let plots=[],seeds=12;
 const at={x:3,y:8};
