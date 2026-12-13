@@ -17,7 +17,7 @@ assert.equal(target.Config.Labels.QA_CANDIDATE,'true');
 assert.deepEqual(target.NetworkSettings.Ports['3000/tcp'],[{HostIp:'127.0.0.1',HostPort:port}]);
 assert.ok(target.Config.Env.some(v=>/^SUPABASE_URL_INTERNAL=http:\/\/host\.docker\.internal:\d+$/.test(v)));
 const base='http://127.0.0.1:'+port;
-const out=resolve('../qa/finish-'+sha.slice(0,8));
+const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='interiors'?'-interiors':''));
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:await browserPath(),headless:true});
 const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:'reduce'});
@@ -51,8 +51,8 @@ const fixture=async fields=>{
   return ready();
 };
 const action=page.locator('.yzg-context-button');
-const saved=async fn=>{
-  const put=page.waitForResponse(r=>r.url()===base+'/api/game/save'&&r.request().method()==='PUT'&&r.status()===200,{timeout:15000});
+const saved=async (fn, matches = () => true)=>{
+  const put=page.waitForResponse(r=>r.url()===base+'/api/game/save'&&r.request().method()==='PUT'&&r.status()===200&&matches(r.request().postDataJSON().data),{timeout:15000});
   await fn();await put;
   return (await read()).data;
 };
@@ -67,49 +67,102 @@ try{
   await page.waitForURL('**/game',{timeout:30000,waitUntil:'domcontentloaded'});
   await ready();
   check('anonymous denied, signup and HD ready');
-  for(const [label,width,height] of [['desktop',1366,900],['portrait',390,844],['landscape',844,390]]){
-    await page.setViewportSize({width,height});
-    await page.waitForTimeout(750);
-    await shot(label);
-    const bounds=await page.locator('iframe[title="Kebun Yanzen HD"]').boundingBox();
-    assert.ok(bounds&&bounds.height>140&&bounds.y>=0&&bounds.y+bounds.height<=height+1);
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-    await page.locator('.yzg-phone-trigger').tap();
-    await page.getByRole('button',{name:/Panduan/}).tap();
-    await page.getByText('Catatan kebun saat ini',{exact:true}).waitFor();
-    await shot(label+'-phone');
-    await page.keyboard.press('Escape');
-    if(await page.locator('.yzg-phone-content').isVisible())await page.keyboard.press('Escape');
-    check(label+' HD and Phone');
-  }
-  await page.setViewportSize({width:1366,height:900});
-  const moved=await saved(async()=>{await page.keyboard.down('ArrowDown');await page.waitForTimeout(350);await page.keyboard.up('ArrowDown');await page.getByRole('button',{name:/Simpan/}).first().click()});
-  assert.ok(moved.hdPosition);
-  await page.reload({waitUntil:'domcontentloaded'});await ready();
-  assert.deepEqual((await read()).data.hdPosition,moved.hdPosition);
-  check('HD movement and save reload');
-  if(mode!=='baseline'){
-    await fixture({location:'field',hdPosition:{x:2,y:7,dir:'down'},seeds:12,plots:[],equippedTool:'hoe',minutes:420});
-    const hoe=await saved(()=>action.click());assert.equal(hoe.plots[0].stage,-1);
-    const plant=await saved(()=>action.click());assert.equal(plant.seeds,11);
-    await page.getByRole('button',{name:'Pilih Gembor Penyiram',exact:true}).click();
-    await page.waitForTimeout(900);
-    const water=await saved(()=>action.click());assert.ok(water.plots[0].watered);
-    assert.equal(water.stats.xp,hoe.stats.xp+10);
-    check('hoe plant water XP');
-    await fixture({hdPosition:{x:7,y:7,dir:'up'},personalQuests:{C01:{phase:2,day:1,baseline:0}}});
-    const nursery=await saved(()=>action.click());assert.ok(nursery.nurseryChecked);
-    await shot('nursery');check('nursery');
-    await fixture({hdPosition:{x:10,y:12,dir:'right'},irrigationOpen:false,plots:[{x:3,y:8,stage:0,watered:false}]});
-    const irrigate=await saved(()=>action.click());assert.ok(irrigate.irrigationOpen&&irrigate.plots[0].watered);check('irrigation');
-    await fixture({hdPosition:{x:2,y:7,dir:'down'},plots:[{x:3,y:8,stage:3,watered:true}]});
-    const harvest=await saved(()=>action.click());assert.equal(harvest.harvested,irrigate.harvested+1);check('harvest');
-    const f=await fixture({hdPosition:{x:19,y:10,dir:'right'},minutes:420,equippedTool:'fishing_rod',carriedTools:['hoe','water','fishing_rod'],storedTools:['axe','sickle','pickaxe'],fishing:{...harvest.fishing,bait:2}});
-    assert.ok(await f.evaluate(()=>canCastHere()));
-    const cast=await saved(()=>action.click());assert.equal(cast.fishing.bait,1);assert.equal(cast.minutes,422);
-    await shot('fishing');
-    const cancel=await saved(()=>page.getByRole('button',{name:'Angkat joran'}).click());
-    assert.equal(cancel.fishing.stats.cancelled,1);check('cast, cost, cancellation');
+  if(mode==='interiors'){
+    await ready();
+    const original=await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
+    const walk=async (key,count)=>{
+      for(let i=0;i<count;i++){await page.keyboard.press(key);await page.waitForTimeout(230)}
+    };
+    for(const room of ['shed','home']){
+      const hdPosition={x:room==='shed'?11:3,y:5,dir:'up'};
+      await fixture({location:'field',hdPosition,day:1,minutes:480,stats:{...original.stats,xp:50},
+        plots:[{x:3,y:8,stage:0,watered:true}],irrigationOpen:false});
+      const entered=await saved(()=>action.click());
+      assert.equal(entered.location,room);
+      await page.locator('.yzg-hd-world-frame').waitFor({state:'detached'});
+      await walk('ArrowUp',4);await walk('ArrowLeft',3);await walk('ArrowUp',1);
+      await page.waitForFunction(async()=>{
+        const {data}=await (await fetch('/api/game/save',{cache:'no-store'})).json();
+        return data.player.x===9&&data.player.y===8&&data.player.dir==='up';
+      },null,{polling:750,timeout:12000});
+      await action.click();
+      if(room==='shed'){
+        const dialog=page.getByRole('dialog',{name:'Gudang peralatan'});
+        const transfer=(tool,name)=>dialog.locator('.yzg-storage-item').filter({hasText:tool}).getByRole('button',{name});
+        const rod=await saved(()=>transfer('Joran Pancing','Ambil').click());
+        assert.ok(rod.carriedTools.includes('fishing_rod'));
+        assert.ok(await transfer('Kapak','Ambil').isDisabled());
+        const upgrade=await saved(()=>dialog.getByRole('button',{name:'Upgrade',exact:true}).click());
+        assert.equal(upgrade.bagTier,2);assert.equal(upgrade.coins,160);
+        const store=await saved(()=>transfer('Cangkul','Simpan').click());
+        assert.ok(store.storedTools.includes('hoe')&&!store.carriedTools.includes('hoe'));
+        await shot('warehouse');
+        await dialog.getByRole('button',{name:'Tutup'}).click();
+        check('HD shed entry, rod retrieval, capacity, upgrade and storage');
+      } else {
+        const morning=await saved(()=>page.getByRole('button',{name:'Tidur sampai pagi',exact:true}).click(), state=>state.day===2);
+        assert.equal(morning.day,2);assert.equal(morning.minutes,380);
+        assert.equal(morning.plots[0].stage,1);assert.equal(morning.stats.nights,1);
+        await page.locator('.yzg-sleep-scene').waitFor({state:'hidden'});
+        check('HD home entry, sleep and crop growth');
+      }
+      await walk('ArrowRight',3);await walk('ArrowDown',4);
+      await action.filter({hasText:/Keluar/}).click();
+      await ready();
+      const restored=(await read()).data;
+      assert.equal(restored.location,'field');assert.deepEqual(restored.hdPosition,hdPosition);
+      assert.equal(restored.bagTier,2);assert.equal(restored.coins,160);
+      if(room==='shed')await saved(()=>page.getByRole('button',{name:'Pilih Joran Pancing',exact:true}).click());
+    }
+    await page.reload({waitUntil:'domcontentloaded'});
+    const frame=await ready();
+    await frame.waitForFunction(()=>s.day===2&&s.plots['2,8']?.stage===1&&rodSelected);
+    await shot('morning');check('morning reload, equipped rod and HD projection');
+  }else{
+    for(const [label,width,height] of [['desktop',1366,900],['portrait',390,844],['landscape',844,390]]){
+      await page.setViewportSize({width,height});
+      await page.waitForTimeout(750);
+      await shot(label);
+      const bounds=await page.locator('iframe[title="Kebun Yanzen HD"]').boundingBox();
+      assert.ok(bounds&&bounds.height>140&&bounds.y>=0&&bounds.y+bounds.height<=height+1);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.locator('.yzg-phone-trigger').tap();
+      await page.getByRole('button',{name:/Panduan/}).tap();
+      await page.getByText('Catatan kebun saat ini',{exact:true}).waitFor();
+      await shot(label+'-phone');
+      await page.keyboard.press('Escape');
+      if(await page.locator('.yzg-phone-content').isVisible())await page.keyboard.press('Escape');
+      check(label+' HD and Phone');
+    }
+    await page.setViewportSize({width:1366,height:900});
+    const moved=await saved(async()=>{await page.keyboard.down('ArrowDown');await page.waitForTimeout(350);await page.keyboard.up('ArrowDown');await page.getByRole('button',{name:/Simpan/}).first().click()});
+    assert.ok(moved.hdPosition);
+    await page.reload({waitUntil:'domcontentloaded'});await ready();
+    assert.deepEqual((await read()).data.hdPosition,moved.hdPosition);
+    check('HD movement and save reload');
+    if(mode!=='baseline'){
+      await fixture({location:'field',hdPosition:{x:2,y:7,dir:'down'},seeds:12,plots:[],equippedTool:'hoe',minutes:420});
+      const hoe=await saved(()=>action.click());assert.equal(hoe.plots[0].stage,-1);
+      const plant=await saved(()=>action.click());assert.equal(plant.seeds,11);
+      await page.getByRole('button',{name:'Pilih Gembor Penyiram',exact:true}).click();
+      await page.waitForTimeout(900);
+      const water=await saved(()=>action.click());assert.ok(water.plots[0].watered);
+      assert.equal(water.stats.xp,hoe.stats.xp+10);
+      check('hoe plant water XP');
+      await fixture({hdPosition:{x:7,y:7,dir:'up'},personalQuests:{C01:{phase:2,day:1,baseline:0}}});
+      const nursery=await saved(()=>action.click());assert.ok(nursery.nurseryChecked);
+      await shot('nursery');check('nursery');
+      await fixture({hdPosition:{x:10,y:12,dir:'right'},irrigationOpen:false,plots:[{x:3,y:8,stage:0,watered:false}]});
+      const irrigate=await saved(()=>action.click());assert.ok(irrigate.irrigationOpen&&irrigate.plots[0].watered);check('irrigation');
+      await fixture({hdPosition:{x:2,y:7,dir:'down'},plots:[{x:3,y:8,stage:3,watered:true}]});
+      const harvest=await saved(()=>action.click());assert.equal(harvest.harvested,irrigate.harvested+1);check('harvest');
+      const f=await fixture({hdPosition:{x:19,y:10,dir:'right'},minutes:420,equippedTool:'fishing_rod',carriedTools:['hoe','water','fishing_rod'],storedTools:['axe','sickle','pickaxe'],fishing:{...harvest.fishing,bait:2}});
+      assert.ok(await f.evaluate(()=>canCastHere()));
+      const cast=await saved(()=>action.click());assert.equal(cast.fishing.bait,1);assert.equal(cast.minutes,422);
+      await shot('fishing');
+      const cancel=await saved(()=>page.getByRole('button',{name:'Angkat joran'}).click());
+      assert.equal(cancel.fishing.stats.cancelled,1);check('cast, cost, cancellation');
+    }
   }
   assert.deepEqual(errors,[]);
   report.status='PASS';

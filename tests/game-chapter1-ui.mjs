@@ -130,6 +130,79 @@ async function verifyMobileTrip() {
   await verifyMarketTrip(mobile,true);
   await mobile.close();
 }
+async function verifyHdInteriors(page, touch = false) {
+  const select = locator => touch ? locator.tap() : locator.click();
+  const action = page.locator('.yzg-context-button');
+  const ready = () => page.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true');
+  const stats = {...model.exports.newGame().stats,xp:50};
+  for (const room of ['shed','home']) {
+    const hdPosition = {x:room==='shed'?11:3,y:5,dir:'up'};
+    // Only the exterior start is seeded. Use real door transitions and walk inside.
+    await loadCheckpoint(page,{location:'field',hdPosition,day:1,minutes:480,stats,
+      plots:[{x:3,y:8,stage:0,watered:true}],irrigationOpen:false});
+    await ready();
+    await select(action);
+    await page.waitForFunction(name => JSON.parse(localStorage.getItem('yz-test-save')).data.location===name,room);
+    await page.locator('.yzg-hd-world-frame').waitFor({state:'detached'});
+    await go(page,'ArrowUp',4);
+    await go(page,'ArrowLeft',3);
+    await go(page,'ArrowUp');
+    await saved(page, () => {
+      const p=JSON.parse(localStorage.getItem('yz-test-save')).data.player;
+      return p.x===9 && p.y===8 && p.dir==='up';
+    });
+    await select(action);
+    if(room==='shed'){
+      const dialog=page.getByRole('dialog',{name:'Gudang peralatan'});
+      const transfer=(name,verb)=>dialog.locator('.yzg-storage-item').filter({hasText:name}).getByRole('button',{name:verb});
+      await select(transfer('Joran Pancing','Ambil'));
+      await saved(page,()=>JSON.parse(localStorage.getItem('yz-test-save')).data.carriedTools.includes('fishing_rod'));
+      assert.equal(await transfer('Kapak','Ambil').isDisabled(),true);
+      await select(dialog.getByRole('button',{name:'Upgrade',exact:true}));
+      await saved(page,()=>{
+        const data=JSON.parse(localStorage.getItem('yz-test-save')).data;
+        return data.bagTier===2 && data.coins===160;
+      });
+      assert.equal(await transfer('Kapak','Ambil').isEnabled(),true);
+      await select(transfer('Cangkul','Simpan'));
+      await saved(page,()=>{
+        const data=JSON.parse(localStorage.getItem('yz-test-save')).data;
+        return data.storedTools.includes('hoe') && !data.carriedTools.includes('hoe') && data.equippedTool==='water';
+      });
+      await page.screenshot({path:path.join(output,'hd-shed-'+page.viewportSize().width+'.png')});
+      await select(dialog.getByRole('button',{name:'Tutup'}));
+    }else{
+      await select(page.getByRole('button',{name:'Tidur sampai pagi',exact:true}));
+      await saved(page,()=>{
+        const s=JSON.parse(localStorage.getItem('yz-test-save')).data;
+        return s.day===2 && s.minutes===380 && s.stats.nights===1 && s.plots[0].stage===1 && !s.plots[0].watered;
+      });
+      await page.locator('.yzg-sleep-scene').waitFor({state:'hidden'});
+    }
+    await go(page,'ArrowRight',3);
+    await go(page,'ArrowDown',4);
+    await action.filter({hasText:/Keluar/}).waitFor({timeout:6000});
+    await select(action);
+    await ready();
+    await saved(page,()=>JSON.parse(localStorage.getItem('yz-test-save')).data.location==='field');
+    const restored=await page.evaluate(()=>JSON.parse(localStorage.getItem('yz-test-save')).data);
+    assert.deepEqual(restored.hdPosition,hdPosition);
+    assert.equal(restored.bagTier,2);
+    assert.equal(restored.coins,160);
+    assert.ok(restored.carriedTools.includes('fishing_rod') && restored.storedTools.includes('hoe'));
+    if(room==='shed') {
+      await select(page.getByRole('button',{name:'Pilih Joran Pancing',exact:true}));
+      await saved(page,()=>JSON.parse(localStorage.getItem('yz-test-save')).data.equippedTool==='fishing_rod');
+    } else {
+      assert.equal(restored.equippedTool,'fishing_rod');
+      await page.reload();
+      await ready();
+      const frame=page.frames().find(f=>f.url().includes('/game/hd-psl02/index.html'));
+      await frame.waitForFunction(()=>s.day===2 && s.plots['2,8']?.stage===1 && rodSelected);
+      await page.screenshot({path:path.join(output,'hd-morning-'+page.viewportSize().width+'.png')});
+    }
+  }
+}
 async function verifyHdRiverAndNursery(page, touch = false) {
   const select = locator => touch ? locator.tap() : locator.click();
   const action = page.locator('.yzg-context-button');
@@ -244,7 +317,14 @@ try {
     if (response.url().includes('/game/hd-psl02/assets/characters/C08/idle/south/warung-counter.png')) c08AssetResponses.push(response.status());
   });
   await start(hdPage);
-  if (process.env.FARM_GAME_UI_HD_RIVER_ONLY === '1') {
+  if (process.env.FARM_GAME_UI_HD_INTERIOR_ONLY === '1') {
+    await verifyHdInteriors(hdPage);
+    await hdPage.close();
+    const mobile = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+    await start(mobile);
+    await verifyHdInteriors(mobile,true);
+    await mobile.close();
+  } else if (process.env.FARM_GAME_UI_HD_RIVER_ONLY === '1') {
     await verifyHdRiverAndNursery(hdPage);
     await hdPage.close();
     const mobile = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
@@ -453,7 +533,8 @@ try {
 
   if (process.env.FARM_GAME_UI_HD_ONLY === '1') {
     assert.equal(errors.length,0,errors.join('\n'));
-    if (process.env.FARM_GAME_UI_HD_RIVER_ONLY === '1') console.log('HD desktop/mobile nursery and river fishing: PASS');
+    if (process.env.FARM_GAME_UI_HD_INTERIOR_ONLY === '1') console.log('HD desktop/mobile shed, equipment, upgrades, sleep and morning reload: PASS');
+    else if (process.env.FARM_GAME_UI_HD_RIVER_ONLY === '1') console.log('HD desktop/mobile nursery and river fishing: PASS');
     else if (process.env.FARM_GAME_UI_HD_TRAVEL_ONLY === '1') console.log('HD desktop/mobile market round trip and seed purchase: PASS');
     else console.log('PSL-02 HD desktop/mobile, farm, poultry, warung trade and door actions: PASS');
   } else {
