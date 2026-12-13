@@ -9,6 +9,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { fieldActors, hdResidents, type FieldActor } from "@/lib/game/hd-residents";
 import { warungCounterStaffed, type GameState, type HdPosition, type Direction as HdDirection } from "@/lib/game/model";
 
 import type { FishingPhase } from "@/lib/game/fishing-session";
@@ -18,6 +19,7 @@ const CHANNEL = "yz-farm-life-hd-runtime";
 
 export type HdRuntimeSnapshot = { position: HdPosition };
 export type HdRuntimeAction =
+  | { action:"resident"; id:FieldActor; position:HdPosition }
   | { action: "farm"; command: "hoe" | "plant" | "water" | "harvest"; tile: { x: number; y: number }; direction: HdDirection; position: HdPosition }
   | { action: "poultry"; command: "feed" | "collect"; position: HdPosition }
   | { action: "fish" | "nursery"; position: HdPosition }
@@ -27,6 +29,7 @@ export type HdRuntimeAction =
   | { action: "enter-shed"; position: HdPosition };
 
 export type HdWorldHandle = {
+  animate(key:string):void;
   move(direction: HdDirection, pressed: boolean): void;
   step(direction: HdDirection): void;
   action(): void;
@@ -35,6 +38,8 @@ export type HdWorldHandle = {
 };
 
 type Props = {
+  motionQa:boolean;
+  activityId?:string;
   game: GameState;
   paused: boolean;
   fishingPhase?: FishingPhase;
@@ -67,9 +72,10 @@ function validPosition(value: unknown): value is HdPosition {
     directionSet.has(position.dir as HdDirection);
 }
 
-function toLabState(game: GameState) {
+function toLabState(game: GameState,motionQa:boolean) {
   return {
     position: game.hdPosition ?? { x: 9, y: 6, dir: "down" as const },
+    residents:motionQa ? hdResidents(game) : undefined,
     tool: game.equippedTool,
     day: game.day,
     seeds: game.seeds,
@@ -87,7 +93,7 @@ function toLabState(game: GameState) {
 }
 
 export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFrame(
-  { game, paused, fishingPhase, fishingNotice, onFishingInput, selectedTool, onReady, onSnapshot, onAction, onOpenPhone, onError },
+  { game, motionQa, activityId, paused, fishingPhase, fishingNotice, onFishingInput, selectedTool, onReady, onSnapshot, onAction, onOpenPhone, onError },
   forwardedRef,
 ) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -115,6 +121,7 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
   }, []);
 
   useImperativeHandle(forwardedRef, () => ({
+    animate(key){ post({type:"animate",key}); },
     move(direction, pressed) {
       if (!directionSet.has(direction)) return;
       post({ type: "input", phase: pressed ? "down" : "up", direction });
@@ -145,9 +152,10 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
         const group = message.group;
         const path = message.path;
         if (!source || typeof requestId !== "string" || !/^\d{1,12}$/.test(requestId) ||
-            typeof group !== "string" || !["characters", "codex", "environment", "frames", "irrigation", "procedural"].includes(group) ||
+            typeof group !== "string" || !["motion", "characters", "codex", "environment", "frames", "irrigation", "procedural"].includes(group) ||
             typeof path !== "string" || path.length > 180 || !/^[A-Za-z0-9_.\/-]+$/.test(path) ||
             path.split("/").some(part => !part || part === "." || part === "..")) return;
+        if (group === "motion" && (!motionQa || !/^(index\.json|[A-Za-z0-9-]+\.png)$/.test(path))) return;
         if (group === "characters" && path !== "C08/idle/south/warung-counter.png") return;
         try {
           const response = await fetch(`/game/hd-psl02/assets/${group}/${path}`, {
@@ -181,7 +189,8 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
       } else if (message.type === "action") {
         const payload = message.payload as HdRuntimeAction | null;
         if (payload && typeof payload === "object" && "position" in payload && validPosition(payload.position) &&
-            ((payload.action === "farm" && ["hoe", "plant", "water", "harvest"].includes(payload.command) &&
+            ((payload.action === "resident" && motionQa && fieldActors.includes(payload.id)) ||
+             (payload.action === "farm" && ["hoe", "plant", "water", "harvest"].includes(payload.command) &&
               Number.isInteger(payload.tile?.x) && Number.isInteger(payload.tile?.y) && directionSet.has(payload.direction)) ||
              (payload.action === "poultry" && ["feed", "collect"].includes(payload.command)) ||
              payload.action === "warung" || payload.action === "nursery" || payload.action === "fish" ||
@@ -196,12 +205,16 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
     };
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
-  }, []);
+  }, [motionQa]);
 
   useEffect(() => {
     if (!ready) return;
-    post({ type: "sync", state: toLabState(game) });
-  }, [ready, game, post]);
+    post({ type: "sync", state: toLabState(game,motionQa) });
+  }, [ready, game, post, motionQa]);
+
+  useEffect(()=>{
+    if(ready && motionQa && activityId)post({type:"animate",key:activityId});
+  },[ready,motionQa,activityId,post]);
 
   useEffect(() => {
     if (!ready) return;

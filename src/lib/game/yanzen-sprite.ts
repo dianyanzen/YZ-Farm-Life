@@ -1,4 +1,4 @@
-import type { ActivityFrame } from "./character-activities";
+import { farmHands, type ActivityFrame } from "./character-activities";
 import type { FieldFrame } from "./field-engine";
 import type { fishingGeometry } from "./fishing-visuals";
 import { WORLD } from "./model";
@@ -36,13 +36,6 @@ type PlayerSprite = { x: number; y: number; prop?: HeldProp } & (
   { source: "asset"; key: string } |
   { source: "people" | "gaits" | "turns"; row: number; column: number; width: number; height: number }
 );
-
-const farmHands = {
-  hoe: [[18,13],[20,21],[17,19]],
-  seed: [[15,17],[19,22],[18,18]],
-  water: [[18,16],[19,20],[19,19]],
-  harvest: [[15,22],[18,23],[17,17]],
-} as const;
 
 // A partially loaded motion action must not alternate individual and legacy
 // silhouettes across frames or directions. This is local QA selection only.

@@ -1,0 +1,49 @@
+﻿import assert from "node:assert/strict";
+import {readFile,writeFile,mkdir} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import sharp from "sharp";
+
+// QA image only. Preserve each original file, its owner, and its alpha padding.
+assert.equal(process.env.YZ_DOCKER_BUILD_MODE,"qa");
+const out = process.argv[2];
+assert.ok(out === "public/game/hd-psl02/assets/motion" || out === "tmp/hd-motion-review");
+await mkdir(out,{recursive:true});
+const json = async path=>JSON.parse(await readFile(path,"utf8"));
+const digest = bytes=>createHash("sha256").update(bytes).digest("hex");
+const entries = [], sources=new Set(), exportsSeen=new Set();
+async function emit(key,bytes,source,anchor) {
+  const sha256=digest(bytes);
+  assert.ok(!sources.has(source) && !exportsSeen.has(sha256),key);
+  sources.add(source);exportsSeen.add(sha256);
+  await writeFile(out+"/"+key+".png",bytes);
+  entries.push({key,sha256,source,anchor});
+}
+for(const row of await json("tmp/a01-runtime-qa/manifest.json")){
+  if(!/^(?:(?:hoe|seed|water|harvest|fish|take|faucet)-(?:up|down|left|right)-[123]|(?:eat|drink)-down-[1-5]|item-(?:kopi-hitam|teh-hangat|bala-bala|nasi-tutug)-(?:full|partial|empty))$/.test(row.key))continue;
+  const bytes=await readFile("tmp/a01-runtime-qa/"+row.key+".png");
+  assert.equal(digest(bytes),row.qaExportSHA256);
+  await emit(row.key,bytes,row.sha256,row.key.startsWith("item-")?[10,10]:[12,30]);
+}
+assert.equal(entries.length,106);
+for(const tool of ["hoe","seed","water","harvest"]){
+  const bytes=await readFile("public/game/assets/characters/activities/held-"+tool+".png");
+  await emit("held-"+tool,bytes,digest(bytes),[7,9]);
+}
+const {candidates}=await json("game-assets/catalog/npc-motion-candidates.json");
+assert.equal(candidates.length,60);
+for(const row of candidates){
+  const id=row.ownerId.slice(7);
+  const key=id+"-"+row.direction+"-"+row.frameIndex;
+  assert.match(key,/^(A03|A04|C01|C07|C08)-(up|down|right|left)-[012]$/);
+  const source=await readFile(row.sourcePath);
+  assert.equal(digest(source),row.sha256);
+  if(id==="A04")continue;
+  const [w,h]=row.sourceCanvasSize;
+  const [l,t,r,b]=row.sourceAlphaBounds;
+  const {data,info}=await sharp(source).resize({width:192}).png().toBuffer({resolveWithObject:true});
+  await emit(key,data,row.sha256,[(l+r)*info.width/(2*w),b*info.height/h,(b-t)*info.height/h]);
+}
+assert.equal(entries.length,158);
+assert.equal(new Set(entries.map(e=>e.key)).size,158);
+await writeFile(out+"/index.json",JSON.stringify(entries));
+console.log("QA motion inventory",entries.length);

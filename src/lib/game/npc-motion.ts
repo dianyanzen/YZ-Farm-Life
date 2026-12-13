@@ -3,7 +3,7 @@ import { npcHere, type Direction, type GameState } from "./model";
 type Point = { x: number; y: number };
 export type NpcStep = Point & { dir: Direction; frame: number };
 
-const STEP_DURATION = 160;
+export const STEP_DURATION = 160;
 
 export class NpcMotion {
   private clock?: Pick<GameState, "day" | "location" | "minutes">;

@@ -52,3 +52,15 @@ export function activityFrame(activity:CharacterActivity, now:number, reduced:bo
   }
   return {key,propKey:hasProp(activity.id,frame)?key+"-prop":undefined,anchor};
 }
+
+export const farmTimings = {
+  hoe: [135, 275, 420], seed: [90, 170, 290],
+  water: [130, 350, 500], harvest: [115, 245, 520],
+} as const;
+
+export const farmHands = {
+  hoe: [[18,13],[20,21],[17,19]],
+  seed: [[15,17],[19,22],[18,18]],
+  water: [[18,16],[19,20],[19,19]],
+  harvest: [[15,22],[18,23],[17,17]],
+} as const;

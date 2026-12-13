@@ -70,7 +70,7 @@ html = replaceOnce(
 html = replaceOnce(
   html,
   'function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}',
-  'function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":x===11&&y===4?"shed":core.farm(x,y)?"farm":EMBEDDED&&rodSelected&&isCastWater(x,y)?"fish":null}',
+  'function context(x,y,point=null){if(residentAt(x,y))return "resident";const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":x===11&&y===4?"shed":core.farm(x,y)?"farm":EMBEDDED&&rodSelected&&isCastWater(x,y)?"fish":null}',
   "shed interaction context"
 );
 const actAnchor = 'function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};';
@@ -78,6 +78,7 @@ const actBridge = [
   'function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};',
   '  if(EMBEDDED){',
   '   if(runtimePaused)return;',
+  '   const resident=residentAt(x,y);if(resident){postToParent("action",{payload:{action:"resident",id:resident.id,position:bridgePosition()}});return}',
   '   const position=bridgePosition(),home=core.D.targets.home,shed=core.D.targets.shed,faucet=core.D.objects.find(o=>o[0]==="faucet"),target=objectAt(x,y);',
   '   if(x===home[0]&&y===home[1])postToParent("action",{payload:{action:"enter-home",position}});',
   '   else if(x===shed[0]&&y===shed[1])postToParent("action",{payload:{action:"enter-shed",position}});',
@@ -131,8 +132,24 @@ const gear = buildSync({
   entryPoints: ["src/lib/game/fishing-visuals.ts"], bundle:true, write:false,
   format:"iife", globalName:"sharedFishing", platform:"browser", target:"es2020"
 }).outputFiles[0].text;
-const bridge = gear + "\n" + readFileSync(bridgePath, "utf8").trim();
-html = replaceOnce(html, "draw:()=>actor(x,y,active)", "draw:()=>{actor(x,y,active);drawBridgeFishing(now)}", "world-space HD fishing");
+const actors = buildSync({
+  stdin:{contents:`
+    export {farmTimings, farmHands, activityFrame} from "./src/lib/game/character-activities";
+    export {a01QaActivity} from "./src/lib/game/a01-runtime-qa";
+  `,resolveDir:process.cwd()},
+  bundle:true,write:false,format:"iife",globalName:"sharedActors",platform:"browser",target:"es2020"
+}).outputFiles[0].text;
+const duration = readFileSync("src/lib/game/npc-motion.ts","utf8").match(/export const STEP_DURATION = (\d+);/);
+assert.ok(duration);
+html=replaceOnce(html,"function groundAt(x,y){","function groundAt(x,y){return !occupiedByResident(x,y)&&staticGroundAt(x,y)} function staticGroundAt(x,y){","resident collision");
+html=replaceOnce(html,"const ordered=[...D.objects","const ordered=[...drawResidents(dt),...D.objects","resident depth");
+html=replaceOnce(html,"const active=updateWalk(dt,manual,run);","const origin=center();const active=updateWalk(dt,manual,run);","gait distance");
+html=replaceOnce(html,"const key=clip+s.dir;if(key!==previous){phase=0;previous=key}else phase+=dt/1000;",
+  "const key=clip;if(key!==previous){phase=0;previous=key}const foot=center();phase+=active?Math.hypot(foot[0]-origin[0],foot[1]-origin[1])/TILE*(run?.14:.23):dt/1000;",
+  "gait follows displacement");
+html=replaceOnce(html,"const [a,b]=queue[0],distance=", "const [a,b]=queue[0];if(occupiedByResident(a,b)){cancel();return false}const distance=", "stop before a crossing resident");
+const bridge = actors + "\nsharedActors.stepDuration=" + duration[1] + ";\n" + gear + "\n" + readFileSync(bridgePath, "utf8").trim();
+html = replaceOnce(html, "draw:()=>actor(x,y,active)", "draw:()=>{if(!drawPlayerMotion(x,y,now,active))actor(x,y,active);drawBridgeFishing(now)}", "world-space HD fishing");
 html = replaceOnce(html, 'const keys={w:"back",s:"front",a:"left",d:"right"};',
   'const keys={w:"back",s:"front",a:"left",d:"right",ArrowUp:"back",ArrowDown:"front",ArrowLeft:"left",ArrowRight:"right"};', "arrow movement after canvas focus");
 html = replaceOnce(html, " async function v3Fetch(group,paths){", bridge + "\n async function v3Fetch(group,paths){", "message bridge");

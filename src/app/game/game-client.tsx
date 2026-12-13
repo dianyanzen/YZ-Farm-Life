@@ -33,6 +33,7 @@ import DialoguePanel, { A01PhonePortrait, A01ProfileFace, A01SpecialPortrait, Po
 import ToolWarehouse from "./tool-warehouse";
 import SluiceCutscene from "./sluice-cutscene";
 import {FishingScene} from "./fishing-scene";
+import { facingResident } from "@/lib/game/hd-residents";
 import { HdWorldFrame, type HdRuntimeAction, type HdWorldHandle } from "./hd-world-frame";
 import { psl02FarmProjection } from "@/lib/game/farm-projection.mjs";
 import { applyHdPoultryAction } from "@/lib/game/hd-poultry";
@@ -90,9 +91,10 @@ function DirectionButton({ direction, label, symbol, press, release, step }: {
     onClick={event => { if (event.detail === 0) step(direction); }}><span aria-hidden="true" className="yzg-arrow">{symbol}</span></button>;
 }
 
-export default function GameClient({ engine = "canvas", residents = [], initialMap = "hd" }: {
+export default function GameClient({ engine = "canvas", residents = [], initialMap = "hd", hdMotionQa = false }: {
   engine?: "canvas" | "phaser";
   residents?: readonly ResidentProfile[];
+  hdMotionQa?: boolean;
   initialMap?: "hd" | "classic";
 }) {
   const router = useRouter();
@@ -661,15 +663,19 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     const withPosition: GameState = { ...current, hdPosition: action.position };
     let next = withPosition;
     let message = "";
-    if (action.action === "nursery") {
+    if (action.action === "resident") {
+      const person = facingResident(current,action.position);
+      if (!hdMotionQa || !person || person.id !== action.id) return;
+      const result = meetNpc(withPosition,person.id);
+      setDialogue(result);
+      next = result.state;
+    } else if (action.action === "nursery") {
       inspectNursery(withPosition);
       return;
-    }
-    if (action.action === "fish") {
+    } else if (action.action === "fish") {
       beginFishing(withPosition,true);
       return;
-    }
-    if (action.action === "farm") {
+    } else if (action.action === "farm") {
       let tile: {x:number;y:number};
       try { tile = psl02FarmProjection.toLegacy(action.tile); }
       catch { setToast("Petak HD tidak cocok dengan tata kebun yang tersimpan."); return; }
@@ -681,10 +687,12 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       const farmTool: FarmTool = action.command === "plant" ? "seed" : action.command;
       const result = applyFarmTool(simulated, farmTool);
       message = result.message;
+      if (result.state !== simulated && hdMotionQa) hdFrameRef.current?.animate(farmTool);
       if (result.state !== simulated) next = { ...result.state, location:current.location, player:current.player, hdPosition:action.position };
     } else if (action.action === "irrigate") {
       const simulated: GameState = { ...withPosition, location:"field", player:{x:3,y:8,dir:"left"} };
       const result = irrigateGarden(simulated);
+      if (result.state !== simulated && hdMotionQa) playActivity("faucet");
       message = result.message;
       if (result.state !== simulated) next = { ...result.state, location:current.location, player:current.player, hdPosition:action.position };
     } else if (action.action === "poultry") {
@@ -715,7 +723,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       void persist(next);
     }
     if (message) setToast(message);
-  }, [controlsLocked, persist, inspectNursery, beginFishing, showHdWorld]);
+  }, [controlsLocked, persist, inspectNursery, beginFishing, showHdWorld, hdMotionQa, playActivity]);
 
   const handleHdSnapshot = useCallback(({position}: {position: NonNullable<GameState["hdPosition"]>}) => {
     setGame(current => {
@@ -968,6 +976,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       return;
     }
     if(showHdWorld){
+      if(hdMotionQa && !playActivity(item))return;
       setDialogue(null);
       setGame(result.state);void persist(result.state);
       setToast(result.message);
@@ -1069,6 +1078,8 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
           style={{opacity:!showHdWorld&&worldPresented&&phaserReady?1:0,pointerEvents:!showHdWorld&&worldPresented&&phaserReady?"auto":"none"}} />}
         {showHdWorld && <HdWorldFrame
           ref={hdFrameRef}
+          motionQa={hdMotionQa}
+          activityId={activity?.id}
           game={game}
           paused={movementLocked}
           fishingPhase={fishingSession?.phase}
@@ -1130,13 +1141,13 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
               </button>
             </div>
           </details>}
-          {dialogue.npcId==="C08" && (showHdWorld || atWarungCounter(game)) && poultryStock(game).eggs>0 &&
+          {dialogue.npcId==="C08" && (showHdWorld ? warungCounterStaffed(game.minutes) : atWarungCounter(game)) && poultryStock(game).eggs>0 &&
             <button type="button" disabled={unavailable} onClick={()=>{
               const result=showHdWorld?sellHdEggsToInggit(game):interactPoultry(game,"sell-eggs");
               if(result.state!==game){setGame(result.state);void persist(result.state);}
               setDialogue({...dialogue,lines:[result.message],choices:undefined,emotions:undefined});
             }} className="yzg-market-item yzg-market-egg-sale"><img className="yzg-market-product-icon" src="/game/assets/market/inggit/telur.png" alt="" aria-hidden="true"/><span className="yzg-market-item-text"><strong>Jual {poultryStock(game).eggs} telur</strong><small>{formatGameRupiah(POULTRY.eggPrice)}/butir</small></span></button>}
-          {dialogue.npcId==="C08" && (showHdWorld || atWarungCounter(game)) && (
+          {dialogue.npcId==="C08" && (showHdWorld ? warungCounterStaffed(game.minutes) : atWarungCounter(game)) && (
             <details className="yzg-market">
               <summary><strong>Menu Warung Inggit</strong><small>Pesan untuk dinikmati di sini</small></summary>
               <div className="yzg-market-grid">

@@ -6,7 +6,7 @@ import { FieldAudio } from "./field-audio";
 import { type Direction, type FarmTool, type GameState } from "./model";
 import { WalkPath, STEP_MS, RUN_STEP_MS } from "./walking";
 import { NpcMotion } from "./npc-motion";
-import { activityFrame, type ActivityFrame, type CharacterActivity } from "./character-activities";
+import { farmTimings as timings, activityFrame, type ActivityFrame, type CharacterActivity } from "./character-activities";
 import type {FishingVisual} from "./fishing-visuals";
 import type {FishingPhase} from "./fishing-session";
 import type {FishingOutcome,RiverFishId} from "./model";
@@ -40,11 +40,6 @@ type Scene = { game: GameState; art: WorldArt; swing: ToolUse | null; runMode: b
   fishingSession?:{phase:FishingPhase;phaseAt:number}|null;
   fishingNotice?:{outcome:FishingOutcome;species?:RiverFishId;startedAt:number}|null;
 };
-const timings = {
-  hoe: [135, 275, 420], seed: [90, 170, 290],
-  water: [130, 350, 500], harvest: [115, 245, 520],
-} as const;
-
 // React supplies accepted commands and save snapshots. The field clock stages
 // their visual contact, camera, sound and effects together on the next paint.
 export class FieldEngine {
