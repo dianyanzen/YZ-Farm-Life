@@ -17,10 +17,10 @@ assert.equal(target.Config.Labels.QA_CANDIDATE,'true');
 assert.deepEqual(target.NetworkSettings.Ports['3000/tcp'],[{HostIp:'127.0.0.1',HostPort:port}]);
 assert.ok(target.Config.Env.some(v=>/^SUPABASE_URL_INTERNAL=http:\/\/host\.docker\.internal:\d+$/.test(v)));
 const base='http://127.0.0.1:'+port;
-const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='interiors'?'-interiors':mode==='field'?'-field':''));
+const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:await browserPath(),headless:true});
-const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:'reduce'});
+const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:['motion','walk'].includes(mode)?'no-preference':'reduce'});
 const page=await context.newPage();
 const errors=[];
 const report={sha,image:target.Image,errors,checks:[],screenshots:{}};
@@ -50,6 +50,27 @@ const fixture=async fields=>{
   await page.reload({waitUntil:'domcontentloaded'});
   return ready();
 };
+async function finishDialogue(page) {
+  for (let n = 0; n < 16; n++) {
+    const advance = page.locator('.yzg-dialog-copy button').first();
+    if (!(await advance.count())) return;
+    const label = (await advance.innerText()).trim();
+    const pageLabel = await page.locator('.yzg-dialog-head .yzg-sr-only').innerText();
+    await advance.click();
+    if (label.includes('Tampilkan teks')) {
+      await page.waitForFunction(() => {
+        const text = document.querySelector('.yzg-dialog-copy button')?.textContent ?? '';
+        return text.includes('Lanjut') || !text;
+      }, null, {timeout:3000});
+    } else {
+      await page.waitForFunction(previous => {
+        const current = document.querySelector('.yzg-dialog-head .yzg-sr-only')?.textContent ?? '';
+        return current !== previous || !document.querySelector('.yzg-dialog-copy button');
+      }, pageLabel, {timeout:3000});
+    }
+  }
+  throw new Error('Dialogue did not reach its interaction options');
+}
 const action=page.locator('.yzg-context-button');
 const saved=async (fn, matches = () => true)=>{
   const put=page.waitForResponse(r=>r.url()===base+'/api/game/save'&&r.request().method()==='PUT'&&r.status()===200&&matches(r.request().postDataJSON().data),{timeout:15000});
@@ -67,7 +88,76 @@ try{
   await page.waitForURL('**/game',{timeout:30000,waitUntil:'domcontentloaded'});
   await ready();
   check('anonymous denied, signup and HD ready');
-  if(mode==='field'){
+  if(mode==='walk'){
+    await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
+    const f=await fixture({hdPosition:{x:33,y:7,dir:'right'},minutes:887,walkingSteps:3});
+    await f.waitForFunction(()=>residentAt(34,7)?.id==='C08');
+    await f.evaluate(()=>{
+      window.framesSeen=new Set();
+      const watch=()=>{
+        const actor=walkers.find(w=>w.id==='C08');
+        if(actor?.step)framesSeen.add(actor.frame);
+        requestAnimationFrame(watch);
+      };
+      watch();
+    });
+    await page.keyboard.down('s');
+    try{await f.waitForFunction(()=>pos.y>=8,null,{timeout:4000})}finally{await page.keyboard.up('s')}
+    await f.waitForFunction(()=>residentAt(35,7)?.id==='C08',null,{timeout:8000});
+    assert.deepEqual(await f.evaluate(()=>[...framesSeen].sort()),[0,2]);
+    await shot('after-step');
+    check('14:47 to 14:48 C08 traverses both movement frames and stops at new schedule tile');
+  }else if(mode==='motion'){
+    const {rows}=await import('./game-hd-schedules.mjs');
+    await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
+    const scene=async(x,y,dir,minutes=420)=>{
+      const f=await fixture({hdPosition:{x,y,dir},minutes,coins:280,equippedTool:'hoe'});
+      await f.waitForFunction(()=>motionFrames.size===158);
+      await f.evaluate(()=>{
+        window.poses=new Set();
+        const watch=()=>{if(currentPose)poses.add(currentPose);requestAnimationFrame(watch)};
+        watch();
+      });
+      return f;
+    };
+    const farm=await scene(2,7,'down');
+    assert.deepEqual(await farm.evaluate(rows=>{
+      const last={},bad=new Set();
+      for(const {projected} of rows)for(const n of projected){
+        const prev=last[n.id];
+        if(core.blocked(n.x,n.y)||!staticGroundAt(...feet(n.x,n.y))||
+          (prev&&(prev.x!==n.x||prev.y!==n.y)&&!core.route(prev,[[n.x,n.y]],(x,y,a,b)=>!projected.some(o=>o.id!==n.id&&o.x===a&&o.y===b)&&staticSegment(feet(x,y),feet(a,b)))))bad.add([n.id,n.x,n.y].join());
+        last[n.id]=n;
+      }
+      return [...bad];
+    },rows),[]);
+    check('158 decoded frames and traversable schedule transitions');
+    await saved(()=>action.click(),d=>d.plots.length===1);
+    await farm.waitForFunction(()=>[...poses].filter(k=>k.startsWith('hoe-')).length>=2);
+    check('A01 hoe sequence and saved plot');
+    await page.keyboard.down('d');
+    try{await farm.waitForFunction(()=>pos.x>=3&&phase>0)}finally{await page.keyboard.up('d')}
+    check('A01 gait advances with displacement');
+    const stall=await scene(33,7,'up');
+    assert.equal(await stall.evaluate(()=>s.warungStaffed&&!!inggitSprite&&walkers.length===3),true);
+    await shot('staffed');
+    await action.click();
+    await page.locator('.yzg-dialog-copy').waitFor();
+    await finishDialogue(page);
+    await page.locator('.yzg-market summary').click();
+    await saved(()=>page.getByRole('button',{name:/Bala-bala/}).first().click(),d=>d.coins===265);
+    await stall.waitForFunction(()=>poses.size>=2);
+    check('Inggit dialogue, single purchase and consumption animation');
+    await page.setViewportSize({width:390,height:844});
+    const walk=await scene(33,7,'right',887);
+    await walk.waitForFunction(()=>!s.warungStaffed&&residentAt(34,7)?.id==='C08');
+    await shot('cleanup-mobile');
+    await action.tap();
+    await page.locator('.yzg-dialog-copy').waitFor();
+    await finishDialogue(page);
+    assert.equal(await page.locator('.yzg-market').count(),0);
+    check('mobile C08 interaction after counter closes');
+  }else if(mode==='field'){
     const initial=await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
     const river=await fixture({hdPosition:{x:19,y:10,dir:'right'},minutes:420,equippedTool:'fishing_rod',
       carriedTools:['hoe','water','fishing_rod'],storedTools:['axe','sickle','pickaxe'],fishing:{...initial.fishing,bait:8}});

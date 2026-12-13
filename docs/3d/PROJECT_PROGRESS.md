@@ -1,5 +1,14 @@
 # PSL-02 Project Lab → Runtime Progress
 
+## PSL-02 actor integration | 14 December 2026
+
+Docker QA only. Source 6583954f, package 29337810f679bbd7cba19c4c704e130a46cbd0e0 on integration/finish-psl02-20261213. The owner expanded the scope to existing field residents. No roster changes or new artwork.
+
+- Inventory before integration. The Lab has 80 individual A01 locomotion PNGs. Legacy has 127 activity PNGs and 12 base frames. The A01 QA exporter verified 185 body frames and 12 item states. All 60 NPC motion sources matched game-assets/catalog/npc-motion-candidates.json. A04 stays in the market. C08 keeps the existing counter layer. No draft Bible linkage.
+- Docker opt-in YZ_HD_MOTION_QA=1 stages 158 individual files through scripts/game-assets/stage-hd-motion-qa.mjs. The shared schedule drives A03, C01, C07 and C08 through src/lib/game/hd-residents.ts. Candidate motion has no release approval.
+- PASS node tests/game-hd-schedules.mjs and node tests/game-hd-docker.mjs 3028 <package SHA> with modes motion and walk. All 961 minutes, 34 landings, route transitions, asset digests, hoe/save, gait progress, Inggit purchase and eating, portrait touch dialogue after closing and 14:47 to 14:48 movement frames 0 and 2 passed. Local evidence in ../qa/finish-29337810-motion and ../qa/finish-29337810-walk. Asset matrix --check passed.
+- Next fix generic action hints when facing residents. Verify all A01 directions, running and remaining activities, moving actor collisions, other residents and quest/relationship persistence. Visual consistency, full regression and release remain open.
+
 ## Docker checkpoint | 14 December 2026
 
 Branch `integration/finish-psl02-20261213` uses the Project Lab for visuals and the shared game model for state. The authenticated Docker QA build runs revision `1ac89fd7ed2815e86467657668fbcd4e875d4cca`, image `sha256:b8ec85f555429983b1f9f069fcf2a8b7b5a87c4f4ee056b675b2660041571bb8`. Its 526-file package cites Lab source `b6fa6b61f03afab5d3906f139ffd22c074552d70`. The served file on disk matches the [matrix](ASSET_INTEGRATION_MATRIX.json) digest `d87480abbf2081ad15335f0d3f86bcaf0da5950e6ee908570306c0887072bfeb`. Later test and checkpoint commits do not change the image.
