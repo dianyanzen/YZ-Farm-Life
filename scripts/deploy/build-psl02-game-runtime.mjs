@@ -111,8 +111,8 @@ const facingActionBridge = [
 html = replaceOnce(html, facingActionAnchor, facingActionBridge, "direct farm action bridge");
 html = replaceOnce(
   html,
-  'if(k==="Escape"){e.preventDefault();openGameMenu();return}',
-  'if(k==="Escape"){e.preventDefault();if(EMBEDDED)postToParent("open-phone");else openGameMenu();return}',
+  'if(k==="Escape"||k==="p"){e.preventDefault();openGameMenu();return}',
+  'if(k==="Escape"||k==="p"){e.preventDefault();if(EMBEDDED)postToParent("open-phone");else openGameMenu();return}',
   "escape key routing"
 );
 html = replaceOnce(

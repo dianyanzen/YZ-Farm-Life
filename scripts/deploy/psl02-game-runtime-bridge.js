@@ -214,14 +214,6 @@ function handleBridgeMessage(event) {
 }
 
 window.addEventListener("message", handleBridgeMessage);
-addEventListener("keydown", event => {
-  if (!EMBEDDED || event.repeat || event.target.matches("input,select,textarea,button")) return;
-  if (event.key.toLowerCase() === "p") {
-    event.preventDefault();
-    postToParent("open-phone");
-  }
-});
-
 // The focused sandbox receives keyboard events instead of the parent window.
 addEventListener("keydown", event => {
   if (!EMBEDDED || event.ctrlKey || event.metaKey || event.altKey) return;
