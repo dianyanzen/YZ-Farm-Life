@@ -700,7 +700,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
   // Roots sit behind the scarp. Overhanging leaves do not create more collision.
   for(const [id,y] of westBankPlanting)paintReviewProp(id,westBankX(y)-3.5,y);
  }
- function groundAt(x,y){
+ function groundAt(x,y){return !occupiedByResident(x,y)&&staticGroundAt(x,y)} function staticGroundAt(x,y){
   if(x<westBankX(y)+FOOT_RADIUS||x>MW-TILE-FOOT_RADIUS||y<TILE+FOOT_OFFSET+FOOT_RADIUS||y>MH-TILE+FOOT_OFFSET-FOOT_RADIUS)return false;
   for(const o of core.D.objects){if(o[6]==="building"){if(objectBoxContains(o,x,y,FOOT_RADIUS))return false;continue}const sprite=objectSprite(o);if(sprite?spriteFootBlocked(sprite,x,y,o[6]):objectBoxContains(o,x,y,FOOT_RADIUS))return false}
   if(sceneryFootBlocked(x,y))return false;
@@ -723,7 +723,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
    const dx=vx*dt*speed,dy=vy*dt*speed,steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)));
    for(let i=0;i<steps;i++)[x,y]=slideStep(x,y,dx/steps,dy/steps);
   }else if(!gameMenu.open&&queue.length){
-   const [a,b]=queue[0],distance=Math.hypot(a-x,b-y);
+   const [a,b]=queue[0];if(occupiedByResident(a,b)){cancel();return false}const distance=Math.hypot(a-x,b-y);
    const fraction=distance?Math.min(1,dt*speed/distance):1;
    x+=(a-x)*fraction;y+=(b-y)*fraction;
    if(fraction===1)queue.shift();
@@ -770,10 +770,11 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function status(t){$("interaction").textContent=t}
  function cancel(){queue=[];pending=null;autoRun=false}
  function release(){keysDown.clear();held=null;shift=false;stopPad();clearHudTouches();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
- function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":x===11&&y===4?"shed":core.farm(x,y)?"farm":EMBEDDED&&rodSelected&&isCastWater(x,y)?"fish":null}
+ function context(x,y,point=null){if(residentAt(x,y))return "resident";const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":x===11&&y===4?"shed":core.farm(x,y)?"farm":EMBEDDED&&rodSelected&&isCastWater(x,y)?"fish":null}
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
   if(EMBEDDED){
    if(runtimePaused)return;
+   const resident=residentAt(x,y);if(resident){postToParent("action",{payload:{action:"resident",id:resident.id,position:bridgePosition()}});return}
    const position=bridgePosition(),home=core.D.targets.home,shed=core.D.targets.shed,faucet=core.D.objects.find(o=>o[0]==="faucet"),target=objectAt(x,y);
    if(x===home[0]&&y===home[1])postToParent("action",{payload:{action:"enter-home",position}});
    else if(x===shed[0]&&y===shed[1])postToParent("action",{payload:{action:"enter-shed",position}});
@@ -1531,9 +1532,9 @@ function contextualPhoneNote(state){
  const dt=last?Math.min(100,now-last):0;last=now;
  if(!document.hidden&&!gameMenu.open&&!lowMotion.matches)ambientTime+=dt/1000;
  const manual=(gameMenu.open||runtimePaused)?null:(held||padDir),run=!runtimePaused&&(shift||autoRun||(!held&&padDir&&touchRun));
- const active=updateWalk(dt,manual,run);
+ const origin=center();const active=updateWalk(dt,manual,run);
  clip=active?(run?"running":"walking"):"idle_9";
- const key=clip+s.dir;if(key!==previous){phase=0;previous=key}else phase+=dt/1000;
+ const key=clip;if(key!==previous){phase=0;previous=key}const foot=center();phase+=active?Math.hypot(foot[0]-origin[0],foot[1]-origin[1])/TILE*(run?.14:.23):dt/1000;
  if(!manual&&padId===null&&!queue.length&&pending){
   const action=pending;pending=null;act(action.x,action.y,action.kind);
  }
@@ -1555,11 +1556,11 @@ function contextualPhoneNote(state){
  paintGardenBed();paintGardenIrrigation();paintRiverSupply();
  for(const [a,b,w,h] of D.farms)for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++)paintPlot(x,y,s.plots[x+","+y]);
   if(proceduralImages.size)paintGardenGrid();livingPlants();
- const [x,y]=center();const ordered=[...D.objects.map((o,i)=>({depth:(o[3]+o[5])*TILE,order:i,draw:()=>drawObject(o)})),...reviewScenery.map(([id,px,py],i) => ({
+ const [x,y]=center();const ordered=[...drawResidents(dt),...D.objects.map((o,i)=>({depth:(o[3]+o[5])*TILE,order:i,draw:()=>drawObject(o)})),...reviewScenery.map(([id,px,py],i) => ({
   depth:py*TILE,
   order:D.objects.length+i,
   draw:()=>paintReviewProp(id,px*TILE,py*TILE)
- })),{depth:y,order:D.objects.length+reviewScenery.length,draw:()=>{actor(x,y,active);drawBridgeFishing(now)}}].sort((a,b)=>a.depth-b.depth||a.order-b.order);for(const item of ordered)item.draw();livingInsects();paintAmbientFauna();
+ })),{depth:y,order:D.objects.length+reviewScenery.length,draw:()=>{if(!drawPlayerMotion(x,y,now,active))actor(x,y,active);drawBridgeFishing(now)}}].sort((a,b)=>a.depth-b.depth||a.order-b.order);for(const item of ordered)item.draw();livingInsects();paintAmbientFauna();
  if($("grid").checked){for(let j=0;j<core.H;j++)for(let i=0;i<core.W;i++){if(core.blocked(i,j))rect(i*TILE,j*TILE,TILE,TILE,"#a1292944");ctx.strokeStyle="#283c3433";ctx.lineWidth=.5;ctx.strokeRect(i*TILE,j*TILE,TILE,TILE)}}
  if(now-lastReport>250){lastReport=now;loadVisibleCodexCandidates();if(EMBEDDED)reportBridgePosition();$("readout").textContent="HD V2 | "+s.x+","+s.y+" "+s.dir+" | "+clip+" | Hari "+s.day+" | Bibit "+s.seeds+" | Panen "+s.harvest+" | Core "+coreChecks+" PASS";$("perf").textContent="World 1920×960 · viewport "+camera.w*2+"×"+camera.h*2+" · A01 58 world px · "+imgs.size+"/"+(activeCounts.idle_9+activeCounts.walking+activeCounts.running)*4+" kandidat"}refreshPslHud();requestAnimationFrame(draw)}
  $("day").onclick=()=>{release();s=core.nextDay(s);status("Hari berikutnya")};$("reset").onclick=()=>{release();s=core.initial();pos={x:s.x,y:s.y};follow(true);status("Dummy reset")};
@@ -1571,6 +1572,123 @@ const refreshPslHud = (() => {
  $("psl-day").textContent=s.day;$("psl-weather").textContent=sharedFarm.farmWeather(s.day);
  $("psl-seeds").textContent=s.seeds;$("psl-harvest").textContent=s.harvest;};
 })();
+var sharedActors = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // <stdin>
+  var stdin_exports = {};
+  __export(stdin_exports, {
+    a01QaActivity: () => a01QaActivity,
+    activityFrame: () => activityFrame,
+    farmHands: () => farmHands,
+    farmTimings: () => farmTimings
+  });
+
+  // src/lib/game/character-activities.ts
+  var timeline = {
+    "kopi-hitam": [280, 470, 820, 1160, 1440],
+    "teh-hangat": [280, 500, 890, 1230, 1500],
+    "bala-bala": [280, 470, 790, 1120, 1420],
+    "nasi-tutug": [280, 520, 900, 1300, 1680],
+    sit: [160, 420, 2100, 2380],
+    faucet: [180, 370, 660],
+    sleep: [160, 370, 780],
+    take: [165, 355, 640]
+  };
+  var mealIds = /* @__PURE__ */ new Set(["kopi-hitam", "teh-hangat", "bala-bala", "nasi-tutug"]);
+  var hasProp = (id, index) => mealIds.has(id) && index >= 2 && index <= 4;
+  var directions = ["down", "left", "right", "up"];
+  var directional = (id) => id === "take" || id === "faucet";
+  var farmTools = ["hoe", "seed", "water", "harvest"];
+  var actionKeys = ["fish", ...farmTools].flatMap((action) => directions.flatMap((dir) => [1, 2, 3].map((frame) => `${action}-${dir}-${frame}`)));
+  var activityKeys = Object.entries(timeline).flatMap(([id, frames]) => frames.flatMap((_, index) => {
+    const key = `${id}-${index + 1}`;
+    const keys = hasProp(id, index + 1) ? [key, key + "-prop"] : [key];
+    return directional(id) ? [...keys, ...directions.slice(1).map((dir) => `${id}-${dir}-${index + 1}`)] : keys;
+  }));
+  var activityAssets = Object.fromEntries(
+    [...activityKeys, ...actionKeys, ...farmTools.map((tool) => `held-${tool}`)].map((key) => [key, `characters/activities/${key}.png`])
+  );
+  function activityFrame(activity, now, reduced, direction) {
+    const index = timeline[activity.id].findIndex((end) => now - activity.started < end);
+    if (index < 0) return;
+    const frame = reduced ? Math.min(2, timeline[activity.id].length) : index + 1;
+    const suffix = directional(activity.id) && direction !== "down" ? `-${direction}` : "";
+    const key = `${activity.id}${suffix}-${frame}`;
+    let anchor = activity.anchor;
+    if (anchor && activity.origin && !reduced) {
+      const travel = Math.min(1, Math.max(0, (now - activity.started) / timeline[activity.id][1]));
+      anchor = {
+        x: activity.origin.x + (anchor.x - activity.origin.x) * travel,
+        y: activity.origin.y + (anchor.y - activity.origin.y) * travel
+      };
+    }
+    return { key, propKey: hasProp(activity.id, frame) ? key + "-prop" : void 0, anchor };
+  }
+  var farmTimings = {
+    hoe: [135, 275, 420],
+    seed: [90, 170, 290],
+    water: [130, 350, 500],
+    harvest: [115, 245, 520]
+  };
+  var farmHands = {
+    hoe: [[18, 13], [20, 21], [17, 19]],
+    seed: [[15, 17], [19, 22], [18, 18]],
+    water: [[18, 16], [19, 20], [19, 19]],
+    harvest: [[15, 22], [18, 23], [17, 17]]
+  };
+
+  // src/lib/game/a01-runtime-qa.ts
+  var items = ["kopi-hitam", "teh-hangat", "bala-bala", "nasi-tutug"];
+  var eatSockets = [[15, 10], [8, 11], [9, 8]];
+  var drinkSockets = [[10, 11], [9, 9], [11, 7], [8, 16], [8, 17]];
+  var consumptionPhases = [
+    { event: "hold", state: "full" },
+    { event: "raise", state: "full" },
+    { event: "first-bite-or-sip", state: "partial" },
+    { event: "last-bite-or-sip", state: "empty" },
+    { event: "lower", state: "empty" }
+  ];
+  function a01QaActivity(key) {
+    const match = /^(.+?)(?:-(down|left|right|up))?-(\d+)$/.exec(key);
+    if (!match) return;
+    const [, action, direction = "down", frame] = match;
+    const item = items.find((value) => value === action);
+    if (!item) return { body: `${action}-${direction}-${frame}` };
+    const drink = item === "kopi-hitam" || item === "teh-hangat";
+    const index = Number(frame);
+    const phase = consumptionPhases[index - 1];
+    if (!phase) return;
+    const { state, event } = phase;
+    const sockets = drink ? drinkSockets : eatSockets;
+    return {
+      body: `${drink ? "drink" : "eat"}-down-${frame}`,
+      item: !drink && state === "empty" ? void 0 : `item-${item}-${state}`,
+      socket: sockets[index - 1],
+      itemAnchor: [10, 10],
+      event
+    };
+  }
+  return __toCommonJS(stdin_exports);
+})();
+
+sharedActors.stepDuration=160;
 "use strict";
 var sharedFishing = (() => {
   var __defProp = Object.defineProperty;
@@ -1879,6 +1997,11 @@ function applyBridgeSync(state) {
     pos = { x: restoredPosition.x, y: restoredPosition.y };
     follow(true);
   }
+  if(Array.isArray(state.residents)){
+    scheduledResidents=state.residents;
+    if(!motionLoad)motionLoad=loadMotion().catch(()=>postToParent("blocked",{message:"Gerak karakter belum bisa dimuat."}));
+    else syncWalkers();
+  }
   rodSelected = state.tool === "fishing_rod";
   if (typeof state.tool === "string") $("tool").value = state.tool === "hoe" || state.tool === "water" ? state.tool : "hand";
   refreshPslHud();
@@ -1960,7 +2083,11 @@ function handleBridgeMessage(event) {
     $("tool").value = message.tool === "hoe" || message.tool === "water" ? message.tool : "hand";
   } else if (message.type === "run") {
     shift = message.enabled === true && !runtimePaused;
+  } else if (message.type === "animate") {
+    if(["hoe","water","harvest","seed","faucet","take","bala-bala","nasi-tutug","teh-hangat","kopi-hitam"].includes(message.key))
+      actorGesture={key:message.key,started:performance.now()};
   } else if (message.type === "fishing") {
+    actorGesture=null;
     fishingView = message.phase || message.outcome ? {...message, start:performance.now()} : null;
   } else if (message.type === "pause") {
     runtimePaused = message.paused === true;
@@ -1992,6 +2119,133 @@ addEventListener("keydown", event => {
 addEventListener("pointerdown", event => {
   if (runtimePaused) event.stopImmediatePropagation();
 }, true);
+// The parent supplies only scheduled field residents. Never infer identity from a portrait.
+const motionFrames = new Map();
+let motionLoad, scheduledResidents = [], walkers = [], actorGesture = null, currentPose = "";
+async function loadMotion() {
+  const response = await requestParentAsset("motion","index.json");
+  const manifest = JSON.parse(new TextDecoder().decode(await response.arrayBuffer()));
+  if (manifest.length !== 158 || new Set(manifest.map(r=>r.key)).size!==158) throw Error("Incomplete motion inventory");
+  const loaded = new Map();
+  for(let i=0;i<manifest.length;i+=8)await Promise.all(manifest.slice(i,i+8).map(async row=>{
+    const bytes=await (await requestParentAsset("motion",row.key+".png")).arrayBuffer();
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+    if(digest!==row.sha256)throw Error("Motion digest mismatch");
+    const image=await createImageBitmap(new Blob([bytes],{type:"image/png"}));
+    loaded.set(row.key,{image,anchor:row.anchor});
+  }));
+  for(const [key,record] of loaded)motionFrames.set(key,record);
+  syncWalkers();
+}
+
+function syncWalkers() {
+  if(!motionFrames.size)return;
+  const next=[];
+  for(const goal of scheduledResidents){
+    const old=walkers.find(w=>w.id===goal.id);
+    if(old && old.goal.x===goal.x && old.goal.y===goal.y){next.push(old);continue}
+    const actor=old || {...goal,frame:1,route:[]};
+    if(!old && Math.hypot(pos.x-goal.x,pos.y-goal.y)<.8){
+      const near=Object.values(DIR).map(([dx,dy])=>[goal.x+dx,goal.y+dy]).find(([x,y])=>
+        !core.blocked(x,y)&&staticGroundAt(...feet(x,y))&&!scheduledResidents.some(r=>r.x===x&&r.y===y));
+      if(!near)continue;
+      [actor.x,actor.y]=near;
+    }
+    if(actor.step){actor.x=actor.step.x;actor.y=actor.step.y;actor.px=actor.x;actor.py=actor.y;actor.step=null}
+    actor.goal=goal;
+    actor.route=core.route(actor,[[goal.x,goal.y]],(x,y,a,b)=>!scheduledResidents.some(r=>r.id!==goal.id&&r.x===a&&r.y===b)&&staticSegment(feet(x,y),feet(a,b)))??[];
+    next.push(actor);
+  }
+  walkers=next;
+}
+function staticSegment(a,b){
+  const count=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));
+  for(let i=1;i<=count;i++)if(!staticGroundAt(a[0]+(b[0]-a[0])*i/count,a[1]+(b[1]-a[1])*i/count))return false;
+  return true;
+}
+function residentAt(x,y){return walkers.find(w=>w.x===x&&w.y===y&&!w.step&&!w.route.length)}
+function occupiedByResident(x,y){
+  return walkers.some(w=>{
+    const [px,py]=feet(w.px??w.x,w.py??w.y);
+    return Math.hypot(px-x,py-y)<10 || !!w.step && Math.hypot(...feet(w.step.x,w.step.y).map((v,i)=>v-(i?y:x)))<10;
+  });
+}
+function drawResidents(dt){
+  return walkers.map((w,index)=>{
+    if(!runtimePaused && !w.step && w.route.length){
+      const dir=w.route[0], [dx,dy]=DIR[dir], x=w.x+dx, y=w.y+dy;
+      if(Math.hypot(x-pos.x,y-pos.y)>.8 && !walkers.some(o=>o!==w&&((o.x===x&&o.y===y)||(o.step?.x===x&&o.step?.y===y)))){
+        w.dir=directionFromCore(dir);
+        w.step={x,y,elapsed:0};
+        w.route.shift();
+      }
+    }
+    if(w.step && !runtimePaused){
+      const dest=w.step;
+      dest.elapsed+=dt;
+      const t=lowMotion.matches?1:Math.min(1,dest.elapsed/sharedActors.stepDuration);
+      w.px=w.x+(dest.x-w.x)*t;w.py=w.y+(dest.y-w.y)*t;
+      w.frame=t<.5?0:2;
+      if(t===1){w.x=dest.x;w.y=dest.y;w.step=null;w.frame=1}
+    }
+    const [x,y]=feet(w.px??w.x,w.py??w.y);
+    return {depth:y,order:500+index,draw:()=>{
+      const {image,anchor:[fx,fy,height]}=motionFrames.get(w.id+"-"+w.dir+"-"+w.frame);
+      const k=(BODY/2)/height;
+      oval(ctx,x,y,7,2.6,"#40593230");
+      ctx.drawImage(image,x-fx*k,y-fy*k,image.width*k,image.height*k);
+    }};
+  });
+}
+
+function drawPlayerMotion(x,y,now,active){
+  currentPose="";
+  if(!motionFrames.size)return false;
+  const dir=directionFromCore(s.dir);
+  let key,prop,offset,angle;
+  if(fishingView?.phase){
+    const pose=sharedFishing.fishingGeometry(bridgePosition(),fishingView.phase,now-fishingView.start,2);
+    key="fish-"+dir+"-"+(pose.spriteFrame+1);
+  }else if(actorGesture){
+    const elapsed=now-actorGesture.started;
+    const tool=actorGesture.key;
+    const timings=sharedActors.farmTimings[tool];
+    if(timings){
+      const index=timings.findIndex(end=>elapsed<end);
+      if(index<0||active||lowMotion.matches){actorGesture=null;return false}
+      key=tool+"-"+dir+"-"+(index+1);
+      if(tool!=="harvest"||index!==0){
+        const [hx,hy]=sharedActors.farmHands[tool][index];
+        prop="held-"+tool;
+        offset=[dir==="left"?24-hx:hx,hy-(dir==="up"?2:0)];
+        angle=(dir==="left"?-1:1)*(index-1)*(tool==="hoe"?.65:.25);
+      }
+    }else{
+      const f=sharedActors.activityFrame({id:tool,started:actorGesture.started},now,lowMotion.matches,dir);
+      if(!f){actorGesture=null;return false}
+      const selection=sharedActors.a01QaActivity(f.key);
+      key=selection.body;prop=selection.item;offset=selection.socket;
+    }
+  }
+  const frame=motionFrames.get(key);
+  if(!frame)return false;
+  currentPose=key;
+  ctx.save();
+  oval(ctx,x,y,7,2.8,"#40593230");
+  ctx.translate(x,y);
+  ctx.scale(BODY/58,BODY/58);
+  ctx.imageSmoothingEnabled=false;
+  ctx.translate(-frame.anchor[0],-frame.anchor[1]);
+  ctx.drawImage(frame.image,0,0);
+  if(prop){
+    const held=motionFrames.get(prop);
+    ctx.translate(...offset);
+    if(angle)ctx.rotate(angle);
+    ctx.drawImage(held.image,-held.anchor[0],-held.anchor[1]);
+  }
+  ctx.restore();
+  return true;
+}
  async function v3Fetch(group,paths){
  const result=[];for(let i=0;i<paths.length;i+=8){result.push(...await Promise.all(paths.slice(i,i+8).map(async path=>{
  const response=await requestParentAsset(group,path);
