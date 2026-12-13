@@ -212,6 +212,27 @@ try {
   await hdPage.waitForTimeout(1500);
   const walkedSave = await hdPage.evaluate(() => JSON.parse(localStorage.getItem('yz-test-save')).data);
   assert.ok(walkedSave.hdPosition && walkedSave.hdPosition.y > 6, 'HD movement position was not saved');
+  await loadCheckpoint(hdPage, { hdPosition:{x:23,y:10,dir:'right'} });
+  await hdPage.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });
+  hdRuntime = hdPage.frames().find(frame => frame.url().includes('/game/hd-psl02/index.html'));
+  const recovered = await hdRuntime.waitForFunction(() => runtimePaused === false &&
+    !(s.x === 23 && s.y === 10) && !core.blocked(s.x,s.y) && core.reach().has(s.x+","+s.y), null, {timeout:10000});
+  const recoveredPosition = await hdRuntime.evaluate(() => ({x:s.x,y:s.y}));
+  assert.ok(recovered, 'A saved water position must be moved to reachable dry ground');
+  await saved(hdPage, () => { const p=JSON.parse(localStorage.getItem('yz-test-save')).data.hdPosition; return p&&(p.x!==23||p.y!==10); });
+  const recoveryStep = await hdRuntime.evaluate(() => {
+    const directions=[['up','ArrowUp'],['down','ArrowDown'],['left','ArrowLeft'],['right','ArrowRight']];
+    const valid=directions.find(([direction])=>{const [dx,dy]=({up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]})[direction];return !core.blocked(s.x+dx,s.y+dy)});
+    return valid?.[1] ?? null;
+  });
+  assert.ok(recoveryStep, 'Recovered position must have a walkable next step');
+  await hdPage.keyboard.down(recoveryStep);
+  await hdPage.waitForTimeout(320);
+  await hdPage.keyboard.up(recoveryStep);
+  await hdRuntime.waitForFunction(({x,y}) => s.x!==x || s.y!==y, recoveredPosition, {timeout:10000});
+  await hdPage.waitForTimeout(500);
+  const movedFromWaterSave = await hdPage.evaluate(() => JSON.parse(localStorage.getItem('yz-test-save')).data.hdPosition);
+  assert.ok(movedFromWaterSave.x!==23 || movedFromWaterSave.y!==10, 'Recovered save must remain outside the river tile');
   const hdMobile = await browser.newPage({ viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce" });
   await start(hdMobile);
   await hdMobile.waitForFunction(() => document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady === 'true', null, { timeout:30000 });

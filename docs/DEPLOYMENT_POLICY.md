@@ -129,7 +129,9 @@ node scripts/deploy/verify-mirrored-release.mjs <full-sha> https://yanzen-fl.ver
 
 The check must fail if either target reports an incorrect SHA or the roster of 248 is not ready. Roll back a failed Official promotion and any unsafe Docker candidate. Verify authenticated login and save separately with QA accounts. Run checks from an authorized machine that can reach both targets.
 
-When Docker uses port mapping or a reverse proxy, set `YZ_GAME_PUBLIC_ORIGIN` to the exact player-facing origin, including protocol and port, with no path or trailing slash. Save and reset enforce this origin.
+When Docker uses port mapping or a reverse proxy, set `YZ_GAME_PUBLIC_ORIGIN` to the exact player-facing origin, including protocol and port, with no path or trailing slash. Save and reset enforce this origin. A private LAN alias may be added through `YZ_GAME_ALLOWED_ORIGINS` as a comma-separated list of exact origins; keep this value in the local runtime environment and never commit it.
+
+Browser Auth uses the same-origin `/supabase/auth/v1` route. The route forwards only the game's allowlisted Auth methods to `SUPABASE_URL_INTERNAL` (or the configured public Supabase URL when no internal URL is set), checks the request origin, bounds request bodies and does not expose Supabase response cookies. Keep the Supabase host port private; LAN clients should contact the game origin only.
 
 ## Password recovery
 

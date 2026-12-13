@@ -68,8 +68,11 @@ function applyBridgeSync(state) {
   }
   const nextCoreDirection = directionToCore(state.position.dir);
   if (!nextCoreDirection) return;
-  const nextX = Math.floor(state.position.x);
-  const nextY = Math.floor(state.position.y);
+  // Older saves can contain a syntactically valid coordinate inside the river.
+  // Recover those to the nearest walkable tile so movement can resume.
+  const restoredPosition = core.nearestWalkable(state.position.x, state.position.y);
+  const nextX = Math.floor(restoredPosition.x);
+  const nextY = Math.floor(restoredPosition.y);
   const sameCell = s.x === nextX && s.y === nextY && s.dir === nextCoreDirection;
   s = core.withFarm(s, canonicalPlots);
   s = Object.assign({}, s, {
@@ -84,7 +87,7 @@ function applyBridgeSync(state) {
     message: ""
   });
   if (!sameCell || (!held && !padDir && !queue.length)) {
-    pos = { x: state.position.x, y: state.position.y };
+    pos = { x: restoredPosition.x, y: restoredPosition.y };
     follow(true);
   }
   if (typeof state.tool === "string") $("tool").value = state.tool === "hoe" || state.tool === "water" ? state.tool : "hand";

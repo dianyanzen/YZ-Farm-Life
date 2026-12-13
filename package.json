@@ -80,7 +80,7 @@
     "assets:fidelity:strict": "node scripts/game-assets/audit-asset-fidelity.mjs --strict",
     "assets:a01:stored-motion:audit": "node scripts/game-assets/audit-a01-stored-motion.mjs",
     "assets:motion:qa-preflight": "node scripts/game-assets/audit-atomic-motion-qa.mjs",
-    "test:game:security-offline": "node --test tests/server7-origin-policy.mjs tests/asset-provenance-audit.mjs"
+    "test:game:security-offline": "node --test tests/server7-origin-policy.mjs tests/asset-provenance-audit.mjs tests/supabase-auth-proxy.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.7.0",
