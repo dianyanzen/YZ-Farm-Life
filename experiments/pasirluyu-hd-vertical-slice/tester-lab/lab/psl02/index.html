@@ -128,30 +128,76 @@ main.hud-ready:fullscreen{width:100%;height:100%}
  .hud-ready #action-row{flex:0 0 auto;gap:4px}
  .hud-ready #action-button,.hud-ready #run-button{width:44px;height:44px}
 }
+/* Legacy HUD palette and placement for the anonymous HD Tester lab. */
+main.hud-ready{display:flex;flex-direction:column;gap:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden;background:#eae7d6;color:#193b2d}
+main.hud-ready:fullscreen{width:100%;height:100%}
+.hud-ready>h1,.hud-ready>.psl-note,.hud-ready>#tester-ready{display:none}
+#psl-hud,#psl-controls,#hotbar,#mobile-controls{display:none}
+main.hud-ready #psl-hud{position:static;inset:auto;display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;width:100%;padding:8px 14px;background:#223c30;color:#f3e9c8;border:0;border-radius:0;box-shadow:none;pointer-events:auto}
+main.hud-ready #psl-hud .psl-stats{display:flex;align-items:center;justify-content:flex-start;gap:.6em;margin:0;white-space:nowrap;flex-wrap:wrap;color:#f3e9c8;font:800 clamp(11px,1.25vw,14px) monospace}
+main.hud-ready #psl-hud .psl-stats span+span{border-left:1px solid #a8b99d;padding-left:.6em}
+main.hud-ready #psl-view{position:relative;isolation:isolate;display:flex;flex:1 1 auto;flex-direction:column;min-height:0;width:100%;border:0;border-radius:0;overflow:hidden;background:#86b07a}
+main.hud-ready #world{width:100%;height:100%;max-height:none;min-height:0;flex:1 1 auto;aspect-ratio:auto;object-fit:fill;display:block;border:0}
+main.hud-ready #psl-controls{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:8px 12px;background:#f4f1df;color:#193b2d;border:0;border-top:1px solid #d0d8c8;border-radius:0;pointer-events:auto}
+main.hud-ready #psl-place{font-size:14px;font-weight:900;white-space:nowrap}
+main.hud-ready #interaction{flex:1 1 180px;min-width:0;min-height:1.25em;margin:0;color:#55705e;font-size:12px;line-height:1.4}
+main.hud-ready #psl-tool{display:inline-flex;align-items:center;gap:8px;margin:0;padding:0;background:none;border:0;color:#193b2d;font-weight:800;white-space:nowrap}
+main.hud-ready #tool{min-height:42px;margin:0;padding:6px 10px;background:#fffefa;color:#3e593f;border:2px solid #c2ccae;border-radius:9px;font-weight:800}
+main.hud-ready #farm-note{display:none}
+main.hud-ready #hotbar{position:static;inset:auto;transform:none;display:flex;flex:0 0 auto;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:7px;box-sizing:border-box;width:100%;padding:8px 12px;background:#f4f1df;border:0;border-top:1px solid #e0e4d7;pointer-events:auto}
+main.hud-ready #hotbar [data-tool]{display:inline-flex;align-items:center;gap:7px;min-width:75px;min-height:44px;margin:0;padding:8px 11px;background:#fffefa;border:2px solid #c2ccae;border-radius:10px;color:#3e593f;font-size:12px;font-weight:800;white-space:nowrap}
+main.hud-ready #hotbar [data-tool] span{display:grid;place-items:center;min-width:20px;height:20px;padding:0 3px;background:#e2e9d4;border-radius:5px;color:#3e593f;font:900 10px monospace}
+main.hud-ready #hotbar [data-tool][aria-pressed="true"]{border-color:#3b7752;background:#dbeacb;box-shadow:inset 0 0 0 1px #3b7752}
+main.hud-ready #game-menu-button{position:static;inset:auto;z-index:auto;min-width:72px;min-height:44px;margin:0;padding:8px 13px;background:#274b37;color:#fff8d8;border:1px solid #274b37;border-radius:9px;font-weight:800}
+main.hud-ready #fullscreen-toolbar-button{min-height:44px;margin:0;padding:8px 12px;background:#e4e9d8;border:1px solid #c1cdb3;border-radius:9px;color:#3a5540;font-size:12px;font-weight:800}
+main.hud-ready #mobile-controls{display:block;position:static;inset:auto;transform:none;flex:0 0 auto;padding:0;background:#e4e9d7;border-top:1px solid #c8d2b6;pointer-events:auto}
+main.hud-ready #action-row{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:100%;margin:0;padding:8px 18px 12px;pointer-events:auto}
+main.hud-ready #wasd-pad{display:grid;grid-template-columns:repeat(3,49px);grid-template-rows:repeat(3,44px);gap:2px;flex:none}
+main.hud-ready #wasd-pad button{box-sizing:border-box;min-width:44px;min-height:44px;width:49px;height:44px;margin:0;padding:0;background:#2f4c40;border:2px solid #b5c6a7;border-radius:7px;color:#fff3d4;font-weight:900;touch-action:manipulation}
+main.hud-ready #wasd-pad [data-move="back"]{grid-column:2;grid-row:1}
+main.hud-ready #wasd-pad [data-move="left"]{grid-column:1;grid-row:2}
+main.hud-ready #wasd-pad [data-move="front"]{grid-column:2;grid-row:3}
+main.hud-ready #wasd-pad [data-move="right"]{grid-column:3;grid-row:2}
+main.hud-ready #actions{display:flex;align-items:center;gap:12px}
+main.hud-ready #mobile-controls #run-button{min-width:64px;min-height:44px;width:auto;height:auto;margin:0;padding:10px 14px;background:#e4e9d8;border:2px solid #b5c6a7;border-radius:9px;color:#3a5540;font-weight:800}
+main.hud-ready #mobile-controls #action-button{box-sizing:border-box;width:72px;height:72px;min-width:64px;min-height:64px;margin:0;padding:0;border-radius:50%;background:#b76b52;border:5px solid #efcc9e;color:#fff5e9;font-weight:1000;font-size:22px;box-shadow:0 4px 0 #814e39}
+main.hud-ready #game-menu{box-sizing:border-box;width:min(420px,calc(100% - 24px));max-height:calc(100% - 24px);padding:18px;border:2px solid #b5c6a7;border-radius:14px;background:#f4f1df;color:#193b2d;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 55px #143c2e55}
+main.hud-ready #game-menu::backdrop{background:#10271fb5}
+main.hud-ready #game-menu h2{margin:0 0 10px;color:#234a31;font:700 24px Georgia,serif}
+main.hud-ready #game-menu button{background:#376e4d;color:#fff8dc;border:1px solid #2f6144;font-weight:800}
+main.hud-ready #game-menu a{background:#e4e9d8;color:#315542;text-decoration:none;border:1px solid #c1cdb3}
+main.hud-ready #hotbar button:focus-visible,main.hud-ready #psl-controls button:focus-visible,main.hud-ready #action-row button:focus-visible{outline:3px solid #b47421;outline-offset:2px}
+@media (min-width:850px) and (pointer:fine){main.hud-ready #mobile-controls{display:none}}
+@media (max-width:700px){
+ main.hud-ready #psl-hud{gap:4px;padding:7px 9px;flex-wrap:wrap}
+ main.hud-ready #psl-hud .psl-stats{justify-content:flex-start;gap:4px;font-size:11px}
+ main.hud-ready #psl-hud .psl-stats span+span{padding-left:4px}
+ main.hud-ready #psl-controls{gap:6px;padding:7px 8px}
+ main.hud-ready #interaction{flex-basis:100%;font-size:11px}
+ main.hud-ready #hotbar{justify-content:space-between;gap:4px;padding:7px 8px}
+ main.hud-ready #hotbar [data-tool]{flex:1 1 auto;justify-content:center;min-width:0;padding:7px 6px;font-size:11px}
+ main.hud-ready #action-row{padding:6px 10px 10px}
+ main.hud-ready #wasd-pad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,44px)}
+ main.hud-ready #wasd-pad button{width:46px;height:44px}
+ main.hud-ready #actions{gap:8px}
+ main.hud-ready #mobile-controls #action-button{width:64px;height:64px}
+}
+@media (orientation:landscape) and (max-height:600px){
+ main.hud-ready #psl-hud{padding:4px 10px}
+ main.hud-ready #psl-controls{padding:4px 8px}
+ main.hud-ready #interaction{display:none}
+ main.hud-ready #hotbar{padding:4px 8px;gap:4px}
+ main.hud-ready #hotbar [data-tool]{min-height:40px;padding:5px 8px}
+ main.hud-ready #action-row{padding:4px 10px}
+}
 #boot-splash{position:fixed;inset:0;z-index:200;display:grid;place-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#294635,#14271e 70%);color:#f2d79a}
  #boot-splash[hidden]{display:none}#boot-splash strong{font:700 clamp(30px,6vw,52px) Georgia,serif}
  #boot-splash p{color:#e8dfc9;margin:14px auto 4px}#boot-splash button{margin:16px auto 0}
-</style><main><section id="boot-splash" aria-label="Memuat kebun" aria-busy="true"><strong>YZ Farm Life</strong><p id="tester-ready" role="status">Menyiapkan karakter dan kebun…</p><button id="boot-retry" hidden>Coba lagi</button></section><h1>Kebun Yanzen</h1><p class="psl-note">Pasirluyu · PSL-02 · Pratinjau eksperimental</p><details hidden><summary>Impor aset kandidat & debug renderer</summary><div class="asset-controls"><label>Folder frame (V3 / baseline lama) <input id="files" type="file" multiple webkitdirectory></label><label>Kamera v0.9 <select id="hd-camera"><option value="0">0°</option><option value="15">15°</option><option value="25" selected>25°</option></select></label><small id="camera-note">25° target; belum ada frame yang dimuat.</small></div><section class="asset-controls"><label>Artwork lingkungan (folder QA 22 PNG) <input id="environment-files" type="file" multiple webkitdirectory></label><label><span><input id="blueprint-only" type="checkbox"> Tampilkan blockout saja</span></label><small id="environment-status" role="status">22 komponen kandidat dari GitHub; belum dimuat. Blockout tidak dianggap artwork final.</small></section><section class="asset-controls"><label>Gait pilot 48 PNG (opsional)<input id="gait-files" type="file" multiple webkitdirectory></label><label><span><input id="gait-preview" type="checkbox" disabled> Bandingkan gait 6 fase</span></label><small id="gait-status" role="status">Pilot belum dimuat. 40 teknis lulus; 8 running anchor BLOCKED; bukan approval.</small></section><p id="status" role="status">Belum ada aset. Gerakan dan collision fixture tetap bisa diuji.</p></details><section id="psl-view" aria-label="Kebun Pasirluyu">
-<div id="psl-hud" role="group" aria-label="Status kebun"><p class="psl-stats"><span>Hari <b id="psl-day">1</b></span><span id="psl-weather">Cerah</span><span>Bibit <b id="psl-seeds">12</b></span><span>Panen <b id="psl-harvest">0</b></span></p></div>
-<canvas hidden id="world" width="1280" height="640" aria-label="Kebun Pasirluyu, ketuk tujuan" tabindex="0"></canvas>
-<div id="mobile-controls" aria-label="Kontrol permainan">
-  <div id="hotbar" role="group" aria-label="Pilih alat">
-    <button type="button" data-tool="hand" aria-pressed="false">Tangan</button>
-    <button type="button" data-tool="hoe" aria-pressed="true">Cangkul</button>
-    <button type="button" data-tool="water" aria-pressed="false">Gembor</button>
-    <button type="button" id="game-menu-button" aria-label="Menu permainan" aria-haspopup="dialog">Menu</button>
-  </div>
-  <div id="action-row">
-    <div id="wasd-pad" role="group" aria-label="Tombol gerak WASD">
-      <button type="button" data-move="back" aria-label="W: atas" aria-pressed="false">W</button>
-      <button type="button" data-move="left" aria-label="A: kiri" aria-pressed="false">A</button>
-      <button type="button" data-move="front" aria-label="S: bawah" aria-pressed="false">S</button>
-      <button type="button" data-move="right" aria-label="D: kanan" aria-pressed="false">D</button>
-    </div>
-    <div id="actions"><button type="button" id="run-button" aria-pressed="false" aria-label="Mode lari">Lari</button><button type="button" id="action-button" aria-label="Gunakan alat atau interaksi">Aksi</button></div>
-  </div>
-</div>
-</section><div id="psl-controls"><p id="interaction" role="status">Gunakan WASD atau ketuk tujuan. Aksi: gunakan alat. Lari: ganti kecepatan.</p><p id="farm-note" class="farm-note">Cangkul, tanam, siram, lalu istirahat. Hujan dan keran menjaga kelembapan; timun dapat dipanen kembali hingga empat kali.</p><label id="psl-tool">Alat <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">Menu permainan</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
+</style><main><section id="boot-splash" aria-label="Memuat kebun" aria-busy="true"><strong>YZ Farm Life</strong><p id="tester-ready" role="status">Menyiapkan karakter dan kebun…</p><button id="boot-retry" hidden>Coba lagi</button></section><h1>Kebun Yanzen</h1><p class="psl-note">Pasirluyu · PSL-02 · Pratinjau eksperimental</p><details hidden><summary>Impor aset kandidat & debug renderer</summary><div class="asset-controls"><label>Folder frame (V3 / baseline lama) <input id="files" type="file" multiple webkitdirectory></label><label>Kamera v0.9 <select id="hd-camera"><option value="0">0°</option><option value="15">15°</option><option value="25" selected>25°</option></select></label><small id="camera-note">25° target; belum ada frame yang dimuat.</small></div><section class="asset-controls"><label>Artwork lingkungan (folder QA 22 PNG) <input id="environment-files" type="file" multiple webkitdirectory></label><label><span><input id="blueprint-only" type="checkbox"> Tampilkan blockout saja</span></label><small id="environment-status" role="status">22 komponen kandidat dari GitHub; belum dimuat. Blockout tidak dianggap artwork final.</small></section><section class="asset-controls"><label>Gait pilot 48 PNG (opsional)<input id="gait-files" type="file" multiple webkitdirectory></label><label><span><input id="gait-preview" type="checkbox" disabled> Bandingkan gait 6 fase</span></label><small id="gait-status" role="status">Pilot belum dimuat. 40 teknis lulus; 8 running anchor BLOCKED; bukan approval.</small></section><p id="status" role="status">Belum ada aset. Gerakan dan collision fixture tetap bisa diuji.</p></details><div id="psl-hud" role="group" aria-label="Status kebun"><p class="psl-stats"><span>Hari <b id="psl-day">1</b></span><span id="psl-weather">Cerah</span><span>Bibit <b id="psl-seeds">12</b></span><span>Panen <b id="psl-harvest">0</b></span></p></div>
+<section id="psl-view" aria-label="Kebun Pasirluyu"><canvas hidden id="world" width="1280" height="640" aria-label="Kebun Pasirluyu, ketuk tujuan" tabindex="0"></canvas></section>
+<div id="psl-controls" aria-label="Alat dan status kebun"><strong id="psl-place">Kebun Yanzen</strong><label id="psl-tool">Alat di tangan <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label><p id="interaction" role="status">Gunakan WASD atau ketuk tujuan. Aksi: gunakan alat. Lari: ganti kecepatan.</p><p id="farm-note" class="farm-note">Cangkul, tanam, siram, lalu istirahat. Hujan dan keran menjaga kelembapan; timun dapat dipanen kembali hingga empat kali.</p></div>
+<div id="hotbar" role="group" aria-label="Pilih alat"><button type="button" data-tool="hoe" aria-pressed="true"><span>1</span>Cangkul</button><button type="button" data-tool="water" aria-pressed="false"><span>2</span>Gembor</button><button type="button" data-tool="hand" aria-pressed="false"><span>3</span>Tangan</button><button type="button" id="game-menu-button" aria-label="Menu permainan" aria-haspopup="dialog">Menu</button><button type="button" id="fullscreen-toolbar-button" aria-pressed="false">Layar penuh</button></div>
+<div id="mobile-controls" aria-label="Kontrol permainan"><div id="action-row"><div id="wasd-pad" role="group" aria-label="Tombol gerak WASD"><button type="button" data-move="back" aria-label="W: atas" aria-pressed="false">▲</button><button type="button" data-move="left" aria-label="A: kiri" aria-pressed="false">◀</button><button type="button" data-move="front" aria-label="S: bawah" aria-pressed="false">▼</button><button type="button" data-move="right" aria-label="D: kanan" aria-pressed="false">▶</button></div><div id="actions"><button type="button" id="run-button" aria-pressed="false" aria-label="Mode lari">Lari</button><button type="button" id="action-button" aria-label="Gunakan alat atau interaksi">Aksi</button></div></div></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">Menu permainan</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
 /* BEGIN SHARED FARM RULES */
 const sharedFarm=(()=>{const module={exports:{}};
 /** Shared crop rules: canonical coordinates, no navigation, authentication or persistence. */
@@ -825,13 +871,13 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function syncTools(){for(const b of toolButtons)b.setAttribute("aria-pressed",String(b.dataset.tool===$("tool").value))}
  for(const b of toolButtons)bindHudButton(b,()=>{if(gameMenu.open||world.hidden)return;$("tool").value=b.dataset.tool;syncTools();world.focus({preventScroll:true})});$("tool").addEventListener("change",syncTools);syncTools();
  const gameMenu=$("game-menu"),gameRoot=document.querySelector("main");
- function fullscreenLabel(){const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;const supported=Boolean(gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen);$("fullscreen-button").textContent=active?"Keluar layar penuh":"Layar penuh";$("fullscreen-button").disabled=!supported&&!active;$("fullscreen-state").textContent=active?"Layar penuh aktif.":supported?"Tampilan memenuhi viewport. Aktifkan layar penuh untuk menyembunyikan antarmuka browser jika didukung.":"Browser ini memakai tampilan imersif sesuai area layar yang tersedia."}
+ function fullscreenLabel(){const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;const supported=Boolean(gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen),label=active?"Keluar layar penuh":"Layar penuh";$("fullscreen-button").textContent=label;$("fullscreen-button").disabled=!supported&&!active;$("fullscreen-toolbar-button").textContent=label;$("fullscreen-toolbar-button").disabled=!supported&&!active;$("fullscreen-toolbar-button").setAttribute("aria-pressed",String(active));$("fullscreen-state").textContent=active?"Layar penuh aktif.":supported?"Tampilan memenuhi viewport. Aktifkan layar penuh untuk menyembunyikan antarmuka browser jika didukung.":"Browser ini memakai tampilan imersif sesuai area layar yang tersedia."}
  async function toggleFullscreen(){release();if(gameMenu.open)gameMenu.close();try{const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;if(active){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document)}else{const enter=gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen;if(enter)await enter.call(gameRoot)}fullscreenLabel()}catch{$("fullscreen-state").textContent="Layar penuh tidak tersedia saat ini. Tampilan permainan tetap memenuhi viewport."}resize()}
  function openGameMenu(){if(world.hidden||gameMenu.open)return;release();fullscreenLabel();gameMenu.showModal()}
  function closeGameMenu(){if(gameMenu.open)gameMenu.close()}
  $("game-menu-button").addEventListener("click",openGameMenu);
  $("resume-game").addEventListener("click",closeGameMenu);
- $("fullscreen-button").addEventListener("click",toggleFullscreen);
+ $("fullscreen-button").addEventListener("click",toggleFullscreen);$("fullscreen-toolbar-button").addEventListener("click",toggleFullscreen);
  gameMenu.addEventListener("close",()=>{release();world.focus({preventScroll:true})});
  for(const event of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(event,()=>{release();fullscreenLabel();resize()});
  const keys={w:"back",s:"front",a:"left",d:"right"};
