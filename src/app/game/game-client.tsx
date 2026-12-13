@@ -233,7 +233,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   const [dialogue, setDialogue] = useState<Dialogue | null>(null);
   const [cutscene, setCutscene] = useState<"sluice-open"|"sluice-replay"|null>(null);
   const [toast, setToast] = useState("");
-  const [showHelp, setShowHelp] = useState(engine === "canvas");
 
   useEffect(() => {
     let active = true;
@@ -469,7 +468,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     if (showHdWorld) { hdFrameRef.current?.step(direction); return; }
     tapRoute.current = null;
     queuedKeys.current.push(direction);
-    setShowHelp(false);
   }, [movementLocked, showHdWorld]);
 
   const crossing = useRef<{next: GameState; message: string} | null>(null);
@@ -487,14 +485,12 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       if (hdHeldRef.current.get(id) === dir) return;
       hdHeldRef.current.set(id, dir);
       hdFrameRef.current?.move(dir, true);
-      setShowHelp(false);
       return;
     }
     if (field.held.get(id) === dir) return;
     tapRoute.current = null;
     if (!field.held.size) queuedKeys.current.push(dir);
     field.held.set(id, dir);
-    setShowHelp(false);
   }, [movementLocked, field, showHdWorld]);
   const release = useCallback((id: string) => {
     field.held.delete(id);
@@ -609,7 +605,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     if(movementLocked||!game.carriedTools.includes(next))return;
     setGame(current=>equipFarmTool(current,next));
     setToast("Sekarang kamu memegang "+toolName(next)+(TOOL_CATALOG[next].status==="planned"?" · Alat ini belum bisa dipakai di sini.":""));
-    setShowHelp(false);
   },[movementLocked,game.carriedTools]);
   const swapTool=useCallback((direction:1|-1)=>{
     if(movementLocked)return;
@@ -682,7 +677,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       void persist(next);
     }
     if (message) setToast(message);
-    setShowHelp(false);
   }, [controlsLocked, persist]);
 
   const handleHdSnapshot = useCallback(({position}: {position: NonNullable<GameState["hdPosition"]>}) => {
@@ -711,7 +705,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     if(controlsLocked || crossing.current || field.moving) return;
     if(showHdWorld) {
       hdFrameRef.current?.action();
-      setShowHelp(false);
       return;
     }
     tapRoute.current = null;
@@ -805,7 +798,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         ? "Hadapkan karakter ke petak kebun, pintu, atau warga untuk berinteraksi."
         : "Hadapkan karakter ke objek yang bisa digunakan.");
     }
-    setShowHelp(false);
   },[game,controlsLocked,persist,field,queueCrossing,finishFishing,setFishingPhase,playActivity,showHdWorld,hdMapEnabled]);
 
   const selectWorldTile = useCallback((tile: WorldPick | null) => {
@@ -823,7 +815,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       setToast("Belum ada jalan ke sana. Ketuk tanah atau benda yang bisa kamu jangkau.");
       return;
     }
-    setShowHelp(false);
   }, [movementLocked, game]);
   const [routeMessage, setRouteMessage] = useState("");
   const walkToNeighbour = (portal: typeof ROUTE_PORTALS[number]) => {
@@ -878,7 +869,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
 
   const togglePhone = useCallback(() => {
     if (activity || wakingDay!==null || dialogue || storageOpen || fishingRef.current || crossing.current || saveStatus === "loading" || saveStatus === "error") return;
-    setPhoneOpen(o => !o); setPhoneTab("apps"); setSelectedCitizen(null); setShowHelp(false);
+    setPhoneOpen(o => !o); setPhoneTab("apps"); setSelectedCitizen(null);
   }, [dialogue, storageOpen, saveStatus,wakingDay,activity]);
 
   useEffect(() => {
@@ -1031,7 +1022,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       </div>
       <section className="yzg-objective" aria-label="Tujuan cerita">
         <div><b>{journal.stage === 5 ? "Bab 1 selesai" : "Tujuan berikutnya"}</b><p>{display(journal.objective)}</p></div>
-        <button onClick={() => { setShowHelp(false); setPhoneOpen(true); setPhoneTab("farm"); }} disabled={unavailable || !!dialogue}>Buka jurnal</button>
+        <button onClick={() => { setPhoneOpen(true); setPhoneTab("farm"); }} disabled={unavailable || !!dialogue}>Buka jurnal</button>
       </section>
       <div className={showHdWorld ? "yzg-viewport yzg-viewport--hd" : "yzg-viewport"} tabIndex={-1} data-game-focus>
         <canvas ref={canvasRef} width={300} height={200} onClick={tapOnWorld}
@@ -1065,18 +1056,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         </div>}
         {worldPresented && phaserError && <div className="yzg-toast" role="status">{phaserError}</div>}
         {worldPresented && toast && <div className="yzg-toast" role="status">{display(toast)}</div>}
-        {worldPresented && !phoneOpen && !dialogue && game.location === "field" && (unread || game.seeds===0) && <button className="yzg-notif"
-          onClick={()=>{setPhoneOpen(true);setPhoneTab("chat");setSelectedCitizen(null);setShowHelp(false);if(unread)setGame(g=>({...g,phoneRead:true}));}}>
-          <span className="yzg-notif-icon">✉</span>
-          <span><b>{unread?"YZ Phone · Pesan baru":"YZ Phone · Stok bibit habis"}</b>
-            <small>{display(unread?"Inggit: Ada pesanan timun untuk warungku!":"Ayu: Bibit habis? Mampir ke lapak benihku di Pasar Warga.")}</small></span>
-        </button>}
-        {showHelp && <div className="yzg-help">
-          <b>Selamat datang, Yanzen!</b><br/>
-          Bergerak: WASD / panah atau ketuk tujuan di peta · Aksi: E · HP: P<br/>
-          Ketuk petak untuk mendekat dan beraksi. Tanam dan panen otomatis; cangkul dan siram membutuhkan alat yang sesuai. Ikuti jalan di batas peta untuk menjelajah.
-          <button onClick={() => setShowHelp(false)}>Mengerti</button>
-        </div>}
         {dialogue && <GameDialog className="yzg-dialog yzg-chapter-dialog" aria-label={display(dialogue.title)}
           focusKey={dialogue.title + dialogue.lines.join("|")} onBack={() => setDialogue(null)}>
           <DialoguePanel key={dialogue.title + dialogue.lines.join("|")} dialogue={{ ...dialogue, title: display(dialogue.title) }} game={game}
@@ -1291,11 +1270,13 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
               </div>}
               {phoneTab === "guide" && <>
                 <div className="yzg-phone-card">
-                  <b>Mulai bermain</b>
-                  <p>Jelajahi Pasirluyu, kenali tetangga, rawat kebun timun, dan jalani cerita. Kalau lupa kelanjutan ceritanya, buka Kronik.</p>
+                  <b>Catatan kebun saat ini</b>
+                  <p>{farming.next}</p>
+                  <small>Kalau ingin melihat perjalananmu, buka Kronik.</small>
                 </div>
                 <div className="yzg-phone-card"><b>Gerak & interaksi</b>
-                  <p>PC: WASD atau tombol panah untuk berjalan. E atau Spasi untuk berinteraksi, P untuk membuka YZ Phone, Alt+Enter untuk layar penuh.</p>
+                  <p>PC: WASD atau tombol panah untuk berjalan. E atau Enter untuk berinteraksi, P untuk membuka YZ Phone, Alt+Enter untuk layar penuh.</p>
+                  <p>Di menu, gunakan panah atau Tab untuk memilih, Enter untuk membuka, dan Esc untuk kembali.</p>
                   <p>HP: gunakan tombol arah atau ketuk jalan dan objek. Tombol A untuk berinteraksi. Aktifkan Lari agar bergerak lebih cepat.</p>
                 </div>
                 <div className="yzg-phone-card"><b>Alat & bertani</b>
@@ -1430,7 +1411,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
             <span>Sudah disiram {farming.watered}</span>
             <span>Siap tanam {farming.tilled}</span>
           </div>
-          <p><strong>Berikutnya:</strong> {farming.next}</p>
         </div>}
         <div className="yzg-toolbelt" aria-label="Tas peralatan">
           <div className="yzg-tool-status" aria-live="polite">Alat di tangan: <strong>{toolName(game.equippedTool)}</strong>
@@ -1463,7 +1443,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
               setHdMapEnabled(value => !value);
             }}>{showHdWorld ? "Peta Klasik" : "Peta HD"}</button>}
           <button className="yzg-phone-trigger" onClick={togglePhone}>▣ YZ Phone {unread ? "•" : ""}</button>
-          <span className="yzg-home-hint">☾ Tidur: masuk rumah → ranjang → Aksi</span>
           <button onClick={() => void persist(game)} disabled={saveStatus === "loading" || saveStatus === "error"}>☁ Simpan</button>
         </div>
       </div>
@@ -1477,7 +1456,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         <button className="yzg-run" aria-pressed={runMode} disabled={controlsLocked} onClick={() => setRunMode(value => !value)}>Lari</button>
         <button className="yzg-action" onClick={action} aria-label="Aksi" title={actionLabel}>A <small>{actionVerb}</small></button>
       </div>
-      <div className="yzg-footer"><span>WASD/panah: jalan | E/Enter: aksi | Q/R atau 1-9: alat | P: YZ Phone</span><span>Menu: panah/Tab untuk memilih, Enter untuk buka, Esc untuk kembali</span></div>
       {saveStatus === "error" && <div className="yzg-error" role="alert">
         <b>{saveConflict ? "Konflik penyimpanan" : "Penyimpanan bermasalah"}</b><p>{errorText}</p>
         {saveConflict && <p>Perubahan yang belum tersimpan di tab ini akan hilang saat dimuat ulang.</p>}
