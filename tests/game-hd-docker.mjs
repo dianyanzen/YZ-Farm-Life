@@ -1,4 +1,4 @@
-// Local QA only. Create one synthetic account and exercise the authenticated game.
+// Local QA only. Use synthetic accounts and exercise the authenticated game.
 import {chromium} from '@playwright/test';
 import {browserPath} from './browser-path.mjs';
 import {execFileSync} from 'node:child_process';
@@ -17,7 +17,7 @@ assert.equal(target.Config.Labels.QA_CANDIDATE,'true');
 assert.deepEqual(target.NetworkSettings.Ports['3000/tcp'],[{HostIp:'127.0.0.1',HostPort:port}]);
 assert.ok(target.Config.Env.some(v=>/^SUPABASE_URL_INTERNAL=http:\/\/host\.docker\.internal:\d+$/.test(v)));
 const base='http://127.0.0.1:'+port;
-const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='days'?'-days':mode==='activities'?'-activities':mode==='context'?'-context':mode==='gait'?'-gait':mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
+const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='isolation'?'-isolation':mode==='days'?'-days':mode==='activities'?'-activities':mode==='context'?'-context':mode==='gait'?'-gait':mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:await browserPath(),headless:true});
 const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:['motion','walk','gait','context','activities'].includes(mode)?'no-preference':'reduce'});
@@ -33,9 +33,9 @@ page.on('pageerror',e=>errors.push(e.name));
 page.on('console',m=>{if(m.type()==='error')errors.push('console '+m.text().slice(0,65))});
 page.on('response',r=>{if(r.status()>=400)console.log(r.status(),new URL(r.url()).pathname.slice(0,65))});
 await page.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
-const ready=async()=>{
-  await page.waitForFunction(()=>document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady==='true');
-  const f=page.frames().find(f=>f.url().includes('/game/hd-psl02/index.html'));
+const ready=async(view=page)=>{
+  await view.waitForFunction(()=>document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady==='true');
+  const f=view.frames().find(f=>f.url().includes('/game/hd-psl02/index.html'));
   await f.waitForFunction(()=>!runtimePaused&&!world.hidden&&initialSyncResolved);
   return f;
 };
@@ -77,18 +77,97 @@ const saved=async (fn, matches = () => true)=>{
   await fn();await put;
   return (await read()).data;
 };
+async function signup(view){
+  const email='qa-'+randomUUID()+'@example.com',password=randomUUID()+'!Aa8';
+  await view.goto(base+'/login',{waitUntil:'networkidle'});
+  await view.getByRole('button',{name:'Daftar sekarang'}).click();
+  await view.locator('#email').fill(email);
+  await view.locator('#password').fill(password);
+  await view.getByRole('button',{name:'Buat akun',exact:true}).click();
+  await view.waitForURL('**/game',{timeout:30000,waitUntil:'domcontentloaded'});
+  await ready(view);
+  return {email,password};
+}
+
+async function isolation(first){
+  const {createClient}=await import('@supabase/supabase-js');
+  const env=target.Config.Env;
+  const internal=env.find(v=>/^SUPABASE_URL_INTERNAL=http:\/\/host\.docker\.internal:\d+$/.test(v));
+  const key=env.find(v=>v.startsWith('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_'))?.split('=')[1];
+  assert.ok(key,'Local publishable key required');
+  const origin='http://127.0.0.1:'+internal.split(':').at(-1);
+  const client=()=>createClient(origin,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  const second=await browser.newContext({serviceWorkers:'block'});
+  const peer=await second.newPage();
+  await peer.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+  peer.on('pageerror',e=>errors.push(e.name));
+  peer.on('console',m=>{if(m.type()==='error')errors.push('secondary browser error')});
+  const accounts=[{view:page,credentials:first},{view:peer,credentials:await signup(peer)}];
+  const endpoint=base+'/api/game/save';
+  const get=async view=>{
+    const response=await view.request.get(endpoint,{maxRedirects:0});
+    assert.equal(response.status(),200);
+    assert.match(response.headers()['cache-control'],/private.*no-store/);
+    return response.json();
+  };
+  for(const [index,account] of accounts.entries()){
+    const {view,credentials}=account;
+    const db=client();
+    const {data,error}=await db.auth.signInWithPassword(credentials);
+    assert.ok(!error&&data.user,'Synthetic account login failed');
+    account.db=db;
+    account.id=data.user.id;
+    const written=view.waitForResponse(r=>r.url()===endpoint&&r.request().method()==='PUT'&&r.status()===200);
+    await view.getByRole('button',{name:/Simpan/}).first().click();
+    await written;
+    const {data:save,updatedAt}=await get(view);
+    assert.ok(save&&updatedAt);
+    account.coins=330+index;
+    const put=await view.request.put(endpoint,{headers:{Origin:base},maxRedirects:0,
+      data:{data:{...save,coins:account.coins},expectedUpdatedAt:updatedAt}});
+    assert.equal(put.status(),200);
+    const current=await get(view);
+    assert.equal(current.data.coins,account.coins);
+    account.revision=current.updatedAt;
+  }
+  assert.ok(accounts[0].id!==accounts[1].id);
+  check('two isolated browser sessions saved distinct HD states');
+  const ids=accounts.map(a=>a.id);
+  for(const [index,{db,id,coins}] of accounts.entries()){
+    const other=accounts[1-index];
+    const table=()=>db.from('yz_game_saves');
+    const visible=await table().select('user_id,data->>coins').in('user_id',ids);
+    assert.ok(!visible.error&&visible.data.length===1&&visible.data[0].user_id===id);
+    assert.equal(Number(visible.data[0].coins),coins);
+    // Limit every direct database operation to these two disposable users.
+    const update=await table().update({version:1}).eq('user_id',other.id).select('version');
+    assert.ok(!update.error&&update.data.length===0,'Foreign update must affect zero rows');
+    const insert=await table().insert({user_id:other.id,version:1,data:{}});
+    assert.equal(insert.error?.code,'42501','Foreign insert must fail the RLS check');
+  }
+  check('Supabase RLS restricted reads, updates and inserts in both directions');
+  for(const {view,coins,revision} of accounts){
+    assert.equal((await get(view)).updatedAt,revision);
+    // Reload schedules a legitimate autosave, so compare the original revision before it.
+    await view.reload({waitUntil:'domcontentloaded'});
+    await ready(view);
+    const state=await get(view);
+    assert.equal(state.data.coins,coins);
+    assert.ok(Date.parse(state.updatedAt)>=Date.parse(revision));
+    await view.getByText('Rp '+(coins*100).toLocaleString('id-ID'),{exact:false}).first().waitFor({timeout:5000});
+  }
+  await second.close();
+  check('foreign writes left revisions unchanged and each HUD reloaded its own balance');
+}
+
 try{
   const anon=await context.request.get(base+'/api/game/save');
   assert.equal(anon.status(),401);
-  await page.goto(base+'/login',{waitUntil:'networkidle'});
-  await page.getByRole('button',{name:'Daftar sekarang'}).click();
-  await page.locator('#email').fill('qa-'+randomUUID()+'@example.com');
-  await page.locator('#password').fill(randomUUID()+'!Aa8');
-  await page.getByRole('button',{name:'Buat akun',exact:true}).click();
-  await page.waitForURL('**/game',{timeout:30000,waitUntil:'domcontentloaded'});
-  await ready();
+  const credentials=await signup(page);
   check('anonymous denied, signup and HD ready');
-  if(mode==='activities'){
+  if(mode==='isolation'){
+    await isolation(credentials);
+  }else if(mode==='activities'){
     const initial=await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
     const scene=async(x,y,dir,extra={})=>{
       const f=await fixture({hdPosition:{x,y,dir},minutes:420,equippedTool:'hoe',...extra});
