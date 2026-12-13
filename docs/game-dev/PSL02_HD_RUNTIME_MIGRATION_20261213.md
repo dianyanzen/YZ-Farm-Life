@@ -1,6 +1,6 @@
 # PSL-02 HD Runtime Migration
 
-Status: internal QA candidate. This migration connects the experimental PSL-02 HD scene to the authenticated game while preserving the Legacy game model as the source of saved progress.
+Status: source-only candidate. The authenticated integration code in this branch is not deployed. The active Docker QA target is the anonymous static Tester lab; do not deploy the Legacy game or its /game shell for this request.
 
 ## Runtime behavior
 
@@ -17,19 +17,20 @@ Status: internal QA candidate. This migration connects the experimental PSL-02 H
 
 The HD scene currently covers PSL-02 only. Its coop, feeder and nest targets run the Legacy poultry feed/collect rules, including one-feed-per-day behavior, next-day egg production, inventory changes and Iyan quest progression. The HD warung supports Inggit's canonical dialogue, Bala-bala purchases and egg sales, with a static counter-idle pose shown only during staffed hours. Iyan's market conversation and feed purchase, other NPC world actors, fishing, scene portals and interiors beyond the current house/shed entry points still use Legacy scenes. Gang, Sungai, other residents and other quests remain on Legacy scenes. Other HD systems must be integrated and tested separately.
 
-The packaged scene is a candidate, not visual approval of the HD environment or character animation. The source Tester lab remains anonymous and unchanged. This work does not deploy to Vercel or Official.
+The packaged scene is a candidate, not visual approval of the HD environment or character animation. The static Tester lab remains anonymous and client-only, with dummy state. This work does not deploy to Vercel or Official.
 
 ## Validation
 
-### Current local Docker QA (13 December 2026)
+### Current local Tester lab Docker QA (13 December 2026)
 
-- Source branch `codex/hd-runtime-migration-20261212`, final QA source revision `bcbc5c7e65130b4736498bece7088c99246c1fd4`; runtime manifest records generator source `90d8d5bd589a45433d714791ad7a4df53e2daf97`. Docker image `yz-farm-life:hd-lan-auth-water-qa-bcbc5c7` and container `yz-farm-life-game-qa-local-hd-bcbc5c7-3002` carry the full revision label and `QA_CANDIDATE` status. The container serves port 3002 on loopback, runs as `node`, drops all capabilities, enables `no-new-privileges`, and has 256-process / 2-GiB limits. The previous 3002 container is stopped and retained for rollback. No firewall or port-forwarding setting was changed.
-- Clean Docker build with `YZ_DOCKER_BUILD_MODE=qa` — PASS: Next.js compiled and TypeScript passed. The build reports six existing Turbopack dynamic-filesystem tracing warnings (about 14,522 files); the resulting image is about 3.28 GB. The clean source and image contain no private character-bible or `.env` files. This image-size/tracing issue remains follow-up work.
-- Loopback endpoint smoke on port 3002 — PASS: `/login` and `/api/game/health` return HTTP 200 (`renderer=phaser`, `saveBackend=supabase`); anonymous `/api/game/save` returns 401.
-- Authenticated browser smoke on port 3002 with synthetic QA accounts — PASS: signup returned 200, authenticated save GET/PUT succeeded, and the session remained in the local Supabase QA stack. The HD frame booted, loaded 770 individual assets, and reported no failed requests, page errors, frame errors, or off-origin requests.
-- Water recovery — PASS: seeded a synthetic save at blocked tile `{x:23,y:10}`, reloaded, recovered to a walkable tile, reported that position back to the parent game, and confirmed the corrected position remained saved after movement and reload. The 390×844 mobile page has no horizontal overflow. The captured review screenshot is local at `tmp/hd-migration-qa-e30846c/lan-3002-hd-water-recovered-mobile.png`.
-- Direct verification from the owner-approved external origin was NOT RUN because `YZ_SERVER7_ORIGIN` is not set in this execution environment. The new container keeps the previous app-origin allowlist and loopback publishing; external routing remains dependent on the existing host configuration, which was left untouched.
-- This is an internal PSL-02 QA candidate only. It does not establish complete Legacy parity, visual approval, or Official release readiness.
+- Per the owner's explicit instruction, the authenticated Legacy game was stopped and is not deployed. The full-game QA containers `yz-farm-life-game-qa-local-hd-bcbc5c7-3002` and `yz-farm-life-game-qa-local-hd-9ea7405-3009` remain stopped. Do not restart or promote them.
+- Active container `yz-farm-life-psl02-tester-lab-qa-b14c310-3002` serves only the checked-in static Tester lab from source SHA `b14c31011a7f59129f3da02a1fd8fff7afd5be6a`. It uses `compose.psl02-qa.yml`, a read-only source mount, a read-only root, UID 1000, dropped capabilities and loopback-only host binding at `127.0.0.1:3002`.
+- The lab is anonymous and client-only. It has no `/login`, `/game` or `/api/game/save` route, application auth, database or production saves. Local dummy gameplay state is for review only.
+- The static package now includes seven separately sourced irrigation PNGs and 251 individual WebP derivatives plus a catalog for the PSL-02 asset scale review. Original Codex PNG masters remain byte-identical. The optimized build script accepts the additional `.webp` review assets and replaces any checked-in irrigation fixture rows with freshly hash-verified package rows.
+- `node scripts/deploy/build-psl02-optimized-tester.mjs` at the source SHA — PASS: 51 Codex object PNGs, nine surface PNGs, 251 scale-review assets, the irrigation network and the isolated browser evaluation. Core checks: 79; 48/48 plots reachable; desktop, portrait mobile and landscape mobile PASS; water collision PASS; external requests and console errors: 0.
+- `node scripts/deploy/smoke-psl02-evaluation.mjs` against the checked-in source package and the Docker service on ports 3006 and 3002 — PASS with the same 79 core checks and device results. HTTP smoke: `/__health`, `/lab/psl02/`, the scale-review page/catalog and an irrigation PNG return 200; `/login`, `/game` and `/api/game/save` return 404.
+- `YZ_SERVER7_ORIGIN` was not set, so external-origin access is NOT RUN. A separate Windows listener on another interface was left unchanged. No firewall or host forwarding rules were changed. The container's verified reach is loopback only.
+- This remains an experimental PSL-02 Tester lab; visual approval and broader game parity are still pending.
 
 ### Previous local Docker QA candidate e30846c (13 December 2026)
 
