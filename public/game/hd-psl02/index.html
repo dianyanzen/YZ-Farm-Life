@@ -1587,6 +1587,8 @@ function applyBridgeSync(state) {
     initialSyncResolved = true;
     resolveInitialSync();
   }
+  // Persist a corrected legacy water coordinate back through the parent game.
+  reportBridgePosition(true);
 }
 
 function waitForInitialBridgeSync() {
