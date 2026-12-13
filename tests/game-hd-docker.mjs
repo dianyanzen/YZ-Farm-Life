@@ -1,0 +1,121 @@
+// Local QA only. Create one synthetic account and exercise the authenticated game.
+import {chromium} from '@playwright/test';
+import {browserPath} from './browser-path.mjs';
+import {execFileSync} from 'node:child_process';
+import {randomUUID,createHash} from 'node:crypto';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+
+const [port,sha,mode] = process.argv.slice(2);
+assert.match(port,/^30\d\d$/);
+assert.match(sha,/^[a-f0-9]{40}$/);
+const name='yz-finish-'+port+'-'+sha.slice(0,8);
+const [target]=JSON.parse(execFileSync('docker',['inspect',name],{encoding:'utf8'}));
+assert.equal(target.Config.Labels['org.opencontainers.image.revision'],sha);
+assert.equal(target.Config.Labels.QA_CANDIDATE,'true');
+assert.deepEqual(target.NetworkSettings.Ports['3000/tcp'],[{HostIp:'127.0.0.1',HostPort:port}]);
+assert.ok(target.Config.Env.some(v=>/^SUPABASE_URL_INTERNAL=http:\/\/host\.docker\.internal:\d+$/.test(v)));
+const base='http://127.0.0.1:'+port;
+const out=resolve('../qa/finish-'+sha.slice(0,8));
+mkdirSync(out,{recursive:true});
+const browser=await chromium.launch({executablePath:await browserPath(),headless:true});
+const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:'reduce'});
+const page=await context.newPage();
+const errors=[];
+const report={sha,image:target.Image,errors,checks:[],screenshots:{}};
+const check=label=>{report.checks.push(label);console.log(label)};
+const shot=async label=>{
+  const data=await page.screenshot({path:out+'/'+label+'.png'});
+  report.screenshots[label]=createHash('sha256').update(data).digest('hex');
+};
+page.on('pageerror',e=>errors.push(e.name));
+page.on('console',m=>{if(m.type()==='error')errors.push('console '+m.text().slice(0,65))});
+page.on('response',r=>{if(r.status()>=400)console.log(r.status(),new URL(r.url()).pathname.slice(0,65))});
+await page.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+const ready=async()=>{
+  await page.waitForFunction(()=>document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady==='true');
+  const f=page.frames().find(f=>f.url().includes('/game/hd-psl02/index.html'));
+  await f.waitForFunction(()=>!runtimePaused&&!world.hidden&&initialSyncResolved);
+  return f;
+};
+const read=async()=>page.evaluate(async()=>{const r=await fetch('/api/game/save',{cache:'no-store'});if(!r.ok)throw Error('save GET '+r.status);return r.json()});
+const fixture=async fields=>{
+  const r=await page.evaluate(async fields=>{
+    const {data,updatedAt}=await (await fetch('/api/game/save',{cache:'no-store'})).json();
+    if(!data)throw Error('missing synthetic save');
+    return (await fetch('/api/game/save',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:{...data,...fields},expectedUpdatedAt:updatedAt})})).status;
+  },fields);
+  assert.equal(r,200);
+  await page.reload({waitUntil:'domcontentloaded'});
+  return ready();
+};
+const action=page.locator('.yzg-context-button');
+const saved=async fn=>{
+  const put=page.waitForResponse(r=>r.url()===base+'/api/game/save'&&r.request().method()==='PUT'&&r.status()===200,{timeout:15000});
+  await fn();await put;
+  return (await read()).data;
+};
+try{
+  const anon=await context.request.get(base+'/api/game/save');
+  assert.equal(anon.status(),401);
+  await page.goto(base+'/login',{waitUntil:'networkidle'});
+  await page.getByRole('button',{name:'Daftar sekarang'}).click();
+  await page.locator('#email').fill('qa-'+randomUUID()+'@example.com');
+  await page.locator('#password').fill(randomUUID()+'!Aa8');
+  await page.getByRole('button',{name:'Buat akun',exact:true}).click();
+  await page.waitForURL('**/game',{timeout:30000,waitUntil:'domcontentloaded'});
+  await ready();
+  check('anonymous denied, signup and HD ready');
+  for(const [label,width,height] of [['desktop',1366,900],['portrait',390,844],['landscape',844,390]]){
+    await page.setViewportSize({width,height});
+    await page.waitForTimeout(750);
+    await shot(label);
+    const bounds=await page.locator('iframe[title="Kebun Yanzen HD"]').boundingBox();
+    assert.ok(bounds&&bounds.height>140&&bounds.y>=0&&bounds.y+bounds.height<=height+1);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.locator('.yzg-phone-trigger').tap();
+    await page.getByRole('button',{name:/Panduan/}).tap();
+    await page.getByText('Catatan kebun saat ini',{exact:true}).waitFor();
+    await shot(label+'-phone');
+    await page.keyboard.press('Escape');
+    if(await page.locator('.yzg-phone-content').isVisible())await page.keyboard.press('Escape');
+    check(label+' HD and Phone');
+  }
+  await page.setViewportSize({width:1366,height:900});
+  const moved=await saved(async()=>{await page.keyboard.down('ArrowDown');await page.waitForTimeout(350);await page.keyboard.up('ArrowDown');await page.getByRole('button',{name:/Simpan/}).first().click()});
+  assert.ok(moved.hdPosition);
+  await page.reload({waitUntil:'domcontentloaded'});await ready();
+  assert.deepEqual((await read()).data.hdPosition,moved.hdPosition);
+  check('HD movement and save reload');
+  if(mode!=='baseline'){
+    await fixture({location:'field',hdPosition:{x:2,y:7,dir:'down'},seeds:12,plots:[],equippedTool:'hoe',minutes:420});
+    const hoe=await saved(()=>action.click());assert.equal(hoe.plots[0].stage,-1);
+    const plant=await saved(()=>action.click());assert.equal(plant.seeds,11);
+    await page.getByRole('button',{name:'Pilih Gembor Penyiram',exact:true}).click();
+    await page.waitForTimeout(900);
+    const water=await saved(()=>action.click());assert.ok(water.plots[0].watered);
+    assert.equal(water.stats.xp,hoe.stats.xp+10);
+    check('hoe plant water XP');
+    await fixture({hdPosition:{x:7,y:7,dir:'up'},personalQuests:{C01:{phase:2,day:1,baseline:0}}});
+    const nursery=await saved(()=>action.click());assert.ok(nursery.nurseryChecked);
+    await shot('nursery');check('nursery');
+    await fixture({hdPosition:{x:10,y:12,dir:'right'},irrigationOpen:false,plots:[{x:3,y:8,stage:0,watered:false}]});
+    const irrigate=await saved(()=>action.click());assert.ok(irrigate.irrigationOpen&&irrigate.plots[0].watered);check('irrigation');
+    await fixture({hdPosition:{x:2,y:7,dir:'down'},plots:[{x:3,y:8,stage:3,watered:true}]});
+    const harvest=await saved(()=>action.click());assert.equal(harvest.harvested,irrigate.harvested+1);check('harvest');
+    const f=await fixture({hdPosition:{x:19,y:10,dir:'right'},minutes:420,equippedTool:'fishing_rod',carriedTools:['hoe','water','fishing_rod'],storedTools:['axe','sickle','pickaxe'],fishing:{...harvest.fishing,bait:2}});
+    assert.ok(await f.evaluate(()=>canCastHere()));
+    const cast=await saved(()=>action.click());assert.equal(cast.fishing.bait,1);assert.equal(cast.minutes,422);
+    await shot('fishing');
+    const cancel=await saved(()=>page.getByRole('button',{name:'Angkat joran'}).click());
+    assert.equal(cancel.fishing.stats.cancelled,1);check('cast, cost, cancellation');
+  }
+  assert.deepEqual(errors,[]);
+  report.status='PASS';
+}finally{
+  if(!report.status){report.status='FAIL';await shot('failure').catch(()=>{});}
+  writeFileSync(out+'/result.json',JSON.stringify(report,null,2));
+  await browser.close();
+}
+

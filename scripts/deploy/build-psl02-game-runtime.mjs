@@ -148,6 +148,8 @@ html = replaceOnce(
   '}catch(error){\n if(EMBEDDED)postToParent("blocked",{message:"Peta HD belum berhasil dimuat."});\n $("world").hidden=true;',
   "runtime failure reporting"
 );
+// The hidden Lab dialog must not try to take focus from the parent game.
+html = replaceOnce(html, 'id="resume-game" autofocus', 'id="resume-game"', "embedded dialog focus");
 const embeddedCss = [
   'html,html body{width:100%!important;height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;overscroll-behavior:none!important;background:transparent!important}',
   'main{position:fixed!important;inset:0!important;box-sizing:border-box!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;display:block!important;background:transparent!important}',
