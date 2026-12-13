@@ -1,3 +1,4 @@
+ARG NEXT_PUBLIC_SUPABASE_COOKIE_NAME=sb-yz-farm-life-auth-token
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -18,7 +19,8 @@ RUN case "$YZ_DOCKER_BUILD_MODE" in \
 
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app
-ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
+ARG NEXT_PUBLIC_SUPABASE_COOKIE_NAME
+ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000 NEXT_PUBLIC_SUPABASE_COOKIE_NAME=${NEXT_PUBLIC_SUPABASE_COOKIE_NAME}
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
