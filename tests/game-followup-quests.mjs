@@ -10,16 +10,30 @@ try{
  const output=join(directory,"quest-test.mjs");
  await build({
   stdin:{contents:`export {newGame,safeLoad,getActionContext,areaBlocked,activeQuestProps,questPropActive,RESIDENT_HOMES,interactDoor} from "./src/lib/game/model.ts";
-    export {followUpTales,followUpAvailable,followUpTalk,inspectFollowUpProp} from "./src/lib/game/personal-quests.ts";
+    export {followUpTales,followUpAvailable,followUpTalk,inspectFollowUpProp,hdFollowUpStatus} from "./src/lib/game/personal-quests.ts";
     export {QUEST_PROPS,questPropAt} from "./src/lib/game/quest-props.ts";
     export {planTapRoute} from "./src/lib/game/tap-navigation.ts";`,
     resolveDir:process.cwd(),loader:"ts"},
   outfile:output,bundle:true,platform:"node",format:"esm",logLevel:"silent"
  });
  const {newGame,safeLoad,getActionContext,areaBlocked,followUpTales,followUpAvailable,
-   followUpTalk,inspectFollowUpProp,QUEST_PROPS,questPropAt,planTapRoute,activeQuestProps,
+   followUpTalk,inspectFollowUpProp,hdFollowUpStatus,QUEST_PROPS,questPropAt,planTapRoute,activeQuestProps,
    questPropActive,RESIDENT_HOMES,interactDoor}=await import(pathToFileURL(output).href);
  assert.equal(QUEST_PROPS.length,5);
+ // Unadmitted HD locations must not create impossible new quests or erase old progress.
+ for(const {owner:id} of QUEST_PROPS){
+   const base=newGame();
+   assert.equal(hdFollowUpStatus(base,id),"locked");
+   const unlocked={...base,personalQuests:{[id]:{phase:4,day:1,baseline:0}}};
+   assert.equal(hdFollowUpStatus(unlocked,id),"deferred");
+   for(const [phase,expected] of [[1,"deferred"],[2,"report"],[3,"done"]]){
+     const saved={...unlocked,followUpQuests:{[id]:{phase,day:1,baseline:0}}};
+     const before=JSON.stringify(saved);
+     assert.equal(hdFollowUpStatus(saved,id),expected);
+     assert.equal(JSON.stringify(saved),before,"HD availability must not mutate save");
+   }
+ }
+ console.log("PASS: HD follow-up availability preserves saved phases and defers inaccessible requests");
  const known=new Set();
  // All mission props are inaccessible and invisible until a request is accepted.
  const homeByOwner=Object.fromEntries(RESIDENT_HOMES.map(h=>[h.owner,h]));
