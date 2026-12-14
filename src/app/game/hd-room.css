@@ -1,0 +1,12 @@
+.yzg-viewport--hd > .yzg-hd-room {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+  background: radial-gradient(ellipse at 50% 40%, #504435, #242926 74%, #19231f);
+}
+.yzg-hd-room image { pointer-events: visiblePainted; }
