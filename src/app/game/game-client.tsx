@@ -20,7 +20,7 @@ import PhoneChronicle from "./phone-chronicle";
 import GameDialog from "./game-dialog";
 import type { ResidentProfile } from "@/lib/game/resident-profile";
 import {approvedLegacyId,conservativeDisplayMatch} from "@/lib/game/legacy-identity";
-import { questObjective, questTalk, questTalks, tales, followUpTales, followUpTalk, followUpAvailable } from "@/lib/game/personal-quests";
+import { questObjective, questTalk, questTalks, tales, followUpTales, followUpTalk, followUpAvailable, hdFollowUpStatus } from "@/lib/game/personal-quests";
 import DialoguePanel, { A01PhonePortrait, A01ProfileFace, A01SpecialPortrait, Portrait, ResidentPortrait } from "./dialogue-panel";
 import ToolWarehouse from "./tool-warehouse";
 import SluiceCutscene from "./sluice-cutscene";
@@ -967,11 +967,13 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
               setDialogue(next);
             }}>{game.personalQuests?.[id]?"Bahas misi":"Terima misi"} ? {tales[id].title}</button>)}
           {dialogue.npcId && dialogue.choices && followUpAvailable(game,dialogue.npcId) &&
-            <button type="button" disabled={unavailable} onClick={()=>{
-              const next=followUpTalk(game,dialogue.npcId!);
-              if(next.state!==game){setGame(next.state);void persist(next.state);}
-              setDialogue(next);
-            }}>{game.followUpQuests?.[dialogue.npcId]?"Bahas permintaan":"Dengarkan permintaan"}: {followUpTales[dialogue.npcId].title}</button>}
+            (hdFollowUpStatus(game,dialogue.npcId)==="report" ?
+              <button type="button" disabled={unavailable} onClick={()=>{
+                const next=followUpTalk(game,dialogue.npcId!);
+                if(next.state!==game){setGame(next.state);void persist(next.state);}
+                setDialogue(next);
+              }}>Laporkan hasil: {followUpTales[dialogue.npcId].title}</button> :
+              <p role="status">Lokasi permintaan ini belum tersedia di peta HD. {game.followUpQuests?.[dialogue.npcId]?"Progresmu tetap tersimpan.":"Permintaan belum dapat diambil."}</p>)}
           {dialogue.choices && <div className="yzg-response-list" aria-label="Pilih jawaban">{dialogue.choices.map(choice => {
             const locked = bondLevel(game.bonds[dialogue.npcId!].points) < (choice.minLevel || 0);
             return <button key={choice.id} disabled={unavailable || locked} onClick={() => respond(choice.id)}>{choice.label}{locked && <small>Terbuka pada kedekatan Lv. {choice.minLevel}</small>}</button>;
