@@ -81,17 +81,19 @@ assert.equal((client.match(/dialogue\.photo && <figure/g)||[]).length,1,
 assert.equal((client.match(/dialogue\.choosePhoto &&/g)||[]).length,1,
   "Nani's two story-choice buttons must not be duplicated");
 assert.ok(client.includes("✉ Ayu · Lapak benih"),"Ayu's YZ Phone commerce message is required");
-assert.ok(client.includes('unread || game.seeds===0') &&
-  client.includes('Ayu: Bibit habis? Mampir ke lapak benihku'),
-  "Empty-seed floating notification must come from Ayu");
+assert.match(client,/phoneTab === "chat"[^]*?game.seeds<=2[^]*?Ayu · Lapak benih[^]*?Bibit timunmu hampir habis/,
+  "Ayu's low-seed advice belongs in YZ Phone, not over the playfield");
+assert.ok(!client.includes('Ayu: Bibit habis? Mampir ke lapak benihku'),
+  "Do not bring back the floating low-seed notification");
 assert.ok(client.includes('{game.seeds<=2 && <p>') &&
   client.includes('{sellableCucumbers(game)>0 && <p>'),
   "Ayu must show both buying and selling advice when both conditions apply");
 assert.ok(client.includes("Pembelian bibit dan penjualan timun dilakukan langsung di lapak Ayu."));
 assert.ok(client.includes("✉ Inggit · Pemilik warung"),"Original four-cucumber quest remains Inggit");
-assert.ok(client.includes('if(unread)setGame(g=>({...g,phoneRead:true}))'),
-  "Tapping Inggit's notification must clear the unread flag without accepting the order");
-assert.ok(client.includes("Inggit: Ada pesanan timun untuk warungku!"));
+assert.match(client,/if \(app.id === "chat"\) setGame\(g => \(\{ \.\.\.g, phoneRead: true \}\)\)/,
+  "Opening Messages only clears the unread flag");
+assert.match(client,/<button onClick=\{markOrder\}>Terima pesanan 4 timun<\/button>/,
+  "Inggit's order still requires separate explicit acceptance");
 assert.ok(areas.includes('"KIOS BENIH"') && !areas.includes('"KIOS SAYUR"'),
   "Public seed kiosk sign must match its actual owner");
 assert.ok(!source.includes("Temui Inggit untuk membeli bibit."));

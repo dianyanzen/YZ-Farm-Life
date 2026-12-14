@@ -98,8 +98,12 @@ assert.ok(ui.includes("finishFishing")&&ui.includes("fishingCatchSucceeds"));
 assert.ok(css.includes("yzg-fishing-message")&&css.includes("yzg-fishing-bite"));
 assert.ok(!css.includes(".yzg-fishing-effect{")&&!css.includes(".yzg-fishing-float{"),
   "Oversized viewport-centered pole and float must not return");
-assert.ok(ui.includes("fishingSession, fishingNotice") &&
-  !ui.includes("<FishingResult"),"Player fishing phases and overhead results must reach world renderers");
+const frame=readFileSync("src/app/game/hd-world-frame.tsx","utf8");
+assert.match(ui,/<HdWorldFrame\b[^]*?fishingPhase=\{fishingSession\?\.phase\}[^]*?fishingNotice=\{fishingNotice\}/,
+  "The game must pass live fishing phases and results to the HD frame");
+assert.match(frame,/post\(\{type:"fishing", phase:fishingPhase, outcome:fishingNotice\?\.outcome, species:fishingNotice\?\.species\}\)/,
+  "The HD frame must forward the phase, outcome and species to the world");
+assert.ok(!ui.includes("<FishingResult"),"Catch popup must not return to the viewport overlay");
 const phaser=readFileSync("src/lib/game/phaser-world.ts","utf8");
 const canvas=readFileSync("src/lib/game/draw-world.ts","utf8");
 assert.ok(phaser.includes("fishingGeometry(")&&phaser.includes("fishingPopupLabel("),

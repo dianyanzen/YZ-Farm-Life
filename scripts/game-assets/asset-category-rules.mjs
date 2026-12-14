@@ -138,6 +138,8 @@ export function categorizeMedia(path){
   if(!category)throw new Error("Unclassified PSL-02 master candidate: "+path);
   return {category,section:"masters/psl02/candidates/"+category};
  }
+ if(/^game-assets\/candidates\/environments\/psl02\/room-details\/[^/]+\.svg$/.test(path))
+  return {category:"props",section:"candidates/environments/psl02/room-details"};
  if(path.startsWith("game-assets/candidates/environments/psl02/production-masters/")){
   const kind=p[5]==="derived"?"derived":"masters";
   return {category:"world",section:"candidates/environments/psl02/production-masters/"+kind};
