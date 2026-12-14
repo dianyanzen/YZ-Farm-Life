@@ -106,14 +106,17 @@ function RoomScene({game,onTile,running=false,room}: Props & {room:Room}) {
   const x=(pose.x+.5)*20, y=(pose.y+1)*20-2;
   const pieces=yanzenInteriorLayout[room];
   const furniture=pieces.filter(p=>p.layer==="furniture").sort((a,b)=>a.depth-b.depth);
-  const draw=(item:InteriorObject)=>paint(item,game.minutes);
+  // The bed owns column 9 only. Keep its edge clear of a player standing in column 10.
+  const draw=(item:InteriorObject)=>paint(item.key==="homeBed"
+    ? {...item,x:177,y:108,width:26,height:52}
+    : item,game.minutes);
   const click=(event:MouseEvent<SVGSVGElement>)=>{
     const ctm=event.currentTarget.getScreenCTM();
     if(!ctm)return;
     const world=new DOMPoint(event.clientX,event.clientY).matrixTransform(ctm.inverse());
     const key=(event.target as Element).getAttribute("data-room-key");
     if(key==="homeBed"||key==="shedRack"||key==="shedHoe"||key==="shedSickle"||key==="shedShovel")return onTile(9,7);
-    if(key===room+"Doormat"|| (Math.abs(world.x-250)<10 && world.y>=278 && world.y<290))return onTile(12,13);
+    if(key===room+"Doormat"|| (Math.abs(world.x-250)<17 && world.y>=267 && world.y<290))return onTile(12,13);
     const tx=Math.floor(world.x/20),ty=Math.floor(world.y/20);
     if(tx>=8&&tx<=16&&ty>=6&&ty<=13)onTile(tx,ty);
   };

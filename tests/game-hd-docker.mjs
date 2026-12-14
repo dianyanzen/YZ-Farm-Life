@@ -73,7 +73,9 @@ async function finishDialogue(page) {
 const action=page.locator('.yzg-context-button');
 const roomScene=room=>page.locator('svg[data-hd-room="'+room+'"]');
 const roomTile=async(room,x,y)=>{
-  const point=await roomScene(room).evaluate((svg,[x,y])=>{
+  await page.locator('.yzg-context-button:enabled').waitFor();
+  const point=await roomScene(room).evaluate(async(svg,[x,y])=>{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     const {x:left,y:top}=new DOMPoint(x*20+10,y*20+10).matrixTransform(svg.getScreenCTM());
     return {left,top};
   },[x,y]);
@@ -575,6 +577,7 @@ try{
         assert.equal(morning.day,2);assert.equal(morning.minutes,380);
         assert.equal(morning.plots[0].stage,1);assert.equal(morning.stats.nights,1);
         await page.locator('.yzg-sleep-scene').waitFor({state:'hidden'});
+        await shot('bedside');
         check('HD home entry, sleep and crop growth');
       }
       assert.equal(await page.locator('.yzg-phaser-host,main canvas').count(),0);
