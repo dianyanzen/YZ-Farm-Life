@@ -1,6 +1,6 @@
 # PSL-02 Project Lab progress
 
-Updated 12 December 2026. Current work: repository cleanup and documentation consolidation, proposed for review in one draft PR. New asset production, bulk intake and feature work are paused. The candidate remains unreleased; owner visual approval and full Legacy gameplay parity are open.
+Updated 14 December 2026. The owner requested consolidation of all open PR work into `main`. Documentation-only changes can merge after review; runtime and integration descendants still require dependency review, native regression and Docker QA. Vercel remains frozen under Issue #10. The candidate is unreleased; owner visual approval and full Legacy gameplay parity are open.
 
 Project Lab is the canonical HD replacement source. Docker validates packages built from that source. Legacy owns gameplay rules, identities, inventory, economy and save compatibility; its layout and collision are not automatically the HD world's spatial contract. Use the existing Lab and preserve Banana Tree V3.1, FRM-09 and WAT-14. The visual direction is original 2D HD pixel art with the established Sundanese identity.
 
@@ -13,7 +13,7 @@ Project Lab is the canonical HD replacement source. Docker validates packages bu
 | Ownership, scale and placement | [Atomic asset rules](../game-dev/ATOMIC_ASSET_AND_YANZEN_SCALE_STANDARD.md), [world scale](../game-dev/WORLD_SCALE_AND_PROPORTION_STANDARD.md); apply the current HD direction in AGENTS before older 3D-first proposals |
 | Per-asset status | [ASSET_INTEGRATION_MATRIX.json](ASSET_INTEGRATION_MATRIX.json) |
 | Lab, package and Tester provenance | [P0 baseline audit](../repository/P0_BASELINE_AUDIT_20261212.md) and the [existing V4 contract at the integration checkpoint](https://github.com/dianyanzen/YZ-Farm-Life/blob/7e3f8e42eba3042062aac562c654b3090ec00c28/docs/3d/V4_LAB_TO_RUNTIME_CONTRACT.md) |
-| QA and release | [Deployment policy](../DEPLOYMENT_POLICY.md); current cycle permits no merge or deployment and no Vercel activity |
+| QA and release | [Deployment policy](../DEPLOYMENT_POLICY.md); source-only merges are allowed after review, while release and all Vercel activity remain blocked |
 | Repository decisions | [Cleanup ledger](../repository/CLEANUP_DECISIONS_20261212.md), [Git integrity audit](../repository/GIT_INTEGRITY_AUDIT_20261212.md) |
 
 ## Verified checkpoints
@@ -42,13 +42,13 @@ Open gates include full-map visual review, fence joins, continuous soil, A01-rel
 
 | Step | Reviewable deliverable | Done condition |
 | --- | --- | --- |
-| 1. Cleanup and documentation | This draft PR, inventories, decision ledger, active references and archived checkpoints | Links/JSON/diff verified; deletion candidates either proven safe or retained with reasons; owner reviews outstanding decisions. No automatic merge |
+| 1. Repository consolidation | Review open PRs, inventories, decision ledger, active references and archived checkpoints | Merge only changes reviewed against current `main`; preserve unique work; keep runtime changes behind dependency review and applicable native/Docker QA. This is not release approval |
 | 2. Lock the HD baseline | One provenance record connecting scene commit, Lab tree, shared game source hashes, package digest, port 3013 and QA evidence | Rebuild the existing package from a clean pinned scene, verify served identity and byte inventory, rerun its scoped desktop/mobile guard. Record full game commit separately from the current model blob. Resolve the Git integrity repair plan before history/branch cleanup |
 | 3. Review the whole map | Desktop/mobile zone walkthrough and defect register, using original 2D HD pixel art direction | Review all zones, including fence joins, soil continuity, tree/A01 scale and mobile pipes; fix in Project Lab and retain before/after evidence. Owner decisions remain explicit |
 | 4. Complete needed contracts | Zone-prioritized entries in the existing matrix and source registry | Each selected candidate records source/hash, actual function, display size, orientation, pivot, footprint, depth and renderer caller; load plus in-game checks pass before admitting the next batch |
 | 5. Validate gameplay parity | Separate Legacy-to-HD inventory, economy, NPC and save regression results | Exact source revisions, synthetic save fixtures, behavior assertions and failures recorded; owner visual approval remains an independent promotion condition |
 
-The first action after cleanup approval is step 2: lock and reproduce the existing PSL-02 HD baseline. Approval of cleanup does not authorize deployment. The current scope prohibits Vercel, Production, Server 10 and changes to operational services.
+After the source-documentation consolidation, step 2 is to lock and reproduce the existing PSL-02 HD baseline. Merging source documents does not authorize deployment. The current cycle prohibits Vercel, Production, Server 10 and changes to operational services.
 
 ## Historical records
 
