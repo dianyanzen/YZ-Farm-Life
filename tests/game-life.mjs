@@ -60,8 +60,10 @@ const room={...beginning,location:"home",player:{x:9,y:8,dir:"up"}};
 assert.equal(getActionContext(room).kind,"sleep");
 assert.equal(getActionContext({...room,player:{x:9,y:8,dir:"right"}}).kind,"none");
 assert.equal(canSleep({...room,player:{x:9,y:8,dir:"right"}}),false);
-assert.equal(getActionContext({...room,player:{x:12,y:7,dir:"up"}}).kind,"inspect");
-assert.equal(getActionContext({...room,player:{x:15,y:8,dir:"up"}}).kind,"inspect");
+// The HD room table moved to tiles (14,9) and (15,9); the old tile is empty.
+assert.equal(getActionContext({...room,player:{x:12,y:7,dir:"up"}}).kind,"none","old table position must not trigger a ghost interaction");
+assert.equal(getActionContext({...room,player:{x:14,y:8,dir:"down"}}).kind,"inspect","inspect the relocated work table");
+assert.equal(getActionContext({...room,player:{x:15,y:8,dir:"up"}}).kind,"inspect","inspect the cabinet");
 assert.equal(getActionContext({...room,player:{x:12,y:12,dir:"down"}}).kind,"door");
 assert.equal(getActionContext({...room,player:{x:12,y:12,dir:"up"}}).kind,"none");
 assert.equal(cycleFarmTool("hoe",1,["hoe","water"]),"water");

@@ -3,7 +3,7 @@
  * No state migration and no network call is required.
  */
 import {chapterJournal,NPCS,bondLevel,IYAN_MARKET,IYAN_QUEST_TITLE,iyanQuestObjective,poultryStock,type GameState,type NpcId} from "./model";
-import {questObjective,tales,followUpTales,followUpObjective} from "./personal-quests";
+import {questObjective,tales,followUpTales,followUpObjective,hdFollowUpStatus} from "./personal-quests";
 
 export type ChronicleStatus="done"|"now"|"later";
 export type ChronicleBeat={id:string;title:string;description:string;status:ChronicleStatus};
@@ -21,7 +21,7 @@ const marker:ReadonlyArray<{id:string;title:string;done:(s:GameState)=>boolean;d
    ? "Foto asli tetap bersama Nani. Ia sendiri yang memutuskan kapan kisah keluarganya dibagikan."
    : "Foto asli tetap bersama Nani. Salinannya dititipkan di warung agar warga dapat menambahkan nama."}
 ];
-export function phoneChronicle(s:GameState){
+export function phoneChronicle(s:GameState,hdOnly=false){
  const journal=chapterJournal(s);
  const completed=marker.filter(m=>m.done(s)).length;
  const timeline:ChronicleBeat[]=marker.map((m,i)=>({
@@ -39,10 +39,11 @@ export function phoneChronicle(s:GameState){
  // Only reveal each follow-up once the player's first personal quest is finished.
  const followUps=NPCS.filter(npc=>s.personalQuests?.[npc.id]?.phase===4).map(npc=>{
   const q=s.followUpQuests?.[npc.id];
-  const status=q?.phase===3?"done":q?"active":"available";
-  const step=q?.phase===3?"Selesai":q?.phase===2?"Siap dilaporkan":q?"Sedang dikerjakan":"Belum dimulai";
+  const deferred=hdOnly && hdFollowUpStatus(s,npc.id)==="deferred";
+  const status=deferred?"deferred":q?.phase===3?"done":q?"active":"available";
+  const step=deferred?(q?"Ditunda · progres tersimpan":"Belum tersedia"):q?.phase===3?"Selesai":q?.phase===2?"Siap dilaporkan":q?"Sedang dikerjakan":"Belum dimulai";
   return {id:npc.id+"-lanjutan",npcId:npc.id as NpcId,npc:npc.name,title:followUpTales[npc.id].title,
-    status,step,objective:followUpObjective(s,npc.id)};
+    status,step,objective:deferred?"Lokasi permintaan belum tersedia di peta HD.":followUpObjective(s,npc.id)};
  });
  const poultryQuest=poultryStock(s).quest;
  const iyanMission={
@@ -74,8 +75,8 @@ export function phoneChronicle(s:GameState){
   relationshipSummary:connected.map(n=>({id:n.id,name:n.name,level:bondLevel(s.bonds[n.id].points),talks:s.bonds[n.id].talks}))
  };
 }
-export function chronicleExport(s:GameState){
- const c=phoneChronicle(s);
+export function chronicleExport(s:GameState,hdOnly=false){
+ const c=phoneChronicle(s,hdOnly);
  const lines=[
   "Catatan YZ Farm Life",`Hari ${c.day} · ${c.chapter}`,
   `Bab 1: ${c.completed}/${c.total} bagian (${c.percentage}%)`,
