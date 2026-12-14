@@ -1,5 +1,15 @@
 # PSL-02 Project Lab → Runtime Progress
 
+## Walkable HD interiors | 14 December 2026
+
+Authenticated Docker QA on integration/finish-psl02-20261213 compared 2ae29774 with edf50972b8f04da4ea348d04f083bedef05e9c74. The latter runs on loopback 3035 and 3030. Retain 957731a7 as HD-only rollback.
+
+- Home and shed use shared room coordinates, furniture footprints, adjacent actions and saved positions. The window, bed, storage, writing area, tools, supplies and door paths now follow the room standard in WORLD_SCALE_AND_PROPORTION_STANDARD.md. Transparent PNG margins no longer intercept floor taps.
+- PASS game-hd-room-layout.mjs across 350 routes and 144 saved positions. PASS game-hd-docker.mjs on 3035 for room-review, room-light and interiors. Checks cover three viewport sizes, movement, collisions, camera fit, layer order, evening occlusion, inspection, storage, sleep, exits and reload. PASS hd-only on 3030 including manifest failure and retry with save retained.
+- Local QA stores eight before/after pairs and the furniture review in HD-room-review-edf50972.html. Offline Chromium decoded all pairs. Keep authenticated screenshots local.
+- Pending owner visual review and production asset admission. Walkable rooms remain Docker QA candidates. Keep Vercel frozen and apply the same access and depth checks to subsequent HD locations.
+
+
 ## HD-only handoff | 14 December 2026
 
 Runtime 957731a7ccbfbab165cbbc8d9a33abe2b4a60a34, tests 90a630dc. The old port 3030 container is stopped. Port 3030 now runs the same isolated HD-only image as 3031. Never present prior builds as playable handoffs. No Vercel action.

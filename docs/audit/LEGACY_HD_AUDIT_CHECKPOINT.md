@@ -40,3 +40,7 @@ integration/finish-psl02-20261213, Docker a4258d51. Walk, quest, local isolation
 ## HD-only override | 14 December 2026
 
 Owner retired all player-facing Classic gameplay. Docker 3030 now serves 957731a7. Tests 90a630dc. See PROJECT_PROGRESS.md for remaining HD location work. No classic fallback, switch or player handoff.
+
+## Interior QA | 14 December 2026
+
+integration/finish-psl02-20261213 at edf50972 supersedes the 3030 runtime above. Authenticated HD home and shed movement, actions, lighting and save checks passed. See docs/3d/PROJECT_PROGRESS.md for comparison evidence and pending visual review. Resume with asset admission. No production deployment.
