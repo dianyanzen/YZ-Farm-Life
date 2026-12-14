@@ -12,13 +12,13 @@ try{
   stdin:{contents:`export {newGame,safeLoad,getActionContext,areaBlocked,activeQuestProps,questPropActive,RESIDENT_HOMES,interactDoor} from "./src/lib/game/model.ts";
     export {followUpTales,followUpAvailable,followUpTalk,inspectFollowUpProp,hdFollowUpStatus} from "./src/lib/game/personal-quests.ts";
     export {QUEST_PROPS,questPropAt} from "./src/lib/game/quest-props.ts";
-    export {planTapRoute} from "./src/lib/game/tap-navigation.ts";`,
+    export {planTapRoute} from "./src/lib/game/tap-navigation.ts"; export {phoneChronicle,chronicleExport} from "./src/lib/game/phone-story.ts";`,
     resolveDir:process.cwd(),loader:"ts"},
   outfile:output,bundle:true,platform:"node",format:"esm",logLevel:"silent"
  });
  const {newGame,safeLoad,getActionContext,areaBlocked,followUpTales,followUpAvailable,
    followUpTalk,inspectFollowUpProp,hdFollowUpStatus,QUEST_PROPS,questPropAt,planTapRoute,activeQuestProps,
-   questPropActive,RESIDENT_HOMES,interactDoor}=await import(pathToFileURL(output).href);
+   questPropActive,RESIDENT_HOMES,interactDoor,phoneChronicle,chronicleExport}=await import(pathToFileURL(output).href);
  assert.equal(QUEST_PROPS.length,5);
  // Unadmitted HD locations must not create impossible new quests or erase old progress.
  for(const {owner:id} of QUEST_PROPS){
@@ -26,10 +26,15 @@ try{
    assert.equal(hdFollowUpStatus(base,id),"locked");
    const unlocked={...base,personalQuests:{[id]:{phase:4,day:1,baseline:0}}};
    assert.equal(hdFollowUpStatus(unlocked,id),"deferred");
+   assert.equal(phoneChronicle(unlocked,true).missions.find(m=>m.id===id+"-lanjutan").status,"deferred");
+   assert.equal(phoneChronicle(unlocked).missions.find(m=>m.id===id+"-lanjutan").status,"available");
    for(const [phase,expected] of [[1,"deferred"],[2,"report"],[3,"done"]]){
      const saved={...unlocked,followUpQuests:{[id]:{phase,day:1,baseline:0}}};
      const before=JSON.stringify(saved);
      assert.equal(hdFollowUpStatus(saved,id),expected);
+     const mission=phoneChronicle(saved,true).missions.find(m=>m.id===id+"-lanjutan");
+     assert.equal(mission.status,phase===1?"deferred":phase===2?"active":"done");
+     if(phase===1)assert.ok(chronicleExport(saved,true).includes("Ditunda · progres tersimpan"));
      assert.equal(JSON.stringify(saved),before,"HD availability must not mutate save");
    }
  }
