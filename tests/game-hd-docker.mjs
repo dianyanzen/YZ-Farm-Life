@@ -16,7 +16,7 @@ assert.equal(target.Config.Labels.QA_CANDIDATE,'true');
 assert.deepEqual(target.NetworkSettings.Ports['3000/tcp'],[{HostIp:'127.0.0.1',HostPort:port}]);
 assert.ok(target.Config.Env.some(v=>/^SUPABASE_URL_INTERNAL=http:\/\/host\.docker\.internal:\d+$/.test(v)));
 const base='http://127.0.0.1:'+port;
-const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='room-review'||mode==='room-before'?'-'+mode:mode==='hd-only'?'-hd-only':mode==='quest'?'-quest':mode==='isolation'?'-isolation':mode==='days'?'-days':mode==='activities'?'-activities':mode==='context'?'-context':mode==='gait'?'-gait':mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
+const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='room-light'||mode==='room-review'||mode==='room-before'?'-'+mode:mode==='hd-only'?'-hd-only':mode==='quest'?'-quest':mode==='isolation'?'-isolation':mode==='days'?'-days':mode==='activities'?'-activities':mode==='context'?'-context':mode==='gait'?'-gait':mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:await browserPath(),headless:true});
 const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:['motion','walk','gait','context','activities'].includes(mode)?'no-preference':'reduce'});
@@ -172,7 +172,33 @@ try{
   assert.equal(anon.status(),401);
   const credentials=await signup(page);
   check('anonymous denied, signup and HD ready');
-  if(mode==='room-review'||mode==='room-before'){
+  if(mode==='room-light'){
+    await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
+    for(const room of ['home','shed']){
+      const home=room==='home';
+      const hdPosition={x:home?3:11,y:5,dir:'up'};
+      await fixture({location:'field',hdPosition,minutes:1140});
+      await saved(()=>action.click(),d=>d.location===room);
+      const svg=roomScene(room);
+      await svg.waitFor();
+      await page.waitForLoadState('networkidle');
+      const opacity=key=>svg.locator('[data-room-key="'+key+'"]').getAttribute('opacity');
+      assert.equal(await opacity(room+'LampLight'),'1');
+      assert.equal(await opacity(room+'WindowLight'),'0');
+      const tile=home?[14,8]:[16,9],object=home?'homeTable':'shedRake';
+      await roomTile(room,...tile);
+      await svg.locator('[data-room-player][data-x="'+tile[0]+'"][data-y="'+tile[1]+'"]').waitFor({timeout:5000});
+      await svg.locator('[data-room-key="'+object+'"][opacity="0.44"]').waitFor({timeout:2500});
+      if(home)assert.equal(await opacity('homeJournal'),'0.44');
+      await shot(room+'-evening');
+      await roomTile(room,12,12);
+      await svg.locator('[data-room-player][data-x="12"][data-y="12"]').waitFor({timeout:5000});
+      await svg.locator('[data-room-key="'+object+'"][opacity="1"]').waitFor({timeout:2500});
+      await saved(()=>roomTile(room,12,13),d=>d.location==='field');
+      await ready();
+      check(room+' evening lighting, furniture occlusion and restoration');
+    }
+  }else if(mode==='room-review'||mode==='room-before'){
     // The previous build has its desk inspection at an empty tile on the back wall.
     // Keep the visual baseline separate, without claiming the new desk contract.
     const before=mode==='room-before';
@@ -218,6 +244,25 @@ try{
         assert.equal(new Set(geometry.keys).size,geometry.keys.length);
         assert.equal(await page.locator('.yzg-phaser-host,main canvas').count(),0);
       }
+      if(!before){
+        const items=await svg.evaluate(root=>[...root.querySelectorAll('image[data-room-key]')].map(el=>{
+          const {x,y,width,height}=el.getBBox();
+          return {key:el.dataset.roomKey,source:el.getAttribute('href'),canvas:[x,y,width,height],
+            rotation:el.getAttribute('transform')||'none',opacity:Number(el.getAttribute('opacity'))};
+        }));
+        const {readFileSync}=await import('node:fs');
+        const layout=JSON.parse(readFileSync('src/lib/game/yanzen-room-layout.json','utf8'))[room];
+        const byKey=new Map(layout.map(o=>[o.key,o]));
+        assert.equal(items.length,layout.length+2);
+        assert.equal(new Set(items.map(i=>i.source)).size,items.length);
+        for(const {key} of layout)assert.ok(items.some(i=>i.key===key),key);
+        report.furnishings??={};
+        report.furnishings[room]=items.map(i=>{
+          const b=byKey.get(i.key);
+          return {...i,placement:b&&[b.x,b.y,b.width,b.height],anchor:b&&[b.x+b.width/2,b.y+b.height],
+            depth:b?.depth,footprint:b?.tiles??[]};
+        });
+      }
       check(room+' camera fit and floor, furniture, actor, foreground order on three viewports');
       await page.getByRole('button',{name:'Atas',exact:true}).tap();
       await player.locator('xpath=self::*[@data-y="11"]').waitFor({timeout:2000});
@@ -256,7 +301,16 @@ try{
           await page.locator('.yzg-toast').filter({hasText:expected.text}).waitFor({timeout:3000});
         };
         await inspect(14,7);
-        if(!before)await inspect(13,9);
+        if(!before){
+          await inspect(13,9);
+          await page.setViewportSize({width:390,height:844});
+          for(const [x,y,name] of [[15,7,'lemari'],[14,9,'meja']]){
+            await roomTile('home',x,y);
+            await action.filter({hasText:'Periksa '+name}).waitFor({timeout:5000});
+            await page.locator('.yzg-toast').filter({hasText:name==='lemari'?/Pakaian kebunmu/:/Meja kerja/}).waitFor({timeout:5000});
+          }
+          check('portrait touch routes select the actual cabinet and desk');
+        }
       }else{
         await page.getByRole('dialog',{name:'Gudang peralatan'}).getByRole('button',{name:'Tutup'}).click();
       }

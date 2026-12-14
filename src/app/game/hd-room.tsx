@@ -126,11 +126,15 @@ function RoomScene({game,onTile,running=false,room}: Props & {room:Room}) {
     const ctm=event.currentTarget.getScreenCTM();
     if(!ctm)return;
     const world=new DOMPoint(event.clientX,event.clientY).matrixTransform(ctm.inverse());
-    const key=(event.target as Element).getAttribute("data-room-key");
-    if(key==="homeTable"||key==="homeJournal")return onTile(14,9);
-    if(key==="homeCabinet")return onTile(15,7);
-    if(key==="homeBed"||key==="shedRack"||key==="shedHoe"||key==="shedSickle"||key==="shedShovel")return onTile(9,7);
-    if(key===room+"Doormat"|| (Math.abs(world.x-250)<17 && world.y>=267 && world.y<290))return onTile(12,13);
+    // SVG image hit tests include transparent margins. Resolve taps in world space instead.
+    const hit=pieces.find(item=>item.tiles.length>0 && world.x>=item.x && world.x<item.x+item.width &&
+      world.y>=item.y && world.y<item.y+item.height);
+    if(hit && ["homeBed","homeTable","homeCabinet","shedRack"].includes(hit.key)){
+      if(hit.key==="shedRack" || hit.key==="homeBed")return onTile(9,7);
+      const [tx,ty]=hit.tiles.find(([x,y])=>x===Math.floor(world.x/20) && y===Math.floor(world.y/20)) ?? hit.tiles[0];
+      return onTile(tx,ty);
+    }
+    if(Math.abs(world.x-250)<17 && world.y>=263 && world.y<292)return onTile(12,13);
     const tx=Math.floor(world.x/20),ty=Math.floor(world.y/20);
     if(tx>=8&&tx<=16&&ty>=6&&ty<=13)onTile(tx,ty);
   };

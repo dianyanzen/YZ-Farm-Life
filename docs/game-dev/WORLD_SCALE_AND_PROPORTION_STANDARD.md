@@ -18,6 +18,17 @@ The 24 November individual asset rule applies: distinct files for each entity, i
 
 Use high-resolution masters and coherent stylized adult chibi proportions. Compact buildings, oversized readable roofs, simplified furniture, vegetation and animals should be evaluated relative to the same character height. Natural layout and accessible routes remain mandatory. Calibrate original 2D HD pixel art on the shared square grid, using 58 visible standing world px per 40 world-px tile for the PSL-02 pilot. Record canvas size, visible body bounds, display size, pivot and footprint independently. Preserve existing dialogue portraits. Set final ratios in the lab before mass production; do not hardcode proposed visual ratios into production collision or grids.
 
+## Interior placement in existing HD locations
+
+Use the PSL-02 house and shed as the first calibration. A01 stands about 29 world pixels tall on a 20-pixel tile. Keep the same body scale in every direction. Size rooms by the usable floor and keep the camera framing stable across poses. Check both corners and the south threshold in portrait and landscape.
+
+- Define each owner once. Record the room, visible box, floor-contact depth, solid tiles and any parent surface. Align constructed furniture with the wall axes. Hang wall props from a beam or rest them on a support. Table objects move and fade with their parent.
+- Place complete artwork by the visible lower midpoint. Keep its aspect ratio. Only floor and wall materials fill their architectural rectangles. Preserve the original source and transparent margins.
+- Put the exit on the same centerline as its approach and mat. Keep at least one continuous walkable tile to every interaction. Group related furniture and reserve clear space for the player to face the target.
+- Derive inspection and tap destinations from the same footprints as collision. Sort furniture at the base, place contact shadows under it and fade occluding furniture when the player is behind it. Check every legal starting tile, blocked saves, day and evening light, touch, keyboard and round-trip persistence before approval.
+
+For the current implementation see src/lib/game/yanzen-room-layout.json, src/app/game/hd-room.tsx, tests/game-hd-room-layout.mjs and the room-review mode of tests/game-hd-docker.mjs.
+
 ## Related standards
 
 Use [Master Asset Scale & Dimension Standard](MASTER_ASSET_SCALE_STANDARD.md) and its machine profiles/audit queue for world, attachment, UI, audio and reference categories. Target dimensions are not measured outcomes. Use [Held Item Scale & Attachment Standard](HELD_ITEM_SCALE_STANDARD.md) for coffee, tea, food, farming tools, fishing equipment and other held objects. Measure visible bounds against body anatomy, grip sockets, face occlusion and both renderers. Canvas size is not visible object size.
