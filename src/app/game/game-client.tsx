@@ -5,7 +5,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import NextImage from "next/image";
 import { useRouter } from "next/navigation";
 import { castAtRiver,castRod,finishFishingAttempt,marketTrade,isMarketMerchant,FISH_IDS,FISH_MARKET,hasSluiceMemory,type RiverFishId,type FishingOutcome } from "@/lib/game/model";
-import { acceptOrder, GameState, FarmTool, meetNpc,
+import HdRoom from "./hd-room";
+import { planTapRoute } from "@/lib/game/tap-navigation";
+import { movePlayer, getActionContext, acceptOrder, GameState, FarmTool, meetNpc,
   atMarketCounter, atWarungCounter, buyWarungItem, WARUNG_MENU, type WarungItem, HOME, SHED, warungCounterStaffed, newGame, nextDay, NPCS, NPC_SOULS, npcHere, npcWhere, areaTitle, AREAS, ROUTE_BARRIERS, weatherForDay, timeGreeting, safeLoad, interactDoor, canSleep, chooseSocial, bondLevel, bondLabel, playerLevel, applyFarmTool, Direction, chapterJournal,
   choosePhoto, irrigateGarden, farmOverview, sellableCucumbers, equipFarmTool, cycleFarmTool, transferTool, upgradeToolBag, bagCapacity, TOOL_CATALOG, toolName, formatGameRupiah, advanceOutdoorSteps, type ToolId, type PhotoChoice, type SocialChoice, type Dialogue } from "@/lib/game/model";
 import { activityDuration, type ActivityAnchor, type CharacterActivity, type CharacterActivityId } from "@/lib/game/character-activities";
@@ -86,7 +88,7 @@ function restoreField(game:GameState,result:GameState):GameState {
   return {...result,location:game.location,player:game.player};
 }
 const hdPrompts: Record<string, [string,string]> = {
-  home:["Istirahat di rumah","TIDUR"], shed:["Buka gudang","GUDANG"],
+  home:["Masuk rumah","MASUK"], shed:["Masuk gudang","MASUK"],
   faucet:["Periksa keran irigasi","KERAN"], nursery:["Periksa persemaian","CEK"],
   feeder:["Beri makan ayam","PAKAN"], coop:["Periksa telur","AMBIL"],
   fish:["Lempar kail","PANCING"], hoe:["Cangkul tanah","CANGKUL"],
@@ -380,33 +382,81 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
     return true;
   },[]);
   const showHdWorld = game.location === "field";
-  const controlsLocked = !!activity || wakingDay!==null || !worldPresented || !showHdWorld || storageOpen || phoneOpen || !!dialogue || !!cutscene || saveStatus === "loading" || saveStatus === "error" || (showHdWorld && !hdMapReady);
+  const inRoom = hdMotionQa && (game.location==="home" || game.location==="shed");
+  const controlsLocked = !!activity || wakingDay!==null || !worldPresented || (!showHdWorld && !inRoom) || storageOpen || phoneOpen || !!dialogue || !!cutscene || saveStatus === "loading" || saveStatus === "error" || (showHdWorld && !hdMapReady);
   const movementLocked=controlsLocked || !!fishingSession;
+  const [roomShift,setRoomShift]=useState(false);
+  const roomRunning=runMode || roomShift;
+  useEffect(()=>{
+    if(!inRoom || movementLocked)return;
+    const shift=(e:KeyboardEvent)=>{if(e.key==="Shift")setRoomShift(e.shiftKey);};
+    const reset=()=>setRoomShift(false);
+    window.addEventListener("keydown",shift);
+    window.addEventListener("keyup",shift);
+    window.addEventListener("blur",reset);
+    return ()=>{
+      window.removeEventListener("keydown",shift);
+      window.removeEventListener("keyup",shift);
+      window.removeEventListener("blur",reset);
+      reset();
+    };
+  },[inRoom,movementLocked]);
+  const roomTimer = useRef<number|null>(null);
+  const roomInput = useRef<string|null>(null);
+  const stopRoom = useCallback(()=>{
+    if(roomTimer.current!==null)window.clearTimeout(roomTimer.current);
+    roomTimer.current=null;
+    roomInput.current=null;
+  },[]);
+  useEffect(()=>{
+    if(!inRoom || movementLocked)stopRoom();
+    return stopRoom;
+  },[inRoom,movementLocked,stopRoom]);
+  const walkRoom = useCallback((direction:Direction)=>{
+    const current=gameRef.current;
+    if(current.location!=="home" && current.location!=="shed")return;
+    const next=movePlayer(current,direction);
+    gameRef.current=next;
+    setGame(next);
+  },[]);
   const step = useCallback((direction: Direction) => {
     if (movementLocked) return;
-    if (showHdWorld) { hdFrameRef.current?.step(direction); return; }
-  }, [movementLocked, showHdWorld]);
+    if (inRoom) {stopRoom();walkRoom(direction);return;}
+    if (showHdWorld) hdFrameRef.current?.step(direction);
+  }, [movementLocked, showHdWorld, inRoom, stopRoom, walkRoom]);
   const press = useCallback<WalkInput>((id, dir) => {
     if (movementLocked) return;
+    if(inRoom){
+      stopRoom();
+      roomInput.current=id;
+      const tick=()=>{
+        walkRoom(dir);
+        roomTimer.current=window.setTimeout(tick,roomRunning?145:225);
+      };
+      tick();
+      return;
+    }
     if (showHdWorld) {
       if (hdHeldRef.current.get(id) === dir) return;
       hdHeldRef.current.set(id, dir);
       hdFrameRef.current?.move(dir, true);
       return;
     }
-  }, [movementLocked, showHdWorld]);
+  }, [movementLocked, showHdWorld,inRoom,roomRunning,stopRoom,walkRoom]);
   const release = useCallback((id: string) => {
+    if(roomInput.current===id)stopRoom();
     const direction = hdHeldRef.current.get(id);
     if (direction) {
       hdFrameRef.current?.move(direction, false);
       hdHeldRef.current.delete(id);
     }
-  }, []);
+  }, [stopRoom]);
   useLayoutEffect(()=>{ gameRef.current=game; },[game]);
   useEffect(()=>{
     const unlock=()=>audio.unlock();
     const up=(event:KeyboardEvent)=>release(event.key.toLowerCase());
     const clear=()=>{
+      stopRoom();
       for(const id of hdHeldRef.current.keys())release(id);
       audio.pause();
     };
@@ -424,7 +474,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
       clear();
       audio.dispose();
     };
-  },[audio,release]);
+  },[audio,release,stopRoom]);
   const equip=useCallback((next:ToolId)=>{
     if(movementLocked||!game.carriedTools.includes(next))return;
     setGame(current=>equipFarmTool(current,next));
@@ -438,14 +488,14 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
   },[movementLocked,game.equippedTool,game.carriedTools,equip]);
   const transfer=(id:ToolId,direction:"store"|"take")=>{
     if(saveStatus==="loading"||saveStatus==="error")return;
-    const room=atFacility(game,"shed");
+    const room=inRoom?game:atFacility(game,"shed");
     const result=transferTool(room,id,direction);
     if(result.state!==room){const next=restoreField(game,result.state);setGame(next);void persist(next);}
     setToast(result.message);
   };
   const upgrade=()=>{
     if(saveStatus==="loading"||saveStatus==="error")return;
-    const room=atFacility(game,"shed");
+    const room=inRoom?game:atFacility(game,"shed");
     const result=upgradeToolBag(room);
     if(result.state!==room){const next=restoreField(game,result.state);setGame(next);void persist(next);}
     setToast(result.message);
@@ -528,7 +578,12 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
       };
       const transitioned = interactDoor(simulated);
       if (transitioned.location !== "field") {
-        if(isHome)setDialogue({title:"Rumah Yanzen",sleep:true,lines:["Tidur sampai besok pagi? Tanaman yang sudah disiram akan tumbuh."]});
+        if(hdMotionQa){
+          hdHeldRef.current.clear();
+          setHdMapReady(false);
+          setHdHint("");
+          next=transitioned;
+        }else if(isHome)setDialogue({title:"Rumah Yanzen",sleep:true,lines:["Tidur sampai besok pagi? Tanaman yang sudah disiram akan tumbuh."]});
         else setStorageOpen(true);
       }
       else message = isHome ? "Dekati pintu rumah untuk masuk." : "Dekati pintu gudang untuk masuk.";
@@ -575,8 +630,43 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
       window.removeEventListener("blur",restore);
     };
   }, [showHdWorld, hdMapReady, movementLocked, runMode]);
+  const roomAction=useCallback((current:GameState)=>{
+    stopRoom();
+    const target=getActionContext(current);
+    if(target.kind==="door"){
+      const next=interactDoor(current);
+      setHdMapReady(false);
+      gameRef.current=next;
+      setGame(next);
+      void persist(next);
+    }else if(target.kind==="storage")setStorageOpen(true);
+    else if(target.kind==="sleep")setDialogue({title:"Rumah Yanzen",sleep:true,lines:["Tidur sampai besok pagi? Tanaman yang sudah disiram akan tumbuh."]});
+    else if(target.kind==="inspect")setToast(target.text);
+    else setToast("Hadap ke benda yang ingin kamu gunakan.");
+  },[stopRoom,persist]);
+  const roomTap=(x:number,y:number)=>{
+    if(!inRoom||movementLocked)return;
+    stopRoom();
+    const path=planTapRoute(gameRef.current,x,y);
+    if(!path){setToast("Jalur terhalang.");return;}
+    const advance=()=>{
+      const dir=path.steps.shift();
+      if(dir){
+        walkRoom(dir);
+        roomTimer.current=window.setTimeout(advance,roomRunning?145:225);
+        return;
+      }
+      const current=gameRef.current;
+      const next=path.face?{...current,player:{...current.player,dir:path.face}}:current;
+      gameRef.current=next;
+      setGame(next);
+      if(path.interact)roomAction(next);
+    };
+    advance();
+  };
   const action=useCallback(()=>{
     if(controlsLocked) return;
+    if(inRoom){roomAction(gameRef.current);return;}
     if(showHdWorld && !fishingRef.current) {
       hdFrameRef.current?.action();
       return;
@@ -587,7 +677,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
       else if(session.phase==="bite")setFishingPhase(session.id,"reeling");
       return;
     }
-  },[controlsLocked,showHdWorld,finishFishing,setFishingPhase]);
+  },[controlsLocked,showHdWorld,finishFishing,setFishingPhase,inRoom,roomAction]);
   const togglePhone = useCallback(() => {
     if (activity || wakingDay!==null || dialogue || storageOpen || fishingRef.current || saveStatus === "loading" || saveStatus === "error") return;
     setPhoneOpen(o => !o); setPhoneTab("apps"); setSelectedCitizen(null);
@@ -630,7 +720,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
   }, [press, action, togglePhone, phoneOpen, dialogue, storageOpen, equip, swapTool, game.carriedTools, finishFishing]);
   const rest = () => {
     if (phoneOpen || unavailable || !dialogue?.sleep || wakingDay!==null) return;
-    const room=atFacility(game,"home");
+    const room=inRoom?game:atFacility(game,"home");
     if (!canSleep(room)) return;
     const next = restoreField(game,nextDay(room));
     if(!playActivity("sleep",{x:HOME.bed.x,y:HOME.bed.y-.45},()=>{
@@ -709,13 +799,14 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
   const hdPrompt = nearby ? ["Bicara dengan "+display(nearby.name),"BICARA"] :
     hdHint==="warung" ? (warungCounterStaffed(game.minutes) ? ["Bicara dengan Inggit","BICARA"] : ["Warung Inggit tutup","CEK"]) :
     Object.hasOwn(hdPrompts,hdHint) ? hdPrompts[hdHint] : undefined;
-  const actionLabel = fishingSession?
+  const roomTarget=inRoom?getActionContext(game):null;
+  const actionLabel = roomTarget ? (roomTarget.kind==="none"?"Dekati pintu atau perabot":roomTarget.label) : fishingSession?
     fishingSession.phase==="bite"?"Tarik sekarang!":
     fishingSession.phase==="waiting"?"Tunggu sambaran":
     fishingSession.phase==="reeling"?"Sedang menarik ikan":"Melempar kail":
     showHdWorld ? hdPrompt?.[0] ?? (game.equippedTool==="fishing_rod" ? "Hadap ke sungai untuk memancing" : "Hadapkan ke petak atau objek lalu gunakan aksi") :
     "Kembali ke kebun HD";
-  const actionVerb = fishingSession ? (fishingSession.phase==="bite"?"TARIK":fishingSession.phase==="waiting"?"TUNGGU":fishingSession.phase==="reeling"?"MENARIK":"LEMPAR") : hdPrompt?.[1] ?? "AKSI";
+  const actionVerb = roomTarget ? (roomTarget.kind==="door"?"KELUAR":roomTarget.kind==="sleep"?"TIDUR":roomTarget.kind==="storage"?"GUDANG":"CEK") : fishingSession ? (fishingSession.phase==="bite"?"TARIK":fishingSession.phase==="waiting"?"TUNGGU":fishingSession.phase==="reeling"?"MENARIK":"LEMPAR") : hdPrompt?.[1] ?? "AKSI";
   const unavailable = saveStatus === "loading" || saveStatus === "error";
   return <main ref={screenRef} className="yzg-page yzg-page--hd">
     <header className="yzg-header">
@@ -737,6 +828,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
         <button onClick={() => { setPhoneOpen(true); setPhoneTab("farm"); }} disabled={unavailable || !!dialogue}>Buka jurnal</button>
       </section>
       <div className="yzg-viewport yzg-viewport--hd" tabIndex={-1} data-game-focus>
+        {inRoom && worldPresented && <HdRoom running={roomRunning} game={game} onTile={roomTap}/>}
         {showHdWorld && worldPresented && !hdMapError && <HdWorldFrame key={hdAttempt}
           ref={hdFrameRef}
           motionQa={hdMotionQa}
@@ -767,7 +859,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
             {saveStatus !== "error" && <span role="status">Memuat kebun dan progres...</span>}
           </div>
         </div>}
-        {worldPresented && (!showHdWorld || hdMapError) && <div className="yzg-loading">
+        {worldPresented && !inRoom && (!showHdWorld || hdMapError) && <div className="yzg-loading">
           <div className="yzg-loading-copy yzg-hd-recovery" role="alert">
             <strong>{showHdWorld ? hdMapError : "Lokasi tersimpan belum tersedia dalam HD."}</strong>
             {showHdWorld ? <button type="button" onClick={()=>{
@@ -1121,7 +1213,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
       </div>
       <div className="yzg-controls">
         <div className="yzg-action-context">
-          {showHdWorld ? <button type="button" className="yzg-context-button" onClick={action} disabled={controlsLocked} aria-keyshortcuts="E">
+          {showHdWorld || inRoom ? <button type="button" className="yzg-context-button" onClick={action} disabled={controlsLocked} aria-keyshortcuts="E">
             <kbd>E</kbd><span>{actionLabel}</span>
           </button> : <span className="yzg-place-name">{areaTitle(game.location)}</span>}
         </div>

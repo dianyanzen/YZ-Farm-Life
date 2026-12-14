@@ -8,7 +8,7 @@ assert.equal(process.env.YZ_DOCKER_BUILD_MODE,"qa");
 const out = process.argv[2];
 assert.ok(out === "public/game/hd-psl02/assets/motion" || out === "tmp/hd-motion-review");
 await mkdir(out,{recursive:true});
-const json = async path=>JSON.parse(await readFile(path,"utf8"));
+const json = async path=>JSON.parse((await readFile(path,"utf8")).trimStart());
 const digest = bytes=>createHash("sha256").update(bytes).digest("hex");
 const entries = [], sources=new Set(), exportsSeen=new Set();
 async function emit(key,bytes,source,anchor) {
@@ -47,3 +47,26 @@ assert.equal(entries.length,158);
 assert.equal(new Set(entries.map(e=>e.key)).size,158);
 await writeFile(out+"/index.json",JSON.stringify(entries));
 console.log("QA motion inventory",entries.length);
+
+// Keep the room art in the same isolated candidate image as the HD actor.
+const root="game-assets/candidates/environments/psl02/production-masters";
+const roomDir=out.startsWith("tmp/")?"tmp/hd-room-review":"public/game/hd-rooms";
+const rooms=(await json(root+"/manifest.json")).assets.filter(a=>a.sourceFile.startsWith("masters/INT-"));
+assert.equal(rooms.length,29);
+await mkdir(roomDir,{recursive:true});
+const roomIds=new Set();
+for(const row of rooms){
+  const match=/^masters\/(INT-[0-9]{3})-[a-z0-9-]+\.png$/.exec(row.sourceFile);
+  assert.ok(match && !roomIds.has(match[1]),row.sourceFile);
+  const bytes=await readFile(root+"/"+row.sourceFile);
+  assert.equal(digest(bytes),row.sourceSHA256);
+  assert.ok(!sources.has(row.sourceSHA256));
+  sources.add(row.sourceSHA256);
+  roomIds.add(match[1]);
+  const image=sharp(bytes);
+  const meta=await image.metadata();
+  assert.equal(meta.format,"png");
+  assert.equal(meta.pages??1,1);
+  await image.resize({width:1024,height:1024,fit:"inside",withoutEnlargement:true}).png().toFile(roomDir+"/"+match[1]+".png");
+}
+console.log("QA room inventory",roomIds.size);

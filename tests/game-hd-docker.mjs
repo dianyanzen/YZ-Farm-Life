@@ -71,6 +71,14 @@ async function finishDialogue(page) {
   throw new Error('Dialogue did not reach its interaction options');
 }
 const action=page.locator('.yzg-context-button');
+const roomScene=room=>page.locator('svg[data-hd-room="'+room+'"]');
+const roomTile=async(room,x,y)=>{
+  const point=await roomScene(room).evaluate((svg,[x,y])=>{
+    const {x:left,y:top}=new DOMPoint(x*20+10,y*20+10).matrixTransform(svg.getScreenCTM());
+    return {left,top};
+  },[x,y]);
+  await page.touchscreen.tap(point.left,point.top);
+};
 const saved=async (fn, matches = () => true)=>{
   const put=page.waitForResponse(r=>r.url()===base+'/api/game/save'&&r.request().method()==='PUT'&&r.status()===200&&matches(r.request().postDataJSON().data),{timeout:15000});
   await fn();await put;
@@ -503,7 +511,8 @@ try{
     await fixture({hdPosition,day:4,minutes:480,plots:[{x:3,y:8,stage:0,watered:true}],
       poultry:{feed:0,eggs:0,nest:0,fedDay:4},irrigationOpen:false});
     for(const day of [5,6]){
-      await action.filter({hasText:'Istirahat di rumah'}).click();
+      await saved(()=>action.filter({hasText:'Masuk rumah'}).click(),d=>d.location==='home');
+      await roomTile('home',9,7);
       const morning=await saved(()=>page.getByRole('button',{name:'Tidur sampai pagi',exact:true}).click(),d=>d.day===day);
       assert.equal(morning.minutes,380);
       assert.equal(morning.stats.nights,day-4);
@@ -511,7 +520,8 @@ try{
       assert.equal(morning.plots[0].stage,day-4);
       assert.equal(morning.plots[0].watered,day===5);
       await page.locator('.yzg-sleep-scene').waitFor({state:'hidden'});
-      assert.equal(morning.location,'field');
+      assert.equal(morning.location,'home');
+      await saved(()=>roomTile('home',12,13),d=>d.location==='field');
       const frame=await ready();
       await frame.waitForFunction(day=>s.day===day&&s.plots['2,8']?.wet===(day===5)&&s.plots['2,8'].stage===day-4,day);
       await page.getByText(day===5?/Hari 5.*hujan/:/Hari 6.*cerah/).first().waitFor({timeout:5000});
@@ -532,8 +542,21 @@ try{
       const hdPosition={x:room==='shed'?11:3,y:5,dir:'up'};
       await fixture({location:'field',hdPosition,day:1,minutes:480,stats:{...original.stats,xp:50},
         plots:[{x:3,y:8,stage:0,watered:true}],irrigationOpen:false});
-      await action.filter({hasText:room==='shed'?'Buka gudang':'Istirahat di rumah'}).click();
-      assert.equal(await page.locator('.yzg-hd-world-frame').count(),1);
+      const entered=await saved(()=>action.filter({hasText:room==='shed'?'Masuk gudang':'Masuk rumah'}).click(),d=>d.location===room);
+      assert.deepEqual(entered.hdPosition,hdPosition);
+      await roomScene(room).waitFor();
+      await page.reload({waitUntil:'domcontentloaded'});
+      await roomScene(room).waitFor();
+      assert.equal(await page.locator('.yzg-hd-world-frame').count(),0);
+      if(room==='home')await page.setViewportSize({width:390,height:844});
+      await shot('inside-'+room);
+      if(room==='shed'){
+        for(const key of ['ArrowUp','ArrowUp','ArrowUp','ArrowUp','ArrowLeft','ArrowLeft','ArrowLeft','ArrowUp']){
+          await page.keyboard.press(key);
+          await page.waitForTimeout(255);
+        }
+        await action.filter({hasText:'Buka gudang peralatan'}).click();
+      }else await roomTile(room,9,7);
       if(room==='shed'){
         const dialog=page.getByRole('dialog',{name:'Gudang peralatan'});
         const transfer=(tool,name)=>dialog.locator('.yzg-storage-item').filter({hasText:tool}).getByRole('button',{name});
@@ -555,6 +578,8 @@ try{
         check('HD home entry, sleep and crop growth');
       }
       assert.equal(await page.locator('.yzg-phaser-host,main canvas').count(),0);
+      if(room==='home')await page.setViewportSize({width:844,height:390});
+      await saved(()=>roomTile(room,12,13),d=>d.location==='field');
       await ready();
       const restored=(await read()).data;
       assert.equal(restored.location,'field');assert.deepEqual(restored.hdPosition,hdPosition);
