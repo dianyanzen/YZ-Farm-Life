@@ -8,7 +8,6 @@
 .yzg-headsup{background:#223c30;color:#f3e9c8;min-height:45px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 15px;font-family:monospace;font-weight:800;font-size:clamp(.63rem,1.25vw,.92rem);flex-wrap:wrap}
 .yzg-headsup .yzg-bad{color:#ffaf9d}
 .yzg-viewport{position:relative;background:#86b07a;isolation:isolate;display:flex;justify-content:center;overflow:hidden}
-.yzg-viewport canvas{display:block;width:100%;max-height:min(68vh,650px);height:auto;aspect-ratio:3/2;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
 .yzg-toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;background:#224e3de8;color:#fff8dc;padding:10px 17px;border:2px solid #f6da9e;border-radius:9px;font-weight:800;font-size:12px;max-width:min(88%,430px);text-align:center;box-shadow:0 5px 20px #092e2470;pointer-events:none}
 .yzg-notif{position:absolute;right:12px;bottom:12px;z-index:3;max-width:min(90%,320px);display:flex;align-items:center;gap:10px;background:#f5faed;border:2px solid #b2c9a2;color:#244731;padding:10px 12px;border-radius:12px;box-shadow:0 6px 18px #0c2d2480;text-align:left}
 .yzg-notif-icon{font-size:24px}.yzg-notif b{display:block;font-size:12px}.yzg-notif small{display:block;font-size:11px;margin-top:3px;color:#5b765a}
@@ -93,7 +92,6 @@
 .yzg-header h1{font-family:Georgia,serif;font-size:clamp(1.5rem,3vw,2.2rem);margin:2px 0}
 .yzg-shell{border-radius:8px;border-color:#514c36}
 .yzg-viewport{background:#293f32}
-.yzg-viewport canvas{max-height:min(62dvh,525px)}
 .yzg-objective{padding:7px 12px}
 .yzg-objective p{font-size:12px;margin:0}
 .yzg-tools button.active{background:#f5d38d;border-color:#875a35}
@@ -142,8 +140,6 @@
 .yzg-page:fullscreen .yzg-header,.yzg-page:fullscreen .yzg-disclaimer{display:none}
 .yzg-page:fullscreen .yzg-shell{max-width:none;width:100%;min-height:100%;border:0;border-radius:0;display:flex;flex-direction:column}
 .yzg-page:fullscreen .yzg-viewport{flex:1;min-height:180px}
-.yzg-page:fullscreen .yzg-viewport canvas{width:100%;height:100%;max-height:calc(100dvh - 210px);object-fit:contain}
-@media(max-width:849px){.yzg-page:fullscreen .yzg-viewport canvas{max-height:calc(100dvh - 340px)}}
 
 /* Context action and persistent, keyboard/mobile-friendly toolbelt. */
 .yzg-action-context{flex:1 0 100%;border-left:4px solid #af8746;padding:6px 10px;background:#fff9e7;border-radius:6px;font:12px/1.5 Arial,sans-serif;color:#485743}
@@ -208,7 +204,6 @@
 }
 
 /* Pasirluyu living-world UI: immersive route discovery and social presence. */
-.yzg-viewport canvas{touch-action:manipulation}
 .yzg-action-context small{color:#6e7b5f;font-size:10px}
 .yzg-local-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
   margin:10px 0;padding:9px;border:1px solid #cbd9c4;border-radius:10px;background:#edf3e7}
@@ -275,53 +270,48 @@ button.yzg-world-village:hover{background:#eef2df;border-color:#9eae8e}
   .yzg-world-village span.playable,.yzg-world-village span.planned{font-size:9px}
 }
 
-/* Phaser renders the scene in a second canvas without replacing the model. */
-.yzg-phaser-host{position:absolute;inset:0;z-index:1;overflow:hidden;transition:opacity .15s linear}
-.yzg-viewport .yzg-phaser-host canvas,.yzg-page:fullscreen .yzg-phaser-host canvas{max-height:none;image-rendering:auto;cursor:pointer}
 .yzg-hd-world-frame{position:absolute;inset:0;z-index:1;display:block;flex:1 1 auto;min-width:0;min-height:0;width:100%;height:100%;border:0;background:transparent}
 .yzg-viewport--hd{aspect-ratio:2/1;max-height:min(68vh,650px);align-items:center}
-.yzg-viewport--hd>canvas{display:none}
 @media(max-width:849px){.yzg-viewport--hd{max-height:62dvh}}
 .yzg-page:fullscreen .yzg-viewport--hd{aspect-ratio:auto}
 
-/* Phaser prototype: the field stays primary; detailed goals, status and controls live in YZ Phone. */
-.yzg-page--phaser .yzg-objective,
-.yzg-page--phaser .yzg-farm-guidance,
-.yzg-page--phaser .yzg-home-hint,
-.yzg-page--phaser .yzg-footer{display:none}
-.yzg-page--phaser .yzg-headsup{min-height:36px;padding:7px 12px;gap:10px;font-size:12px}
-.yzg-page--phaser .yzg-headsup>span:nth-child(3),
-.yzg-page--phaser .yzg-headsup>span:nth-child(4){display:none}
-.yzg-page--phaser .yzg-controls{gap:8px;padding:8px 12px}
-.yzg-page--phaser .yzg-action-context{flex:1 1 150px;border:0;background:transparent;padding:3px 0;font-size:12px}
-.yzg-page--phaser .yzg-action-context small{display:none}
-.yzg-page--phaser .yzg-tool-status small{display:none}
-.yzg-page--phaser .yzg-viewport{background:#263c2e}
-.yzg-page--phaser .yzg-phone-card{line-height:1.55}
+/* The HD field stays primary; detailed goals, status and controls live in YZ Phone. */
+.yzg-page--hd .yzg-objective,
+.yzg-page--hd .yzg-farm-guidance,
+.yzg-page--hd .yzg-home-hint,
+.yzg-page--hd .yzg-footer{display:none}
+.yzg-page--hd .yzg-headsup{min-height:36px;padding:7px 12px;gap:10px;font-size:12px}
+.yzg-page--hd .yzg-headsup>span:nth-child(3),
+.yzg-page--hd .yzg-headsup>span:nth-child(4){display:none}
+.yzg-page--hd .yzg-controls{gap:8px;padding:8px 12px}
+.yzg-page--hd .yzg-action-context{flex:1 1 150px;border:0;background:transparent;padding:3px 0;font-size:12px}
+.yzg-page--hd .yzg-action-context small{display:none}
+.yzg-page--hd .yzg-tool-status small{display:none}
+.yzg-page--hd .yzg-viewport{background:#263c2e}
+.yzg-page--hd .yzg-phone-card{line-height:1.55}
 @media(max-width:600px){
-  .yzg-page--phaser .yzg-header{display:none}
-  .yzg-page--phaser .yzg-headsup{font-size:11px;padding:6px 8px}
-  .yzg-page--phaser .yzg-toolbelt{flex:1 1 100%}
-  .yzg-page--phaser .yzg-action-context{font-size:11px}
-  .yzg-page--phaser .yzg-controls{padding:6px 8px}
+  .yzg-page--hd .yzg-header{display:none}
+  .yzg-page--hd .yzg-headsup{font-size:11px;padding:6px 8px}
+  .yzg-page--hd .yzg-toolbelt{flex:1 1 100%}
+  .yzg-page--hd .yzg-action-context{font-size:11px}
+  .yzg-page--hd .yzg-controls{padding:6px 8px}
 }
 
 /* The Phaser game fills the browser tab by default; native fullscreen stays user-initiated. */
-.yzg-page--phaser:not(:fullscreen){height:100vh;height:100dvh;min-height:0;padding:0;overflow:hidden;display:flex;flex-direction:column}
-.yzg-page--phaser:not(:fullscreen) .yzg-header,
-.yzg-page--phaser:not(:fullscreen) .yzg-disclaimer{display:none}
-.yzg-page--phaser:not(:fullscreen) .yzg-shell{width:100%;height:100%;min-height:0;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;display:flex;flex:1 1 auto;flex-direction:column}
-.yzg-page--phaser:not(:fullscreen) .yzg-headsup{flex:0 0 auto}
-.yzg-page--phaser:not(:fullscreen) .yzg-viewport{flex:1 1 auto;min-height:0}
-.yzg-page--phaser:not(:fullscreen) .yzg-viewport--hd{max-height:none;aspect-ratio:auto}
-.yzg-page--phaser:not(:fullscreen) .yzg-viewport>canvas{max-height:100%}
+.yzg-page--hd:not(:fullscreen){height:100vh;height:100dvh;min-height:0;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.yzg-page--hd:not(:fullscreen) .yzg-header,
+.yzg-page--hd:not(:fullscreen) .yzg-disclaimer{display:none}
+.yzg-page--hd:not(:fullscreen) .yzg-shell{width:100%;height:100%;min-height:0;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;display:flex;flex:1 1 auto;flex-direction:column}
+.yzg-page--hd:not(:fullscreen) .yzg-headsup{flex:0 0 auto}
+.yzg-page--hd:not(:fullscreen) .yzg-viewport{flex:1 1 auto;min-height:0}
+.yzg-page--hd:not(:fullscreen) .yzg-viewport--hd{max-height:none;aspect-ratio:auto}
 
 @media(min-width:850px){
-  .yzg-page--phaser .yzg-headsup>span:nth-child(3),
-  .yzg-page--phaser .yzg-headsup>span:nth-child(4){display:inline}
-  .yzg-page--phaser .yzg-footer{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px}
-  .yzg-page--phaser .yzg-buttons button:focus-visible,
-  .yzg-page--phaser .yzg-toolbelt button:focus-visible{outline:2px solid #23583d;outline-offset:2px}
+  .yzg-page--hd .yzg-headsup>span:nth-child(3),
+  .yzg-page--hd .yzg-headsup>span:nth-child(4){display:inline}
+  .yzg-page--hd .yzg-footer{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px}
+  .yzg-page--hd .yzg-buttons button:focus-visible,
+  .yzg-page--hd .yzg-toolbelt button:focus-visible{outline:2px solid #23583d;outline-offset:2px}
 }
 
 .yzg-page dialog :is(summary,input,select,textarea):focus-visible{
@@ -356,23 +346,23 @@ button.yzg-world-village:hover{background:#eef2df;border-color:#9eae8e}
 .yzg-master-minimap>div:first-child{grid-column:2}
 .yzg-master-minimap>div:last-child{grid-column:2}
 @media(max-width:700px){
-.yzg-page--phaser:not(:fullscreen){height:100svh}
-.yzg-page--phaser .yzg-headsup{display:grid;grid-template-columns:minmax(0,1fr) auto auto;height:38px;box-sizing:border-box;align-content:center;white-space:nowrap;font-variant-numeric:tabular-nums}
-.yzg-page--phaser .yzg-headsup>span{overflow:hidden;text-overflow:ellipsis}
-.yzg-page--phaser .yzg-action-context{height:42px;box-sizing:border-box;display:flex;align-items:center;min-width:0;flex:0 0 100%}
-.yzg-page--phaser .yzg-context-button{height:38px;max-width:100%;overflow:hidden}
-.yzg-page--phaser .yzg-toolbelt .yzg-tools,.yzg-page--phaser .yzg-buttons{max-width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
-  .yzg-page--phaser .yzg-buttons{width:100%;min-width:0;flex-wrap:wrap;overflow:visible;white-space:normal;justify-content:space-between}
-.yzg-page--phaser .yzg-tools button,.yzg-page--phaser .yzg-buttons button{flex-shrink:0}
+.yzg-page--hd:not(:fullscreen){height:100svh}
+.yzg-page--hd .yzg-headsup{display:grid;grid-template-columns:minmax(0,1fr) auto auto;height:38px;box-sizing:border-box;align-content:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.yzg-page--hd .yzg-headsup>span{overflow:hidden;text-overflow:ellipsis}
+.yzg-page--hd .yzg-action-context{height:42px;box-sizing:border-box;display:flex;align-items:center;min-width:0;flex:0 0 100%}
+.yzg-page--hd .yzg-context-button{height:38px;max-width:100%;overflow:hidden}
+.yzg-page--hd .yzg-toolbelt .yzg-tools,.yzg-page--hd .yzg-buttons{max-width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+  .yzg-page--hd .yzg-buttons{width:100%;min-width:0;flex-wrap:wrap;overflow:visible;white-space:normal;justify-content:space-between}
+.yzg-page--hd .yzg-tools button,.yzg-page--hd .yzg-buttons button{flex-shrink:0}
 }
 .yzg-page button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .yzg-dpad button{touch-action:none}.yzg-arrow{display:inline-block;font-size:0;width:15px;height:13px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .left .yzg-arrow{transform:rotate(-90deg)}.right .yzg-arrow{transform:rotate(90deg)}.down .yzg-arrow{transform:rotate(180deg)}
 @media(max-width:700px){
-.yzg-page--phaser .yzg-buttons .yzg-phone-trigger{order:-1;min-width:91px;position:sticky;left:0;z-index:1}
-.yzg-page--phaser .yzg-buttons button,.yzg-page--phaser .yzg-tool-switch button{min-height:44px;min-width:44px}
-.yzg-page--phaser .yzg-dpad{grid-template:repeat(3,44px)/repeat(3,44px);gap:2px}
-.yzg-page--phaser .yzg-dpad button{width:44px;height:44px;touch-action:none}
+.yzg-page--hd .yzg-buttons .yzg-phone-trigger{order:-1;min-width:91px;position:sticky;left:0;z-index:1}
+.yzg-page--hd .yzg-buttons button,.yzg-page--hd .yzg-tool-switch button{min-height:44px;min-width:44px}
+.yzg-page--hd .yzg-dpad{grid-template:repeat(3,44px)/repeat(3,44px);gap:2px}
+.yzg-page--hd .yzg-dpad button{width:44px;height:44px;touch-action:none}
 }
 
 .yzg-sleep-scene {position:absolute;inset:0;z-index:30;display:grid;align-content:center;justify-items:center;gap:6px;background:#182836;color:#fff1ca;animation:yzg-rest 1.8s both}
@@ -694,47 +684,50 @@ button.yzg-world-village:hover{background:#eef2df;border-color:#9eae8e}
 
 /* Keep three starter tools readable without hiding the active one past the edge. */
 @media (max-width:700px), (pointer:coarse) and (max-height:520px) {
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-toolbelt .yzg-tools button span{display:none}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-toolbelt .yzg-tools button{
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-toolbelt .yzg-tools button span{display:none}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-toolbelt .yzg-tools button{
     flex:1 0 88px;justify-content:center;white-space:normal;line-height:1.15;min-width:0;padding:4px;
   }
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-tools button:only-child{flex-grow:0}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons .yzg-key-tip{display:none}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-tools button:only-child{flex-grow:0}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-buttons .yzg-key-tip{display:none}
 }
 
 @media (max-width:700px) and (orientation:portrait) {
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons button,.yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons .yzg-phone-trigger{
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-buttons button,.yzg-page--hd:has(.yzg-viewport--hd) .yzg-buttons .yzg-phone-trigger{
     min-width:0;padding:3px;white-space:normal;position:static;font-size:11px;
   }
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons [role]{grid-column:1/-1}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-buttons [role]{grid-column:1/-1}
 }
 
 /* Landscape phones share one bottom strip for movement, tools and actions. */
 @media (orientation:landscape) and (max-height:520px) and (pointer:coarse) {
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-shell{
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-shell{
     display:grid;grid-template-columns:152px minmax(0,1fr) 96px;
     grid-template-rows:auto minmax(0,1fr) 146px auto;
     background:#e4e9d7;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);
   }
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-headsup{grid-column:1/-1;grid-row:1}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-viewport--hd{grid-column:1/-1;grid-row:2;min-height:0}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-shell>.yzg-touch{display:contents}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-dpad{grid-column:1;grid-row:3;place-self:center;grid-template:repeat(3,44px)/repeat(3,44px)}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-run,.yzg-page--phaser:has(.yzg-viewport--hd) .yzg-action{grid-column:3;grid-row:3;margin:0;justify-self:center}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-run{align-self:start;margin-top:6px}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-action{align-self:end;margin-bottom:12px}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-shell>.yzg-controls{
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-headsup{grid-column:1/-1;grid-row:1}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-viewport--hd{grid-column:1/-1;grid-row:2;min-height:0}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-shell>.yzg-touch{display:contents}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-dpad{grid-column:1;grid-row:3;place-self:center;grid-template:repeat(3,44px)/repeat(3,44px)}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-run,.yzg-page--hd:has(.yzg-viewport--hd) .yzg-action{grid-column:3;grid-row:3;margin:0;justify-self:center}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-run{align-self:start;margin-top:6px}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-action{align-self:end;margin-bottom:12px}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-shell>.yzg-controls{
     grid-column:2;grid-row:3;display:grid;grid-template-rows:40px 48px 48px;
     grid-template-columns:minmax(0,1fr);gap:2px;padding:3px 5px;
   }
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-error{grid-column:1/-1}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-tool-status{display:none}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-toolbelt{flex-wrap:nowrap;gap:4px}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-toolbelt .yzg-tools,.yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons{
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-error{grid-column:1/-1}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-tool-status{display:none}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-toolbelt{flex-wrap:nowrap;gap:4px}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-toolbelt .yzg-tools,.yzg-page--hd:has(.yzg-viewport--hd) .yzg-buttons{
     width:100%;min-width:0;flex-wrap:nowrap;gap:4px;overflow-x:auto;align-items:center;padding:2px;
   }
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons button{flex:1 0 62px;min-height:44px;padding:3px;font-size:11px}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-buttons .yzg-phone-trigger{min-width:76px}
-  .yzg-page--phaser:has(.yzg-viewport--hd) .yzg-tool-switch button{width:44px}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-buttons button{flex:1 0 62px;min-height:44px;padding:3px;font-size:11px}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-buttons .yzg-phone-trigger{min-width:76px}
+  .yzg-page--hd:has(.yzg-viewport--hd) .yzg-tool-switch button{width:44px}
 }
+
+.yzg-hd-recovery strong {font-size:clamp(1rem,3vw,1.6rem);line-height:1.3}
+.yzg-hd-recovery button {min-height:44px;padding:10px 20px;color:#183e31;background:#fff2c8;border:2px solid #a67c43;border-radius:8px;cursor:pointer}

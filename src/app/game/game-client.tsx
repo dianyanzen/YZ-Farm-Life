@@ -1,34 +1,24 @@
 "use client";
-
-import { IYAN_QUEST_TITLE, POULTRY, eggsAvailableForIyan, interactPoultry, iyanDialogue, poultryStock } from "@/lib/game/model";
+import { IYAN_QUEST_TITLE, POULTRY, eggsAvailableForIyan, interactPoultry, poultryStock } from "@/lib/game/model";
 import { WARUNG_PRODUCT_ICONS } from "@/lib/game/merchant-product-assets";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import NextImage from "next/image";
 import { useRouter } from "next/navigation";
 import { castAtRiver,castRod,finishFishingAttempt,marketTrade,isMarketMerchant,FISH_IDS,FISH_MARKET,hasSluiceMemory,type RiverFishId,type FishingOutcome } from "@/lib/game/model";
-import { acceptOrder, facing, GameState, FarmTool, meetNpc, movePlayer,
-  atMarketCounter, marketCounterOpen, atWarungCounter, buyWarungItem, WARUNG_MENU, type WarungItem, HOME, warungCounterStaffed, RESIDENT_HOMES, newGame, nextDay, NPCS, NPC_SOULS, npcHere, npcWhere, areaTitle, AREAS, ROUTE_BARRIERS, ROUTE_PORTALS, edgeTile, isOutdoorLocation, weatherForDay, timeGreeting, safeLoad, interactDoor, canSleep, chooseSocial, bondLevel, bondLabel, playerLevel, applyFarmTool, Direction, chapterJournal,
-  choosePhoto, getActionContext, interactionHitboxAt, irrigateGarden, farmOverview, sellableCucumbers, equipFarmTool, cycleFarmTool, transferTool, upgradeToolBag, bagCapacity, TOOL_CATALOG, toolName, formatGameRupiah, advanceOutdoorSteps, type ToolId, type PhotoChoice, type SocialChoice, type Dialogue } from "@/lib/game/model";
-import { activityAssets, activityDuration, type ActivityAnchor, type CharacterActivity, type CharacterActivityId } from "@/lib/game/character-activities";
-import { outdoorSources } from "@/lib/game/modular-outdoor";
+import { acceptOrder, GameState, FarmTool, meetNpc,
+  atMarketCounter, atWarungCounter, buyWarungItem, WARUNG_MENU, type WarungItem, HOME, SHED, warungCounterStaffed, newGame, nextDay, NPCS, NPC_SOULS, npcHere, npcWhere, areaTitle, AREAS, ROUTE_BARRIERS, weatherForDay, timeGreeting, safeLoad, interactDoor, canSleep, chooseSocial, bondLevel, bondLabel, playerLevel, applyFarmTool, Direction, chapterJournal,
+  choosePhoto, irrigateGarden, farmOverview, sellableCucumbers, equipFarmTool, cycleFarmTool, transferTool, upgradeToolBag, bagCapacity, TOOL_CATALOG, toolName, formatGameRupiah, advanceOutdoorSteps, type ToolId, type PhotoChoice, type SocialChoice, type Dialogue } from "@/lib/game/model";
+import { activityDuration, type ActivityAnchor, type CharacterActivity, type CharacterActivityId } from "@/lib/game/character-activities";
 import { marketItemAssets } from "@/lib/game/market-art";
-import { farmEffectAssets } from "@/lib/game/farm-effect-art";
-import { type WorldArt } from "@/lib/game/draw-world";
-import { yanzenIdleCandidates } from "@/lib/game/yanzen-sprite";
-import { a01RuntimeQaAssets } from "@/lib/game/a01-runtime-qa";
-import { npcAtomicQaAssets } from "@/lib/game/atomic-npc-motion";
-import { YANZEN_MODULAR_INTERIORS_ENABLED, yanzenInteriorAssets } from "@/lib/game/yanzen-interior-art";
 import { START_LOCATION } from "@/lib/game/bandung-locations";
 import WorldRegionDirectory from "./world-region-directory";
-import type { PhaserFieldAdapter } from "@/lib/game/phaser-world";
-import { FieldEngine, type ToolUse, type WorldPick } from "@/lib/game/field-engine";
-import { planTapRoute, type TapRoute } from "@/lib/game/tap-navigation";
+import { FieldAudio } from "@/lib/game/field-audio";
 import CharacterGallery from "./character-gallery";
 import PhoneChronicle from "./phone-chronicle";
 import GameDialog from "./game-dialog";
 import type { ResidentProfile } from "@/lib/game/resident-profile";
 import {approvedLegacyId,conservativeDisplayMatch} from "@/lib/game/legacy-identity";
-import { questObjective, questTalk, questTalks, tales, followUpTales, followUpTalk, followUpAvailable, inspectFollowUpProp } from "@/lib/game/personal-quests";
+import { questObjective, questTalk, questTalks, tales, followUpTales, followUpTalk, followUpAvailable } from "@/lib/game/personal-quests";
 import DialoguePanel, { A01PhonePortrait, A01ProfileFace, A01SpecialPortrait, Portrait, ResidentPortrait } from "./dialogue-panel";
 import ToolWarehouse from "./tool-warehouse";
 import SluiceCutscene from "./sluice-cutscene";
@@ -40,7 +30,6 @@ import { applyHdPoultryAction } from "@/lib/game/hd-poultry";
 import { buyHdWarungItem, interactHdWarung, sellHdEggsToInggit } from "@/lib/game/hd-warung";
 import {planFishingSession,fishingCatchSucceeds,FISHING_CAST_MS,FISHING_BITE_WINDOW_MS,FISHING_REEL_MS,type FishingPhase,type FishingPlan} from "@/lib/game/fishing-session";
 import "./game.css";
-
 type PhoneTab = "apps" | "chat" | "farm" | "chronicle" | "memories" | "ikd" | "map" | "friends" | "stats" | "characters" | "guide";
 type SaveStatus = "loading" | "ready" | "saving" | "saved" | "error";
 type ActiveFishing=FishingPlan & {id:number;phase:FishingPhase;phaseAt:number};
@@ -60,8 +49,6 @@ const APPS: { id: PhoneTab; name: string; icon: string }[] = [
 function timeLabel(minutes: number) {
   return String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
 }
-const compass: Record<Direction, string> = {up:"Utara",right:"Timur",down:"Selatan",left:"Barat"};
-type WorldRoute = TapRoute & { resident?: typeof NPCS[number]["id"] };
 type WalkInput = (id: string, direction: Direction) => void;
 function DirectionButton({ direction, label, symbol, press, release, step }: {
   direction: Direction; label: string; symbol: string; press: WalkInput;
@@ -90,21 +77,25 @@ function DirectionButton({ direction, label, symbol, press, release, step }: {
     onLostPointerCapture={() => release(id)}
     onClick={event => { if (event.detail === 0) step(direction); }}><span aria-hidden="true" className="yzg-arrow">{symbol}</span></button>;
 }
-
+// Use the shared interaction checks without switching to a second world renderer.
+function atFacility(game:GameState,location:"home"|"shed"):GameState {
+  const target=location==="home"?HOME.bed:SHED.rack;
+  return {...game,location,player:{x:target.x,y:target.y+1,dir:"up"}};
+}
+function restoreField(game:GameState,result:GameState):GameState {
+  return {...result,location:game.location,player:game.player};
+}
 const hdPrompts: Record<string, [string,string]> = {
-  home:["Masuk rumah","MASUK"], shed:["Masuk gudang","MASUK"],
+  home:["Istirahat di rumah","TIDUR"], shed:["Buka gudang","GUDANG"],
   faucet:["Periksa keran irigasi","KERAN"], nursery:["Periksa persemaian","CEK"],
   feeder:["Beri makan ayam","PAKAN"], coop:["Periksa telur","AMBIL"],
   fish:["Lempar kail","PANCING"], hoe:["Cangkul tanah","CANGKUL"],
   water:["Siram tanaman","SIRAM"], plant:["Tanam benih","TANAM"],
   harvest:["Panen tanaman","PANEN"], farm:["Pilih alat untuk petak ini","ALAT"],
 };
-
-export default function GameClient({ engine = "canvas", residents = [], initialMap = "hd", hdMotionQa = false }: {
-  engine?: "canvas" | "phaser";
+export default function GameClient({ residents = [], hdMotionQa = false }: {
   residents?: readonly ResidentProfile[];
   hdMotionQa?: boolean;
-  initialMap?: "hd" | "classic";
 }) {
   const router = useRouter();
   const screenRef = useRef<HTMLElement>(null);
@@ -134,87 +125,15 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       window.removeEventListener("keydown", shortcut);
     };
   }, [toggleFullscreen]);
-  const [art, setArt] = useState<WorldArt>({});
-  const [field] = useState(() => new FieldEngine());
-  const tapRoute = useRef<WorldRoute | null>(null);
-  const queuedKeys = useRef<Direction[]>([]);
-  const finishTap = useRef<(() => void) | null>(null);
+  const [audio] = useState(() => new FieldAudio());
   const [sound, setSound] = useState(true);
   const [runMode, setRunMode] = useState(false);
-  const [swing, setSwing] = useState<ToolUse | null>(null);
-  useEffect(() => {
-    let active = true;
-    const sources = { ...Object.fromEntries(RESIDENT_HOMES.map(home=>[home.location,"residences/"+home.location+".png"])), people: "characters/stage1.png", gaits: "characters/yanzen-gaits.png", turns: "characters/yanzen-turns.png",
-      rumahDay: "pasirluyu/rumah-yanzen-interior-day.svg", rumahEvening: "pasirluyu/rumah-yanzen-interior-evening.svg",
-      gudangInterior: "pasirluyu/gudang-interior.svg" };
-    for (const [key, path] of Object.entries(sources)) {
-      const image = new Image();
-      image.onload = () => { if (active) setArt(previous => ({ ...previous, [key]: image })); };
-      image.src = "/game/assets/" + path;
-    }
-    for (const [key,path] of Object.entries(YANZEN_MODULAR_INTERIORS_ENABLED ? yanzenInteriorAssets : {})) {
-      const image = new Image();
-      image.onload = () => {
-        if (active) setArt(previous => ({...previous,roomAssets:{...previous.roomAssets,[key]:image}}));
-      };
-      image.src = "/game/assets/" + path;
-    }
-    for (const [key,path] of Object.entries(farmEffectAssets)) {
-      const image = new Image();
-      image.onload = () => { if(active)setArt(previous=>({...previous,effects:{...previous.effects,[key]:image}})); };
-      image.src = "/game/assets/"+path;
-    }
-    for (const [key,path] of Object.entries({...activityAssets,...yanzenIdleCandidates,...a01RuntimeQaAssets(),...npcAtomicQaAssets()})) {
-      const image = new Image();
-      image.onload = () => { if(active)setArt(previous=>({...previous,activityAssets:{...previous.activityAssets,[key]:image}})); };
-      image.src = path.startsWith("/") ? path : "/game/assets/"+path;
-    }
-    for (const [key,path] of Object.entries(outdoorSources)) {
-      const image = new Image();
-      image.onload = () => {
-        if (active) setArt(previous => ({...previous,outdoor:{...previous.outdoor,[key]:image}}));
-      };
-      image.src = "/game/assets/" + path;
-    }
-    return () => { active = false; };
-  }, []);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const phaserHostRef = useRef<HTMLDivElement>(null);
-  const phaserAdapterRef = useRef<PhaserFieldAdapter | null>(null);
-  const [phaserReady, setPhaserReady] = useState(false);
-  const [phaserError, setPhaserError] = useState("");
-  useEffect(() => {
-    if (engine !== "phaser") return;
-    const host = phaserHostRef.current;
-    if (!host) return;
-    let active = true;
-    void import("@/lib/game/phaser-world")
-      .then(module => module.mountPhaserWorld(host))
-      .then(mounted => {
-        if (!active) { mounted.destroy(); return; }
-        phaserAdapterRef.current = mounted;
-        field.setRenderer(mounted);
-        setPhaserReady(true);
-      }).catch(error => {
-        if (!active) return;
-        console.error("Phaser bootstrap failed; Canvas 2D remains available.", error);
-        setPhaserError("Tampilan utama belum berhasil dibuka. Sementara kamu bisa bermain dengan tampilan ringan.");
-        field.setRenderer(null);
-        setPhaserReady(false);
-      });
-    return () => {
-      active = false;
-      field.setRenderer(null);
-      phaserAdapterRef.current?.destroy();
-      phaserAdapterRef.current = null;
-    };
-  }, [engine, field]);
   const queueRef = useRef<Promise<void>>(Promise.resolve());
   const saveLockedRef = useRef(false);
   const resetInFlightRef = useRef(false);
   const saveRevisionRef = useRef<string | null>(null);
   const [game, setGame] = useState<GameState>(() => newGame());
-  const [hdMapEnabled, setHdMapEnabled] = useState(initialMap === "hd");
+  const [hdAttempt,setHdAttempt] = useState(0);
   const [hdMapError, setHdMapError] = useState("");
   const [hdMapReady, setHdMapReady] = useState(false);
   const hdFrameRef = useRef<HdWorldHandle>(null);
@@ -222,8 +141,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   const [userId, setUserId] = useState<string | null>(null);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("loading");
   const [worldPresented, setWorldPresented] = useState(false);
-  const readyToPresent = (saveStatus === "ready" || saveStatus === "saving" || saveStatus === "saved") &&
-    (engine === "canvas" || phaserReady || !!phaserError);
+  const readyToPresent = saveStatus === "ready" || saveStatus === "saving" || saveStatus === "saved";
   useEffect(() => {
     if (!readyToPresent) return;
     let next = 0;
@@ -244,7 +162,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   const [dialogue, setDialogue] = useState<Dialogue | null>(null);
   const [cutscene, setCutscene] = useState<"sluice-open"|"sluice-replay"|null>(null);
   const [toast, setToast] = useState("");
-
   useEffect(() => {
     let active = true;
     (async () => {
@@ -284,7 +201,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
           setSaveStatus("error"); saveLockedRef.current = true;
           return;
         }
-        field.reset(loaded.player);
         setGame(loaded);
       }
       setUserId(id); setSaveStatus("ready");
@@ -292,8 +208,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       if(active){console.error("[game] Cannot load save",e);setErrorText("Catatan perjalananmu belum bisa dibuka. Progres lama tetap aman; coba masuk lagi.");setSaveStatus("error"); saveLockedRef.current = true;}
     });
     return () => { active = false; };
-  }, [router, field]);
-
+  }, [router]);
   const persist = useCallback((snapshot: GameState) => {
     if (!userId || saveLockedRef.current || resetInFlightRef.current) return;
     const next = queueRef.current.then(async () => {
@@ -329,7 +244,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     queueRef.current = next;
     return next;
   }, [userId]);
-
   // Fishing timers exist only while a cast is active. A reload never restores
   // a hooked fish; the cost of the bait and total attempts remain in the save.
   const gameRef=useRef(game);
@@ -363,13 +277,13 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       if(fishingRef.current?.id!==id)return;
       if(phase==="casting")setFishingPhase(id,"waiting");
       else if(phase==="waiting"){
-        if(fishingRef.current.willBite){field.audio.hit("water",.35);setFishingPhase(id,"bite");}
+        if(fishingRef.current.willBite){audio.hit("water",.35);setFishingPhase(id,"bite");}
         else finishFishing(id,"no_bite");
       }else if(phase==="bite")finishFishing(id,"late");
-      else {const landed=fishingCatchSucceeds(Math.random());if(landed)field.audio.hit("harvest",.3);finishFishing(id,landed?"caught":"escaped",fishingRef.current.species);}
+      else {const landed=fishingCatchSucceeds(Math.random());if(landed)audio.hit("harvest",.3);finishFishing(id,landed?"caught":"escaped",fishingRef.current.species);}
     },delay);
     return ()=>window.clearTimeout(timeout);
-  },[fishingSession,finishFishing,setFishingPhase,field]);
+  },[fishingSession,finishFishing,setFishingPhase,audio]);
   useEffect(()=>{
     if(!fishingNotice)return;
     const t=window.setTimeout(()=>setFishingNotice(null),2900);
@@ -382,7 +296,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     document.addEventListener("visibilitychange",cancelHidden);
     return ()=>document.removeEventListener("visibilitychange",cancelHidden);
   },[finishFishing]);
-
   const logout = useCallback(async () => {
     try {
       if (userId) {
@@ -400,7 +313,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       saveLockedRef.current = true;
     }
   }, [game, persist, router, userId]);
-
   const resetGame = useCallback(async () => {
     if (!userId || resetInFlightRef.current || saveLockedRef.current ||
         saveStatus === "loading" || saveStatus === "saving" || saveStatus === "error") return;
@@ -428,7 +340,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       resetInFlightRef.current = false;
     }
   }, [userId, saveStatus]);
-
   useEffect(() => {
     if (!userId || typeof BroadcastChannel === "undefined") return;
     const channel = new BroadcastChannel("yz-farm-progress");
@@ -439,19 +350,16 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     };
     return () => channel.close();
   }, [userId]);
-
   useEffect(() => {
     if (!userId || saveLockedRef.current || resetInFlightRef.current) return;
     const t = window.setTimeout(() => { void persist(game); }, 1300);
     return () => window.clearTimeout(t);
   }, [game, userId, persist]);
-
   useEffect(() => {
     if (!toast) return;
     const t = window.setTimeout(() => setToast(""), 4600);
     return () => window.clearTimeout(t);
   }, [toast]);
-
   const [wakingDay,setWakingDay]=useState<number|null>(null);
   useEffect(()=>{
     if(wakingDay===null)return;
@@ -471,152 +379,52 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     },activityDuration(id));
     return true;
   },[]);
-  const showHdWorld = game.location === "field" && hdMapEnabled;
-  const controlsLocked = !!activity || wakingDay!==null || !worldPresented || storageOpen || phoneOpen || !!dialogue || !!cutscene || saveStatus === "loading" || saveStatus === "error" || (showHdWorld && !hdMapReady);
+  const showHdWorld = game.location === "field";
+  const controlsLocked = !!activity || wakingDay!==null || !worldPresented || !showHdWorld || storageOpen || phoneOpen || !!dialogue || !!cutscene || saveStatus === "loading" || saveStatus === "error" || (showHdWorld && !hdMapReady);
   const movementLocked=controlsLocked || !!fishingSession;
   const step = useCallback((direction: Direction) => {
     if (movementLocked) return;
     if (showHdWorld) { hdFrameRef.current?.step(direction); return; }
-    tapRoute.current = null;
-    queuedKeys.current.push(direction);
   }, [movementLocked, showHdWorld]);
-
-  const crossing = useRef<{next: GameState; message: string} | null>(null);
-  const queueCrossing = useCallback((current: GameState, next: GameState, dir: Direction, message: string) => {
-    if (crossing.current) return;
-    crossing.current = {next,message};
-    queuedKeys.current.length = 0;
-    field.held.clear();
-    tapRoute.current = null;
-    field.aim({...facing({...current.player,dir}),dir});
-  }, [field]);
   const press = useCallback<WalkInput>((id, dir) => {
-    if (movementLocked || crossing.current) return;
+    if (movementLocked) return;
     if (showHdWorld) {
       if (hdHeldRef.current.get(id) === dir) return;
       hdHeldRef.current.set(id, dir);
       hdFrameRef.current?.move(dir, true);
       return;
     }
-    if (field.held.get(id) === dir) return;
-    tapRoute.current = null;
-    if (!field.held.size) queuedKeys.current.push(dir);
-    field.held.set(id, dir);
-  }, [movementLocked, field, showHdWorld]);
+  }, [movementLocked, showHdWorld]);
   const release = useCallback((id: string) => {
-    field.held.delete(id);
     const direction = hdHeldRef.current.get(id);
     if (direction) {
       hdFrameRef.current?.move(direction, false);
       hdHeldRef.current.delete(id);
     }
-  }, [field]);
-  const scene = useRef({ game, art, swing, runMode, fishingSession, fishingNotice, activity });
-  const lastArea = useRef(game.location);
-  const portalArrival = useRef(false);
-  const resumeHd = useRef(false);
-  useLayoutEffect(() => {
-    gameRef.current=game;
-    scene.current = { game, art, swing, runMode, fishingSession, fishingNotice, activity };
-    if(lastArea.current!==game.location){
-      field.clear();
-      const {x, y, dir} = game.player;
-      const from = dir === "right" ? {x:x-1,y,dir} : dir === "left" ? {x:x+1,y,dir} :
-        dir === "down" ? {x,y:y-1,dir} : {x,y:y+1,dir};
-      field.reset(portalArrival.current ? from : game.player);
-      portalArrival.current = false;
-      lastArea.current=game.location;
-    }
-    if (!crossing.current) field.aim(game.player);
-    if (movementLocked) {
-      field.held.clear();
-      field.setShift(false);
-      queuedKeys.current.length = 0;
-      tapRoute.current = null;
-    }
-  }, [game, art, swing, controlsLocked, movementLocked, runMode, field, fishingSession, fishingNotice, activity]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    const clear = () => {
-      queuedKeys.current.length = 0;
-      tapRoute.current = null;
-      field.clear();
-      field.audio.pause();
+  }, []);
+  useLayoutEffect(()=>{ gameRef.current=game; },[game]);
+  useEffect(()=>{
+    const unlock=()=>audio.unlock();
+    const up=(event:KeyboardEvent)=>release(event.key.toLowerCase());
+    const clear=()=>{
+      for(const id of hdHeldRef.current.keys())release(id);
+      audio.pause();
     };
-    const unlock = () => field.audio.unlock();
-    const keyup = (event: KeyboardEvent) => {
-      if (event.key === "Shift") field.setShift(event.shiftKey);
-      release(event.key.toLowerCase());
-    };
-    const paint = (now: number) => {
-      if (!document.hidden) {
-        if (!field.moving && crossing.current) {
-          const {next,message} = crossing.current;
-          crossing.current = null;
-          portalArrival.current = true;
-          if (resumeHd.current && next.location !== "field") {
-            resumeHd.current = false;
-            setHdMapEnabled(true);
-          }
-          setSwing(null);
-          setGame(next);
-          setToast(message);
-          return void (frame = requestAnimationFrame(paint));
-        }
-        if (!field.moving && tapRoute.current && !tapRoute.current.steps.length) finishTap.current?.();
-        const route = tapRoute.current;
-        const held = Array.from(field.held.values()).at(-1);
-        const hasInput = !crossing.current && (queuedKeys.current.length > 0 || held || route?.steps.length);
-        field.paint(canvas, scene.current, now, reduced.matches, hasInput ? current => {
-          const keyboard = queuedKeys.current.shift() ?? held;
-          const direction = keyboard ?? route?.steps[0];
-          if (!direction) return undefined;
-
-          const next = movePlayer(current, direction);
-          if (next.location !== current.location && keyboard) {
-            queueCrossing(current,next,direction,"Jalan ke " + areaTitle(next.location) + ".");
-            return undefined;
-          }
-          const moved = next.player.x !== current.player.x || next.player.y !== current.player.y;
-          if (!keyboard && (!moved || next.location !== current.location)) {
-            tapRoute.current = null;
-            const ahead = facing({...current.player,dir:direction});
-            const pedestrian = npcHere(current).some(n => n.x===ahead.x && n.y===ahead.y);
-            setToast(pedestrian ? "Seorang warga sedang lewat. Pilih tujuan lagi untuk mencari jalan." : "Jalur terhalang. Pilih jalan lain.");
-            return undefined;
-          }
-          if (!keyboard) route?.steps.shift();
-          if (moved || next.location !== current.location || next.player.dir !== current.player.dir) {
-            scene.current = { ...scene.current, game: next };
-            setGame(next);
-          }
-          return moved && next.location === current.location ? next : undefined;
-        } : undefined, route?.steps);
-      }
-      frame = requestAnimationFrame(paint);
-    };
-    window.addEventListener("pointerdown", unlock);
-    window.addEventListener("keydown", unlock);
-    frame = requestAnimationFrame(paint);
-    window.addEventListener("keyup", keyup);
-    window.addEventListener("blur", clear);
-    document.addEventListener("visibilitychange", clear);
-    return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-      field.audio.dispose();
-      cancelAnimationFrame(frame);
+    window.addEventListener("keyup",up);
+    window.addEventListener("blur",clear);
+    window.addEventListener("keydown",unlock);
+    window.addEventListener("pointerdown",unlock);
+    document.addEventListener("visibilitychange",clear);
+    return ()=>{
+      window.removeEventListener("keyup",up);
+      window.removeEventListener("blur",clear);
+      window.removeEventListener("keydown",unlock);
+      window.removeEventListener("pointerdown",unlock);
+      document.removeEventListener("visibilitychange",clear);
       clear();
-      window.removeEventListener("keyup", keyup);
-      window.removeEventListener("blur", clear);
-      document.removeEventListener("visibilitychange", clear);
+      audio.dispose();
     };
-  }, [queueCrossing, release, field]);
-
+  },[audio,release]);
   const equip=useCallback((next:ToolId)=>{
     if(movementLocked||!game.carriedTools.includes(next))return;
     setGame(current=>equipFarmTool(current,next));
@@ -630,17 +438,18 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   },[movementLocked,game.equippedTool,game.carriedTools,equip]);
   const transfer=(id:ToolId,direction:"store"|"take")=>{
     if(saveStatus==="loading"||saveStatus==="error")return;
-    const result=transferTool(game,id,direction);
-    if(result.state!==game){setGame(result.state);void persist(result.state);}
+    const room=atFacility(game,"shed");
+    const result=transferTool(room,id,direction);
+    if(result.state!==room){const next=restoreField(game,result.state);setGame(next);void persist(next);}
     setToast(result.message);
   };
   const upgrade=()=>{
     if(saveStatus==="loading"||saveStatus==="error")return;
-    const result=upgradeToolBag(game);
-    if(result.state!==game){setGame(result.state);void persist(result.state);}
+    const room=atFacility(game,"shed");
+    const result=upgradeToolBag(room);
+    if(result.state!==room){const next=restoreField(game,result.state);setGame(next);void persist(next);}
     setToast(result.message);
   };
-
   const inspectNursery = useCallback((state:GameState) => {
       const wet=state.plots.filter(p=>p.watered && p.stage>=0).length;
       setDialogue({title:"Meja semai",lines:[wet?"Tanah sampel terasa lembap. Ada "+wet+" petak tanaman tersiram.":"Tanah sampel masih kering. Tanam lalu siram satu petak hidup sebelum melapor kepada Nani.", "Catatan Nani: sentuh permukaannya sebelum menyiram lagi. Akar juga memerlukan udara."]});
@@ -656,16 +465,13 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         fishingRef.current=session;
         setFishingSession(session);
         setFishingNotice(null);
-        queuedKeys.current.length=0;
-        field.held.clear();
-        tapRoute.current=null;
-        field.audio.hit("water",.16);
+        audio.hit("water",.16);
         gameRef.current=next;
         setGame(next);
         void persist(next);
         setToast("");
       }
-  },[field,persist]);
+  },[audio,persist]);
   const handleHdAction = useCallback((action: HdRuntimeAction) => {
     if (controlsLocked || fishingRef.current || !showHdWorld) return;
     const current = gameRef.current;
@@ -722,8 +528,8 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       };
       const transitioned = interactDoor(simulated);
       if (transitioned.location !== "field") {
-        setHdMapReady(false);
-        next = { ...transitioned, hdPosition:action.position };
+        if(isHome)setDialogue({title:"Rumah Yanzen",sleep:true,lines:["Tidur sampai besok pagi? Tanaman yang sudah disiram akan tumbuh."]});
+        else setStorageOpen(true);
       }
       else message = isHome ? "Dekati pintu rumah untuk masuk." : "Dekati pintu gudang untuk masuk.";
     }
@@ -734,7 +540,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     }
     if (message) setToast(message);
   }, [controlsLocked, persist, inspectNursery, beginFishing, showHdWorld, hdMotionQa, playActivity]);
-
   const [hdHint,setHdHint] = useState("");
   const handleHdSnapshot = useCallback(({position,hint}: HdRuntimeSnapshot) => {
     setHdHint(hint);
@@ -752,8 +557,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   const onHdError = useCallback((message: string) => {
     setHdMapError(message);
     setHdMapReady(false);
-    setHdMapEnabled(false);
-    setToast("Peta HD belum dapat dibuka. Peta klasik tetap tersedia.");
+    hdHeldRef.current.clear();
   }, []);
   useEffect(() => {
     if (!showHdWorld || !hdMapReady || movementLocked) return;
@@ -771,173 +575,23 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       window.removeEventListener("blur",restore);
     };
   }, [showHdWorld, hdMapReady, movementLocked, runMode]);
-
   const action=useCallback(()=>{
-    if(controlsLocked || crossing.current || field.moving) return;
+    if(controlsLocked) return;
     if(showHdWorld && !fishingRef.current) {
       hdFrameRef.current?.action();
       return;
     }
-    tapRoute.current = null;
     if(fishingRef.current){
       const session=fishingRef.current;
       if(session.phase==="waiting")finishFishing(session.id,"early");
       else if(session.phase==="bite")setFishingPhase(session.id,"reeling");
       return;
     }
-    const context=getActionContext(game);
-    if(context.kind==="door"){
-      const next=interactDoor(game);
-      if(next.location==="field" && hdMapEnabled) setHdMapReady(false);
-      const message=next.location==="home"?"Masuk rumah. Hadapkan karakter ke kasur untuk tidur.":
-        next.location==="shed"?"Selamat datang di gudang. Dekati rak untuk menyimpan alat.":
-        next.location==="field"?"Kembali ke Kebun Yanzen.":"Tiba di "+areaTitle(next.location)+".";
-      queueCrossing(game,next,game.player.dir,message);
-    }else if(context.kind==="travel"){
-      const next=movePlayer(game,game.player.dir);
-      if(next.location!==game.location) queueCrossing(game,next,game.player.dir,"Jalan ke "+areaTitle(next.location)+".");
-    }else if(context.kind==="sleep"){
-      setDialogue({title:"Rumah Yanzen · Istirahat",sleep:true,lines:["Tidur sampai besok pagi? Tanaman yang sudah disiram akan tumbuh, dan hari baru dimulai."]});
-    }else if(context.kind==="npc"){
-      const result=meetNpc(game,context.npcId);
-      setGame(result.state);setDialogue(result);
-      if(result.state!==game) void persist(result.state);
-    }else if(context.kind==="poultry-shop"){
-      setDialogue(iyanDialogue(game));
-    }else if(context.kind==="feed-chicken" || context.kind==="collect-eggs"){
-      const result=interactPoultry(game,context.kind==="feed-chicken"?"feed":"collect");
-      if(result.state!==game){playActivity("take");setGame(result.state);void persist(result.state);}
-      setToast(result.message);
-    }else if(context.kind==="sit"){
-      playActivity("sit",facing(game.player),undefined,game.player);
-    }else if(context.kind==="storage"){
-      setStorageOpen(true);
-    }else if(context.kind==="nursery"){
-      inspectNursery(game);
-    }else if(context.kind==="quest-prop"){
-      const result=inspectFollowUpProp(game,context.propId);
-      if(result.state!==game){playActivity("take");setGame(result.state);void persist(result.state);}
-      setToast(result.message);
-    }else if(context.kind==="fish"){
-      beginFishing(game,false);
-    }else if(context.kind==="irrigate"){
-      const result=irrigateGarden(game);
-      if(result.state!==game){playActivity("faucet");setGame(result.state);void persist(result.state);}
-      setToast(result.message);
-    }else if(context.kind==="sluice"){
-      const firstOpen=!game.sluiceOpen && game.personalQuests?.A03?.phase===2 && !hasSluiceMemory(game);
-      const next:GameState={...game,sluiceOpen:!game.sluiceOpen,...(firstOpen?{sluiceCutsceneSeen:true}:{})};
-      setGame(next);void persist(next);
-      if(firstOpen){setToast("");setCutscene("sluice-open");}
-      else setToast(next.sluiceOpen?"Pintu air terbuka. Air mengalir ke hilir.":"Pintu air ditutup.");
-    }else if(context.kind==="inspect"){
-      setToast(context.text);
-    }else if(context.kind==="farm"||context.kind==="plant"||context.kind==="harvest"){
-      // Plant and harvest with empty hands, regardless of equipped gear.
-      const selected:FarmTool=context.kind==="plant"?"seed":context.kind==="harvest"?"harvest":
-        game.equippedTool==="water"?"water":"hoe";
-      const result=applyFarmTool(game,selected);
-      if(result.state!==game){
-        setSwing({tool:selected,started:performance.now(),origin:game.player,target:facing(game.player),before:game.plots});
-        setGame(result.state);void persist(result.state);
-      }
-      setToast(result.message);
-    }else if(context.kind==="wait"){
-      setToast("Tanaman ini sudah cukup air hari ini. Besok kamu bisa menyiramnya lagi.");
-    }else if(context.kind==="need-tool"){
-      setToast(context.label+" · Ambil alat dari gudang dan pilih sebagai alat aktif.");
-    }else{
-      setToast(game.location==="field"
-        ? "Hadapkan karakter ke petak kebun, pintu, atau warga untuk berinteraksi."
-        : "Hadapkan karakter ke objek yang bisa digunakan.");
-    }
-  },[game,controlsLocked,persist,field,queueCrossing,finishFishing,setFishingPhase,playActivity,showHdWorld,hdMapEnabled,inspectNursery,beginFishing]);
-
-  const selectWorldTile = useCallback((tile: WorldPick | null) => {
-    if (movementLocked || crossing.current || !tile) return;
-    const route = planTapRoute(game, tile.x, tile.y, tile.world);
-    const resident = npcHere(game).find(n => n.x===tile.x && n.y===tile.y);
-    const hitbox=interactionHitboxAt(game.location,tile.world.x,tile.world.y);
-    let expectedResident=resident?.id;
-    if(hitbox?.id==="warung-counter")expectedResident=warungCounterStaffed(game.minutes)?"C08":undefined;
-    if(hitbox?.id==="A04" || hitbox?.id==="C07") {
-      expectedResident=marketCounterOpen(game.minutes,hitbox.id)?hitbox.id:undefined;
-    }
-    tapRoute.current = route ? {...route,resident:expectedResident} : null;
-    if (!route) {
-      setToast("Belum ada jalan ke sana. Ketuk tanah atau benda yang bisa kamu jangkau.");
-      return;
-    }
-  }, [movementLocked, game]);
-  const [routeMessage, setRouteMessage] = useState("");
-  // An automatic handoff lasts until the player crosses the field boundary.
-  const toggleWorldMap = (temporary = false) => {
-    resumeHd.current = temporary && showHdWorld;
-    for (const direction of hdHeldRef.current.values()) hdFrameRef.current?.move(direction, false);
-    hdHeldRef.current.clear();
-    field.clear();
-    field.reset(game.player);
-    setHdMapReady(false);
-    setHdMapError("");
-    setHdMapEnabled(value => !value);
-  };
-  const walkToNeighbour = (portal: typeof ROUTE_PORTALS[number]) => {
-    if (crossing.current || portal.from !== game.location) return;
-    let best: TapRoute | null = null;
-    for (let lane=portal.start; lane<=portal.end; lane++) {
-      const {x,y} = edgeTile(portal.direction,lane);
-      const route = planTapRoute(game,x,y);
-      if (route?.exit === portal.direction && (!best || route.steps.length < best.steps.length)) best=route;
-    }
-    if (!best) {
-      setRouteMessage("Jalur ke " + areaTitle(portal.to) + " sedang terhalang.");
-      return;
-    }
-    queuedKeys.current.length = 0;
-    field.held.clear();
-    // Portal routes use Legacy tile coordinates, independent of the HD position.
-    if (showHdWorld) toggleWorldMap(true);
-    tapRoute.current = best;
-    setPhoneOpen(false);
-    setToast("Menuju " + areaTitle(portal.to) + " · Esc untuk berhenti");
-  };
-  const tapOnWorld = useCallback((event:ReactMouseEvent<HTMLCanvasElement>) => {
-    selectWorldTile(field.pickTile(event.currentTarget, event.clientX, event.clientY, game.location));
-  }, [field, selectWorldTile, game.location]);
-  const tapOnPhaserWorld = useCallback((event:ReactMouseEvent<HTMLDivElement>) => {
-    selectWorldTile(phaserAdapterRef.current?.pickTile(event.clientX, event.clientY) ?? null);
-  }, [selectWorldTile]);
-
-  useLayoutEffect(() => {
-    finishTap.current = () => {
-      const route = tapRoute.current;
-      if (movementLocked || !route || route.steps.length || scene.current.game !== game) return;
-      if (route.face && game.player.dir !== route.face) {
-        setGame({ ...game, player: { ...game.player, dir: route.face } });
-        return;
-      }
-      tapRoute.current = null;
-      if (route.exit) {
-        const next = movePlayer(game, route.exit);
-        if (next.location !== game.location) {
-          queueCrossing(game,next,route.exit,"Jalan ke " + areaTitle(next.location) + ".");
-        }
-      } else if (route.interact) {
-        const target = getActionContext(game);
-        if ((route.resident || target.kind==="npc") && (target.kind!=="npc" || target.npcId!==route.resident)) {
-          setToast("Orangnya sudah beranjak. Coba dekati lagi.");
-          return;
-        }
-        action();
-      }
-    };
-  }, [game, movementLocked, action, queueCrossing]);
-
+  },[controlsLocked,showHdWorld,finishFishing,setFishingPhase]);
   const togglePhone = useCallback(() => {
-    if (activity || wakingDay!==null || dialogue || storageOpen || fishingRef.current || crossing.current || saveStatus === "loading" || saveStatus === "error") return;
+    if (activity || wakingDay!==null || dialogue || storageOpen || fishingRef.current || saveStatus === "loading" || saveStatus === "error") return;
     setPhoneOpen(o => !o); setPhoneTab("apps"); setSelectedCitizen(null);
   }, [dialogue, storageOpen, saveStatus,wakingDay,activity]);
-
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
       const element = e.target as HTMLElement | null;
@@ -954,12 +608,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
       if (key==="escape" && fishingRef.current){
         e.preventDefault();finishFishing(fishingRef.current.id,"cancelled");return;
       }
-      if (key === "escape" && tapRoute.current) {
-        e.preventDefault();
-        tapRoute.current = null;
-        setToast("Berhenti berjalan.");
-        return;
-      }
       if (element?.closest("button, a, summary") && (key === " " || key === "enter")) return;
       if (["arrowup", "arrowdown", "arrowleft", "arrowright", " ", "enter", "p", "e", "q", "r",
            "w", "a", "s", "d"].includes(key)) e.preventDefault();
@@ -968,7 +616,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         w: "up", arrowup: "up", s: "down", arrowdown: "down",
         a: "left", arrowleft: "left", d: "right", arrowright: "right"
       };
-      field.setShift(e.shiftKey);
       if (dirs[key] && !e.repeat) press(key, dirs[key]);
       if (!e.repeat && (key==="q" || key==="r")) { swapTool(key==="q"?-1:1); return; }
       if(!e.repeat && /^[1-9]$/.test(key)) {
@@ -980,12 +627,12 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     };
     window.addEventListener("keydown", handle);
     return () => window.removeEventListener("keydown", handle);
-  }, [press, action, togglePhone, phoneOpen, dialogue, storageOpen, field, equip, swapTool, game.carriedTools, finishFishing]);
-
+  }, [press, action, togglePhone, phoneOpen, dialogue, storageOpen, equip, swapTool, game.carriedTools, finishFishing]);
   const rest = () => {
-    if (phoneOpen || saveStatus === "loading" || saveStatus === "error" || !canSleep(game)) return;
-    if(wakingDay!==null)return;
-    const next = nextDay(game);
+    if (phoneOpen || unavailable || !dialogue?.sleep || wakingDay!==null) return;
+    const room=atFacility(game,"home");
+    if (!canSleep(room)) return;
+    const next = restoreField(game,nextDay(room));
     if(!playActivity("sleep",{x:HOME.bed.x,y:HOME.bed.y-.45},()=>{
       setWakingDay(next.day);
       setGame(next); void persist(next);
@@ -1040,7 +687,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
   const unread = !game.story.orderAccepted && !game.phoneRead;
   const minutes = timeLabel(game.minutes);
   const journal = chapterJournal(game);
-  const context = getActionContext(game);
+
   const farming = farmOverview(game);
   // An ID collision never authorizes replacing a legacy NPC's dialogue or face.
   const approvedByLegacyId=new Map(residents.flatMap(resident=>{
@@ -1067,23 +714,16 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
     fishingSession.phase==="waiting"?"Tunggu sambaran":
     fishingSession.phase==="reeling"?"Sedang menarik ikan":"Melempar kail":
     showHdWorld ? hdPrompt?.[0] ?? (game.equippedTool==="fishing_rod" ? "Hadap ke sungai untuk memancing" : "Hadapkan ke petak atau objek lalu gunakan aksi") :
-    display(context.label);
-  const actionVerb = fishingSession ? (fishingSession.phase==="bite"?"TARIK":fishingSession.phase==="waiting"?"TUNGGU":fishingSession.phase==="reeling"?"MENARIK":"LEMPAR") : showHdWorld ? hdPrompt?.[1] ?? "AKSI" : context.kind==="plant"?"TANAM":
-    context.kind==="harvest"?"PANEN":context.kind==="farm"?
-    (game.equippedTool==="water"?"SIRAM":"CANGKUL"):
-    context.kind==="wait"?"INFO":context.kind==="quest-prop"?"PERIKSA":context.kind==="sleep"?"TIDUR":context.kind==="sit"?"DUDUK":
-    (context.kind==="npc"||context.kind==="poultry-shop")?"BICARA":context.kind==="storage"?"GUDANG":
-    context.kind==="irrigate"?(game.irrigationOpen?"TUTUP":"BUKA"):context.kind==="sluice"?(game.sluiceOpen?"TUTUP":"BUKA"):context.kind==="door"?(isOutdoorLocation(game.location)?"MASUK":"KELUAR"):context.kind==="travel"?"JALAN":context.kind==="inspect"?"LIHAT":"AKSI";
+    "Kembali ke kebun HD";
+  const actionVerb = fishingSession ? (fishingSession.phase==="bite"?"TARIK":fishingSession.phase==="waiting"?"TUNGGU":fishingSession.phase==="reeling"?"MENARIK":"LEMPAR") : hdPrompt?.[1] ?? "AKSI";
   const unavailable = saveStatus === "loading" || saveStatus === "error";
-
-  return <main ref={screenRef} className={engine === "phaser" ? "yzg-page yzg-page--phaser" : "yzg-page"}>
+  return <main ref={screenRef} className="yzg-page yzg-page--hd">
     <header className="yzg-header">
       <div>
         <span className="yzg-eyebrow">BAB 1 · EMPAT TIMUN DAN SATU NAMA</span>
         <h1>YZ <span>Farm Life</span></h1>
       </div>
     </header>
-
     <section className="yzg-shell" aria-label="Permainan YZ Farm Life">
       <div className="yzg-headsup">
         <span>{weatherForDay(game.day)==="hujan"?"☂":weatherForDay(game.day)==="berawan"?"☁":game.minutes>=1080?"☾":"☀"} Hari {game.day} · {minutes} · {game.minutes>=1080?"Malam":game.minutes>=960?"Sore":game.minutes<660?"Pagi":"Siang"} · {weatherForDay(game.day)}</span>
@@ -1096,16 +736,8 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         <div><b>{journal.stage === 5 ? "Bab 1 selesai" : "Tujuan berikutnya"}</b><p>{display(journal.objective)}</p></div>
         <button onClick={() => { setPhoneOpen(true); setPhoneTab("farm"); }} disabled={unavailable || !!dialogue}>Buka jurnal</button>
       </section>
-      <div className={showHdWorld ? "yzg-viewport yzg-viewport--hd" : "yzg-viewport"} tabIndex={-1} data-game-focus>
-        <canvas ref={canvasRef} width={300} height={200} onClick={tapOnWorld}
-          aria-label="Peta Pasirluyu. Ketuk jalan untuk berjalan atau ketuk objek untuk berinteraksi."
-          role="img" style={{cursor:"pointer",visibility:(showHdWorld || !worldPresented || phaserReady)?"hidden":"visible",
-            pointerEvents:(showHdWorld || !worldPresented || phaserReady)?"none":"auto"}}/>
-        {engine === "phaser" && <div ref={phaserHostRef} className="yzg-phaser-host"
-          role="region" aria-label="Peta permainan"
-          onClick={tapOnPhaserWorld}
-          style={{opacity:!showHdWorld&&worldPresented&&phaserReady?1:0,pointerEvents:!showHdWorld&&worldPresented&&phaserReady?"auto":"none"}} />}
-        {showHdWorld && <HdWorldFrame
+      <div className="yzg-viewport yzg-viewport--hd" tabIndex={-1} data-game-focus>
+        {showHdWorld && worldPresented && !hdMapError && <HdWorldFrame key={hdAttempt}
           ref={hdFrameRef}
           motionQa={hdMotionQa}
           activityId={activity?.id}
@@ -1129,13 +761,23 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         {/* Fishing notifications are rendered over the character in both world engines. */}
         {cutscene!==null && <SluiceCutscene onDone={()=>{const newMemory=cutscene==="sluice-open";setCutscene(null);if(newMemory)setToast("Kenangan tersimpan di YZ Phone.");}}/>}
         {wakingDay!==null && <div className="yzg-sleep-scene" role="status"><strong>Hari {wakingDay}</strong><small>Pagi di rumah Yanzen</small></div>}
-        {!worldPresented && <div className="yzg-loading" aria-busy={saveStatus !== "error"}>
+        {(!worldPresented || (showHdWorld && !hdMapReady && !hdMapError)) && <div className="yzg-loading" aria-busy={saveStatus !== "error"}>
           <div className="yzg-loading-copy">
             <strong>YZ Farm Life</strong>
             {saveStatus !== "error" && <span role="status">Memuat kebun dan progres...</span>}
           </div>
         </div>}
-        {worldPresented && phaserError && <div className="yzg-toast" role="status">{phaserError}</div>}
+        {worldPresented && (!showHdWorld || hdMapError) && <div className="yzg-loading">
+          <div className="yzg-loading-copy yzg-hd-recovery" role="alert">
+            <strong>{showHdWorld ? hdMapError : "Lokasi tersimpan belum tersedia dalam HD."}</strong>
+            {showHdWorld ? <button type="button" onClick={()=>{
+              setHdMapReady(false);setHdAttempt(v=>v+1);setHdMapError("");
+            }}>Coba lagi</button> : <button type="button" disabled={unavailable} onClick={()=>{
+              const next={...game,location:"field" as const,player:newGame().player};
+              setHdMapReady(false);setGame(next);void persist(next);
+            }}>Kembali ke kebun HD</button>}
+          </div>
+        </div>}
         {worldPresented && toast && <div className="yzg-toast" role="status">{display(toast)}</div>}
         {dialogue && <GameDialog className="yzg-dialog yzg-chapter-dialog" aria-label={display(dialogue.title)}
           focusKey={dialogue.title + dialogue.lines.join("|")} onBack={() => setDialogue(null)}>
@@ -1222,7 +864,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
             </details>
           )}
           {dialogue.photo && <figure className="yzg-story-photo"><NextImage src="/game/assets/story/foto-saluran.png" width={1536} height={1024} sizes="(max-width: 640px) 90vw, 580px" alt="Foto cerita fiktif: dua garis pada batu di samping pintu air dan jembatan kebun."/><figcaption>{display("Foto pintu air · koleksi Nani · ilustrasi fiktif")}</figcaption></figure>}
-
           {dialogue.choosePhoto && <div className="yzg-photo-choices" aria-label="Pilih tempat foto">
             <button onClick={() => decidePhoto("nani")} disabled={unavailable}>{display("Percayakan foto asli kepada Nani")}<small>Kisah disimpan bersama keluarga.</small></button>
             <button onClick={() => decidePhoto("warung")} disabled={unavailable}>Titip salinan di warung<small>Warga dapat menambahkan nama.</small></button>
@@ -1247,7 +888,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
           <button onClick={() => setDialogue(null)}>{dialogue.sleep ? "Belum tidur" : dialogue.choosePhoto ? "Putuskan nanti" : "Akhiri percakapan"}</button>
           </DialoguePanel>
         </GameDialog>}
-        {storageOpen && <ToolWarehouse game={game} disabled={unavailable}
+        {storageOpen && <ToolWarehouse game={atFacility(game,"shed")} disabled={unavailable}
           onClose={()=>setStorageOpen(false)} onTransfer={transfer} onUpgrade={upgrade}/>}
         {phoneOpen && <GameDialog className="yzg-phone-backdrop" aria-label="YZ Phone" focusKey={phoneTab + ":" + (selectedCitizen ?? "list")}
           onBack={() => resetOpen ? (!resetBusy && setResetOpen(false)) : phoneTab === "characters" && selectedCitizen ? setSelectedCitizen(null) : phoneTab === "apps" ? setPhoneOpen(false) : setPhoneTab("apps")}
@@ -1265,12 +906,12 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                 <A01PhonePortrait/>
                 <div className="yzg-phone-greeting">{timeGreeting(game.minutes).toUpperCase()}, YANZEN <strong>Ada kabar dari kebun dan tetangga.</strong><small>Hari {game.day} · Cuaca {weatherForDay(game.day)} · {areaTitle(game.location)}</small></div>
                 <div className="yzg-app-grid">{APPS.map(app => <button key={app.id} data-dialog-start={app.id === "chat" ? "" : undefined} onClick={() => {
-                  setRouteMessage("");
+
                   setPhoneTab(app.id);
                   setSelectedCitizen(null);
                   if (app.id === "chat") setGame(g => ({ ...g, phoneRead: true }));
                 }}><span>{app.icon}{app.id === "chat" && unread && <i/>}</span><b>{app.name}</b></button>)}</div>
-                <div className="yzg-phone-card"><b>Warga di sekitarmu</b><p>{showHdWorld && !hdMotionQa ? "Temui warga di Peta Klasik. Inggit juga melayani di warung saat buka." : npcHere(game).map(n => display(n.name)).join(", ") || "Kamu bisa mencari mereka lewat menu Warga."}</p><button onClick={() => showHdWorld && !hdMotionQa ? setHdMapEnabled(false) : setPhoneTab("characters")}>{showHdWorld && !hdMotionQa ? "Buka Peta Klasik" : "Lihat warga"}</button></div>
+                <div className="yzg-phone-card"><b>Warga di sekitarmu</b><p>{npcHere(game).filter(n=>hdMotionQa || (n.id==="C08" && warungCounterStaffed(game.minutes))).map(n=>display(n.name)).join(", ") || "Belum ada warga di dekatmu."}</p><button onClick={()=>setPhoneTab("characters")}>Lihat warga</button></div>
                 <div className="yzg-phone-card"><b>Tujuan berikutnya</b><p>{display(journal.objective)}</p><button type="button" onClick={()=>setPhoneTab("chronicle")}>Lihat perjalananmu</button></div>
               </>}
               {phoneTab === "chat" && <>
@@ -1292,7 +933,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                   <p>{farming.next}</p>
                   {showHdWorld && <p>Periksa kelembapan tanah di meja semai, tepat di atas petak kebun.</p>}
                   {game.seeds <= 2 && (game.location === "field" || game.location === "gang") &&
-                    <button type="button" onClick={() => { setRouteMessage(""); setPhoneTab("map"); }}>
+                    <button type="button" onClick={() => {  setPhoneTab("map"); }}>
                       Lihat rute ke Pasar Warga untuk beli bibit
                     </button>}
                 </div>
@@ -1359,7 +1000,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                   <b>Catatan kebun saat ini</b>
                   <p>{farming.next}</p>
                   {game.seeds <= 2 && (game.location === "field" || game.location === "gang") &&
-                    <button type="button" onClick={() => { setRouteMessage(""); setPhoneTab("map"); }}>
+                    <button type="button" onClick={() => {  setPhoneTab("map"); }}>
                       Lihat rute ke Pasar Warga untuk beli bibit
                     </button>}
                   <small>Kalau ingin melihat perjalananmu, buka Kronik.</small>
@@ -1385,7 +1026,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                 </div>
               </>}
               {phoneTab === "friends" && <>
-                
+
                 <div className="yzg-phone-card"><b>Warga Pasirluyu</b><p>Kedekatan tumbuh dari percakapan. Kamu bisa mengenal seseorang sedikit demi sedikit.</p></div>
                 {NPCS.map(npc => {
                   const bond = game.bonds[npc.id], level = bondLevel(bond.points);
@@ -1442,17 +1083,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
                     <div className={game.location==="gang" ? "current" : ""}>Gang Pasirluyu</div>
                     <div className={game.location==="sungai" ? "current" : ""}>Bantaran Sungai</div>
                   </div>
-                  {isOutdoorLocation(game.location) ? <div className="yzg-neighbour-routes">
-                    <b>Jalan dari sini</b>
-                    {showHdWorld && <p>Kamu akan berjalan dari posisi terakhir di Peta Klasik. Saat pulang, kebun kembali tampil dalam HD.</p>}
-                    {game.seeds <= 2 && game.location === "field" &&
-                      <p>Untuk membeli bibit, jalan ke Gang Pasirluyu. Di sana, buka Jelajah lagi dan pilih Pasar Warga.</p>}
-                    {ROUTE_PORTALS.filter(p => p.from===game.location).map(p =>
-                      <button type="button" key={p.to} onClick={() => walkToNeighbour(p)}>
-                        <span>Berjalan ke {areaTitle(p.to)}</span><small>{compass[p.direction]}</small>
-                      </button>)}
-                    {routeMessage && <p role="status">{routeMessage}</p>}
-                  </div> : <p>Keluar lewat pintu untuk menuju kawasan lain.</p>}
+                  <p>Saat ini kamu bisa menjelajahi Kebun Yanzen.</p>
                   <details className="yzg-road-closure-info">
                     <summary>{ROUTE_BARRIERS.length} jalan yang belum terbuka — lihat alasannya</summary>
                     {ROUTE_BARRIERS.map(b=><p key={b.id}><b>{b.label}</b>
@@ -1492,9 +1123,6 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         <div className="yzg-action-context">
           {showHdWorld ? <button type="button" className="yzg-context-button" onClick={action} disabled={controlsLocked} aria-keyshortcuts="E">
             <kbd>E</kbd><span>{actionLabel}</span>
-          </button> : context.kind !== "none" ? <button type="button" className="yzg-context-button"
-            onClick={action} disabled={controlsLocked} aria-keyshortcuts="E">
-            <kbd>E</kbd><span>{actionLabel}</span>
           </button> : <span className="yzg-place-name">{areaTitle(game.location)}</span>}
         </div>
         {game.location==="field" && <div className="yzg-farm-guidance" aria-label="Panduan dan kondisi kebun">
@@ -1524,12 +1152,7 @@ export default function GameClient({ engine = "canvas", residents = [], initialM
         <div className="yzg-buttons">
           <button onClick={() => void toggleFullscreen()} aria-pressed={fullscreen}>{fullscreen ? "Keluar layar penuh" : "Layar penuh"}<span className="yzg-key-tip"> · Alt+Enter</span></button>
           {screenError && <span role="alert">{screenError}</span>}
-          {hdMapError && <span role="status">{hdMapError}</span>}
-          <button aria-pressed={sound} onClick={() => { field.audio.toggle(!sound); setSound(!sound); }}>Suara {sound ? "aktif" : "mati"}</button>
-          {game.location === "field" && <button type="button" aria-pressed={showHdWorld} disabled={!!fishingSession}
-            onClick={() => {
-              toggleWorldMap();
-            }}>{showHdWorld ? "Peta Klasik" : "Peta HD"}</button>}
+          <button aria-pressed={sound} onClick={() => { audio.toggle(!sound); setSound(!sound); }}>Suara {sound ? "aktif" : "mati"}</button>
           <button className="yzg-phone-trigger" onClick={togglePhone}>▣ YZ Phone {unread ? "•" : ""}</button>
           <button onClick={() => void persist(game)} disabled={saveStatus === "loading" || saveStatus === "error"}>☁ Simpan</button>
         </div>

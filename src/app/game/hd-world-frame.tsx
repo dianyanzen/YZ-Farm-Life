@@ -142,6 +142,9 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
   }), [post]);
 
   useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      if (!readyRef.current) onErrorRef.current("Kebun HD belum merespons. Periksa koneksi lalu coba lagi.");
+    }, 45000);
     const receive = async (event: MessageEvent<InboundMessage>) => {
       if (event.origin !== "null" || event.source !== iframeRef.current?.contentWindow) return;
       const message = event.data;
@@ -159,7 +162,7 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
         if (group === "characters" && path !== "C08/idle/south/warung-counter.png") return;
         try {
           const response = await fetch(`/game/hd-psl02/assets/${group}/${path}`, {
-            cache: "force-cache", credentials: "omit", redirect: "error",
+            cache: "no-cache", credentials: "omit", redirect: "error",
           });
           if (!response.ok) throw new Error("asset response failed");
           const declaredLength = Number(response.headers.get("content-length") ?? 0);
@@ -204,7 +207,7 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
       }
     };
     window.addEventListener("message", receive);
-    return () => window.removeEventListener("message", receive);
+    return () => { window.clearTimeout(timeout); window.removeEventListener("message", receive); };
   }, [motionQa]);
 
   useEffect(() => {
@@ -236,7 +239,7 @@ export const HdWorldFrame = forwardRef<HdWorldHandle, Props>(function HdWorldFra
     <iframe
       ref={iframeRef}
       className="yzg-hd-world-frame"
-      src="/game/hd-psl02/index.html?embedded=1"
+      src="/game/hd-psl02/index.html?embedded=1&view=hd-only"
       title="Kebun Yanzen HD"
       aria-label="Peta HD Kebun Yanzen"
       data-runtime-ready={ready ? "true" : "false"}

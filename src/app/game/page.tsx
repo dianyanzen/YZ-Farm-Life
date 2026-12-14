@@ -17,5 +17,5 @@ export default async function GamePage() {
   if (error || !data.user) redirect("/login");
   const residents=await readPrivateResidents();
   if(residents.length!==248)return <RosterUnavailable/>;
-  return <GameClient hdMotionQa={process.env.YZ_HD_MOTION_QA==="1" && process.env.YZ_DOCKER_BUILD_MODE==="qa" && !process.env.VERCEL} engine="phaser" residents={residents} />;
+  return <GameClient hdMotionQa={process.env.YZ_HD_MOTION_QA==="1" && process.env.YZ_DOCKER_BUILD_MODE==="qa" && !process.env.VERCEL} residents={residents} />;
 }
