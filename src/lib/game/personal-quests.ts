@@ -165,6 +165,12 @@ export function hdFollowUpStatus(s:GameState,id:NpcId):"locked"|"deferred"|"repo
   if(phase===2)return "report";
   return "deferred";
 }
+/** The HD client may turn in previously completed work, but cannot start
+ * requests whose authored locations have not been admitted to the HD world.
+ */
+export function reportHdFollowUp(s:GameState,id:NpcId):ReturnType<typeof followUpTalk>|null{
+  return hdFollowUpStatus(s,id)==="report"?followUpTalk(s,id):null;
+}
 export function followUpObjective(s:GameState,id:NpcId):string{
   const q=s.followUpQuests?.[id],t=followUpTales[id];
   if(!q)return "Bicaralah dengan "+(s.bonds[id]?.talks>0?"warga ini":"pemilik permintaan")+" untuk mendengar permintaannya.";

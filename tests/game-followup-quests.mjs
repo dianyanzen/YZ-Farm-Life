@@ -10,22 +10,24 @@ try{
  const output=join(directory,"quest-test.mjs");
  await build({
   stdin:{contents:`export {newGame,safeLoad,getActionContext,areaBlocked,activeQuestProps,questPropActive,RESIDENT_HOMES,interactDoor} from "./src/lib/game/model.ts";
-    export {followUpTales,followUpAvailable,followUpTalk,inspectFollowUpProp,hdFollowUpStatus} from "./src/lib/game/personal-quests.ts";
+    export {followUpTales,followUpAvailable,followUpTalk,inspectFollowUpProp,hdFollowUpStatus,reportHdFollowUp} from "./src/lib/game/personal-quests.ts";
     export {QUEST_PROPS,questPropAt} from "./src/lib/game/quest-props.ts";
     export {planTapRoute} from "./src/lib/game/tap-navigation.ts"; export {phoneChronicle,chronicleExport} from "./src/lib/game/phone-story.ts";`,
     resolveDir:process.cwd(),loader:"ts"},
   outfile:output,bundle:true,platform:"node",format:"esm",logLevel:"silent"
  });
  const {newGame,safeLoad,getActionContext,areaBlocked,followUpTales,followUpAvailable,
-   followUpTalk,inspectFollowUpProp,hdFollowUpStatus,QUEST_PROPS,questPropAt,planTapRoute,activeQuestProps,
+   followUpTalk,inspectFollowUpProp,hdFollowUpStatus,reportHdFollowUp,QUEST_PROPS,questPropAt,planTapRoute,activeQuestProps,
    questPropActive,RESIDENT_HOMES,interactDoor,phoneChronicle,chronicleExport}=await import(pathToFileURL(output).href);
  assert.equal(QUEST_PROPS.length,5);
  // Unadmitted HD locations must not create impossible new quests or erase old progress.
  for(const {owner:id} of QUEST_PROPS){
    const base=newGame();
    assert.equal(hdFollowUpStatus(base,id),"locked");
+   assert.equal(reportHdFollowUp(base,id),null);
    const unlocked={...base,personalQuests:{[id]:{phase:4,day:1,baseline:0}}};
    assert.equal(hdFollowUpStatus(unlocked,id),"deferred");
+   assert.equal(reportHdFollowUp(unlocked,id),null,"HD reporting cannot accept a new request");
    assert.equal(phoneChronicle(unlocked,true).missions.find(m=>m.id===id+"-lanjutan").status,"deferred");
    assert.equal(phoneChronicle(unlocked).missions.find(m=>m.id===id+"-lanjutan").status,"available");
    for(const [phase,expected] of [[1,"deferred"],[2,"report"],[3,"done"]]){
@@ -36,6 +38,19 @@ try{
      assert.equal(mission.status,phase===1?"deferred":phase===2?"active":"done");
      if(phase===1)assert.ok(chronicleExport(saved,true).includes("Ditunda · progres tersimpan"));
      assert.equal(JSON.stringify(saved),before,"HD availability must not mutate save");
+     const result=reportHdFollowUp(saved,id);
+     if(phase!==2){
+       assert.equal(result,null,"HD reporting must not advance a pending or paid quest");
+     } else {
+       assert.equal(result.state.followUpQuests[id].phase,3);
+       assert.equal(result.state.coins,saved.coins+followUpTales[id].fee);
+       assert.equal(result.state.bonds[id].points,saved.bonds[id].points+35);
+       const reloaded=safeLoad(JSON.parse(JSON.stringify(result.state)));
+       assert.equal(reloaded.followUpQuests[id].phase,3);
+       assert.equal(reloaded.coins,result.state.coins);
+       assert.equal(reportHdFollowUp(reloaded,id),null,"HD cannot pay a saved reward twice");
+     }
+     assert.equal(JSON.stringify(saved),before,"HD reporting must not mutate the input save");
    }
  }
  console.log("PASS: HD follow-up availability preserves saved phases and defers inaccessible requests");
@@ -149,7 +164,10 @@ try{
  assert.match(phone,/const followUps=NPCS.filter/,"Kronik should list follow-up only when unlocked");
  assert.match(phone,/followUpObjective/);
  const client=readFileSync("src/app/game/game-client.tsx","utf8");
- assert.match(client,/inspectFollowUpProp\(game,context.propId\)/,"game action must call proper state transition");
- assert.match(client,/followUpTalk\(game,dialogue.npcId!\)/,"NPC dialogue must open next authored quest");
+ // The shared model tests above retain prop inspection in authored locations.
+ // The HD-only client must not open those locations or start unavailable quests.
+ assert.match(client,/hdFollowUpStatus\(game,id\)/);
+ assert.match(client,/reportHdFollowUp\(current,id\)/);
+ assert.doesNotMatch(client,/\b(?:inspectFollowUpProp|followUpTalk)\(/,"HD client must use the restricted state transition");
  console.log("PASS: five quest props inside NPC homes except Nani, mission-only access, visiting hours, mobile tap, save and reset");
 }finally{rmSync(directory,{recursive:true,force:true});}
