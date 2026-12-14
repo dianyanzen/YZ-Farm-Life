@@ -46,8 +46,14 @@ try{
  assert.ok(!ui.includes("fromExpansion"),"Citizen directory must not mix old expansion identities");
  assert.ok(ui.includes("catalog?.characters.filter"),"All 248 public characters must be searchable by default");
  assert.ok(!ui.includes("EditorialDraftNotes")&&!ui.includes("npcDraftPreview"),"Private editorial controls must not appear inside player Warga");
- for(const route of ["src/app/game/page.tsx","src/app/game/phaser/page.tsx","src/app/game/canvas/page.tsx"]){
-  assert.ok(file(route).includes("readPrivateResidents()"),"Missing canonical server hydration: "+route);
+ // Only the HD game hydrates the canonical roster; retired renderers must redirect.
+ const activeRoute=file("src/app/game/page.tsx");
+ assert.ok(activeRoute.includes("readPrivateResidents()"),"Missing canonical server hydration: /game");
+ assert.ok(activeRoute.includes("residents.length!==248"),"HD game must reject an incomplete canonical roster");
+ assert.ok(activeRoute.includes("residents={residents}"),"HD game must pass canonical residents to the client");
+ for(const route of ["src/app/game/phaser/page.tsx","src/app/game/canvas/page.tsx"]){
+  const retired=file(route);
+  assert.match(retired,/^\s*import\s*\{\s*redirect\s*\}\s*from\s*["']next\/navigation["'];?\s*export\s+default\s+function\s+\w+\s*\(\s*\)\s*\{\s*redirect\(\s*["']\/game["']\s*\);?\s*\}\s*$/,"Retired renderer must only redirect to /game: "+route);
  }
  const health=file("src/app/api/game/roster-health/route.ts");
  assert.ok(health.includes("readPrivateResidents()"),"Health endpoint must use canonical data source");
