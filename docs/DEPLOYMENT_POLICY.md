@@ -1,10 +1,10 @@
 # YZ Farm Life deployment policy
 
-Last reviewed: 12 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
+Last reviewed: 14 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
 
-## Current cycle restriction (12 December 2026)
+## Current source-consolidation cycle (14 December 2026)
 
-The repository cleanup work order permits documentation, read-only audits and one draft PR only. No merge, Docker rebuild/restart, deployment or Vercel access/settings change is authorized during this task. The existing V4 Lab-to-Runtime candidate uses the canonical Project Lab and local port 3013; the older direct-mounted static-lab instructions below are not its build identity. See [project progress](3d/PROJECT_PROGRESS.md) and the [P0 baseline audit](repository/P0_BASELINE_AUDIT_20261212.md). The earlier public Tester priority is suspended for this cycle. Standing release gates remain binding for any later separately authorized release.
+The owner requested consolidating open PR work into `main` on 14 December. This allows source-only merges after reviewing each change against current `main`; it does not permit blanket merges, bypassing branch protection, or release approval. Runtime changes require dependency review and the applicable native regression and Docker QA. Issue #10 remains active: the cycle is Docker-only, with no Vercel deployment, preview, alias, project, environment or settings mutation and no automatic Vercel builds. The existing V4 Lab-to-Runtime candidate uses Project Lab and the local port 3013. See [project progress](3d/PROJECT_PROGRESS.md) and the [P0 baseline audit](repository/P0_BASELINE_AUDIT_20261212.md).
 
 ## Active cycle: Docker only
 
