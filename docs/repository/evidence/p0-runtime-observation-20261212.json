@@ -1,0 +1,55 @@
+{
+  "observedAt": "2026-12-12T09:24:08.076Z",
+  "scope": "Read-only HTTP metadata and served page hash, no browser gameplay retest",
+  "origin": "http://127.0.0.1:3013",
+  "health": {
+    "httpStatus": 200,
+    "ok": true,
+    "buildId": "3bc64ced482350ae63f6feb12f2810c7e9def8bad3094a1b8c6b713d83be0658",
+    "sceneId": "psl02-hd-living-map",
+    "mapRevision": "psl02-living-map-f59f46d5-integrated-6d4291b1",
+    "labSha": "88a6771bd4bbfaf95747d7b0a9974654e1629cbf"
+  },
+  "identity": {
+    "httpStatus": 200,
+    "buildId": "3bc64ced482350ae63f6feb12f2810c7e9def8bad3094a1b8c6b713d83be0658",
+    "sourceCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+    "sourceDirty": true,
+    "projectLabSourceDirty": false,
+    "labSha": "88a6771bd4bbfaf95747d7b0a9974654e1629cbf",
+    "projectLabCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+    "mapRevision": "psl02-living-map-f59f46d5-integrated-6d4291b1",
+    "mapPageGitBlob": "5136c99666e34e7c0f04d718f8a4d9db4a5b8198",
+    "mapPageSha256": "d898594c2c3550386d81409b3d3e3dbd649b5cab8f065362d41cd123ecc55824",
+    "sceneId": "psl02-hd-living-map",
+    "renderer": "Project Lab PSL-02 Canvas 2D",
+    "farmPlotCount": 48,
+    "gameSha": "227fa5466bf6bb695825d342bf0ad3dfedffcc27",
+    "sceneFileCount": 532,
+    "sceneFileIndexSha256": "4e09e99d95e069d70ffb9bd28d8e72d5ec470ea5235ff0675d93e8ba4d5f2d25",
+    "productionReplacement": false,
+    "ownerVisualApproval": false
+  },
+  "scene": {
+    "httpStatus": 200,
+    "sceneId": "psl02-hd-living-map",
+    "mapRevision": "psl02-living-map-f59f46d5-integrated-6d4291b1",
+    "labSha": "88a6771bd4bbfaf95747d7b0a9974654e1629cbf",
+    "sourceCommit": "6d4291b14687987e35cf891fc5caecc6292b407e",
+    "renderer": "Project Lab PSL-02 Canvas 2D",
+    "farmPlotCount": 48,
+    "mapPageGitBlob": "5136c99666e34e7c0f04d718f8a4d9db4a5b8198",
+    "mapPageSha256": "d898594c2c3550386d81409b3d3e3dbd649b5cab8f065362d41cd123ecc55824",
+    "treeFileIndexSha256": "4e09e99d95e069d70ffb9bd28d8e72d5ec470ea5235ff0675d93e8ba4d5f2d25"
+  },
+  "page": {
+    "httpStatus": 200,
+    "bytes": 223465,
+    "servedSha256": "df9b531cf10bdbeaff730b22f315c8d6d6835c7343693d207a2117480fa9a976",
+    "sourceSha256": "d898594c2c3550386d81409b3d3e3dbd649b5cab8f065362d41cd123ecc55824",
+    "sourceMatchesIdentity": true,
+    "expectedServedSha256": "df9b531cf10bdbeaff730b22f315c8d6d6835c7343693d207a2117480fa9a976",
+    "matchesCommittedPageWithDocumentedIdentityInjection": true,
+    "method": "Reproduce only the CSP-adjacent identity injection in pinned psl02-hd-static-server.mjs; compare complete response bytes"
+  }
+}

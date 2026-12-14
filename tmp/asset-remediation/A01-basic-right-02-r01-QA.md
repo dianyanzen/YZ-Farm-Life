@@ -1,5 +1,7 @@
 # A01 Basic right/02 — manual revision 01 intake QA
 
+> Archived in place on 12 December 2026. Historical evidence from [source 12ffc2ca9d63b1839742a3070f476d3c18f989ab](https://github.com/dianyanzen/YZ-Farm-Life/blob/12ffc2ca9d63b1839742a3070f476d3c18f989ab/tmp/asset-remediation/A01-basic-right-02-r01-QA.md); original dates, results and rollback references below are preserved. For current work and decisions, use [project progress](../../docs/3d/PROJECT_PROGRESS.md). This record does not authorize a new cleanup, production batch or deployment.
+
 Issue #10 / draft PR #12. Baseline c465049a712ea42aec1c31020925ff9107b859ff. User supplied an individual PNG. Candidate filename: tmp/A01-basic-right-02-r01.png. Source SHA-256 fbe2365adcb224a573babac08a380b223c464ec52c8b4acb994b3e4001c27f01; expected Git blob fe3fa269ec1f988806850e1209d116b2f2fa3436. No binary upload by this commit; exact bytes retained in local copy.
 
 ## Evidence

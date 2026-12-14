@@ -1,0 +1,444 @@
+{
+  "observedAt": "2026-12-12T09:24:59.769Z",
+  "method": "Read-only git rev-list --objects --missing=print for every unique for-each-ref target",
+  "refCount": 124,
+  "uniqueTips": 101,
+  "affected": [
+    {
+      "sha": "12ffc2ca9d63b1839742a3070f476d3c18f989ab",
+      "refs": [
+        "refs/heads/codex/asset-worker-v2-cpu-20261211",
+        "refs/heads/codex/repository-docs-cleanup-20261212",
+        "refs/heads/main",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/main"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "b605aceb745644ef0f9ab0cda8cf544e5f606f47",
+      "refs": [
+        "refs/heads/codex/docker-flex-main-20261207",
+        "refs/remotes/origin/codex/docker-flex-main-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "efb2e2177c3475113830da913998a8d29b68f660",
+      "refs": [
+        "refs/heads/codex/docker-psl02-qa-20261207",
+        "refs/remotes/origin/codex/docker-psl02-qa-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "3058e1a97e61754ad22b159a2c14e369b11b5d27",
+      "refs": [
+        "refs/heads/codex/docker-tester-origin-policy-20261207",
+        "refs/remotes/origin/codex/docker-tester-origin-policy-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "36e3a0b8104e63d46a0055e99b5ddeb184209e71",
+      "refs": [
+        "refs/heads/codex/hd-pixel-art-policy-20261208",
+        "refs/remotes/origin/codex/hd-pixel-art-policy-20261208",
+        "refs/remotes/origin/pr/33"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "a8e1b36dd45e21f61be1d50b6a615c7c126d5d98",
+      "refs": [
+        "refs/heads/codex/hd-replacement-pr29",
+        "refs/remotes/origin/codex/hd-replacement-pr29"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "e0ec820b3743f05bddce207837adcce71c243551",
+      "refs": [
+        "refs/heads/codex/issue10-remediation-20261202"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "40264f420a14015933b8e7edd876086e82beb3a5",
+      "refs": [
+        "refs/heads/codex/psl02-asset-implementation-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "cfe13f06692b9446aef13212b7393cb82bd7b351",
+      "refs": [
+        "refs/heads/codex/psl02-audit-consolidation-20261208",
+        "refs/remotes/origin/codex/psl02-audit-consolidation-20261208"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "9b868f86dfd4764d5d4e48a5b429d0329810aa57",
+      "refs": [
+        "refs/heads/codex/psl02-environment-art-20261208",
+        "refs/heads/codex/psl02-full-map-audit-20261208",
+        "refs/remotes/origin/codex/psl02-environment-art-20261208"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "df38086f5c2330b18a0cdca4a942af44bb8d4b42",
+      "refs": [
+        "refs/heads/codex/psl02-final-sync-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "35fc421b6884df26ddd27192040d79547137e087",
+      "refs": [
+        "refs/heads/codex/psl02-final-sync2-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "5ff4131ef3e61085176d69fe42c6b7250ad630f5",
+      "refs": [
+        "refs/heads/codex/psl02-living-game-20261207",
+        "refs/remotes/origin/codex/psl02-living-game-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "bf1a4706126b29485e38234e63ad0c65991c14e8",
+      "refs": [
+        "refs/heads/codex/psl02-living-map-20261208"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "676735227ea59c6a450b45e58d9f02fe6929e665",
+      "refs": [
+        "refs/heads/codex/psl02-safe-integration-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "7e3f8e42eba3042062aac562c654b3090ec00c28",
+      "refs": [
+        "refs/heads/codex/server7-master-integration-v4-20261212",
+        "refs/remotes/origin/codex/server7-master-integration-v4-20261212"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "ba565cc5556684531fcfac701fb60b6ee8c423ca",
+      "refs": [
+        "refs/heads/codex/server7-natural-motion-v4-20261212"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "a9604656e0a69da2a412654778bc8432112cd1b9",
+      "refs": [
+        "refs/heads/codex/server7-sprite-v4-20261212"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "5b0f2cfeda93e7bc6ab914f7403da1cfc508aeaf",
+      "refs": [
+        "refs/heads/codex/server7-world-v4-20261212"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "a668e370bf7694a438131f5e4f3726e988c2a1d8",
+      "refs": [
+        "refs/heads/docs/server7-mcp-gateway-qa-20261207",
+        "refs/remotes/origin/docs/server7-mcp-gateway-qa-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "2251239e03fd241d7b51f3392215626fe603e705",
+      "refs": [
+        "refs/heads/main-local-preserved-2251239"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "cdf4ebcc98670d151376a2b4dc25db7dd0de5695",
+      "refs": [
+        "refs/heads/refactor/professional-source-cleanup-20261204"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "0f7d6b64cb4385b1e8b54e5aa6a070712b1c13cd",
+      "refs": [
+        "refs/heads/tools/yfl-remote-agent-20261205",
+        "refs/remotes/origin/tools/yfl-remote-agent-20261205"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "050b4ce34aae1608a7b7f153fdc46a7b94c5ddf0",
+      "refs": [
+        "refs/remotes/origin/candidate/a01-v3-native-animation-20261204"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "30ed8adaca8b38e8cdf6f997516a348c80a24fe1",
+      "refs": [
+        "refs/remotes/origin/candidate/psl02-hd-environment-tester-20261206",
+        "refs/remotes/origin/codex/psl02-full-asset-integration-20261206"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "47b7d7a472f8d5e749f20c9a9a12f11e1ac3ee47",
+      "refs": [
+        "refs/remotes/origin/chatgpt/docs-policy-reconciliation-20261212"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "df8d55d2207f52ddf4f4c81d4afb45ffd1c6834e",
+      "refs": [
+        "refs/remotes/origin/codex/issue10-remediation-20261202"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "f59f46d557fb27d506d301502e93532d0efcfe52",
+      "refs": [
+        "refs/remotes/origin/codex/psl02-living-map-20261208"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "e6f1149a2ad6df34234868cc6f7940a5d8198349",
+      "refs": [
+        "refs/remotes/origin/dot/psl02-bamboo-fence-reference-20261209"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "273b2a52913d9a9f280cb153ebeb059a6de93b2c",
+      "refs": [
+        "refs/remotes/origin/dot/psl02-purposeful-props-20261208"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "e60eb8802f30c7f1b8c756bd5c19332f0eb10369",
+      "refs": [
+        "refs/remotes/origin/feat/a01-glb-animation-renderer-20261202"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "510e4c17a8d7935e007b18e7dc8027060729dc1f",
+      "refs": [
+        "refs/remotes/origin/feat/hd-intake-preflight-20261206"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "0ed1e8973b4133b9cd0f3bfebbe3d4ae69394c7f",
+      "refs": [
+        "refs/remotes/origin/feat/psl02-living-world-integration-20261206"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "7287f5791b2fb2beaf6a4587c37b265d975fd6b5",
+      "refs": [
+        "refs/remotes/origin/fix/psl02-connected-footpath-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "1d972f6978ceed1b9faad3040e007134f487edcf",
+      "refs": [
+        "refs/remotes/origin/fix/psl02-mobile-placement-20261208"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "d513cd9279c05b3666145bbabc3d07991d196f0b",
+      "refs": [
+        "refs/remotes/origin/integration/psl02-codex-master-consolidation-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "1b840b1bd15b5a0067dc4c624799e3212ba677e6",
+      "refs": [
+        "refs/remotes/origin/integration/psl02-hd-codex-intake-20261207"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    },
+    {
+      "sha": "49caf42bf7161e5c8d003cf0aac144e22f7b39df",
+      "refs": [
+        "refs/remotes/origin/refactor/professional-source-cleanup-20261204"
+      ],
+      "exitCode": 0,
+      "missingObjects": [
+        "ba2e083c053a066dcfc6f0e9cf48b07018869ea2"
+      ],
+      "error": null
+    }
+  ]
+}
