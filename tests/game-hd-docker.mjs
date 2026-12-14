@@ -17,7 +17,7 @@ assert.equal(target.Config.Labels.QA_CANDIDATE,'true');
 assert.deepEqual(target.NetworkSettings.Ports['3000/tcp'],[{HostIp:'127.0.0.1',HostPort:port}]);
 assert.ok(target.Config.Env.some(v=>/^SUPABASE_URL_INTERNAL=http:\/\/host\.docker\.internal:\d+$/.test(v)));
 const base='http://127.0.0.1:'+port;
-const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='isolation'?'-isolation':mode==='days'?'-days':mode==='activities'?'-activities':mode==='context'?'-context':mode==='gait'?'-gait':mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
+const out=resolve('../qa/finish-'+sha.slice(0,8)+(mode==='quest'?'-quest':mode==='isolation'?'-isolation':mode==='days'?'-days':mode==='activities'?'-activities':mode==='context'?'-context':mode==='gait'?'-gait':mode==='walk'?'-walk':mode==='motion'?'-motion':mode==='interiors'?'-interiors':mode==='field'?'-field':''));
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:await browserPath(),headless:true});
 const context=await browser.newContext({viewport:{width:1366,height:900},hasTouch:true,reducedMotion:['motion','walk','gait','context','activities'].includes(mode)?'no-preference':'reduce'});
@@ -167,6 +167,47 @@ try{
   check('anonymous denied, signup and HD ready');
   if(mode==='isolation'){
     await isolation(credentials);
+  }else if(mode==='quest'){
+    const initial=await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
+    const quest=page.getByRole('button',{name:/Dua toples di warung/i});
+    const talk=async(x,y,extra={})=>{
+      const f=await fixture({hdPosition:{x,y,dir:'up'},minutes:420,...extra});
+      await f.waitForFunction(()=>motionFrames.size===158);
+      await action.filter({hasText:/Bicara/}).click({timeout:5000});
+      await page.locator('.yzg-dialog-copy').waitFor();
+      await finishDialogue(page);
+    };
+    const advance=async phase=>saved(()=>quest.click({timeout:5000}),d=>d.personalQuests?.C08?.phase===phase);
+    await talk(33,7,{harvested:6,story:{...initial.story,orderAccepted:true,orderDone:false}});
+    const first=await advance(1);
+    assert.equal(first.harvested,2);
+    assert.equal(first.story.orderDone,true);
+    assert.equal(first.coins,initial.coins+160);
+    check('main order consumed four cucumbers once and paid 160 before personal quest');
+    await talk(34,13);
+    await advance(2);
+    check('Widi advances Inggit quest');
+    await talk(33,7);
+    const delivery=await advance(3);
+    assert.equal(delivery.harvested,0);
+    assert.equal(delivery.coins,first.coins);
+    assert.equal(delivery.story.orderAccepted,true);
+    check('personal quest consumed only the remaining two cucumbers');
+    await talk(33,7,{day:2});
+    const reward=await advance(4);
+    assert.equal(reward.coins,delivery.coins+110);
+    assert.equal(reward.bonds.C08.points,delivery.bonds.C08.points+45);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await ready();
+    await action.filter({hasText:/Bicara/}).click();
+    await page.locator('.yzg-dialog-copy').waitFor();
+    await finishDialogue(page);
+    assert.equal(await quest.count(),0);
+    const final=(await read()).data;
+    assert.equal(final.personalQuests.C08.phase,4);
+    assert.equal(final.coins,reward.coins);
+    assert.equal(final.bonds.C08.points,reward.bonds.C08.points);
+    check('next-day fixture reward persisted and cannot be repeated');
   }else if(mode==='activities'){
     const initial=await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());
     const scene=async(x,y,dir,extra={})=>{
@@ -310,6 +351,30 @@ try{
     assert.deepEqual(await f.evaluate(()=>[...framesSeen].sort()),[0,2]);
     await shot('after-step');
     check('14:47 to 14:48 C08 traverses both movement frames and stops at new schedule tile');
+    const blocked=await fixture({hdPosition:{x:34,y:7,dir:'down'},minutes:887,walkingSteps:0});
+    await blocked.waitForFunction(()=>walkers.some(w=>w.id==='C08'&&w.retry>0));
+    await blocked.evaluate(()=>{
+      window.closestApproach=Infinity;
+      const measure=()=>{
+        const actor=walkers.find(w=>w.id==='C08');
+        if(actor)window.closestApproach=Math.min(window.closestApproach,
+          Math.hypot((actor.px??actor.x)-pos.x,(actor.py??actor.y)-pos.y));
+        requestAnimationFrame(measure);
+      };
+      measure();
+    });
+    const key=await blocked.evaluate(()=>{
+      const actor=walkers.find(w=>w.id==='C08');
+      if(actor.x===34&&actor.y===7)throw Error('Spawn overlap');
+      return actor.y===8?'d':'s';
+    });
+    await page.keyboard.down(key);
+    try{
+      await blocked.waitForFunction(()=>Math.hypot(pos.x-34,pos.y-7)>=1,null,{timeout:3500});
+    }finally{await page.keyboard.up(key)}
+    await blocked.waitForFunction(()=>residentAt(34,7)?.id==='C08',null,{timeout:5000});
+    assert.ok(await blocked.evaluate(()=>Number.isFinite(closestApproach)&&closestApproach>=.5));
+    check('occupied C08 spawn respects player and retries after the player leaves');
   }else if(mode==='motion'){
     const {rows}=await import('./game-hd-schedules.mjs');
     await saved(()=>page.getByRole('button',{name:/Simpan/}).first().click());

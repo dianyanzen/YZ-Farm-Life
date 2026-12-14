@@ -1,5 +1,16 @@
 # PSL-02 Project Lab → Runtime Progress
 
+## Collision, quest and isolation checkpoint | 14 December 2026
+
+Branch integration/finish-psl02-20261213. Docker QA a4258d512cf649467bc7ddcc1fc638f5514cb5a4 on loopback 3030, collision source 0eaf2e7f. Keep 3028 and 3029 for rollback.
+
+- PASS tests/game-hd-resident-collision.mjs and tests/game-hd-docker.mjs walk. Actors reserve moving paths, wait for occupied destinations, retry, detour and finish active steps before retargeting. Tap routes recheck segments. Inggit moved at 14:48 and recovered from an occupied spawn in authenticated HD.
+- PASS Docker quest mode. The first expectation missed the automatic main order. The corrected run verified four cucumbers for 160, Widi contact, two additional cucumbers for Inggit, then 110 and 45 bond points once after reload. Positions, stock and next day used fixtures. Evidence in ../qa/finish-a4258d51-{walk,quest}/result.json.
+- PASS isolation mode on 14ebcab1890fbe3fe651ad8c1d953acc083e7921 port 3029. Two local synthetic sessions verified denial of foreign reads, inserts and updates, unchanged revisions and separate balances after reload. Evidence in ../worktrees/qa/finish-14ebcab1-isolation/result.json. Production policies untested.
+- PASS stage-npc-motion-candidates.mjs --from-catalog then audit-npc-motion-candidates.mjs under scripts/game-assets. All 60 individual QA exports match their pins. No production approval. Stored A01 audit FAIL 25/84 (3 basic, 13 run, 9 weight). All 24 stored walk candidates passed technical checks.
+- Pinned original SHA-256 for all 21 fidelity entries at f83492bd. Offline ../qa/owner-review-5fd86368.html verified 21 complete references against candidate/runtime pairs in Chromium. Decisions remain pending.
+- Continue with the 25 blocked A01 sources at fixed scale, NPC visual review, individual portrait and crop replacements and remaining resident activities. No change to the baseline 10 atomic findings, 132 missing production pairs, 21 pending reviews, 129 placement gaps or 10 repair entries (nine repeated owners plus sparrow). Final main, release gates and Vercel remain pending.
+
 ## Release acceleration | 14 December 2026
 
 Branch integration/finish-psl02-20261213. Docker QA 14ebcab1890fbe3fe651ad8c1d953acc083e7921 on loopback 3029. Source 4624cb16 and 59f78ce6. Reuse local ../qa/finish-14ebcab1-{context,activities,days}/result.json.
