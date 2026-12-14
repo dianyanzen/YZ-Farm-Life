@@ -154,6 +154,17 @@ export const followUpTales:Record<NpcId,{title:string;prop:QuestPropId;fee:numbe
 export function followUpAvailable(s:GameState,id:NpcId):boolean{
   return s.personalQuests?.[id]?.phase===4 && s.followUpQuests?.[id]?.phase!==3;
 }
+/** HD currently has no admitted follow-up prop locations. Keep the shared quest
+ * model and saved phases intact; never offer a request that the renderer cannot finish.
+ * Existing phase-2 requests remain reportable, because the prop work is already done.
+ */
+export function hdFollowUpStatus(s:GameState,id:NpcId):"locked"|"deferred"|"report"|"done"{
+  if(s.personalQuests?.[id]?.phase!==4)return "locked";
+  const phase=s.followUpQuests?.[id]?.phase;
+  if(phase===3)return "done";
+  if(phase===2)return "report";
+  return "deferred";
+}
 export function followUpObjective(s:GameState,id:NpcId):string{
   const q=s.followUpQuests?.[id],t=followUpTales[id];
   if(!q)return "Bicaralah dengan "+(s.bonds[id]?.talks>0?"warga ini":"pemilik permintaan")+" untuk mendengar permintaannya.";

@@ -20,11 +20,11 @@ export default function PhoneChronicle({game,residents,onOpenWarga,displayName}:
  const [pane,setPane]=useState<Pane>("kisah");
  const [exportStatus,setExportStatus]=useState("");
  const [showExport,setShowExport]=useState(false);
- const record=phoneChronicle(game);
+ const record=phoneChronicle(game,true);
  const ready=record.missions.filter(q=>q.status!=="available");
  const available=record.missions.filter(q=>q.status==="available");
  const copy=async()=>{
-  const content=chronicleExport(game);
+  const content=chronicleExport(game,true);
   try{
    if(!navigator.clipboard?.writeText)throw new Error("clipboard-unavailable");
    await navigator.clipboard.writeText(content);
@@ -106,7 +106,7 @@ export default function PhoneChronicle({game,residents,onOpenWarga,displayName}:
     <button type="button" onClick={()=>void copy()}>Salin ringkasan cerita</button>
     {exportStatus&&<p role="status">{exportStatus}</p>}
     {showExport&&<textarea className="yzg-chronicle-export" aria-label="Catatan cerita untuk disalin"
-      readOnly rows={8} value={chronicleExport(game)} onFocus={e=>e.currentTarget.select()}/>}
+      readOnly rows={8} value={chronicleExport(game,true)} onFocus={e=>e.currentTarget.select()}/>}
    </div>
   </>}
  </section>;
