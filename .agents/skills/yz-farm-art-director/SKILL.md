@@ -13,7 +13,7 @@ The current direction is original 2D HD pixel art with adult chibi characters an
 
 ## Clean gameplay presentation (owner decision, 6 December 2026)
 
-Use the latest Golden HD farm concept for environmental composition only. Its sample UI is excluded. Use Legacy's cleaner gameplay presentation: no minimap or permanent map overlay, floating player name/portrait/status card, or floating top Menu control. Keep essential status in a compact separate strip and tool/action/inventory/menu access in the dedicated responsive lower control area or equivalent desktop controls. Preserve the mobile joystick, both orientations, existing menu functionality, dialogue portraits, geographic data and saves. Verify unobstructed playfield, accessible controls and menu in desktop/mobile screenshots. See ART_DIRECTION.md; older HUD examples do not override this rule.
+Use the latest Golden HD farm concept for environmental composition only. Its sample UI is excluded. Use Legacy's cleaner gameplay presentation: no minimap or permanent map overlay, floating player name/portrait/status card, or floating top Menu control. Keep essential status in a compact separate strip and tool/action/inventory/menu access in the dedicated responsive lower control area or equivalent desktop controls. Preserve the mobile D-pad, both orientations, existing menu functionality, dialogue portraits, geographic data and saves. Do not use a virtual joystick. Verify unobstructed playfield, accessible controls and menu in desktop/mobile screenshots. See ART_DIRECTION.md; older HUD examples do not override this rule.
 
 ## Binding standards
 
