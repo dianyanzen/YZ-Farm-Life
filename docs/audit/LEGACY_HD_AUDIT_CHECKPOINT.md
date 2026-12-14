@@ -36,3 +36,7 @@ integration/finish-psl02-20261213, Docker 14ebcab1, metadata a6c1e1f5. Context, 
 ## Collision and quest checkpoint | 14 December 2026
 
 integration/finish-psl02-20261213, Docker a4258d51. Walk, quest, local isolation and NPC export reproduction passed. See docs/3d/PROJECT_PROGRESS.md for exact evidence, fixture limits and blocked A01 groups. Resume with fixed-scale A01 source repairs.
+
+## HD-only override | 14 December 2026
+
+Owner retired all player-facing Classic gameplay. Docker 3030 now serves 957731a7. Tests 90a630dc. See PROJECT_PROGRESS.md for remaining HD location work. No classic fallback, switch or player handoff.

@@ -9,6 +9,10 @@ Project Lab owns HD visuals and placement. The shared game model owns mechanics 
 
 Current policy: 6 December 2026. Read the relevant sections and linked domain contracts before editing. This file is the operational contract for the standalone game. Historical checkpoints, detailed failed runs and superseded instructions remain available in [the previous revision](https://github.com/dianyanzen/YZ-Farm-Life/blob/299bcb216864c6a557dfe631077c67bb9e917cb6/AGENTS.md) and the linked evidence. Do not treat old status notes as current instructions.
 
+## HD-only gameplay (owner decision, 14 December 2026)
+
+Serve only the Project Lab HD world to players. Never offer, deploy, redirect to or fall back to the Classic game. Keep retired canvas and phaser URLs redirected to /game. On HD failure show a retry control. Keep shared mechanics, user saves and historical source references intact. Locations without an HD renderer must not expose the old map. Verify actual authenticated HD and an injected load failure before handing off a candidate. This supersedes earlier instructions to present Classic gameplay.
+
 ## 1. Project scope and current decisions
 
 The public repository `dianyanzen/YZ-Farm-Life` contains the Sundanese cozy farming RPG set in Pasirluyu, Bandung. The owner decides its creative direction and strategic approvals. The hibernated agricultural project Yanzen-E-Farmer is separate and must not be changed.

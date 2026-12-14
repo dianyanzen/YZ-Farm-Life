@@ -1,5 +1,13 @@
 # PSL-02 Project Lab → Runtime Progress
 
+## HD-only handoff | 14 December 2026
+
+Runtime 957731a7ccbfbab165cbbc8d9a33abe2b4a60a34, tests 90a630dc. The old port 3030 container is stopped. Port 3030 now runs the same isolated HD-only image as 3031. Never present prior builds as playable handoffs. No Vercel action.
+
+- PASS authenticated game-hd-docker.mjs hd-only on 3030 and 3031. Both retired URLs redirect. No classic field canvas, textures or map switch. Forced invalid manifest displayed retry. The retry loaded 80 frames with unchanged day, minutes, money, plots and bonds. The original failure trigger on the owner's browser is unknown.
+- PASS days and interiors modes on 3031. Doors now open sleep and warehouse controls in HD. The old walkable interiors and non-HD routes are unavailable. An older save outside the field offers explicit return to the HD farm. No automatic reset. Next provide HD-only location replacements and migrate remaining Classic-dependent regression scenarios.
+- Historical source, shared mechanics and artwork remain for preservation. Prior release blockers remain open.
+
 ## Collision, quest and isolation checkpoint | 14 December 2026
 
 Branch integration/finish-psl02-20261213. Docker QA a4258d512cf649467bc7ddcc1fc638f5514cb5a4 on loopback 3030, collision source 0eaf2e7f. Keep 3028 and 3029 for rollback.
