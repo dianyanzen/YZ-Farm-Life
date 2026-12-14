@@ -111,7 +111,7 @@ Run scoped tests during development, `npm run qa:check` and `npm run qa:release`
 
 ### Deployment targets
 
-The current cleanup scope prohibits all deployment and Vercel activity. The standing rules below apply only to a later authorized deployment cycle. Use the progress record to distinguish the V4 port-3013 package from the older direct-mounted static lab and public Tester.
+The current source-consolidation scope prohibits deployment and all Vercel activity. The standing release rules below remain binding for any later separately authorized release. Use the progress record to distinguish the V4 port-3013 package from the older direct-mounted static lab and public Tester.
 
 Exactly two permanent Vercel endpoints (1 December):
 
