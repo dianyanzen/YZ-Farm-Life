@@ -1361,6 +1361,11 @@ function facingInteraction(s: Pick<GameState, "location" | "player">) {
 export function canSleep(s: GameState) {
   return facingInteraction(s)?.id === "bed";
 }
+export function homeInspectionAt(x:number,y:number) {
+  return yanzenRoomLayout.home.find(item=>
+    (item.key==="homeTable" || item.key==="homeCabinet") && item.tiles.some(([tx,ty])=>tx===x && ty===y)
+  )?.key;
+}
 export function homeBlocked(x: number, y: number, room:"home"|"shed"="home") {
   const {minX,maxX,minY,maxY}=yanzenRoomLayout.bounds;
   return x<minX||x>maxX||y<minY||y>maxY ||
@@ -1418,9 +1423,10 @@ export function getActionContext(s:GameState):ActionContext {
   if(s.location==="home"){
     if(interactDoor(s)!==s) return {kind:"door",label:"Keluar rumah"};
     if(canSleep(s)) return {kind:"sleep",label:"Tidur di kasur"};
-    if(front.x===12 && front.y===6) return {kind:"inspect",label:"Periksa meja",
+    const furnishing=homeInspectionAt(front.x,front.y);
+    if(furnishing==="homeTable") return {kind:"inspect",label:"Periksa meja",
       text:"Meja kerja Yanzen. Catatan kebun dan tugasmu ada di YZ Phone."};
-    if(front.x>=15 && front.x<=16 && front.y>=6 && front.y<=7)
+    if(furnishing==="homeCabinet")
       return {kind:"inspect",label:"Periksa lemari",text:"Pakaian kebunmu tersusun di lemari. Belum ada yang perlu diganti sekarang."};
     return {kind:"none",label:"Tidak ada objek"};
   }

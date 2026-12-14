@@ -59,7 +59,7 @@ for(const row of rooms){
   const match=/^masters\/(INT-[0-9]{3})-[a-z0-9-]+\.png$/.exec(row.sourceFile);
   assert.ok(match && !roomIds.has(match[1]),row.sourceFile);
   // The bed already includes bedding. The south exit uses a threshold, not a standing door.
-  if(["INT-216","INT-217","INT-232"].includes(match[1]))continue;
+  if(["INT-216","INT-217","INT-224","INT-232","INT-255"].includes(match[1]))continue;
   const bytes=await readFile(root+"/"+row.sourceFile);
   assert.equal(digest(bytes),row.sourceSHA256);
   assert.ok(!sources.has(row.sourceSHA256));
@@ -71,5 +71,13 @@ for(const row of rooms){
   assert.equal(meta.pages??1,1);
   await image.resize({width:1024,height:1024,fit:"inside",withoutEnlargement:true}).png().toFile(roomDir+"/"+match[1]+".png");
 }
-assert.equal(roomIds.size,26);
+assert.equal(roomIds.size,24);
+for(const key of ["homeBench","homePlant","shedSeedSack","shedPanel","shedWallShelf","shedVent"]){
+  const source=await readFile("game-assets/candidates/environments/psl02/room-details/"+key+".svg");
+  assert.ok(!sources.has(digest(source)));
+  sources.add(digest(source));
+  const detail=sharp(source,{density:288});
+  assert.equal((await detail.metadata()).format,"svg");
+  await detail.png().toFile(roomDir+"/"+key+".png");
+}
 console.log("QA room inventory",roomIds.size);

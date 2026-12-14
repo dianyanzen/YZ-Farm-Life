@@ -17,13 +17,13 @@ const art: Record<string, [number,number,number,number,number,number,number]> = 
   homeCabinet: [0,192,288,21,43,171,243],
   shedRack: [0,224,205,42,24,181,173],
   shedWorkbench: [0,224,149,50,34,174,115],
-  shedWallShelf: [0,176,59,57,21,119,40],
+
   homeFloor: [210, 1254, 1254, 0, 0, 1254, 1254],
   homeWall: [211, 2172, 724, 11, 16, 2162, 707],
   homeCurtains: [221, 1536, 1024, 304, 169, 1230, 884],
   homeMat: [222, 1774, 887, 174, 237, 1597, 672],
   homeShelf: [223, 1536, 1024, 212, 193, 1326, 859],
-  homeBench: [224, 1536, 1024, 238, 237, 1318, 858],
+
   homeDoormat: [227, 1536, 1024, 432, 347, 1102, 679],
   homeHillsideFrame: [228, 1536, 1024, 97, 169, 1435, 837],
   homeJournal: [229, 1536, 1024, 407, 202, 1120, 842],
@@ -42,23 +42,33 @@ const art: Record<string, [number,number,number,number,number,number,number]> = 
   shedRake: [252, 1199, 1312, 310, 16, 841, 1302],
   shedTwineBundle: [253, 1536, 1024, 270, 234, 1275, 797],
   shedSupplyCubby: [254, 1144, 1375, 242, 14, 877, 1328],
-  shedVent: [255, 1536, 1024, 274, 53, 1259, 984],
+
   shedDoormat: [258, 1536, 1024, 147, 224, 1390, 868],
 };
 
-function paint(item: InteriorObject, minutes: number) {
+const detailKeys=new Set(["homeBench","homePlant","shedSeedSack","shedPanel","shedWallShelf","shedVent"]);
+const attachment:Record<string,string>={
+  homeJournal:"homeTable",shedHoe:"shedRack",shedSickle:"shedRack",shedShovel:"shedRack",
+  shedTwineBundle:"shedWorkbench",shedToolbox:"shedWorkbench",shedWateringCan:"shedWorkbench",
+  shedFertilizerTop:"shedFertilizerBase"
+};
+
+// Place the whole image by the visible lower midpoint. Only planar materials span a rectangle.
+function paint(item:InteriorObject,minutes:number,fade=false){
   const {key,x,y,width,height}=item;
   const image=art[key];
-  const opacity=interiorOpacity(item,minutes);
-  if(!image) return <image key={key} data-room-key={key} href={"/game/assets/"+yanzenInteriorAssets[key]}
-    x={x} y={y} width={width} height={height} opacity={opacity} preserveAspectRatio="xMidYMax meet" />;
-  const [id,w,h,left,top,right,bottom]=image;
-  const base=key.endsWith("Wall") || key.endsWith("Floor");
-  const scale=base ? width/(right-left) : Math.min(width/(right-left),height/(bottom-top));
-  const centerY=key.endsWith("Floor") || item.layer==="floor" || item.layer==="architecture" && !base;
-  return <image key={key} data-room-key={key} href={id?"/game/hd-rooms/INT-"+id+".png":"/game/assets/"+yanzenInteriorAssets[key]}
-    x={x+width/2-(left+right)*scale/2} y={centerY?y+height/2-(top+bottom)*scale/2:y+height-bottom*scale}
-    width={scale*w} height={scale*h} opacity={opacity}/>;
+  const opacity=interiorOpacity(item,minutes)*(fade?.44:1);
+  const href=detailKeys.has(key)?"/game/hd-rooms/"+key+".png":
+    image?.[0]?"/game/hd-rooms/INT-"+image[0]+".png":"/game/assets/"+yanzenInteriorAssets[key];
+  const plane=key.endsWith("Floor") || key.endsWith("Wall") || key==="shedPanel";
+  const [w,h,left,top,right,bottom]=image?image.slice(1):[width,height,0,0,width,height];
+  const sx=width/(right-left),sy=height/(bottom-top);
+  const kx=plane?sx:Math.min(sx,sy),ky=plane?sy:kx;
+  const angle=key==="shedDoormat"?18:key==="shedRake"?-13:key==="homeJournal"?20:0;
+  const topEdge=y+height-bottom*ky;
+  return <image key={key} data-room-key={key} href={href}
+    x={x+width/2-(left+right)*kx/2} y={topEdge} width={kx*w} height={ky*h} transform={angle?`rotate(${angle} ${x+width/2} ${y+height/2})`:undefined}
+    opacity={opacity} preserveAspectRatio={plane?"none":"xMidYMax meet"}/>;
 }
 
 const heading={up:"back",down:"front",left:"left",right:"right"};
@@ -106,15 +116,19 @@ function RoomScene({game,onTile,running=false,room}: Props & {room:Room}) {
   const x=(pose.x+.5)*20, y=(pose.y+1)*20-2;
   const pieces=yanzenInteriorLayout[room];
   const furniture=pieces.filter(p=>p.layer==="furniture").sort((a,b)=>a.depth-b.depth);
-  // The bed owns column 9 only. Keep its edge clear of a player standing in column 10.
-  const draw=(item:InteriorObject)=>paint(item.key==="homeBed"
-    ? {...item,x:177,y:108,width:26,height:52}
-    : item,game.minutes);
+  const draw=(item:InteriorObject)=>{
+    const base=pieces.find(p=>p.key===attachment[item.key])??item;
+    const behind=base.layer==="furniture" && y+2<base.depth && y>=base.y &&
+      x>=base.x-4 && x<=base.x+base.width+4;
+    return paint(item,game.minutes,behind);
+  };
   const click=(event:MouseEvent<SVGSVGElement>)=>{
     const ctm=event.currentTarget.getScreenCTM();
     if(!ctm)return;
     const world=new DOMPoint(event.clientX,event.clientY).matrixTransform(ctm.inverse());
     const key=(event.target as Element).getAttribute("data-room-key");
+    if(key==="homeTable"||key==="homeJournal")return onTile(14,9);
+    if(key==="homeCabinet")return onTile(15,7);
     if(key==="homeBed"||key==="shedRack"||key==="shedHoe"||key==="shedSickle"||key==="shedShovel")return onTile(9,7);
     if(key===room+"Doormat"|| (Math.abs(world.x-250)<17 && world.y>=267 && world.y<290))return onTile(12,13);
     const tx=Math.floor(world.x/20),ty=Math.floor(world.y/20);
@@ -127,10 +141,27 @@ function RoomScene({game,onTile,running=false,room}: Props & {room:Room}) {
   </div></div>;
   return <svg key={attempt} data-hd-room={room} className="yzg-hd-room" role="img"
     aria-label={room==="home"?"Rumah Yanzen. Ketuk kasur untuk tidur.":"Gudang Yanzen. Ketuk rak untuk mengatur alat."}
-    viewBox={room==="home"?"144 55 212 241":"144 89 212 207"} onClick={click} onErrorCapture={()=>setFailed(true)}>
+    viewBox="143 55 214 244" onClick={click} onErrorCapture={()=>setFailed(true)}>
+    <defs>
+      <linearGradient id="room-edge" x2="0" y2="1">
+        <stop stopColor="#36160c" stopOpacity=".43"/>
+        <stop offset=".14" stopColor="#56270f" stopOpacity=".07"/>
+        <stop offset=".7" stopColor="#ffda82" stopOpacity=".04"/>
+        <stop offset="1" stopColor="#451c09" stopOpacity=".18"/>
+      </linearGradient>
+      <radialGradient id="room-halo"><stop stopColor="#ffdf91" stopOpacity=".78"/><stop offset="1" stopColor="#ffb042" stopOpacity="0"/></radialGradient>
+    </defs>
+    <rect x="150" y="62" width="200" height="230" fill="#492b1a"/>
     {draw({key:room+"Floor",x:160,y:120,width:180,height:160,depth:0,layer:"floor",tiles:[]})}
-    {pieces.filter(p=>p.layer==="architecture" || p.layer==="floor").map(draw)}
-    {room==="home" && draw({key:"homeCurtains",x:226,y:90,width:44,height:34,depth:0,layer:"architecture",tiles:[]})}
+    {room==="shed" && draw({key:"shedPanel",x:160,y:77,width:180,height:43,depth:0,layer:"architecture",tiles:[]})}
+    {pieces.filter(p=>p.layer==="architecture").map(draw)}
+    {room==="home" && draw({key:"homeCurtains",x:223,y:70,width:54,height:42,depth:0,layer:"architecture",tiles:[]})}
+    <path d="M150 62h200v4H150zM150 278h10v2h-10zM340 278h10v2h-10z" fill="#5d321a" pointerEvents="none"/>
+    <path d="M151 66h198M160 120h180" stroke="#ebb772" strokeWidth=".8" pointerEvents="none"/>
+    <rect x="160" y="120" width="180" height="160" fill="url(#room-edge)" pointerEvents="none"/>
+    {pieces.filter(p=>p.layer==="floor").map(draw)}
+    {furniture.filter(p=>p.tiles.length).map(p=><ellipse key={p.key+"Shadow"} cx={p.x+p.width/2+1} cy={p.depth-1}
+      rx={p.width*.48} ry={Math.min(3.2,p.width*.10)} fill="#2b120b" opacity=".33" pointerEvents="none"/>)}
     {furniture.filter(p=>p.depth<=y+2).map(draw)}
     <g data-room-player="" data-x={game.player.x} data-y={game.player.y} data-frame={pose.url} pointerEvents="none">
       <ellipse cx={x} cy={y} rx={7} ry={2.8} fill="#351c13" opacity=".29"/>
@@ -138,6 +169,7 @@ function RoomScene({game,onTile,running=false,room}: Props & {room:Room}) {
     </g>
     {furniture.filter(p=>p.depth>y+2).map(draw)}
     {pieces.filter(p=>p.layer==="foreground").map(draw)}
-    <rect x="150" y="120" width="200" height="170" fill="#302042" opacity={night*.23} pointerEvents="none"/>
+    <rect x="150" y="62" width="200" height="230" fill="#231933" opacity={night*.36} pointerEvents="none"/>
+    <ellipse cx={room==="home"?212:170} cy={room==="home"?88:96} rx="48" ry="55" fill="url(#room-halo)" opacity={.08+night*.75} pointerEvents="none"/>
   </svg>;
 }
