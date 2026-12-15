@@ -1,5 +1,16 @@
 # PSL-02 Project Lab → Runtime Progress
 
+## Ryan sluice integration checkpoint | 15 December 2026
+
+Working branch `codex/hd-sluice-quest-20261215` is based on PR #41 head `6ba9f7a54b67712cb9521662a360b78ed12b3dca`. Node 24.22.1 reproduces the unmodified failure in `node tests/game-dialogue-market-presentation.mjs` at line 40.
+
+- Source inspection confirms `/game` mounts the HD scene only for `location === "field"`. `HdRuntimeAction` has a garden `irrigate` action and no river `sluice` action. The shared model knows the gate interaction at `sungai` coordinates but has no gate mutation or HD scene transition.
+- The local Project Lab contains PSL-02 only. Its WAT-13 gate is recorded as a candidate with no water path, no runtime integration, no validated scale and owner approval pending. It is not suitable evidence for placing Sungai's gate.
+- `YZ_SERVER7_ORIGIN` is not configured in this environment. No matching Project Lab or Asset Worker repository was returned by the connected GitHub search.
+- **BLOCKED:** Implementing and verifying the actual HD river gate requires the canonical Sungai scene/layout from Project Lab or the authorized Server 7 source. Do not substitute the separate garden faucet or alter the failed assertion. Once that source is available, integrate the scene, add the gated quest action and first-play cutscene with save-safe replay, then rerun the targeted quest/build tests and authenticated Docker route.
+
+No gameplay or asset files were changed in this checkpoint.
+
 ## Walkable HD interiors | 14 December 2026
 
 Authenticated Docker QA on integration/finish-psl02-20261213 compared 2ae29774 with edf50972b8f04da4ea348d04f083bedef05e9c74. The latter runs on loopback 3035 and 3030. Retain 957731a7 as HD-only rollback.
