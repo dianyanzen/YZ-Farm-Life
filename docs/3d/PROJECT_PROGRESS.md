@@ -164,3 +164,17 @@ Branch `codex/hd-sluice-quest-20261215`; source state `4ffc73102fe4b76f995f4c2c8
 - PASS, technical candidate only: `npm run assets:npc:motion:qa` validates all 60 independent candidate frames for A03, A04, C01, C07 and C08; 0 blocked. `runtimeApproved` remains false for all 60, so none count as production motion pairs. Their per-file hashes, alpha and fixed-canvas checks passed; visual approval remains pending.
 
 Next: obtain visual review for the five existing owner packs and resolve individual-portrait sources without slicing sheets. Preserve the exact strict failures; do not admit QA candidates as production assets. Continue canonical HD Sungai/Ryan integration and authenticated Docker verification when the approved scene source and synthetic QA session are available.
+
+## Docker QA motion staging | 15 December 2026
+
+Branch `codex/hd-sluice-quest-20261215`; QA image source SHA `113a87175dab31a1ed959e58505b3794346536fc`; image `yz-farm-life:qa-motion-113a8717` (`QA_CANDIDATE=true`).
+
+- PASS: QA-only Docker build completed with `YZ_HD_MOTION_QA=1`. It generated 185 A01 body frames, 12 item states, 11 portrait sources, 158 individually hashed motion files, 24 interior masters and 6 room-detail files. The staged NPC packs include 12 frames each for A03, C01, C07 and C08; A04 is not staged by the current script. C08 frame and motion index returned HTTP 200. Image size is 793,456,665 bytes; earlier candidate remains available for rollback.
+- PASS: loopback anonymous smoke returned health 200, login 200, unauthenticated `/game` 307 to `/login`, motion index 200 and C08 frame 200. This verifies packaging/auth boundary, not authenticated gameplay or animation playback.
+- NOT RUN: authenticated `/game`, NPC playback, save, and desktop/mobile browser evidence. `deploy/private/residents.json` and the existing synthetic account settings are absent; QA Auth/DB containers alone do not supply them.
+- REVIEW_REQUIRED: candidate frame metadata uses materially different per-frame scales across each owner pack, contrary to the shared-scale motion contract. The 60-frame validator currently checks individual frames but does not prove scale consistency. C08's sampled motion resembles the identity notes, but its Golden Reference is still `REVIEW_REQUIRED` and no owner visual approval exists.
+- FAIL remains: atomic 10 findings, motion 132/144 production pairs missing, fidelity 21/21 pending. The registered jagung comparison image is byte-identical to the padi source and cannot prove species fidelity.
+- BLOCKED: HD Sungai and its sluice action are absent. The existing test at `tests/game-dialogue-market-presentation.mjs:40-41` only checks source text; do not make it pass without connecting the real A03 phase-2 sluice transition and idempotent save behavior.
+- Vercel remains frozen; no production target was changed.
+
+Next: obtain the canonical HD Sungai scene, approved local 248-resident roster and existing synthetic QA account configuration. Correct or replace motion sources with a consistent owner scale; obtain visual approvals and the correct jagung comparison source. Then run authenticated Docker gameplay/save QA and the full release gates on the final main SHA.
