@@ -317,7 +317,28 @@ try {
     if (response.url().includes('/game/hd-psl02/assets/characters/C08/idle/south/warung-counter.png')) c08AssetResponses.push(response.status());
   });
   await start(hdPage);
-  if (process.env.FARM_GAME_UI_HD_INTERIOR_ONLY === '1') {
+  if (process.env.FARM_GAME_UI_HD_FIRST_DAY_ONLY === '1') {
+    await loadCheckpoint(hdPage,{location:'field',day:1,minutes:1100,hdPosition:{x:3,y:5,dir:'up'},plots:[{x:3,y:8,stage:0,watered:true,harvests:0}]});
+    const ready=()=>hdPage.waitForFunction(()=>document.querySelector('iframe[title="Kebun Yanzen HD"]')?.dataset.runtimeReady==='true',null,{timeout:30000});
+    await ready();
+    const frame=hdPage.frames().find(f=>f.url().includes('/game/hd-psl02/index.html'));
+    await frame.waitForFunction(()=>!runtimePaused&&s.x===3&&s.y===5,null,{timeout:10000});
+    const action=hdPage.locator('.yzg-context-button');
+    const open=async()=>{await action.click();await hdPage.getByRole('button',{name:'Tidur sampai pagi',exact:true}).waitFor({timeout:10000});};
+    const day1=()=>{const s=JSON.parse(localStorage.getItem('yz-test-save')).data;return s.day===1&&s.location==='field'&&s.plots[0].stage===0&&s.plots[0].watered;};
+    await open();
+    assert.ok(await hdPage.evaluate(day1),'Opening the door should not spend the day');
+    await hdPage.getByRole('button',{name:'Belum tidur',exact:true}).click();
+    assert.ok(await hdPage.evaluate(day1),'Cancel preserves the original day and wet plot');
+    await open();
+    await hdPage.getByRole('button',{name:'Tidur sampai pagi',exact:true}).click();
+    const morning=()=>{const s=JSON.parse(localStorage.getItem('yz-test-save')).data;return s.day===2&&s.location==='field'&&s.plots[0].stage===1&&s.hdPosition?.x===3&&s.hdPosition?.y===5;};
+    await saved(hdPage,morning);
+    await hdPage.reload(); await ready();
+    assert.ok(await hdPage.evaluate(morning),'Reload restored the second day, door and crop');
+    assert.equal(await hdPage.getByRole('button',{name:'Peta Klasik',exact:true}).count(),0);
+    console.log('HD public first-day browser flow: cancel, sleep once, crop growth, synthetic save and reload PASS');
+  } else if (process.env.FARM_GAME_UI_HD_INTERIOR_ONLY === '1') {
     await verifyHdInteriors(hdPage);
     await hdPage.close();
     const mobile = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
