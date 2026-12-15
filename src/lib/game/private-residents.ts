@@ -27,7 +27,7 @@ const linkSchema=z.object({
 const approvedLinkSchema=z.array(linkSchema);
 const canonPath=(value:string,defaultPath:string)=>{
  const path=value||defaultPath;
- return isAbsolute(path)?path:resolve(process.cwd(),path);
+ return isAbsolute(path)?path:resolve(/* turbopackIgnore: true */ process.cwd(),path);
 };
 const oldCast=[...cast.characters,...previews] as Array<{id:string;name:string;occupation:string}>;
 // A whole-roster fingerprint protects against stale/incomplete/misassigned names.

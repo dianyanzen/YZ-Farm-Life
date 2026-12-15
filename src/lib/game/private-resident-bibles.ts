@@ -13,7 +13,7 @@ const keys=[
 const isRecord=(x:unknown):x is Record<string,unknown>=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 export async function readPrivateResidentBible(resident:ResidentProfile,options:{allowDraft?:boolean}={}):Promise<CharacterBible|null>{
  const inputPath=process.env.GAME_RESIDENT_BIBLES||"deploy/private/character-bibles.json";
- const file=isAbsolute(inputPath)?inputPath:resolve(process.cwd(),inputPath);
+ const file=isAbsolute(inputPath)?inputPath:resolve(/* turbopackIgnore: true */ process.cwd(),inputPath);
  let data:unknown;
  try{data=JSON.parse(await readFile(file,"utf8"));}
  catch{return null;}

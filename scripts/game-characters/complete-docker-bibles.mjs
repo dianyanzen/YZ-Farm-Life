@@ -120,7 +120,7 @@ function run(){
  const valid=new Set(["--input","--write","--check",input]);
  if(args.some(a=>!valid.has(a))||args.includes("--write")&&args.includes("--check"))
   throw new Error("Usage: node scripts/game-characters/complete-docker-bibles.mjs [--input deploy/private/residents.json] [--check|--write]");
- const roster=readOptional(resolve(process.cwd(),input||join(privateDir,"residents.json")));
+ const roster=readOptional(resolve(/* turbopackIgnore: true */ process.cwd(),input||join(privateDir,"residents.json")));
  if(!roster)throw new Error("Roster Docker tidak ditemukan: gunakan --input ke file privat.");
  const knownRows=[
   ...readOptional(join(root,"game-assets","catalog","cast.json")).characters,
