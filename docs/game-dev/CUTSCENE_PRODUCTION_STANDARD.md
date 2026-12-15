@@ -17,9 +17,17 @@ Cutscene muncul pada momen **yang benar-benar mengubah dunia atau hubungan**, bu
 
 Untuk video yang **sudah dibuat pengguna**, boleh mengekstraksi dua frame dari file final sebagai **referensi kontinuitas**, tetapi harus jelas dibedakan dari dua gambar generasi sebelum video.
 
+## A01 cinematic identity lock — owner decision, 15 December 2026
+
+For new or revised A01 cinematic artwork, match the black Sundanese pangsi appearance used for the HD game candidate, not the historical navy-vest V2 outfit. The owner explicitly requires gameplay-to-cinematic costume continuity. Preserve the approved A01 face and hair from the current pangsi reference; translate the adult-chibi body into adult cinematic proportions only when the selected cinematic style calls for it. Preserve black pangsi top and trousers, brown leather cross-body satchel on the character's left hip (strap from right shoulder), patterned batik cloth on the character's right hip, brown tarumpah sandals, short black side-swept hair, and subtle facial hair as seen in the reference. No navy vest, cream collared shirt, cargo trousers, boots, headband or neck towel. Never mirror accessory placement. Do not redraw existing dialogue portraits as part of this change.
+
+Reference snapshot: [front idle](https://github.com/dianyanzen/YZ-Farm-Life/blob/e599ed5be38f30451cfb310076cc94cae194e7c9/game-assets/candidates/characters/A01-v3/20261204/pilot25/A01-idle_9-front-00.png) (blob `4eea84324348429781e1493c783fe86a6c85a6bf`), [right idle](https://github.com/dianyanzen/YZ-Farm-Life/blob/e599ed5be38f30451cfb310076cc94cae194e7c9/game-assets/candidates/characters/A01-v3/20261204/pilot25/A01-idle_9-right-00.png) (blob `982295c91f8f8ec9d0699cb94932bf4dccf9956f`). These images were visually inspected; the owner-approved outfit is distinct from runtime/animation release approval. Check the actual scene's loader and actor appearance at its packaged revision before each production batch; resolve any conflicting outfit before generating. The V2 portrait/body, old sprite sheet and existing vest-era cinematic are historical references, not costume or face overrides for this pangsi pilot. Preserve historical media and its manifest until an approved replacement passes QA.
+
+For Pintu Air Pasirluyu, use the existing two-gate composition as historical geography only: two wooden gates, stone piers, two screw shafts, a wheel and dry platform on the right, steps, upstream behind and downstream in front. Verify the actual HD Sungai scene before final keyframes, including the wheel-to-gate mechanism and actor footing. The [15 December integration checkpoint](https://github.com/dianyanzen/YZ-Farm-Life/blob/113a87175dab31a1ed959e58505b3794346536fc/docs/3d/PROJECT_PROGRESS.md) records the HD Sungai layout as blocked; the separate PSL-02 WAT-13 gate is not a substitute. Do not mark conceptual keyframes as production-ready or bypass Ryan's quest integration. Keep the old video, save, reward and replay behavior intact until replacement approval.
+
 ## Frame awal dan frame akhir yang baik
 
-**Identitas:** gunakan gambar canonical tokoh (Yanzen: `/game/assets/characters/yanzen-gaits.png`, `/game/assets/portraits/A01.png`). Foto profesi Ryan A03 bukan wajah Yanzen.
+**Identity:** apply the A01 cinematic identity lock above for new Yanzen scenes. Historical sprite and portrait references document the old appearance only. Ryan A03 is not Yanzen.
 
 **Geografi:** screenshot gameplay adalah sumber posisi relatif (hulu/hilir, jalan, tangga, pintu air, papan, bangunan). Ilustrasi anime boleh memperkaya tekstur tetapi tidak boleh memindah struktur. Gaya visual dipilih sekali oleh pemilik: anime cinematic maupun HD-2D. Jangan mencampur pixel art dalam adegan anime.
 

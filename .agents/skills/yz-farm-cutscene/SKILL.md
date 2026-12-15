@@ -15,6 +15,10 @@ The editor audits quests and maps, verifies canonical identities, prepares the s
 
 Use the owner's final video as the primary source. Do not substitute CSS/Remotion output or claim it is the owner's video. Additional video generation requires a request.
 
+## Current A01 identity
+
+Read the **A01 cinematic identity lock — 15 December 2026** in `docs/game-dev/CUTSCENE_PRODUCTION_STANDARD.md` before generating any new A01 frame. Use the pinned black-pangsi front and side references, preserving face, hair, batik on right hip, satchel on left hip and tarumpah sandals. Do not reuse the V2 vest/boots outfit or legacy portrait as a face override. Existing dialogue portraits and historical video remain intact. HD Sungai geometry is blocked at the recorded checkpoint; no production-ready sluice frames until verified.
+
 ## Keyframe contract
 
 1. The start frame shows the state before the action, including characters, location, props, mechanism and camera. Full bodies, footing and hand placement must make physical sense.
@@ -22,14 +26,14 @@ Use the owner's final video as the primary source. Do not substitute CSS/Remotio
 3. Produce two separate images, not a collage. Target 16:9, ideally 1920×1080 or the generator's supported maximum. Both frames must have identical dimensions and aspect ratio.
 4. Establish the start-frame contract before generating the end frame. Do not rely on video generation to reinvent faces, tools, routes or mechanics.
 5. Record `startState`, `endState`, `camera`, `characterReferences`, `environmentReferences`, `physicalContinuity`, `visualStyle` and `audioIntent` in the production manifest. Export PNG/JPG without text, UI, watermarks or logos.
-6. Historical Yanzen references: `public/game/assets/characters/yanzen-gaits.png` and `public/game/assets/portraits/A01.png`; `public/game/assets/portraits/bandung/professions/work-A03.png` is Ryan, not Yanzen. Verify the currently approved reference before a new production. The original map and actual gameplay screenshots govern geography. The new in-game chibi design does not automatically replace approved cinematic artwork or dialogue portraits.
+6. Historical Yanzen references: `public/game/assets/characters/yanzen-gaits.png` and `public/game/assets/portraits/A01.png`; `public/game/assets/portraits/bandung/professions/work-A03.png` is Ryan, not Yanzen. Verify the currently approved reference before a new production. The original map and actual gameplay screenshots govern geography. The 15 December owner decision governs new/revised A01 cinematics; do not automatically replace already approved media or dialogue portraits.
 7. Match quest and time state; do not depict a closed gate at the end of a quest that has established flowing water.
 
 ## Existing example: Pintu Air Pasirluyu
 
 The documented river scene contains two adjacent wooden gates, stone pillars, two screw shafts, an operating wheel on the right, steps, a dry inspection platform and water flowing from the rear upstream side to the front downstream side. Preserve gate count, flow and footing. In the original scene, Yanzen wears a cream collared shirt, dark vest and trousers, boots and slightly tousled dark hair.
 
-The start frame shows Yanzen standing securely on the right platform, hands ready to turn the connected wheel, with the gates closed or about to open and a small water flow. The end frame shows the plausible final gate positions after the last turn, strong flow through the openings, consistent afternoon lighting and both shoes visible. Preserve face, outfit, wheel, pillars and geography. The original cinematic style is high-quality 2D anime where selected by the owner.
+The start frame shows Yanzen standing securely on the right platform, hands ready to turn the connected wheel, with the gates closed or about to open and a small water flow. The end frame shows the plausible final gate positions after the last turn, strong flow through the openings, consistent afternoon lighting and both feet and sandals visible. Preserve face, outfit, wheel, pillars and geography. The original cinematic style is high-quality 2D anime where selected by the owner.
 
 The accepted 22 November 2026 clip was documented as `public/game/assets/cutscenes/sluice-gate.mp4`, 10 seconds, H.264/AAC, 910×512, 30 fps. The continuity JPGs `.../frames/sluice-start.jpg` (about 0.2 s) and `.../frames/sluice-end.jpg` (about 9.6 s) were extracted from the final owner video. They were not independently generated preproduction frames. For new scenes, create the two reference images before the owner produces video.
 
