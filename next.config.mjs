@@ -21,6 +21,13 @@ const nextConfig = {
     "/*": runtimeTraceExcludes,
     "next-server": runtimeTraceExcludes,
   },
+  // The editor-only Bible endpoint builds drafts from authored profile files
+  // through runtime filesystem reads, so keep this small data set in its trace.
+  outputFileTracingIncludes: {
+    "/api/game/character-bible/[id]": [
+      "./game-assets/characters/profiles/**/*.json",
+    ],
+  },
 };
 
 export default nextConfig;
