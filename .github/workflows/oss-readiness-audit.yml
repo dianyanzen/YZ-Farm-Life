@@ -1,6 +1,13 @@
 name: OSS readiness — isolated audit
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - release/v0.1.0-pasirluyu-alpha
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/oss-readiness-audit.yml
 permissions:
   contents: read
 jobs:
@@ -32,5 +39,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "24"
-      - name: Audit locked dependencies without installing or running package scripts
+      - name: Audit runtime dependencies from lockfile
+        run: npm audit --package-lock-only --ignore-scripts --omit=dev --audit-level=high --registry=https://registry.npmjs.org/
+      - name: Audit all locked dependencies including development tools
+        if: always()
         run: npm audit --package-lock-only --ignore-scripts --audit-level=high --registry=https://registry.npmjs.org/

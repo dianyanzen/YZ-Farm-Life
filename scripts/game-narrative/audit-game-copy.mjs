@@ -4,6 +4,14 @@
  */
 import {readFileSync} from "node:fs";
 const sources=[
+ "src/app/layout.tsx",
+ "src/app/manifest.ts",
+ "src/app/login/page.tsx",
+ "src/app/game/page.tsx",
+ "src/app/game/roster-unavailable.tsx",
+ "src/app/game/fishing-scene.tsx",
+ "src/app/game/sluice-cutscene.tsx",
+ "src/lib/game/phone-story.ts",
  "src/app/game/game-client.tsx",
  "src/app/game/character-gallery.tsx",
  "src/app/game/phone-wargapedia.tsx",
@@ -17,6 +25,9 @@ const sources=[
  "src/lib/game/signposts.ts"
 ];
 const banned=[
+ [/Mulai kehidupan baru di desa|Lanjutkan petualanganmu di Pasirluyu/i,"generic public welcome instead of the Bandung identity"],
+ [/Daftar NPC resmi belum tersinkron|konfigurasi roster privat/i,"technical roster detail in player notices"],
+ [/Memuat kebun dan progres/i,"internal progress terminology in loading copy"],
  [/sebagai (?:sebuah )?ai\b/i,"AI self-reference in player text"],
  [/\bpada dasarnya\b/i,"generic filler"],
  [/\bbukan sekadar\b.{0,100}\bmelainkan\b/i,"staged contrast"],

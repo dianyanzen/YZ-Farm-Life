@@ -90,9 +90,9 @@ export default function SluiceCutscene({onDone}:{onDone:()=>void}){
         onLoadedData={()=>setStatus("ready")} onPlaying={()=>setStatus("ready")}
         onTimeUpdate={event=>setSeconds(event.currentTarget.currentTime)} onEnded={finish}
         onError={()=>{setSeconds(0);setStatus("storyboard");}}
-        aria-label="Yanzen memutar roda pintu air, kemudian air mengalir ke hilir"/> :
+        aria-label="Yanzen memutar roda pintu air. Air mulai mengalir ke hilir."/> :
         <div className="yzg-cutscene-storyboard" role="img"
-          aria-label="Ilustrasi dua frame asli pintu air Pasirluyu, sebelum dan sesudah pintu dibuka">
+          aria-label="Pintu air Pasirluyu sebelum dan sesudah dibuka">
           <img className="yzg-cutscene-still yzg-cutscene-still--start"
             src={PASIRLUYU_SLUICE_CUTSCENE.startFrame} alt=""/>
           <img className="yzg-cutscene-still yzg-cutscene-still--end"
@@ -104,13 +104,13 @@ export default function SluiceCutscene({onDone}:{onDone:()=>void}){
       <small>KENANGAN · PINTU AIR PASIRLUYU</small>
       <strong>{pasirluyuCutsceneCaption(seconds)}</strong>
       {status==="loading"&&<span className="yzg-cutscene-buffering">Menyiapkan adegan…</span>}
-      {status==="storyboard"&&<span className="yzg-cutscene-buffering">Ilustrasi dua frame · video asli belum tersedia</span>}
+      {status==="storyboard"&&<span className="yzg-cutscene-buffering">Ini versi gambar karena video asli belum tersedia.</span>}
     </div>
     <div ref={actionsRef} className="yzg-cutscene-actions">
       {status!=="storyboard"&&<>
         <button type="button" onClick={()=>{setMuted(value=>!value);if(videoRef.current?.paused)void videoRef.current.play().catch(()=>{});}}>
           {muted?"Aktifkan suara":"Matikan suara"}</button>
-        {canExpandGame&&<button type="button" onClick={expandGame}>Layar permainan penuh</button>}
+        {canExpandGame&&<button type="button" onClick={expandGame}>Layar penuh</button>}
       </>}
       <button type="button" className="yzg-cutscene-skip" onClick={finish}>Lewati adegan</button>
     </div>
