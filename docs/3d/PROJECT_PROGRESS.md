@@ -191,3 +191,15 @@ Branch `codex/hd-sluice-quest-20261215`; media/runtime source SHA `340a7c6a851e8
 - FAIL remains: strict atomic 10 findings, motion 132/144 production pairs missing, and fidelity 21/21 pending; owner visual approval remains outstanding. `npm run qa:release`, iOS Safari and real-device testing were not run. Vercel remains frozen.
 
 Next: use the approved Project Lab/Server 7 source to add the canonical HD Sungai scene and connect the actual sluice state transition; verify cinematic replay and save behavior in authenticated Docker using the existing synthetic QA configuration. Resolve the strict asset and visual approval gates before final-main release QA.
+
+## Owner inputs needed for release blockers | 15 December 2026
+
+The following are the only items that require owner-provided source, private local QA access, or a creative approval. No secrets or private resident data should be added to GitHub.
+
+1. **Canonical HD Sungai source:** provide the Project Lab export or branch/path for the existing playable Pasirluyu Sungai location. It must include the scene layout and asset references, sluice open/closed states, walkable/collision and navigation data, interaction coordinates, and the transition seam to the existing map. Include the A03 phase-2 event/state contract. Screenshots alone are insufficient to implement the runtime scene safely.
+2. **Existing synthetic Docker QA setup:** restore the already-approved local QA account configuration and approved roster so authenticated gameplay/save can be exercised. Expected local settings include `SUPABASE_URL_INTERNAL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `QA_EMAIL`, `QA_PASSWORD`, and `YZ_GAME_PUBLIC_ORIGIN`; the private roster belongs only in the protected local `deploy/private/residents.json`. Do not post credentials or resident data in this issue or commit them. Do not create/reset accounts or production data.
+3. **A01 production art:** provide or select the approved A01 master source/scale for the remaining 132 production motion pairs in the identity-v2 plan. Keep every frame individual, preserve one shared scale and fixed anchor per set, and identify the exact source revision. QA-staged animation is not production-approved.
+4. **Visual approval:** review the 21 `PENDING` entries in `game-assets/catalog/visual-reviews.json`, including the C08 Golden Reference and the incorrect duplicate jagung/padi comparison. Mark approval only for the exact reviewed hashes; otherwise point to corrected individual source files.
+5. **Sluice identity decision:** confirm that the newly supplied black Sundanese outfit is an intentional scene-specific A01 costume. If not, supply a corrected video and separate start/end PNGs matching canonical A01. The current owner-supplied assets remain integrated, with identity/style review pending.
+
+Once these inputs/decisions are available, implementation, code-level atomic remediation, integration, Docker verification, save checks and release gates remain developer work. Vercel stays frozen until the final release gates pass and separate owner deployment authorization is given.
