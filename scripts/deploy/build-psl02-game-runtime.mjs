@@ -118,8 +118,8 @@ html = replaceOnce(
 );
 html = replaceOnce(
   html,
-  'const manual=gameMenu.open?null:(held||padDir),run=shift||autoRun||(!held&&padDir&&touchRun);',
-  'const manual=(gameMenu.open||runtimePaused)?null:(held||padDir),run=!runtimePaused&&(shift||autoRun||(!held&&padDir&&touchRun));',
+  'const manual=gameMenu.open||restMenu.open?null:(held||padDir),run=shift||autoRun||(!held&&padDir&&touchRun);',
+  'const manual=(gameMenu.open||restMenu.open||runtimePaused)?null:(held||padDir),run=!runtimePaused&&(shift||autoRun||(!held&&padDir&&touchRun));',
   "paused movement"
 );
 html = replaceOnce(
@@ -143,10 +143,6 @@ const duration = readFileSync("src/lib/game/npc-motion.ts","utf8").match(/export
 assert.ok(duration);
 html=replaceOnce(html,"function groundAt(x,y){","function groundAt(x,y){return !occupiedByResident(x,y)&&staticGroundAt(x,y)} function staticGroundAt(x,y){","resident collision");
 html=replaceOnce(html,"const ordered=[...D.objects","const ordered=[...drawResidents(dt),...D.objects","resident depth");
-html=replaceOnce(html,"const active=updateWalk(dt,manual,run);","const origin=center();const active=updateWalk(dt,manual,run);","gait distance");
-html=replaceOnce(html,"const key=clip+s.dir;if(key!==previous){phase=0;previous=key}else phase+=dt/1000;",
-  "const key=clip;if(key!==previous){phase=0;previous=key}const foot=center();phase+=active?Math.hypot(foot[0]-origin[0],foot[1]-origin[1])/TILE*(run?.14:.23):dt/1000;",
-  "gait follows displacement");
 html=replaceOnce(html,"x+=(a-x)*fraction;y+=(b-y)*fraction;",
   "const next=[x+(a-x)*fraction,y+(b-y)*fraction];if(walkers.length&&!segmentClear([x,y],next)){cancel();return false}[x,y]=next;",
   "recheck current tap movement against crossing residents");

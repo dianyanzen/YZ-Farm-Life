@@ -20,7 +20,7 @@ import PhoneChronicle from "./phone-chronicle";
 import GameDialog from "./game-dialog";
 import type { ResidentProfile } from "@/lib/game/resident-profile";
 import {approvedLegacyId,conservativeDisplayMatch} from "@/lib/game/legacy-identity";
-import { questObjective, questTalk, questTalks, tales, followUpTales, followUpTalk, followUpAvailable } from "@/lib/game/personal-quests";
+import { questObjective, questTalk, questTalks, tales, followUpTales, reportHdFollowUp, hdFollowUpStatus } from "@/lib/game/personal-quests";
 import DialoguePanel, { A01PhonePortrait, A01ProfileFace, A01SpecialPortrait, Portrait, ResidentPortrait } from "./dialogue-panel";
 import ToolWarehouse from "./tool-warehouse";
 import SluiceCutscene from "./sluice-cutscene";
@@ -856,7 +856,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
         {(!worldPresented || (showHdWorld && !hdMapReady && !hdMapError)) && <div className="yzg-loading" aria-busy={saveStatus !== "error"}>
           <div className="yzg-loading-copy">
             <strong>YZ Farm Life</strong>
-            {saveStatus !== "error" && <span role="status">Memuat kebun dan progres...</span>}
+            {saveStatus !== "error" && <span role="status">Menyiapkan kebunmu…</span>}
           </div>
         </div>}
         {worldPresented && !inRoom && (!showHdWorld || hdMapError) && <div className="yzg-loading">
@@ -966,12 +966,21 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
               if(next.state!==game){setGame(next.state);void persist(next.state);}
               setDialogue(next);
             }}>{game.personalQuests?.[id]?"Bahas misi":"Terima misi"} ? {tales[id].title}</button>)}
-          {dialogue.npcId && dialogue.choices && followUpAvailable(game,dialogue.npcId) &&
-            <button type="button" disabled={unavailable} onClick={()=>{
-              const next=followUpTalk(game,dialogue.npcId!);
-              if(next.state!==game){setGame(next.state);void persist(next.state);}
+          {dialogue.npcId && dialogue.choices && (()=>{
+            const id=dialogue.npcId;
+            const status=hdFollowUpStatus(game,id);
+            if(status==="deferred")return <p role="status">Lokasi permintaan ini belum tersedia di peta HD. {game.followUpQuests?.[id]?"Progresmu tetap tersimpan.":"Permintaan belum dapat diambil."}</p>;
+            if(status!=="report")return null;
+            return <button type="button" disabled={unavailable} onClick={()=>{
+              const current=gameRef.current;
+              const next=reportHdFollowUp(current,id);
+              if(!next)return;
+              gameRef.current=next.state;
+              setGame(next.state);
+              void persist(next.state);
               setDialogue(next);
-            }}>{game.followUpQuests?.[dialogue.npcId]?"Bahas permintaan":"Dengarkan permintaan"}: {followUpTales[dialogue.npcId].title}</button>}
+            }}>Laporkan hasil: {followUpTales[id].title}</button>;
+          })()}
           {dialogue.choices && <div className="yzg-response-list" aria-label="Pilih jawaban">{dialogue.choices.map(choice => {
             const locked = bondLevel(game.bonds[dialogue.npcId!].points) < (choice.minLevel || 0);
             return <button key={choice.id} disabled={unavailable || locked} onClick={() => respond(choice.id)}>{choice.label}{locked && <small>Terbuka pada kedekatan Lv. {choice.minLevel}</small>}</button>;
@@ -1104,7 +1113,8 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
                 </div>
                 <div className="yzg-phone-card"><b>Alat & bertani</b>
                   <p>PC: Q/R mengganti alat, 1–9 memilih alat. Gunakan cangkul untuk mengolah tanah, tanam bibit, siram dengan gembor, dan panen saat matang.</p>
-                  <p>Buka gudang dari pintu bangunan untuk mengambil dan menyimpan alat.</p>
+                  <p>Ketuk pintu gudang untuk mengambil atau menyimpan alat.</p>
+                  <p>{hdMotionQa?"Untuk mengakhiri hari, masuk rumah dan dekati ranjang.":"Untuk mengakhiri hari, ketuk pintu rumah dan pilih Tidur sampai pagi."}</p>
                 </div>
                 <div className="yzg-phone-card"><b>Memancing di sungai</b>
                   {showHdWorld && <p>Di kebun, pilih joran lalu hadap ke air dari tepi sungai. Jangan berdiri di atas jembatan.</p>}
