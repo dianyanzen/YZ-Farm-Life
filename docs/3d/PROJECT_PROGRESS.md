@@ -126,3 +126,18 @@ The previous port-3013 service mounted `YZ-V4-Docker-Package-20261212` and ran t
 2. Continue the next existing HD asset family in Project Lab using exact function, ground anchor, collision and depth contracts; rebuild the same Docker Tester.
 3. Re-run desktop/mobile gameplay and visual checks for each batch, update `ASSET_INTEGRATION_MATRIX.json`, and retain Legacy fallbacks.
 4. Keep full Legacy mechanics/save compatibility and owner visual review as explicit gates before any Production promotion.
+
+## Vercel readiness checkpoint | 15 December 2026
+
+Branch `codex/hd-sluice-quest-20261215`; source commit `be4c47341466c476cde3bc463a7376a4fb4696ee`.
+
+- PASS: clean `npm ci` on Node 24.22.1; `npm audit` reports zero vulnerabilities. npm blocked install scripts for `esbuild` and `unrs-resolver`; the tested lint, typecheck, game and asset-check commands still ran successfully.
+- PASS: lint, typecheck, HD offline movement/interior checks, merchant ownership, follow-up quests, Supabase Auth proxy security, migration boundary, asset database/category indexes, asset preservation, studio checks and terrain navigation. Migration audit now allows only the exact Auth proxy route; its path, method, origin and body limits remain covered by `tests/supabase-auth-proxy.mjs`.
+- FAIL: `npm run build` stops in `test:game` at `tests/game-dialogue-market-presentation.mjs:40`; the Next production build was not reached. The required Ryan sluice cutscene is not yet tied to A03 phase 2 in the HD client. The current HD outdoor renderer serves the farm field; an HD Sungai scene and its canonical layout are not present in this workspace. `YZ_SERVER7_ORIGIN` is unset, so Server 7 inspection is blocked.
+- FAIL: strict atomic, motion and fidelity checks. Last recorded inventory remains 10 atomic findings, 132 missing production motion pairs and 21 unverified fidelity reviews; owner visual approval is still required. No asset was admitted or generated in this batch.
+- NOT RUN: authenticated Docker `/game` login/save smoke. Docker currently has no `yz-finish-*` game candidate container. This branch is not the final-main release candidate.
+- No Vercel endpoint or Legacy renderer was changed. The owner’s permanent HD-only requirement supersedes older historical notes in this file that mention retaining a Legacy rendering fallback. Preserve historical source and player data, but do not render Legacy or Classic.
+
+Files changed: `package-lock.json`, `scripts/migration/audit-game-boundary.mjs`, `src/app/game/game-client.tsx`, `tests/game-followup-quests.mjs`, and `tests/game-hd-schedules.mjs`. Relevant verification also covered `tests/supabase-auth-proxy.mjs`, `tests/game-hd-docker.mjs`, `Dockerfile`, and `docs/DEPLOYMENT_POLICY.md`.
+
+Next: obtain the canonical HD Sungai scene package through the approved Project Lab/Server 7 path, then implement and verify the sluice interaction and quest beat without restoring Legacy rendering. Resolve the strict asset and visual-approval gates; run full release and authenticated Docker checks on a final main SHA before any Vercel action.
