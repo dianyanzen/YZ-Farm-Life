@@ -17,6 +17,10 @@ The latest direction is adult chibi characters and compact miniature buildings, 
 - Draw on Bandung and West Java roof tiles, rain eaves, drainage, fences, terraces, yard plants, kampung lanes and markets without attaching every cultural symbol to every object.
 - Keep existing art that already meets the standard; newness and resolution alone do not establish quality.
 
+### A01 cinematic continuity (15 December 2026)
+
+New and revised A01 cinematics must preserve the black pangsi, right-hip batik, left-hip satchel and tarumpah sandals of the owner's HD character direction. The earlier V2 navy-vest outfit is historical for this purpose. See the pinned reference images, face continuity and release gates in [Cutscene production standard](CUTSCENE_PRODUCTION_STANDARD.md). Existing dialogue portraits and approved media are not automatically replaced.
+
 ## 2. Visual language
 
 | Dimension | Standard |
