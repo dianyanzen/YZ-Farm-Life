@@ -10,7 +10,7 @@ Owner authorized all eight stabilization priorities after the dedicated game dat
 
 | Priority | Current evidence and next action |
 | --- | --- |
-| P0 Dependency remediation | Vercel staged build `dpl_CnyUePRbtStSxj7uriB412YdMGtz`, main `e599ed5`, reported 1 critical and 7 moderate npm findings; exact advisories not yet available. Existing OSS readiness workflow now audits runtime and complete locked dependencies separately (commit `7b3f90e`), without install scripts. Actions run not yet visible. Run workflow manually if push trigger is suppressed; capture advisory IDs, dependency paths and runtime/dev scope. Apply smallest supported version changes with regenerated lockfile, audit and regression. Do not force npm upgrades. |
+| P0 Dependency remediation | On the staged baseline lockfile, Node 24/npm 11 reproduced zero runtime advisories and confirmed development-tool findings in `cross-spawn` and `minimatch`. This PR pins `cross-spawn` 7.1.1 and scopes `minimatch` 11.0.13 to the TypeScript ESLint parser. `npm ci --ignore-scripts`, runtime/full lockfile audits (zero advisories), typecheck, lint (zero errors; 57 warnings), and focused save API/offline security tests passed locally. Full release QA and authenticated staged browser smoke are still required. |
 | P0 Auth configuration | Dedicated Supabase is healthy; Vercel URL/publishable key configured. In its Dashboard set Site URL to `https://yanzen-fl.vercel.app` and exact redirect URLs `https://yanzen-fl.vercel.app/login` and `https://yanzen-fl.vercel.app/login?mode=recovery`. Add only exact controlled staging URL(s) temporarily for QA if needed. Verify email provider, production-capable SMTP/confirmation delivery and recovery in the same browser; never disable verification to make tests pass. Dashboard authorization/settings not accessible through current connector. |
 | P0 Real session/save test | Live database advisors: security/performance/health complete, zero findings; transactional synthetic RLS test passed own insert/select/update and blocked cross-owner select/update and owner reassignment. Post-test users=0 and saves=0. Repeatable guarded QA script: `tests/game-save-live-rls.sql` (requires an empty isolated game DB, privileged SQL; no real accounts, no persistent synthetic writes). This is not end-to-end Auth. Staged roster returned HTTP 200/248/exact SHA, anonymous session/save HTTP 401. Verify signup, confirmation, login, save/reload, two-account isolation, logout and recovery through actual staged application with authorized QA account(s). |
 | P0 Official promotion | Vercel READY staged; Official still on `dpl_G1VEtjdFJDJpRoL9hsJvXn2qiKyV` referencing inactive legacy database. Do not promote a candidate with unresolved critical runtime dependency risk or unverified authenticated save. Rebuild after dependency changes, verify exact SHA, then promote and recheck alias/roster/login/save. A rollback to the old bundle also requires a compatible active database; do not promise instant working rollback. |
@@ -38,6 +38,20 @@ Keep Issue #10 as the sole backlog. Update evidence by exact SHA and target. Do 
 | #42 | Pangsi cinematic identity documentation; review against the canonical HD reference and preserve historical media |
 | #21 | Divergent cleanup, 946 listed files; recover only verified unique changes, not blanket merge |
 | Vercel Tester | Latest recorded preview ERROR; no new deployment authorized in this cycle |
+
+### Mandatory player-experience gate
+
+A green build does not pass this gate. Review the exact candidate in desktop keyboard/pointer and mobile portrait/landscape playthroughs. Use a fresh profile and a returning QA save. Record build SHA, device/browser, what the player expected, what happened, severity and evidence in Issue #10 or the existing QA record.
+
+| Player need | Acceptance evidence |
+| --- | --- |
+| Easy to start | A first-time player can get from sign-in to the first farm task without verbal coaching. Offer contextual guidance in YZ Phone; keep the playfield clear. |
+| Comfortable controls | Movement stops on release or loss of focus; four directions, touch targets and the contextual action work reliably. Camera follows Yanzen without sudden jumps. Menus and control labels remain readable and usable on both mobile orientations. |
+| A coherent world | Visible barriers match collision, routes and doors lead where expected, all 48 plots stay whole and reachable, and irrigation can be followed from its real source to the field. NPC interactions, tools and progression give feedback that matches their state. |
+| Reliable progress | Complete the first farming loop, then save, reload and sign in again. Confirm inventory, crop/water state and quest progress persist; stale saves, repeated rewards and error/retry flows do not corrupt progress. |
+| Readable, responsive presentation | Check first-frame loading, transitions, stable camera and input response during play. Capture measured load/frame-time on a representative mobile device and compare with the previous approved baseline; investigate visible regressions. |
+
+No known crash, save-loss, stuck input, inaccessible required route or bug that blocks the core play loop may ship. Fix player-facing issues by severity, verify the same journey again, and document any remaining non-blocking visual defects for owner review. Do not turn an unavailable check into a pass.
 
 ### Execution and acceptance
 
