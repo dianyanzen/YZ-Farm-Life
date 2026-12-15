@@ -3,11 +3,11 @@
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from "react";
 import {PASIRLUYU_SLUICE_CUTSCENE,pasirluyuCutsceneCaption} from "@/lib/game/cutscene-catalog";
 
-const VIDEO_ASPECT = 910 / 512;
+const VIDEO_ASPECT = 16 / 9;
 
 /**
  * Playback is contained in the game viewport (not browser fullscreen).
- * The original MP4 and its natural aspect ratio are never transformed or cropped.
+ * The owner-supplied MP4 and its natural aspect ratio are never transformed or cropped.
  * Story flags, rewards and replay are managed by the game model.
  */
 export default function SluiceCutscene({onDone}:{onDone:()=>void}){

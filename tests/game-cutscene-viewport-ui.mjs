@@ -44,7 +44,7 @@ const server=createServer(async(req,res)=>{
    const data=await readFile(target);
    res.setHeader("Content-Type",target.endsWith(".js")?"text/javascript":
      target.endsWith(".css")?"text/css":target.endsWith(".mp4")?"video/mp4":
-     target.endsWith(".jpg")?"image/jpeg":"text/html");
+     target.endsWith(".jpg")?"image/jpeg":target.endsWith(".png")?"image/png":"text/html");
    res.end(data);
  }catch{res.statusCode=404;res.end("Not found");}
 });
@@ -59,6 +59,10 @@ try{
   await page.locator(".yzg-cutscene-stage").waitFor();
   if(!existsSync("public/game/assets/cutscenes/sluice-gate.mp4"))
     await page.locator(".yzg-cutscene-storyboard").waitFor({timeout:15000});
+  else await page.waitForFunction(()=>{
+    const video=document.querySelector(".yzg-cutscene-video");
+    return video&&video.readyState>=2&&video.currentTime>=0.25;
+  },undefined,{timeout:10000});
   await page.waitForFunction(()=>{
    const stage=document.querySelector(".yzg-cutscene-stage");
    return stage&&stage.getBoundingClientRect().width>1&&getComputedStyle(document.querySelector(".yzg-cutscene")).position==="absolute";
@@ -85,7 +89,7 @@ try{
    `Cutscene overlay escaped world at ${width}x${height}: ${JSON.stringify(data)}`);
   assert.ok(data.stage.w>=25&&data.stage.h>=12,
    `Video too small to display at ${width}x${height}: ${JSON.stringify(data)}`);
-  assert.ok(Math.abs(data.video.w/data.video.h-910/512)<0.05,
+  assert.ok(Math.abs(data.video.w/data.video.h-16/9)<0.05,
    `Original video aspect changed at ${width}x${height}: ${JSON.stringify(data)}`);
   assert.ok(data.stage.bottom<=data.caption.y+tol,
    `Video collided with subtitle at ${width}x${height}: ${JSON.stringify(data)}`);

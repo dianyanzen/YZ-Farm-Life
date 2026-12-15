@@ -2,41 +2,56 @@
   "schemaVersion": 1,
   "id": "pasirluyu-sluice",
   "title": "Pintu Air Pasirluyu",
-  "status": "approved-user-video-pending-device-qa",
-  "assetOrigin": "user-supplied-Google-Flow-video",
+  "status": "owner-supplied-media-integrated-runtime-qa-pending",
+  "assetOrigin": "owner-supplied-user-assets",
   "canonicalCharacters": [
     "A01"
   ],
   "relatedResident": "A03",
   "location": "Pasirluyu river sluice, sungai",
   "playbackPath": "public/game/assets/cutscenes/sluice-gate.mp4",
-  "posterPath": "public/game/assets/cutscenes/sluice-poster.jpg",
-  "frameStartPath": "public/game/assets/cutscenes/frames/sluice-start.jpg",
-  "frameEndPath": "public/game/assets/cutscenes/frames/sluice-end.jpg",
-  "sourceFileName": "Man_operating_irrigation_mechanism_3e1dfd4f_1080p.mp4",
-  "sourceSha256": "6692a1a19cf1f466121bc0ba2dcec5e431bab1e9043f4103ca9e7804be105b20",
-  "sourceBytes": 6199340,
+  "posterPath": "public/game/assets/cutscenes/frames/sluice-gate-end.png",
+  "frameStartPath": "public/game/assets/cutscenes/frames/sluice-gate-start.png",
+  "frameEndPath": "public/game/assets/cutscenes/frames/sluice-gate-end.png",
+  "sourceFileName": "Man_opening_water_gates_90e6ef41_1080p.mp4",
+  "sourceSha256": "f36611bcd9c6ec1f6dce86b2df33d5101683124cbb9470db3f6cb7695388aa8a",
+  "sourceBytes": 18390251,
   "sourceVideo": {
-    "durationSeconds": 10,
-    "width": 910,
-    "height": 512,
-    "fps": 30,
+    "durationSeconds": 10.005,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
     "videoCodec": "h264",
     "audioCodec": "aac",
+    "audioSampleRate": 48000,
     "channels": 2,
-    "aspectRatio": "approximately 16:9"
+    "aspectRatio": "16:9"
   },
   "frames": {
-    "startTimeSeconds": 0.2,
-    "endTimeSeconds": 9.6,
-    "provenance": "extracted from final owner-submitted MP4 for continuity review; future productions require two AI-generated frames before video generation"
+    "start": {
+      "sourceFileName": "Golden Dawn at the Sundanese Sluice Gate.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2979346,
+      "sha256": "1ed74f4b2eadad3ddd4e22ea272161dd717f74e36d8a161ffe87fd4ca24daae8",
+      "storyState": "A01 memutar roda pengangkat pintu air"
+    },
+    "end": {
+      "sourceFileName": "Triumphant Sluice Gates at Sunrise.png",
+      "width": 1671,
+      "height": 941,
+      "bytes": 3049342,
+      "sha256": "79f74945489566f1e9f39ed14ba97729932790898153abcada63ebca1813eb04",
+      "storyState": "Gerbang terbuka, air mengalir, A01 berdiri di pijakan"
+    },
+    "provenance": "Two separate owner-supplied PNGs; original bytes retained. Start and end references visually match the corresponding action and open-gate states in the supplied video."
   },
   "story": {
-    "startState": "Yanzen berdiri pada pijakan kanan, memutar roda pengangkat pintu air",
-    "endState": "Gerbang terbuka, air mengalir ke hilir, Yanzen menuntaskan putaran dan tampak lega",
+    "startState": "Yanzen memutar roda pintu air di bawah saung",
+    "endState": "Gerbang terbuka dan air mengalir ke hilir",
     "questUnlockContract": "hasSluiceMemory(state) from src/lib/game/model.ts; save before playback; skip/replay never modifies rewards"
   },
-  "visualStyle": "polished 2D anime cinematic, not pixel art",
+  "visualStyle": "Owner-supplied stylized cinematic artwork; visual identity continuity with the A01 gameplay sprite remains subject to release review.",
   "artReferences": [
     "public/game/assets/characters/yanzen-gaits.png",
     "public/game/assets/portraits/A01.png",
@@ -44,8 +59,10 @@
   ],
   "qa": {
     "sourceSha256Verified": true,
-    "frameContinuityReview": "observed at 0.15, 1.5, 3, 4.5, 6, 7.5, 9.5 seconds",
+    "runtimeBytePreservationVerified": true,
+    "frameContinuityReview": "Observed supplied video at 0, 2.5, 5, 7.5 and 9.9 seconds; the supplied start and end PNGs match the turning-wheel and open-gate story states.",
     "browserPlayback": "pending",
-    "iosSafari": "pending"
+    "iosSafari": "pending",
+    "identityStyleReview": "pending: supplied cinematic outfit differs from the current A01 pixel portrait; owner-requested integration does not replace canonical gameplay art"
   }
 }

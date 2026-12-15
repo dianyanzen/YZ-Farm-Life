@@ -4,11 +4,11 @@
 export const PASIRLUYU_SLUICE_CUTSCENE = {
   id:"pasirluyu-sluice",
   title:"Pintu Air Pasirluyu",
-  src:"/game/assets/cutscenes/sluice-poster.mp4",
-  poster:"/game/assets/cutscenes/sluice-poster.jpg",
-  startFrame:"/game/assets/cutscenes/frames/sluice-start.jpg",
-  endFrame:"/game/assets/cutscenes/frames/sluice-end.jpg",
-  durationSeconds:10,
+  src:"/game/assets/cutscenes/sluice-gate.mp4",
+  poster:"/game/assets/cutscenes/frames/sluice-gate-end.png",
+  startFrame:"/game/assets/cutscenes/frames/sluice-gate-start.png",
+  endFrame:"/game/assets/cutscenes/frames/sluice-gate-end.png",
+  durationSeconds:10.005,
 } as const;
 
 export function pasirluyuCutsceneCaption(seconds:number):string {
