@@ -166,7 +166,12 @@ try{
  const client=readFileSync("src/app/game/game-client.tsx","utf8");
  // The shared model tests above retain prop inspection in authored locations.
  // The HD-only client must not open those locations or start unavailable quests.
- assert.match(client,/hdFollowUpStatus\(game,id\)/);
+  assert.match(client,/const hdFollowUpProgress=hdFollowUpNpcId\?hdFollowUpStatus\(game,hdFollowUpNpcId\):"locked"/,
+    "HD client must derive quest availability from the current saved state and NPC");
+  assert.match(client,/hdFollowUpProgress==="deferred"/,
+    "Unavailable locations must preserve pending progress without offering an impossible action");
+  assert.match(client,/hdFollowUpProgress==="report"/,
+    "Only eligible saved work may be reported from the HD client");
  assert.match(client,/reportHdFollowUp\(current,id\)/);
  assert.doesNotMatch(client,/\b(?:inspectFollowUpProp|followUpTalk)\(/,"HD client must use the restricted state transition");
  console.log("PASS: five quest props inside NPC homes except Nani, mission-only access, visiting hours, mobile tap, save and reset");

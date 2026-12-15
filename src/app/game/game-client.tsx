@@ -4,12 +4,12 @@ import { WARUNG_PRODUCT_ICONS } from "@/lib/game/merchant-product-assets";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import NextImage from "next/image";
 import { useRouter } from "next/navigation";
-import { castAtRiver,castRod,finishFishingAttempt,marketTrade,isMarketMerchant,FISH_IDS,FISH_MARKET,hasSluiceMemory,type RiverFishId,type FishingOutcome } from "@/lib/game/model";
+import { castAtRiver,castRod,finishFishingAttempt,marketTrade,isMarketMerchant,FISH_IDS,FISH_MARKET,hasSluiceMemory,type MarketMerchant,type MarketItem,type RiverFishId,type FishingOutcome } from "@/lib/game/model";
 import HdRoom from "./hd-room";
 import { planTapRoute } from "@/lib/game/tap-navigation";
 import { movePlayer, getActionContext, acceptOrder, GameState, FarmTool, meetNpc,
   atMarketCounter, atWarungCounter, buyWarungItem, WARUNG_MENU, type WarungItem, HOME, SHED, warungCounterStaffed, newGame, nextDay, NPCS, NPC_SOULS, npcHere, npcWhere, areaTitle, AREAS, ROUTE_BARRIERS, weatherForDay, timeGreeting, safeLoad, interactDoor, canSleep, chooseSocial, bondLevel, bondLabel, playerLevel, applyFarmTool, Direction, chapterJournal,
-  choosePhoto, irrigateGarden, farmOverview, sellableCucumbers, equipFarmTool, cycleFarmTool, transferTool, upgradeToolBag, bagCapacity, TOOL_CATALOG, toolName, formatGameRupiah, advanceOutdoorSteps, type ToolId, type PhotoChoice, type SocialChoice, type Dialogue } from "@/lib/game/model";
+  choosePhoto, irrigateGarden, farmOverview, sellableCucumbers, equipFarmTool, cycleFarmTool, transferTool, upgradeToolBag, bagCapacity, TOOL_CATALOG, toolName, formatGameRupiah, advanceOutdoorSteps, type NpcId, type ToolId, type PhotoChoice, type SocialChoice, type Dialogue } from "@/lib/game/model";
 import { activityDuration, type ActivityAnchor, type CharacterActivity, type CharacterActivityId } from "@/lib/game/character-activities";
 import { marketItemAssets } from "@/lib/game/market-art";
 import { START_LOCATION } from "@/lib/game/bandung-locations";
@@ -135,6 +135,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
   const resetInFlightRef = useRef(false);
   const saveRevisionRef = useRef<string | null>(null);
   const [game, setGame] = useState<GameState>(() => newGame());
+  const [hdHint,setHdHint] = useState("");
   const [hdAttempt,setHdAttempt] = useState(0);
   const [hdMapError, setHdMapError] = useState("");
   const [hdMapReady, setHdMapReady] = useState(false);
@@ -522,6 +523,22 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
         setToast("");
       }
   },[audio,persist]);
+  const handleMarketTrade = useCallback((merchant:NpcId|undefined,item:MarketItem) => {
+    if(!merchant || !isMarketMerchant(merchant))return;
+    const current=gameRef.current;
+    const result=marketTrade(current,merchant,item);
+    if(result.state!==current){gameRef.current=result.state;setGame(result.state);void persist(result.state);}
+    setDialogue(currentDialogue=>currentDialogue?{...currentDialogue,title:"Lapak pasar",lines:[result.message],choices:undefined,emotions:undefined}:currentDialogue);
+  },[persist]);
+  const handleHdFollowUpReport = useCallback((id:NpcId) => {
+    const current=gameRef.current;
+    const next=reportHdFollowUp(current,id);
+    if(!next)return;
+    gameRef.current=next.state;
+    setGame(next.state);
+    void persist(next.state);
+    setDialogue(next);
+  },[persist]);
   const handleHdAction = useCallback((action: HdRuntimeAction) => {
     if (controlsLocked || fishingRef.current || !showHdWorld) return;
     const current = gameRef.current;
@@ -595,7 +612,6 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
     }
     if (message) setToast(message);
   }, [controlsLocked, persist, inspectNursery, beginFishing, showHdWorld, hdMotionQa, playActivity]);
-  const [hdHint,setHdHint] = useState("");
   const handleHdSnapshot = useCallback(({position,hint}: HdRuntimeSnapshot) => {
     setHdHint(hint);
     setGame(current => {
@@ -608,7 +624,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
       gameRef.current = next;
       return next;
     });
-  }, []);
+  }, [setHdHint]);
   const onHdError = useCallback((message: string) => {
     setHdMapError(message);
     setHdMapReady(false);
@@ -807,6 +823,8 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
     showHdWorld ? hdPrompt?.[0] ?? (game.equippedTool==="fishing_rod" ? "Hadap ke sungai untuk memancing" : "Hadapkan ke petak atau objek lalu gunakan aksi") :
     "Kembali ke kebun HD";
   const actionVerb = roomTarget ? (roomTarget.kind==="door"?"KELUAR":roomTarget.kind==="sleep"?"TIDUR":roomTarget.kind==="storage"?"GUDANG":"CEK") : fishingSession ? (fishingSession.phase==="bite"?"TARIK":fishingSession.phase==="waiting"?"TUNGGU":fishingSession.phase==="reeling"?"MENARIK":"LEMPAR") : hdPrompt?.[1] ?? "AKSI";
+  const hdFollowUpNpcId=dialogue?.choices&&dialogue.npcId?dialogue.npcId:null;
+  const hdFollowUpProgress=hdFollowUpNpcId?hdFollowUpStatus(game,hdFollowUpNpcId):"locked";
   const unavailable = saveStatus === "loading" || saveStatus === "error";
   return <main ref={screenRef} className="yzg-page yzg-page--hd">
     <header className="yzg-header">
@@ -939,12 +957,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
                   const detail=item==="bait"?formatGameRupiah(15)+" · Stok: "+game.fishing.bait:
                     item==="seeds"?formatGameRupiah(40)+" · 5 bibit":item==="cucumber"?sellableCucumbers(game)+" timun tersedia · "+formatGameRupiah(25)+"/timun":
                     quantity+" ekor · "+formatGameRupiah(fish!.price)+"/ekor";
-                  return <button key={item} className="yzg-market-item" disabled={unavailable} onClick={()=>{
-                    if(!dialogue.npcId || !isMarketMerchant(dialogue.npcId))return;
-                    const result=marketTrade(game,dialogue.npcId,item);
-                    if(result.state!==game){setGame(result.state);void persist(result.state);}
-                    setDialogue({...dialogue,title:"Lapak pasar",lines:[result.message],choices:undefined,emotions:undefined});
-                  }}>
+                  return <button key={item} className="yzg-market-item" disabled={unavailable} onClick={()=>handleMarketTrade(dialogue.npcId,item)}>
                     <NextImage className="yzg-market-sprite" src={"/game/assets/"+marketItemAssets[item]}
                       width={56} height={56} unoptimized alt="" aria-hidden="true"/>
                     <span className="yzg-market-item-text"><strong>{itemName}</strong><small>{detail}</small></span>
@@ -966,21 +979,10 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
               if(next.state!==game){setGame(next.state);void persist(next.state);}
               setDialogue(next);
             }}>{game.personalQuests?.[id]?"Bahas misi":"Terima misi"} ? {tales[id].title}</button>)}
-          {dialogue.npcId && dialogue.choices && (()=>{
-            const id=dialogue.npcId;
-            const status=hdFollowUpStatus(game,id);
-            if(status==="deferred")return <p role="status">Lokasi permintaan ini belum tersedia di peta HD. {game.followUpQuests?.[id]?"Progresmu tetap tersimpan.":"Permintaan belum dapat diambil."}</p>;
-            if(status!=="report")return null;
-            return <button type="button" disabled={unavailable} onClick={()=>{
-              const current=gameRef.current;
-              const next=reportHdFollowUp(current,id);
-              if(!next)return;
-              gameRef.current=next.state;
-              setGame(next.state);
-              void persist(next.state);
-              setDialogue(next);
-            }}>Laporkan hasil: {followUpTales[id].title}</button>;
-          })()}
+          {hdFollowUpNpcId && hdFollowUpProgress==="deferred" &&
+            <p role="status">Lokasi permintaan ini belum tersedia di peta HD. {game.followUpQuests?.[hdFollowUpNpcId]?"Progresmu tetap tersimpan.":"Permintaan belum dapat diambil."}</p>}
+          {hdFollowUpNpcId && hdFollowUpProgress==="report" &&
+            <button type="button" disabled={unavailable} onClick={()=>handleHdFollowUpReport(hdFollowUpNpcId)}>Laporkan hasil: {followUpTales[hdFollowUpNpcId].title}</button>}
           {dialogue.choices && <div className="yzg-response-list" aria-label="Pilih jawaban">{dialogue.choices.map(choice => {
             const locked = bondLevel(game.bonds[dialogue.npcId!].points) < (choice.minLevel || 0);
             return <button key={choice.id} disabled={unavailable || locked} onClick={() => respond(choice.id)}>{choice.label}{locked && <small>Terbuka pada kedekatan Lv. {choice.minLevel}</small>}</button>;

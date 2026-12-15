@@ -42,7 +42,10 @@ for(const p of consumers){
  for(const file of candidates){const target=norm(file),stem=target.replace(/\.(tsx?|jsx?|mjs|cjs)$/,'');if(src.includes(target)||src.includes(stem))add(target,norm(p),'test/script-text-reference');}
 }
 const routes=files.map(norm).filter(p=>/^src\/app\/.*(?:page|route)\.(tsx?|jsx?)$/.test(p));
-const unexpected=routes.filter(p=>!['src/app/page.tsx','src/app/login/page.tsx'].includes(p)&&!/^src\/app\/(?:game\/|api\/(?:auth|game)\/)/.test(p));
-const report={routeCount:routes.length,unexpectedRoutes:unexpected,sharedKeep:['src/lib/supabase/**','src/components/farm-icon.tsx','src/components/brand-logo.tsx','src/app/*.css','src/app/login/**','src/proxy.ts','supabase/migrations/**','public/game/**','game-assets/**'],candidates:candidates.map(p=>({path:norm(p),status:blocked.has(norm(p))?'KEEP_DEPENDENCY':'REVIEW_FOR_REMOVAL',references:blocked.get(norm(p))||[]})),limitations:['Computed paths, CSS references, scripts, tests outside the game prefix and runtime behavior require review. A missing direct reference is not proof a file is safe to delete. No database files or assets are deleted.']};
+// This catch-all is restricted to allowlisted Supabase Auth paths, methods, and origins;
+// tests/supabase-auth-proxy.mjs verifies that boundary. It is not a farm/admin route.
+const explicitlyAllowedRoutes=new Set(['src/app/page.tsx','src/app/login/page.tsx','src/app/supabase/[...path]/route.ts']);
+const unexpected=routes.filter(p=>!explicitlyAllowedRoutes.has(p)&&!/^src\/app\/(?:game\/|api\/(?:auth|game)\/)/.test(p));
+const report={routeCount:routes.length,unexpectedRoutes:unexpected,sharedKeep:['src/lib/supabase/**','src/components/farm-icon.tsx','src/components/brand-logo.tsx','src/app/*.css','src/app/login/**','src/app/supabase/[...path]/route.ts','src/proxy.ts','supabase/migrations/**','public/game/**','game-assets/**'],candidates:candidates.map(p=>({path:norm(p),status:blocked.has(norm(p))?'KEEP_DEPENDENCY':'REVIEW_FOR_REMOVAL',references:blocked.get(norm(p))||[]})),limitations:['Computed paths, CSS references, scripts, tests outside the game prefix and runtime behavior require review. A missing direct reference is not proof a file is safe to delete. No database files or assets are deleted.']};
 console.log(JSON.stringify(report,null,2));
 if(unexpected.length){console.error('Unexpected farm/admin route found');process.exitCode=1;}

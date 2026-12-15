@@ -2,13 +2,13 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-const module={exports:{}};
+const bundleModule={exports:{}};
 new Function("module",buildSync({stdin:{contents:`
   export * from "./src/lib/game/model";
   export * from "./src/lib/game/hd-residents";
   export * from "./src/lib/game/hd-warung";
-`,resolveDir:process.cwd()},platform:"node",bundle:true,write:false,format:"cjs"}).outputFiles[0].text)(module);
-const {newGame,hdResidents,facingResident,warungCounterStaffed,npcHere,interactHdWarung,buyHdWarungItem,meetNpc,chooseSocial}=module.exports;
+`,resolveDir:process.cwd()},platform:"node",bundle:true,write:false,format:"cjs"}).outputFiles[0].text)(bundleModule);
+const {newGame,hdResidents,facingResident,warungCounterStaffed,npcHere,interactHdWarung,buyHdWarungItem,meetNpc,chooseSocial}=bundleModule.exports;
 const game=newGame(), actors=new Set(), tiles=new Set(), rows=[];
 for(let minutes=360;minutes<=1320;minutes++){
   const state={...game,minutes};
