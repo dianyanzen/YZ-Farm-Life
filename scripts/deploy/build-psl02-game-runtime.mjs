@@ -118,8 +118,8 @@ html = replaceOnce(
 );
 html = replaceOnce(
   html,
-  'const manual=gameMenu.open?null:(held||padDir),run=shift||autoRun||(!held&&padDir&&touchRun);',
-  'const manual=(gameMenu.open||runtimePaused)?null:(held||padDir),run=!runtimePaused&&(shift||autoRun||(!held&&padDir&&touchRun));',
+  'const manual=gameMenu.open||restMenu.open?null:(held||padDir),run=shift||autoRun||(!held&&padDir&&touchRun);',
+  'const manual=(gameMenu.open||restMenu.open||runtimePaused)?null:(held||padDir),run=!runtimePaused&&(shift||autoRun||(!held&&padDir&&touchRun));',
   "paused movement"
 );
 html = replaceOnce(
