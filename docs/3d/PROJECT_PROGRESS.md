@@ -141,3 +141,15 @@ Branch `codex/hd-sluice-quest-20261215`; source commit `be4c47341466c476cde3bc46
 Files changed: `package-lock.json`, `scripts/migration/audit-game-boundary.mjs`, `src/app/game/game-client.tsx`, `tests/game-followup-quests.mjs`, and `tests/game-hd-schedules.mjs`. Relevant verification also covered `tests/supabase-auth-proxy.mjs`, `tests/game-hd-docker.mjs`, `Dockerfile`, and `docs/DEPLOYMENT_POLICY.md`.
 
 Next: obtain the canonical HD Sungai scene package through the approved Project Lab/Server 7 path, then implement and verify the sluice interaction and quest beat without restoring Legacy rendering. Resolve the strict asset and visual-approval gates; run full release and authenticated Docker checks on a final main SHA before any Vercel action.
+
+## Docker packaging checkpoint | 15 December 2026
+
+Branch `codex/hd-sluice-quest-20261215`; Docker QA source SHA `0eab888fba26b3d81bf350ef375db25b58c34831`; image `yz-farm-life:qa-0eab888f`.
+
+- PASS: Next.js 16.4.6 standalone Docker QA build completed. Image size is 750,980,126 bytes, down from 3,283,955,756 bytes at the immediately preceding packaging candidate (77.1% smaller). The broad dynamic filesystem trace warnings are gone.
+- PASS: the editor-only character Bible route trace contains all 72 authored profile JSON files. Documentation, experiments, asset candidates and masters are absent from the runtime image; no imported story directory is present in this checkout.
+- PASS: loopback anonymous Docker smoke returned health 200, login 200, and unauthenticated `/game` 307 to `/login`. This verifies startup and the auth boundary only; authenticated gameplay and save are not covered.
+- NOT RUN: authenticated Docker `/game` login/save, `npm run build`, and `npm run qa:release` on this SHA. The prior build checkpoint still records the Ryan/Sungai HD integration failure; strict atomic, motion, fidelity, security, save and visual release gates remain unresolved or unverified. `YZ_SERVER7_ORIGIN` is unset.
+- Vercel remains frozen; no endpoint was changed. The tested image is a QA candidate, not a release artifact.
+
+Next: obtain the canonical HD Sungai scene package through Project Lab/Server 7, finish the Ryan sluice beat in the HD runtime, then rerun the build and release gates on the final main SHA with synthetic authenticated Docker verification.
