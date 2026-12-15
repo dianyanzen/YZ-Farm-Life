@@ -153,3 +153,14 @@ Branch `codex/hd-sluice-quest-20261215`; Docker QA source SHA `0eab888fba26b3d81
 - Vercel remains frozen; no endpoint was changed. The tested image is a QA candidate, not a release artifact.
 
 Next: obtain the canonical HD Sungai scene package through Project Lab/Server 7, finish the Ryan sluice beat in the HD runtime, then rerun the build and release gates on the final main SHA with synthetic authenticated Docker verification.
+
+## Strict asset gate recheck | 15 December 2026
+
+Branch `codex/hd-sluice-quest-20261215`; source state `4ffc73102fe4b76f995f4c2c83ef1cddbba56fee` (documentation-only changes followed the tested runtime SHA).
+
+- FAIL: `npm run assets:atomic:strict` reports 10 static findings: 3 source-rectangle crops, 1 CSS sheet scale, 1 CSS sheet position, 3 packed texture loaders and 2 frame-selection sites. Findings are in `public/game/atlas/index.html`, `src/app/game/dialogue-panel.tsx`, `src/lib/game/draw-world.ts` and `src/lib/game/phaser-world.ts`. Consumer/dependency review is still needed before archiving any historical source.
+- FAIL: `npm run assets:motion:strict` reports 132 missing source/runtime pairs out of 144.
+- FAIL: `npm run assets:fidelity:strict` reports 21 registered assets and all 21 still pending visual fidelity review.
+- PASS, technical candidate only: `npm run assets:npc:motion:qa` validates all 60 independent candidate frames for A03, A04, C01, C07 and C08; 0 blocked. `runtimeApproved` remains false for all 60, so none count as production motion pairs. Their per-file hashes, alpha and fixed-canvas checks passed; visual approval remains pending.
+
+Next: obtain visual review for the five existing owner packs and resolve individual-portrait sources without slicing sheets. Preserve the exact strict failures; do not admit QA candidates as production assets. Continue canonical HD Sungai/Ryan integration and authenticated Docker verification when the approved scene source and synthetic QA session are available.
