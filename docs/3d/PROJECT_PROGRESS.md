@@ -178,3 +178,16 @@ Branch `codex/hd-sluice-quest-20261215`; QA image source SHA `113a87175dab31a1ed
 - Vercel remains frozen; no production target was changed.
 
 Next: obtain the canonical HD Sungai scene, approved local 248-resident roster and existing synthetic QA account configuration. Correct or replace motion sources with a consistent owner scale; obtain visual approvals and the correct jagung comparison source. Then run authenticated Docker gameplay/save QA and the full release gates on the final main SHA.
+
+## Owner-supplied sluice cinematic integration | 15 December 2026
+
+Branch `codex/hd-sluice-quest-20261215`; media/runtime source SHA `340a7c6a851e8e89384139a620ebe4f09fc3e926`; QA image `yz-farm-life:qa-sluice-340a7c6a` (`QA_CANDIDATE=true`, 848,439,505 bytes).
+
+- PASS: integrated the new owner-supplied 10.005-second H.264/AAC 1920×1080, 24 fps sluice video byte-for-byte. Source SHA-256 is `f36611bcd9c6ec1f6dce86b2df33d5101683124cbb9470db3f6cb7695388aa8a`. The two supplied PNGs are registered separately as start/end states with source hashes and dimensions. Prior cutscene files remain unchanged for rollback.
+- PASS: `npm run cutscene:verify`, `npm run test:game:cutscene:fallback`, `node tests/game-cutscene-viewport-ui.mjs` (five responsive viewports; browser playback advanced beyond 0.25 seconds), `npm run typecheck`, asset database/category checks, and `npm run test:game:assets`.
+- PASS: QA Docker build compiled the Next app and TypeScript. In the exact-SHA container, video and start-frame bytes match their source hashes; `/login` and health returned 200, and unauthenticated `/game` redirected to `/login`. The public start-frame URL returned 200.
+- BLOCKED: unauthenticated video URL access redirected to `/login`; authenticated Docker `/game`, video playback and save verification were not run because this environment still lacks the existing synthetic QA account configuration and approved local resident roster. No accounts or database records were created or reset.
+- REVIEW_REQUIRED: the supplied cinematic uses clothing/style that differs from the current A01 gameplay portrait. The requested assets are integrated, while the manifest keeps visual identity continuity pending. This batch does not add the missing canonical HD Sungai scene or connect the real A03 phase-2 sluice transition.
+- FAIL remains: strict atomic 10 findings, motion 132/144 production pairs missing, and fidelity 21/21 pending; owner visual approval remains outstanding. `npm run qa:release`, iOS Safari and real-device testing were not run. Vercel remains frozen.
+
+Next: use the approved Project Lab/Server 7 source to add the canonical HD Sungai scene and connect the actual sluice state transition; verify cinematic replay and save behavior in authenticated Docker using the existing synthetic QA configuration. Resolve the strict asset and visual approval gates before final-main release QA.
