@@ -11,7 +11,7 @@ const marker:ReadonlyArray<{id:string;title:string;done:(s:GameState)=>boolean;d
  {id:"order",title:"Pesan dari Inggit",done:s=>s.story.orderAccepted,
   description:()=> "Kamu menerima pesanan empat timun untuk warung Inggit."},
  {id:"harvest",title:"Empat timun diantarkan",done:s=>s.story.orderDone,
-  description:()=> "Empat timun sampai ke tangan Inggit. Warung membayar hasil kerjamu."},
+  description:()=> "Inggit sudah menerima empat timun dan membayar hasil panenmu."},
  {id:"canal",title:"Dua tanda di pintu air",done:s=>s.story.canalClue,
   description:()=> "Ryan menunjukkan dua garis pada batu di dekat saluran air lama."},
  {id:"photo",title:"Foto lama Nani",done:s=>s.story.photoSeen,
@@ -27,7 +27,7 @@ export function phoneChronicle(s:GameState){
  const timeline:ChronicleBeat[]=marker.map((m,i)=>({
   id:m.id,
   title: i>completed ? "Catatan berikutnya" : m.title,
-  description:m.done(s)?m.description(s):i===completed?journal.objective:"Belum sampai ke bagian ini.",
+  description:m.done(s)?m.description(s):i===completed?journal.objective:"Bagian ini belum terjadi.",
   status:m.done(s)?"done":i===completed?"now":"later"
  }));
  const firstMissions=NPCS.map(npc=>{

@@ -14,7 +14,7 @@ export default function WorldRegionDirectory(){
 
   return <section className="yzg-phone-card yzg-world-regions" aria-label="Jelajah Bandung">
     <b>Jelajah Bandung</b>
-    <p className="yzg-world-scope">Perjalananmu bermula di Pasirluyu. Kamu bisa melihat tempat-tempat lain di Bandung dari sini, meski belum semua jalannya terbuka.</p>
+    <p className="yzg-world-scope">Kebunmu ada di Pasirluyu. Cari tempat lain di Kota Bandung di sini. Beberapa jalan masih ditutup.</p>
     <label htmlFor="yzg-kecamatan" className="yzg-map-label">Pilih kecamatan</label>
     <select className="yzg-map-select" id="yzg-kecamatan" value={districtName}
       onChange={e=>{setDistrictName(e.target.value);setQuery("");}}>
@@ -26,7 +26,7 @@ export default function WorldRegionDirectory(){
       autoComplete="off"/>
     {query.trim()?<div role="region" aria-label="Hasil pencarian kelurahan">
       <small>{results.length===0?"Tidak ada nama kelurahan yang cocok.":
-        (limitReached?"25 hasil pertama ditampilkan. Persempit pencarian.":results.length+" kelurahan cocok.")}</small>
+        (limitReached?"Baru 25 hasil yang ditampilkan. Ketik nama yang lebih lengkap.":results.length+" kelurahan cocok.")}</small>
       <div className="yzg-world-village-list">{results.map(v=>
         <button type="button" key={v.id} className="yzg-world-village"
           onClick={()=>{setDistrictName(v.districtName);setQuery("");}}>

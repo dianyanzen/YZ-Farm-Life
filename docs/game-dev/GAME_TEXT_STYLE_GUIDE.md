@@ -2,7 +2,7 @@
 
 Originally adopted on 22 November 2026; editorial language boundary clarified on 3 December 2026.
 
-Player-facing writing should feel at home in Pasirluyu and remain readable on mobile screens. The Humanizer skill supports editorial work during development; it does not invoke AI at runtime. This English guide does not authorize a translation or rewrite of existing game text. Indonesian remains the game language, including its Sundanese expressions and local terminology.
+Player-facing writing should feel at home in Kota Bandung and remain readable on mobile screens. Use Kota Bandung for the public hook, login, and product identity. Keep Pasirluyu where it names an actual place in the world or a scene in the story. The Humanizer skill supports editorial work during development; it does not invoke AI at runtime. This English guide does not authorize a translation or rewrite of existing game text. Indonesian remains the game language, including its Sundanese expressions and local terminology.
 
 ## Editorial principles
 
@@ -19,6 +19,7 @@ Player-facing writing should feel at home in Pasirluyu and remain readable on mo
 
 | Interface | Prioritize | Avoid |
 |---|---|---|
+| Public entry, login, loading | A recognizable Bandung welcome, plain account actions, and short loading text | Generic adventure copy, fictitious feature promises, or marketing language in errors |
 | Dialogue | Contextual character speech | Quest instructions or levels in NPC speech |
 | Warga | Name, portrait, occupation and relevant background | Raw 12-category data, IDs, draft and implementation status |
 | Kedekatan | Recorded relationship and conversation progress | Raw point ratios, legacy status or invented schedules |
@@ -42,7 +43,7 @@ For authorized player-copy edits, run `npm run test:game:copy`, `npm run test:ga
 - Warga: "Ryan Andryana Achadiat — Pengelola irigasi." Avoid displaying "A03 · 12 kategori · status draft".
 - Missions: characters explain what they need; choices, notes and technical objectives belong in the appropriate UI.
 
-Review new writing incrementally. Mass-generated Character Bible prose is not automatically approved for display; do not expose it through `Object.entries`.
+Apply this review to any copy a player sees or hears: storefront, splash, login, onboarding, accessibility labels, buttons, errors, HUD, YZ Phone, Warga/Kronik, signs, item descriptions, shops, choices, subtitles, quests, empty states, and generated combinations of strings. In QA, read them in the actual screen and state. Keep the action and its consequence plain; give only named NPCs their individual voices. Review incrementally without flattening dialogue that already sounds lived-in. Mass-generated Character Bible prose is not automatically approved for display; do not expose it through `Object.entries`.
 
 ## Public web map exception (29 November 2026)
 

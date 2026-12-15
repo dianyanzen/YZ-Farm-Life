@@ -8,16 +8,16 @@ export default function ToolWarehouse({game,disabled,onClose,onTransfer,onUpgrad
 }){
   const next=game.bagTier===4?null:game.bagTier+1;
   return <GameDialog className="yzg-storage-dialog" aria-label="Gudang peralatan" onBack={onClose}>
-    <div className="yzg-storage-head"><div><b>Gudang Peralatan</b><small>Alat hanya dapat dipindahkan saat menghadap rak.</small></div>
+    <div className="yzg-storage-head"><div><b>Gudang Peralatan</b><small>Hadap ke rak untuk mengambil atau menyimpan alat.</small></div>
       <button onClick={onClose}>Tutup</button></div>
     <div className="yzg-storage-meta"><span>Tas Lv. {game.bagTier}</span>
       <strong>{game.carriedTools.length}/{bagCapacity(game.bagTier)} slot</strong>
       <span>Saldo {formatGameRupiah(game.coins)} · Pemain Lv. {playerLevel(game)}</span></div>
-    <div className="yzg-storage-upgrade"><div><b>Upgrade tas</b><small>
-      {next===null?"Kapasitas maksimal.":"Lv. "+next+" · "+formatGameRupiah(BAG_UPGRADE_COSTS[next])+" · "+BAG_UNLOCK_LEVELS[next]+" level pemain"}
-      </small></div><button onClick={onUpgrade} disabled={disabled||next===null}>Upgrade</button></div>
+    <div className="yzg-storage-upgrade"><div><b>Perbesar tas</b><small>
+      {next===null?"Tasmu sudah paling besar.":"Lv. "+next+" · "+formatGameRupiah(BAG_UPGRADE_COSTS[next])+" · "+BAG_UNLOCK_LEVELS[next]+" level pemain"}
+      </small></div><button onClick={onUpgrade} disabled={disabled||next===null}>Perbesar</button></div>
     <div className="yzg-storage-columns">
-      <section><h3>Alat dibawa</h3>
+      <section><h3>Di tasmu</h3>
         {!game.carriedTools.length&&<p>Tas kosong.</p>}
         {game.carriedTools.map(id=><div className="yzg-storage-item" key={id}>
           <div><b>{toolName(id)}</b><small>{TOOL_CATALOG[id].function}</small>
@@ -25,7 +25,7 @@ export default function ToolWarehouse({game,disabled,onClose,onTransfer,onUpgrad
           <button onClick={()=>onTransfer(id,"store")} disabled={disabled}>Simpan</button></div>)}
       </section>
       <section><h3>Rak gudang</h3>
-        {!game.storedTools.length&&<p>Gudang kosong.</p>}
+        {!game.storedTools.length&&<p>Belum ada alat di rak.</p>}
         {game.storedTools.map(id=><div className="yzg-storage-item" key={id}>
           <div><b>{toolName(id)}</b><small>{TOOL_CATALOG[id].function}</small>
             <small>{TOOL_CATALOG[id].status==="active"?"Dapat digunakan":"Belum bisa digunakan"}</small></div>

@@ -247,7 +247,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
       const saveResponse = await fetch("/api/game/save", { cache: "no-store" });
       if (!active) return;
       if (!saveResponse.ok) {
-        setErrorText("Catatan permainanmu belum bisa dibuka. Coba lagi tanpa menghapus progres lama.");
+        setErrorText("Catatan kebunmu belum bisa dibuka. Coba muat ulang.");
         setSaveStatus("error"); saveLockedRef.current = true;
         return;
       }
@@ -260,7 +260,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
       if (saveData.data) {
         const loaded = safeLoad(saveData.data);
         if (!loaded) {
-          setErrorText("Catatan permainan lama belum terbaca. Menyimpan sementara dimatikan supaya catatanmu tidak tertimpa.");
+          setErrorText("Catatan lama belum bisa dibaca. Kami tidak akan menimpanya. Coba muat ulang.");
           setSaveStatus("error"); saveLockedRef.current = true;
           return;
         }
@@ -269,7 +269,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
       }
       setUserId(id); setSaveStatus("ready");
     })().catch(e => {
-      if(active){console.error("[game] Cannot load save",e);setErrorText("Catatan perjalananmu belum bisa dibuka. Progres lama tetap aman; coba masuk lagi.");setSaveStatus("error"); saveLockedRef.current = true;}
+      if(active){console.error("[game] Cannot load save",e);setErrorText("Catatan kebunmu belum bisa dibuka. Coba masuk lagi.");setSaveStatus("error"); saveLockedRef.current = true;}
     });
     return () => { active = false; };
   }, [router, field]);
@@ -375,7 +375,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
       router.refresh();
     } catch (error) {
       console.error("Local account logout failed:", error);
-      setErrorText("Gagal keluar. Sesi tetap aktif sampai masalah penyimpanan diperbaiki.");
+      setErrorText("Kamu masih masuk karena permainan belum bisa disimpan. Coba simpan lagi sebelum keluar.");
       setSaveStatus("error");
       saveLockedRef.current = true;
     }
@@ -403,7 +403,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
       window.location.reload();
     } catch (error) {
       console.error("[game] Reset failed:", error);
-      setResetError("Permainan belum berhasil diulang. Progres lama tetap tersimpan. Periksa koneksi lalu coba lagi.");
+      setResetError("Permainan belum diulang. Periksa koneksimu, lalu coba lagi.");
       setResetBusy(false);
       resetInFlightRef.current = false;
     }
@@ -640,7 +640,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
       setStorageOpen(true);
     }else if(context.kind==="nursery"){
       const wet=game.plots.filter(p=>p.watered && p.stage>=0).length;
-      setDialogue({title:"Meja semai",lines:[wet?"Tanah sampel terasa lembap. Ada "+wet+" petak tanaman tersiram.":"Tanah sampel masih kering. Tanam lalu siram satu petak hidup sebelum melapor kepada Nani.", "Catatan Nani: sentuh permukaannya sebelum menyiram lagi. Akar juga memerlukan udara."]});
+      setDialogue({title:"Meja semai",lines:[wet?"Tanah sampel terasa lembap. Ada "+wet+" petak tanaman tersiram.":"Tanahnya masih kering. Tanam dan siram satu petak, lalu temui Nani.", "Catatan Nani: raba tanahnya dulu. Kalau masih lembap, jangan disiram lagi."]});
       if(wet && game.personalQuests?.C01?.phase===2){const next={...game,nurseryChecked:true};setGame(next);void persist(next);}
     }else if(context.kind==="quest-prop"){
       const result=inspectFollowUpProp(game,context.propId);
@@ -933,7 +933,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
         {!worldPresented && <div className="yzg-loading" aria-busy={saveStatus !== "error"}>
           <div className="yzg-loading-copy">
             <strong>YZ Farm Life</strong>
-            {saveStatus !== "error" && <span role="status">Memuat kebun dan progres...</span>}
+            {saveStatus !== "error" && <span role="status">Menyiapkan kebunmu…</span>}
           </div>
         </div>}
         {worldPresented && phaserError && <div className="yzg-toast" role="status">{phaserError}</div>}
@@ -1250,7 +1250,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
                         <span>Berjalan ke {areaTitle(p.to)}</span><small>{compass[p.direction]}</small>
                       </button>)}
                     {routeMessage && <p role="status">{routeMessage}</p>}
-                  </div> : <p>Keluar lewat pintu untuk menuju kawasan lain.</p>}
+                  </div> : <p>Keluar lewat pintu untuk melihat jalan dari sini.</p>}
                   <details className="yzg-road-closure-info">
                     <summary>{ROUTE_BARRIERS.length} jalan yang belum terbuka — lihat alasannya</summary>
                     {ROUTE_BARRIERS.map(b=><p key={b.id}><b>{b.label}</b>
@@ -1272,7 +1272,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
                   Semua progres permainan akan hilang: hari bermain, kebun, uang, barang,
                   hubungan dengan warga, statistik, serta cerita dan misi yang sudah kamu jalani.
                 </p>
-                <p className="yzg-reset-warning">Progres yang direset tidak bisa dikembalikan. Akun untuk masuk tetap ada.</p>
+                <p className="yzg-reset-warning">Catatan lama tidak bisa dikembalikan. Akunmu tetap ada.</p>
                 {resetError && <p role="alert" className="yzg-reset-error">{resetError}</p>}
                 <div className="yzg-reset-actions">
                   <button type="button" autoFocus onClick={() => setResetOpen(false)} disabled={resetBusy}>Batal, simpan progres</button>
@@ -1311,7 +1311,7 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
             <button type="button" onClick={() => swapTool(1)} disabled={controlsLocked||!game.carriedTools.length} aria-label="Alat berikutnya" title="Alat berikutnya · R">›</button>
           </div>
           <div className="yzg-tools" role="toolbar" aria-label="Pilih alat yang dibawa">
-            {game.carriedTools.length===0?<small>Tas kosong. Kunjungi gudang.</small>:game.carriedTools.map((id,index)=>
+            {game.carriedTools.length===0?<small>Tas kosong. Ambil alat di gudang.</small>:game.carriedTools.map((id,index)=>
               <button key={id} type="button" className={game.equippedTool===id?"active":""} aria-label={"Pilih "+toolName(id)}
                 aria-pressed={game.equippedTool===id} disabled={controlsLocked} onClick={()=>equip(id)}>
                 <span>{index+1}</span>{toolName(id)}
@@ -1339,9 +1339,9 @@ export default function GameClient({ engine = "canvas", residents = [] }: {
       </div>
       <div className="yzg-footer"><span>WASD/panah: jalan | E/Enter: aksi | Q/R atau 1-9: alat | P: YZ Phone</span><span>Menu: panah/Tab untuk memilih, Enter untuk buka, Esc untuk kembali</span></div>
       {saveStatus === "error" && <div className="yzg-error" role="alert">
-        <b>{saveConflict ? "Konflik penyimpanan" : "Penyimpanan bermasalah"}</b><p>{errorText}</p>
-        {saveConflict && <p>Perubahan yang belum tersimpan di tab ini akan hilang saat dimuat ulang.</p>}
-        {!saveConflict && userId && <p>Progres sementara masih di layar. Coba simpan kembali sebelum menutup game.</p>}
+        <b>{saveConflict ? "Ada catatan yang lebih baru" : "Catatan kebun belum tersimpan"}</b><p>{errorText}</p>
+        {saveConflict && <p>Kalau kamu memuat catatan terbaru, perubahan di tab ini yang belum tersimpan akan hilang.</p>}
+        {!saveConflict && userId && <p>Perubahanmu masih ada di layar. Coba simpan lagi sebelum menutupnya.</p>}
         <button onClick={() => {
           if (saveConflict || !userId) { window.location.reload(); return; }
           saveLockedRef.current = false; setErrorText(""); void persist(game);

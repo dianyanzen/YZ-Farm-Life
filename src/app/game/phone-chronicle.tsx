@@ -28,7 +28,7 @@ export default function PhoneChronicle({game,residents,onOpenWarga,displayName}:
   try{
    if(!navigator.clipboard?.writeText)throw new Error("clipboard-unavailable");
    await navigator.clipboard.writeText(content);
-   setExportStatus("Catatan perjalananmu sudah disalin.");
+   setExportStatus("Catatan sudah disalin.");
   }catch{
    setExportStatus("Salin catatan dari kotak di bawah.");
    setShowExport(true);
@@ -54,7 +54,7 @@ export default function PhoneChronicle({game,residents,onOpenWarga,displayName}:
      className={`yzg-chronicle-${item.status}`} key={item.id}>
      <span className="yzg-chronicle-marker">{item.status==="done"?"✓":item.status==="now"?"●":"○"}</span>
      <div><b>{item.status==="later"?"Belum terbuka":displayName(item.title)}</b>
-      <p>{item.status==="later"?"Catatan ini masih menunggu perjalananmu.":displayName(item.description)}</p></div>
+      <p>{item.status==="later"?"Bagian ini belum terjadi.":displayName(item.description)}</p></div>
     </li>)}</ol>
    </div>
    {game.story.photoSeen&&<figure className="yzg-phone-card yzg-story-photo">
@@ -66,7 +66,7 @@ export default function PhoneChronicle({game,residents,onOpenWarga,displayName}:
     {record.choice.day!==null&&<small>Dicatat pada hari {record.choice.day}</small>}
    </div>}
    {record.completed===record.total&&<div className="yzg-phone-card"><b>Bab 1 selesai</b>
-    <p>Kebun masih harus dirawat. Kamu juga masih bisa kembali berbincang dengan warga. Jalan ke kawasan berikutnya belum terbuka.</p>
+    <p>Kamu masih bisa merawat kebun dan mengobrol dengan warga. Jalan ke kawasan berikutnya masih ditutup.</p>
    </div>}
   </>}
   {pane==="misi"&&<>
@@ -74,10 +74,10 @@ export default function PhoneChronicle({game,residents,onOpenWarga,displayName}:
    {ready.length?ready.map(m=><article className="yzg-phone-card yzg-chronicle-quest" key={m.id}>
     <small>{m.status==="done"?"Selesai":m.step}</small><b>{displayName(m.title)}</b><p>{displayName(m.objective)}</p>
     {canLink(m.npcId)&&<button type="button" onClick={()=>link(m.npcId)}>Catatan {displayName(m.npc)}</button>}
-   </article>):<div className="yzg-phone-card"><p>Belum ada permintaan pribadi yang kamu ambil. Cobalah berbincang dengan warga saat mereka tidak sibuk.</p></div>}
+   </article>):<div className="yzg-phone-card"><p>Belum ada permintaan warga yang kamu ambil. Coba ajak tetangga mengobrol saat mereka senggang.</p></div>}
    <details className="yzg-phone-card yzg-chronicle-unstarted">
     <summary>Permintaan yang belum kamu ambil ({available.length})</summary>
-    {available.map(m=><div key={m.id}><b>{displayName(m.npc)}</b><p>Bicaralah dengannya untuk mengetahui apakah ada yang perlu dibantu.</p>
+    {available.map(m=><div key={m.id}><b>{displayName(m.npc)}</b><p>Ajak mengobrol untuk tahu apa yang bisa kamu bantu.</p>
       {canLink(m.npcId)&&<button type="button" onClick={()=>link(m.npcId)}>Lihat warga</button>}</div>)}
    </details>
   </>}
@@ -99,10 +99,10 @@ export default function PhoneChronicle({game,residents,onOpenWarga,displayName}:
        key={person.id} disabled={!canLink(person.id)} onClick={()=>link(person.id)}>
        <span>{displayName(person.name)}</span><small>{person.talks} kali berbincang</small>
       </button>):
-      <p>Belum ada percakapan yang tercatat. Mulailah dengan tetangga dekat kebun.</p>}
+      <p>Belum kenal siapa-siapa? Coba sapa tetangga dekat kebun.</p>}
    </div>
    <div className="yzg-phone-card"><b>Catatan yang tersimpan</b>
-    <p>Catatan ini mengikuti perjalananmu. Beberapa kejadian lama belum punya tanggal yang pasti.</p>
+    <p>Beberapa catatan lama tidak mencantumkan tanggal.</p>
     <button type="button" onClick={()=>void copy()}>Salin ringkasan cerita</button>
     {exportStatus&&<p role="status">{exportStatus}</p>}
     {showExport&&<textarea className="yzg-chronicle-export" aria-label="Catatan cerita untuk disalin"
