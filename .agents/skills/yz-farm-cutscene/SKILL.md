@@ -29,11 +29,11 @@ Read the **A01 cinematic identity lock — 15 December 2026** in `docs/game-dev/
 6. Historical Yanzen references: `public/game/assets/characters/yanzen-gaits.png` and `public/game/assets/portraits/A01.png`; `public/game/assets/portraits/bandung/professions/work-A03.png` is Ryan, not Yanzen. Verify the currently approved reference before a new production. The original map and actual gameplay screenshots govern geography. The 15 December owner decision governs new/revised A01 cinematics; do not automatically replace already approved media or dialogue portraits.
 7. Match quest and time state; do not depict a closed gate at the end of a quest that has established flowing water.
 
-## Existing example: Pintu Air Pasirluyu
+## Historical example: Pintu Air Pasirluyu (vest-era, not a new identity reference)
 
 The documented river scene contains two adjacent wooden gates, stone pillars, two screw shafts, an operating wheel on the right, steps, a dry inspection platform and water flowing from the rear upstream side to the front downstream side. Preserve gate count, flow and footing. In the original scene, Yanzen wears a cream collared shirt, dark vest and trousers, boots and slightly tousled dark hair.
 
-The start frame shows Yanzen standing securely on the right platform, hands ready to turn the connected wheel, with the gates closed or about to open and a small water flow. The end frame shows the plausible final gate positions after the last turn, strong flow through the openings, consistent afternoon lighting and both feet and sandals visible. Preserve face, outfit, wheel, pillars and geography. The original cinematic style is high-quality 2D anime where selected by the owner.
+The start frame shows Yanzen standing securely on the right platform, hands ready to turn the connected wheel, with the gates closed or about to open and a small water flow. The end frame shows the plausible final gate positions after the last turn, strong flow through the openings, consistent afternoon lighting and both shoes visible. Preserve face, outfit, wheel, pillars and geography. The original cinematic style is high-quality 2D anime where selected by the owner.
 
 The accepted 22 November 2026 clip was documented as `public/game/assets/cutscenes/sluice-gate.mp4`, 10 seconds, H.264/AAC, 910×512, 30 fps. The continuity JPGs `.../frames/sluice-start.jpg` (about 0.2 s) and `.../frames/sluice-end.jpg` (about 9.6 s) were extracted from the final owner video. They were not independently generated preproduction frames. For new scenes, create the two reference images before the owner produces video.
 
