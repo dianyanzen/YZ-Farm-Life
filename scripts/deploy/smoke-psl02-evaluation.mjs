@@ -574,7 +574,7 @@ try {
   };
   // Use visible world targets to follow the camera north before tapping the home entrance.
   // This exercises actual input; it never relocates the player or forces the camera.
-  const restAtHome = async (page) => {
+  const restAtHome = async (page, { cancel = false } = {}) => {
     const [x,y]=parameters.gameLogic.restTargetTile;
     const homeVisible=()=>page.evaluate(([tx,ty])=>{
       const px=(tx+.5)*TILE,py=(ty+.5)*TILE;
@@ -613,7 +613,11 @@ try {
     const day=await page.evaluate(()=>s.day);
     await clickTile(page,x,y);
     try{
-      await page.waitForFunction(day=>s.day!==day||pending?.kind==="home",day,{timeout:3500,polling:100});
+      await page.locator("#rest-menu").waitFor({state:"visible",timeout:8000});
+      assert.equal(await page.evaluate(()=>s.day),day,"Approaching the house must not skip a day");
+      await page.getByRole("button",{name:cancel?"Belum tidur":"Tidur sampai pagi",exact:true}).click();
+      await page.waitForFunction(day=>s.day===day,cancel?day:day+1);
+      assert.equal(await page.locator("#rest-menu").evaluate(d=>d.open),false);
     }catch(error){
       const diag=await page.evaluate(()=>({fingerCount:ids.size,held,padId,menu:gameMenu.open,
         state:[s.x,s.y,s.dir,s.day],queueLength:queue.length,pending,notice:document.getElementById("interaction").textContent}));
@@ -624,6 +628,7 @@ try {
   phase = "desktop farming interaction: hoe and plant";
   await clickTile(desktop, 9, 8); // hoe adjacent plot
   await desktop.waitForFunction(() => s.plots["9,8"]?.stage === -1);
+  await desktop.locator('[data-tool="hand"]').click();
   await clickTile(desktop, 9, 8); // plant
   await desktop.waitForFunction(() => s.plots["9,8"]?.stage === 0 && s.seeds === 11);
   await desktop.locator('[data-tool="water"]').click();
@@ -651,10 +656,14 @@ try {
       const state=await desktop.evaluate(()=>({x:s.x,y:s.y,day:s.day,plot:s.plots["9,8"],pending,queueLength:queue.length,notice:$("interaction").textContent}));
       throw Error("Watering reachable plot failed: "+JSON.stringify(state)+"; "+error.message);
     }
-    await restAtHome(desktop); // navigate to the home approach and use the action control
+    if(day===2){
+      await restAtHome(desktop,{cancel:true});
+      assert.equal(await desktop.evaluate(()=>s.plots["9,8"]?.wet),true,"Cancel must leave the watered crop intact");
+    }
+    await restAtHome(desktop);
     await waitForCrop(desktop, stage, day);
   }
-  assert.match(await desktop.locator("#interaction").innerText(), /beristirahat di rumah/i);
+  assert.match(await desktop.locator("#interaction").innerText(), /Hari baru/i);
   phase = "desktop harvest verification";
   await desktop.screenshot({ path: resolve(evidenceDir, "desktop-ripe-crop.png"), fullPage: true });
   await clickTile(desktop, 9, 8); // harvest

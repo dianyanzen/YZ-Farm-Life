@@ -96,7 +96,8 @@ main.hud-ready:fullscreen{width:100%;height:100%}
 #game-menu .menu-actions{display:grid;gap:8px}
 #game-menu a{display:block;background:#513822;color:#fff0cb;text-align:center;text-decoration:none;border:1px solid #bc965f}
 #game-menu :focus-visible,#game-menu-button:focus-visible{outline:3px solid #ffe5a5;outline-offset:2px}
-#fullscreen-state{font-size:12px;color:#e2ddbd} #phone-guide{margin:12px 0} #phone-guide h3{font-size:17px;margin:8px 0;color:#ffe5a5} #phone-guide details{margin:6px 0;border-bottom:1px solid #6e8a78} #phone-guide summary{padding:10px 0;cursor:pointer;min-height:24px} #phone-guide .phone-guide-card{padding:10px 12px;background:#34291c;border:1px solid #b99057;border-radius:8px} #phone-context{margin:5px 0 0;overflow-wrap:anywhere}
+#rest-menu{background:#273522;color:#fff3d4;border:1px solid #d6b67d;border-radius:16px;width:min(360px,calc(100% - 32px));padding:20px}#rest-menu::backdrop{background:#10190dcc}#rest-menu button{min-height:44px}
+ #fullscreen-state{font-size:12px;color:#e2ddbd} #phone-guide{margin:12px 0} #phone-guide h3{font-size:17px;margin:8px 0;color:#ffe5a5} #phone-guide details{margin:6px 0;border-bottom:1px solid #6e8a78} #phone-guide summary{padding:10px 0;cursor:pointer;min-height:24px} #phone-guide .phone-guide-card{padding:10px 12px;background:#34291c;border:1px solid #b99057;border-radius:8px} #phone-context{margin:5px 0 0;overflow-wrap:anywhere}
 @media (any-pointer:coarse),(max-width:600px){
  .hud-ready #mobile-controls{padding:6px 10px;gap:6px}
 }
@@ -197,7 +198,7 @@ main.hud-ready #hotbar button:focus-visible,main.hud-ready #psl-controls button:
 <section id="psl-view" aria-label="Kebun Pasirluyu"><canvas hidden id="world" width="1280" height="640" aria-label="Kebun Pasirluyu, ketuk tujuan" tabindex="0"></canvas></section>
 <div id="psl-controls" aria-label="Alat dan status kebun"><strong id="psl-place">Kebun Yanzen</strong><label id="psl-tool">Alat di tangan <select id="tool"><option value="hoe">Cangkul</option><option value="water">Gembor</option><option value="hand">Tangan kosong</option></select></label><p id="interaction" role="status"></p></div>
 <div id="hotbar" role="group" aria-label="Pilih alat"><button type="button" data-tool="hoe" aria-pressed="true"><span>1</span>Cangkul</button><button type="button" data-tool="water" aria-pressed="false"><span>2</span>Gembor</button><button type="button" data-tool="hand" aria-pressed="false"><span>3</span>Tangan</button><button type="button" id="game-menu-button" aria-label="Buka YZ Phone" aria-haspopup="dialog">YZ Phone</button><button type="button" id="fullscreen-toolbar-button" aria-pressed="false">Layar penuh</button></div>
-<div id="mobile-controls" aria-label="Kontrol permainan"><div id="action-row"><div id="wasd-pad" role="group" aria-label="Tombol gerak WASD"><button type="button" data-move="back" aria-label="W: atas" aria-pressed="false">▲</button><button type="button" data-move="left" aria-label="A: kiri" aria-pressed="false">◀</button><button type="button" data-move="front" aria-label="S: bawah" aria-pressed="false">▼</button><button type="button" data-move="right" aria-label="D: kanan" aria-pressed="false">▶</button></div><div id="actions"><button type="button" id="run-button" aria-pressed="false" aria-label="Mode lari">Lari</button><button type="button" id="action-button" aria-label="Gunakan alat atau interaksi">Aksi</button></div></div></div><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">YZ Phone</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><section id="phone-guide" aria-labelledby="phone-guide-title"><h3 id="phone-guide-title">Panduan kebun</h3><div class="phone-guide-card"><small>Catatan kebun saat ini</small><p id="phone-context" aria-live="polite"></p></div><details><summary>Berjalan dan berinteraksi</summary><p>Gunakan WASD atau ketuk tujuan. Di HP, gunakan tombol arah. Hadap objek lalu tekan E atau Aksi. Ketuk petak untuk mendekat dan berinteraksi.</p><p>Tekan P untuk membuka YZ Phone. Tahan Shift atau aktifkan Lari agar bergerak lebih cepat.</p></details><details><summary>Menyiapkan tanah dan benih</summary><p>Pilih cangkul, lalu olah petak kosong. Setelah tanah gembur, tekan Aksi lagi untuk menanam benih timun.</p></details><details><summary>Air untuk tanaman</summary><p>Pilih gembor untuk menyiram tanaman yang kering. Tanah yang sudah basah tidak perlu disiram lagi hari ini. Keran di sisi kebun juga dapat mengalirkan air ke petak.</p></details><details><summary>Istirahat dan panen</summary><p>Gunakan Aksi di depan pintu rumah untuk berganti hari. Tanaman yang mendapat air akan tumbuh. Panen timun matang dengan Aksi; tanaman yang masih produktif dapat dirawat kembali.</p></details></section><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
+<div id="mobile-controls" aria-label="Kontrol permainan"><div id="action-row"><div id="wasd-pad" role="group" aria-label="Tombol gerak WASD"><button type="button" data-move="back" aria-label="W: atas" aria-pressed="false">▲</button><button type="button" data-move="left" aria-label="A: kiri" aria-pressed="false">◀</button><button type="button" data-move="front" aria-label="S: bawah" aria-pressed="false">▼</button><button type="button" data-move="right" aria-label="D: kanan" aria-pressed="false">▶</button></div><div id="actions"><button type="button" id="run-button" aria-pressed="false" aria-label="Mode lari">Lari</button><button type="button" id="action-button" aria-label="Gunakan alat atau interaksi">Aksi</button></div></div></div><dialog id="rest-menu" aria-labelledby="rest-menu-title"><h2 id="rest-menu-title">Tidur sampai pagi?</h2><p>Besok, cek lagi tanaman yang sudah kamu siram.</p><div class="menu-actions"><button type="button" id="cancel-rest" autofocus>Belum tidur</button><button type="button" id="confirm-rest">Tidur sampai pagi</button></div></dialog><dialog id="game-menu" aria-labelledby="game-menu-title"><h2 id="game-menu-title">YZ Phone</h2><div class="menu-actions"><button type="button" id="resume-game" autofocus>Lanjut bermain</button><button type="button" id="fullscreen-button">Layar penuh</button></div><p id="fullscreen-state" role="status"></p><section id="phone-guide" aria-labelledby="phone-guide-title"><h3 id="phone-guide-title">Panduan kebun</h3><div class="phone-guide-card"><small>Catatan kebun saat ini</small><p id="phone-context" aria-live="polite"></p></div><details><summary>Berjalan dan berinteraksi</summary><p>Gunakan WASD atau ketuk tujuan. Di HP, gunakan tombol arah. Hadap objek lalu tekan E atau Aksi. Ketuk petak untuk mendekat dan berinteraksi.</p><p>Tekan P untuk membuka YZ Phone. Tahan Shift atau aktifkan Lari agar bergerak lebih cepat.</p></details><details><summary>Menyiapkan tanah dan benih</summary><p>Pilih cangkul, lalu olah petak kosong. Setelah tanah gembur, tekan Aksi lagi untuk menanam benih timun.</p></details><details><summary>Air untuk tanaman</summary><p>Pilih gembor untuk menyiram tanaman yang kering. Tanah yang sudah basah tidak perlu disiram lagi hari ini. Keran di sisi kebun juga dapat mengalirkan air ke petak.</p></details><details><summary>Istirahat dan panen</summary><p>Gunakan Aksi di depan pintu rumah untuk berganti hari. Tanaman yang mendapat air akan tumbuh. Panen timun matang dengan Aksi; tanaman yang masih produktif dapat dirawat kembali.</p></details></section><details id="qa-panel"><summary>Pengujian &amp; pengaturan lab</summary><label><input id="grid" type="checkbox"> Debug collision</label><fieldset><legend>Pengujian lokal</legend><button id="day">Hari berikutnya (dummy)</button><button id="reset">Reset dummy</button><small>Belum ada clip aktivitas; state berubah tanpa animasi palsu. Semua portal terkunci; rumah dan gudang belum dapat dimasuki. Jalur rumah–gudang–jalan bantaran telah diperiksa terhadap tile collision dan petak. Hidrologi tetap simulasi; elevasi, sanitasi, ramp dan sempadan legal belum divalidasi. Tidak ada NPC atau perpindahan scene.</small></fieldset><div id="readout" role="status"></div><p id="perf"></p><small>Keyboard: WASD, Shift untuk lari. Kamera mengikuti pemain; zoom dan rotasi manual dilarang. Rendering memakai skala tetap. Artwork lingkungan memakai file individual, skala proporsional per kelompok; overhang atap, bukaan pintu dan skala bangku masih memerlukan visual QA. Legacy v0.1 memakai anchor 256/480 dan FPS provisional; pilihan kamera hanya berlaku untuk v0.9. v0.9 memakai anchor 256/448 dan durasi GLB. Contact-calibrated memakai anchor 256/448, referensi tubuh Idle-front 375 px dan durasi GLB; offset konstan per clip, bukan IK. Kecepatan berjalan fixture belum dikalibrasi terhadap kontak kaki.</small></details><p>Progres di lab bersifat sementara. Keluar akan mengakhiri sesi ini.</p><div class="menu-actions"><a href="/lab/">Keluar ke Lab</a></div></dialog></main><script>
 /* BEGIN SHARED FARM RULES */
 const sharedFarm=(()=>{const module={exports:{}};
 /** Shared crop rules: canonical coordinates, no navigation, authentication or persistence. */
@@ -732,13 +733,14 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function cameraTarget(x,y){
   return [clamp(x-camera.w/2,0,MW-camera.w),clamp(y-camera.h/2,0,MH-camera.h)];
  }
- function follow(snap=false){
+ function follow(snap=false,dt=1000/60){
   const [x,y]=cameraTarget(...center());
-  camera.x=snap?x:camera.x+(x-camera.x)*.18;
-  camera.y=snap?y:camera.y+(y-camera.y)*.18;
+  const easing=snap?1:1-Math.pow(.82,dt/(1000/60));
+  camera.x+= (x-camera.x)*easing;
+  camera.y+= (y-camera.y)*easing;
  }
  function cameraForAspect(aspect,portrait){
-  const w=portrait?Math.max(228,240*aspect):320,h=w/aspect;
+  const w=(portrait?Math.max(228,240*aspect):320)/.88,h=w/aspect;
   const scale=Math.min(1,MW/w,MH/h);
   return [Math.max(4,Math.round(w*scale*4)),Math.max(4,Math.round(h*scale*4))];
  }
@@ -761,15 +763,19 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  function release(){keysDown.clear();held=null;shift=false;stopPad();clearHudTouches();touchRun=false;$("run-button").setAttribute("aria-pressed","false");cancel();for(const id of ids){if(world.hasPointerCapture(id))world.releasePointerCapture(id)}ids.clear();gesture=null;multi=false;lastTap=null}
  function context(x,y,point=null){const o=objectAt(x,y,point);return o?o[0]==="faucet"?"faucet":o[1]:x===3&&y===4?"home":core.farm(x,y)?"farm":null}
  function act(x,y,kind){const d=Object.keys(DIR).find(d=>s.x+DIR[d][0]===x&&s.y+DIR[d][1]===y);if(!d)return;s={...s,dir:d};
- if(kind==="home"){const next=core.action(s,"rest");if(next===s){status("Dekati pintu rumah untuk beristirahat");return}s=next;status("Yanzen beristirahat di rumah. Hari baru dimulai; petak basah tumbuh satu tahap.");return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Air dari tangki mengalir ke saluran kebun.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
- const p=s.plots[x+","+y],tool=$("tool").value,a=p?.stage===3?"harvest":p?.stage===-1?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
- if(!a){status("Pilih alat sesuai kondisi petak");return}const next=core.action(s,a);status(next===s?"Aksi tidak tersedia":next.message);s=next}
- function target(x,y,run=false,point=null){if(gameMenu.open||held||padId!==null)return;cancel();if(x<0||x>=core.W||y<0||y>=core.H)return;const kind=context(x,y,point),o=objectAt(x,y,point);
+ if(kind==="home"){release();if(!restMenu.open)restMenu.showModal();return}if(kind==="faucet"){s=core.action(s,"irrigation");status(s.irrigation?"Keran dibuka. Air dari tangki mengalir ke saluran kebun.":"Keran ditutup. Petak yang sudah basah tetap lembap sampai pergantian hari.");return}if(kind!=="farm"){status("Interaksi lingkungan: "+kind);return}
+ const p=s.plots[x+","+y],tool=$("tool").value,a=p?.stage===3?"harvest":p?.stage===-1&&tool==="hand"?"plant":!p&&tool==="hoe"?"hoe":p?.stage>=0&&tool==="water"?"water":null;
+  if(!a){status(p?.stage===-1?"Pilih Tangan, lalu tanam bibit di petak ini.":!p?"Pilih Cangkul untuk mengolah petak ini.":"Pilih Gembor untuk menyiram tanaman.");return}const next=core.action(s,a);status(next===s?"Belum bisa dikerjakan. Cek petak dan persediaan bibit.":a==="hoe"?"Tanah sudah gembur. Pilih Tangan, lalu tanam bibit.":a==="plant"?"Bibit sudah ditanam. Pilih Gembor untuk menyiram.":a==="water"?"Petak sudah disiram. Pulang ke rumah untuk tidur saat siap.":next.message);s=next}
+ function target(x,y,run=false,point=null){if(gameMenu.open||restMenu.open||held||padId!==null)return;cancel();if(x<0||x>=core.W||y<0||y>=core.H)return;
+  let o=objectAt(x,y,point);const door=o?.[0]==="home"||o?.[0]==="shed"?o[0]:null;
+  if(door){[x,y]=core.D.targets[door];point=null;o=null}
+  const kind=door||context(x,y,point);
  if(!kind&&point&&segmentClear(center(),point)){
   queue=[point];autoRun=run;status("Menuju tujuan");return;
  }
  let choices=[];
- if(o){const [id,,ox,oy,ow,oh]=o;const approaches=core.D.targets[id==="coop"?"nest":id];
+  if(kind==="home"||kind==="shed"){const p=[x,y+1];if(!core.blocked(...p))choices=[{p,x,y}]}
+  else if(o){const [id,,ox,oy,ow,oh]=o;const approaches=core.D.targets[id==="coop"?"nest":id];
    for(let ty=oy;ty<oy+oh;ty++)for(let tx=ox;tx<ox+ow;tx++)for(const [dx,dy] of Object.values(DIR)){const p=[tx-dx,ty-dy];if(!core.blocked(...p))choices.push({p,x:tx,y:ty})}
    if(approaches){const preferred=choices.filter(c=>c.p[0]===approaches[0]&&c.p[1]===approaches[1]);if(preferred.length)choices=preferred}
  }else if(kind){choices=Object.values(DIR).map(([dx,dy])=>({p:[x-dx,y-dy],x,y})).filter(c=>!core.blocked(...c.p))}
@@ -796,7 +802,7 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  if(!waypoints.every(to=>{const clear=segmentClear(from,to);from=to;return clear})){
   status("Tujuan tidak terjangkau");return;
  }
- queue=waypoints;autoRun=run&&!kind;pending=kind?{x:choice.x,y:choice.y,kind}:null;if(!queue.length&&pending){act(pending.x,pending.y,kind);pending=null}else status("Menuju tujuan")}
+ queue=waypoints;autoRun=run&&!kind;pending=kind?{x:choice.x,y:choice.y,kind}:null;if(!queue.length&&pending){act(pending.x,pending.y,kind);pending=null}else status(kind==="farm"?"Menuju petak yang kamu pilih.":"Menuju tujuan")}
  function tap(e){
   const r=world.getBoundingClientRect();
   const point=[camera.x+(e.clientX-r.left)/r.width*camera.w,camera.y+(e.clientY-r.top)/r.height*camera.h];
@@ -870,7 +876,10 @@ $("files").onchange=loadFrames;$("hd-camera").onchange=()=>{if($("files").files.
  const toolButtons=[...document.querySelectorAll("#hotbar [data-tool]")];
  function syncTools(){for(const b of toolButtons)b.setAttribute("aria-pressed",String(b.dataset.tool===$("tool").value))}
  for(const b of toolButtons)bindHudButton(b,()=>{if(gameMenu.open||world.hidden)return;$("tool").value=b.dataset.tool;syncTools();world.focus({preventScroll:true})});$("tool").addEventListener("change",syncTools);syncTools();
- const gameMenu=$("game-menu"),gameRoot=document.querySelector("main");
+ const gameMenu=$("game-menu"),restMenu=$("rest-menu"),gameRoot=document.querySelector("main");
+ $("cancel-rest").addEventListener("click",()=>restMenu.close());
+ $("confirm-rest").addEventListener("click",()=>{if(!restMenu.open)return;const next=core.action(s,"rest");restMenu.close();if(next===s){status("Dekati pintu rumah untuk tidur.");return}s=next;status("Hari baru. Cek tanaman yang kemarin kamu siram.")});
+ restMenu.addEventListener("close",()=>{release();world.focus({preventScroll:true})});
  function fullscreenLabel(){const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;const supported=Boolean(gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen),label=active?"Keluar layar penuh":"Layar penuh";$("fullscreen-button").textContent=label;$("fullscreen-button").disabled=!supported&&!active;$("fullscreen-toolbar-button").textContent=label;$("fullscreen-toolbar-button").disabled=!supported&&!active;$("fullscreen-toolbar-button").setAttribute("aria-pressed",String(active));$("fullscreen-state").textContent=active?"Layar penuh aktif.":supported?"Tampilan memenuhi viewport. Aktifkan layar penuh untuk menyembunyikan antarmuka browser jika didukung.":"Browser ini memakai tampilan imersif sesuai area layar yang tersedia."}
  async function toggleFullscreen(){release();if(gameMenu.open)gameMenu.close();try{const active=document.fullscreenElement===gameRoot||document.webkitFullscreenElement===gameRoot;if(active){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document)}else{const enter=gameRoot.requestFullscreen||gameRoot.webkitRequestFullscreen;if(enter)await enter.call(gameRoot)}fullscreenLabel()}catch{$("fullscreen-state").textContent="Layar penuh tidak tersedia saat ini. Tampilan permainan tetap memenuhi viewport."}resize()}
  /* BEGIN CONTEXTUAL PHONE GUIDE */
@@ -879,7 +888,7 @@ function contextualPhoneNote(state){
  const plots=Object.values(state.plots);
  if(plots.some(p=>p.stage===3))return "Ada timun yang sudah matang. Dekati petaknya dan panen dengan Aksi.";
  if(plots.some(p=>p.stage>=0&&p.stage<3&&!p.wet))return "Sebagian tanah masih kering. Pilih gembor dan siram, atau buka keran di sisi kebun.";
- if(state.seeds>0&&plots.some(p=>p.stage===-1))return "Ada tanah yang sudah gembur. Dekati petaknya lalu tekan Aksi untuk menanam.";
+ if(state.seeds>0&&plots.some(p=>p.stage===-1))return "Ada tanah yang sudah gembur. Pilih Tangan untuk menanam di petak itu.";
  if(plots.some(p=>p.stage>=0&&p.stage<3))return "Tanaman sudah mendapat air. Kamu bisa berkeliling atau beristirahat di pintu rumah untuk berganti hari.";
  if(state.seeds===0)return "Persediaan benih habis.";
  if(plots.length<48)return "Masih ada petak kosong. Kalau ingin mulai menanam, pilih cangkul dan olah tanahnya.";
@@ -894,7 +903,7 @@ function contextualPhoneNote(state){
  gameMenu.addEventListener("close",()=>{release();world.focus({preventScroll:true})});
  for(const event of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(event,()=>{release();fullscreenLabel();resize()});
  const keys={w:"back",s:"front",a:"left",d:"right"};
- addEventListener("keydown",e=>{if(gameMenu.open||world.hidden||e.target.matches("input,select,textarea,button")||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift"){shift=true;return}if(k==="Escape"||k==="p"){e.preventDefault();openGameMenu();return}if(k==="e"&&!e.repeat){e.preventDefault();cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);return}const d=keys[k];if(d){e.preventDefault();if(!keysDown.has(k)){cancel();keysDown.set(k,d);held=d}}});
+ addEventListener("keydown",e=>{if(gameMenu.open||restMenu.open||world.hidden||e.target.matches("input,select,textarea,button")||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift"){shift=true;return}if(k==="Escape"||k==="p"){e.preventDefault();openGameMenu();return}if(k==="e"&&!e.repeat){e.preventDefault();cancel();const [dx,dy]=DIR[s.dir],x=s.x+dx,y=s.y+dy,kind=context(x,y);if(kind)act(x,y,kind);return}const d=keys[k];if(d){e.preventDefault();if(!keysDown.has(k)){cancel();keysDown.set(k,d);held=d}}});
  addEventListener("keyup",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==="Shift")shift=false;keysDown.delete(k);held=[...keysDown.values()].at(-1)||null});addEventListener("blur",release);document.addEventListener("visibilitychange",()=>{if(document.hidden)release()});
  function curve(c,w,color,dash=[],continueAtWorldEdge=false){
   ctx.save();ctx.scale(MW,MH);ctx.beginPath();
@@ -1493,15 +1502,15 @@ function contextualPhoneNote(state){
  function draw(now){
  const dt=last?Math.min(100,now-last):0;last=now;
  if(!document.hidden&&!gameMenu.open&&!lowMotion.matches)ambientTime+=dt/1000;
- const manual=gameMenu.open?null:(held||padDir),run=shift||autoRun||(!held&&padDir&&touchRun);
- const active=updateWalk(dt,manual,run);
+ const manual=gameMenu.open||restMenu.open?null:(held||padDir),run=shift||autoRun||(!held&&padDir&&touchRun);
+ const origin=center();const active=updateWalk(dt,manual,run);
  clip=active?(run?"running":"walking"):"idle_9";
- const key=clip+s.dir;if(key!==previous){phase=0;previous=key}else phase+=dt/1000;
+ const key=clip;if(key!==previous){phase=0;previous=key}const foot=center();phase+=active?Math.hypot(foot[0]-origin[0],foot[1]-origin[1])/TILE*(run?.14:.23):dt/1000;
  if(!manual&&padId===null&&!queue.length&&pending){
   const action=pending;pending=null;act(action.x,action.y,action.kind);
  }
  if(!queue.length&&!active)autoRun=false;
- follow();ctx.setTransform(4,0,0,4,-camera.x*4,-camera.y*4);ctx.imageSmoothingEnabled=true;ctx.drawImage(ground,0,0,MW,MH);if(proceduralImages.size){ctx.save();ctx.globalAlpha=.52;ctx.fillStyle=artMaterial("grass","#91aa69");ctx.fillRect(0,0,MW,MH);ctx.restore()}paintCodexGroundZones();paintFarmTrail(ctx);const D=core.D;
+ follow(false,dt);ctx.setTransform(4,0,0,4,-camera.x*4,-camera.y*4);ctx.imageSmoothingEnabled=true;ctx.drawImage(ground,0,0,MW,MH);if(proceduralImages.size){ctx.save();ctx.globalAlpha=.52;ctx.fillStyle=artMaterial("grass","#91aa69");ctx.fillRect(0,0,MW,MH);ctx.restore()}paintCodexGroundZones();paintFarmTrail(ctx);const D=core.D;
  curve(D.water,.14,"#719052",[],true);
  curve(D.water,.13,artMaterial("bank","#a0ac77",true),[],true);
  curve(D.water,WATER_EDGE,"#336b68",[],true);
@@ -1518,6 +1527,7 @@ function contextualPhoneNote(state){
  paintGardenBed();paintGardenIrrigation();paintRiverSupply();
  for(const [a,b,w,h] of D.farms)for(let y=b;y<b+h;y++)for(let x=a;x<a+w;x++)paintPlot(x,y,s.plots[x+","+y]);
   if(proceduralImages.size)paintGardenGrid();livingPlants();
+   if(pending?.kind==="farm"){ctx.save();ctx.strokeStyle="#283820";ctx.lineWidth=2.5;ctx.strokeRect(pending.x*TILE+2,pending.y*TILE+2,TILE-4,TILE-4);ctx.strokeStyle="#ffecaa";ctx.lineWidth=1;ctx.strokeRect(pending.x*TILE+2,pending.y*TILE+2,TILE-4,TILE-4);ctx.restore()}
  const [x,y]=center();const ordered=[...D.objects.map((o,i)=>({depth:(o[3]+o[5])*TILE,order:i,draw:()=>drawObject(o)})),...reviewScenery.map(([id,px,py],i) => ({
   depth:py*TILE,
   order:D.objects.length+i,

@@ -856,7 +856,7 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
         {(!worldPresented || (showHdWorld && !hdMapReady && !hdMapError)) && <div className="yzg-loading" aria-busy={saveStatus !== "error"}>
           <div className="yzg-loading-copy">
             <strong>YZ Farm Life</strong>
-            {saveStatus !== "error" && <span role="status">Memuat kebun dan progres...</span>}
+            {saveStatus !== "error" && <span role="status">Menyiapkan kebunmu…</span>}
           </div>
         </div>}
         {worldPresented && !inRoom && (!showHdWorld || hdMapError) && <div className="yzg-loading">
@@ -1113,7 +1113,8 @@ export default function GameClient({ residents = [], hdMotionQa = false }: {
                 </div>
                 <div className="yzg-phone-card"><b>Alat & bertani</b>
                   <p>PC: Q/R mengganti alat, 1–9 memilih alat. Gunakan cangkul untuk mengolah tanah, tanam bibit, siram dengan gembor, dan panen saat matang.</p>
-                  <p>Buka gudang dari pintu bangunan untuk mengambil dan menyimpan alat.</p>
+                  <p>Ketuk pintu gudang untuk mengambil atau menyimpan alat.</p>
+                  <p>{hdMotionQa?"Untuk mengakhiri hari, masuk rumah dan dekati ranjang.":"Untuk mengakhiri hari, ketuk pintu rumah dan pilih Tidur sampai pagi."}</p>
                 </div>
                 <div className="yzg-phone-card"><b>Memancing di sungai</b>
                   {showHdWorld && <p>Di kebun, pilih joran lalu hadap ke air dari tepi sungai. Jangan berdiri di atas jembatan.</p>}
