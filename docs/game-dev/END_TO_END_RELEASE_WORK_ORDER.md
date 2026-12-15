@@ -1,5 +1,42 @@
 # End-to-end release work order
 
+## Active release target — v0.1.0: Pasirluyu Public Alpha (15 December 2026)
+
+Owner directive: finish a coherent playable HD Pasirluyu vertical slice before expanding the game. This is a release target, not a release tag or approval. Issue #10 remains the sole active execution backlog. This section supersedes conflicting historical scope and deployment instructions below. The current Docker-only freeze remains binding; no Vercel build, preview, promotion, alias or settings mutation until explicitly lifted. All existing Official and Tester gates remain mandatory for their respective targets.
+
+### Scope lock
+
+- HD-only /game, original 2D HD Sundanese pixel art, current A01 black pangsi identity for new cinematics, mobile D-pad/no joystick, keyboard/pointer desktop, contextual action and unobtrusive YZ Phone guidance.
+- Complete the already-authored Pasirluyu gameplay loop: home and shed transitions, storage/sleep, farming (48 plots, seeds, nursery, irrigation, harvest), inventory/equipment/capacity, time/weather, progression, fishing, admitted NPC interactions and existing supported trade/livestock behavior. Preserve canonical shared game rules, identity, economy and save compatibility. Do not make unavailable quests appear completable.
+- Finish canonical HD Sungai and Ryan's first-play sluice quest before declaring story parity. Do not trigger it through the garden faucet (WAT-13), replay alone, a string assertion or a placeholder scene. Preserve one-time rewards and Kenangan replay. Use only admitted canonical scenes and existing assets/approved replacements; lock unimplemented portals.
+- Defer new regions, new major mechanics, bulk art generation, Sculta/local reconstruction experiments (#36/#38) and unrelated project changes. Do not remove existing features or lower mandatory gates to fit alpha. Classify non-release assets in the existing matrix rather than counting every candidate as required.
+
+### Current integration inputs and blockers (15 December)
+
+| Evidence | State and action |
+| --- | --- |
+| main `e599ed5be38f30451cfb310076cc94cae194e7c9` | #33/#35 merged; reviewed source baseline, not a tested release |
+| #41 `6ba9f7a54b67712cb9521662a360b78ed12b3dca` | Consolidates #39/#40; #37 reconciled on integration line. Native focused/offline tests pass; six documented main conflicts and full runtime QA remain. Resolve with one integration owner; preserve unique work, do not replay superseded PRs wholesale |
+| [Strict gate evidence](https://github.com/dianyanzen/YZ-Farm-Life/commit/113a87175dab31a1ed959e58505b3794346536fc) | 10 atomic findings, 132/144 missing motion pairs, 21/21 fidelity pending. 60 NPC candidate frames passed technical validation only; no runtime approval |
+| #42 | Pangsi cinematic identity documentation; review against the canonical HD reference and preserve historical media |
+| #21 | Divergent cleanup, 946 listed files; recover only verified unique changes, not blanket merge |
+| Vercel Tester | Latest recorded preview ERROR; no new deployment authorized in this cycle |
+
+### Execution and acceptance
+
+Use one integrator with up to three non-overlapping workstreams: runtime/quest, assets/environment, independent QA. Prioritize the HD river scene and real quest trigger, while resolving source conflicts and independent atomic/motion/fidelity work. Obtain the canonical scene from Project Lab; do not invent the map or substitute static lab success for runtime. Record actual evidence in PROJECT_PROGRESS.md, ASSET_INTEGRATION_MATRIX.json and Issue #10; no parallel tracker.
+
+- [ ] From a clean pinned candidate, complete the real HD river-gate interaction. Exercise prerequisite, first play, skip/end/error, replay, reload, one-time reward and negative cases (wrong location, wrong prop, wrong quest phase). Keep the existing cinematic regression; add behavior-based evidence.
+- [ ] Resolve the six conflicts identified in #41, review residual #21 and #42, preserve approved art/controls/deployment policy, then run native typecheck, full regression and build. Integrate reviewed runtime only after applicable Docker QA.
+- [ ] On the same candidate, verify desktop and mobile portrait/landscape movement, collision, 48 reachable plots, irrigation, farming cycle, interior entry/exit, NPC interactions, YZ Phone, time/weather, fishing, save/reload and quest progression. Use synthetic authenticated Docker QA accounts; no production data.
+- [ ] Resolve all strict atomic/motion/fidelity findings, verify security/dependencies, actual runtime asset consumers and owner visual approval. Run independent gates even when another fails.
+- [ ] On clean final main SHA, run npm ci and npm run qa:release, then exact-SHA Docker smoke/login/save; capture commands, outcomes, SHA, screenshots, rollback and remaining defects. FAIL/BLOCKED/NOT RUN never means PASS.
+- [ ] Only after the freeze is explicitly lifted: for anonymous Tester use a scoped client-only synthetic package, no auth/database/API/real resident or player data, rights review and browser smoke. Official requires all existing release gates, controlled manual candidate validation and paired SHA/rollback verification as specified by deployment policy. Tag v0.1.0 and close Issue #10 only after actual release acceptance.
+
+**Current verdict: BLOCKED / unreleased.** No release tag, version promotion, runtime change or deployment is implied by this work order.
+
+---
+
 Tester-first candidate QA (6 December, owner decision): use the existing Vercel Tester as the primary public visual and functional review environment for buildable HD replacement candidates, including actual shared game runtime components when isolated with synthetic fixtures. A full Official release PASS is not a precondition for scoped Tester builds. Execute build-time portable Chromium/Playwright or another authorized browser runner; require scoped build, security, publication rights and anonymous smoke checks before assigning the stable Tester domain. Preserve rollback, exact source SHA(s), test scope and owner visual approval separately. Tester stays anonymous, client-only, without production auth/database modules, APIs, secrets or real saves. No additional permanent project/domain, automatic Git deployment, or release-gate waiver. Do not claim a lab or module test proves full runtime parity. Official remains gated; Docker remains isolated QA. This clarifies historical Issue #10 Vercel restrictions as Official-only.
 
 Current source status: PR #19 is merged into main as an unreleased source candidate. Issue #10 remains open. The strict asset and final release gates remain outstanding. Read AGENTS.md and the current [deployment policy](../DEPLOYMENT_POLICY.md).
