@@ -1,5 +1,9 @@
 # PSL-02 Project Lab → Runtime Progress
 
+## Vercel authorization reconciliation | 15 December 2026
+
+The owner's 15 December Final Integration Work Order authorizes manual Tester and Official deployments after each target's mandatory gates pass. This supersedes the temporary 13 December freeze recorded in the historical checkpoints below. It does not authorize Git auto-deployment or waive release, asset-rights, security or visual-approval gates. `docs/DEPLOYMENT_POLICY.md` is the current policy. No Vercel deployment has been made for this candidate.
+
 ## Ryan sluice integration checkpoint | 15 December 2026
 
 Working branch `codex/hd-sluice-quest-20261215` is based on PR #41 head `6ba9f7a54b67712cb9521662a360b78ed12b3dca`. Node 24.22.1 reproduces the unmodified failure in `node tests/game-dialogue-market-presentation.mjs` at line 40.

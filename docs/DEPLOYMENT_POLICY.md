@@ -1,13 +1,21 @@
 # YZ Farm Life deployment policy
 
-## Operation Finish PSL-02 | 13 December 2026
+## Operation Finish PSL-02 | 15 December 2026
 
-Issue #10 freezes all Vercel activity for this cycle, including Tester, previews and settings. Use isolated Docker QA and local synthetic Supabase accounts. Verify the authenticated HD game separately from Lab and Classic. Keep Git deployments disabled and include [skip vercel] on commits. All release and owner review gates remain in force.
+The owner's 15 December Master Work Order for final integration authorizes controlled manual deployment to the existing Vercel Tester and Official projects during this cycle. It supersedes the temporary 13 December Vercel freeze only for the manual stages and targets defined in that work order. It does not waive any deployment gate or authorize Git auto-deployment.
+
+- Tester may receive only a scoped, rights-cleared, anonymous and database-free candidate after its build, security and desktop/mobile smoke checks pass. Use the existing Tester project and preserve rollback.
+- Official remains blocked until the exact final `main` SHA passes all mandatory release gates, including strict assets, owner visual approval, security, `npm ci`, `npm run qa:release`, and Docker login/gameplay/save verification. Stage and verify before promotion.
+- Do not create projects, domains or public aliases. Do not change production player data, database schema, RLS or credentials. Keep automatic Git deployment disabled and use `[skip vercel]` on integration commits.
+
+## Historical cycle restriction | 13 December 2026
+
+Issue #10 froze all Vercel activity for the previous cycle, including Tester, previews and settings. The 15 December owner work order supersedes that temporary restriction for its specified manual deployments. The earlier cycle's other safety rules and all release and owner review gates remain in force.
 
 Project Lab owns HD visuals and placement. The shared game model owns mechanics and saves. Use individual HD pixel art files, cardinal buildings, a mobile D-pad without a virtual joystick, keyboard and pointer input, compact controls below the world and contextual help in YZ Phone. These decisions override earlier conflicting guidance for this cycle.
 
 
-Last reviewed: 6 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
+Last reviewed: 15 December 2026. The standalone game migration began on 26 November 2026. This policy governs current deployments; historical project names and migration branches do not override it.
 
 ## Permanent targets
 
