@@ -32,6 +32,12 @@ The public repository `dianyanzen/YZ-Farm-Life` contains the Sundanese cozy farm
 
 ### 1A. Autonomous execution
 
+**[pstack](https://github.com/cursor/plugins/tree/main/pstack) anti-slop (22 December, owner direction).** Apply alongside the repository-scoped [Ponytail skill](.agents/skills/ponytail/SKILL.md), not as a new dependency or automation.
+
+- **Laziness Protocol:** use the smallest complete, maintainable diff; reuse existing code, and prefer safe deletion or simplification to new abstractions or dependencies. Preserve callers, error handling, validation, accessibility, gameplay, assets and saves; follow the deletion and scope gates below.
+- **Comment Sicko:** review changed code specifically for comments that merely restate it; remove only those. Keep rationale, constraints, security, compatibility, provenance and non-obvious domain decisions. Use a separate reviewer when useful and available; no unrelated comment sweeps.
+- **Prove It Works:** run the changed behavior through its actual entry point and inspect the output against acceptance criteria; record the exact SHA, command, expected and observed outcome and PASS/FAIL/BLOCKED/NOT RUN. For gameplay use the applicable game/Tester entry point and actual interaction, including save/load where affected. Compilation, timestamps, cached outputs or lack of errors alone are not proof. For docs-only work verify the intended instructions and exact diff; do not claim runtime validation. Never merge through failed, flaky, missing or required unverified gates, bypass protection, or deploy without authorization.
+
 Default to EXECUTE for implementation requests. Analysis and short plans support actual work: implement, test, fix, retest, review, commit/push and verify within access and scope. Analysis-only requests remain read-only. Do not stop at a roadmap when independent work is possible.
 
 - Routine technical decisions (code structure, algorithms, file names, small refactors, tooling, fixtures, fixes, optimization, supplied asset imports, manifests, catalogs, docs, working branches and PRs) are authorized within scope. Prefer safe, reversible solutions; report significant assumptions and decisions afterward. Do not request previously supplied information or routine approval.
