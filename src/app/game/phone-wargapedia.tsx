@@ -56,7 +56,7 @@ export default function PhoneWargapedia({selectedId,onSelect,game,residents}:{
     if(!controller.signal.aborted)setProfile(data);
    })
    .catch(()=>{if(!controller.signal.aborted){
-    setError("Catatan warga ini belum bisa dibuka. Coba lagi sebentar.");
+    setError("Catatan warga ini belum terbuka. Coba lagi sebentar.");
    }});
   return()=>controller.abort();
  },[selectedId,safeSelected]);
@@ -94,7 +94,7 @@ export default function PhoneWargapedia({selectedId,onSelect,game,residents}:{
    {catalog&&!known&&<p role="alert">Nama ini belum ada di daftar warga.</p>}
    {known&&<div className="yzg-phone-card yzg-wargapedia-profile">
     <Image src={known.portraitUrl} alt={`Potret ${wargaDisplayName(known.name)}`} width={82} height={82} sizes="82px" unoptimized/>
-    <div><h3>{wargaDisplayName(known.name)}</h3><p>{known.occupation}</p>{known.id===IYAN_MARKET.id&&<p>Jual pakan ayam di Pasar Warga, pukul 09.00–17.00.</p>}</div>
+    <div><h3>{wargaDisplayName(known.name)}</h3><p>{known.occupation}</p>{known.id===IYAN_MARKET.id&&<p>Menjual pakan ayam di Pasar Warga, pukul 09.00–17.00.</p>}</div>
    </div>}
    {activeNpc&&(Boolean(bond?.talks)||Boolean(quest&&quest.phase>1))&&<div className="yzg-phone-card yzg-warga-relationship" aria-label="Pertemuan dan kedekatan">
     <b>Perjalanan kalian</b>
@@ -125,7 +125,7 @@ export default function PhoneWargapedia({selectedId,onSelect,game,residents}:{
  return <section className="yzg-wargapedia" aria-label="Warga">
   <div className="yzg-phone-card">
    <b>Warga</b>
-   <p>Orang-orang yang menghidupkan kampung dan sudut-sudut kota.</p>
+   <p>Cari nama warga atau lihat pekerjaan mereka.</p>
    <label htmlFor="yzg-wargapedia-search">Cari nama atau pekerjaan</label>
    <input id="yzg-wargapedia-search" type="search" value={query}
     onChange={value=>{setQuery(value.target.value);setPage(0);}}

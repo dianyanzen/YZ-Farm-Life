@@ -13,11 +13,11 @@ export const tales:Record<NpcId,Tale> = {
   A03:{
     title:"Air sampai ke hilir",contact:"C01",errand:"Tanyakan kepada Nani kapan air tiba di kebunnya.",work:"Buka pintu air, lalu laporkan kepada Ryan saat aliran masih terbuka.",fee:90,
     offer:["Coba dengarkan sebentar dari atas jembatan. Bunyi air di kiri lebih berat daripada yang di kanan. Kemarin dua bedeng di hilir masih kering waktu aku pulang.",
-      "Aku bisa membaca garis pada batu, tapi Nani yang tahu kapan air benar-benar sampai. Tanyakan kepadanya apa yang ia lihat sore kemarin. Bawa jawabannya sebelum kita menyalahkan pintu air."],
+      "Garis di batu cuma menunjukkan tinggi air. Tanya Nani kapan air sampai ke kebunnya kemarin. Dari situ baru kita tahu apa yang perlu dicek."],
     reply:["Sore kemarin aku sedang mencuci pot. Dua helai daun lewat dulu, baru lumpur halusnya tiba. Kusangka hujan turun di hulu, padahal langit terang.",
       "Minta Ryan mencatat jedanya. Buka pintu air dari tangga di tepi timur, lalu cari dia selagi air mengalir."],
     handover:["Dengar? Gemericiknya sudah sampai ke batu kedua. Kutandai tinggi airnya di lembar ini. Besok kita bisa membandingkannya dengan bekas basah setelah semalam.",
-      "Terima kasih sudah berjalan bolak-balik. Mampir besok. Aku ingin menunjukkan apa yang dapat dibaca dari dua garis kecil ini."],
+      "Hatur nuhun sudah bolak-balik. Mampir besok, ya. Kita lihat garis mana yang masih basah."],
     ending:["Garis bawahnya masih gelap pagi ini. Berarti air sempat meresap, persis seperti pengamatan Nani.",
       "Untuk pertama kalinya buku ini punya dua kolom: tinggi pintu di hulu dan kabar kebun di hilir. Namamu kutulis di sebelah pengamatan pertama."]
   },
@@ -27,7 +27,7 @@ export const tales:Record<NpcId,Tale> = {
       "Potku tinggal dua. Aku ingin memulainya lagi dari bedeng kecil. Ayu pernah menyelamatkan semaian yang layu di pasar. Tanyakan bagaimana ia mengatur airnya."],
     reply:["Di lapak, aku menyentuh tanah sebelum menyiram. Kalau jari masih membawa tanah basah, kubiarkan akarnya bernapas.",
       "Coba pada tanamanmu sendiri. Tanam benih di petak yang sudah dicangkul, siram, lalu ceritakan pada Nani saat tanahnya masih lembap."],
-    handover:["Tanah yang kamu gambarkan itu pas. Coba angkat pot yang ini. Ringan sekali, ya? Sekarang aku tahu pot mana yang harus mendapat air lebih dulu.",
+    handover:["Coba angkat pot ini. Enteng, kan? Yang ini saja kita siram dulu.",
       "Aku akan menyiapkan tempat di teras malam ini. Besok mampir sebentar, sebelum kamu sibuk dengan kebun."],
     ending:["Pagi tadi seorang anak berhenti di teras, bertanya apa daun kecil itu akan menjadi bunga. Sudah lama tak ada yang berhenti untuk bertanya begitu.",
       "Ini untuk mengganti waktumu mengurus bedeng. Suatu hari aku ingin bertukar tanaman lagi dengan seluruh gang."]
@@ -45,11 +45,11 @@ export const tales:Record<NpcId,Tale> = {
   },
   A04:{
     title:"Benih untuk musim berikutnya",contact:"C08",errand:"Tanyakan jenis panen yang dicari Inggit.",work:"Panen dua timun setelah berbicara dengan Inggit, lalu laporkan kepada Ayu.",fee:95,
-    offer:["Orang membeli benih dengan bertanya berapa hari sampai panen. Jarang ada yang bertanya siapa yang akan membeli hasilnya.",
+    offer:["Di lapak orang sering tanya timun ini kapan bisa dipetik. Nanti kalau panennya banyak, mau dijual ke siapa? Nah, itu yang belum tentu kepikiran.",
       "Aku ingin menulis catatan kecil di bungkus benih. Tanyakan kepada Inggit hasil seperti apa yang masuk ke dapurnya."],
     reply:["Timun yang masih padat paling mudah kuiris. Kalau keburu besar sekali, bijinya perlu kukeruk dan satu piring hanya dapat sedikit.",
       "Petik dua hasil dari kebunmu setelah percakapan ini. Catat kapan kamu memetiknya; Ayu perlu mendengar pengalaman orang yang memanen sendiri."],
-    handover:["Dua kali memetik cukup untuk catatan pertama. Nah, tulisan di bungkus ini mulai terasa seperti nasihat tetangga.",
+    handover:["Dua timun itu cukup buat catatan pertama. Kutulis kapan kamu memetiknya di bungkus benih ini.",
       "Aku mau mencoba membacakannya kepada pembeli besok. Mampirlah lagi, aku penasaran bagian mana yang mereka tanyakan."],
     ending:["Pembeli pertamaku tadi bertanya kapan harus memeriksa buah yang kedua. Ia rupanya sudah memikirkan panen berikutnya!",
       "Kuberi tanda kecil di bungkus pertama untuk mengingat kebun asal catatan ini. Ini upahmu membantu percobaan."]
@@ -82,7 +82,7 @@ export function questObjective(s:GameState,id:NpcId) {
   if(!q)return "Bicarakan permintaan ini dengan pemiliknya.";
   if(q.phase===1)return t.errand;
   if(q.phase===2)return t.work;
-  if(q.phase===3)return "Kembali kepada pemberi misi mulai hari "+(q.day+1)+".";
+  if(q.phase===3)return "Temui lagi warga yang meminta bantuan mulai hari "+(q.day+1)+".";
   return "Selesai";
 }
 export function questTalks(s:GameState,person:NpcId){
@@ -148,7 +148,7 @@ export const followUpTales:Record<NpcId,{title:string;prop:QuestPropId;fee:numbe
     title:"Pagi yang Sibuk",prop:"inggit-orders",fee:80,
     offer:"Keranjang untuk pesanan tambahan sudah kusiapkan di dapur rumah. Kalau hasil kebunmu cukup, antarkan dua timun ke sana. Jangan ganggu jatah pesanan utama.",
     found:"Dua timun tambahan tersusun di keranjang. Catatan pesanan Inggit kini diberi tanda sudah diterima.",
-    ending:"Nah, pas. Aku bisa mulai menyiapkan bahan sebelum pembeli datang. Jangan sampai kamu sendiri lupa makan karena sibuk menolongku."
+    ending:"Nah, pas. Timunnya bisa kuiris sebelum pembeli datang. Kamu sendiri sudah makan?"
   }
 };
 export function followUpAvailable(s:GameState,id:NpcId):boolean{
