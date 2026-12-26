@@ -2,14 +2,16 @@
 
 Use with `../SKILL.md`. These three prompts are editor templates. Replace [PLACEHOLDER] using verified canonical sources; do not invent player design or mission outcomes.
 
+For new A01 scenes, follow the 15 December identity lock in `docs/game-dev/CUTSCENE_PRODUCTION_STANDARD.md`: use the current pangsi front/side images as the identity and costume source, never the old vest-era portrait or sprite as an override. Require verified HD location geometry; the historical Pasirluyu example below is not a current map approval.
+
 ## Start frame prompt — Gemini / image generation
 
 ```text
 Produce ONE cinematic 16:9 START FRAME for the original YZ Farm Life story cutscene [SCENE_TITLE].
-Reference priority: [ACTOR_SPRITE] defines pose/costume/proportion; [ACTOR_PORTRAIT] defines recognizable face; [CANONICAL_MAP_SCREENSHOT] defines location geometry, river flow and landmarks.
+Reference priority: [CURRENT_ACTOR_IDENTITY_IMAGES] define face, hair, outfit and accessory sides; [ACTOR_SPRITE] defines gameplay silhouette and pose; use [ACTOR_PORTRAIT] only if it matches current identity; [CANONICAL_MAP_SCREENSHOT] defines location geometry, river flow and landmarks. For A01: black pangsi, right-hip batik, left-hip brown satchel, tarumpah sandals, no vest or boots.
 Visual style: [OWNER_APPROVED_STYLE]. Maintain natural light direction and coherent cel-animation line art.
 Scene state BEFORE the action: [START_STATE].
-Show the full body and both shoes resting on a believable surface; preserve every visible prop and mechanism.
+Show the full body and both feet resting on a believable surface; preserve every visible prop and mechanism.
 Frame camera: [SHOT_SIZE_AND_DIRECTION]. Exact continuity anchors: [GEOGRAPHY_AND_PROPS].
 No text, UI, subtitles, watermark, extra limbs, invented mechanisms, or generic replacement protagonist.
 Output a single individual image, NOT a two-panel collage.
@@ -18,10 +20,10 @@ Output a single individual image, NOT a two-panel collage.
 ## End frame prompt — Gemini / image generation
 
 ```text
-Produce ONE cinematic 16:9 END FRAME that is the direct visual continuation of the approved START FRAME, matching [ACTOR_SPRITE], [ACTOR_PORTRAIT] and [CANONICAL_MAP_SCREENSHOT].
+Produce ONE cinematic 16:9 END FRAME that is the direct visual continuation of the approved START FRAME, matching [CURRENT_ACTOR_IDENTITY_IMAGES], [ACTOR_SPRITE] and [CANONICAL_MAP_SCREENSHOT].
 Preserve exactly the identity, outfit, number of objects, mechanism attachment, river direction, spatial proportions, visual style, lighting, color palette and camera geography.
 State AFTER the action: [END_STATE]. The cause/effect must be physically legible.
-The character remains anatomically complete with both shoes visible and correct hand count. No morphing, duplicate props, vanishing gate parts, flipped water direction, inconsistent shadows, text, UI or watermark.
+The character remains anatomically complete with both feet and correct footwear visible and correct hand count. No morphing, duplicate props, vanishing gate parts, flipped water direction, inconsistent shadows, text, UI or watermark.
 Output a single individual image, NOT a montage.
 ```
 
